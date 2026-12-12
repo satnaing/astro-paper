@@ -17,7 +17,7 @@ import {
   b44Today, b44TrackFor, getB44PriceRows, getB44ConfigurationRows, getB44StorageOptions, isB44PriceFresh,
   type B44Market as Market, type B44Track as Track, type B44PriceRow as Row,
 } from "@/lib/b44Pricing";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { resolve, sep } from "node:path";
 
 // The existing film-brand list is unchanged; gallery shelves use all six focus brands.
@@ -69,6 +69,50 @@ const isImage = (s: unknown): s is string => typeof s === "string" && /^\/phones
 function exists(s: string) {
   try { const p=resolve(root,"."+decodeURIComponent(s)); return p.startsWith(root+sep) && existsSync(p); } catch { return false; }
 }
+// ONOCRA_GAL03_EXACT_IMAGES — only unique, exact model identities, never a similar model.
+const gal03Normalize = (value: string) => value.normalize("NFKC").toLowerCase()
+  .replace(/\+/g, "plus").replace(/[^a-z0-9]/g, "");
+function gal03Keys(d: Device): Set<string> {
+  const brand = gal03Normalize(d.brand);
+  const keys = [d.id, d.name].map(gal03Normalize);
+  return new Set(keys.flatMap(k => [k, k.startsWith(brand) ? k.slice(brand.length) : brand + k]).filter(Boolean));
+}
+const gal03Owners = new Map<string, Set<string>>();
+for (const model of catalogue) {
+  for (const key of gal03Keys(model)) {
+    const ownerKey = model.brand.toLowerCase() + ":" + key;
+    const owners = gal03Owners.get(ownerKey) ?? new Set<string>();
+    owners.add(model.id);
+    gal03Owners.set(ownerKey, owners);
+  }
+}
+const gal03Files = new Map<string, string[]>();
+function gal03ExactImages(d: Device): string[] {
+  const brand = d.brand.toLowerCase();
+  // Preserve the verified Apple/Samsung mappings; only recover the other four brands.
+  if (!["google", "motorola", "nothing", "xiaomi"].includes(brand)) return [];
+  if (!gal03Files.has(brand)) {
+    let urls: string[] = [];
+    try {
+      const dir = resolve(root, "phones", brand);
+      urls = readdirSync(dir, { withFileTypes: true })
+        .filter(entry => entry.isFile())
+        .map(entry => "/phones/" + brand + "/" + encodeURIComponent(entry.name).replace(/[!'()*]/g, ch => "%" + ch.charCodeAt(0).toString(16).toUpperCase()))
+        .filter(path => isImage(path) && exists(path));
+    } catch { /* Missing brand folder: keep honest placeholder. */ }
+    gal03Files.set(brand, urls);
+  }
+  const keys = gal03Keys(d);
+  const matches = (gal03Files.get(brand) ?? []).filter(path => {
+    const name = decodeURIComponent(path.split("/").pop() ?? "");
+    const stem = name.replace(/\.onocra-optimized\.webp$/i, "").replace(/\.(png|jpe?g|webp|avif)$/i, "");
+    const key = gal03Normalize(stem);
+    const owners = gal03Owners.get(brand + ":" + key);
+    return keys.has(key) && owners?.size === 1 && owners.has(d.id);
+  });
+  return matches.sort((a,b) => Number(b.endsWith(".onocra-optimized.webp")) - Number(a.endsWith(".onocra-optimized.webp")) || a.localeCompare(b));
+}
+
 function imagePaths(d: Device) {
   // Explicit model slug from the source catalogue, not guessed from the name or variant.
   const a = d.brand === "Apple" ? applePhones.find(p => p.slug === resolvePhoneId(d.id)) : undefined;
@@ -93,6 +137,8 @@ function imagePaths(d: Device) {
       if (isImage(p) && !candidates.includes(p)) candidates.push(p);
   }
   const found = candidates.filter(exists);
+  // Existing verified paths always win; recover exact filename aliases only if missing.
+  if (!found.length) found.push(...gal03ExactImages(d));
   // If a runtime cannot inspect public/, still try the exact catalogue PNG URL.
   // Never substitute a different model photograph.
   return found.length ? found : [...new Set([...explicit,...candidates])];
@@ -530,6 +576,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
             </div>
           </div>
     <p class="pg-policy">New models use the manufacturer’s local cash-price reference. Refurbished references use qualifying local offers; single-source and converted overseas figures are explicitly labelled. Confirm regional model availability, final costs and configurations with the manufacturer or seller. <span>Price data: {B44_RELEASE} · checked {B44_LAST_CHECKED || "not verified"} · time-limited observations, not live inventory.</span></p>
+    <aside class="pg-visual-notice" data-onocra-image-notice><strong>ONOCRA Visual Transparency</strong><p>ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately. <a data-pg-href-en="/policies/#product-imagery" data-pg-href-de="/de/policies/#product-imagery" href="/policies/#product-imagery">Read our product imagery policy</a></p></aside>
 
 
     {focusBrands.filter(b=>!catalogue.some(d=>d.brand===b)).map(b=><div class="pg-brand-pending" data-pending-brand={b} hidden>
@@ -555,6 +602,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                       <span>{candidates.length ? "Loading model image" : "Model photograph pending"}</span>
                     </div>
                   </div>
+                  <p class="pg-replica-caption" data-onocra-replica-caption>ONOCRA illustrative replica · Not an official product photograph</p>
                   <div class="pg-card-body">
                     <div class="pg-name"><span>{d.brand}</span><span title="Release year">{d.year}</span></div>
                     <div class="pg-model-price"><h4>{d.name}</h4><button type="button" class="pg-card-price" data-price-display title="View price evidence in specifications">{pricesFor(d,"US").find(fresh) ? money(pricesFor(d,"US").find(fresh)!.amount,pricesFor(d,"US").find(fresh)!.currency) : "Price not verified"}</button></div>
@@ -1290,6 +1338,13 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
 .pg .pg-caring-links a:hover{border-color:var(--teal)}
 @media(max-width:650px){.pg .pg-caring-guide{padding:10px 9px}.pg .pg-brand-badge{gap:6px;padding-inline:5px 9px}}
 
+
+/* ONOCRA_GAL03_VISUAL_TRANSPARENCY */
+.pg .pg-visual-notice { box-sizing:border-box; margin:9px 0 14px; padding:9px 12px; border:1px solid var(--edge); border-inline-start:3px solid var(--gold); border-radius:7px; background:var(--surface); color:var(--ink); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.pg .pg-visual-notice p { margin:3px 0 0; }
+.pg .pg-visual-notice a { color:inherit; text-decoration:underline; }
+.pg .pg-replica-caption { display:none; margin:3px 3px 0; text-align:center; color:var(--ink); font-size:10px; line-height:1.35; overflow-wrap:anywhere; }
+.pg .pg-photo:has(img[data-loaded="yes"]:not([hidden])) + .pg-replica-caption { display:block; }
 </style>
 
 <script is:inline data-astro-rerun>
@@ -1795,6 +1850,10 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   // Gallery-local EN/DE controls. Translate UI copy, not model names, seller names,
   // filenames, source quotations, or the underlying B44 data. Same ?lang= contract as Home.
   const german={
+    "ONOCRA Visual Transparency":"ONOCRA – Transparenz bei Produktabbildungen",
+    "ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.":"ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.",
+    "ONOCRA illustrative replica · Not an official product photograph":"ONOCRA Produktnachbildung · Kein offizielles Produktfoto",
+    "Read our product imagery policy":"Unsere Richtlinie zu Produktabbildungen lesen",
     "TECHNOLOGY WITH CARE":"TECHNOLOGIE MIT FÜRSORGE",
     "ONOCRA Caring Guide for Elderlies and Children":"ONOCRA-Ratgeber für ältere Menschen und Kinder",
     "Technology should fit the person, not the other way around.":"Technologie sollte zum Menschen passen, nicht umgekehrt.",
@@ -2200,6 +2259,62 @@ html:has([data-phone-gallery] .pg-reader-dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-phone-gallery] .pg-reader-dialog { scroll-behavior: auto; }
+}
+
+/* ONOCRA_GAL03 — uniform model photo frames at every responsive breakpoint. */
+.pg .pg-grid {
+  align-items: start;
+  justify-items: stretch;
+}
+.pg .pg-grid > .pg-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0 !important;
+  padding: 3px;
+  align-self: start;
+  justify-self: stretch;
+}
+.pg .pg-grid > .pg-card > .pg-photo {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 195px;
+  min-height: 195px;
+  max-height: 195px;
+  aspect-ratio: auto;
+  margin: 0 !important;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.pg .pg-grid > .pg-card > .pg-photo > img {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 !important;
+  padding: 2px;
+  object-fit: contain;
+  object-position: center;
+}
+.pg .pg-grid > .pg-card > .pg-photo [hidden] { display: none !important; }
+@media (max-width: 1050px) {
+  .pg .pg-grid > .pg-card > .pg-photo { height: 175px; min-height: 175px; max-height: 175px; }
+}
+@media (max-width: 650px) {
+  .pg .pg-grid > .pg-card > .pg-photo { height: 145px; min-height: 145px; max-height: 145px; }
+}
+@media (max-width: 370px) {
+  .pg .pg-grid > .pg-card > .pg-photo { height: 220px; min-height: 220px; max-height: 220px; }
 }
 </style>
 
