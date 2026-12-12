@@ -1,1 +1,326 @@
+name: ONOCRA GAL03 final integration candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Initialize report directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/gal03-report"
+          mkdir -p "$report"
+          printf 'GAL03_REPORT=%s\n' "$report" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply Gallery corrections and shared disclosure
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GAL03_REPORT/candidate/src/components/Phones" "$GAL03_REPORT/candidate/src/components/Tablets" "$GAL03_REPORT/candidate/src/layouts"
+          git rev-parse HEAD > "$GAL03_REPORT/baseline-commit.txt"
+          find public/phones -type f | sort > "$GAL03_REPORT/public-phone-assets.txt"
+          cat > "$RUNNER_TEMP/gal03-patch.py" <<'GAL03_SOURCE'
+          from pathlib import Path
+          import re, sys, json
+          p=Path(sys.argv[1] if len(sys.argv)>1 else 'src/components/Phones/PhonesGalleryV2.astro')
+          s=p.read_text()
+          marker='ONOCRA_GAL03_EXACT_IMAGES'
+          if marker in s:
+              print('GAL03 alignment/image resolver already present'); raise SystemExit(0)
+          # Do not replace the current component with a stale snapshot.
+          assert s.count('function imagePaths(d: Device) {')==1, 'imagePaths anchor changed'
+          assert s.count('const found = candidates.filter(exists);')==1, 'resolver anchor changed'
+          assert 'class="pg-photo"' in s and 'class="pg-card"' in s and 'class="pg-grid"' in s
+          assert s.count('import { existsSync } from "node:fs";')==1, 'filesystem import changed'
+          s=s.replace('import { existsSync } from "node:fs";', 'import { existsSync, readdirSync } from "node:fs";', 1)
+          helper='''// ONOCRA_GAL03_EXACT_IMAGES — only unique, exact model identities, never a similar model.
+          const gal03Normalize = (value: string) => value.normalize("NFKC").toLowerCase()
+            .replace(/\\+/g, "plus").replace(/[^a-z0-9]/g, "");
+          function gal03Keys(d: Device): Set<string> {
+            const brand = gal03Normalize(d.brand);
+            const keys = [d.id, d.name].map(gal03Normalize);
+            return new Set(keys.flatMap(k => [k, k.startsWith(brand) ? k.slice(brand.length) : brand + k]).filter(Boolean));
+          }
+          const gal03Owners = new Map<string, Set<string>>();
+          for (const model of catalogue) {
+            for (const key of gal03Keys(model)) {
+              const ownerKey = model.brand.toLowerCase() + ":" + key;
+              const owners = gal03Owners.get(ownerKey) ?? new Set<string>();
+              owners.add(model.id);
+              gal03Owners.set(ownerKey, owners);
+            }
+          }
+          const gal03Files = new Map<string, string[]>();
+          function gal03ExactImages(d: Device): string[] {
+            const brand = d.brand.toLowerCase();
+            // Preserve the verified Apple/Samsung mappings; only recover the other four brands.
+            if (!["google", "motorola", "nothing", "xiaomi"].includes(brand)) return [];
+            if (!gal03Files.has(brand)) {
+              let urls: string[] = [];
+              try {
+                const dir = resolve(root, "phones", brand);
+                urls = readdirSync(dir, { withFileTypes: true })
+                  .filter(entry => entry.isFile())
+                  .map(entry => "/phones/" + brand + "/" + encodeURIComponent(entry.name).replace(/[!'()*]/g, ch => "%" + ch.charCodeAt(0).toString(16).toUpperCase()))
+                  .filter(path => isImage(path) && exists(path));
+              } catch { /* Missing brand folder: keep honest placeholder. */ }
+              gal03Files.set(brand, urls);
+            }
+            const keys = gal03Keys(d);
+            const matches = (gal03Files.get(brand) ?? []).filter(path => {
+              const name = decodeURIComponent(path.split("/").pop() ?? "");
+              const stem = name.replace(/\\.onocra-optimized\\.webp$/i, "").replace(/\\.(png|jpe?g|webp|avif)$/i, "");
+              const key = gal03Normalize(stem);
+              const owners = gal03Owners.get(brand + ":" + key);
+              return keys.has(key) && owners?.size === 1 && owners.has(d.id);
+            });
+            return matches.sort((a,b) => Number(b.endsWith(".onocra-optimized.webp")) - Number(a.endsWith(".onocra-optimized.webp")) || a.localeCompare(b));
+          }
+          '''
+          s=s.replace('function imagePaths(d: Device) {', helper+'\nfunction imagePaths(d: Device) {',1)
+          s=s.replace('const found = candidates.filter(exists);', '''const found = candidates.filter(exists);
+            // Existing verified paths always win; recover exact filename aliases only if missing.
+            if (!found.length) found.push(...gal03ExactImages(d));''',1)
+          css='''
+          /* ONOCRA_GAL03 — uniform model photo frames at every responsive breakpoint. */
+          .pg .pg-grid {
+            align-items: start;
+            justify-items: stretch;
+          }
+          .pg .pg-grid > .pg-card {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            margin: 0 !important;
+            padding: 3px;
+            align-self: start;
+            justify-self: stretch;
+          }
+          .pg .pg-grid > .pg-card > .pg-photo {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: 195px;
+            min-height: 195px;
+            max-height: 195px;
+            aspect-ratio: auto;
+            margin: 0 !important;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+          }
+          .pg .pg-grid > .pg-card > .pg-photo > img {
+            box-sizing: border-box;
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            max-width: 100%;
+            max-height: 100%;
+            margin: 0 !important;
+            padding: 2px;
+            object-fit: contain;
+            object-position: center;
+          }
+          .pg .pg-grid > .pg-card > .pg-photo [hidden] { display: none !important; }
+          @media (max-width: 1050px) {
+            .pg .pg-grid > .pg-card > .pg-photo { height: 175px; min-height: 175px; max-height: 175px; }
+          }
+          @media (max-width: 650px) {
+            .pg .pg-grid > .pg-card > .pg-photo { height: 145px; min-height: 145px; max-height: 145px; }
+          }
+          @media (max-width: 370px) {
+            .pg .pg-grid > .pg-card > .pg-photo { height: 220px; min-height: 220px; max-height: 220px; }
+          }
+          '''
+          # Append to last global stylesheet so the correction wins over all earlier gallery styles.
+          assert '</style>' in s
+          pos=s.rfind('</style>')
+          s=s[:pos]+css+s[pos:]
+          p.write_text(s)
+          print('GAL03 patched only gallery image resolver and photo layout:', p)
+          GAL03_SOURCE
+          cat > "$RUNNER_TEMP/gal03-disclosure.py" <<'GAL03_SOURCE'
+          from pathlib import Path
+          import re, json, shutil, sys
+          root=Path.cwd()
+          notice = '<aside class="pg-visual-notice" data-onocra-image-notice><strong>ONOCRA Visual Transparency</strong><p>ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately. <a data-pg-href-en="/policies/#product-imagery" data-pg-href-de="/de/policies/#product-imagery" href="/policies/#product-imagery">Read our product imagery policy</a></p></aside>'
+          caption = '<p class="pg-replica-caption" data-onocra-replica-caption>ONOCRA illustrative replica · Not an official product photograph</p>'
+          css = '\n/* ONOCRA_GAL03_VISUAL_TRANSPARENCY */\n.pg .pg-visual-notice { box-sizing:border-box; margin:9px 0 14px; padding:9px 12px; border:1px solid var(--edge); border-inline-start:3px solid var(--gold); border-radius:7px; background:var(--surface); color:var(--ink); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }\n.pg .pg-visual-notice p { margin:3px 0 0; }\n.pg .pg-visual-notice a { color:inherit; text-decoration:underline; }\n.pg .pg-replica-caption { display:none; margin:3px 3px 0; text-align:center; color:var(--ink); font-size:10px; line-height:1.35; overflow-wrap:anywhere; }\n.pg .pg-photo:has(img[data-loaded="yes"]:not([hidden])) + .pg-replica-caption { display:block; }\n'
+          translations = {'ONOCRA Visual Transparency': 'ONOCRA – Transparenz bei Produktabbildungen', 'ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.': 'ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.', 'ONOCRA illustrative replica · Not an official product photograph': 'ONOCRA Produktnachbildung · Kein offizielles Produktfoto', 'Read our product imagery policy': 'Unsere Richtlinie zu Produktabbildungen lesen'}
+          component = '---\nconst raw = Astro.url.pathname;\nconst de = /^\\/de(?:\\/|$)/.test(raw) || Astro.currentLocale === "de";\nconst route = raw.replace(/^\\/(?:en|de)(?=\\/|$)/, "").replace(/\\/+$/, "");\nconst policy = route === "/policies";\nconst product = /^\\/(?:phones|tablets|computers|internet)(?:$|\\/(?:gallery|reviews|flagship-reviews|compare|compare-preview|apple)(?:\\/|$))/.test(route);\nconst show = policy || (product && route !== "/phones/gallery");\nconst content = {\n  "en": {\n    "heading": "ONOCRA Visual Transparency",\n    "notice": "ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.",\n    "policyTitle": "Product Imagery and Intellectual Property",\n    "paragraphs": [\n      "ONOCRA may use independently created, digitally rendered or AI-assisted illustrative replicas of products to support its educational, research, navigation and comparison objectives.",\n      "These replicas are not official manufacturer or seller photographs, authenticated product imagery or evidence of a particular product’s condition or availability. Colours, dimensions, finishes and design details may differ. Please consult official manufacturer resources and seller listings before purchasing.",\n      "Product names, trademarks, logos and proprietary designs remain the property of their respective rights holders. Their appearance does not imply endorsement, sponsorship, affiliation or authorization. Third-party images, where used, must be appropriately authorized or otherwise lawfully used and attributed where required.",\n      "ONOCRA respects third-party intellectual property rights and welcomes legitimate requests concerning image accuracy, attribution or rights ownership. A disclosure does not replace any applicable intellectual property obligations."\n    ],\n    "link": "Read our product imagery policy"\n  },\n  "de": {\n    "heading": "ONOCRA – Transparenz bei Produktabbildungen",\n    "notice": "ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.",\n    "policyTitle": "Produktabbildungen und geistiges Eigentum",\n    "paragraphs": [\n      "ONOCRA kann eigenständig erstellte, digital gerenderte oder KI-gestützte illustrative Produktnachbildungen für Bildungs-, Recherche-, Orientierungs- und Vergleichszwecke verwenden.",\n      "Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien, keine authentifizierten Produktabbildungen und kein Nachweis für den Zustand oder die Verfügbarkeit eines konkreten Produkts. Farben, Abmessungen, Oberflächen und Designdetails können abweichen. Bitte prüfen Sie vor dem Kauf die offiziellen Herstellerinformationen und Händlerangebote.",\n      "Produktnamen, Marken, Logos und geschützte Designs bleiben Eigentum der jeweiligen Rechteinhaber. Ihre Darstellung bedeutet keine Empfehlung, kein Sponsoring, keine Partnerschaft und keine Genehmigung. Abbildungen Dritter müssen, sofern verwendet, rechtmäßig genutzt und soweit erforderlich mit Quellenangabe versehen werden.",\n      "ONOCRA achtet die Rechte am geistigen Eigentum Dritter und nimmt berechtigte Anfragen zur Bildgenauigkeit, Quellenangabe und Rechteinhaberschaft entgegen. Ein Hinweis ersetzt keine geltenden Pflichten zum Schutz des geistigen Eigentums."\n    ],\n    "link": "Unsere Richtlinie zu Produktabbildungen lesen"\n  }\n};\n---\n{show && <section class="onocra-visual-transparency" data-onocra-image-notice data-no-translate data-initial-lang={de ? "de" : "en"} id={policy ? "product-imagery" : undefined} aria-label={de ? content.de.heading : content.en.heading}>\n  {(["en", "de"] as const).map(lang => <div lang={lang} data-image-language={lang} hidden={lang !== (de ? "de" : "en")}>\n    {policy ? <><h2>{content[lang].policyTitle}</h2>{content[lang].paragraphs.map(paragraph => <p>{paragraph}</p>)}</> : <><strong>{content[lang].heading}</strong><p>{content[lang].notice} <a href={lang === "de" ? "/de/policies/#product-imagery" : "/policies/#product-imagery"}>{content[lang].link}</a></p></>}\n  </div>)}\n</section>}\n<style is:global>\n.onocra-visual-transparency { box-sizing:border-box; max-width:1120px; margin:14px auto; padding:12px 16px; border:1px solid #a29a73; border-inline-start:3px solid #a58a48; border-radius:7px; color:#26483b; background:#f7f4e9; font:normal 13px/1.55 system-ui,sans-serif; overflow-wrap:anywhere; }\n.onocra-visual-transparency :is(strong,h2) { color:inherit; font-weight:750; }\n.onocra-visual-transparency p { margin:.35em 0; }\n.onocra-visual-transparency a { color:inherit; text-decoration:underline; }\n.onocra-visual-transparency [hidden] { display:none!important; }\nhtml:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .onocra-visual-transparency { color:#ede8d4; background:#20372e; border-color:#887b50; }\n</style>\n<script is:inline data-astro-rerun>\n(() => {\n  const section = document.querySelector(\'.onocra-visual-transparency\');\n  if (!section || section.dataset.positioned === \'yes\') return;\n  section.dataset.positioned = \'yes\';\n  const shell = section.closest(\'.onocra-site-content\');\n  const main = shell?.querySelector(\'main\');\n  const gallery = shell?.querySelector(\'[data-tablet-gallery]\');\n  const anchor = gallery?.querySelector(\'.pg-policy\');\n  // Keep the source notice in the normal document flow; no fixed or overlay UI.\n  if (anchor) anchor.after(section);\n  else if (main) {\n    const heading = main.querySelector(\'h1\');\n    const directHeader = Array.from(main.children).find(el => el.tagName === \'HEADER\');\n    if (section.id === \'product-imagery\') main.append(section);\n    else if (directHeader) directHeader.after(section);\n    else if (heading && heading.parentElement === main) heading.after(section);\n    else main.prepend(section);\n  } else if (shell) {\n    const footer = shell.querySelector(\'footer\');\n    if (footer) footer.before(section);\n  }\n  const sync = () => {\n    const queryLang = new URLSearchParams(location.search).get(\'lang\');\n    const lang = gallery?.getAttribute(\'lang\') || queryLang || section.dataset.initialLang;\n    section.querySelectorAll(\'[data-image-language]\').forEach(el => { const hide = el.dataset.imageLanguage !== (lang === \'de\' ? \'de\' : \'en\'); if (el.hidden !== hide) el.hidden = hide; });\n    section.setAttribute(\'aria-label\', lang === \'de\' ? \'ONOCRA – Transparenz bei Produktabbildungen\' : \'ONOCRA Visual Transparency\');\n  };\n  sync();\n  if (gallery) new MutationObserver(sync).observe(gallery,{attributes:true,attributeFilter:[\'lang\']});\n})();\n</script>\n'
+
+          def change_gallery(path, phone):
+              s=path.read_text()
+              if 'ONOCRA_GAL03_VISUAL_TRANSPARENCY' in s:
+                  assert 'data-onocra-replica-caption' in s, f'incomplete earlier change {path}'
+                  return
+              assert s.count('const german={') == 1, f'translation anchor changed: {path}'
+              # Exactly one card photo-body transition; no labels on logos, placeholder cards or seller imagery.
+              pattern=r'(</div>\s*)(<div class="pg-card-body">)'
+              matches=list(re.finditer(pattern,s))
+              # Some tablet source versions also contain an empty roster placeholder. Anchor on actual model image block instead.
+              anchors=list(re.finditer(r'(<img data-gallery-photo[\s\S]*?</div>\s*</div>)(\s*<div class="pg-card-body">)',s))
+              assert len(anchors)==1, f'model image block changed: {path}: {len(anchors)}'
+              a=anchors[0]; s=s[:a.start()]+a.group(1)+'\n                  '+caption+a.group(2)+s[a.end():]
+              if phone:
+                  m=re.search(r'<p class="pg-policy">[\s\S]*?</p>',s)
+                  assert m, 'phone policy introduction anchor changed'
+                  s=s[:m.end()]+'\n    '+notice+s[m.end():]
+              s=s.replace('const german={','const german={\n'+',\n'.join('    '+json.dumps(k,ensure_ascii=False)+':'+json.dumps(v,ensure_ascii=False) for k,v in translations.items())+',',1)
+              # Select the existing gallery stylesheet, before the gallery client script.
+              pos=s.find('</style>')
+              assert pos!=-1, f'no Gallery style: {path}'
+              s=s[:pos]+css+s[pos:]
+              path.write_text(s)
+              print('Localized Gallery disclosure:',path)
+
+          phone=Path('src/components/Phones/PhonesGalleryV2.astro')
+          change_gallery(phone,True)
+          tablet=Path('src/components/Tablets/TabletsGalleryV1.astro')
+          if tablet.exists(): change_gallery(tablet,False)
+          else: print('Existing TabletsGalleryV1 absent; shared route notice only')
+          shared=Path('src/components/OnocraVisualTransparency.astro')
+          if shared.exists(): assert shared.read_text()==component,'shared file already differs'
+          else: shared.write_text(component)
+          layout=Path('src/layouts/Layout.astro'); s=layout.read_text()
+          if 'OnocraVisualTransparency' not in s:
+              assert s.startswith('---\n'), 'Layout frontmatter changed'
+              assert s.count('<slot />')==1, 'Layout default slot changed'
+              s=s.replace('---\n','---\nimport OnocraVisualTransparency from "@/components/OnocraVisualTransparency.astro";\n',1)
+              s=s.replace('<slot />','<slot />\n        <OnocraVisualTransparency />',1)
+              layout.write_text(s)
+          else: assert '<OnocraVisualTransparency />' in s, 'Layout integration incomplete'
+          print('Shared notice and policy component connected through Layout.')
+          GAL03_SOURCE
+          cat > "$RUNNER_TEMP/gal03-audit.cjs" <<'GAL03_SOURCE'
+          const { chromium } = require('playwright');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const assert = require('node:assert/strict');
+          const out = process.env.GAL03_REPORT;
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           const runs=[]; let failed=false;
+           try {
+           for(const locale of ['en','de']) for(const width of [1440,1024,768,390,360]) {
+             const page=await browser.newPage({viewport:{width,height:900}});
+             const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+             try {
+               await page.goto('http://127.0.0.1:4173/'+(locale==='de'?'de/':'')+'phones/gallery/',{waitUntil:'domcontentloaded'});
+               await page.waitForSelector('.pg-grid > .pg-card');
+               // Expand each shelf through its existing UI; hidden buttons are not clicked.
+               for(let i=0;i<180;i++) {
+                 const more=page.locator('[data-more]:visible').first();
+                 if(!await more.count()) break;
+                 await more.click({timeout:10000});
+               }
+               await page.locator('[data-gallery-photo]').evaluateAll(imgs=>imgs.forEach(i=>i.loading='eager'));
+               await page.waitForFunction(()=>Array.from(document.querySelectorAll('.pg-card:not([hidden]) [data-gallery-photo]')).every(i=>i.dataset.loaded==='yes'||i.hidden),{},{timeout:45000}).catch(()=>{});
+               await page.waitForFunction(()=>document.querySelector('[data-onocra-image-notice]')?.innerText.includes(document.documentElement.lang==='de'?'ONOCRA':'ONOCRA'),{}, {timeout:5000});
+               assert.equal(await page.locator('.pg [data-onocra-image-notice]').count(),1);
+               const noticeText=await page.locator('.pg [data-onocra-image-notice]').innerText();
+               assert.ok(noticeText.includes(locale==='de'?'keine offiziellen Hersteller- oder Händlerfotografien':'not official manufacturer or seller photographs'),noticeText);
+               assert.equal(await page.locator('.pg-card [data-onocra-replica-caption]').count(),147);
+               const data=await page.evaluate(()=>{
+                 const cards=[...document.querySelectorAll('.pg-grid > .pg-card')];
+                 const visible=cards.filter(c=>c.getClientRects().length);
+                 const photos=visible.map(c=>{
+                   const box=c.querySelector('.pg-photo'), r=box.getBoundingClientRect(), cr=c.getBoundingClientRect(), img=box.querySelector('[data-gallery-photo]');
+                   return {id:c.dataset.model,brand:c.dataset.brand,name:c.dataset.name,width:r.width,height:r.height,x:r.x,y:r.y,offsetX:r.x-cr.x,offsetY:r.y-cr.y,loaded:!!(img&&img.dataset.loaded==='yes'&&img.naturalWidth>0),src:img?.getAttribute('src')||null,candidates:JSON.parse(img?.dataset.candidates||'[]')};
+                 });
+                 const rows=[];for(const grid of document.querySelectorAll('.pg-grid')){
+                   const count=getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length;
+                   const items=[...grid.querySelectorAll(':scope > .pg-card')].filter(c=>c.getClientRects().length);
+                   for(let i=0;i<items.length;i+=count){const r=items.slice(i,i+count).map(c=>c.querySelector('.pg-photo').getBoundingClientRect()); if(r.length>1) rows.push(Math.max(...r.map(x=>x.y))-Math.min(...r.map(x=>x.y)));}
+                 }
+                 const range=k=>Math.max(...photos.map(p=>p[k]))-Math.min(...photos.map(p=>p[k]));
+                 return {total:cards.length,visible:visible.length,widthVariation:range('width'),heightVariation:range('height'),offsetXVariation:range('offsetX'),offsetYVariation:range('offsetY'),maxRowTopVariation:Math.max(0,...rows),photos};
+               });
+               const missing=data.photos.filter(p=>!p.loaded);
+               const coverage={};for(const p of data.photos){coverage[p.brand]??={total:0,loaded:0};coverage[p.brand].total++;if(p.loaded)coverage[p.brand].loaded++;}
+               const pass=data.total===147&&data.visible===147&&['widthVariation','heightVariation','offsetXVariation','offsetYVariation','maxRowTopVariation'].every(k=>data[k]<=1)&&errors.length===0;
+               if(!pass)failed=true;
+               const run={locale,width,pass,coverage,missing,errors,...Object.fromEntries(Object.entries(data).filter(([k])=>k!=='photos'))};runs.push(run);
+               fs.writeFileSync(path.join(out,`gallery-${locale}-${width}.json`),JSON.stringify({...run,photos:data.photos},null,2));
+               // Capture first row of each affected brand, after scrolling it into view.
+               if(width===1440&&locale==='en') for(const brand of ['Google','Motorola','Nothing','Xiaomi']){
+                 const row=page.locator(`[data-brand-section="${brand}"] .pg-grid`).first();
+                 await row.scrollIntoViewIfNeeded(); await row.screenshot({path:path.join(out,`${brand}-first-shelf.png`),timeout:15000}).catch(()=>{});
+               }
+               console.log(`${locale} ${width}: layout ${pass?'PASS':'FAIL'}, images ${data.photos.length-missing.length}/${data.photos.length}`);
+             }catch(e){failed=true;runs.push({locale,width,pass:false,error:String(e),errors});}finally{await page.close();}
+           }
+           } finally {await browser.close();fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({layoutPassed:!failed,fullImageCoverage:runs.length===10&&runs.every(r=>r.missing?.length===0),runs},null,2));}
+           if(failed)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          GAL03_SOURCE
+          cat > "$RUNNER_TEMP/gal03-policy-test.cjs" <<'GAL03_SOURCE'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');const assert=require('node:assert/strict');
+          (async()=>{const browser=await chromium.launch({headless:true}); const results=[]; let failed=false;
+          try{for(const locale of ['en','de'])for(const route of ['tablets/gallery','computers/gallery','computers/flagship-reviews','computers/reviews','phones/flagship-reviews','phones/reviews','internet','internet/reviews','policies']){
+           const page=await browser.newPage({viewport:{width:1024,height:900}});
+           const url='http://127.0.0.1:4173/'+(locale==='de'?'de/':'')+route+'/';
+           try{const response=await page.goto(url,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);const notice=page.locator('[data-onocra-image-notice]');assert.equal(await notice.count(),1);const shown=notice.locator('[data-image-language]:visible');assert.equal(await shown.count(),1);assert.equal(await shown.getAttribute('lang'),locale);const text=await shown.innerText();assert.ok(text.includes(route==='policies'?(locale==='de'?'Produktabbildungen und geistiges Eigentum':'Product Imagery and Intellectual Property'):(locale==='de'?'keine offiziellen Hersteller- oder Händlerfotografien':'not official manufacturer or seller photographs')));results.push({locale,route,pass:true});}catch(e){failed=true;results.push({locale,route,pass:false,error:String(e)});}finally{await page.close();}
+          } }finally{await browser.close();fs.writeFileSync(process.env.GAL03_REPORT+'/visual-transparency-tests.json',JSON.stringify(results,null,2));}
+          for(const r of results)console.log(r.pass?'PASS':'FAIL',r.locale,r.route,r.error||'');if(failed)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          GAL03_SOURCE
+          python "$RUNNER_TEMP/gal03-patch.py"
+          python "$RUNNER_TEMP/gal03-disclosure.py"
+          node --check "$RUNNER_TEMP/gal03-audit.cjs"
+          node --check "$RUNNER_TEMP/gal03-policy-test.cjs"
+          git diff --check
+          # Include the new file in the patch without staging any actual commit.
+          git add -N src/components/OnocraVisualTransparency.astro
+          git diff -- src/components/Phones/PhonesGalleryV2.astro src/components/Tablets/TabletsGalleryV1.astro src/components/OnocraVisualTransparency.astro src/layouts/Layout.astro > "$GAL03_REPORT/integration.patch"
+          for f in src/components/Phones/PhonesGalleryV2.astro src/components/Tablets/TabletsGalleryV1.astro src/components/OnocraVisualTransparency.astro src/layouts/Layout.astro; do
+            if [[ -f "$f" ]]; then mkdir -p "$GAL03_REPORT/candidate/$(dirname "$f")"; cp "$f" "$GAL03_REPORT/candidate/$f.txt"; fi
+          done
+      - name: Install and build current website
+        shell: bash
+        run: |
+          set -euo pipefail
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm run build 2>&1 | tee "$GAL03_REPORT/build.log"
+      - name: Install independent browser harness
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gal03-browser" --no-save playwright
+          "$RUNNER_TEMP/gal03-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify all Gallery photo frames and image coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --directory dist > "$GAL03_REPORT/server.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/phones/gallery/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/phones/gallery/ >/dev/null
+          status=0
+          NODE_PATH="$RUNNER_TEMP/gal03-browser/node_modules" node "$RUNNER_TEMP/gal03-audit.cjs" 2>&1 | tee "$GAL03_REPORT/browser.log" || status=1
+          NODE_PATH="$RUNNER_TEMP/gal03-browser/node_modules" node "$RUNNER_TEMP/gal03-policy-test.cjs" 2>&1 | tee "$GAL03_REPORT/policy-test.log" || status=1
+          exit "$status"
+      - name: Upload corrected source and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GAL03-final-integration-report
+          path: ${{ runner.temp }}/gal03-report/
+          if-no-files-found: warn
 
