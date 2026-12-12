@@ -1,4 +1,5 @@
 ---
+import OnocraVisualTransparency from "@/components/OnocraVisualTransparency.astro";
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -604,6 +605,7 @@ const isActive = (id: string) => {
       <!-- PAGE CONTENT -->
       <div class="onocra-site-content" lang={isGermanFallback ? "en" : locale}>
         <slot />
+        <OnocraVisualTransparency />
       </div>
     </div>
 
