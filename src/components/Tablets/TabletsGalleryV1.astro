@@ -693,6 +693,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                       <span>{candidates.length ? "Loading model image" : "Model photograph pending"}</span>
                     </div>
                   </div>
+                  <p class="pg-replica-caption" data-onocra-replica-caption>ONOCRA illustrative replica · Not an official product photograph</p>
                   <div class="pg-card-body">
                     <div class="pg-name"><span>{d.brand}</span><span title="Release year">{d.year>0?d.year:"Not verified"}</span></div>
                     <div class="pg-model-price"><h4>{d.name}</h4><button type="button" class="pg-card-price" data-price-display title="View price evidence in specifications">{pricesFor(d,"US").find(fresh) ? money(pricesFor(d,"US").find(fresh)!.amount,pricesFor(d,"US").find(fresh)!.currency) : "Price not verified"}</button></div>
@@ -1437,6 +1438,13 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
 .pg .pg-ask-floating:hover,.pg .pg-ask-floating:focus-visible{outline:2px solid var(--teal-rise);outline-offset:1px;}
 .pg .pg-filter-evidence{padding:0 8px 8px;}
 .pg .pg-staged-note{margin:4px 0 6px;}
+
+/* ONOCRA_GAL03_VISUAL_TRANSPARENCY */
+.pg .pg-visual-notice { box-sizing:border-box; margin:9px 0 14px; padding:9px 12px; border:1px solid var(--edge); border-inline-start:3px solid var(--gold); border-radius:7px; background:var(--surface); color:var(--ink); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.pg .pg-visual-notice p { margin:3px 0 0; }
+.pg .pg-visual-notice a { color:inherit; text-decoration:underline; }
+.pg .pg-replica-caption { display:none; margin:3px 3px 0; text-align:center; color:var(--ink); font-size:10px; line-height:1.35; overflow-wrap:anywhere; }
+.pg .pg-photo:has(img[data-loaded="yes"]:not([hidden])) + .pg-replica-caption { display:block; }
 </style>
 
 <script is:inline data-astro-rerun>
@@ -1950,6 +1958,10 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   // Gallery-local EN/DE controls. Translate UI copy, not model names, seller names,
   // filenames, source quotations, or the underlying B44 data. Same ?lang= contract as Home.
   const german={
+    "ONOCRA Visual Transparency":"ONOCRA – Transparenz bei Produktabbildungen",
+    "ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.":"ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.",
+    "ONOCRA illustrative replica · Not an official product photograph":"ONOCRA Produktnachbildung · Kein offizielles Produktfoto",
+    "Read our product imagery policy":"Unsere Richtlinie zu Produktabbildungen lesen",
     "Ask ONOCRA":"ONOCRA fragen",
     "Model selection pending":"Modellauswahl ausstehend",
     "Specifications and prices pending.":"Technische Daten und Preise ausstehend.",
