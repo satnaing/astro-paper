@@ -59,7 +59,7 @@ function assessment(text){
 // V12-B: security can be verified independently of moderation. Fail closed if requested but unconfigured.
 const challengeRequired=env=>env.REVIEW_TURNSTILE_ENABLED==='true'||env.REVIEW_AUTO_APPROVE_ENABLED==='true';
 const challengeConfigured=env=>typeof env.REVIEW_TURNSTILE_SITE_KEY==='string'&&!!env.REVIEW_TURNSTILE_SITE_KEY.trim()&&typeof env.REVIEW_TURNSTILE_SECRET==='string'&&!!env.REVIEW_TURNSTILE_SECRET.trim();
-// V12-B deliberately keeps all accepted submissions pending until the V12-C review.
+// V12-C1: manual mode remains locked until live ballot and abuse tests pass.
 const automatic=env=>false;
 async function verifyChallenge(request,env,token){
  if(typeof token!=='string'||!token||token.length>2048)return false;
@@ -69,14 +69,37 @@ async function verifyChallenge(request,env,token){
  const d=await r.json();return r.ok&&d.success===true&&d.hostname===new URL(request.url).hostname&&d.action==='onocra-review';
  }catch{return false;}
 }
+// V12-C1: fixed-window abuse controls, separate from newsletter quotas.
+// HMAC with a domain-separated, daily bucket; never persist raw IP addresses.
+const feedbackWindow = 600;
+const feedbackLimit = 30;
+const feedbackDailyLimit = 150;
+async function feedbackQuota(request,env,prior){
+ const db=env.REVIEW_DB, now=Math.floor(Date.now()/1000), day=Math.floor(now/86400)*86400;
+ const ip=request.headers.get('CF-Connecting-IP');
+ if(!ip||ip.length>64||!challengeConfigured(env))return null;
+ const network=await signMail(env.REVIEW_TURNSTILE_SECRET,`onocra-feedback-rate:v1:${day}:${ip}`);
+ const reserve=async(bucket,start,limit)=>!!(await db.prepare(`INSERT INTO review_feedback_rate_v12(bucket,window_start,attempts) VALUES(?,?,1)
+   ON CONFLICT(bucket,window_start) DO UPDATE SET attempts=attempts+1 WHERE attempts<? RETURNING attempts`).bind(bucket,start,limit).first());
+ // Expired buckets are removed on subsequent valid requests; no scheduled cleanup claim.
+ await db.prepare('DELETE FROM review_feedback_rate_v12 WHERE window_start<?').bind(now-172800).run();
+ if(!await reserve('network-day:'+network,day,feedbackDailyLimit))return false;
+ if(!await reserve('network-short:'+network,Math.floor(now/feedbackWindow)*feedbackWindow,feedbackLimit))return false;
+ if(prior){
+   const browser=await signMail(env.REVIEW_TURNSTILE_SECRET,`onocra-feedback-browser:v1:${day}:${prior}`);
+   if(!await reserve('browser-short:'+browser,Math.floor(now/feedbackWindow)*feedbackWindow,12))return false;
+ }
+ return true;
+}
 async function getReadiness({env}) {
   if (!enabled(env)) return json({ready:false,version:"1.2"},503);
   try {
     await env.REVIEW_DB.prepare("SELECT id FROM review_feedback LIMIT 1").all();
     await env.REVIEW_DB.prepare("SELECT email FROM review_subscribers LIMIT 1").all();
     await env.REVIEW_DB.prepare("SELECT feedback_id FROM review_feedback_v12 LIMIT 1").all();
+    await env.REVIEW_DB.prepare("SELECT bucket FROM review_feedback_rate_v12 LIMIT 1").all();
     const required=challengeRequired(env),configured=challengeConfigured(env);
-    return json({ready:true,version:"1.2",moderationVersion:"V12-A",securityVersion:"V12-B",challengeRequired:required,challengeConfigured:configured,autoApprove:automatic(env),turnstileSiteKey:required&&configured?env.REVIEW_TURNSTILE_SITE_KEY:null,emailReady:await mailSchemaReady(env)});
+    return json({ready:true,version:"1.2",moderationVersion:"V12-A",securityVersion:"V12-C1",rateLimitReady:true,challengeRequired:required,challengeConfigured:configured,autoApprove:automatic(env),turnstileSiteKey:required&&configured?env.REVIEW_TURNSTILE_SITE_KEY:null,emailReady:await mailSchemaReady(env)});
   } catch { return json({ready:false,version:"1.2"},503); }
 }
 async function submitFeedback({request,env}) {
@@ -104,17 +127,21 @@ async function submitFeedback({request,env}) {
     const opinion=data.kind==='comment'?assessment(comment):null;
     if(data.kind==='comment'&&(!opinion||opinion.count<5))return fail('minimum-five',422);
     const auto=automatic(env);
-    if(challengeRequired(env)){
-      if(!challengeConfigured(env))return fail('challenge-unconfigured',503);
-      if(!await verifyChallenge(request,env,data.challenge))return fail('challenge-required',422);
-    }
-    const prior=userCookie(request), token=prior||crypto.randomUUID(), participant=await hash(token);
+    const prior=userCookie(request);
+    // Fail closed for contribution submissions; subscriptions are unchanged.
+    if(!challengeRequired(env)||!challengeConfigured(env))return fail('challenge-unconfigured',503);
+    const quota=await feedbackQuota(request,env,prior);
+    if(quota===null)return fail('security-unavailable',503);
+    if(!quota)return fail('rate-limited',429);
+    if(!await verifyChallenge(request,env,data.challenge))return fail('challenge-required',422);
+    const token=prior||crypto.randomUUID(), participant=await hash(token);
     const cookie=prior?undefined:COOKIE+"="+token+"; Path=/api/review-feedback; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict";
     const id=crypto.randomUUID();
     const q=(sql,...args)=>db.prepare(sql).bind(...args);
     let proof=null;
     if(data.kind==='poll'){
       if(!prior)return fail('assessment-required',422);
+      if(await q("SELECT 1 FROM review_feedback WHERE round_id=? AND participant_hash=? AND kind='poll' LIMIT 1",ROUND,participant).first())return fail('already-voted',409);
       proof=await q(`SELECT a.id,a.status FROM review_feedback a JOIN review_feedback_v12 v ON v.feedback_id=a.id
         WHERE a.round_id=? AND a.participant_hash=? AND a.kind='comment' AND a.status IN ('approved','pending')
         AND v.assessment_id IS NULL AND v.answer_count BETWEEN 5 AND 10 AND (a.choice=? OR ?='unsure')
@@ -135,7 +162,8 @@ async function submitFeedback({request,env}) {
         AND (SELECT COUNT(*) FROM review_feedback WHERE round_id=? AND participant_hash=? AND kind='comment')<3`,...vals,ROUND,participant,data.choice,ROUND,participant);
     }else{
       insert=q(`INSERT OR IGNORE INTO review_feedback(${fields}) SELECT ?,?,?,?,?,?,?,?,?,?,'v1'
-        WHERE EXISTS(SELECT 1 FROM review_feedback a JOIN review_feedback_v12 v ON v.feedback_id=a.id WHERE a.id=? AND a.round_id=? AND a.participant_hash=? AND a.kind='comment' AND a.status=? AND (a.choice=? OR ?='unsure') AND v.assessment_id IS NULL AND v.answer_count BETWEEN 5 AND 10 AND NOT EXISTS(SELECT 1 FROM review_admin_exclusions x WHERE x.feedback_id=a.id))`,...vals,proof.id,ROUND,participant,proof.status,data.choice,data.choice);
+        WHERE EXISTS(SELECT 1 FROM review_feedback a JOIN review_feedback_v12 v ON v.feedback_id=a.id WHERE a.id=? AND a.round_id=? AND a.participant_hash=? AND a.kind='comment' AND a.status=? AND (a.choice=? OR ?='unsure') AND v.assessment_id IS NULL AND v.answer_count BETWEEN 5 AND 10 AND NOT EXISTS(SELECT 1 FROM review_admin_exclusions x WHERE x.feedback_id=a.id))
+        AND NOT EXISTS(SELECT 1 FROM review_feedback f WHERE f.round_id=? AND f.participant_hash=? AND f.kind='poll')`,...vals,proof.id,ROUND,participant,proof.status,data.choice,data.choice,ROUND,participant);
     }
     const metadata=q(`INSERT INTO review_feedback_v12(feedback_id,answer_count,assessment_id,initial_decision,reason) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM review_feedback WHERE id=?)`,id,opinion?.count||0,proof?.id||null,status,reason,id);
     const result=await db.batch([insert,metadata]);
