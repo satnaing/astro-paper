@@ -7,9 +7,14 @@ jobs:
   gallery:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      GAL03_REPORT: ${{ runner.temp }}/gal03-report
     steps:
+      - name: Initialize report directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/gal03-report"
+          mkdir -p "$report"
+          printf 'GAL03_REPORT=%s\n' "$report" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -237,5 +242,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GAL03-phones-gallery-report
-          path: ${{ env.GAL03_REPORT }}/
+          path: ${{ runner.temp }}/gal03-report/
           if-no-files-found: warn
