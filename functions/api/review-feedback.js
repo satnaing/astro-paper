@@ -102,6 +102,24 @@ async function getReadiness({env}) {
     return json({ready:true,version:"1.2",moderationVersion:"V12-A",securityVersion:"V12-C1",rateLimitReady:true,challengeRequired:required,challengeConfigured:configured,autoApprove:automatic(env),turnstileSiteKey:required&&configured?env.REVIEW_TURNSTILE_SITE_KEY:null,emailReady:await mailSchemaReady(env)});
   } catch { return json({ready:false,version:"1.2"},503); }
 }
+// V12-C2D: read-only, current-browser diagnostic. No cookie creation or raw identifiers.
+async function participantCheck({request,env}) {
+  if (!enabled(env)) return fail("unavailable",503);
+  const prior=userCookie(request);
+  if(!prior)return json({ready:true,diagnosticVersion:"V12-C2D",cookiePresent:false,assessmentCount:0,legacyBallotPresent:false,qualifiedBallotPresent:false,modelAssessments:{a1:false,s1:false}});
+  try {
+    const participant=await hash(prior);
+    const r=await env.REVIEW_DB.prepare(`SELECT
+      COUNT(CASE WHEN f.kind='comment' THEN 1 END) AS assessment_count,
+      COUNT(CASE WHEN f.kind='poll' AND v.feedback_id IS NULL THEN 1 END) AS legacy_ballots,
+      COUNT(CASE WHEN f.kind='poll' AND v.assessment_id IS NOT NULL THEN 1 END) AS qualified_ballots,
+      COUNT(CASE WHEN f.kind='comment' AND f.choice='a1' AND v.feedback_id IS NOT NULL THEN 1 END) AS a1,
+      COUNT(CASE WHEN f.kind='comment' AND f.choice='s1' AND v.feedback_id IS NOT NULL THEN 1 END) AS s1
+      FROM review_feedback f LEFT JOIN review_feedback_v12 v ON v.feedback_id=f.id
+      WHERE f.round_id=? AND f.participant_hash=?`).bind(ROUND,participant).first();
+    return json({ready:true,diagnosticVersion:"V12-C2D",cookiePresent:true,assessmentCount:Number(r.assessment_count),legacyBallotPresent:Number(r.legacy_ballots)>0,qualifiedBallotPresent:Number(r.qualified_ballots)>0,modelAssessments:{a1:Number(r.a1)>0,s1:Number(r.s1)>0}});
+  } catch { return fail("storage-unavailable",503); }
+}
 async function submitFeedback({request,env}) {
   if (!enabled(env)) return fail("unavailable",503);
   // Require same-origin browser submissions. No cross-origin data collection.
@@ -184,7 +202,7 @@ export async function onRequest(context) {
   if((method==="GET"||method==="HEAD")&&url.searchParams.has("subscription"))return subscriptionAction(context);
   if(method==="POST"&&/^application\/x-www-form-urlencoded(?:;|$)/i.test(context.request.headers.get("Content-Type")||""))return subscriptionAction(context);
   switch (context.request.method.toUpperCase()) {
-    case "GET": return getReadiness(context);
+    case "GET": return url.searchParams.get("participant-check")==="1" ? participantCheck(context) : getReadiness(context);
     case "POST": return submitFeedback(context);
     case "HEAD": {
       const result = await getReadiness(context);
