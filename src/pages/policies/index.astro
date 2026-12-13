@@ -20,8 +20,8 @@ const de: Record<string, string> = {
   "Illustration of a pelican and balanced scales holding evidence and a smartphone": "Illustration eines Pelikans und einer ausgeglichenen Waage mit Belegen und einem Smartphone",
   "Illustration": "Illustration",
   "Policies & Site Information": "Richtlinien & Website-Informationen",
-  "Flagship Reviews: email subscriptions and confirmation": "Flagship Reviews: E-Mail-Abonnements und Bestätigung",
-  "Email updates are optional and intended for adults aged 18 or over. When you request updates, we collect your email address, selected language, the consent version and subscription status. These records are kept separately from review comments, opinion polls and demographic responses; submitting a comment or casting a vote does not subscribe you. You may use the review pages without requesting email updates.": "E-Mail-Updates sind freiwillig und richten sich an Erwachsene ab 18 Jahren. Wenn Sie Updates anfragen, erfassen wir Ihre E-Mail-Adresse, die gewählte Sprache, die Fassung der Einwilligung und den Abonnementstatus. Diese Daten werden getrennt von Review-Kommentaren, Meinungsumfragen und demografischen Angaben gespeichert. Ein Kommentar oder eine Abstimmung führt nicht zu einem Abonnement. Sie können die Review-Seiten nutzen, ohne E-Mail-Updates anzufragen.",
+  "ONOCRA: email subscriptions and confirmation": "ONOCRA: E-Mail-Abonnements und Bestätigung",
+  "Email updates are optional and intended for adults aged 18 or over. When you request updates, we collect your email address, selected language, the consent version and subscription status. These records are kept separately from review comments, opinion polls and demographic responses; submitting a comment or casting a vote does not subscribe you. You may use the website without requesting email updates.": "E-Mail-Updates sind freiwillig und richten sich an Erwachsene ab 18 Jahren. Wenn Sie Updates anfragen, erfassen wir Ihre E-Mail-Adresse, die gewählte Sprache, die Fassung der Einwilligung und den Abonnementstatus. Diese Daten werden getrennt von Review-Kommentaren, Meinungsumfragen und demografischen Angaben gespeichert. Ein Kommentar oder eine Abstimmung führt nicht zu einem Abonnement. Sie können die Website nutzen, ohne E-Mail-Updates anzufragen.",
   "When confirmation email delivery is enabled, a new request may trigger one confirmation email. The confirmation link is valid for 24 hours. Opening the link alone does not confirm the subscription: you must actively confirm on the page. Until you confirm, your request remains pending and you will not receive regular updates. Existing pending requests are not automatically mailed in bulk. The current service supports confirmation and cancellation only; newsletter campaigns are not yet operated.": "Wenn der Versand von Bestätigungs-E-Mails aktiviert ist, kann eine neue Anfrage eine Bestätigungs-E-Mail auslösen. Der Bestätigungslink ist 24 Stunden gültig. Das bloße Öffnen des Links bestätigt das Abonnement nicht: Sie müssen es auf der Seite aktiv bestätigen. Bis zur Bestätigung bleibt Ihre Anfrage offen und Sie erhalten keine regelmäßigen Updates. Bereits offene Anfragen werden nicht automatisch per Massenversand angeschrieben. Der derzeitige Dienst unterstützt nur Bestätigung und Abmeldung; Newsletter-Kampagnen werden noch nicht betrieben.",
   "We record the request and delivery-attempt times, provider acceptance status and, where applicable, confirmation and cancellation times. A hashed confirmation token and a signed cancellation link help protect the process. To limit abusive or repeated requests, we use request-frequency counters, including a pseudonymous identifier derived from the network address using a keyed cryptographic function. The subscription rate-limit records do not store the raw IP address; hosting or security providers may nevertheless process it as described above.": "Wir erfassen die Zeitpunkte der Anfrage und der Versandversuche, den Annahmestatus des Versanddienstes sowie gegebenenfalls die Zeitpunkte der Bestätigung und Abmeldung. Ein gehashter Bestätigungscode und ein signierter Abmeldelink schützen den Vorgang. Zur Begrenzung missbräuchlicher oder wiederholter Anfragen verwenden wir Häufigkeitszähler, einschließlich einer mit einer schlüsselbasierten kryptografischen Funktion aus der Netzwerkadresse abgeleiteten pseudonymen Kennung. Die Einträge zur Anfragelimitierung des Abonnementdienstes enthalten keine IP-Adresse im Klartext; Hosting- oder Sicherheitsanbieter können sie jedoch wie oben beschrieben verarbeiten.",
   "Purpose and legal basis": "Zweck und Rechtsgrundlage",
@@ -247,7 +247,8 @@ const siteGroups = [
         <p class="op-small">{tr("Care · Authenticity · Perseverance")}</p>
       </div>
       <figure class="op-hero-art">
-        <img src="/policies/pelican-policy.png" alt={tr("ONOCRA pelican policy")} width="821" height="708" loading="eager" decoding="async" />
+        <img class="oc-policy-day" src="/policies/hero-image-lighttheme.png" alt={tr("ONOCRA pelican policy")} width="821" height="708" loading="eager" decoding="async" />
+          <img class="oc-policy-night" src="/policies/hero-image-darktheme.png" alt={tr("ONOCRA pelican policy")} width="821" height="708" loading="eager" decoding="async" />
       </figure>
     </section>
     <div class="op-overview-heading"><h2>{tr("Explore our policies")}</h2><p>{tr("Choose a section to read our commitments and disclosures.")}</p></div>
@@ -270,7 +271,8 @@ const siteGroups = [
         </article>
         </div>
         <figure class="op-feature-art">
-          <img src="/policies/privacy-care.webp" alt={tr("Illustration of a pelican sheltering its chicks beside a smartphone with a privacy shield")} width="1200" height="900" loading="lazy" decoding="async" />
+          <img class="oc-policy-day" src="/policies/care-in-everyinteraction-light.png" alt={tr("Illustration of a pelican sheltering its chicks beside a smartphone with a privacy shield")} width="1200" height="900" loading="lazy" decoding="async" />
+          <img class="oc-policy-night" src="/policies/care-in-everyinteraction-dark.png" alt={tr("Illustration of a pelican sheltering its chicks beside a smartphone with a privacy shield")} width="1200" height="900" loading="lazy" decoding="async" />
           <figcaption><span>{tr("Illustration")}</span><strong>{tr("Care in every interaction")}</strong></figcaption>
         </figure>
       </div>
@@ -284,8 +286,8 @@ const siteGroups = [
       <p>{tr("If you contact us by email or WhatsApp, you choose the information to send. It may include contact details, your enquiry and any attachments. We use this information to respond, investigate feedback and administer the relationship. Email and messaging providers process information under their own applicable terms and notices. Do not send passwords, payment credentials, identity documents or unnecessary sensitive information through general enquiries.")}</p>
         </article>
         <article class="op-clause op-clause-wide">
-          <h3>{tr("Flagship Reviews: email subscriptions and confirmation")}</h3>
-      <p>{tr("Email updates are optional and intended for adults aged 18 or over. When you request updates, we collect your email address, selected language, the consent version and subscription status. These records are kept separately from review comments, opinion polls and demographic responses; submitting a comment or casting a vote does not subscribe you. You may use the review pages without requesting email updates.")}</p>
+          <h3>{tr("ONOCRA: email subscriptions and confirmation")}</h3>
+      <p>{tr("Email updates are optional and intended for adults aged 18 or over. When you request updates, we collect your email address, selected language, the consent version and subscription status. These records are kept separately from review comments, opinion polls and demographic responses; submitting a comment or casting a vote does not subscribe you. You may use the website without requesting email updates.")}</p>
       <p>{tr("When confirmation email delivery is enabled, a new request may trigger one confirmation email. The confirmation link is valid for 24 hours. Opening the link alone does not confirm the subscription: you must actively confirm on the page. Until you confirm, your request remains pending and you will not receive regular updates. Existing pending requests are not automatically mailed in bulk. The current service supports confirmation and cancellation only; newsletter campaigns are not yet operated.")}</p>
       <p>{tr("We record the request and delivery-attempt times, provider acceptance status and, where applicable, confirmation and cancellation times. A hashed confirmation token and a signed cancellation link help protect the process. To limit abusive or repeated requests, we use request-frequency counters, including a pseudonymous identifier derived from the network address using a keyed cryptographic function. The subscription rate-limit records do not store the raw IP address; hosting or security providers may nevertheless process it as described above.")}</p>
         </article>
@@ -358,7 +360,8 @@ const siteGroups = [
         </article>
         </div>
         <figure class="op-feature-art">
-          <img src="/policies/responsible-use.webp" alt={tr("Illustration of a pelican, laptop, smartphone and compass representing safe technology guidance")} width="1200" height="900" loading="lazy" decoding="async" />
+          <img class="oc-policy-day" src="/policies/guidance-withresponsibility-light.png" alt={tr("Illustration of a pelican, laptop, smartphone and compass representing safe technology guidance")} width="1200" height="900" loading="lazy" decoding="async" />
+          <img class="oc-policy-night" src="/policies/guidance-withresponsibility-dark.png" alt={tr("Illustration of a pelican, laptop, smartphone and compass representing safe technology guidance")} width="1200" height="900" loading="lazy" decoding="async" />
           <figcaption><span>{tr("Illustration")}</span><strong>{tr("Guidance with responsibility")}</strong></figcaption>
         </figure>
       </div>
@@ -399,7 +402,8 @@ const siteGroups = [
         </article>
         </div>
         <figure class="op-feature-art">
-          <img src="/policies/editorial-independence.webp" alt={tr("Illustration of a pelican and balanced scales holding evidence and a smartphone")} width="1200" height="900" loading="lazy" decoding="async" />
+          <img class="oc-policy-day" src="/policies/evidence-beforeinfluence-light.png" alt={tr("Illustration of a pelican and balanced scales holding evidence and a smartphone")} width="1200" height="900" loading="lazy" decoding="async" />
+          <img class="oc-policy-night" src="/policies/evidence-beforeinfluence-dark.png" alt={tr("Illustration of a pelican and balanced scales holding evidence and a smartphone")} width="1200" height="900" loading="lazy" decoding="async" />
           <figcaption><span>{tr("Illustration")}</span><strong>{tr("Evidence before influence")}</strong></figcaption>
         </figure>
       </div>
@@ -676,4 +680,12 @@ html:has(#main-content.op-gallery-style):has(.hb-menu-button[aria-expanded="true
 }
 @media(prefers-reduced-motion:reduce){#main-content.op-gallery-style *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+</style>
+
+<style is:global>
+/* V13-E4 — restore existing, case-exact theme artwork. */
+html:root body #main-content .op-policy img.oc-policy-day,html:root body #main-content .op-hero-art img.oc-policy-day{display:block!important;}
+html:root body #main-content :is(.op-policy,.op-hero-art) img.oc-policy-night{display:none!important;}
+html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #main-content :is(.op-policy,.op-hero-art) img.oc-policy-day{display:none!important;}
+html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #main-content :is(.op-policy,.op-hero-art) img.oc-policy-night{display:block!important;}
 </style>
