@@ -1,10 +1,12 @@
 ---
-// V13-E3 — one shared language preference, footer destinations and assistance rail.
+// V13-E4 — central language, assistance and site engagement.
+import SiteEngagement from "@/components/SiteEngagement.astro";
 interface Props { locale: "en" | "de" }
 const { locale } = Astro.props;
 const de = locale === "de";
 const t = (en: string, german: string) => de ? german : en;
 ---
+<SiteEngagement locale={locale} />
 <nav id="oc-site-rail" aria-label={t("Language and help", "Sprache und Hilfe")} hidden>
   <a href="/?lang=en" data-oc-language="en" lang="en" title="English" aria-label="Switch to English">EN</a>
   <a href="/?lang=de" data-oc-language="de" lang="de" title="Deutsch" aria-label="Zu Deutsch wechseln">DE</a>
@@ -61,6 +63,16 @@ html:root:has([data-digital-parenting],[data-review-studio]) body .onocra-site-c
 html body footer :is(.footer-socials,.footer-socials a){pointer-events:auto!important;}
 html body footer :is(.footer-botanical, .footer-botanical *){pointer-events:none!important;}
 
+/* V13-E4: the original gallery and Wi-Fi controls must not remain behind the shared rail. */
+html:root[data-oc-rail-ready]:has(.pg) body .pg :is(.pg-home-language,.pg-language,.pg-support-rail),
+html:root[data-oc-rail-ready] body :is(.pg-home-language,.pg-support-rail),
+html:root[data-oc-rail-ready]:has(#main-content.iw1-hub.phones-hub.internet-hub) body #iw22-floating,
+html:root[data-oc-rail-ready]:has(#main-content.iw1-hub.phones-hub.internet-hub) body #main-content.iw1-hub.phones-hub.internet-hub .iw1-floating {
+ display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;box-shadow:none!important;filter:none!important;
+}
+html:root:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-site-rail,
+html:root:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-site-rail :is(a,button,img,svg,span){box-shadow:none!important;filter:none!important;text-shadow:none!important;}
+
 </style>
 <script is:inline data-astro-rerun>
 (() => {
@@ -74,7 +86,7 @@ html body footer :is(.footer-botanical, .footer-botanical *){pointer-events:none
  const pathKey=p=>plain(p).replace(/\/+$/,'')||'/';
  const routeRoots=['/phones','/internet','/computers','/safety','/guides','/digital-parenting','/contact','/policies','/philosophy','/search','/about','/privacy','/terms','/archives','/tags','/posts'];
  const known=p=>pathKey(p)==='/'||routeRoots.some(x=>pathKey(p)===x||pathKey(p).startsWith(x+'/'));
- const queryDriven=p=>['/','/computers','/safety'].includes(pathKey(p));
+ const queryDriven=p=>['/','/computers','/safety','/phones/gallery','/tablets/gallery'].includes(pathKey(p));
  const languageOf=u=>{const q=u.searchParams.get('lang');if(queryDriven(u.pathname)&&languages.includes(q))return q;return /^\/de(?:\/|$)/.test(u.pathname)?'de':'en';};
  const initial=new URL(location.href);const explicit=initial.searchParams.get('lang');let active=queryDriven(initial.pathname)&&languages.includes(explicit)?explicit:(read()||languageOf(initial));if(queryDriven(initial.pathname)&&languages.includes(explicit))save(active);
  const localized=(u,lang)=>{const next=new URL(u.href);const p=plain(next.pathname);if(pathKey(p)==='/'){next.pathname='/';next.searchParams.set('lang',lang);}else{next.pathname=(lang==='de'?'/de':'')+p;if(queryDriven(p)||next.searchParams.has('lang'))next.searchParams.set('lang',lang);}return next;};
@@ -108,7 +120,7 @@ html body footer :is(.footer-botanical, .footer-botanical *){pointer-events:none
    const u=eligible(a);if(u){const next=localized(u,active);if(next.href!==u.href||pathKey(u.pathname)==='/digital-parenting'){set(a,'href',relative(next));set(a,'data-astro-reload','');if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&(!a.target||a.target==='_self')){event.preventDefault();event.stopImmediatePropagation();location.assign(relative(next));}}}
  },{capture:true,signal});
  const fallback=document.getElementById('oc-ask-fallback');
- const askSelectors=['[data-h44-open="h44-assistant"]','[data-ph12-open="ph12-ask"]','[data-iw-open="iw1-ask"]','[data-computer-ask-open]'];
+ const askSelectors=['[data-h44-open="h44-assistant"]','[data-ph12-open="ph12-ask"]','[data-iw-open="iw1-ask"]','[data-computer-ask-open]','[data-gallery-ask-open]'];
  rail.querySelector('[data-oc-ask]').addEventListener('click',()=>{const existing=askSelectors.map(s=>document.querySelector(s)).find(Boolean);if(existing){existing.click();const open=Array.from(document.querySelectorAll('dialog[open]')).some(d=>d!==fallback);if(open)return;}if(!fallback||typeof fallback.showModal!=='function'){location.assign(relative(localized(new URL('/search/',location.href),active)));return;}fallback.querySelector('#oc-ask-title').textContent=tr('Ask ONOCRA','ONOCRA fragen');fallback.querySelector('[data-oc-ask-description]').textContent=tr('Search ONOCRA for practical technology guidance.','Suchen Sie bei ONOCRA nach praktischen Technikratgebern.');fallback.querySelector('[data-oc-ask-prompt]').textContent=tr('What would you like help with?','Wobei benötigen Sie Hilfe?');fallback.querySelector('[data-oc-search-label]').textContent=tr('Search guides','Ratgeber suchen');fallback.querySelector('[data-oc-ask-close]').setAttribute('aria-label',tr('Close','Schließen'));fallback.querySelector('form').action=relative(localized(new URL('/search/',location.href),active));for(const [selector,path,en,de] of [['[data-oc-guides]','/guides/','Diagnostics & Guides','Diagnose & Ratgeber'],['[data-oc-contact]','/contact/','Contact ONOCRA','ONOCRA kontaktieren']]){const a=fallback.querySelector(selector);a.href=relative(localized(new URL(path,location.href),active));a.textContent=tr(en,de);}if(!fallback.open)fallback.showModal();});
  fallback?.querySelector('[data-oc-ask-close]')?.addEventListener('click',()=>fallback.close());
  const fixedFooter=document.querySelector('[data-digital-parenting]')?document.querySelector('.dp-footer-shell'):document.querySelector('[data-review-studio]')?document.querySelector('.onocra-site-content > footer.phones-footer'):null;
