@@ -1,4 +1,5 @@
 ---
+// V5.4: year-scoped filter options, separate capacity/playback and result navigation.
 // NEW: src/components/Phones/PhonesGalleryV2.astro
 // V5.0 — 50:50 bilingual Caring Guide pop-up; retains V4.9 gallery functionality.
 // Retains the single gallery-specific header, sidebar and vertical EN/DE rail.
@@ -21,8 +22,7 @@ import {
 import { existsSync, readdirSync } from "node:fs";
 import { resolve, sep } from "node:path";
 
-// The existing film-brand list is unchanged; gallery shelves use all six focus brands.
-const brands = ["Apple", "Samsung"] as const;
+// V5.2: the Motion selector uses the same six focus brands as the gallery.
 // ONOCRA_PHONE_B48_ACTIVE
 const focusBrands = ["Apple","Samsung","Google","Motorola","Nothing","Xiaomi"] as const;
 const brandLogo = (brand:string) => brand==="Nothing"?"/nothing-logo.png":"/"+brand.toLowerCase()+".onocra-optimized.webp";
@@ -362,7 +362,7 @@ const hasAffiliate=Array.isArray(settings.partners)&&catalogue.some(d=>markets.s
 const sellerDisclosure=hasAffiliate?
   "Some approved seller links may earn ONOCRA a commission. Any such link is expressly labelled before you follow it. Other links are provided without commission, for your convenience.":
   "At present, ONOCRA has no commission or affiliate arrangements with the selected selling platforms. We provide these links for the convenience of our valued visitors. If any commercial or commission arrangement materialises in the future, we will transparently disclose it before you follow the relevant links.";
-const brandMovies=brands.map(b=>({brand:b,path:"/phones/onocra-"+b.toLowerCase()+"-motion.mp4",poster:"/phones/onocra-"+b.toLowerCase()+"-motion-poster.webp"}))
+const brandMovies=focusBrands.map(b=>({brand:b,path:"/phones/onocra-"+b.toLowerCase()+"-motion.mp4",poster:"/phones/onocra-"+b.toLowerCase()+"-motion-poster.webp"}))
   .map(m=>({...m,available:exists(m.path),poster:exists(m.poster)?m.poster:undefined}));
 const motionInitial=brandMovies.find(m=>m.available)??brandMovies[0];
 const shelves = focusBrands.map(brand => ({brand, tracks: [
@@ -467,9 +467,9 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     </nav>
     <!-- V5.1: gallery support shortcuts, below the existing language rail. -->
     <nav class="pg-support-rail" aria-label="ONOCRA support">
-      <a class="pg-support-link pg-support-ask" href="/phones/#ask-heading" data-pg-href-en="/phones/#ask-heading" data-pg-href-de="/de/phones/#ask-heading" data-astro-reload aria-label="Ask ONOCRA" title="Ask ONOCRA">
+      <button type="button" class="pg-support-link pg-support-ask" data-gallery-ask-open aria-haspopup="dialog" aria-controls="pg-gallery-ask" aria-label="Ask ONOCRA" title="Ask ONOCRA">
         <img src="/contact/contact-welcome.webp" alt="" width="30" height="30" loading="lazy" decoding="async" />
-      </a>
+      </button>
       <a class="pg-support-link pg-support-whatsapp" href="https://wa.me/923192844710?text=Hello%20ONOCRA%2C%20I%20have%20a%20general%20enquiry." data-pg-href-en="https://wa.me/923192844710?text=Hello%20ONOCRA%2C%20I%20have%20a%20general%20enquiry." data-pg-href-de="https://wa.me/923192844710?text=Hallo%20ONOCRA%2C%20ich%20habe%20eine%20allgemeine%20Anfrage." target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp for general enquiries" title="Chat on WhatsApp">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.4l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z"/><path d="M9 7.5c.3-.4.7-.3.9.1l1 2c.2.4-.1.7-.6 1.1.7 1.4 1.9 2.6 3.3 3.3.4-.5.7-.8 1.1-.6l2 1c.4.2.5.6.1.9-.5.8-1.4 1-2.2.8-3.5-1-6.2-3.7-7.2-7.2-.2-.8 0-1.7.8-2.2Z"/></svg>
       </a>
@@ -539,12 +539,24 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                 <label><span>⌖ Region</span><select data-region>{markets.map(m=><option value={m.id}>{m.label} ({m.currency})</option>)}</select></label>
                 <label><span>▤ Condition</span><select data-track-filter><option value="">All conditions</option><option value="new">New Mobiles</option><option value="refurbished">Refurbished</option></select></label>
                 <label><span>◇ Price range</span><select data-filter="price"><option value="">Any price (unfiltered)</option></select></label>
-                <label><span>▦ Release year</span><select data-filter="year"><option value="">Any year</option></select></label>
+                <div class="pg-year-filter pg-filter-note">
+                  <span>▦ Release year</span>
+                  <details data-year-menu>
+                    <summary aria-label="Select release years"><span data-year-any>Any year</span><span data-year-selected data-no-translate hidden></span><span aria-hidden="true">▾</span></summary>
+                    <div class="pg-year-options" role="group" aria-label="Release years">
+                      {[2026,2025,2024,2023,2022].map(y=><label class="pg-year-option"><input type="checkbox" data-year-choice value={String(y)} /><span data-no-translate>{y}</span><small data-year-count={String(y)} data-no-translate></small></label>)}
+                      {catalogue.some(d=>d.year<2022)&&<label class="pg-year-option"><input type="checkbox" data-year-choice value="earlier" /><span>Before 2022</span><small data-year-count="earlier" data-no-translate></small></label>}
+                      <button class="pg-year-clear" type="button" data-year-clear>Clear years</button>
+                      <small>Counts reflect the selected brand and condition.</small>
+                    </div>
+                  </details>
+                </div>
                 <label><span>▧ RAM (minimum)</span><select data-filter="ram"><option value="">Any RAM</option></select></label>
                 <label><span>▤ ROM (minimum)</span><select data-filter="storage"><option value="">Any ROM</option></select></label>
                 <label><span>▯ Screen (minimum)</span><select data-filter="screen"><option value="">Any size</option></select></label>
                 <label><span>◎ Camera (minimum)</span><select data-filter="camera"><option value="">Any camera</option></select></label>
-                <label><span>▱ Battery (minimum)</span><select data-filter="battery"><option value="">Any battery</option></select></label>
+                <label><span>▱ Battery capacity (minimum)</span><select data-filter="battery"><option value="">Any capacity</option></select></label>
+                <label><span>▱ Video playback (minimum)</span><select data-filter="endurance"><option value="">Any playback time</option></select></label>
                 <label><span>⌁ 5G support</span><select data-filter="network"><option value="">Any / not specified</option><option value="yes">5G documented</option><option value="no">No 5G documented</option><option value="unknown">Not recorded</option></select></label>
               </div>
               <div class="pg-filter-actions"><input data-search type="search" aria-label="Search model" placeholder="Search model (e.g. iPhone 17, Galaxy S25…)" /><button type="button" class="pg-action pg-comparison" data-apply-filters>Show matching phones ›</button><button type="button" class="pg-clear" data-reset-filters>↻ Reset</button></div>
@@ -706,6 +718,26 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     <dialog class="pg-dialog pg-media-dialog" data-media-dialog aria-labelledby="pg-media-title">
       <header class="pg-dialog-head"><h2 id="pg-media-title" data-media-title>Model photograph</h2><button class="pg-close" type="button" data-close-dialog aria-label="Close media">×</button></header>
       <div data-media-content></div>
+    </dialog>
+    <!-- V5.2: gallery-specific assistance; no external AI service or fabricated answers. -->
+    <dialog class="pg-dialog pg-gallery-ask-dialog" id="pg-gallery-ask" data-gallery-ask-dialog aria-labelledby="pg-gallery-ask-title">
+      <header class="pg-dialog-head"><div><p class="pg-kicker">GALLERY ASSISTANCE</p><h2 id="pg-gallery-ask-title">Ask ONOCRA</h2></div><button class="pg-close" type="button" data-close-dialog aria-label="Close gallery assistance" autofocus>×</button></header>
+      <div class="pg-gallery-ask-intro"><h3>How can we help you with the Phones Gallery?</h3><p>Choose a topic for practical guidance, or search ONOCRA for more information.</p></div>
+      <form class="pg-gallery-ask-form" data-gallery-ask-form action="/search/" method="get" target="_blank" rel="noopener" role="search">
+        <label for="pg-gallery-question">Ask a question about the gallery</label>
+        <input id="pg-gallery-question" name="q" type="search" required maxlength="300" placeholder="For example: Which phone has a clear display?" />
+        <button type="submit">Search ONOCRA in a new tab</button>
+        <p>This searches existing ONOCRA content. It is not a live AI chat.</p>
+      </form>
+      <div class="pg-gallery-ask-topics">
+        <details><summary>Find the right phone</summary><p>Start with your market, budget and preferred condition. Choose a brand only if it matters to you. Clear the filters to broaden the selection.</p><a href="#gallery-models" data-close-dialog>Go to gallery filters</a></details>
+        <details><summary>Understand specifications and 5G</summary><p>Open the specifications for a model to see its recorded features and source links. Not verified means a qualifying source is missing from our catalogue; it does not mean that the phone lacks that feature.</p></details>
+        <details><summary>New or refurbished?</summary><p>Compare total cost, battery condition, software support, warranty and return terms. Check the exact model and configuration before buying.</p></details>
+        <details><summary>Prices and sellers</summary><p>Select the correct market and storage option. A dated price is a reference, not a guarantee of stock or checkout cost. ONOCRA is not the seller.</p></details>
+        <details><summary>Guidance for every generation</summary><p>Consider accessibility, age-appropriate safeguards and the real needs of your household. Open our Caring Guide for practical advice.</p><a href="#caring-guide" data-close-dialog>Go to Caring Guide</a></details>
+        <details><summary>Compare phones independently</summary><p>Use the comparison engine to explore differences relevant to your priorities. Specifications alone are not a performance score.</p><a href={comparisonLink} data-onocra-comparison-entry target="_blank" rel="noopener noreferrer">Open comparison and reviews</a></details>
+      </div>
+      <footer class="pg-gallery-ask-footer"><a href="/contact/" data-pg-href-en="/contact/" data-pg-href-de="/de/contact/" target="_blank" rel="noopener noreferrer">Contact ONOCRA</a></footer>
     </dialog>
     <ComparisonIntro />
   </main>
@@ -1454,6 +1486,40 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   .pg .pg-support-rail { right: 4px; top: calc(var(--pg-header-height) + 93px); }
 }
 /* END ONOCRA V5.1 */
+/* ONOCRA V5.2: gallery assistance */
+.pg .pg-gallery-ask-dialog { width:min(690px,calc(100% - 26px)); max-height:88dvh; padding:18px; border-color:var(--gold); }
+.pg .pg-gallery-ask-dialog:not([open]) { display:none; }
+:global(html:has(.pg-gallery-ask-dialog[open])) { overflow:hidden; }
+.pg .pg-gallery-ask-dialog .pg-dialog-head { position:sticky; top:0; background:var(--surface); z-index:1; }
+.pg .pg-gallery-ask-intro h3 { font:700 18px/1.35 Georgia,serif; margin:0 0 5px; }
+.pg .pg-gallery-ask-intro p,.pg .pg-gallery-ask-form p,.pg .pg-gallery-ask-topics p { font-size:13px; line-height:1.6; margin:5px 0; }
+.pg .pg-gallery-ask-form { display:grid; gap:8px; padding:12px; margin:12px 0; border:1px solid var(--edge); border-radius:9px; background:var(--panel); }
+.pg .pg-gallery-ask-form label { font-weight:750; font-size:13px; }
+.pg .pg-gallery-ask-form input { width:100%; min-width:0; min-height:42px; border:1px solid var(--edge); background:var(--surface); color:var(--ink); border-radius:6px; padding:8px; font-size:14px; }
+.pg .pg-gallery-ask-form button { min-height:42px; border:1px solid var(--gold); border-radius:7px; background:#174635; color:#fffdf5; font-weight:750; padding:8px; }
+.pg .pg-gallery-ask-topics { display:grid; gap:7px; }
+.pg .pg-gallery-ask-topics details { border:1px solid var(--edge); border-radius:7px; padding:10px; background:var(--surface); }
+.pg .pg-gallery-ask-topics summary { cursor:pointer; font-weight:750; color:var(--teal); font-size:14px; }
+.pg .pg-gallery-ask-topics a,.pg .pg-gallery-ask-footer a { display:inline-block; color:var(--teal); text-decoration:underline; text-underline-offset:3px; padding:7px 0; font-size:13px; }
+.pg .pg-gallery-ask-footer { margin-top:10px; border-top:1px solid var(--edge); }
+.pg .pg-support-ask { cursor:pointer; }
+.pg .pg-gallery-ask-dialog :is(a,button,input,summary):focus-visible,.pg .pg-support-ask:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+@media(max-width:650px) { .pg .pg-gallery-ask-dialog { width:calc(100% - 16px); padding:12px; max-height:90dvh; } }
+/* END ONOCRA V5.2 */
+
+/* ONOCRA V5.3: independent, multi-select release years */
+.pg .pg-year-filter{justify-content:flex-start;align-self:stretch}
+.pg .pg-year-filter details{min-width:0;width:100%;}
+.pg .pg-year-filter summary{display:flex;align-items:center;justify-content:space-between;gap:4px;cursor:pointer;min-height:27px;padding:4px 6px;border:1px solid var(--edge);border-radius:6px;background:var(--surface);color:var(--ink);font-size:11px;line-height:1.25;list-style:none;box-sizing:border-box;}
+.pg .pg-year-filter summary::-webkit-details-marker{display:none}
+.pg .pg-year-filter [data-year-selected]{overflow-wrap:anywhere;min-width:0}
+.pg .pg-year-options{display:grid;gap:3px;padding-top:5px;}
+.pg .pg-year-options .pg-year-option{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:5px;padding:4px 5px;border:1px solid var(--edge);box-shadow:none;background:var(--surface);cursor:pointer;}
+.pg .pg-year-option input{appearance:auto;accent-color:#347b59;width:15px;height:15px;margin:0;}
+.pg .pg-year-option small{font-variant-numeric:tabular-nums;color:var(--muted);}
+.pg .pg-year-clear{font-size:11px;padding:5px;border:1px solid var(--edge);border-radius:5px;background:var(--surface);color:var(--ink);cursor:pointer;}
+.pg .pg-year-filter :focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
 </style>
 
 <script is:inline data-astro-rerun>
@@ -1462,6 +1528,21 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   if(!root || root.dataset.ready==="yes") return;
   root.dataset.ready="yes";
   const $=s=>root.querySelector(s), all=(s,r=root)=>Array.from(r.querySelectorAll(s));
+  const galleryAsk=$("[data-gallery-ask-dialog]"),galleryAskTrigger=$("[data-gallery-ask-open]"),galleryAskForm=$("[data-gallery-ask-form]");
+  if(galleryAsk&&galleryAskTrigger){
+    galleryAskTrigger.addEventListener("click",()=>{
+      if(!galleryAsk.open){
+        $("[data-motion-video]")?.pause();
+        galleryAsk.showModal();
+      }
+    });
+    galleryAsk.addEventListener("click",event=>{
+      if(event.target!==galleryAsk)return;
+      const rect=galleryAsk.getBoundingClientRect();
+      if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)galleryAsk.close();
+    });
+    galleryAsk.addEventListener("close",()=>galleryAskTrigger.focus({preventScroll:true}));
+  }
   const siteSearch=$("[data-pg-site-search]"), siteSearchForm=$("[data-pg-search-form]");
   if(siteSearch&&siteSearchForm){
     const searchInput=siteSearchForm.querySelector("input[name=q]");
@@ -1482,9 +1563,22 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   const initialBrand=brand.value;
   brand.replaceChildren(new Option("All brands",""),...allowedBrands.map(b=>new Option(b,b)));
   brand.value=allowedBrands.includes(initialBrand)?initialBrand:"";
-  const filterKeys=["price","year","ram","storage","screen","camera","battery","network"];
+  const filterKeys=["price","ram","storage","screen","camera","battery","endurance","network"];
   const fields=Object.fromEntries(filterKeys.map(key=>[key,$('select[data-filter="'+key+'"]')]));
-  const filterNames={price:"Any price (unfiltered)",year:"Any year",ram:"Any RAM",storage:"Any ROM",screen:"Any size",camera:"Any camera",battery:"Any battery"};
+  const filterNames={price:"Any price (unfiltered)",ram:"Any RAM",storage:"Any ROM",screen:"Any size",camera:"Any camera",battery:"Any capacity",endurance:"Any playback time"};
+  const yearChoices=all("[data-year-choice]");
+  const selectedYears=()=>yearChoices.filter(c=>c.checked).map(c=>c.value);
+  const yearMatches=(card,choices=selectedYears())=>!choices.length||choices.some(y=>y==="earlier"?Number(card.dataset.year)<2022:Number(card.dataset.year)===Number(y));
+  function syncYears(){
+    const chosen=selectedYears();
+    const any=$("[data-year-any]"),selected=$("[data-year-selected]");
+    any.hidden=chosen.length>0;selected.hidden=!chosen.length;
+    selected.textContent=chosen.map(y=>y==="earlier"?"<2022":y).join(", ");
+  }
+  function updateYearCounts(scoped){
+    for(const choice of yearChoices){const count=scoped.filter(card=>yearMatches(card,[choice.value])).length;const el=$('[data-year-count="'+choice.value+'"]');if(el)el.textContent=String(count);}
+    syncYears();
+  }
   const specCache=new WeakMap(),buyCache=new WeakMap();
   const jsonData=(card,key,cache)=>{if(!cache.has(card)){let parsed={};try{parsed=JSON.parse(card.dataset[key]||"{}")}catch{}cache.set(card,parsed);}return cache.get(card);};
   const cardSpecs=card=>jsonData(card,"specData",specCache)[region.value]||[];
@@ -1501,6 +1595,12 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     if(key==="screen")return numbers(getSpec(card,"Display"),/(\d+(?:\.\d+)?)\s*(?:[- ]?inch(?:es)?|["″])/gi,15);
     if(key==="camera")return numbers(getSpec(card,"Cameras"),/(\d+(?:\.\d+)?)\s*MP\b/gi,500);
     if(key==="battery")return numbers(getSpec(card,"Battery"),/(\d[\d, ]+)\s*mAh\b/gi,20000);
+    // Compare only explicitly described video playback; do not mix streamed,
+    // typical-use, talk-time or independent endurance measurements.
+    if(key==="endurance"){
+      const value=getSpec(card,"Battery");
+      return [...value.matchAll(/\bvideo\s+playback(?!\s*\(streamed\))\s*(?:estimate|time)?\s*[:–—-]?\s*(?:up\s+to\s+)?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?\.?|h)\b/gi)].map(m=>Number(m[1])).filter(n=>n>0&&n<=200);
+    }
     return [];
   }
   function networkStatus(card){
@@ -1513,22 +1613,34 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   function eligiblePriceRows(card){return priceRows(card).filter(r=>correctTrack(card)&&fresh(r)&&r.dataset.referenceKind!=="overseas-converted"&&Number.isFinite(Number(r.dataset.amount)));}
   const marketCurrency={US:"USD",UK:"GBP",DE:"EUR"};
   const formatMoney=(n,c)=>new Intl.NumberFormat("en",{style:"currency",currency:c,maximumFractionDigits:0}).format(n);
-  const unitLabel=(key,n)=>key==="price"?"Up to "+formatMoney(n,marketCurrency[region.value]):key==="screen"?n+'"':key==="camera"?n+" MP":key==="battery"?n.toLocaleString("en-US")+" mAh":key==="ram"?n+" GB":key==="storage"?(n>=1024&&n%1024===0?n/1024+" TB":n+" GB"):String(n);
+  const unitLabel=(key,n)=>key==="price"?"Up to "+formatMoney(n,marketCurrency[region.value]):key==="screen"?n+'"':key==="camera"?n+" MP":key==="battery"?n.toLocaleString("en-US")+" mAh":key==="endurance"?n+" h":key==="ram"?n+" GB":key==="storage"?(n>=1024&&n%1024===0?n/1024+" TB":n+" GB"):String(n);
+  // V5.4 — evidence-aware minimum filters, scoped to selected years.
+  const thresholds={ram:[2,3,4,6,8,12,16,24],camera:[12,16,24,32,48,50,64,108,200],battery:[2000,3000,3500,4000,4500,5000,5500,6000,6500,7000],endurance:[10,15,20,25,30,35,40,45,50]};
+  const unknownEnabled=new Set(["ram","camera","battery","endurance"]);
   function updateFilterOptions(){
-    const scoped=cards.filter(c=>(!brand.value||c.dataset.brand===brand.value)&&(!track.value||c.dataset.track===track.value));
+    const base=cards.filter(c=>(!brand.value||c.dataset.brand===brand.value)&&(!track.value||c.dataset.track===track.value));
+    updateYearCounts(base);
+    const scoped=base.filter(c=>yearMatches(c));
     for(const key of Object.keys(filterNames)){
       const select=fields[key],prior=select.value;
       let values=key==="price"?scoped.flatMap(c=>eligiblePriceRows(c).map(r=>Number(r.dataset.amount))):scoped.flatMap(c=>specOptions(c,key));
       if(key==="price"&&values.length){const max=Math.max(...values);values=[100,200,300,400,600,800,1000,1500,2000,2500,3000,4000].filter(v=>v<max);values.push(Math.ceil(max/100)*100);}
-      values=[...new Set(values)].filter(Number.isFinite).sort((a,b)=>key==="year"?b-a:a-b);
-      select.replaceChildren(new Option(filterNames[key],""),...values.map(n=>new Option(unitLabel(key,n),String(n))));
-      select.value=values.map(String).includes(prior)?prior:"";select.disabled=!values.length;
+      if(thresholds[key]&&values.length){const max=Math.max(...values);values.push(...thresholds[key].filter(v=>v<=max));}
+      values=[...new Set(values)].filter(Number.isFinite).sort((a,b)=>a-b);
+      const options=[new Option(filterNames[key],""),...values.map(n=>new Option(unitLabel(key,n),String(n)))];
+      if(unknownEnabled.has(key)&&scoped.some(c=>!specOptions(c,key).length))options.push(new Option("Not recorded","unknown"));
+      select.replaceChildren(...options);
+      select.value=options.some(o=>o.value===prior)?prior:"";select.disabled=options.length<=1;
     }
   }
   function matchesFilters(card){
-    for(const key of ["year","ram","storage","screen","camera","battery"]){
-      const n=Number(fields[key].value);if(!n)continue;
-      if(!specOptions(card,key).some(v=>key==="year"?v===n:v>=n))return false;
+    if(!yearMatches(card))return false;
+    for(const key of ["ram","storage","screen","camera","battery","endurance"]){
+      const selected=fields[key].value;
+      if(!selected)continue;
+      const values=specOptions(card,key);
+      if(selected==="unknown"){if(values.length)return false;continue;}
+      const n=Number(selected);if(!Number.isFinite(n)||!values.some(v=>v>=n))return false;
     }
     if(fields.network.value&&networkStatus(card)!==fields.network.value)return false;
     if(fields.price.value){
@@ -1794,7 +1906,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   mediaDialog.addEventListener("close",()=>{$("[data-media-content]").replaceChildren();mediaTrigger?.focus();mediaTrigger=null;});
   all("[data-close-dialog]").forEach(btn=>btn.addEventListener("click",()=>btn.closest("dialog")?.close()));
   [buyDialog,mediaDialog].forEach(d=>d.addEventListener("click",e=>{if(e.target===d){const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close();}}));
-  function clearAdvanced(){Object.values(fields).forEach(f=>f.value="");}
+  function clearAdvanced(){Object.values(fields).forEach(f=>f.value="");yearChoices.forEach(c=>c.checked=false);syncYears();}
   function jumpToModel(b,name="",id=""){
     brand.value=b||"";track.value="";search.value=name;clearAdvanced();updateFilterOptions();reset();
     const card=id?cards.find(c=>c.dataset.model===id):null;
@@ -1803,8 +1915,23 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   region.addEventListener("change",()=>{updateFilterOptions();reset();});
   [brand,track].forEach(c=>c.addEventListener("change",()=>{updateFilterOptions();reset();}));
   Object.values(fields).forEach(c=>c.addEventListener("change",reset));
+  yearChoices.forEach(c=>c.addEventListener("change",()=>{updateFilterOptions();reset();}));
+  $("[data-year-clear]").addEventListener("click",()=>{yearChoices.forEach(c=>c.checked=false);updateFilterOptions();reset();});
+  root.addEventListener("click",e=>{const menu=$("[data-year-menu]");if(menu.open&&!menu.contains(e.target))menu.open=false;});
+  $("[data-year-menu]").addEventListener("keydown",e=>{if(e.key==="Escape"){$("[data-year-menu]").open=false;$("[data-year-menu] summary").focus();}});
   search.addEventListener("input",reset);
-  $("[data-apply-filters]").addEventListener("click",()=>{registerExactSearch();reset();});
+  $("[data-apply-filters]").addEventListener("click",()=>{
+    registerExactSearch();reset();
+    const menu=$("[data-year-menu]");if(menu)menu.open=false;
+    const first=cards.find(c=>!c.hidden&&!c.closest("[data-shelf]").hidden&&!c.closest("[data-brand-section]").hidden);
+    const target=first?.closest("[data-brand-section]") || all("[data-brand-section]").find(s=>!s.hidden&&s.dataset.brandSection===brand.value);
+    if(target){
+      target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    }else{
+      // No result: retain the filters and bring the existing status into view.
+      $("[data-filter-status]").scrollIntoView({behavior:"auto",block:"nearest"});
+    }
+  });
   $("[data-reset-filters]").addEventListener("click",()=>{brand.value="";track.value="";search.value="";clearAdvanced();updateFilterOptions();reset();});
   shelves.forEach(s=>s.querySelector("[data-more]").addEventListener("click",()=>{limits.set(s,(limits.get(s)||1)+1);render();}));
   all("[data-storage]").forEach(select=>select.addEventListener("change",prices));
@@ -1959,6 +2086,39 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   // Gallery-local EN/DE controls. Translate UI copy, not model names, seller names,
   // filenames, source quotations, or the underlying B44 data. Same ?lang= contract as Home.
   const german={
+    "▱ Battery capacity (minimum)":"▱ Akkukapazität (Minimum)",
+    "▱ Video playback (minimum)":"▱ Videowiedergabe (Minimum)",
+    "Any capacity":"Beliebige Kapazität",
+    "Any playback time":"Beliebige Wiedergabedauer",
+    "Select release years":"Erscheinungsjahre auswählen",
+    "Release years":"Erscheinungsjahre",
+    "Before 2022":"Vor 2022",
+    "Clear years":"Jahre zurücksetzen",
+    "Counts reflect the selected brand and condition.":"Anzahl entsprechend der gewählten Marke und dem Zustand.",
+    "GALLERY ASSISTANCE":"GALERIE-HILFE",
+    "How can we help you with the Phones Gallery?":"Wie können wir Ihnen in der Smartphone-Galerie helfen?",
+    "Choose a topic for practical guidance, or search ONOCRA for more information.":"Wählen Sie ein Thema für praktische Hinweise oder durchsuchen Sie ONOCRA nach weiteren Informationen.",
+    "Find the right phone":"Das passende Smartphone finden",
+    "Start with your market, budget and preferred condition. Choose a brand only if it matters to you. Clear the filters to broaden the selection.":"Wählen Sie zunächst Ihren Markt, Ihr Budget und den gewünschten Zustand. Wählen Sie eine Marke nur, wenn sie für Sie wichtig ist. Setzen Sie die Filter zurück, um die Auswahl zu erweitern.",
+    "Go to gallery filters":"Zu den Galeriefiltern",
+    "Understand specifications and 5G":"Technische Daten und 5G verstehen",
+    "Open the specifications for a model to see its recorded features and source links. Not verified means a qualifying source is missing from our catalogue; it does not mean that the phone lacks that feature.":"Öffnen Sie die technischen Daten eines Modells, um erfasste Funktionen und Quellenlinks anzuzeigen. Nicht verifiziert bedeutet, dass eine geeignete Quelle in unserem Katalog fehlt; die Funktion muss deshalb nicht fehlen.",
+    "New or refurbished?":"Neu oder generalüberholt?",
+    "Compare total cost, battery condition, software support, warranty and return terms. Check the exact model and configuration before buying.":"Vergleichen Sie Gesamtkosten, Akkuzustand, Softwareunterstützung, Garantie und Rückgabebedingungen. Prüfen Sie vor dem Kauf das genaue Modell und die Ausstattung.",
+    "Prices and sellers":"Preise und Händler",
+    "Select the correct market and storage option. A dated price is a reference, not a guarantee of stock or checkout cost. ONOCRA is not the seller.":"Wählen Sie den richtigen Markt und die passende Speicheroption. Eine datierte Preisangabe ist ein Richtwert, keine Garantie für Bestand oder Endpreis. ONOCRA ist nicht der Verkäufer.",
+    "Guidance for every generation":"Ratgeber für alle Generationen",
+    "Consider accessibility, age-appropriate safeguards and the real needs of your household. Open our Caring Guide for practical advice.":"Berücksichtigen Sie Barrierefreiheit, altersgerechte Schutzmaßnahmen und den tatsächlichen Bedarf Ihres Haushalts. Öffnen Sie unseren Ratgeber für praktische Hinweise.",
+    "Go to Caring Guide":"Zum Ratgeber",
+    "Compare phones independently":"Smartphones unabhängig vergleichen",
+    "Use the comparison engine to explore differences relevant to your priorities. Specifications alone are not a performance score.":"Nutzen Sie den Vergleich, um Unterschiede zu erkunden, die für Ihre Prioritäten relevant sind. Technische Daten allein sind keine Leistungsbewertung.",
+    "Open comparison and reviews":"Vergleiche und Tests öffnen",
+    "Ask a question about the gallery":"Eine Frage zur Galerie stellen",
+    "For example: Which phone has a clear display?":"Zum Beispiel: Welches Smartphone hat ein gut lesbares Display?",
+    "Search ONOCRA in a new tab":"ONOCRA in einem neuen Tab durchsuchen",
+    "This searches existing ONOCRA content. It is not a live AI chat.":"Dies durchsucht vorhandene ONOCRA-Inhalte. Es handelt sich nicht um einen Live-KI-Chat.",
+    "Close gallery assistance":"Galerie-Hilfe schließen",
+    "Contact ONOCRA":"ONOCRA kontaktieren",
     "ONOCRA support":"ONOCRA-Hilfe", "Ask ONOCRA":"ONOCRA fragen", "Open WhatsApp for general enquiries":"WhatsApp für allgemeine Anfragen öffnen", "Chat on WhatsApp":"Auf WhatsApp schreiben",
     "ONOCRA Visual Transparency":"ONOCRA – Transparenz bei Produktabbildungen",
     "ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.":"ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.",
@@ -2084,6 +2244,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     if(!root.isConnected)return;
     root.lang=language;
     if(siteSearchForm)siteSearchForm.action=language==="de"?"/de/search/":"/search/";
+    if(galleryAskForm)galleryAskForm.action=language==="de"?"/de/search/":"/search/";
     all("[data-gallery-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.galleryLang===language)));
     all("[data-pg-href-en][data-pg-href-de]").forEach(a=>{const path=language==="de"?a.dataset.pgHrefDe:a.dataset.pgHrefEn;if(path&&a.getAttribute("href")!==path)a.setAttribute("href",path);});
     all("a[data-onocra-comparison-entry]").forEach(a=>{
