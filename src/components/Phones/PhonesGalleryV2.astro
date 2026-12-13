@@ -465,6 +465,15 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
       <button type="button" data-gallery-lang="en" lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
       <button type="button" data-gallery-lang="de" lang="de" aria-pressed="false" aria-label="Zu Deutsch wechseln">DE</button>
     </nav>
+    <!-- V5.1: gallery support shortcuts, below the existing language rail. -->
+    <nav class="pg-support-rail" aria-label="ONOCRA support">
+      <a class="pg-support-link pg-support-ask" href="/phones/#ask-heading" data-pg-href-en="/phones/#ask-heading" data-pg-href-de="/de/phones/#ask-heading" data-astro-reload aria-label="Ask ONOCRA" title="Ask ONOCRA">
+        <img src="/contact/contact-welcome.webp" alt="" width="30" height="30" loading="lazy" decoding="async" />
+      </a>
+      <a class="pg-support-link pg-support-whatsapp" href="https://wa.me/923192844710?text=Hello%20ONOCRA%2C%20I%20have%20a%20general%20enquiry." data-pg-href-en="https://wa.me/923192844710?text=Hello%20ONOCRA%2C%20I%20have%20a%20general%20enquiry." data-pg-href-de="https://wa.me/923192844710?text=Hallo%20ONOCRA%2C%20ich%20habe%20eine%20allgemeine%20Anfrage." target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp for general enquiries" title="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.4l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z"/><path d="M9 7.5c.3-.4.7-.3.9.1l1 2c.2.4-.1.7-.6 1.1.7 1.4 1.9 2.6 3.3 3.3.4-.5.7-.8 1.1-.6l2 1c.4.2.5.6.1.9-.5.8-1.4 1-2.2.8-3.5-1-6.2-3.7-7.2-7.2-.2-.8 0-1.7.8-2.2Z"/></svg>
+      </a>
+    </nav>
     <div class="pg-layout">
       <aside class="pg-side" aria-label="Gallery navigation">
         <div class="pg-side-nav-zone">
@@ -1378,6 +1387,73 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   .pg .pg-card .pg-action { min-height: 44px; }
 }
 /* END ONOCRA GAL04-FINAL */
+
+/* ONOCRA V5.1 — gallery cosmetic alignment only. */
+@media (min-width: 900px) {
+  .pg { --pg-header-height: 104px; }
+  .pg .pg-hero {
+    grid-template-columns: clamp(255px, 28vw, 350px) minmax(0,1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 9px;
+    column-gap: 12px;
+    padding: 7px 42px 8px 10px;
+  }
+  .pg .pg-header-logo { height: 90px; align-self: center; }
+  .pg .pg-header-tools { gap: 6px; padding: 0; margin: 0; }
+  .pg .pg-theme-nav { gap: 6px; padding: 0 0 1px; margin: 0; }
+}
+@media (max-width: 899px) {
+  .pg .pg-hero { row-gap: 8px; column-gap: 8px; padding: 6px 38px 7px 8px; }
+  .pg .pg-header-logo { height: 52px; max-width: 270px; }
+  .pg .pg-header-tools { transform: none; gap: 6px; }
+  .pg .pg-theme-nav { gap: 5px; padding: 2px 2px 4px; }
+}
+@media (max-width: 420px) {
+  .pg .pg-header-logo { height: 47px; max-width: 205px; }
+}
+/* Same card geometry for Samsung and the other five brands. */
+.pg .pg-brand-badge { width: clamp(218px, 24vw, 278px); max-width: 100%; min-height: 76px; }
+.pg .pg-brand-head .pg-brand-logo { width: 104px; height: 58px; }
+.pg .pg-brand-badge h2 { flex: 1; min-width: 0; }
+.pg .pg-grid { align-items: stretch; }
+.pg .pg-card:not([hidden]) { display: flex; flex-direction: column; min-width: 0; }
+.pg .pg-card .pg-photo { flex: none; width: 100%; }
+.pg .pg-card .pg-card-body { display: flex; flex: 1 1 auto; flex-direction: column; }
+.pg .pg-card .pg-model-price { min-height: 36px; }
+.pg .pg-card .pg-condition { min-height: 34px; }
+.pg .pg-card .pg-decision-grid { margin-top: auto; }
+@media (max-width: 650px) {
+  .pg .pg-brand-badge { min-height: 65px; width: 218px; }
+  .pg .pg-brand-head .pg-brand-logo { width: 80px; height: 48px; }
+}
+/* Consistent font scale and line height for both ranking panels. */
+.pg .pg-rank-header { gap: 6px; padding: 7px 8px; align-items: center; }
+.pg .pg-rank-header h2 { font-size: 13px; line-height: 1.25; }
+.pg .pg-rank-header button, .pg .pg-rank-header small { font-size: 11px; line-height: 1.25; font-weight: 750; }
+.pg .pg-rank-header button { padding: 3px 0; }
+.pg .pg-rank-header small { padding: 3px 5px; }
+@media (max-width: 1180px) and (min-width: 1051px) {
+  .pg .pg-rank-header h2 { font-size: 12px; flex-basis: 100%; }
+  .pg .pg-rank-header button, .pg .pg-rank-header small { font-size: 10px; }
+}
+/* Compact support controls in the reserved right rail, below EN/DE. */
+.pg .pg-support-rail {
+  position: fixed; top: calc(var(--pg-header-height) + 108px); right: 5px;
+  z-index: 149; display: grid; gap: 7px; width: 30px;
+}
+.pg .pg-support-link {
+  display: grid; place-items: center; width: 30px; height: 34px;
+  padding: 2px; border: 1px solid var(--gold); border-radius: 7px;
+  background: var(--rise); color: var(--ink); box-shadow: var(--bevel); text-decoration: none;
+}
+.pg .pg-support-ask img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.pg .pg-support-whatsapp { color: #fff; border-color: #66be8b; background: linear-gradient(180deg,#148b55,#08663b); }
+.pg .pg-support-whatsapp svg { width: 23px; height: 23px; }
+.pg .pg-support-link:hover { border-color: var(--gold); filter: brightness(1.08); }
+@media (max-width: 899px) {
+  .pg .pg-support-rail { right: 4px; top: calc(var(--pg-header-height) + 93px); }
+}
+/* END ONOCRA V5.1 */
 </style>
 
 <script is:inline data-astro-rerun>
@@ -1883,6 +1959,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   // Gallery-local EN/DE controls. Translate UI copy, not model names, seller names,
   // filenames, source quotations, or the underlying B44 data. Same ?lang= contract as Home.
   const german={
+    "ONOCRA support":"ONOCRA-Hilfe", "Ask ONOCRA":"ONOCRA fragen", "Open WhatsApp for general enquiries":"WhatsApp für allgemeine Anfragen öffnen", "Chat on WhatsApp":"Auf WhatsApp schreiben",
     "ONOCRA Visual Transparency":"ONOCRA – Transparenz bei Produktabbildungen",
     "ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.":"ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.",
     "ONOCRA illustrative replica · Not an official product photograph":"ONOCRA Produktnachbildung · Kein offizielles Produktfoto",
