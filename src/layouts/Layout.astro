@@ -1,5 +1,6 @@
 ---
 import OnocraVisualTransparency from "@/components/OnocraVisualTransparency.astro";
+import GlobalContactDialog from "@/components/GlobalContactDialog.astro";
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -995,5 +996,6 @@ const isActive = (id: string) => {
         document.addEventListener("pointerdown", warmDestination, {passive:true});
       }
     </script>
+    <GlobalContactDialog locale={locale} />
   </body>
 </html>
