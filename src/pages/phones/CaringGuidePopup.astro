@@ -1,0 +1,159 @@
+---
+// ONOCRA V5.0 — Phones Gallery Caring Guide (EN/DE)
+interface Props { comparisonLink?: string }
+const { comparisonLink = "/phones/reviews/" } = Astro.props;
+const guide = [
+  {
+    image: "/phones/guides/onocra-elderly-guide.webp", width: 900, height: 1125,
+    en: { title: "Older People", subtitle: "Technology with confidence", paragraphs: [
+      "Choose a phone with clearly readable text, comfortable controls, adjustable sound and dependable battery life. A familiar interface, a simple home screen and well-placed contacts can matter more than additional features.",
+      "Check accessibility options, hearing or vision preferences, emergency calling and software support before purchasing. Involve the person in the choice and help them practise everyday tasks at their own pace; preserve their independence and privacy.",
+      "Discuss suspicious calls, messages and payment requests. Agree on a trusted way to ask for help without sharing passwords, verification codes or unnecessary personal information."
+    ] },
+    de: { title: "Ältere Menschen", subtitle: "Technologie mit Vertrauen", paragraphs: [
+      "Wählen Sie ein Smartphone mit gut lesbarer Schrift, bequemer Bedienung, einstellbarer Lautstärke und zuverlässiger Akkulaufzeit. Eine vertraute Oberfläche, ein einfacher Startbildschirm und leicht erreichbare Kontakte können wichtiger sein als zusätzliche Funktionen.",
+      "Prüfen Sie vor dem Kauf Bedienungshilfen, Einstellungen für Hören und Sehen, Notruffunktionen und Softwareunterstützung. Beziehen Sie die Person in die Auswahl ein und üben Sie alltägliche Aufgaben in ihrem eigenen Tempo; achten Sie auf Selbstständigkeit und Privatsphäre.",
+      "Besprechen Sie verdächtige Anrufe, Nachrichten und Zahlungsaufforderungen. Vereinbaren Sie einen vertrauenswürdigen Weg, Hilfe zu erhalten, ohne Passwörter, Bestätigungscodes oder unnötige persönliche Daten weiterzugeben."
+    ] },
+  },
+  {
+    image: "/phones/guides/onocra-children-youth-guide.webp", width: 900, height: 985,
+    en: { title: "Children & Youth", subtitle: "Technology with responsibility", paragraphs: [
+      "Choose according to age, maturity, actual communication and learning needs, not brand pressure. Consider a durable device, suitable software support and family-managed settings that can evolve as the child grows.",
+      "Set age-appropriate app permissions, purchase approvals, privacy and content controls together. Agree on healthy routines, discuss online contact and scams, and encourage children to seek help if something feels uncomfortable. Use controls as guidance, not a substitute for conversation.",
+      "Compare the total cost, accessibility, update support and relevant specifications across compatible devices. The right choice is one that serves the family's needs without paying for features they do not require."
+    ] },
+    de: { title: "Kinder und Jugendliche", subtitle: "Technologie mit Verantwortung", paragraphs: [
+      "Wählen Sie nach Alter, Reife und tatsächlichem Kommunikations- und Lernbedarf, nicht aufgrund von Markendruck. Achten Sie auf ein robustes Gerät, geeignete Softwareunterstützung und Familieneinstellungen, die mit dem Kind mitwachsen können.",
+      "Legen Sie altersgerechte App-Berechtigungen, Kaufgenehmigungen, Datenschutz- und Inhaltskontrollen gemeinsam fest. Vereinbaren Sie gesunde Routinen, sprechen Sie über Online-Kontakte und Betrug und ermutigen Sie Kinder, bei Unbehagen Hilfe zu suchen. Kontrollen dienen der Orientierung, ersetzen aber kein Gespräch.",
+      "Vergleichen Sie Gesamtkosten, Barrierefreiheit, Update-Unterstützung und relevante technische Daten geeigneter Geräte. Die richtige Wahl erfüllt die Bedürfnisse der Familie, ohne für unnötige Funktionen zu bezahlen."
+    ] },
+  },
+  {
+    image: "/phones/guides/onocra-household-guide.webp", width: 900, height: 985,
+    en: { title: "Everyday Households", subtitle: "Technology with purpose", paragraphs: [
+      "Start with everyday needs: reliable calls, messaging, banking, photos, navigation and family communication. Choose a phone that fits your budget and is comfortable for the people who will use it.",
+      "Compare battery life, storage, accessibility, security updates, warranty and repair options. Consider the total cost of ownership, including accessories and any required services. A well-supported refurbished phone may also be worth considering.",
+      "Protect household accounts with strong passwords, multi-factor authentication and regular backups. Compare independently, check the exact configuration and condition, and choose features that genuinely matter to your household."
+    ] },
+    de: { title: "Haushalte im Alltag", subtitle: "Technologie mit Sinn", paragraphs: [
+      "Beginnen Sie mit dem täglichen Bedarf: zuverlässige Anrufe, Nachrichten, Bankgeschäfte, Fotos, Navigation und Kommunikation in der Familie. Wählen Sie ein Smartphone, das zum Budget passt und sich für seine Nutzer bequem bedienen lässt.",
+      "Vergleichen Sie Akkulaufzeit, Speicher, Barrierefreiheit, Sicherheitsupdates, Garantie und Reparaturmöglichkeiten. Berücksichtigen Sie die Gesamtkosten einschließlich Zubehör und benötigter Dienste. Auch ein generalüberholtes Gerät mit guter Softwareunterstützung kann eine Option sein.",
+      "Schützen Sie Haushaltskonten mit sicheren Passwörtern, Mehr-Faktor-Authentifizierung und regelmäßigen Datensicherungen. Vergleichen Sie unabhängig, prüfen Sie die genaue Konfiguration und den Zustand und wählen Sie Funktionen, die für Ihren Haushalt wirklich wichtig sind."
+    ] },
+  },
+];
+---
+<section id="caring-guide" class="pg-feature pg-caring-guide cg" aria-labelledby="pg-caring-title" data-no-translate>
+  <p class="cg-kicker"><span class="cg-en" lang="en">TECHNOLOGY WITH CARE</span><span class="cg-de" lang="de">TECHNOLOGIE MIT FÜRSORGE</span></p>
+  <h2 id="pg-caring-title"><span class="cg-en" lang="en">ONOCRA Caring Guide for Every Generation</span><span class="cg-de" lang="de">ONOCRA-Ratgeber für jede Generation</span></h2>
+  <p class="cg-intro"><span class="cg-en" lang="en">Technology should fit the person, not the other way around.</span><span class="cg-de" lang="de">Technologie sollte zum Menschen passen, nicht umgekehrt.</span></p>
+  <button type="button" class="cg-open" data-cg-open aria-haspopup="dialog" aria-controls="onocra-caring-dialog">
+    <span class="cg-en" lang="en">Read our Caring Guide for Every Generation</span><span class="cg-de" lang="de">Unseren Ratgeber für jede Generation lesen</span><span aria-hidden="true">＋</span>
+  </button>
+  <dialog id="onocra-caring-dialog" class="cg-dialog" aria-labelledby="cg-dialog-title">
+    <div class="cg-modal-head">
+      <div>
+        <p class="cg-kicker"><span class="cg-en" lang="en">TECHNOLOGY WITH CARE</span><span class="cg-de" lang="de">TECHNOLOGIE MIT FÜRSORGE</span></p>
+        <h2 id="cg-dialog-title"><span class="cg-en" lang="en">ONOCRA Caring Guide</span><span class="cg-de" lang="de">ONOCRA-Ratgeber</span></h2>
+      </div>
+      <button type="button" class="cg-close" data-cg-close autofocus><span class="cg-en" lang="en">Close</span><span class="cg-de" lang="de">Schließen</span> <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="cg-scroll">
+      {guide.map((item, index) => (
+        <article class:list={["cg-row", { "cg-reverse": index === 1 }]}>
+          <div class="cg-image"><img src={item.image} width={item.width} height={item.height} alt="" loading="lazy" decoding="async" /></div>
+          <div class="cg-copy">
+            <span class="cg-number" aria-hidden="true">0{index + 1}</span>
+            <h3><span class="cg-en" lang="en">{item.en.title}</span><span class="cg-de" lang="de">{item.de.title}</span></h3>
+            <h4><span class="cg-en" lang="en">{item.en.subtitle}</span><span class="cg-de" lang="de">{item.de.subtitle}</span></h4>
+            {item.en.paragraphs.map((paragraph, i) => <p><span class="cg-en" lang="en">{paragraph}</span><span class="cg-de" lang="de">{item.de.paragraphs[i]}</span></p>)}
+          </div>
+        </article>
+      ))}
+      <nav class="cg-links">
+        <a href="/phones/#parenting-heading" data-astro-reload><span class="cg-en" lang="en">Explore Digital Parenting →</span><span class="cg-de" lang="de">Digitale Erziehung entdecken →</span></a>
+        <a href={comparisonLink} data-onocra-comparison-entry data-astro-reload><span class="cg-en" lang="en">Compare suitable phones →</span><span class="cg-de" lang="de">Geeignete Smartphones vergleichen →</span></a>
+      </nav>
+      <footer class="cg-footer"><strong>ONOCRA.<sup>TECH</sup></strong><p>TechnoNavigation Made Easy</p></footer>
+    </div>
+  </dialog>
+</section>
+<style>
+  .cg .cg-de { display: none; }
+  .cg:lang(de) .cg-en { display: none; }
+  .cg:lang(de) .cg-de { display: inline; }
+  .cg { box-sizing: border-box; margin: 12px 0 16px; padding: 14px; border: 1px solid var(--gold,#a87c2d); border-radius: 10px; background: var(--surface,#fffdf5); color: var(--ink,#062c22); }
+  .cg-kicker { margin: 0 0 4px; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--gold,#a87c2d); }
+  .cg h2 { margin: 0 0 6px; font-family: Georgia,serif; font-size: clamp(19px,2.2vw,26px); color: var(--ink,#062c22); line-height: 1.2; }
+  .cg-intro { margin: 6px 0 12px; line-height: 1.5; font-size: 13px; }
+  .cg-open { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 10px 14px; background: #164b37; color: #fffdf5; border: 1px solid var(--gold,#a87c2d); border-radius: 7px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .cg-open > span:last-child { color: #e1be76; font-size: 19px; }
+  .cg-dialog { position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(85vw,1100px); max-width: calc(100vw - 24px); max-height: 90vh; max-height: 90dvh; padding: 0; overflow: hidden; border: 1px solid var(--gold,#a87c2d); border-radius: 15px; background: var(--surface,#fffdf5); color: var(--ink,#062c22); box-shadow: 0 18px 70px #0006; }
+  .cg-dialog:not([open]) { display: none; }
+  .cg-dialog[open] { display: flex; flex-direction: column; }
+  .cg-dialog::backdrop { background: #071b15b8; }
+  :global(html:has(#onocra-caring-dialog[open])) { overflow: hidden; }
+  .cg-modal-head { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 10px; padding: 13px 18px; border-bottom: 1px solid var(--gold,#a87c2d); background: var(--panel,#f2eee2); }
+  .cg-modal-head h2 { margin: 0; }
+  .cg-close { display: inline-flex; align-items: center; gap: 8px; flex: none; background: var(--surface,#fffdf5); color: var(--ink,#062c22); border: 1px solid var(--gold,#a87c2d); border-radius: 7px; padding: 8px 12px; font: inherit; cursor: pointer; }
+  .cg-close > span:last-child { font-size: 20px; line-height: 1; }
+  .cg-scroll { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 14px; }
+  .cg-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: stretch; overflow: hidden; border: 1px solid var(--edge,#c9c5b2); border-radius: 10px; margin-bottom: 14px; }
+  .cg-image { min-width: 0; background: var(--panel,#f2eee2); display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .cg-image img { display: block; width: 100%; height: auto; max-height: 550px; object-fit: contain; border-radius: 6px; }
+  .cg-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(14px,2.5vw,32px); background: var(--surface,#fffdf5); overflow-wrap: anywhere; }
+  .cg-reverse .cg-copy { grid-column: 1; grid-row: 1; }
+  .cg-reverse .cg-image { grid-column: 2; grid-row: 1; }
+  .cg-number { font-family: Georgia,serif; font-size: 29px; color: var(--gold,#a87c2d); }
+  .cg-copy h3 { font: 700 clamp(19px,2.5vw,29px)/1.15 Georgia,serif; color: var(--ink,#062c22); margin: 3px 0 8px; }
+  .cg-copy h4 { font-size: 15px; color: var(--teal,#0d5c63); margin: 0 0 10px; }
+  .cg-copy p { font-size: 14px; line-height: 1.65; margin: 0 0 12px; }
+  .cg-copy p:last-child { margin-bottom: 0; }
+  .cg-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .cg-links a { display: inline-flex; padding: 9px 12px; border: 1px solid var(--gold,#a87c2d); border-radius: 7px; color: var(--ink,#062c22); text-decoration: none; background: var(--panel,#f2eee2); font-size: 13px; font-weight: 700; }
+  .cg-footer { text-align: center; padding: 15px 8px 8px; border-top: 1px solid var(--gold,#a87c2d); }
+  .cg-footer strong { color: var(--gold,#a87c2d); font-family: Georgia,serif; font-size: 20px; }
+  .cg-footer sup { font-size: .57em; }
+  .cg-footer p { margin: 5px 0; font-size: 12px; }
+  .cg :is(button,a):focus-visible { outline: 3px solid var(--teal,#0d5c63); outline-offset: 3px; }
+  @media (max-width: 700px) {
+    .cg-dialog { width: calc(100vw - 20px); max-width: none; max-height: 92vh; max-height: 92dvh; }
+    .cg-modal-head { padding: 10px; }
+    .cg-scroll { padding: 8px; }
+    .cg-row { grid-template-columns: minmax(0,1fr); }
+    .cg-reverse .cg-copy,.cg-reverse .cg-image { grid-column: auto; grid-row: auto; }
+    .cg-image img { max-height: 460px; }
+    .cg-copy { padding: 16px; }
+  }
+</style>
+<script>
+  // Delegation survives Astro page navigation without binding handlers twice.
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const opener = event.target.closest("[data-cg-open]");
+    if (opener) {
+      const dialog = opener.closest(".cg")?.querySelector<HTMLDialogElement>("dialog.cg-dialog");
+      if (dialog && !dialog.open) {
+        dialog.showModal();
+        const scroll = dialog.querySelector<HTMLElement>(".cg-scroll");
+        if (scroll) scroll.scrollTop = 0;
+      }
+      return;
+    }
+    const guideLink = event.target.closest(".cg-links a");
+    if (guideLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      guideLink.closest<HTMLDialogElement>("dialog.cg-dialog")?.close();
+      return;
+    }
+    const closer = event.target.closest("[data-cg-close]");
+    if (closer) { closer.closest<HTMLDialogElement>("dialog.cg-dialog")?.close(); return; }
+    if (event.target instanceof HTMLDialogElement && event.target.classList.contains("cg-dialog")) {
+      const rect = event.target.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
+    }
+  });
+  document.addEventListener("astro:before-swap", () => {
+    document.querySelectorAll<HTMLDialogElement>("dialog.cg-dialog[open]").forEach(dialog => dialog.close());
+  });
+</script>
