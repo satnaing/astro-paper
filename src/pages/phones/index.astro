@@ -418,12 +418,14 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(locale, "tablets/gallery/")
         <p>{t("Choose Phones or Tablets, then explore the complimentary services relevant to you.")}</p>
       </div>
       <div class="device-grid">
-        <article class="device-card phones-card">
-          <div class="device-image">
+        <article class="device-card phones-card oc-device-three">
+          <div class="oc-device-upper">
+            <div class="oc-device-title"><h3>{t("Phones")}</h3></div>
+            <div class="device-image">
             <img src="/phones/phones.png" alt={t("Illustration of today's smartphones")} loading="lazy" decoding="async" />
+            </div>
           </div>
-          <div class="device-copy">
-            <h3>{t("Phones")}</h3>
+          <div class="device-copy oc-device-lower">
             <p class="device-description">{t("iPhone, Galaxy, Pixel, Motorola and more")}</p>
             <ul class="device-questions">
               <li>{t("Are you facing a problem with your phone?")}</li>
@@ -438,12 +440,14 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(locale, "tablets/gallery/")
           </div>
         </article>
 
-        <article class="device-card tablets-card">
-          <div class="device-image">
+        <article class="device-card tablets-card oc-device-three">
+          <div class="oc-device-upper">
+            <div class="oc-device-title"><h3>Tablets</h3></div>
+            <div class="device-image">
             <img src="/phones/tablets.png" alt={t("Illustration of tablet devices")} loading="lazy" decoding="async" />
+            </div>
           </div>
-          <div class="device-copy">
-            <h3>Tablets</h3>
+          <div class="device-copy oc-device-lower">
             <p class="device-description">{t("iPad, Galaxy Tab, Pixel Tablet and more")}</p>
             <ul class="device-questions">
               <li>{t("Are you having a problem with your tablet?")}</li>
@@ -11331,3 +11335,20 @@ html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body
  }
 }
 </style>
+
+<style is:global>
+/* V13-E4: three compartments per device; both language versions share this markup. */
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-grid{align-items:stretch!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,2fr) minmax(min-content,3fr)!important;gap:0!important;min-height:520px!important;height:100%!important;align-items:stretch!important;overflow:hidden!important;border-radius:12px!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three > .oc-device-upper{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;gap:0!important;min-width:0!important;min-height:0!important;overflow:hidden!important;border-bottom:1px solid var(--phs-line,#b9c8b8);}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .oc-device-upper > .oc-device-title{min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:14px 8px!important;background:var(--phs-sheet,#f5f1e3);}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .oc-device-title h3{font:700 clamp(21px,2.35vw,32px)/1.15 Georgia,serif!important;text-align:center!important;overflow-wrap:anywhere;margin:0!important;color:var(--phs-ink,#16392c)!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three .oc-device-upper > .device-image{position:relative!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;align-self:stretch!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:0!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three .oc-device-upper > .device-image > img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;transform:none!important;display:block!important;border-radius:0!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three > .device-copy.oc-device-lower{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;min-width:0!important;min-height:0!important;max-height:none!important;width:100%!important;height:auto!important;padding:clamp(12px,1.6vw,20px)!important;gap:9px!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .oc-device-lower .ph16-device-open{margin-top:auto!important;align-self:flex-start!important;background:#145640!important;color:#fffdf5!important;border-color:#145640!important;}
+html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.phones-hub.internet-hub.phones-internet-parity) #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .oc-device-title{background:#203b30!important;}
+html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .oc-device-title h3{color:#fff5dc!important;}
+@media(max-width:680px){html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three{min-height:490px!important;height:auto!important;}}
+</style>
+
