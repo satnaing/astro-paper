@@ -1,5 +1,6 @@
 ---
 import OnocraVisualTransparency from "@/components/OnocraVisualTransparency.astro";
+import SiteCommunicationRail from "@/components/SiteCommunicationRail.astro";
 import GlobalContactDialog from "@/components/GlobalContactDialog.astro";
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
@@ -996,6 +997,7 @@ const isActive = (id: string) => {
         document.addEventListener("pointerdown", warmDestination, {passive:true});
       }
     </script>
+    <SiteCommunicationRail locale={locale} />
     <GlobalContactDialog locale={locale} />
   </body>
 </html>
