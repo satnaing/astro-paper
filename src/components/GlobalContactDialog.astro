@@ -1,0 +1,139 @@
+---
+// V13-E1 — shared communication chooser, using the validated V13-D1 API.
+import { getRelativeLocaleUrl } from "astro:i18n";
+interface Props { locale: "en" | "de"; }
+const { locale } = Astro.props;
+const isDe = locale === "de";
+const t = (en: string, de: string) => isDe ? de : en;
+const communicationPolicyPath = `${getRelativeLocaleUrl(locale, "policies")}?from=contact#contact-and-communications`;
+---
+<dialog id="oc-global-communication" class="oc-global-communication" aria-labelledby="oc-global-comm-title" data-lang={isDe ? "de" : "en"}>
+      <div class="oc-global-comm-head"><div><strong>ONOCRA.TECH</strong><h2 id="oc-global-comm-title">{t("We are here to help", "Wir sind für Sie da")}</h2></div><button type="button" autofocus data-close aria-label={t("Close", "Schließen")}>×</button></div>
+      <div class="oc-global-comm-body">
+        <p id="oc-global-comm-address" tabindex="0"></p>
+        <div class="oc-global-comm-options">
+          <button type="button" data-direct>{t("Contact us directly", "Direkt Kontakt aufnehmen")}</button>
+          <a data-gmail target="_blank" rel="noopener noreferrer">{t("Compose in Gmail", "In Gmail schreiben")} ↗</a>
+          <a data-outlook target="_blank" rel="noopener noreferrer">{t("Compose in Outlook", "In Outlook schreiben")} ↗</a>
+          <button type="button" data-copy>{t("Copy email address", "E-Mail-Adresse kopieren")}</button>
+          <a data-native>{t("Open your email application (optional)", "E-Mail-App öffnen (optional)")}</a>
+        </div>
+        <form data-contact-form hidden>
+          <label>{t("Your name (optional)", "Ihr Name (optional)")}<input name="name" maxlength="100" autocomplete="name" /></label>
+          <label>{t("Your reply email", "Ihre Antwort-E-Mail")}<input name="email" type="email" maxlength="254" autocomplete="email" required /></label>
+          <label>{t("Your message", "Ihre Nachricht")}<textarea name="message" minlength="10" maxlength="3000" rows="5" required></textarea></label>
+          <p>{t("Do not include passwords, payment details, identity documents or sensitive information. Your message and reply address will be sent via Resend to the selected ONOCRA mailbox. This is not a subscription or emergency service.", "Senden Sie keine Passwörter, Zahlungsdaten, Ausweisdokumente oder sensiblen Informationen. Ihre Nachricht und Antwortadresse werden über Resend an das gewählte ONOCRA-Postfach gesendet. Dies ist kein Abonnement oder Notfalldienst.")} <a href={communicationPolicyPath}>{t("Privacy and communication policy", "Datenschutz und Kommunikationsrichtlinie")}</a></p>
+          <label class="oc-global-comm-consent"><input type="checkbox" name="consent" required />{t("I agree to send my message for the purpose of handling this enquiry.", "Ich stimme dem Versand meiner Nachricht zur Bearbeitung dieser Anfrage zu.")}</label>
+          <div data-challenge></div>
+          <button type="submit" disabled>{t("Send message", "Nachricht senden")}</button>
+        </form>
+        <p data-status role="status" aria-live="polite"></p>
+      </div><div class="oc-global-comm-foot">TechnoNavigation Made Easy</div>
+    </dialog>
+
+<style is:inline>
+.oc-global-communication{width:min(540px,94vw);max-height:90dvh;overflow:auto;padding:0;border:1px solid #bba36e;border-radius:15px;background:#fffdf5;color:#17382b;box-shadow:0 16px 60px #0007;margin:auto;font:16px/1.45 system-ui,sans-serif}.oc-global-communication::backdrop{background:#071c15a8}.oc-global-communication .oc-global-comm-head,.oc-global-communication .oc-global-comm-foot{background:#143b2e;color:#f4e6c2;padding:16px;display:flex;justify-content:space-between;align-items:center}.oc-global-communication .oc-global-comm-head h2{font-size:20px;margin:4px 0 0;color:#fffdf5}.oc-global-communication .oc-global-comm-head button{background:transparent;color:white;border:1px solid #c4aa77;font-size:24px;border-radius:6px;min-width:44px;min-height:44px}.oc-global-comm-body{padding:18px}.oc-global-comm-options{display:grid;gap:9px}.oc-global-communication .oc-global-comm-options a,.oc-global-communication button:not([data-close]){display:block;text-align:left;text-decoration:none;background:#f4efdf;color:#143b2e;border:1px solid #bba36e;border-radius:7px;padding:11px;font:inherit;cursor:pointer;min-height:44px}.oc-global-communication button[data-direct],.oc-global-communication button[type=submit]{background:#143b2e;color:white;font-weight:bold}.oc-global-communication button:disabled{opacity:.5;cursor:not-allowed}.oc-global-communication :focus-visible{outline:3px solid #96712b;outline-offset:3px}.oc-global-communication form{margin-top:16px}.oc-global-communication form[hidden]{display:none}.oc-global-communication form label{display:block;margin:12px 0}.oc-global-communication input:not([type=checkbox]),.oc-global-communication textarea{box-sizing:border-box;width:100%;display:block;padding:10px;background:white;color:#143b2e;border:1px solid #8b9b8e;border-radius:6px;font:inherit}.oc-global-communication .oc-global-comm-consent{display:flex;gap:8px;align-items:flex-start}.oc-global-communication form p,.oc-global-communication .oc-global-comm-foot{font-size:13px}.oc-global-communication [data-status]{min-height:1.4em;overflow-wrap:anywhere}.oc-global-communication #oc-global-comm-address{font-weight:700;overflow-wrap:anywhere}
+/* V13-DE2: popup contrast. Use the same theme selectors as the Contact page. */
+html body #oc-global-communication {
+  --comm-bg:#fffdf5; --comm-ink:#17382b; --comm-muted:#40594a;
+  --comm-header:#f2ead6; --comm-title:#17382b; --comm-gold:#78520a;
+  --comm-option:#f4efdf; --comm-line:#a68b51;
+  --comm-action:#143b2e; --comm-action-ink:#fffdf5;
+  --comm-field:#ffffff; --comm-field-line:#718779; --comm-focus:#85631c;
+  background:var(--comm-bg)!important; color:var(--comm-ink)!important;
+  border-color:var(--comm-line); color-scheme:light;
+}
+html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-global-communication {
+  --comm-bg:#10271f; --comm-ink:#fff7e5; --comm-muted:#e4dfcf;
+  --comm-header:#0e2c22; --comm-title:#fff7e5; --comm-gold:#f4d488;
+  --comm-option:#18382c; --comm-line:#c7ab6a;
+  --comm-action:#f4d488; --comm-action-ink:#10271f;
+  --comm-field:#0f201a; --comm-field-line:#a3b5a5; --comm-focus:#f4d488;
+  color-scheme:dark;
+}
+html body #oc-global-communication > :is(.oc-global-comm-head,.oc-global-comm-foot) {
+  background:var(--comm-header)!important; color:var(--comm-title)!important;
+}
+html body #oc-global-communication > .oc-global-comm-head strong {
+  display:block; color:var(--comm-gold)!important; font-weight:800; letter-spacing:.04em;
+}
+html body #oc-global-communication :is(h1,h2,h3) {
+  color:var(--comm-title)!important; text-shadow:none!important; opacity:1;
+}
+html body #oc-global-communication #oc-global-comm-title {font-size:22px; margin:4px 0 0; line-height:1.25;}
+html body #oc-global-communication > .oc-global-comm-head button[data-close] {
+  background:transparent!important; color:var(--comm-title)!important; border-color:var(--comm-line);
+}
+html body #oc-global-communication .oc-global-comm-body {color:var(--comm-ink)!important;}
+html body #oc-global-communication :is(p,label) {color:var(--comm-ink)!important; opacity:1;}
+html body #oc-global-communication #oc-global-comm-address {
+  font-weight:700; overflow-wrap:anywhere; color:var(--comm-gold)!important; margin:0 0 12px;
+}
+html body #oc-global-communication .oc-global-comm-options a,
+html body #oc-global-communication button:not([data-close]) {
+  background:var(--comm-option)!important; color:var(--comm-ink)!important;
+  border-color:var(--comm-line); opacity:1;
+}
+html body #oc-global-communication button:is([data-direct],[type=submit]) {
+  background:var(--comm-action)!important; color:var(--comm-action-ink)!important; font-weight:700;
+}
+html body #oc-global-communication button:disabled {opacity:.65; cursor:not-allowed;}
+html body #oc-global-communication :focus-visible {outline:3px solid var(--comm-focus); outline-offset:3px;}
+html body #oc-global-communication form[hidden] {display:none!important;}
+html body #oc-global-communication form label {font-weight:600;}
+html body #oc-global-communication :is(input:not([type=checkbox]),textarea) {
+  background:var(--comm-field)!important; color:var(--comm-ink)!important;
+  border-color:var(--comm-field-line);
+}
+html body #oc-global-communication form p {color:var(--comm-muted)!important;}
+html body #oc-global-communication form p a {color:var(--comm-gold)!important; text-decoration:underline;}
+html body #oc-global-communication > .oc-global-comm-foot {color:var(--comm-gold)!important;}
+html body #oc-global-communication [data-status] {font-weight:600;}
+
+
+html body #oc-global-communication:not([open]) {display:none!important;}
+html body #oc-global-communication[open] {display:block!important; position:fixed!important; inset:0!important; margin:auto!important; height:fit-content; z-index:2147483000;}
+html body #oc-global-communication .oc-global-comm-head,
+html body #oc-global-communication .oc-global-comm-foot {position:static!important; width:auto!important; min-height:0!important; box-shadow:none!important;}
+html body #oc-global-communication .oc-global-comm-options a {display:block;}
+</style>
+
+<script is:inline data-astro-rerun>
+(() => {
+ const dialog=document.querySelector('#oc-global-communication'); if(!dialog||dialog.dataset.bound)return; dialog.dataset.bound='1';
+ const q=s=>dialog.querySelector(s),form=q('[data-contact-form]'),status=q('[data-status]'),submit=form.querySelector('button[type=submit]'),de=dialog.dataset.lang==='de',t=(a,b)=>de?b:a;
+ const routes={'enquiries@onocra.com':'general','editorial@onocra.com':'editorial','partnerships@onocra.com':'partnerships','privacy@onocra.com':'privacy'};
+ let address='',route='',token='',widget=null,opening=0,busy=false,requestId=null,lastPayload='';
+ function resetChallenge(){token='';submit.disabled=true;if(widget!==null&&window.turnstile){window.turnstile.remove(widget);widget=null;}}
+ function loadTurnstile(){if(window.turnstile?.render)return Promise.resolve();return new Promise((resolve,reject)=>{let script=document.querySelector('script[src*="challenges.cloudflare.com/turnstile/"]');if(!script){script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;document.head.append(script);}let n=0;const timer=setInterval(()=>{if(window.turnstile?.render){clearInterval(timer);resolve();}else if(++n>100){clearInterval(timer);reject(Error());}},150);});}
+ const listener = new AbortController();
+ document.addEventListener('astro:before-swap',()=>{listener.abort();opening++;resetChallenge();if(dialog.open)dialog.close();},{once:true});
+ document.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return;
+   const target=event.target instanceof Element?event.target:null;
+   const a=target?.closest('a[href^="mailto:"]');
+   if(!a||a.closest('dialog')||a.closest('main.ct-contact-page'))return;
+   let url,dest;
+   try{url=new URL(a.href);dest=decodeURIComponent(url.pathname).toLowerCase();}catch{return;}
+   // The existing footer variants use two old general contact addresses.
+   // Treat only their social email icons as aliases for the verified general route.
+   if(a.classList.contains('social-link')&&['hello@onocra.com','onocra.tech@gmail.com'].includes(dest))dest='enquiries@onocra.com';
+   if(!Object.hasOwn(routes,dest))return;
+   event.preventDefault();
+   if(busy||dialog.open)return;
+   opening++;resetChallenge();form.reset();form.hidden=true;status.textContent='';requestId=null;lastPayload='';address=dest;route=routes[dest];
+   const subjects={general:t('General enquiry','Allgemeine Anfrage'),editorial:t('Editorial enquiry','Redaktionsanfrage'),partnerships:t('Partnership enquiry','Partnerschaftsanfrage'),privacy:t('Privacy enquiry','Datenschutzanfrage')};
+   const subject=url.searchParams.get('subject')||('ONOCRA | '+subjects[route]);
+   q('#oc-global-comm-address').textContent=address;
+   q('[data-native]').href='mailto:'+address+'?subject='+encodeURIComponent(subject);
+   q('[data-gmail]').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(address)+'&su='+encodeURIComponent(subject);
+   q('[data-outlook]').href='https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(address)+'&subject='+encodeURIComponent(subject);
+   dialog.showModal();
+ },{signal:listener.signal});
+ q('[data-close]').addEventListener('click',()=>{if(!busy)dialog.close();});dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dialog.addEventListener('close',()=>{opening++;resetChallenge();});
+ q('[data-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(address);status.textContent=t('Address copied.','Adresse kopiert.');}catch{const range=document.createRange();range.selectNodeContents(q('#oc-global-comm-address'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent=t('Select and copy the address.','Adresse auswählen und kopieren.');}});
+ q('[data-direct]').addEventListener('click',async()=>{if(busy)return;const current=++opening;resetChallenge();status.textContent=t('Checking availability…','Verfügbarkeit wird geprüft…');try{const r=await fetch('/api/contact',{cache:'no-store'}),d=await r.json();if(current!==opening||!dialog.open||!dialog.isConnected)return;if(!d.ready)throw Error();await loadTurnstile();if(current!==opening||!dialog.open||!dialog.isConnected)return;form.hidden=false;status.textContent='';widget=window.turnstile.render(q('[data-challenge]'),{sitekey:d.siteKey,action:'onocra_contact',language:de?'de':'en',callback:v=>{token=v;submit.disabled=busy;},'expired-callback':()=>{token='';submit.disabled=true;},'error-callback':()=>{token='';submit.disabled=true;status.textContent=t('Security check unavailable. Use an email option above.','Sicherheitsprüfung nicht verfügbar. Nutzen Sie eine E-Mail-Option oben.');}});}catch{if(current===opening){form.hidden=true;status.textContent=t('Direct messaging is not available yet. Please use Gmail, Outlook or your email application.','Direkte Nachrichten sind noch nicht verfügbar. Bitte nutzen Sie Gmail, Outlook oder Ihre E-Mail-App.');}}});
+ form.addEventListener('submit',async e=>{e.preventDefault();if(busy||!token||!form.reportValidity())return;const data=new FormData(form),payload={route,locale:de?'de':'en',name:String(data.get('name')||''),email:String(data.get('email')||''),message:String(data.get('message')||''),consent:data.has('consent')};const signature=JSON.stringify(payload);if(signature!==lastPayload){requestId=crypto.randomUUID();lastPayload=signature;}busy=true;submit.disabled=true;status.textContent=t('Sending…','Wird gesendet…');try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,challenge:token,id:requestId})});const d=await r.json();if(r.ok&&d.ok&&d.status==='provider-accepted'){form.reset();form.hidden=true;requestId=null;lastPayload='';status.textContent=t('Your message was accepted for email delivery. Thank you.','Ihre Nachricht wurde zum E-Mail-Versand angenommen. Danke.');}else if(d.code==='rate-limit'){status.textContent=t('Too many requests. Please use an email option or try later.','Zu viele Anfragen. Bitte nutzen Sie eine E-Mail-Option oder versuchen Sie es später.');}else if(d.code==='challenge'){status.textContent=t('Please complete a new security check.','Bitte führen Sie eine neue Sicherheitsprüfung durch.');}else{status.textContent=t('Delivery could not be confirmed. Keep your message and try again only if necessary.','Der Versand konnte nicht bestätigt werden. Behalten Sie Ihre Nachricht und versuchen Sie es nur bei Bedarf erneut.');}}catch{status.textContent=t('Delivery could not be confirmed. Please keep your message.','Der Versand konnte nicht bestätigt werden. Bitte behalten Sie Ihre Nachricht.');}finally{busy=false;token='';submit.disabled=true;if(dialog.isConnected&&widget!==null&&window.turnstile){if(form.hidden)resetChallenge();else window.turnstile.reset(widget);}}});
+})();
+
+</script>
