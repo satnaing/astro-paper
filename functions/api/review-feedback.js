@@ -94,30 +94,34 @@ async function feedbackQuota(request,env,prior){
 async function getReadiness({env}) {
   if (!enabled(env)) return json({ready:false,version:"1.2"},503);
   try {
-    await env.REVIEW_DB.prepare("SELECT id FROM review_feedback LIMIT 1").all();
+    await env.REVIEW_DB.prepare("SELECT id, legacy_ballot_exempt FROM review_feedback LIMIT 1").all();
+    const voteIndex=await env.REVIEW_DB.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='review_one_browser_vote_per_generation'").first();
+    if(!voteIndex) return json({ready:false,version:"1.2",diagnosticVersion:"V12-C4"},503);
     await env.REVIEW_DB.prepare("SELECT email FROM review_subscribers LIMIT 1").all();
     await env.REVIEW_DB.prepare("SELECT feedback_id FROM review_feedback_v12 LIMIT 1").all();
     await env.REVIEW_DB.prepare("SELECT bucket FROM review_feedback_rate_v12 LIMIT 1").all();
     const required=challengeRequired(env),configured=challengeConfigured(env);
-    return json({ready:true,version:"1.2",moderationVersion:"V12-A",securityVersion:"V12-C1",rateLimitReady:true,challengeRequired:required,challengeConfigured:configured,autoApprove:automatic(env),turnstileSiteKey:required&&configured?env.REVIEW_TURNSTILE_SITE_KEY:null,emailReady:await mailSchemaReady(env)});
+    return json({ready:true,version:"1.2",moderationVersion:"V12-A",ballotCompatibilityVersion:"V12-C4",securityVersion:"V12-C1",rateLimitReady:true,challengeRequired:required,challengeConfigured:configured,autoApprove:automatic(env),turnstileSiteKey:required&&configured?env.REVIEW_TURNSTILE_SITE_KEY:null,emailReady:await mailSchemaReady(env)});
   } catch { return json({ready:false,version:"1.2"},503); }
 }
-// V12-C3: read-only, current-browser diagnostic. No cookie creation or raw identifiers.
+// V12-C4: read-only, current-browser diagnostic. No cookie creation or raw identifiers.
 async function participantCheck({request,env}) {
   if (!enabled(env)) return fail("unavailable",503);
   const prior=userCookie(request);
-  if(!prior)return json({ready:true,diagnosticVersion:"V12-C3",cookiePresent:false,assessmentCount:0,legacyBallotPresent:false,qualifiedBallotPresent:false,modelAssessments:{a1:false,s1:false}});
+  if(!prior)return json({ready:true,diagnosticVersion:"V12-C4",cookiePresent:false,assessmentCount:0,legacyBallotPresent:false,legacyBallotExempt:false,ballotSlotOccupied:false,qualifiedBallotPresent:false,modelAssessments:{a1:false,s1:false}});
   try {
     const participant=await hash(prior);
     const r=await env.REVIEW_DB.prepare(`SELECT
       COUNT(CASE WHEN f.kind='comment' THEN 1 END) AS assessment_count,
       COUNT(CASE WHEN f.kind='poll' AND v.feedback_id IS NULL THEN 1 END) AS legacy_ballots,
+      COUNT(CASE WHEN f.kind='poll' AND f.legacy_ballot_exempt=1 THEN 1 END) AS exempt_legacy_ballots,
+      COUNT(CASE WHEN f.kind='poll' AND f.legacy_ballot_exempt=0 THEN 1 END) AS occupied_slots,
       COUNT(CASE WHEN f.kind='poll' AND v.assessment_id IS NOT NULL THEN 1 END) AS qualified_ballots,
       COUNT(CASE WHEN f.kind='comment' AND f.choice='a1' AND v.feedback_id IS NOT NULL THEN 1 END) AS a1,
       COUNT(CASE WHEN f.kind='comment' AND f.choice='s1' AND v.feedback_id IS NOT NULL THEN 1 END) AS s1
       FROM review_feedback f LEFT JOIN review_feedback_v12 v ON v.feedback_id=f.id
       WHERE f.round_id=? AND f.participant_hash=?`).bind(ROUND,participant).first();
-    return json({ready:true,diagnosticVersion:"V12-C3",cookiePresent:true,assessmentCount:Number(r.assessment_count),legacyBallotPresent:Number(r.legacy_ballots)>0,qualifiedBallotPresent:Number(r.qualified_ballots)>0,modelAssessments:{a1:Number(r.a1)>0,s1:Number(r.s1)>0}});
+    return json({ready:true,diagnosticVersion:"V12-C4",cookiePresent:true,assessmentCount:Number(r.assessment_count),legacyBallotPresent:Number(r.legacy_ballots)>0,legacyBallotExempt:Number(r.exempt_legacy_ballots)>0,ballotSlotOccupied:Number(r.occupied_slots)>0,qualifiedBallotPresent:Number(r.qualified_ballots)>0,modelAssessments:{a1:Number(r.a1)>0,s1:Number(r.s1)>0}});
   } catch { return fail("storage-unavailable",503); }
 }
 async function submitFeedback({request,env}) {
@@ -159,7 +163,7 @@ async function submitFeedback({request,env}) {
     let proof=null;
     if(data.kind==='poll'){
       if(!prior)return fail('assessment-required',422);
-      if(await q("SELECT 1 FROM review_feedback WHERE round_id=? AND participant_hash=? AND kind='poll' LIMIT 1",ROUND,participant).first())return fail('already-voted',409);
+      if(await q("SELECT 1 FROM review_feedback WHERE round_id=? AND participant_hash=? AND kind='poll' AND legacy_ballot_exempt=0 LIMIT 1",ROUND,participant).first())return fail('already-voted',409);
       proof=await q(`SELECT a.id,a.status FROM review_feedback a JOIN review_feedback_v12 v ON v.feedback_id=a.id
         WHERE a.round_id=? AND a.participant_hash=? AND a.kind='comment' AND a.status IN ('approved','pending')
         AND v.assessment_id IS NULL AND v.answer_count BETWEEN 5 AND 10 AND (a.choice=? OR ?='unsure')
@@ -181,7 +185,7 @@ async function submitFeedback({request,env}) {
     }else{
       insert=q(`INSERT OR IGNORE INTO review_feedback(${fields}) SELECT ?,?,?,?,?,?,?,?,?,?,'v1'
         WHERE EXISTS(SELECT 1 FROM review_feedback a JOIN review_feedback_v12 v ON v.feedback_id=a.id WHERE a.id=? AND a.round_id=? AND a.participant_hash=? AND a.kind='comment' AND a.status=? AND (a.choice=? OR ?='unsure') AND v.assessment_id IS NULL AND v.answer_count BETWEEN 5 AND 10 AND NOT EXISTS(SELECT 1 FROM review_admin_exclusions x WHERE x.feedback_id=a.id))
-        AND NOT EXISTS(SELECT 1 FROM review_feedback f WHERE f.round_id=? AND f.participant_hash=? AND f.kind='poll')`,...vals,proof.id,ROUND,participant,proof.status,data.choice,data.choice,ROUND,participant);
+        AND NOT EXISTS(SELECT 1 FROM review_feedback f WHERE f.round_id=? AND f.participant_hash=? AND f.kind='poll' AND f.legacy_ballot_exempt=0)`,...vals,proof.id,ROUND,participant,proof.status,data.choice,data.choice,ROUND,participant);
     }
     const metadata=q(`INSERT INTO review_feedback_v12(feedback_id,answer_count,assessment_id,initial_decision,reason) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM review_feedback WHERE id=?)`,id,opinion?.count||0,proof?.id||null,status,reason,id);
     const result=await db.batch([insert,metadata]);
