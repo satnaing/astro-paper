@@ -128,7 +128,8 @@ const emailLink = (address: string, subject: string) => `mailto:${address}?subje
     </section>
     <aside class="ct-panel ct-advert-reserved" aria-label={t("Reserved advertising space", "Reservierter Werbeplatz")}><span>{t("Advertising space", "Werbeplatz")}</span><small>{t("Reserved for future clearly identified advertising", "Reserviert für zukünftige klar gekennzeichnete Werbung")}</small></aside>
     <section id="stay-in-the-loop" class="ct-panel ct-bottom-panel ct-loop-panel" aria-labelledby="ct-loop-title">
-      <header class="ct-section-head"><p class="ct-kicker">{t("CONNECT · LEARN · STAY INFORMED", "VERNETZEN · LERNEN · INFORMIERT BLEIBEN")}</p><div class="ct-section-intro"><h2 id="ct-loop-title">{t("Stay in the loop", "Auf dem Laufenden bleiben")}</h2><p>{t("Useful technology, without the noise. Find our latest updates, practical household technology tips, independent research and learning opportunities on our social channels. Follow the channels that suit you; no subscription on this page is required.", "Nützliche Technik ohne Ablenkung. Finden Sie aktuelle Informationen, praktische Techniktipps für den Haushalt, unabhängige Forschung und Lernmöglichkeiten auf unseren sozialen Kanälen. Folgen Sie den passenden Kanälen; ein Abonnement auf dieser Seite ist nicht erforderlich.")}</p></div></header>
+      <header class="ct-section-head"><p class="ct-kicker">{t("CONNECT · LEARN · STAY INFORMED", "VERNETZEN · LERNEN · INFORMIERT BLEIBEN")}</p><div class="ct-section-intro"><h2 id="ct-loop-title">{t("Stay in the loop", "Auf dem Laufenden bleiben")}</h2><p>{t("Useful technology, without the noise. Find our latest updates, practical household technology tips, independent research and learning opportunities on our social channels. Follow the channels that suit you or request optional email updates.", "Nützliche Technik ohne Ablenkung. Finden Sie aktuelle Informationen, praktische Techniktipps für den Haushalt, unabhängige Forschung und Lernmöglichkeiten auf unseren sozialen Kanälen. Folgen Sie den passenden Kanälen oder abonnieren Sie freiwillige E-Mail-Updates.")}</p></div></header>
+      <div style="padding:0 16px 12px"><button type="button" data-oc-subscribe-open class="ct-go">{t("Subscription & updates", "Abonnement & Neuigkeiten")} ↗</button></div>
       <div class="ct-loop-socials" aria-label={t("Social media links", "Links zu sozialen Medien")}>
         {socialLinks.map(social => <a class:list={[{"ct-youtube": social.name === "YouTube"}]} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label}><img src={social.image} alt="" width={social.name === "YouTube" ? 104 : 65} height={social.name === "YouTube" ? 104 : 65} loading="lazy" decoding="async" /><span>{social.label}</span></a>)}
       </div>
@@ -802,7 +803,13 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-conte
  const handoff=new URL(location.href),requested=handoff.searchParams.get('ocContact');
  if(['general','editorial','partnerships','privacy'].includes(requested)&&handoff.searchParams.get('ocDirect')==='1'){
    const entry=document.querySelector('#contact-'+requested+' a[href^="mailto:"]');
-   if(entry){entry.click();if(dialog.open){handoff.searchParams.delete('ocContact');handoff.searchParams.delete('ocDirect');history.replaceState(history.state,'',handoff.pathname+handoff.search+handoff.hash);q('[data-direct]').click();}}
+   if(entry){entry.click();if(dialog.open){
+     // V13-E4: optional tab-local feedback draft, never submitted automatically.
+     if(requested==='editorial'&&handoff.searchParams.get('ocFeedback')==='1'){
+       try{const key='onocra.feedback.draft.v1';const raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);if(raw){const draft=JSON.parse(raw);if(typeof draft.message==='string'&&draft.message.length<=3000&&Number.isFinite(draft.at)&&Date.now()-draft.at>=0&&Date.now()-draft.at<=600000){form.querySelector('textarea[name="message"]').value=draft.message;}}}catch{}
+     }
+     handoff.searchParams.delete('ocContact');handoff.searchParams.delete('ocDirect');handoff.searchParams.delete('ocFeedback');history.replaceState(history.state,'',handoff.pathname+handoff.search+handoff.hash);q('[data-direct]').click();
+   }}
  }
 })();
 
