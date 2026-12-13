@@ -172,7 +172,7 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
       ))}
     </nav>
 
-    <!-- Verified supplied social URLs; Instagram remains an unlinked icon until the profile is supplied. -->
+    <!-- Verified supplied social URLs; Instagram opens the platform until a profile is supplied. -->
     <nav class="footer-socials" aria-label={tr("ONOCRA social links")}>
       <a href="https://x.com/onocratech" target="_blank" rel="noopener noreferrer" class="social-link social-x" aria-label={tr("ONOCRA on X")} title="X">𝕏</a>
       <a href="https://www.youtube.com/@OnocraTech" target="_blank" rel="noopener noreferrer" class="social-link" aria-label={tr("ONOCRA on YouTube")} title="YouTube">
@@ -185,10 +185,10 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
       <a href="https://www.facebook.com/profile.php?id=61597266112188" target="_blank" rel="noopener noreferrer" class="social-link" aria-label={tr("ONOCRA on Facebook")} title="Facebook">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg>
       </a>
-      <span class="social-link" aria-label={tr("ONOCRA on Instagram")} title="Instagram" aria-disabled="true">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label={isDe ? "Instagram (Plattform)" : "Instagram (platform)"} title={isDe ? "Instagram (Plattform)" : "Instagram (platform)"}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.2 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/></svg>
-      </span>
-      <a href="mailto:onocra.tech@gmail.com" class="social-link" aria-label={tr("Email ONOCRA")} title={tr("Email")}>
+      </a>
+      <a href="mailto:enquiries@onocra.com" class="social-link" aria-label={tr("Email ONOCRA")} title={tr("Email")}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm0 2 9 6 9-6H3Zm19 2.4-9.4 6.3a1 1 0 0 1-1.2 0L2 8.4V17a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.4Z"/></svg>
       </a>
     </nav>
