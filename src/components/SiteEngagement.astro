@@ -1,5 +1,5 @@
 ---
-// V13-E4 — connect the existing site-wide engagement controls without changing either API.
+// V13-E5 — direct homepage subscription dialog; preserve the existing email API.
 interface Props { locale: "en" | "de" }
 const { locale } = Astro.props;
 const t = (en: string, de: string) => locale === "de" ? de : en;
@@ -9,14 +9,14 @@ const t = (en: string, de: string) => locale === "de" ? de : en;
     <div class="oc-eng-head"><div><small>ONOCRA.TECH</small><h2 id="oc-sub-title">{t("Stay in the Loop", "Auf dem Laufenden bleiben")}</h2></div><button type="button" data-oc-eng-close aria-label={t("Close", "Schließen")}>×</button></div>
     <div class="oc-eng-body">
       <p data-sub-intro>{t("Request review and practical technology updates. You will need to confirm your email address before receiving updates.", "Abonnieren Sie Reviews und praktische Technik-Updates. Bestätigen Sie zuerst Ihre E-Mail-Adresse.")}</p>
-      <form data-oc-sub-form>
+      <form data-oc-sub-form method="post" action="/api/review-feedback">
         <label for="oc-sub-email" data-sub-label>{t("Email address", "E-Mail-Adresse")}</label>
         <input id="oc-sub-email" name="email" type="email" maxlength="254" autocomplete="email" required />
         <label class="oc-eng-consent"><input type="checkbox" name="consent" required /><span data-sub-consent>{t("I am 18 or older and request ONOCRA.TECH review and technology updates. My email address is stored separately. I will not receive updates until I confirm my email address, and I can unsubscribe at any time.", "Ich bin mindestens 18 Jahre alt und möchte ONOCRA.TECH-Updates zu Reviews und Technik erhalten. Meine E-Mail-Adresse wird getrennt gespeichert. Ich erhalte Updates erst nach Bestätigung meiner E-Mail-Adresse und kann mich jederzeit abmelden.")}</span></label>
         <p><a href="/policies/#privacy" data-sub-policy data-astro-reload>{t("Privacy & subscription information", "Datenschutz und Abonnementinformationen")}</a></p>
-        <button class="oc-eng-primary" type="submit" data-sub-send>{t("Request subscription", "Abonnement anfragen")}</button>
+        <button class="oc-eng-primary" type="submit" data-sub-send disabled>{t("Request subscription", "Abonnement anfragen")}</button>
       </form>
-      <p data-sub-status role="status" aria-live="polite"></p>
+      <p data-sub-status role="status" aria-live="polite">{t("Loading subscription form…", "Abonnementformular wird geladen…")}</p>
       <p><a data-sub-fallback href="/phones/flagship-reviews/#stay-in-loop" data-astro-reload hidden>{t("Open the subscription page", "Abonnementseite öffnen")}</a></p>
     </div>
   </dialog>
@@ -86,6 +86,7 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-en
  for(const d of [sub,useful,safety]){d.querySelector('[data-oc-eng-close]').addEventListener('click',()=>close(d));d.addEventListener('cancel',e=>{if(d===sub&&sending)e.preventDefault();});}
  function openSubscription(email=''){
    if(sending)return;
+   const legacy=document.getElementById('h49-loop');if(legacy?.open)legacy.close();
    form.reset();form.querySelector('[name="email"]').value=email.slice(0,254);subStatus.textContent='';fallback.hidden=true;send.disabled=false;
    text(sub,'#oc-sub-title','Stay in the Loop','Auf dem Laufenden bleiben');
    text(sub,'[data-sub-intro]','Request review and practical technology updates. Confirm your address before receiving updates.','Abonnieren Sie Reviews und praktische Technik-Updates. Bestätigen Sie zuerst Ihre E-Mail-Adresse.');
@@ -136,8 +137,10 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-en
  {en:'What to do first after an account compromise',de:'Was tun, wenn ein Konto kompromittiert wurde?',bodyEn:['Use a trusted device and follow the provider’s official account recovery procedure. Secure the primary email account, change affected credentials, review recovery methods and remove unknown sessions.','Enable stronger authentication where supported. If money or payment details are involved, contact the relevant financial provider through a verified channel immediately. Preserve evidence and seek qualified technical help if access cannot be recovered safely.'],bodyDe:['Nutzen Sie ein vertrauenswürdiges Gerät und die offizielle Kontowiederherstellung des Anbieters. Sichern Sie das Haupt-E-Mail-Konto, ändern Sie betroffene Zugangsdaten, prüfen Sie Wiederherstellungsoptionen und entfernen Sie unbekannte Sitzungen.','Aktivieren Sie nach Möglichkeit stärkere Authentifizierung. Sind Geld oder Zahlungsdaten betroffen, kontaktieren Sie sofort den zuständigen Finanzdienstleister über einen geprüften Kanal. Sichern Sie Belege und holen Sie qualifizierte Hilfe, wenn die Wiederherstellung nicht sicher gelingt.']}
  ];
  function openSafety(index){const a=articles[index];if(!a)return;const de=lang()==='de';safety.querySelector('#oc-safety-title').textContent=de?a.de:a.en;text(safety,'[data-safety-kicker]','DIGITAL SAFETY','DIGITALE SICHERHEIT');const body=safety.querySelector('[data-safety-text]');body.replaceChildren(...(de?a.bodyDe:a.bodyEn).map(v=>{const p=document.createElement('p');p.textContent=v;return p;}));const link=safety.querySelector('[data-safety-archive]');link.href=archive();link.textContent=tr('Read & Learn · Explore Digital Security articles','Lesen & Lernen · Artikel zur digitalen Sicherheit');set(safety.querySelector('[data-oc-eng-close]'),'aria-label',tr('Close','Schließen'));if(!safety.open)safety.showModal();}
+ const homeTriggers=new WeakSet();
  function refresh(){
    if(!host.isConnected)return;
+   for(const b of document.querySelectorAll('[data-oc-subscribe-open]')){if(homeTriggers.has(b))continue;homeTriggers.add(b);b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();openSubscription();},{signal});}
    for(const status of document.querySelectorAll('.loop-subscribe + .loop-status,.loop-subscribe ~ .loop-status')){if(/coming soon|folgt in kürze|noch nicht verfügbar|not been sent/i.test(status.textContent||''))status.textContent=tr('Email confirmation is required.','Eine E-Mail-Bestätigung ist erforderlich.');}
    for(const status of document.querySelectorAll('form.useful-questions .feedback-status')){if(/being prepared|wird vorbereitet|not been sent/i.test(status.textContent||''))status.textContent=tr('Review your feedback before sending.','Prüfen Sie Ihr Feedback vor dem Versand.');}
    const section=document.querySelector('#main-content.safety-hub-phones-parity .editorial-latest');if(!section)return;
@@ -148,12 +151,13 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-en
  window.addEventListener('click',e=>{
    if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const target=e.target instanceof Element?e.target:null;if(!target)return;
    const article=target.closest('[data-oc-safety-article]');if(article){e.preventDefault();e.stopImmediatePropagation();openSafety(Number(article.dataset.ocSafetyArticle));return;}
-   const old=target.closest('button[id$="-loop-subscribe"],.loop-subscribe button,[data-oc-subscribe-open],[data-h44-open="h49-loop"]');
+   const old=target.closest('button[id$="-loop-subscribe"],.loop-subscribe button,[data-oc-subscribe-open],[data-h44-open="h49-loop"],#h49-loop a[data-h44-hash="#stay-in-loop"]');
    if(old&&!old.closest('#oc-engagement,[data-fr-form]')){e.preventDefault();e.stopImmediatePropagation();const email=old.closest('.loop-subscribe')?.querySelector('input[type="email"]')?.value||'';openSubscription(email);}
  },{capture:true,signal});
  window.addEventListener('submit',e=>{const f=e.target;if(!(f instanceof HTMLFormElement))return;if(f.matches('form.useful-questions')){e.preventDefault();e.stopImmediatePropagation();openUseful(f);}}, {capture:true,signal});
+ subStatus.textContent='';send.disabled=false;
  refresh();document.addEventListener('astro:page-load',refresh,{signal});window.addEventListener('pageshow',refresh,{signal});
  // Late localization may alter labels; refresh without a DOM-wide mutation feedback loop.
- let timer=setTimeout(refresh,900);document.addEventListener('astro:before-swap',()=>{controller.abort();clearTimeout(timer);},{once:true});
+ let timer=setTimeout(refresh,900);document.addEventListener('astro:before-swap',()=>{controller.abort();clearTimeout(timer);delete host.dataset.bound;},{once:true});
 })();
 </script>
