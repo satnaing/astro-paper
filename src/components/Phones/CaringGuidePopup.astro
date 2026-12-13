@@ -100,8 +100,11 @@ const guide = [
   .cg-close > span:last-child { font-size: 20px; line-height: 1; }
   .cg-scroll { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 14px; }
   .cg-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: stretch; overflow: hidden; border: 1px solid var(--edge,#c9c5b2); border-radius: 10px; margin-bottom: 14px; }
-  .cg-image { min-width: 0; background: var(--panel,#f2eee2); display: flex; align-items: center; justify-content: center; padding: 10px; }
-  .cg-image img { display: block; width: 100%; height: auto; max-height: 550px; object-fit: contain; border-radius: 6px; }
+  /* V5.1: posters occupy the full image compartment, without a padded frame. */
+  .cg-image { position: relative; min-width: 0; background: var(--panel,#f2eee2); padding: 0; overflow: hidden; }
+  .cg-image::before { content: ""; display: block; padding-top: 109.444444%; }
+  .cg-row:first-child .cg-image::before { padding-top: 125%; }
+  .cg-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center; border-radius: 0; }
   .cg-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(14px,2.5vw,32px); background: var(--surface,#fffdf5); overflow-wrap: anywhere; }
   .cg-reverse .cg-copy { grid-column: 1; grid-row: 1; }
   .cg-reverse .cg-image { grid-column: 2; grid-row: 1; }
@@ -123,7 +126,8 @@ const guide = [
     .cg-scroll { padding: 8px; }
     .cg-row { grid-template-columns: minmax(0,1fr); }
     .cg-reverse .cg-copy,.cg-reverse .cg-image { grid-column: auto; grid-row: auto; }
-    .cg-image img { max-height: 460px; }
+    .cg-image::before, .cg-row:first-child .cg-image::before { display: none; }
+    .cg-image img { position: static; width: 100%; height: auto; max-height: none; object-fit: contain; }
     .cg-copy { padding: 16px; }
   }
 </style>
