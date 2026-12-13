@@ -102,11 +102,11 @@ async function getReadiness({env}) {
     return json({ready:true,version:"1.2",moderationVersion:"V12-A",securityVersion:"V12-C1",rateLimitReady:true,challengeRequired:required,challengeConfigured:configured,autoApprove:automatic(env),turnstileSiteKey:required&&configured?env.REVIEW_TURNSTILE_SITE_KEY:null,emailReady:await mailSchemaReady(env)});
   } catch { return json({ready:false,version:"1.2"},503); }
 }
-// V12-C2D: read-only, current-browser diagnostic. No cookie creation or raw identifiers.
+// V12-C3: read-only, current-browser diagnostic. No cookie creation or raw identifiers.
 async function participantCheck({request,env}) {
   if (!enabled(env)) return fail("unavailable",503);
   const prior=userCookie(request);
-  if(!prior)return json({ready:true,diagnosticVersion:"V12-C2D",cookiePresent:false,assessmentCount:0,legacyBallotPresent:false,qualifiedBallotPresent:false,modelAssessments:{a1:false,s1:false}});
+  if(!prior)return json({ready:true,diagnosticVersion:"V12-C3",cookiePresent:false,assessmentCount:0,legacyBallotPresent:false,qualifiedBallotPresent:false,modelAssessments:{a1:false,s1:false}});
   try {
     const participant=await hash(prior);
     const r=await env.REVIEW_DB.prepare(`SELECT
@@ -117,7 +117,7 @@ async function participantCheck({request,env}) {
       COUNT(CASE WHEN f.kind='comment' AND f.choice='s1' AND v.feedback_id IS NOT NULL THEN 1 END) AS s1
       FROM review_feedback f LEFT JOIN review_feedback_v12 v ON v.feedback_id=f.id
       WHERE f.round_id=? AND f.participant_hash=?`).bind(ROUND,participant).first();
-    return json({ready:true,diagnosticVersion:"V12-C2D",cookiePresent:true,assessmentCount:Number(r.assessment_count),legacyBallotPresent:Number(r.legacy_ballots)>0,qualifiedBallotPresent:Number(r.qualified_ballots)>0,modelAssessments:{a1:Number(r.a1)>0,s1:Number(r.s1)>0}});
+    return json({ready:true,diagnosticVersion:"V12-C3",cookiePresent:true,assessmentCount:Number(r.assessment_count),legacyBallotPresent:Number(r.legacy_ballots)>0,qualifiedBallotPresent:Number(r.qualified_ballots)>0,modelAssessments:{a1:Number(r.a1)>0,s1:Number(r.s1)>0}});
   } catch { return fail("storage-unavailable",503); }
 }
 async function submitFeedback({request,env}) {
@@ -175,9 +175,9 @@ async function submitFeedback({request,env}) {
     const fields='id,round_id,participant_hash,kind,choice,gender,residency,comment,locale,status,consent_version';
     let insert;
     if(data.kind==='comment'){
+      // V12-C3: one V12 assessment per model; historical comments do not consume this allowance.
       insert=q(`INSERT INTO review_feedback(${fields}) SELECT ?,?,?,?,?,?,?,?,?,?,'v1'
-        WHERE NOT EXISTS(SELECT 1 FROM review_feedback f JOIN review_feedback_v12 v ON v.feedback_id=f.id WHERE f.round_id=? AND f.participant_hash=? AND f.kind='comment' AND f.choice=?)
-        AND (SELECT COUNT(*) FROM review_feedback WHERE round_id=? AND participant_hash=? AND kind='comment')<3`,...vals,ROUND,participant,data.choice,ROUND,participant);
+        WHERE NOT EXISTS(SELECT 1 FROM review_feedback f JOIN review_feedback_v12 v ON v.feedback_id=f.id WHERE f.round_id=? AND f.participant_hash=? AND f.kind='comment' AND f.choice=?)`,...vals,ROUND,participant,data.choice);
     }else{
       insert=q(`INSERT OR IGNORE INTO review_feedback(${fields}) SELECT ?,?,?,?,?,?,?,?,?,?,'v1'
         WHERE EXISTS(SELECT 1 FROM review_feedback a JOIN review_feedback_v12 v ON v.feedback_id=a.id WHERE a.id=? AND a.round_id=? AND a.participant_hash=? AND a.kind='comment' AND a.status=? AND (a.choice=? OR ?='unsure') AND v.assessment_id IS NULL AND v.answer_count BETWEEN 5 AND 10 AND NOT EXISTS(SELECT 1 FROM review_admin_exclusions x WHERE x.feedback_id=a.id))
