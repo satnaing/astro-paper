@@ -48,6 +48,10 @@ type Props = HTMLAttributes<"footer"> & {
 };
 
 const { class: className, noMarginTop = false, ...attrs } = Astro.props;
+// V13-E3: real localized footer destinations; no JS needed for links.
+const ocFooterDe = /^\/de(?:\/|$)/.test(Astro.url.pathname) || Astro.currentLocale === "de";
+const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?lang=en") : (ocFooterDe ? "/de" : "") + p;
+
 ---
 
 <footer class:list={["phones-footer", "onocra-brand-footer", { "no-margin-top": noMarginTop }, className]} {...attrs}>
@@ -182,7 +186,7 @@ const { class: className, noMarginTop = false, ...attrs } = Astro.props;
   <div class="phones-footer-inner">
     <!-- Signature at the extreme left, followed by ONOCRA's three pelican values. -->
     <div class="footer-identity">
-      <a class="footer-brand" href="/" aria-label={t("ONOCRA home")}>
+      <a class="footer-brand" href={ocFooterPath("/")} aria-label={t("ONOCRA home")}>
         <img
           src="/phones/brand/faviconsignature.png.onocra-optimized.webp"
           alt={t("ONOCRA O. signature")}
@@ -202,28 +206,28 @@ const { class: className, noMarginTop = false, ...attrs } = Astro.props;
 
     <!-- Consolidated site navigation: the policies page includes privacy, terms and sitemap. -->
     <nav class="footer-links" aria-label={t("Footer navigation")}>
-      <a href="/philosophy/">{t("About & Philosophy")}</a>
-      <a href="/contact/">{t("Contact")}</a>
-      <a href="/policies/">{t("Policies & Site Information")}</a>
+      <a href={ocFooterPath("/philosophy/")}>{t("About & Philosophy")}</a>
+      <a href={ocFooterPath("/contact/")}>{t("Contact")}</a>
+      <a href={ocFooterPath("/policies/")}>{t("Policies & Site Information")}</a>
     </nav>
 
     <!-- Original social order retained; '#' placeholders await real profile URLs. -->
     <nav class="footer-socials" aria-label={t("ONOCRA social links")}>
-      <a href="#" class="social-link social-x" aria-label={t("ONOCRA on X")} title="X">𝕏</a>
-      <a href="#" class="social-link" aria-label={t("ONOCRA on YouTube")} title="YouTube">
+      <a href="https://x.com/onocratech" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link social-x" aria-label={t("ONOCRA on X")} title="X">𝕏</a>
+      <a href="https://www.youtube.com/@OnocraTech" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label={t("ONOCRA on YouTube")} title="YouTube">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
       </a>
-      <a href="#" class="social-link social-tiktok" aria-label={t("ONOCRA on TikTok")} title="TikTok">♪</a>
-      <a href="#" class="social-link" aria-label={t("ONOCRA on Pinterest")} title="Pinterest">
+      <a href="https://www.tiktok.com/@onocratech" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link social-tiktok" aria-label={t("ONOCRA on TikTok")} title="TikTok">♪</a>
+      <a href="https://pin.it/3oKFzhhv8" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label={t("ONOCRA on Pinterest")} title="Pinterest">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1.9 0-4.1.5-6.1l1.5-6.3s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.7.9 1.7 2 0 1.2-.7 2.9-1.1 4.5-.3 1.3.7 2.4 2 2.4 2.4 0 4.2-2.5 4.2-6.1 0-3.2-2.3-5.4-5.6-5.4-3.8 0-6.1 2.9-6.1 5.8 0 1.2.4 2.4 1 3 .1.1.1.3.1.5l-.4 1.5c-.1.5-.5.6-.9.4-2.2-1-3.5-4.1-3.5-6.6C3.1 4.1 6.9 1 13.1 1c5.3 0 9.4 3.8 9.4 8.8 0 5.2-3.3 9.4-7.8 9.4-1.5 0-3-.8-3.4-1.7l-.9 3.6c-.3 1.3-1.3 2.9-1.9 3.8A12 12 0 1 0 12 0Z"/></svg>
       </a>
-      <a href="#" class="social-link" aria-label={t("ONOCRA on Facebook")} title="Facebook">
+      <a href="https://www.facebook.com/profile.php?id=61597266112188" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label={t("ONOCRA on Facebook")} title="Facebook">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg>
       </a>
-      <a href="#" class="social-link" aria-label={t("ONOCRA on Instagram")} title="Instagram">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label="Instagram (platform)" title="Instagram (platform)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.2 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/></svg>
       </a>
-      <a href="mailto:hello@onocra.com" class="social-link" aria-label={t("Email ONOCRA")} title={t("Email")}>
+      <a href={ocFooterPath("/contact/") + "?ocContact=general&ocDirect=1#contact-general"} data-oc-contact-icon data-astro-reload class="social-link" aria-label={t("Email ONOCRA")} title={t("Email")}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm0 2 9 6 9-6H3Zm19 2.4-9.4 6.3a1 1 0 0 1-1.2 0L2 8.4V17a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.4Z"/></svg>
       </a>
     </nav>
