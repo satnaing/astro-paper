@@ -1,11 +1,12 @@
 ---
 // NEW: src/components/Phones/PhonesGalleryV2.astro
-// V4.9 — caring guide, six-brand image readiness, direct flagship reviews link, refined brand badges.
+// V5.0 — 50:50 bilingual Caring Guide pop-up; retains V4.9 gallery functionality.
 // Retains the single gallery-specific header, sidebar and vertical EN/DE rail.
 // Retains V3 catalogue, verified specification and B44 price gates.
 import Layout from "@/layouts/Layout.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
 import ComparisonIntro from "@/components/Phones/ComparisonIntro.astro";
+import CaringGuidePopup from "@/components/Phones/CaringGuidePopup.astro";
 import registryJson from "@/data/ONOCRA_B39_Source_Registry.json";
 import { devices, type Device } from "@/data/devices";
 import { resolvePhoneId } from "@/data/phoneSelectionV19";
@@ -518,32 +519,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
         <section id="advertising" class="pg-ad" aria-label="Advertising space">
           <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT · RESERVED SPACE</strong><p>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
         </section>
-        <section id="caring-guide" class="pg-feature pg-caring-guide" aria-labelledby="pg-caring-title">
-          <p class="pg-kicker">TECHNOLOGY WITH CARE</p>
-          <h2 id="pg-caring-title">ONOCRA Caring Guide for Elderlies and Children</h2>
-          <div class="pg-caring-intro">
-            <p>Technology should fit the person, not the other way around.</p>
-            <p>For older loved ones, prioritise accessibility, easy communication and everyday confidence.</p>
-            <p>For children, balance learning and connection with age-appropriate safeguards and family guidance.</p>
-          </div>
-          <details class="pg-fold pg-caring-details">
-            <summary><span>Read our guidance for older people and children</span><span class="pg-caring-plus" aria-hidden="true">＋</span></summary>
-            <div class="pg-caring-text">
-              <h3>For older loved ones</h3>
-              <p>Choose a phone with clearly readable text, comfortable controls, adjustable sound and dependable battery life. A familiar interface, a simple home screen and well-placed contacts can matter more than additional features.</p>
-              <p>Check accessibility options, hearing or vision preferences, emergency calling and software support before purchasing. Involve the person in the choice and help them practise everyday tasks at their own pace; preserve their independence and privacy.</p>
-              <p>Discuss suspicious calls, messages and payment requests. Agree on a trusted way to ask for help without sharing passwords, verification codes or unnecessary personal information.</p>
-              <h3>For children and young people</h3>
-              <p>Choose according to age, maturity, actual communication and learning needs, not brand pressure. Consider a durable device, suitable software support and family-managed settings that can evolve as the child grows.</p>
-              <p>Set age-appropriate app permissions, purchase approvals, privacy and content controls together. Agree on healthy routines, discuss online contact and scams, and encourage children to seek help if something feels uncomfortable. Use controls as guidance, not a substitute for conversation.</p>
-              <p>Compare the total cost, accessibility, update support and relevant specifications across compatible devices. The right choice is one that serves the family's needs without paying for features they do not require.</p>
-              <nav class="pg-caring-links" aria-label="Further caring guidance">
-                <a href="/phones/#parenting-heading" data-astro-reload>Explore Digital Parenting →</a>
-                <a href={comparisonLink} data-onocra-comparison-entry data-astro-reload>Compare suitable phones →</a>
-              </nav>
-            </div>
-          </details>
-        </section>
+        <CaringGuidePopup comparisonLink={comparisonLink} />
         <section id="gallery-models" aria-label="Browse phone models">
           <header class="pg-section-heading pg-gallery-heading"><div><h1>Phones Gallery</h1><p>Compare independently. Choose with confidence.</p></div></header>
           <div class="pg-upper">
