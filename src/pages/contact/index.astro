@@ -725,6 +725,63 @@ html:has(main.ct-contact-page) .ct-sidebar-ad {display:none;}
 
 <style is:inline>
 .ct-communication{width:min(540px,94vw);max-height:90dvh;overflow:auto;padding:0;border:1px solid #bba36e;border-radius:15px;background:#fffdf5;color:#17382b;box-shadow:0 16px 60px #0007;margin:auto;font:16px/1.45 system-ui,sans-serif}.ct-communication::backdrop{background:#071c15a8}.ct-communication header,.ct-communication footer{background:#143b2e;color:#f4e6c2;padding:16px;display:flex;justify-content:space-between;align-items:center}.ct-communication header h2{font-size:20px;margin:4px 0 0;color:#fffdf5}.ct-communication header button{background:transparent;color:white;border:1px solid #c4aa77;font-size:24px;border-radius:6px;min-width:44px;min-height:44px}.ct-comm-body{padding:18px}.ct-comm-options{display:grid;gap:9px}.ct-communication .ct-comm-options a,.ct-communication button:not([data-close]){display:block;text-align:left;text-decoration:none;background:#f4efdf;color:#143b2e;border:1px solid #bba36e;border-radius:7px;padding:11px;font:inherit;cursor:pointer;min-height:44px}.ct-communication button[data-direct],.ct-communication button[type=submit]{background:#143b2e;color:white;font-weight:bold}.ct-communication button:disabled{opacity:.5;cursor:not-allowed}.ct-communication :focus-visible{outline:3px solid #96712b;outline-offset:3px}.ct-communication form{margin-top:16px}.ct-communication form[hidden]{display:none}.ct-communication form label{display:block;margin:12px 0}.ct-communication input:not([type=checkbox]),.ct-communication textarea{box-sizing:border-box;width:100%;display:block;padding:10px;background:white;color:#143b2e;border:1px solid #8b9b8e;border-radius:6px;font:inherit}.ct-communication .ct-comm-consent{display:flex;gap:8px;align-items:flex-start}.ct-communication form p,.ct-communication footer{font-size:13px}.ct-communication [data-status]{min-height:1.4em;overflow-wrap:anywhere}.ct-communication #ct-comm-address{font-weight:700;overflow-wrap:anywhere}
+/* V13-DE2: popup contrast. Use the same theme selectors as the Contact page. */
+#main-content #ct-communication {
+  --comm-bg:#fffdf5; --comm-ink:#17382b; --comm-muted:#40594a;
+  --comm-header:#f2ead6; --comm-title:#17382b; --comm-gold:#78520a;
+  --comm-option:#f4efdf; --comm-line:#a68b51;
+  --comm-action:#143b2e; --comm-action-ink:#fffdf5;
+  --comm-field:#ffffff; --comm-field-line:#718779; --comm-focus:#85631c;
+  background:var(--comm-bg)!important; color:var(--comm-ink)!important;
+  border-color:var(--comm-line); color-scheme:light;
+}
+html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content #ct-communication {
+  --comm-bg:#10271f; --comm-ink:#fff7e5; --comm-muted:#e4dfcf;
+  --comm-header:#0e2c22; --comm-title:#fff7e5; --comm-gold:#f4d488;
+  --comm-option:#18382c; --comm-line:#c7ab6a;
+  --comm-action:#f4d488; --comm-action-ink:#10271f;
+  --comm-field:#0f201a; --comm-field-line:#a3b5a5; --comm-focus:#f4d488;
+  color-scheme:dark;
+}
+#main-content #ct-communication > :is(header,footer) {
+  background:var(--comm-header)!important; color:var(--comm-title)!important;
+}
+#main-content #ct-communication > header strong {
+  display:block; color:var(--comm-gold)!important; font-weight:800; letter-spacing:.04em;
+}
+#main-content #ct-communication :is(h1,h2,h3) {
+  color:var(--comm-title)!important; text-shadow:none!important; opacity:1;
+}
+#main-content #ct-communication #ct-comm-title {font-size:22px; margin:4px 0 0; line-height:1.25;}
+#main-content #ct-communication > header button[data-close] {
+  background:transparent!important; color:var(--comm-title)!important; border-color:var(--comm-line);
+}
+#main-content #ct-communication .ct-comm-body {color:var(--comm-ink)!important;}
+#main-content #ct-communication :is(p,label) {color:var(--comm-ink)!important; opacity:1;}
+#main-content #ct-communication #ct-comm-address {
+  font-weight:700; overflow-wrap:anywhere; color:var(--comm-gold)!important; margin:0 0 12px;
+}
+#main-content #ct-communication .ct-comm-options a,
+#main-content #ct-communication button:not([data-close]) {
+  background:var(--comm-option)!important; color:var(--comm-ink)!important;
+  border-color:var(--comm-line); opacity:1;
+}
+#main-content #ct-communication button:is([data-direct],[type=submit]) {
+  background:var(--comm-action)!important; color:var(--comm-action-ink)!important; font-weight:700;
+}
+#main-content #ct-communication button:disabled {opacity:.65; cursor:not-allowed;}
+#main-content #ct-communication :focus-visible {outline:3px solid var(--comm-focus); outline-offset:3px;}
+#main-content #ct-communication form[hidden] {display:none!important;}
+#main-content #ct-communication form label {font-weight:600;}
+#main-content #ct-communication :is(input:not([type=checkbox]),textarea) {
+  background:var(--comm-field)!important; color:var(--comm-ink)!important;
+  border-color:var(--comm-field-line);
+}
+#main-content #ct-communication form p {color:var(--comm-muted)!important;}
+#main-content #ct-communication form p a {color:var(--comm-gold)!important; text-decoration:underline;}
+#main-content #ct-communication > footer {color:var(--comm-gold)!important;}
+#main-content #ct-communication [data-status] {font-weight:600;}
+
 </style>
 
 <script is:inline data-astro-rerun>
