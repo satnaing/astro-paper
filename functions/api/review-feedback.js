@@ -361,8 +361,10 @@ async function sendWelcomeAfterConfirmation(env, candidate, confirmedAt, confirm
       method:'POST',headers:{'Authorization':'Bearer '+env.REVIEW_EMAIL_API_KEY,'Content-Type':'application/json','Idempotency-Key':'onocra-welcome-'+confirmHash},
       body:JSON.stringify({from:MAIL_FROM,to:[row.email],...content}),signal:AbortSignal.timeout(10000)
     });
+    // eslint-disable-next-line no-console -- Preserve non-sensitive welcome-email operational diagnostics.
     if(!sent.ok)console.warn('V13-F3 welcome provider rejected request');
     await sent.body?.cancel().catch(()=>{});
+  // eslint-disable-next-line no-console -- Preserve non-sensitive welcome-email operational diagnostics.
   } catch {console.warn('V13-F3 welcome delivery uncertain');}
 }
 
@@ -482,6 +484,7 @@ async function subscriptionAction({request,env}) {
       let welcomeCandidate=null;
       if(emailConfigured(env))try{
         welcomeCandidate=await mailQ(db,`SELECT s.email,d.unsubscribe_id FROM review_subscribers s JOIN review_subscription_delivery d ON s.email=d.email WHERE d.confirm_hash=? AND d.confirm_expires>? AND s.status='pending_confirmation' AND s.consent_version='v2-email-double-opt-in' AND ${excluded}`,h,now).first();
+      // eslint-disable-next-line no-console -- Preserve non-sensitive welcome-email operational diagnostics.
       }catch{console.warn('V13-F3 welcome lookup unavailable');}
       const result=await db.batch([
         mailQ(db,"UPDATE review_subscribers AS s SET status='confirmed' WHERE status='pending_confirmation' AND "+excluded+" AND EXISTS(SELECT 1 FROM review_subscription_delivery d WHERE d.email=s.email AND d.confirm_hash=? AND d.confirm_expires>?)",h,now),
