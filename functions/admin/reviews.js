@@ -255,7 +255,7 @@ async function mutate(db,form,password) {
 // V11: computer moderation stays isolated from phones and subscriptions.
 const computerActive="NOT EXISTS (SELECT 1 FROM computer_review_admin_exclusions x WHERE x.feedback_id=f.id)";
 const computerLink=(round='',extra='')=>ROUTE+'?section=computers'+(round?'&round='+encodeURIComponent(round):'')+extra;
-const sectionNav=selected=>'<nav aria-label="Review programmes"><a href="'+ROUTE+'"'+(selected==='phones'?' aria-current="page"':'')+'>Phones reviews</a><a href="'+computerLink()+'"'+(selected==='computers'?' aria-current="page"':'')+'>Computers &amp; laptops reviews</a></nav>';
+const sectionNav=selected=>'<nav aria-label="Review programmes"><a href="'+ROUTE+'"'+(selected==='phones'?' aria-current="page"':'')+'>Phones reviews</a><a href="'+computerLink()+'"'+(selected==='computers'?' aria-current="page"':'')+'>Computers &amp; laptops reviews</a><a href="/admin/notifications" class="button">Subscriber Notifications</a></nav>';
 function computerNames(env,round){
   const names=new Map([['unsure','Not sure']]);
   if(round===env.COMPUTER_REVIEW_ROUND){try{const entries=JSON.parse(env.COMPUTER_REVIEW_NOMINEES||'[]');if(Array.isArray(entries))for(const n of entries)if(n&&typeof n.id==='string'&&typeof n.name==='string'&&n.id!=='unsure')names.set(n.id,n.name);}catch{}}
