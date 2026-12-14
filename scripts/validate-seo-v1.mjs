@@ -105,7 +105,7 @@ for (const route of bilingual) {
     const startup = html.slice(start, stop);
     let stored = saved;
     const redirects = [];
-    const result = runInNewContext("(() => {" + startup + "\\nreturn active;})()", {
+    const result = runInNewContext("(() => {" + startup + "\nreturn active;})()", {
       URL,
       location: { href: origin + path + "#terms", replace: value => redirects.push(value) },
       localStorage: { getItem: () => stored, setItem: (_key, value) => { stored = value; } },
@@ -115,5 +115,5 @@ for (const route of bilingual) {
     assert.deepEqual(redirects, [], path + " must not redirect to stored preference");
   }
 }
-process.stdout.write("PASS native EN/DE routes override conflicting saved language preferences.\\n");
+process.stdout.write("PASS native EN/DE routes override conflicting saved language preferences.\n");
 process.stdout.write("PASS 22 sitemap URLs, 8 bilingual documents, 22 noindex pages and 16 redirect rules; repaired links verified.\n");
