@@ -6,9 +6,9 @@ import { join } from "node:path";
 const root = process.argv[2] || "dist";
 const origin = "https://onocra.com";
 const english = [
-  "/", "/about/", "/computers/", "/contact/", "/digital-parenting/",
+  "/", "/computers/", "/contact/", "/digital-parenting/",
   "/editorial/diagnosticsguides/", "/guides/", "/internet/", "/philosophy/",
-  "/phones/", "/phones/apple/", "/phones/articles/smartphone-holiday-buying-2026/",
+  "/phones/", "/phones/articles/smartphone-holiday-buying-2026/",
   "/phones/gallery/", "/phones/methodology/", "/phones/reviews/",
   "/phones/reviews/generations/samsung-s26/",
   "/phones/reviews/models/samsung-galaxy-s26/",
@@ -16,6 +16,7 @@ const english = [
 ];
 const bilingual = ["/contact/", "/philosophy/", "/phones/", "/policies/"];
 const excluded = [
+  "/phones/apple/",
   "/computers/flagship-reviews/", "/computers/gallery/", "/computers/reviews/",
   ...["models", "priorities", "verdict", "who"].map(x => "/computers/reviews/" + x + "/"),
   ...[2, 3, 4, 5].map(x => "/guides/step-" + x + "/"),
@@ -55,4 +56,34 @@ for (const route of bilingual) {
   process.stdout.write("PASS bilingual metadata: " + route + "\n");
 }
 for (const path of excluded) assert.match(robots(page(path)), /noindex/, path + " exclusion");
-process.stdout.write("PASS 24 sitemap URLs, robots.txt, 8 bilingual documents and 21 excluded pages.\n");
+// Check permanent redirect rules and real destination anchors.
+const redirectRules = read("_redirects").split(/\r?\n/).filter(Boolean);
+const legacy = [
+  ["/about", "/philosophy/"],
+  ["/de/about", "/de/philosophy/"],
+  ["/privacy", "/policies/#privacy"],
+  ["/de/privacy", "/de/policies/#privacy"],
+  ["/terms", "/policies/#terms"],
+  ["/de/terms", "/de/policies/#terms"],
+  ["/phones/reviews/methodology", "/phones/methodology/"],
+  ["/de/phones/reviews/methodology", "/de/phones/methodology/"],
+];
+for (const [from, to] of legacy) {
+  for (const source of [from, from + "/"]) {
+    assert.ok(redirectRules.includes(source + " " + to + " 301"), source + " redirect");
+  }
+  const [path, anchor] = to.split("#");
+  const html = page(path);
+  if (anchor) assert.ok(tags(html, "section").some(t => attr(t, "id") === anchor), to + " destination anchor");
+}
+for (const prefix of ["", "/de"]) {
+  const hub = page(prefix + "/phones/");
+  const gallery = page(prefix + "/phones/gallery/");
+  const hrefs = html => tags(html, "a").map(t => attr(t, "href"));
+  assert.ok(hrefs(hub).includes(prefix + "/phones/methodology/"), prefix + " methodology link");
+  for (const anchor of ["privacy", "terms"]) {
+    assert.ok(hrefs(gallery).includes(prefix + "/policies/#" + anchor), prefix + " footer " + anchor);
+  }
+  assert.match(robots(page(prefix + "/phones/apple/")), /noindex/);
+}
+process.stdout.write("PASS 22 sitemap URLs, 8 bilingual documents, 22 noindex pages and 16 redirect rules; repaired links verified.\n");
