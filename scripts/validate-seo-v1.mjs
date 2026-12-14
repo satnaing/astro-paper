@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 
 const root = process.argv[2] || "dist";
 const origin = "https://onocra.com";
@@ -93,4 +94,26 @@ for (const prefix of ["", "/de"]) {
   }
   assert.match(robots(page(prefix + "/phones/apple/")), /noindex/);
 }
+// Exercise the actual inline language startup code from the built page.
+for (const route of bilingual) {
+  for (const [prefix, lang, saved] of [["", "en", "de"], ["/de", "de", "en"]]) {
+    const path = prefix + route;
+    const html = page(path);
+    const start = html.indexOf("const KEY='onocra.site.language.v1'");
+    const stop = html.indexOf("window.onocraSiteLanguage=active;", start);
+    assert.ok(start >= 0 && stop > start, path + " language startup script");
+    const startup = html.slice(start, stop);
+    let stored = saved;
+    const redirects = [];
+    const result = runInNewContext("(() => {" + startup + "\\nreturn active;})()", {
+      URL,
+      location: { href: origin + path + "#terms", replace: value => redirects.push(value) },
+      localStorage: { getItem: () => stored, setItem: (_key, value) => { stored = value; } },
+    });
+    assert.equal(result, lang, path + " explicit route language");
+    assert.equal(stored, lang, path + " saved language");
+    assert.deepEqual(redirects, [], path + " must not redirect to stored preference");
+  }
+}
+process.stdout.write("PASS native EN/DE routes override conflicting saved language preferences.\\n");
 process.stdout.write("PASS 22 sitemap URLs, 8 bilingual documents, 22 noindex pages and 16 redirect rules; repaired links verified.\n");
