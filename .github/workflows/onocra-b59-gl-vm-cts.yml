@@ -1,0 +1,254 @@
+name: ONOCRA - B59 GL VM CTS Integration
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Commit only after validation; no new scores or pricing changes'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: onocra-b59-gl-vm-cts
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - name: Apply guarded B59 evidence connection
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s src/lib/criticalSpecsCTS.ts
+          test -s src/data/phones/ONOCRA_CTS_V2_Candidate.json
+          grep -q ONOCRA_B58_CTS_GROUPED src/components/Phones/PhonesGalleryV2.astro
+          cat > src/lib/ctsComparisonB59.ts <<'TS_B59'
+          // ONOCRA B59: server-side, descriptive-only projection of CTS evidence.
+          import { getCriticalSpecsCTS, auditCriticalSpecsCTS, type CTSMarket } from './criticalSpecsCTS';
+          const markets: CTSMarket[] = ['US','UK','DE'];
+          const variants = new Set(['chipset','ram','storage','network','sim']);
+          const measured = new Set(['cpuTest','gpuTest','sustained','cameraTest','videoTest','enduranceTest','fullChargeTest']);
+          const domains: Record<string,string[]> = {Apple:['apple.com'],Samsung:['samsung.com'],Google:['google.com'],Xiaomi:['mi.com','xiaomi.com'],Motorola:['motorola.com','motorolanews.com'],Nothing:['nothing.tech']};
+          export type CTSReference = {value:string;source:string;scope:string;note:string;checkedAt:string;researchOnly:true;ctsCandidate:true;publicationApproved:false;scoreApproved:false};
+          const str = (v:unknown):string => typeof v==='string'||typeof v==='number'?String(v).trim():'';
+          function sourceURL(v:unknown,brand:string):string {
+            try {const u=new URL(str(v));return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&(domains[brand]||[]).some(x=>u.hostname===x||u.hostname.endsWith('.'+x))?u.href:'';}catch{return '';}
+          }
+          function cleanValue(v:unknown,key:string):string {
+            const value=Array.isArray(v)?v.map(x=>typeof x==='number'&&(key==='ram'||key==='storage')?x+' GB':str(x)).filter(Boolean).join(' / '):typeof v==='number'&&key==='battery'?v+' mAh':str(v);
+            return value&&!/^(unknown|not verified|not documented|n\/a|not disclosed|not located|not established|research pending|not recorded|unverified|unavailable|missing|pending|—)(?:$|[ .:;])/i.test(value)?value:'';
+          }
+          function reference(key:string,e:any,brand:string,market:CTSMarket,existing:boolean):CTSReference|null {
+            if(measured.has(key))return null;
+            const raw=e.raw||{}, value=cleanValue(e.value,key);
+            const source=sourceURL(existing?e.source:raw.source||raw['Source URL'],brand);
+            const kind=str(raw.kind||raw.evidenceKind||raw['Evidence kind']||raw['Source scope']||raw.Scope);
+            const status=str(raw.status||raw.originalStatus);
+            if(!source||!value||/conflict|exception|not located|not verified|undisclosed|unclassified/i.test(status))return null;
+            if(!existing&&(!/manufacturer/i.test(kind)||/independent|secondary|mixed|partial|unclassified/i.test(kind)))return null;
+            if(variants.has(key)){
+              if(existing&&e.applicability!=='local-source')return null;
+              if(!existing&&(e.applicability!=='candidate-target-match'||(e.market&&e.market!==market)))return null;
+            }
+            return {value,source,scope:str(existing?e.scope:raw.sourceScope||raw['Source scope']||raw.Scope||e.market)||'Source-market reference',note:str(raw.limit||raw.Limit||raw.note),checkedAt:str(raw.checkedAt||raw.Checked||raw['Checked']),researchOnly:true,ctsCandidate:true,publicationApproved:false,scoreApproved:false};
+          }
+          export function buildCTSComparisonIndex(ids:readonly string[]){
+            const audit=auditCriticalSpecsCTS();
+            if(audit.liveModels!==147||audit.candidateModels!==147||audit.missingCandidates.length||audit.orphanCandidates.length||audit.duplicateLiveIds||audit.approvedNewScores)throw new Error('B59 CTS inventory mismatch '+JSON.stringify(audit));
+            const output:Record<string,Record<string,Record<string,CTSReference[]>>>={};
+            for(const id of new Set(ids)){
+              for(const market of markets){
+                const result=getCriticalSpecsCTS(id,market);if(!result)continue;
+                const fields:Record<string,CTSReference[]>={};
+                for(const group of result.groups)for(const f of group.fields){
+                  const key=String(f.field);
+                  // Prefer the same-market source-linked baseline. Otherwise retain distinct
+                  // candidate values as references; do not choose a winner between conflicts.
+                  const existing=(f.existing||[]).map((e:any)=>reference(key,e,result.brand,market,true)).filter(Boolean) as CTSReference[];
+                  const candidates=(f.candidates||[]).map((e:any)=>reference(key,e,result.brand,market,false)).filter(Boolean) as CTSReference[];
+                  const unique=new Map<string,CTSReference>();
+                  for(const e of existing.length?existing:candidates){const k=e.value.toLowerCase().replace(/\s+/g,' ');if(!unique.has(k))unique.set(k,e);}
+                  if(unique.size)fields[key]=[...unique.values()];
+                }
+                (output[id]??={})[market]=fields;
+              }
+            }
+            if(Object.keys(output).length!==147||Object.values(output).some(x=>Object.keys(x).length!==3))throw new Error('B59 missing regional CTS records');
+            return output;
+          }
+          TS_B59
+          cat > "$RUNNER_TEMP/b59_patch.py" <<'PY_B59'
+          from pathlib import Path
+          p=Path('src/pages/phones/reviews/verdict/index.astro')
+          s=p.read_text()
+          marker='ONOCRA_B59_CTS_COMPARISON'
+          if marker in s:
+              print('B59 already applied');raise SystemExit(0)
+          def replace(old,new):
+              global s
+              if s.count(old)!=1:raise SystemExit(f'B59 anchor absent or ambiguous ({s.count(old)}): {old[:130]}')
+              s=s.replace(old,new,1)
+          replace('import { appleRegionalData } from "@/data/appleRegionalData";', 'import { appleRegionalData } from "@/data/appleRegionalData";\nimport { buildCTSComparisonIndex } from "@/lib/ctsComparisonB59";\n// ONOCRA_B59_CTS_COMPARISON — descriptive-only fallback; B52 and B44 unchanged.\nconst ctsComparison = buildCTSComparisonIndex(devices.filter(d=>d.category===\'phones\').map(d=>d.id));')
+          replace('JSON.stringify({ devices, leaps, sourcesNote, glApple: appleRegionalData })','JSON.stringify({ devices, leaps, sourcesNote, glApple: appleRegionalData, ctsComparison })')
+          replace('import { b53Index, renderB53Measurements }','import { b53Index, renderB53Measurements, B53_METHODS }')
+          replace('const glField=(device:any,field:string):any|null=>{','const legacyGlField=(device:any,field:string):any|null=>{')
+          replace('  const glNumber=(s:any,key:string):{n:number,unit:string}|null=>{', '  const ctsRefs=(device:any,key:string):any[]=>{\n    if(!device||![\'US\',\'UK\',\'DE\'].includes(state.region))return [];\n    const items=payload.ctsComparison?.[device.id]?.[state.region]?.[key];\n    return Array.isArray(items)?items.filter(e=>e?.researchOnly===true&&e.ctsCandidate===true&&e.scoreApproved===false&&e.publicationApproved===false&&typeof e.value===\'string\'&&safeExternal(e.source)):[];\n  };\n  const glField=(device:any,field:string):any|null=>{\n    const original=legacyGlField(device,field);\n    if(original&&String(original.value??\'\').trim()&&!/^(not documented|not verified|unknown|unavailable|n\\/a|—)$/i.test(String(original.value).trim()))return original;\n    const refs=ctsRefs(device,field);\n    // Conflicting candidate descriptions stay separate, never become a comparison fact.\n    return refs.length===1?{...refs[0],sourceType:\'CTS manufacturer reference; validation pending\'}:null;\n  };\n  const ctsReferenceHTML=(e:any)=>`<span class="b59-reference" data-b59-reference data-no-translate><span class="b59-value">${safeText(e.value,500)}</span><small>${b30Text(\'Research reference — not publication-validated\',\'Recherchehinweis — nicht zur Veröffentlichung validiert\')} · ${safeText(e.scope,160)}${e.checkedAt?\' · \'+safeText(e.checkedAt,30):\'\'}</small><small><a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">${b30Text(\'Manufacturer source\',\'Herstellerquelle\')} ↗</a>${e.note?\' · \'+safeText(e.note,260):\'\'}</small></span>`;\n  const ctsLabHTML=(d:any,key:string):string=>{\n    const entry=b53Evidence.get(d?.id);\n    if(!entry||entry.brand!==d?.brand)return \'\';\n    const metrics=(key===\'cpuTest\'?[\'single\',\'multi\']:key===\'gpuTest\'?[\'gpu\']:key===\'enduranceTest\'?[\'wifi\',\'wifi_unspecified\']:[]) as (keyof typeof B53_METHODS)[];\n    return metrics.map(k=>{\n      const e=entry.measurements[k];if(!e)return \'\';\n      const m=B53_METHODS[k];\n      return `<span class="b59-reference" data-b59-lab data-no-translate><span class="b59-value">${b30Text(m.en,m.de)}: ${safeText(e.value,30)} ${esc(m.unit)}</span><small>${b30Text(\'Independent observation; matched comparison and local variant unverified\',\'Unabhängiger Messwert; Vergleichbarkeit und lokale Variante nicht bestätigt\')} · ${safeText(e.testedConfiguration,220)}</small><small><a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener noreferrer">${b30Text(\'Test source\',\'Testquelle\')} ↗</a></small></span>`;\n    }).join(\'\');\n  };\n  const glNumber=(s:any,key:string):{n:number,unit:string}|null=>{')
+          replace("if(!x||!y)return 'missing';","if(!x||!y||x.ctsCandidate||y.ctsCandidate)return 'missing';")
+          replace("tone==='neutral'?'Change recorded · benefit unverified'","tone==='neutral'?'Reference or difference · benefit unverified'")
+          replace('  const glShownSpec=(d:any,key:string)=>{\n    const e=glField(d,key);\n    return e? safeText(e.value,220)+(e.researchOnly?`<small class="s5-spec-source">${safeText(e.scope,130)} · <a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">Manufacturer reference ↗</a> · ${safeText(e.note,220)}</small>`:\'\'):\'<span class="gl10-missing">Not documented</span>\';\n  };','  const glShownSpec=(d:any,key:string)=>{\n    const e=glField(d,key);\n    if(e&&!e.ctsCandidate)return safeText(e.value,220)+(e.researchOnly?`<small class="s5-spec-source">${safeText(e.scope||e.sourceScope,130)} · <a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">Manufacturer reference ↗</a> · ${safeText(e.note||e.sourceNote,220)}</small>`:\'\');\n    const refs=ctsRefs(d,key);\n    if(refs.length)return (refs.length>1?`<small data-no-translate>${b30Text(\'Multiple reference descriptions; reconciliation pending\',\'Mehrere Quellenangaben; Abgleich ausstehend\')}</small>`:\'\')+refs.map(ctsReferenceHTML).join(\'\');\n    const lab=ctsLabHTML(d,key);\n    return lab||\'<span class="gl10-missing">Not documented</span>\';\n  };')
+          replace("      p=now?safeText(now.value,100):'Unverified';\n      a=old?safeText(old.value,100):'Unverified';","      p=glShownSpec(primary,t.field);\n      a=glShownSpec(other,t.field);")
+          # Add DOM pair identity without changing existing layout.
+          replace('<article class="gl7-card" aria-label="Generational comparison ${index}">','<article class="gl7-card" data-b59-primary="${esc(primary.id)}" data-b59-alternative="${esc(other.id)}" aria-label="Generational comparison ${index}">')
+          replace('<article class="vm16-pair vm17-pair" aria-label="Value comparison ${i}">','<article class="vm16-pair vm17-pair" data-b59-primary="${esc(primary.id)}" data-b59-alternative="${esc(other.id)}" aria-label="Value comparison ${i}">')
+          s += '\n<style is:global>\n#verdict .b59-reference{display:block;overflow-wrap:anywhere;margin:3px 0 8px}\n#verdict .b59-value{display:block;font-weight:650}\n#verdict .b59-reference small{display:block;font-size:.75rem;line-height:1.4;font-weight:400}\n#verdict .b59-reference a{text-decoration:underline;color:inherit}\n</style>\n'
+          p.write_text(s)
+          print('PASS B59 guarded patch: original score, price and legacy evidence functions retained')
+          PY_B59
+          python "$RUNNER_TEMP/b59_patch.py"
+          git diff --check
+          git diff --exit-code -- src/lib/scoreAssessmentB52.ts src/lib/b44Pricing.ts src/lib/b44VerdictPricing.ts src/data/phones/ONOCRA_CTS_V2_Candidate.json src/components/Phones/PhonesGalleryV2.astro
+      - name: Install and compile
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Audit central comparison data
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/b59_static.py" <<'PY_B59'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json,collections
+          class Data(HTMLParser):
+              def __init__(self):super().__init__();self.active=False;self.parts=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='script' and dict(attrs).get('id')=='data':self.active=True
+              def handle_endtag(self,tag):
+                  if tag=='script':self.active=False
+              def handle_data(self,data):
+                  if self.active:self.parts.append(data)
+          p=Path('dist/phones/reviews/verdict/index.html');assert p.exists()
+          x=Data();x.feed(p.read_text());payload=json.loads(''.join(x.parts));j=payload['ctsComparison']
+          assert len(j)==147,len(j)
+          count=0;coverage=collections.Counter()
+          for id,markets in j.items():
+              assert set(markets)=={'US','UK','DE'},id
+              for market,fields in markets.items():
+                  for field,refs in fields.items():
+                      assert field not in {'cpuTest','gpuTest','sustained','cameraTest','videoTest','enduranceTest','fullChargeTest'}
+                      assert refs and len({e['value'].strip().lower() for e in refs})==len(refs)
+                      for e in refs:
+                          assert e['researchOnly'] is True and e['scoreApproved'] is False and e['publicationApproved'] is False and e['ctsCandidate'] is True
+                          assert e['source'].startswith('https://') and e['value']
+                          count+=1;coverage[field]+=1
+          assert count>0 and coverage['support']>0 and coverage['ipRating']>0
+          print('PASS 147 model IDs, 441 regional CTS maps, '+str(count)+' descriptive references; no new score approvals')
+          print('Reference counts by field:',dict(coverage))
+          Path(__import__('os').environ['RUNNER_TEMP'],'b59-coverage.json').write_text(json.dumps({'modelCount':len(j),'regionalMaps':441,'references':count,'byField':dict(coverage)},indent=2))
+          PY_B59
+          python "$RUNNER_TEMP/b59_static.py"
+      - name: Validate GL and VM in desktop and mobile browsers
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/b59-pw" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/b59-pw/node_modules/.bin/playwright" install --with-deps chromium
+          cat > "$RUNNER_TEMP/b59-pw/test.cjs" <<'JS_B59'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const pairs=[['iphone17-promax','SAMSUNG-GALAXYS26ULTRA'],['google-pixel-9a','xiaomi-15'],['motorola-edge-50-neo','nothing-phone-3']];
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           let references=0,lab=0;
+           try{
+            for(const viewport of [{width:1440,height:1000},{width:390,height:844}])for(const lang of ['en','de']){
+             const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+             await page.addInitScript(lang=>localStorage.setItem('onocra.site.language.v1',lang),lang);
+             try{
+              for(const market of ['US','UK','DE'])for(const [primary,alternative] of pairs){
+               const q=new URLSearchParams({mode:'brands',cat:'phones',region:market,model:primary,compare:alternative,prio:'battery,camera,longevity'});
+               const url=`http://127.0.0.1:4173${lang==='de'?'/de':''}/phones/reviews/verdict/?${q}`;
+               const response=await page.goto(url,{waitUntil:'domcontentloaded'});assert.ok(response?.ok(),url);
+               const gl=page.locator('#s5-gl .gl7-card').first(),vm=page.locator('#s5-vm .vm16-pair').first();
+               await gl.waitFor({state:'attached'});await vm.waitFor({state:'attached'});
+               assert.equal(await gl.getAttribute('data-b59-primary'),primary);assert.equal(await gl.getAttribute('data-b59-alternative'),alternative);
+               assert.equal(await vm.getAttribute('data-b59-primary'),primary);assert.equal(await vm.getAttribute('data-b59-alternative'),alternative);
+               assert.equal(await gl.locator('[data-gl10-area]').count(),6);assert.equal(await gl.locator('.gl10-table tbody tr').count(),24);
+               assert.equal(await vm.locator('[data-vm16-area]').count(),4);assert.equal(await vm.locator('.vm16-table tbody tr').count(),15);
+               assert.equal(await gl.locator('.gl13-score-core b').textContent(),'—');assert.equal(await vm.locator('.vm16-gauge b').textContent(),'—');
+               for(const block of [gl,vm]){
+                references+=await block.locator('[data-b59-reference]').count();lab+=await block.locator('[data-b59-lab]').count();
+                for(const a of await block.locator('[data-b59-reference] a,[data-b59-lab] a').all())assert.ok((await a.getAttribute('href')).startsWith('https://'));
+               }
+               // Verify newly integrated reference rows are reachable through normal disclosure controls.
+               await page.locator('#s5-gl > summary').click();
+               await gl.locator('.gl7-research > summary').click();
+               const source=gl.locator('[data-b59-reference]').first();
+               if(await source.count()){
+                const area=source.locator('xpath=ancestor::details[@data-gl10-area]');
+                if(await area.getAttribute('open')===null)await area.locator(':scope > summary').click();
+                await source.waitFor({state:'visible'});
+                assert.ok((await source.locator(`[data-b30-lang=${lang}]`).first().textContent()).length>0);
+                if(market==='DE'&&primary==='google-pixel-9a')await page.screenshot({path:`${process.env.RUNNER_TEMP}/b59-${viewport.width}-${lang}-gl.png`});
+               }
+               await page.locator('#s5-vm > summary').click();
+               const vmSource=vm.locator('[data-b59-reference],[data-b59-lab]').first();
+               if(await vmSource.count()){
+                const area=vmSource.locator('xpath=ancestor::details[@data-vm16-area]');
+                if(await area.getAttribute('open')===null)await area.locator(':scope > summary').click();
+                await vmSource.waitFor({state:'visible'});
+                if(market==='DE'&&primary==='google-pixel-9a')await page.screenshot({path:`${process.env.RUNNER_TEMP}/b59-${viewport.width}-${lang}-vm.png`});
+               }
+               console.log(`PASS ${viewport.width} ${lang} ${market}: ${primary} / ${alternative}`);
+              }
+              assert.equal(errors.length,0,errors.join('\n'));
+             }catch(e){console.error(page.url(),errors);await page.screenshot({path:`${process.env.RUNNER_TEMP}/b59-${viewport.width}-${lang}-failure.png`}).catch(()=>{});throw e;}finally{await page.close();}
+            }
+            assert.ok(references>0,'No CTS references reached GL/VM');assert.ok(lab>0,'No B53 raw observations reached comparison cells');
+            console.log(`PASS all comparison checks; ${references} reference renderings, ${lab} lab renderings`);
+           }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS_B59
+          python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b59-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/phones/reviews/verdict/ -o /dev/null 2>/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then cat "$RUNNER_TEMP/b59-server.log"; exit 1; fi
+          node "$RUNNER_TEMP/b59-pw/test.cjs"
+      - name: Save validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: B59-comparison-validation
+          path: |
+            ${{ runner.temp }}/b59-*.png
+            ${{ runner.temp }}/b59-coverage.json
+            ${{ runner.temp }}/b59-server.log
+          if-no-files-found: ignore
+      - name: Publish validated integration only
+        if: inputs.publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- src/lib/ctsComparisonB59.ts src/pages/phones/reviews/verdict/index.astro
+          if git diff --cached --quiet; then echo 'B59 already applied'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'B59: connect CTS descriptive evidence to GL and VM'
+          git push origin HEAD:main
