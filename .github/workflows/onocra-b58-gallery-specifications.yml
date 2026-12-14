@@ -20,9 +20,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "24"
+          cache: "pnpm"
       - name: Apply guarded B58 patch
         shell: bash
         run: |
@@ -181,8 +186,8 @@ jobs:
           git diff --check
       - name: Compile and build
         run: |
-          npm ci
-          npm run build
+          pnpm install --frozen-lockfile
+          pnpm run build
       - name: Audit all 147 cards and regional records
         shell: bash
         run: |
