@@ -99,7 +99,7 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(locale, "tablets/gallery/")
 <!-- ========================================
          HERO
     ========================================= -->
-    <section class="phones-hero phones-hero-refined phones-hero-marketing" aria-labelledby="phones-hero-title">
+    <section class="phones-hero phones-hero-refined phones-hero-marketing oc-hero-webp-layout" aria-labelledby="phones-hero-title">
       <div class="hero-copy">
         <p class="eyebrow">{t("ONOCRA DEVICE HUB")}</p>
 
@@ -182,21 +182,16 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(locale, "tablets/gallery/")
         </div>
       </div>
 
-      <div class="hero-art hero-art-portrait">
+      <div class="oc-hero-webp-frame">
         <img
-          class="hero-image-light"
-          src="/phonestablets.png"
-          alt={t("ONOCRA Pelican presenting phones, tablets and four services: fix device problems, compare and buy, understand new technology, and stay safe online. Three Avenues of Comparison. One Balanced Verdict.")}
+          class="oc-hero-webp-image"
+          src="/phonestablets.webp"
+          alt={isGerman ? "Smartphones und Tablets mit ONOCRA-Logo und dem Leitgedanken, dass Technologie den Menschen dienen soll." : "Phones and tablets with ONOCRA branding and the message that technology should serve people clearly, safely and without overwhelming them."}
+          width="800"
+          height="800"
           loading="eager"
           decoding="async"
-        />
-        <img
-          class="hero-image-dark"
-          src="/phonestablets-dark.png"
-          alt={t("ONOCRA Pelican presenting phones, tablets and four services: fix device problems, compare and buy, understand new technology, and stay safe online. Three Avenues of Comparison. One Balanced Verdict.")}
-          loading="eager"
-          decoding="async"
-          onerror="this.onerror=null;this.src='/phonestablets.png';"
+          fetchpriority="high"
         />
       </div>
     </section>
@@ -11353,3 +11348,79 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-conte
 @media(max-width:680px){html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three{min-height:490px!important;height:auto!important;}}
 </style>
 
+<style is:global>
+/* ONOCRA PH-HERO-WEBP — square transparent hero, both themes.
+   Isolated classes avoid all older portrait-only sizing and theme-image rules. */
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows: auto !important;
+  grid-template-areas: none !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .hero-copy {
+  grid-area: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
+  grid-area: auto !important;
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: clamp(6px, 1vw, 12px) !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--phs-edge, #b9c8b8) !important;
+  border-radius: 12px !important;
+  background: var(--phs-canvas, #faf7f0) !important;
+  overflow: hidden !important;
+}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame > img.oc-hero-webp-image {
+  display: block !important;
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+@media (max-width: 899px) {
+  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+}
+</style>
