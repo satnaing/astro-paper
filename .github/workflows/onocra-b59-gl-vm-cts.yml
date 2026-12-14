@@ -192,22 +192,36 @@ jobs:
                 references+=await block.locator('[data-b59-reference]').count();lab+=await block.locator('[data-b59-lab]').count();
                 for(const a of await block.locator('[data-b59-reference] a,[data-b59-lab] a').all())assert.ok((await a.getAttribute('href')).startsWith('https://'));
                }
-               // Verify newly integrated reference rows are reachable through normal disclosure controls.
-               await page.locator('#s5-gl > summary').click();
-               await gl.locator('.gl7-research > summary').click();
-               const source=gl.locator('[data-b59-reference]').first();
+               // The GL evidence disclosure is intentionally CSS-hidden until a
+               // visible six-area button opens it. Use the real visitor controls.
+               const glMain=page.locator('#s5-gl');
+               if(await glMain.getAttribute('open')===null)await glMain.locator(':scope > summary').click();
+               await page.locator('#s5-gl[open]').waitFor({state:'visible'});
+               const source=gl.locator('[data-b59-reference],[data-b59-lab]').first();
+               const glArea=await source.count()?await source.locator('xpath=ancestor::details[@data-gl10-area]').getAttribute('data-gl10-area'):'performance';
+               const glButton=gl.locator(`[data-gl8-go="1:${glArea}"]`);
+               await glButton.waitFor({state:'visible'});
+               if(await glButton.getAttribute('aria-expanded')!=='true')await glButton.click();
+               await gl.locator('.gl7-research[open]').waitFor({state:'visible'});
+               await gl.locator(`[data-gl10-area="${glArea}"][open]`).waitFor({state:'visible'});
+               assert.equal(await glButton.getAttribute('aria-expanded'),'true');
                if(await source.count()){
-                const area=source.locator('xpath=ancestor::details[@data-gl10-area]');
-                if(await area.getAttribute('open')===null)await area.locator(':scope > summary').click();
                 await source.waitFor({state:'visible'});
                 assert.ok((await source.locator(`[data-b30-lang=${lang}]`).first().textContent()).length>0);
                 if(market==='DE'&&primary==='google-pixel-9a')await page.screenshot({path:`${process.env.RUNNER_TEMP}/b59-${viewport.width}-${lang}-gl.png`});
                }
-               await page.locator('#s5-vm > summary').click();
+               // VM category buttons are also the intended public entry points.
+               const vmMain=page.locator('#s5-vm');
+               if(await vmMain.getAttribute('open')===null)await vmMain.locator(':scope > summary').click();
+               await page.locator('#s5-vm[open]').waitFor({state:'visible'});
                const vmSource=vm.locator('[data-b59-reference],[data-b59-lab]').first();
+               const vmArea=await vmSource.count()?await vmSource.locator('xpath=ancestor::details[@data-vm16-area]').getAttribute('data-vm16-area'):'performance';
+               const vmButton=vm.locator(`[data-vm16-go="1:${vmArea}"]`);
+               await vmButton.waitFor({state:'visible'});
+               if(await vmButton.getAttribute('aria-expanded')!=='true')await vmButton.click();
+               await vm.locator(`[data-vm16-area="${vmArea}"][open]`).waitFor({state:'visible'});
+               assert.equal(await vmButton.getAttribute('aria-expanded'),'true');
                if(await vmSource.count()){
-                const area=vmSource.locator('xpath=ancestor::details[@data-vm16-area]');
-                if(await area.getAttribute('open')===null)await area.locator(':scope > summary').click();
                 await vmSource.waitFor({state:'visible'});
                 if(market==='DE'&&primary==='google-pixel-9a')await page.screenshot({path:`${process.env.RUNNER_TEMP}/b59-${viewport.width}-${lang}-vm.png`});
                }
