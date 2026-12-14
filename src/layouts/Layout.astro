@@ -8,7 +8,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import { SITE_NAV } from "@/data/siteNav";
-import { hasGermanTranslation } from "@/data/translatedRoutes";
+import { isSeoIndexable, isGermanSeoFallback, hasSeoLanguageAlternates } from "@/data/seoRoutes";
 import config from "@/config";
 import "@/styles/global.css";
 
@@ -128,31 +128,13 @@ for (const id of ["philosophy","policy"] as const) {
   if (!editorialSeen.has(id)) navigationItems.push(editorialNav(id));
 }
 
-// ONOCRA SEO: match the sitemap exclusions for both languages.
-const noindexPaths = [
-  "/404/",
-  "/search/",
-  "/archives/",
-  "/tags/",
-  "/posts/",
-  "/internet/article-preview/",
-  // The editorial landing page is an accessible development preview, not yet indexed.
-  "/phones/flagship-reviews/",
-];
-const seoPath =
-  Astro.url.pathname.replace(/^\/de(?=\/|$)/, "").replace(/\/+$/, "") + "/";
-const isExcludedPath = noindexPaths.some(
-  path => seoPath === path || seoPath.startsWith(path)
-);
-
-// ONOCRA multilingual SEO — only verified translations are indexable.
-const hasVerifiedGerman = hasGermanTranslation(seoPath) || ["/phones/", "/philosophy/", "/contact/", "/policies/", "/phones/flagship-reviews/"].includes(seoPath);
-const isGermanFallback = locale === "de" && !hasVerifiedGerman;
-const shouldNoindex = isExcludedPath || isGermanFallback;
+// ONOCRA SEO-V1.0: identical sitemap and metadata eligibility.
+const isGermanFallback = isGermanSeoFallback(Astro.url.pathname);
+const shouldNoindex = !isSeoIndexable(Astro.url.pathname);
 const seoCanonicalURL = isGermanFallback
   ? new URL(englishURL, Astro.site ?? Astro.url).href
   : canonicalURL;
-const showLanguageAlternates = !isExcludedPath && hasVerifiedGerman;
+const showLanguageAlternates = hasSeoLanguageAlternates(Astro.url.pathname);
 
 const currentPath = Astro.url.pathname;
 const sectionPath = currentPath.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/\/+$/, "") || "/";

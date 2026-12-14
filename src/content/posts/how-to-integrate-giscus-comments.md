@@ -169,7 +169,7 @@ We also need to define the `GISCUS` config, for which the optimal location is in
 ```ts file=src/constants.ts
 import type { GiscusProps } from "@giscus/react";
 
-...
+// ... existing declarations ...
 
 export const GISCUS: GiscusProps = {
   repo: "[ENTER REPO HERE]",

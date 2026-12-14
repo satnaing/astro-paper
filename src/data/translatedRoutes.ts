@@ -3,7 +3,12 @@
 // metadata have been implemented and validated.
 
 export const TRANSLATED_DE_ROUTES: readonly string[] = [
-  // "/internet/",
+  // Bilingual routes with native page files and localized SEO metadata.
+  // Final rendered-page and reciprocal hreflang checks are required before merge.
+  "/phones/",
+  "/contact/",
+  "/philosophy/",
+  "/policies/",
 ];
 
 export function normalizeRoute(pathname: string): string {

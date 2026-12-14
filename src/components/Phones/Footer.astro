@@ -146,10 +146,10 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
         <a href={ocFooterPath("/contact/")}>Contact</a>
         <a href={ocFooterPath("/policies/")}>Policies &amp; Site Information</a>
       </> : <>
-      <a href={ocFooterPath("/about/")}>About</a>
+      <a href={ocFooterPath("/philosophy/")}>About</a>
       <a href={ocFooterPath("/contact/")}>Contact</a>
-      <a href={ocFooterPath("/privacy/")}>Privacy</a>
-      <a href={ocFooterPath("/terms/")}>Terms</a>
+      <a href={ocFooterPath("/policies/") + "#privacy"}>Privacy</a>
+      <a href={ocFooterPath("/policies/") + "#terms"}>Terms</a>
       <a href="/sitemap-index.xml">Sitemap</a>
       <a href={ocFooterPath("/archives/")}>Archives</a>
       </>}

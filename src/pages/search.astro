@@ -173,6 +173,7 @@ const t = useTranslations(locale);
     let pending = states.get(host);
     if (!pending) {
       pending = createSearch(host).catch((error: unknown) => {
+        // eslint-disable-next-line no-console -- Preserve search initialization failure diagnostics.
         console.error("ONOCRA Search: Pagefind initialization failed.", error);
         states.delete(host);
         return null;

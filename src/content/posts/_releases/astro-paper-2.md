@@ -33,7 +33,7 @@ All the blog posts were moved from `src/contents` to `src/content/blog` director
 
 Contents are now fetched with `getCollection` function. No relative path to the content needs to be specified anymore.
 
-```ts
+```diff
 // old content fetching method
 - const postImportResult = import.meta.glob<MarkdownInstance<Frontmatter>>(
   "../contents/**/**/*.md",);

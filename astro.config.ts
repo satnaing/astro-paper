@@ -20,19 +20,8 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import config from "./astro-paper.config";
 
-// ONOCRA — Central German translation registry.
-import { hasGermanTranslation } from "./src/data/translatedRoutes";
-
-// ONOCRA SEO sitemap exclusions.
-// These exclusions do not remove pages from the website.
-const sitemapExcludedPaths = [
-  "/404/",
-  "/search/",
-  "/archives/",
-  "/tags/",
-  "/posts/",
-  "/internet/article-preview/",
-];
+// ONOCRA SEO-V1.0: one policy for sitemap and HTML metadata.
+import { isSeoIndexable } from "./src/data/seoRoutes";
 
 export default defineConfig({
   site: config.site.url,
@@ -41,37 +30,7 @@ export default defineConfig({
     mdx(),
 
     sitemap({
-      filter: page => {
-        const pathname = new URL(page).pathname;
-
-        // ONOCRA multilingual SEO:
-        // Exclude German fallback pages that do not yet
-        // contain verified German translations.
-        const isGermanRoute =
-          /^\/de(?:\/|$)/.test(pathname);
-
-        if (
-          isGermanRoute &&
-          !hasGermanTranslation(pathname)
-        ) {
-          return false;
-        }
-
-        // Apply the same SEO rules to English and German.
-        const localizedPath =
-          pathname.replace(/^\/de(?=\/|$)/, "") || "/";
-
-        // Normalize trailing slashes.
-        const normalizedPath =
-          localizedPath.replace(/\/+$/, "") + "/";
-
-        // Exclude utility, preview and legacy template pages.
-        return !sitemapExcludedPaths.some(
-          excluded =>
-            normalizedPath === excluded ||
-            normalizedPath.startsWith(excluded)
-        );
-      },
+      filter: page => isSeoIndexable(new URL(page).pathname),
     }),
   ],
 
