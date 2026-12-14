@@ -20,6 +20,8 @@ const excludedTrees = [
 ];
 
 const excludedExact = new Set([
+  "/about/",
+  "/phones/apple/",
   "/guides/step-2/",
   "/guides/step-3/",
   "/guides/step-4/",
