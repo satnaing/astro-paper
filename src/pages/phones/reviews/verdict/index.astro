@@ -2,6 +2,9 @@
 import FlowShell from "@/components/Reviews/FlowShell.astro";
 import { devices, leaps, sourcesNote } from "@/data/devices";
 import { appleRegionalData } from "@/data/appleRegionalData";
+import { buildCTSComparisonIndex } from "@/lib/ctsComparisonB59";
+// ONOCRA_B59_CTS_COMPARISON — descriptive-only fallback; B52 and B44 unchanged.
+const ctsComparison = buildCTSComparisonIndex(devices.filter(d=>d.category==='phones').map(d=>d.id));
 ---
 
 <FlowShell
@@ -12,7 +15,7 @@ import { appleRegionalData } from "@/data/appleRegionalData";
   wide
 >
   <div id="verdict" aria-live="polite"><div class="empty">Loading your verdict…</div></div>
-  <script type="application/json" id="data" set:html={JSON.stringify({ devices, leaps, sourcesNote, glApple: appleRegionalData }).replace(/</g, "\\u003c")} />
+  <script type="application/json" id="data" set:html={JSON.stringify({ devices, leaps, sourcesNote, glApple: appleRegionalData, ctsComparison }).replace(/</g, "\\u003c")} />
 </FlowShell>
 
 <script>
@@ -30,7 +33,7 @@ import { appleRegionalData } from "@/data/appleRegionalData";
   import { B52_JOURNEY_WEIGHTS, b52ReviewedPair, b52CategoryScore, b52Total, b52PriorityEvidence, b52ApprovedVerdict, b52CompositeScore, type B52Context } from "../../../../lib/scoreAssessmentB52";
   // ONOCRA_B53_MEASUREMENTS — research observations, not score inputs.
   import b53Ledger from "../../../../data/phones/phoneBenchmarkEvidenceB53.json";
-  import { b53Index, renderB53Measurements } from "../../../../lib/phoneBenchmarkEvidenceB53";
+  import { b53Index, renderB53Measurements, B53_METHODS } from "../../../../lib/phoneBenchmarkEvidenceB53";
   const b53Evidence=b53Index(b53Ledger);
   // ONOCRA_B51_VERDICT_VALIDATION — qualitative guidance only.
   import { reviewsForModel } from "../../../../lib/qualitativePhoneVerdict";
@@ -526,7 +529,7 @@ import { appleRegionalData } from "@/data/appleRegionalData";
     software:'Software features',support:'Guaranteed update period',security:'Security improvements',
     dimensions:'Size, weight & materials',connectivity:'Connections',ipRating:'Water and dust protection',sim:'SIM options',network:'Mobile network'
   };
-  const glField=(device:any,field:string):any|null=>{
+  const legacyGlField=(device:any,field:string):any|null=>{
     if(!device)return null;
     if(device.brand==='Samsung'){
       const f=samsungField(device.id,field,state.region);
@@ -543,6 +546,29 @@ import { appleRegionalData } from "@/data/appleRegionalData";
       return {...evidence,sourceType:'Apple manufacturer (published specification)'};
     }
     return b51ManufacturerField(device,field,state.region,b44Today());
+  };
+  const ctsRefs=(device:any,key:string):any[]=>{
+    if(!device||!['US','UK','DE'].includes(state.region))return [];
+    const items=payload.ctsComparison?.[device.id]?.[state.region]?.[key];
+    return Array.isArray(items)?items.filter(e=>e?.researchOnly===true&&e.ctsCandidate===true&&e.scoreApproved===false&&e.publicationApproved===false&&typeof e.value==='string'&&safeExternal(e.source)):[];
+  };
+  const glField=(device:any,field:string):any|null=>{
+    const original=legacyGlField(device,field);
+    if(original&&String(original.value??'').trim()&&!/^(not documented|not verified|unknown|unavailable|n\/a|—)$/i.test(String(original.value).trim()))return original;
+    const refs=ctsRefs(device,field);
+    // Conflicting candidate descriptions stay separate, never become a comparison fact.
+    return refs.length===1?{...refs[0],sourceType:'CTS manufacturer reference; validation pending'}:null;
+  };
+  const ctsReferenceHTML=(e:any)=>`<span class="b59-reference" data-b59-reference data-no-translate><span class="b59-value">${safeText(e.value,500)}</span><small>${b30Text('Research reference — not publication-validated','Recherchehinweis — nicht zur Veröffentlichung validiert')} · ${safeText(e.scope,160)}${e.checkedAt?' · '+safeText(e.checkedAt,30):''}</small><small><a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">${b30Text('Manufacturer source','Herstellerquelle')} ↗</a>${e.note?' · '+safeText(e.note,260):''}</small></span>`;
+  const ctsLabHTML=(d:any,key:string):string=>{
+    const entry=b53Evidence.get(d?.id);
+    if(!entry||entry.brand!==d?.brand)return '';
+    const metrics=(key==='cpuTest'?['single','multi']:key==='gpuTest'?['gpu']:key==='enduranceTest'?['wifi','wifi_unspecified']:[]) as (keyof typeof B53_METHODS)[];
+    return metrics.map(k=>{
+      const e=entry.measurements[k];if(!e)return '';
+      const m=B53_METHODS[k];
+      return `<span class="b59-reference" data-b59-lab data-no-translate><span class="b59-value">${b30Text(m.en,m.de)}: ${safeText(e.value,30)} ${esc(m.unit)}</span><small>${b30Text('Independent observation; matched comparison and local variant unverified','Unabhängiger Messwert; Vergleichbarkeit und lokale Variante nicht bestätigt')} · ${safeText(e.testedConfiguration,220)}</small><small><a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener noreferrer">${b30Text('Test source','Testquelle')} ↗</a></small></span>`;
+    }).join('');
   };
   const glNumber=(s:any,key:string):{n:number,unit:string}|null=>{
     // Research-only references may describe different screen panels, configurations or methods.
@@ -612,7 +638,7 @@ import { appleRegionalData } from "@/data/appleRegionalData";
   };
   const gl7FieldChange=(a:any,b:any,key:string):'different'|'same'|'missing'=>{
     const x=glField(a,key),y=glField(b,key);
-    if(!x||!y)return 'missing';
+    if(!x||!y||x.ctsCandidate||y.ctsCandidate)return 'missing';
     return String(x.value).trim().toLowerCase()===String(y.value).trim().toLowerCase()?'same':'different';
   };
   const gl7CategoryStatus=(primary:any,other:any,cat:any):string=>{
@@ -677,7 +703,11 @@ import { appleRegionalData } from "@/data/appleRegionalData";
   };
   const glShownSpec=(d:any,key:string)=>{
     const e=glField(d,key);
-    return e? safeText(e.value,220)+(e.researchOnly?`<small class="s5-spec-source">${safeText(e.scope,130)} · <a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">Manufacturer reference ↗</a> · ${safeText(e.note,220)}</small>`:''):'<span class="gl10-missing">Not documented</span>';
+    if(e&&!e.ctsCandidate)return safeText(e.value,220)+(e.researchOnly?`<small class="s5-spec-source">${safeText(e.scope||e.sourceScope,130)} · <a href="${esc(e.source)}" target="_blank" rel="noopener noreferrer">Manufacturer reference ↗</a> · ${safeText(e.note||e.sourceNote,220)}</small>`:'');
+    const refs=ctsRefs(d,key);
+    if(refs.length)return (refs.length>1?`<small data-no-translate>${b30Text('Multiple reference descriptions; reconciliation pending','Mehrere Quellenangaben; Abgleich ausstehend')}</small>`:'')+refs.map(ctsReferenceHTML).join('');
+    const lab=ctsLabHTML(d,key);
+    return lab||'<span class="gl10-missing">Not documented</span>';
   };
   const glCategoryHighlight=(primary:any,other:any,cat:any):string=>{
     const changes=(cat.keys as string[]).map((key)=>({key,out:glComparisonMeaning(other,primary,key)}))
@@ -820,7 +850,7 @@ import { appleRegionalData } from "@/data/appleRegionalData";
       const assessment=tone==='positive'?'Documented improvement'
         :tone==='negative'?'Documented drawback'
         :tone==='same'?'No recorded change'
-        :tone==='neutral'?'Change recorded · benefit unverified'
+        :tone==='neutral'?'Reference or difference · benefit unverified'
         :'More evidence needed';
       const specific=item?.out.highlight || cat.name;
       return {cat,key:item?.key||cat.keys[0],assessment,specific,
@@ -840,7 +870,7 @@ import { appleRegionalData } from "@/data/appleRegionalData";
     const valid=score!==null;
     const angle=valid?Math.max(0,Math.min(360,(score as number)*3.6)):0;
     const summary=score===null?'Awaiting validated GL scores':score>50?'Net technical improvement':score<50?'Net technical regression':'No net technical change';
-    return `<article class="gl7-card" aria-label="Generational comparison ${index}">
+    return `<article class="gl7-card" data-b59-primary="${esc(primary.id)}" data-b59-alternative="${esc(other.id)}" aria-label="Generational comparison ${index}">
       <div class="gl14-snapshot-fold">
       <div class="gl7-card-heading">
         <div><span class="gl7-alternative-tag">${isReference?'AUTOMATIC PREVIOUS-GENERATION REFERENCE':`SELECTED ALTERNATIVE ${index}`}</span>
@@ -979,8 +1009,8 @@ import { appleRegionalData } from "@/data/appleRegionalData";
       impact='For a trade-in decision, subtract a credible resale estimate from the purchase cost';
     } else if(t.field){
       const old=glField(other,t.field),now=glField(primary,t.field);
-      p=now?safeText(now.value,100):'Unverified';
-      a=old?safeText(old.value,100):'Unverified';
+      p=glShownSpec(primary,t.field);
+      a=glShownSpec(other,t.field);
       const result=glComparisonMeaning(other,primary,t.field);
       if(old&&now){
         const code=gl11Indication(other,primary,t.field,result);
@@ -1083,7 +1113,7 @@ import { appleRegionalData } from "@/data/appleRegionalData";
     const onePairPrice=price.found ?
       `The primary model is ${price.diff>0?'more expensive':price.diff<0?'less expensive':'the same price'} by ${premium}${price.percent===null?'':` (${signedPercent})`} on the conditional, same-storage B44 reference basis (not confirmed local checkout).`:
       `We need current, matching B48 price references for ${safeText(region.label,55)}, including matching storage, before stating a premium.`;
-    return `<article class="vm16-pair vm17-pair" aria-label="Value comparison ${i}">
+    return `<article class="vm16-pair vm17-pair" data-b59-primary="${esc(primary.id)}" data-b59-alternative="${esc(other.id)}" aria-label="Value comparison ${i}">
       <div class="vm16-pair-head"><span>${isReference?'AUTOMATIC PREVIOUS-GENERATION REFERENCE':`SELECTED ALTERNATIVE ${i}`}</span><small>${safeText(region.label,50)} · ${safeText(({US:'USD',UK:'GBP',DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR'} as Record<string,string>)[state.region]||state.region,15)} · B44 conditional references</small></div>
       <section class="vm17-priority-zone" aria-label="Your ranked buying priorities">
         <div class="vm17-priority-head"><span class="vm17-priority-emblem" aria-hidden="true">🎯</span><div><h4>Your buying priorities</h4><p>In your chosen order; the first ${Math.min(3,vmPriorityOrder.length)||3} carry the most influence on this value judgement.</p></div></div>
@@ -2982,4 +3012,11 @@ import { appleRegionalData } from "@/data/appleRegionalData";
   .b53-observation small { opacity:.8; overflow-wrap:anywhere; }
   .b53-observation a { text-decoration:underline; overflow-wrap:anywhere; }
   @media(max-width:540px) { .b53-pair { grid-template-columns:minmax(0,1fr); } }
+</style>
+
+<style is:global>
+#verdict .b59-reference{display:block;overflow-wrap:anywhere;margin:3px 0 8px}
+#verdict .b59-value{display:block;font-weight:650}
+#verdict .b59-reference small{display:block;font-size:.75rem;line-height:1.4;font-weight:400}
+#verdict .b59-reference a{text-decoration:underline;color:inherit}
 </style>
