@@ -100,83 +100,68 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(locale, "tablets/gallery/")
          HERO
     ========================================= -->
     <section class="phones-hero phones-hero-refined phones-hero-marketing oc-hero-webp-layout" aria-labelledby="phones-hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">{t("ONOCRA DEVICE HUB")}</p>
+      <div class="oc-hb-copy">
+        <p class="oc-hb-eyebrow">{t("ONOCRA DEVICE HUB")}</p>
 
         <h1 id="phones-hero-title">{t("Phones & Tablets")}</h1>
 
-        <p class="brand-scope">
+        <p class="oc-hb-scope">
           <span>{t("We focus on 6 trusted brands in")}</span>
-          <span class="hero-market-flags" aria-label={t("United States, United Kingdom and Germany")}>
-            <span class="hero-flag-item"><img src="/internet/flag-us.png" alt={t("United States flag")} loading="eager" decoding="async" /><strong>US</strong></span>
-            <span class="hero-flag-item"><img src="/internet/flag-uk.png" alt={t("United Kingdom flag")} loading="eager" decoding="async" /><strong>UK</strong></span>
-            <span class="hero-flag-item"><img src="/internet/flag-germany.png" alt={t("Germany flag")} loading="eager" decoding="async" /><strong>{t("Germany")}</strong></span>
+          <span class="oc-hb-flags" aria-label={t("United States, United Kingdom and Germany")}>
+            <span class="oc-hb-flag"><img src="/internet/flag-us.png" alt={t("United States flag")} loading="eager" decoding="async" /><strong>US</strong></span>
+            <span class="oc-hb-flag"><img src="/internet/flag-uk.png" alt={t("United Kingdom flag")} loading="eager" decoding="async" /><strong>UK</strong></span>
+            <span class="oc-hb-flag"><img src="/internet/flag-germany.png" alt={t("Germany flag")} loading="eager" decoding="async" /><strong>{t("Germany")}</strong></span>
           </span>
         </p>
 
-        <p class="regional-focus">{t("Regional reviews, comparisons & buying advice.")}</p>
+        <p class="oc-hb-region">{t("Regional reviews, comparisons & buying advice.")}</p>
 
-        <div class="brand-row brand-row--logos" aria-label={t("Six brands covered by ONOCRA")}>
-          <span class="brand-logo-chip"><img src="/apple.png" alt="" loading="eager" /><span>Apple</span></span>
-          <span class="brand-logo-chip"><img src="/samsung.png" alt="" loading="eager" /><span>Samsung</span></span>
-          <span class="brand-logo-chip"><img src="/google.png" alt="" loading="eager" /><span>Google</span></span>
-          <span class="brand-logo-chip"><img src="/motorola.png" alt="" loading="eager" /><span>Motorola</span></span>
-          <span class="brand-logo-chip"><img src="/phones/brand/nothing-phones.png" alt="" loading="eager" /><span>Nothing</span></span>
-          <span class="brand-logo-chip"><img src="/xiaomi.png" alt="" loading="eager" /><span>Xiaomi</span></span>
+        <div class="oc-hb-brands" aria-label={t("Six brands covered by ONOCRA")}>
+          <span class="oc-hb-brand"><img src="/apple.png" alt="" loading="eager" /><span style="color:#062c22!important;-webkit-text-fill-color:#062c22!important">Apple</span></span>
+          <span class="oc-hb-brand"><img src="/samsung.png" alt="" loading="eager" /><span style="color:#062c22!important;-webkit-text-fill-color:#062c22!important">Samsung</span></span>
+          <span class="oc-hb-brand"><img src="/google.png" alt="" loading="eager" /><span style="color:#062c22!important;-webkit-text-fill-color:#062c22!important">Google</span></span>
+          <span class="oc-hb-brand"><img src="/motorola.png" alt="" loading="eager" /><span style="color:#062c22!important;-webkit-text-fill-color:#062c22!important">Motorola</span></span>
+          <span class="oc-hb-brand"><img src="/phones/brand/nothing-phones.png" alt="" loading="eager" /><span style="color:#062c22!important;-webkit-text-fill-color:#062c22!important">Nothing</span></span>
+          <span class="oc-hb-brand"><img src="/xiaomi.png" alt="" loading="eager" /><span style="color:#062c22!important;-webkit-text-fill-color:#062c22!important">Xiaomi</span></span>
         </div>
 
-        <div class="hero-marketing-row">
-          <div class="hero-marketing-copy">
-            <span class="hero-feature-tag">{t("CHOOSE & COMPARE")}</span>
-            <p class="hero-message">
+        <div class="oc-hb-marketing">
+          <div class="oc-hb-marketing-copy">
+            <span class="oc-hb-feature">{t("CHOOSE & COMPARE")}</span>
+            <p class="oc-hb-message">
               {t("Get help, clear advice and confident decisions for the devices your family uses every day.")}
             </p>
-            <p class="hero-marketing-note">{t("Compare current models, understand the real differences and choose with confidence.")}</p>
+            <p class="oc-hb-note">{t("Compare current models, understand the real differences and choose with confidence.")}</p>
           </div>
 
         </div>
 
-        <div class="hero-botanical-tagline" aria-label={t("Guided by ONOCRA — our three avenues of comparison")}>
-          <span class="hero-vine hero-vine--top" aria-hidden="true">
-            <i class="leaf leaf-a"></i>
-            <i class="leaf leaf-b"></i>
-            <i class="leaf leaf-c"></i>
-            <i class="leaf leaf-d"></i>
-            <i class="glory"></i>
-          </span>
+        <div class="oc-hb-method" aria-label={t("Guided by ONOCRA — our three avenues of comparison")}>
 
-          <span class="hero-vine hero-vine--bottom" aria-hidden="true">
-            <i class="leaf leaf-a"></i>
-            <i class="leaf leaf-b"></i>
-            <i class="leaf leaf-c"></i>
-            <i class="leaf leaf-d"></i>
-            <i class="glory"></i>
-          </span>
+          <div class="oc-hb-method-copy">
+            <p class="oc-hb-kicker">{t("Guided by ONOCRA")}</p>
+            <p class="oc-hb-main">{t("Compare smart. Choose with confidence.")}</p>
+            <p class="oc-hb-sub">{t("Clearer choices, better value and safer decisions for the phones and tablets your family depends on every day.")}</p>
 
-          <div class="hero-tagline-copy">
-            <p class="hero-tagline-kicker">{t("Guided by ONOCRA")}</p>
-            <p class="hero-tagline-main">{t("Compare smart. Choose with confidence.")}</p>
-            <p class="hero-tagline-sub">{t("Clearer choices, better value and safer decisions for the phones and tablets your family depends on every day.")}</p>
-
-            <p class="hero-method-heading">{t("Three Avenues of Comparison.")}</p>
-            <p class="hero-method-intro">{t("We look beyond specifications to evaluate meaningful progress, real-world value and independent evidence before reaching a balanced verdict.")}</p>
-            <dl class="hero-method-avenues">
-              <div class="hero-method-row">
+            <p class="oc-hb-method-heading">{t("Three Avenues of Comparison.")}</p>
+            <p class="oc-hb-intro">{t("We look beyond specifications to evaluate meaningful progress, real-world value and independent evidence before reaching a balanced verdict.")}</p>
+            <dl class="oc-hb-avenues">
+              <div class="oc-hb-capsule">
                 <dt>{t("GL · Generational Leap")}</dt>
                 <dd>{t("Understand what has genuinely improved from one generation to the next.")}</dd>
               </div>
-              <div class="hero-method-row">
+              <div class="oc-hb-capsule">
                 <dt>{t("VM · Value Matrix")}</dt>
                 <dd>{t("Weigh everyday usefulness, cost and long-term support against the alternatives.")}</dd>
               </div>
-              <div class="hero-method-row">
+              <div class="oc-hb-capsule">
                 <dt>{t("ISR · Independent Source Reports")}</dt>
                 <dd>{t("Examine published independent evidence and make the trade-offs clear.")}</dd>
               </div>
             </dl>
-            <div class="hero-method-signature">
-              <p class="hero-method-verdict">{t("One Balanced Verdict.")}</p>
-              <p class="hero-method-motto">{t("For a more balanced tomorrow.")}</p>
+            <div class="oc-hb-signature">
+              <p class="oc-hb-verdict">{t("One Balanced Verdict.")}</p>
+              <p class="oc-hb-motto">{t("For a more balanced tomorrow.")}</p>
             </div>
           </div>
         </div>
@@ -11348,93 +11333,39 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-conte
 @media(max-width:680px){html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity:not(.safety-hub-phones-parity)) body #main-content.phones-hub.internet-hub.phones-internet-parity .device-section--two .device-card.oc-device-three{min-height:490px!important;height:auto!important;}}
 </style>
 
-<style is:global>
-/* ONOCRA PH-HERO-WEBP — fill the hero image frame with no vacant area.
-   Note: the source artwork is square, so full-bleed coverage requires light edge-cropping. */
-html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) minmax(0,1.02fr) !important;
-  grid-template-rows: auto !important;
-  grid-template-areas: none !important;
-  align-items: stretch !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-  gap: 18px !important;
-}
-html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .hero-copy {
-  grid-area: auto !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-}
-html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
-  grid-area: auto !important;
-  position: relative !important;
-  display: block !important;
-  align-self: stretch !important;
-  justify-self: stretch !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  height: 100% !important;
-  min-height: clamp(480px, 56vw, 760px) !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  box-sizing: border-box !important;
-  border: 1px solid var(--phs-edge, #b9c8b8) !important;
-  border-radius: 16px !important;
-  background: var(--phs-canvas, #faf7f0) !important;
-  overflow: hidden !important;
-}
-html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame > img.oc-hero-webp-image {
-  display: block !important;
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  aspect-ratio: auto !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: none !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  filter: none !important;
-  opacity: 1 !important;
-  mix-blend-mode: normal !important;
-}
-@media (max-width: 1199px) {
-  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
-    min-height: clamp(420px, 52vw, 620px) !important;
-  }
-}
-@media (max-width: 899px) {
-  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {
-    grid-template-columns: minmax(0,1fr) !important;
-    gap: 12px !important;
-  }
-  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
-    min-height: 420px !important;
-  }
-}
-@media (max-width: 680px) {
-  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
-    min-height: 360px !important;
-    border-radius: 14px !important;
-  }
-}
+<style is:inline id="onocra-ph-hero-balance-v3">
+/* PH-HERO-BALANCE V3 — compact 44/56 columns, uncropped artwork, bilingual. */
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {display:grid!important;grid-template-columns:minmax(0,44fr) minmax(0,56fr)!important;grid-template-rows:auto!important;grid-template-areas:none!important;align-items:stretch!important;gap:12px!important;padding:12px!important;height:auto!important;min-height:0!important;max-height:none!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout > .oc-hb-copy, html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout > .oc-hero-webp-frame {position:relative!important;z-index:1;grid-area:auto!important;align-self:stretch!important;min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;border:1px solid var(--phs-edge,#c9c5b2)!important;border-radius:12px!important;background:var(--phs-canvas,#fffdf5)!important;overflow:hidden!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout > .oc-hb-copy {display:flex!important;flex-direction:column;justify-content:center;gap:6px;padding:clamp(10px,1.1vw,16px)!important;color:var(--phs-ink,#062c22)!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1.34;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-copy :is(p,h1,dl,dt,dd) {margin:0!important;padding:0!important;min-width:0;max-width:100%;overflow-wrap:anywhere;text-shadow:none!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-copy #phones-hero-title {font-size:clamp(25px,2.5vw,39px)!important;line-height:1.1!important;letter-spacing:-.02em!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-eyebrow, html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-kicker {font-size:10px;font-weight:800;letter-spacing:.09em;color:var(--phs-gold,#79591c)!important;text-transform:uppercase;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-scope {display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:12px;font-weight:600;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-flags {display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-flag {display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border:1px solid var(--phs-edge);border-radius:5px;font-size:10px;line-height:1.2;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-flag img {display:block;width:17px!important;height:11px!important;object-fit:contain!important;margin:0!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-region {font-size:11.5px;color:var(--phs-muted)!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-brands {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px;margin:0!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-brand {display:flex!important;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:34px;padding:4px 5px;box-sizing:border-box;background:#fffdf5;color:#062c22!important;border:1px solid #c9c5b2;border-radius:7px;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-brand img {display:block;width:34px!important;height:25px!important;max-width:35%!important;object-fit:contain!important;filter:none!important;box-shadow:none!important;margin:0!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-brand span {font-size:11px;font-weight:700;min-width:0;overflow-wrap:anywhere;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-marketing {border-block:1px solid var(--phs-edge);padding:6px 0;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-feature {font-size:10px;font-weight:800;color:var(--phs-gold)!important;letter-spacing:.06em;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-message {font-size:12px;font-weight:600;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-note, html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-sub, html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-intro {font-size:11.5px;color:var(--phs-muted)!important;line-height:1.3;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-method-copy {display:grid;gap:4px;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-main {font-family:Georgia,serif;font-size:clamp(15px,1.35vw,21px);font-weight:700;color:var(--phs-heading)!important;line-height:1.15;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-method-heading {font-size:13px;font-weight:800;color:var(--phs-gold)!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-avenues {display:grid!important;grid-template-columns:minmax(0,1fr);gap:5px;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-capsule {display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--phs-edge);border-radius:12px;background:var(--phs-sheet);}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-capsule dt {font-size:11.5px;font-weight:800;color:var(--phs-heading)!important;line-height:1.22;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-capsule dd {font-size:11px;color:var(--phs-ink)!important;line-height:1.25;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-signature {text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 7px;align-items:baseline;padding-top:3px;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-verdict {font-size:13px;font-weight:800;color:var(--phs-gold)!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-motto {font-size:11px;font-style:italic;color:var(--phs-muted)!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout > .oc-hero-webp-frame {display:grid!important;place-items:center!important;padding:0!important;}
+html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout > .oc-hero-webp-frame > img.oc-hero-webp-image {display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-width:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;box-sizing:border-box!important;margin:0!important;padding:0!important;transform:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;}
+@media(max-width:959px) { html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:10px!important;} html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout > .oc-hero-webp-frame > img.oc-hero-webp-image {max-width:720px!important;} }
+@media(max-width:380px) { html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-brand {gap:3px;padding:3px;} html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-brand span {font-size:10px;} html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout .oc-hb-capsule {grid-template-columns:minmax(0,1fr);gap:2px;} }
 </style>
