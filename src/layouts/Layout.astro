@@ -168,6 +168,16 @@ const isActive = (id: string) => {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    {/* ADS-07A: Google's publisher tag also loads the published privacy messages.
+         Explicit opt-in at build time. Keep Auto Ads OFF in AdSense; no ad units here.
+         Admin/API routes must not receive the tag on direct document loads. */}
+    {import.meta.env.PUBLIC_ONOCRA_ADSENSE_CMP === "true" &&
+      !/^\/(?:admin|api)(?:\/|$)/.test(sectionPath) && (
+        <script is:inline async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7559507412843063"
+          crossorigin="anonymous"></script>
+      )}
+
     <link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")} />
     <link rel="icon" href={getAssetPath("favicon.ico")} />
     <link rel="canonical" href={seoCanonicalURL} />
