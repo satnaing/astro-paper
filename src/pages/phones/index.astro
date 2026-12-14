@@ -963,6 +963,7 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(locale, "tablets/gallery/")
     try {
       await askFeatureVideo.play();
     } catch (error) {
+      // eslint-disable-next-line no-console -- Preserve video playback failure diagnostics.
       console.error("ONOCRA hero video could not start:", error);
       askVideoLaunch?.removeAttribute("hidden");
     }
