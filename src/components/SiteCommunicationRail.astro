@@ -87,7 +87,7 @@ html:root:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #
  const routeRoots=['/phones','/internet','/computers','/safety','/guides','/digital-parenting','/contact','/policies','/philosophy','/search','/about','/privacy','/terms','/archives','/tags','/posts'];
  const known=p=>pathKey(p)==='/'||routeRoots.some(x=>pathKey(p)===x||pathKey(p).startsWith(x+'/'));
  const queryDriven=p=>['/','/computers','/safety','/phones/gallery','/tablets/gallery'].includes(pathKey(p));
- const languageOf=u=>{const q=u.searchParams.get('lang');if(queryDriven(u.pathname)&&languages.includes(q))return q;return /^\/de(?:\/|$)/.test(u.pathname)?'de':'en';};
+ const languageOf=u=>{if(pathKey(u.pathname)==='/'&&/^\/de(?:\/|$)/.test(u.pathname))return 'de';const q=u.searchParams.get('lang');if(queryDriven(u.pathname)&&languages.includes(q))return q;return /^\/de(?:\/|$)/.test(u.pathname)?'de':'en';};
  const initial=new URL(location.href);const explicit=initial.searchParams.get('lang');
  // A native localized URL is authoritative, including direct visits and SEO redirects.
  // Retain the saved preference for the query-driven homepage and other fallback routes.
