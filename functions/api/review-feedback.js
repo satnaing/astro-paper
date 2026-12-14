@@ -260,7 +260,7 @@ async function mailSchemaReady(env) {
 async function reserveQuota(db,bucket,window,limit) {
   return !!(await mailQ(db,"INSERT INTO review_subscription_rate(bucket,window_start,attempts) VALUES(?,?,1) ON CONFLICT(bucket,window_start) DO UPDATE SET attempts=attempts+1 WHERE attempts<? RETURNING attempts",bucket,window,limit).first());
 }
-// V13-F1: self-contained bilingual transactional email; no remote images or scripts.
+// V13-F1A: approved branded footer artwork; live bilingual links; no scripts.
 // Links retain the existing GET landing page / deliberate POST confirmation flow.
 function brandedConfirmationEmail(locale, confirmUrl, cancelUrl) {
   const de = locale === "de";
@@ -272,7 +272,7 @@ function brandedConfirmationEmail(locale, confirmUrl, cancelUrl) {
     note:"Ohne Ihre ausdrückliche Bestätigung erhalten Sie keine Updates.",
     fallback:"Falls die Schaltfläche nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
     ignore:"Falls Sie diese Anfrage nicht gestellt haben, können Sie diese Nachricht ignorieren oder die Anfrage stornieren.",
-    cancel:"Anfrage stornieren / Abonnement beenden", privacy:"Datenschutz", home:"ONOCRA besuchen",
+    cancel:"Anfrage stornieren / Abonnement beenden", privacy:"Datenschutz", home:"ONOCRA.TECH besuchen",
     audience:"Praktische Technikhilfe für jedes Zuhause."
   } : {
     kicker:"SUBSCRIPTION · EMAIL CONFIRMATION", title:"Welcome to ONOCRA.TECH",
@@ -282,7 +282,7 @@ function brandedConfirmationEmail(locale, confirmUrl, cancelUrl) {
     note:"You will not receive updates unless you deliberately confirm your subscription.",
     fallback:"If the button does not work, copy this link into your browser:",
     ignore:"If you did not request this, you can ignore this message or cancel the request.",
-    cancel:"Cancel request / unsubscribe", privacy:"Privacy information", home:"Visit ONOCRA",
+    cancel:"Cancel request / unsubscribe", privacy:"Privacy information", home:"Visit ONOCRA.TECH",
     audience:"Practical technology help for every home."
   };
   const esc = mailEsc;
@@ -306,10 +306,10 @@ function brandedConfirmationEmail(locale, confirmUrl, cancelUrl) {
 <p style="margin:0 0 6px;font-size:13px;line-height:1.5;color:#344e42;">${esc(copy.fallback)}</p>
 <p style="margin:0 0 16px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;word-break:break-all;"><a href="${esc(confirmUrl)}" style="color:#174f3c;text-decoration:underline;word-break:break-all;">${esc(confirmUrl)}</a></p>
 <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#344e42;">${esc(copy.ignore)} <a href="${esc(cancelUrl)}" style="color:#174f3c;text-decoration:underline;">${esc(copy.cancel)}</a></p>
-</td></tr><tr><td bgcolor="#eee8d8" style="padding:20px 26px;background:#eee8d8;border-top:1px solid #c5ad77;color:#203a30;">
-<p style="margin:0 0 8px;font-family:Georgia,serif;font-size:17px;font-weight:bold;color:#173b2e;">ONOCRA.TECH</p>
-<p style="margin:0 0 12px;font-size:13px;line-height:1.6;">${esc(copy.audience)}</p>
-<p style="margin:0;font-size:13px;line-height:1.6;"><a href="${esc(home)}" style="color:#174f3c;text-decoration:underline;">${esc(copy.home)}</a> &nbsp;·&nbsp; <a href="${esc(privacy)}" style="color:#174f3c;text-decoration:underline;">${esc(copy.privacy)}</a></p></td></tr>
+</td></tr><tr><td align="center" bgcolor="#032818" style="padding:0;background:#032818;border-top:3px solid #cba657;border-bottom:3px solid #cba657;color:#fff8e8;text-align:center;">
+<img src="${MAIL_ORIGIN}/email/onocra-email-footer-brand.png" width="598" height="110" alt="O. — ONOCRA.TECH" style="display:block;width:100%;max-width:598px;height:auto;border:0;background:#032818;color:#f5e5b9;font-family:Georgia,serif;font-size:26px;line-height:110px;text-align:center;" />
+<p style="margin:0;padding:10px 18px 15px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:16px;letter-spacing:.5px;line-height:1.5;color:#fff8e8;">${esc(copy.audience)}</p>
+<p style="margin:0;padding:0 18px 22px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.8;color:#fff8e8;"><a href="${esc(home)}" style="color:#fff8e8;text-decoration:underline;text-decoration-color:#cba657;">${esc(copy.home)}</a> &nbsp;<span style="color:#cba657;">|</span>&nbsp; <a href="${esc(privacy)}" style="color:#fff8e8;text-decoration:underline;text-decoration-color:#cba657;">${esc(copy.privacy)}</a></p></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
