@@ -11349,11 +11349,11 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-conte
 </style>
 
 <style is:global>
-/* ONOCRA PH-HERO-WEBP — square transparent hero, both themes.
-   Isolated classes avoid all older portrait-only sizing and theme-image rules. */
+/* ONOCRA PH-HERO-WEBP — fill the hero image frame with no vacant area.
+   Note: the source artwork is square, so full-bleed coverage requires light edge-cropping. */
 html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {
   display: grid !important;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.02fr) !important;
   grid-template-rows: auto !important;
   grid-template-areas: none !important;
   align-items: stretch !important;
@@ -11363,6 +11363,7 @@ html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body
   min-width: 0 !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
+  gap: 18px !important;
 }
 html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .hero-copy {
   grid-area: auto !important;
@@ -11374,37 +11375,36 @@ html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body
 html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
   grid-area: auto !important;
   position: relative !important;
-  display: grid !important;
-  place-items: center !important;
+  display: block !important;
   align-self: stretch !important;
   justify-self: stretch !important;
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
+  height: 100% !important;
+  min-height: clamp(480px, 56vw, 760px) !important;
   max-height: none !important;
   margin: 0 !important;
-  padding: clamp(6px, 1vw, 12px) !important;
+  padding: 0 !important;
   box-sizing: border-box !important;
   border: 1px solid var(--phs-edge, #b9c8b8) !important;
-  border-radius: 12px !important;
+  border-radius: 16px !important;
   background: var(--phs-canvas, #faf7f0) !important;
   overflow: hidden !important;
 }
 html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame > img.oc-hero-webp-image {
   display: block !important;
-  position: static !important;
-  inset: auto !important;
+  position: absolute !important;
+  inset: 0 !important;
   width: 100% !important;
-  max-width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
   min-width: 0 !important;
-  height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: contain !important;
-  object-position: center !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center center !important;
   box-sizing: border-box !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -11417,10 +11417,24 @@ html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body
   opacity: 1 !important;
   mix-blend-mode: normal !important;
 }
+@media (max-width: 1199px) {
+  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
+    min-height: clamp(420px, 52vw, 620px) !important;
+  }
+}
 @media (max-width: 899px) {
   html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero.phones-hero-marketing.oc-hero-webp-layout {
     grid-template-columns: minmax(0,1fr) !important;
     gap: 12px !important;
+  }
+  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
+    min-height: 420px !important;
+  }
+}
+@media (max-width: 680px) {
+  html:root:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .oc-hero-webp-layout > .oc-hero-webp-frame {
+    min-height: 360px !important;
+    border-radius: 14px !important;
   }
 }
 </style>
