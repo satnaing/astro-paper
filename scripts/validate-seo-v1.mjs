@@ -81,8 +81,15 @@ for (const prefix of ["", "/de"]) {
   const gallery = page(prefix + "/phones/gallery/");
   const hrefs = html => tags(html, "a").map(t => attr(t, "href"));
   assert.ok(hrefs(hub).includes(prefix + "/phones/methodology/"), prefix + " methodology link");
+  // Galleries intentionally use the approved compact three-link footer.
+  assert.ok(hrefs(gallery).includes(prefix + "/policies/"), prefix + " gallery consolidated policy link");
+  // The comparison journey uses the expanded footer with individual anchors.
+  const review = page(prefix + "/phones/reviews/");
   for (const anchor of ["privacy", "terms"]) {
-    assert.ok(hrefs(gallery).includes(prefix + "/policies/#" + anchor), prefix + " footer " + anchor);
+    assert.ok(hrefs(review).includes(prefix + "/policies/#" + anchor), prefix + " review footer " + anchor);
+    for (const html of [gallery, review]) {
+      assert.ok(!hrefs(html).includes(prefix + "/" + anchor + "/"), prefix + " obsolete " + anchor + " link");
+    }
   }
   assert.match(robots(page(prefix + "/phones/apple/")), /noindex/);
 }
