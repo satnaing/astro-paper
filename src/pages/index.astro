@@ -6,9 +6,11 @@ import Footer from "@/components/Footer.astro";
 import config from "@/config";
 import { readFileSync, existsSync } from "node:fs";
 import { SITE_NAV } from "@/data/siteNav";
+import { homeGerman } from "@/data/homeTranslations";
 
 const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) ? "de" : (Astro.currentLocale ?? config.site.lang);
 const homePath = getRelativeLocaleUrl(locale, "");
+const homeTr = (copy: string) => locale === "de" ? (homeGerman[copy] ?? copy) : copy;
 const searchPath = getRelativeLocaleUrl(locale, "search");
 const philosophyPath = getRelativeLocaleUrl(locale, "philosophy");
 const guidesPath = getRelativeLocaleUrl(locale, "guides");
@@ -73,8 +75,8 @@ const h48Lower = [
 <!-- ONOCRA Homepage V51.3 — final cosmetic and confirmed asset refinements; V50.1 build fix retained -->
 
 <Layout
-  title="ONOCRA — Practical Technology Help for Everyday Households"
-  description="ONOCRA makes technology easier for ordinary householders with clear, practical answers, step-by-step fixes, plain-English explanations, useful comparisons and smarter buying guidance."
+  title={homeTr("ONOCRA — Practical Technology Help for Everyday Households")}
+  description={homeTr("ONOCRA makes technology easier for ordinary householders with clear, practical answers, step-by-step fixes, plain-English explanations, useful comparisons and smarter buying guidance.")}
 >
   <Fragment slot="head">
     <style is:inline id="onocra-home-v43c-sidebar">
@@ -164,8 +166,8 @@ html:has(#main-content.onocra-home-wifi-parity) .onocra-site-shell > .onocra-sid
   <!-- V31: page-local language control, same right-edge EN/DE style as Wi-Fi. -->
   <template id="h44-parenting-template"><a class="h44-header-parenting" href={digitalParentingPath} data-h44-path="/digital-parenting/" data-h44-en="Digital Parenting" data-h44-de="Digitale Erziehung" data-home-parenting-link data-astro-reload><svg viewBox="0 0 24 24" aria-hidden="true" set:html={h44Icon("parenting")} /><span>Digital Parenting</span></a></template>
   <nav class="home-sticky-language" aria-label="Select language">
-    <a href="?lang=en" data-astro-reload data-home-lang="en" lang="en" title="English" data-language-name="English" aria-label="Switch to English" aria-current="page">EN</a>
-    <a href="?lang=de" data-astro-reload data-home-lang="de" lang="de" title="Deutsch" data-language-name="Deutsch (German)" aria-label="Zu Deutsch wechseln">DE</a>
+    <a href="/" data-astro-reload data-home-lang="en" lang="en" title="English" data-language-name="English" aria-label="Switch to English" aria-current="page">EN</a>
+    <a href="/de/" data-astro-reload data-home-lang="de" lang="de" title="Deutsch" data-language-name="Deutsch (German)" aria-label="Zu Deutsch wechseln">DE</a>
   </nav>
 
 
@@ -174,6 +176,7 @@ html:has(#main-content.onocra-home-wifi-parity) .onocra-site-shell > .onocra-sid
     id="main-content"
     data-layout="index"
     data-home-path={homePath}
+    data-home-language={locale}
     class="app-layout onocra-home-wifi-parity h48-home"
   >
 
@@ -181,109 +184,109 @@ html:has(#main-content.onocra-home-wifi-parity) .onocra-site-shell > .onocra-sid
       <img class="h48-day" src="/homepage/hero-image-light.webp?v=52" alt="Complex threads become one clear connection to a peaceful home." width="1672" height="941" loading="eager" fetchpriority="high" />
       <img class="h48-night-de" src="/homepage/hero-image-dark-de.webp?v=52" alt="Complex technology passes through a clear glass panel into a warm and peaceful home." width="1672" height="941" loading="eager" />
       <div class="h48-promise-copy">
-        <h2>Our Promise</h2>
-        <p class="h48-promise-statement"><span>We shall make technology</span><span>clearer before your decision.</span></p>
-        <p class="h48-purpose">Simplifying complexity for every home.</p>
-        <p class="h48-signature"><span data-no-translate>ONOCRA.<sup>TECH</sup></span><span>TechnoNavigation Made Easy</span></p>
+        <h2>{homeTr("Our Promise")}</h2>
+        <p class="h48-promise-statement"><span>{homeTr("We shall make technology")}</span><span>{homeTr("clearer before your decision.")}</span></p>
+        <p class="h48-purpose">{homeTr("Simplifying complexity for every home.")}</p>
+        <p class="h48-signature"><span data-no-translate>ONOCRA.<sup>TECH</sup></span><span>{homeTr("TechnoNavigation Made Easy")}</span></p>
       </div>
     </section>
     <section class="h48-panel h48-intro" aria-labelledby="h48-intro-title"><div class="h49-intro-copy">
-      <h1 id="h48-intro-title"><span>Practical technology help for elderly,</span> <span>youth and ordinary householders</span> <span>in US, UK &amp; Germany</span></h1>
+      <h1 id="h48-intro-title"><span>{homeTr("Practical technology help for elderly,")}</span> <span>{homeTr("youth and ordinary householders")}</span> <span>{homeTr("in US, UK & Germany")}</span></h1>
 
               <ul class="onocra-intro-points" aria-label="How ONOCRA helps">
                 <li>
                   <span class="onocra-intro-tick" aria-hidden="true">✓</span>
-                  <span>ONOCRA makes TechnoNavigation easy with clear, practical answers for everyday technology questions.</span>
+                  <span>{homeTr("ONOCRA makes TechnoNavigation easy with clear, practical answers for everyday technology questions.")}</span>
                 </li>
                 <li>
                   <span class="onocra-intro-tick" aria-hidden="true">✓</span>
-                  <span>Fix problems, understand technology, compare options and choose with confidence — without the technical jargon.</span>
+                  <span>{homeTr("Fix problems, understand technology, compare options and choose with confidence — without the technical jargon.")}</span>
                 </li>
                 <li>
                   <span class="onocra-intro-tick" aria-hidden="true">✓</span>
-                  <span>We focus on selected brands and services for the <strong>US, UK and Germany</strong>. We care about our visitors, so if you don’t see what you need, <strong>ONOCRA Routes</strong> points you to trustworthy resources beyond our core coverage.</span>
+                  <span>{homeTr("We focus on selected brands and services for the")} <strong>{homeTr("US, UK and Germany")}</strong>{homeTr(". We care about our visitors, so if you don’t see what you need,")} <strong>{homeTr("ONOCRA Routes")}</strong> {homeTr("points you to trustworthy resources beyond our core coverage.")}</span>
                 </li>
                 <li>
                   <span class="onocra-intro-tick" aria-hidden="true">✓</span>
-                  <span><strong>ONOCRA Reviews</strong><span class="h513-point-sep" aria-hidden="true"> — </span><span>Evidence-led reviews explain the strengths, limitations and real-world usefulness of technology, helping you look beyond marketing claims.</span></span>
+                  <span><strong>{homeTr("ONOCRA Reviews")}</strong><span class="h513-point-sep" aria-hidden="true"> — </span><span>{homeTr("Evidence-led reviews explain the strengths, limitations and real-world usefulness of technology, helping you look beyond marketing claims.")}</span></span>
                 </li>
                 <li>
                   <span class="onocra-intro-tick" aria-hidden="true">✓</span>
-                  <span><strong>ONOCRA Comparisons</strong><span class="h513-point-sep" aria-hidden="true"> — </span><span>Compare compatible choices through generational progress, value, independent reviews and your own priorities before making a decision.</span></span>
+                  <span><strong>{homeTr("ONOCRA Comparisons")}</strong><span class="h513-point-sep" aria-hidden="true"> — </span><span>{homeTr("Compare compatible choices through generational progress, value, independent reviews and your own priorities before making a decision.")}</span></span>
                 </li>
                 <li>
                   <span class="onocra-intro-tick" aria-hidden="true">✓</span>
-                  <span><strong>ONOCRA Digital Parenting</strong><span class="h513-point-sep" aria-hidden="true"> — </span><span>Practical guidance for parents, guardians and caregivers on healthy digital habits, parental controls and safer technology use for young people.</span></span>
+                  <span><strong>{homeTr("ONOCRA Digital Parenting")}</strong><span class="h513-point-sep" aria-hidden="true"> — </span><span>{homeTr("Practical guidance for parents, guardians and caregivers on healthy digital habits, parental controls and safer technology use for young people.")}</span></span>
                 </li>
               </ul></div><div class="h49-intro-art"><img class="h49-light-art" src="/homepage/ordinary-householders.webp?v=50" alt="" width="1056" height="1408" loading="lazy"/><img class="h49-dark-art" src="/homepage/ordinary-householders-dark.webp?v=50" alt="" width="1056" height="1408" loading="lazy"/></div>
     </section>
-    <aside class="h48-panel h48-ad" id="advertising" aria-label="Advertisement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4l4 1 2 5h3l-2-6 10 4V6L3 10zM7 10v5"/></svg><div><h2>Advertisement Space</h2><p>Partner with ONOCRA to reach a focused and tech-aware audience.</p></div><a class="h44-read" href={h44Href("/contact/","#ct-advertising")} data-h44-path="/contact/" data-h44-hash="#ct-advertising">Advertise with Us</a></aside>
+    <aside class="h48-panel h48-ad" id="advertising" aria-label="Advertisement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4l4 1 2 5h3l-2-6 10 4V6L3 10zM7 10v5"/></svg><div><h2>{homeTr("Advertisement Space")}</h2><p>{homeTr("Partner with ONOCRA to reach a focused and tech-aware audience.")}</p></div><a class="h44-read" href={h44Href("/contact/","#ct-advertising")} data-h44-path="/contact/" data-h44-hash="#ct-advertising">{homeTr("Advertise with Us")}</a></aside>
     <section class="h48-panel h48-ask" id="ask-onocra">
-      <div class="h48-ask-inner"><div class="h49-ask-art"><img class="h49-light-art" src="/contact/contact-welcome-light.webp" alt="" loading="lazy"/><img class="h49-dark-art" src="/contact/contact-welcome.webp" alt="" loading="lazy"/></div><div class="h48-ask-copy"><h2>Ask ONOCRA</h2><p>Find practical help for your technology questions.</p><button type="button" class="h44-read" data-h44-open="h44-assistant">Ask Now <span aria-hidden="true">→</span></button></div></div>
-      <div class="h48-video"><video id="h48-video" muted playsinline controls preload="metadata" aria-label="ONOCRA introduction video"><source src="/homepage/onocrapromo.mp4" type="video/mp4" />Your browser does not support HTML video.</video></div>
-      <button type="button" class="h44-ask-rail" data-h44-open="h44-assistant" aria-label="Ask ONOCRA" title="Ask ONOCRA"><img src="/contact/contact-welcome.webp" alt="" width="36" height="36"/><span>Ask ONOCRA</span></button>
+      <div class="h48-ask-inner"><div class="h49-ask-art"><img class="h49-light-art" src="/contact/contact-welcome-light.webp" alt="" loading="lazy"/><img class="h49-dark-art" src="/contact/contact-welcome.webp" alt="" loading="lazy"/></div><div class="h48-ask-copy"><h2>{homeTr("Ask ONOCRA")}</h2><p>{homeTr("Find practical help for your technology questions.")}</p><button type="button" class="h44-read" data-h44-open="h44-assistant">{homeTr("Ask Now")} <span aria-hidden="true">→</span></button></div></div>
+      <div class="h48-video"><video id="h48-video" muted playsinline controls preload="metadata" aria-label="ONOCRA introduction video"><source src="/homepage/onocrapromo.mp4" type="video/mp4" />{homeTr("Your browser does not support HTML video.")}</video></div>
+      <button type="button" class="h44-ask-rail" data-h44-open="h44-assistant" aria-label="Ask ONOCRA" title="Ask ONOCRA"><img src="/contact/contact-welcome.webp" alt="" width="36" height="36"/><span>{homeTr("Ask ONOCRA")}</span></button>
     </section>
     <dialog class="h44-reader h44-assistant" id="h44-assistant" aria-labelledby="h44-assistant-title">
-        <div class="h44-reader-head"><h2 id="h44-assistant-title">Ask ONOCRA</h2><button type="button" data-h44-close aria-label="Close">×</button></div>
+        <div class="h44-reader-head"><h2 id="h44-assistant-title">{homeTr("Ask ONOCRA")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div>
         <div class="h44-reader-body">
-          <div class="h44-bot-intro"><img src="/contact/contact-welcome.webp" alt="" width="112" height="76"/><div><strong>How can I help you today?</strong><p>Describe your question or choose a topic. I can help you find relevant ONOCRA guides and comparisons.</p></div></div>
-          <p class="h44-note">This guide suggests relevant ONOCRA resources using your question and topic links, not a live AI chat service. Please do not include passwords or sensitive personal information.</p>
+          <div class="h44-bot-intro"><img src="/contact/contact-welcome.webp" alt="" width="112" height="76"/><div><strong>{homeTr("How can I help you today?")}</strong><p>{homeTr("Describe your question or choose a topic. I can help you find relevant ONOCRA guides and comparisons.")}</p></div></div>
+          <p class="h44-note">{homeTr("This guide suggests relevant ONOCRA resources using your question and topic links, not a live AI chat service. Please do not include passwords or sensitive personal information.")}</p>
           <form action={searchPath} method="get" class="onocra-ask-form border-border bg-background flex items-center gap-1 rounded-2xl border p-1 shadow-sm">
             <svg class="ml-2 h-4 w-4 shrink-0 text-[#C79532]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
             <input id="onocra-question" type="search" name="q" required aria-label="Ask ONOCRA" placeholder="Tell me what's happening..." class="onocra-question-input text-foreground min-w-0 flex-1 bg-transparent px-1.5 py-2 outline-none" />
             <button id="onocra-mic-button" type="button" title="Speak your question" aria-label="Speak your question" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#C79532] transition hover:bg-[#C79532]/10">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path><path d="M8 22h8"></path></svg>
             </button>
-            <button type="submit" class="shrink-0 rounded-xl bg-[#D3A64A] px-4 py-2 text-[0.74rem] font-bold text-[#173A2F] transition hover:bg-[#C79532]">Ask <span aria-hidden="true">→</span></button>
+            <button type="submit" class="shrink-0 rounded-xl bg-[#D3A64A] px-4 py-2 text-[0.74rem] font-bold text-[#173A2F] transition hover:bg-[#C79532]">{homeTr("Ask")} <span aria-hidden="true">→</span></button>
           </form>
           <div class="h44-bot-reply" data-h44-reply data-no-translate hidden role="status" aria-live="polite"><p data-h44-reply-text></p><div class="h44-reader-links" data-h44-reply-links></div></div>
-          <p class="h44-kicker">Quick help</p>
+          <p class="h44-kicker">{homeTr("Quick help")}</p>
           <div class="onocra-try-row">
-            <span class="shrink-0 text-[0.66rem] font-bold text-[#C79532]">Try:</span>
-            <a href={`${searchPath}?q=Wi-Fi%20not%20working`} class="onocra-try-chip">Wi-Fi not working</a>
-            <a href={`${searchPath}?q=Best%20phone%20for%20parents`} class="onocra-try-chip">Best phone for parents</a>
-            <a href={`${searchPath}?q=Windows%20update`} class="onocra-try-chip">Windows update</a>
-            <a href={`${searchPath}?q=Is%20this%20a%20scam`} class="onocra-try-chip">Is this a scam?</a>
-            <a href={`${searchPath}?q=Set%20parental%20controls`} class="onocra-try-chip">Set parental controls</a>
+            <span class="shrink-0 text-[0.66rem] font-bold text-[#C79532]">{homeTr("Try:")}</span>
+            <a href={`${searchPath}?q=Wi-Fi%20not%20working`} class="onocra-try-chip">{homeTr("Wi-Fi not working")}</a>
+            <a href={`${searchPath}?q=Best%20phone%20for%20parents`} class="onocra-try-chip">{homeTr("Best phone for parents")}</a>
+            <a href={`${searchPath}?q=Windows%20update`} class="onocra-try-chip">{homeTr("Windows update")}</a>
+            <a href={`${searchPath}?q=Is%20this%20a%20scam`} class="onocra-try-chip">{homeTr("Is this a scam?")}</a>
+            <a href={`${searchPath}?q=Set%20parental%20controls`} class="onocra-try-chip">{homeTr("Set parental controls")}</a>
           </div>
-          <div class="h44-reader-links"><a href={guidesPath} data-h44-path="/guides/">Diagnostics &amp; Guides</a><a href={digitalParentingPath} data-h44-path="/digital-parenting/">Digital Parenting</a><a href={h44Href("/contact/")} data-h44-path="/contact/">Contact ONOCRA</a></div>
+          <div class="h44-reader-links"><a href={guidesPath} data-h44-path="/guides/">{homeTr("Diagnostics & Guides")}</a><a href={digitalParentingPath} data-h44-path="/digital-parenting/">{homeTr("Digital Parenting")}</a><a href={h44Href("/contact/")} data-h44-path="/contact/">Contact ONOCRA</a></div>
         </div>
       </dialog>
-    <section class="h48-panel h48-coverage" id="coverage"><h2 class="h49-region-title">ONOCRA focused region</h2>
-      <div class="h51-region-body"><div class="h51-region-copy"><div class="h48-countryhead"><h2>Presently <span class="h48-brand" data-no-translate>ONOCRA.<sup>TECH</sup></span> works in</h2></div>
-      <p>We focus on selected brands and services in these markets. However, much of ONOCRA’s content, diagnostics, guides and everyday technology help is equally useful for people around the world. If you still do not find exactly what you need, ONOCRA Routes helps point you toward trustworthy resources beyond our present core coverage.</p></div>
+    <section class="h48-panel h48-coverage" id="coverage"><h2 class="h49-region-title">{homeTr("ONOCRA focused region")}</h2>
+      <div class="h51-region-body"><div class="h51-region-copy"><div class="h48-countryhead"><h2>{homeTr("Presently")} <span class="h48-brand" data-no-translate>ONOCRA.<sup>TECH</sup></span> {homeTr("works in")}</h2></div>
+      <p>{homeTr("We focus on selected brands and services in these markets. However, much of ONOCRA’s content, diagnostics, guides and everyday technology help is equally useful for people around the world. If you still do not find exactly what you need, ONOCRA Routes helps point you toward trustworthy resources beyond our present core coverage.")}</p></div>
       <div class="h48-flags">{[["us","United States"],["uk","United Kingdom"],["germany","Germany"]].map(([flag,name]) => <div><img src={`/internet/flag-${flag}.png`} alt="" loading="lazy"/><strong>{name}</strong></div>)}</div></div>
     </section>
-    <section id="topics" class="h48-topics"><h2>Explore Technology</h2><p class="h48-centered">Our focused brands and services are:</p><div class="h48-domain-grid">{h48Domains.map(d => <article class={`h48-panel h48-domain h49-domain-${d.key}`}><a href={h44Href(d.path)} data-h44-path={d.path} data-h44-en={d.en} data-h44-de={d.de} data-astro-reload><img class="h48-domain-art" src={d.img} alt="" loading="lazy"/><h3><span>{d.en}</span> <b aria-hidden="true">→</b></h3></a><p>{d.key === "safety" ? "Selected solutions" : d.key === "internet" ? "Selected connectivity brands" : "Selected brands"}</p><div class="h48-brand-grid" aria-label="Selected brands">{d.logos.map(([path,name]) => <div class="h48-logo" title={name} aria-label={name}><img src={d.key === "safety" && ["Norton","Kaspersky","ESET"].includes(name) ? `${path}?v=513` : path} alt={name} loading="lazy" data-routes-logo data-logo-fallbacks={d.key === "computers" ? `/${path.split("/").pop()}` : path === "/safety/safetynorton.png" ? "/safety/norton.png|/norton.png" : path === "/safety/safetymcafee.png" ? "/safety/mcafee.png|/mcafee.png" : path === "/safety/safetybitdefender.png" ? "/safety/bitdefender.png|/bitdefender.png" : path === "/safety/safetymalwarebytes.png" ? "/safety/malwarebytes.png|/malwarebytes.png" : undefined}/></div>)}</div></article>)}</div></section>
-    <section id="editorial-highlights" class="h49-editorial-grid">{h48Cards.map(c => <article class="h48-panel h48-editorial" id={c.id}><h2>{c.title}</h2>{c.img && <img class="h48-editorial-art" src={c.img} alt="" loading="lazy"/>}{c.id === "diagnostics-guides" && <h3>Find the problem. Build your skills.</h3>}{c.desc && <p class="h51-card-paragraph">{c.desc}</p>}{(h51Extra[c.id] ?? []).map(text => <p class="h51-card-paragraph">{text}</p>)}{c.id === "latest-onocra" && <ul class="h48-headlines">{h48Headlines.map(d => <li><strong>{d.en}</strong><span>{d.headline || "Explore the hub’s editorial topics"}</span></li>)}</ul>}<button type="button" class="h44-read" data-h44-open={c.reader}>{c.label} <span aria-hidden="true">↗</span></button></article>)}
-    <div id="home-pathways" class="h49-anchor" aria-hidden="true"></div>{[...h48Lower.filter(c=>c.id!=="routes"),...h48Lower.filter(c=>c.id==="routes")].map(c => <article class:list={["h48-panel","h48-small",c.id === "routes" && "h49-wide"]} id={c.id}><h2><svg viewBox="0 0 24 24" aria-hidden="true" set:html={h44Icon(c.icon)}/>{c.title}</h2><div class="h49-card-art"><img class:list={["h48-editorial-art",c.night && "h49-light-art"]} src={c.img} alt="" loading="lazy"/>{c.night && <img class="h48-editorial-art h49-dark-art" src={c.night} alt="" loading="lazy"/>}</div><p class="h51-card-paragraph">{c.desc}</p>{(h51Extra[c.id] ?? []).map(text => <p class="h51-card-paragraph">{text}</p>)}<button type="button" class="h44-read" data-h44-open={c.reader}>{c.id === "our-core-philosophy" ? "Read more" : "Explore more"} <span aria-hidden="true">↗</span></button></article>)}
-    <article id="stay-in-the-loop" class="h48-panel h48-small h49-wide h48-loop"><h2>Stay in the Loop</h2><img class="h48-editorial-art" src="/homepage/helpful.png?v=20261007-2" alt="" loading="lazy"/><div><h3>Useful technology, without the noise.</h3><p class="h51-card-paragraph">Follow our official channels for updates, practical tips and training announcements.</p><p class="h51-card-paragraph">Stay connected with the topics that matter to your household. Subscribe to receive practical technology updates.</p></div><div class="onocra-home-social-row mt-2.5 flex items-center gap-2.5" aria-label="Follow ONOCRA">
+    <section id="topics" class="h48-topics"><h2>{homeTr("Explore Technology")}</h2><p class="h48-centered">{homeTr("Our focused brands and services are:")}</p><div class="h48-domain-grid">{h48Domains.map(d => <article class={`h48-panel h48-domain h49-domain-${d.key}`}><a href={h44Href(d.path)} data-h44-path={d.path} data-h44-en={locale === "de" ? d.de : d.en} data-h44-de={d.de} data-astro-reload><img class="h48-domain-art" src={d.img} alt="" loading="lazy"/><h3><span>{locale === "de" ? d.de : d.en}</span> <b aria-hidden="true">→</b></h3></a><p>{d.key === "safety" ? "Selected solutions" : d.key === "internet" ? "Selected connectivity brands" : "Selected brands"}</p><div class="h48-brand-grid" aria-label="Selected brands">{d.logos.map(([path,name]) => <div class="h48-logo" title={name} aria-label={name}><img src={d.key === "safety" && ["Norton","Kaspersky","ESET"].includes(name) ? `${path}?v=513` : path} alt={name} loading="lazy" data-routes-logo data-logo-fallbacks={d.key === "computers" ? `/${path.split("/").pop()}` : path === "/safety/safetynorton.png" ? "/safety/norton.png|/norton.png" : path === "/safety/safetymcafee.png" ? "/safety/mcafee.png|/mcafee.png" : path === "/safety/safetybitdefender.png" ? "/safety/bitdefender.png|/bitdefender.png" : path === "/safety/safetymalwarebytes.png" ? "/safety/malwarebytes.png|/malwarebytes.png" : undefined}/></div>)}</div></article>)}</div></section>
+    <section id="editorial-highlights" class="h49-editorial-grid">{h48Cards.map(c => <article class="h48-panel h48-editorial" id={c.id}><h2>{homeTr(c.title)}</h2>{c.img && <img class="h48-editorial-art" src={c.img} alt="" loading="lazy"/>}{c.id === "diagnostics-guides" && <h3>{homeTr("Find the problem. Build your skills.")}</h3>}{c.desc && <p class="h51-card-paragraph">{homeTr(c.desc)}</p>}{(h51Extra[c.id] ?? []).map(text => <p class="h51-card-paragraph">{homeTr(text)}</p>)}{c.id === "latest-onocra" && <ul class="h48-headlines">{h48Headlines.map(d => <li><strong>{locale === "de" ? d.de : d.en}</strong><span>{d.headline || homeTr("Explore the hub’s editorial topics")}</span></li>)}</ul>}<button type="button" class="h44-read" data-h44-open={c.reader}>{homeTr(c.label)} <span aria-hidden="true">↗</span></button></article>)}
+    <div id="home-pathways" class="h49-anchor" aria-hidden="true"></div>{[...h48Lower.filter(c=>c.id!=="routes"),...h48Lower.filter(c=>c.id==="routes")].map(c => <article class:list={["h48-panel","h48-small",c.id === "routes" && "h49-wide"]} id={c.id}><h2><svg viewBox="0 0 24 24" aria-hidden="true" set:html={h44Icon(c.icon)}/>{homeTr(c.title)}</h2><div class="h49-card-art"><img class:list={["h48-editorial-art",c.night && "h49-light-art"]} src={c.img} alt="" loading="lazy"/>{c.night && <img class="h48-editorial-art h49-dark-art" src={c.night} alt="" loading="lazy"/>}</div><p class="h51-card-paragraph">{homeTr(c.desc)}</p>{(h51Extra[c.id] ?? []).map(text => <p class="h51-card-paragraph">{homeTr(text)}</p>)}<button type="button" class="h44-read" data-h44-open={c.reader}>{c.id === "our-core-philosophy" ? "Read more" : "Explore more"} <span aria-hidden="true">↗</span></button></article>)}
+    <article id="stay-in-the-loop" class="h48-panel h48-small h49-wide h48-loop"><h2>{homeTr("Stay in the Loop")}</h2><img class="h48-editorial-art" src="/homepage/helpful.png?v=20261007-2" alt="" loading="lazy"/><div><h3>{homeTr("Useful technology, without the noise.")}</h3><p class="h51-card-paragraph">{homeTr("Follow our official channels for updates, practical tips and training announcements.")}</p><p class="h51-card-paragraph">{homeTr("Stay connected with the topics that matter to your household. Subscribe to receive practical technology updates.")}</p></div><div class="onocra-home-social-row mt-2.5 flex items-center gap-2.5" aria-label="Follow ONOCRA">
               <a href="https://www.youtube.com/@OnocraTech" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="onocra-social-image-link onocra-youtube-large"><img src="/homepage/youtube.png" alt="" class="onocra-social-image" loading="lazy" /><span>YouTube</span></a>
               <a href="https://www.tiktok.com/@onocratech" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="onocra-social-image-link"><img src="/homepage/tiktok.png" alt="" class="onocra-social-image" loading="lazy" /><span>TikTok</span></a>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (platform)" title="Instagram (platform)" class="onocra-social-image-link"><img src="/homepage/instragram.png" alt="" class="onocra-social-image" loading="lazy" /><span>Instagram (platform)</span></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (platform)" title="Instagram (platform)" class="onocra-social-image-link"><img src="/homepage/instragram.png" alt="" class="onocra-social-image" loading="lazy" /><span>{homeTr("Instagram (platform)")}</span></a>
               <a href="https://www.facebook.com/profile.php?id=61597266112188" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="onocra-social-image-link"><img src="/homepage/facebook.png" alt="" class="onocra-social-image" loading="lazy" /><span>Facebook</span></a>
               <a href="https://x.com/onocratech" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" class="onocra-social-image-link"><img src="/homepage/x.png" alt="" class="onocra-social-image" loading="lazy" /><span>X</span></a>
               <a href="https://pin.it/3oKFzhhv8" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest" class="onocra-social-image-link"><img src="/homepage/pinterest.png" alt="" class="onocra-social-image" loading="lazy" /><span>Pinterest</span></a>
-            </div><button type="button" class="h44-read" data-oc-subscribe-open aria-haspopup="dialog" aria-controls="oc-subscription" commandfor="oc-subscription" command="show-modal">Subscription &amp; updates <span aria-hidden="true">↗</span></button></article>
+            </div><button type="button" class="h44-read" data-oc-subscribe-open aria-haspopup="dialog" aria-controls="oc-subscription" commandfor="oc-subscription" command="show-modal">{homeTr("Subscription & updates")} <span aria-hidden="true">↗</span></button></article>
     </section>
 <dialog id="h44-guides" class="h44-reader" aria-labelledby="h44-guides-title">
-      <div class="h44-reader-head"><h2 id="h44-guides-title">Diagnostics &amp; Guides</h2><button type="button" data-h44-close aria-label="Close">×</button></div>
-      <div class="h44-reader-body"><img class="h44-reader-art" src="/safety/safetyguides.png.onocra-optimized.webp" alt="" loading="lazy"/><p>Start with practical help for a problem, then learn how the technology works. Explore learning resources and pathways suited to your needs.</p><p>Field Research &amp; Interview Skills — applicant training for students and aspiring field researchers in Pakistan is coming soon. No registration is open yet.</p><div class="h44-reader-links"><a href={`${guidesPath}?zone=quick-help`} data-h44-path="/guides/" data-h44-query="?zone=quick-help">Quick Help</a><a href={`${guidesPath}?zone=read-learn`} data-h44-path="/guides/" data-h44-query="?zone=read-learn">Read &amp; Learn</a><a href={`${guidesPath}?zone=watch-learn`} data-h44-path="/guides/" data-h44-query="?zone=watch-learn">Watch &amp; Learn</a><a href={`${guidesPath}?zone=peer-guidance`} data-h44-path="/guides/" data-h44-query="?zone=peer-guidance">Peer Guidance</a><a href={`${guidesPath}?zone=build-skills`} data-h44-path="/guides/" data-h44-query="?zone=build-skills">Build My Skills</a></div></div>
+      <div class="h44-reader-head"><h2 id="h44-guides-title">{homeTr("Diagnostics & Guides")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div>
+      <div class="h44-reader-body"><img class="h44-reader-art" src="/safety/safetyguides.png.onocra-optimized.webp" alt="" loading="lazy"/><p>{homeTr("Start with practical help for a problem, then learn how the technology works. Explore learning resources and pathways suited to your needs.")}</p><p>{homeTr("Field Research & Interview Skills — applicant training for students and aspiring field researchers in Pakistan is coming soon. No registration is open yet.")}</p><div class="h44-reader-links"><a href={`${guidesPath}?zone=quick-help`} data-h44-path="/guides/" data-h44-query="?zone=quick-help">{homeTr("Quick Help")}</a><a href={`${guidesPath}?zone=read-learn`} data-h44-path="/guides/" data-h44-query="?zone=read-learn">{homeTr("Read & Learn")}</a><a href={`${guidesPath}?zone=watch-learn`} data-h44-path="/guides/" data-h44-query="?zone=watch-learn">{homeTr("Watch & Learn")}</a><a href={`${guidesPath}?zone=peer-guidance`} data-h44-path="/guides/" data-h44-query="?zone=peer-guidance">{homeTr("Peer Guidance")}</a><a href={`${guidesPath}?zone=build-skills`} data-h44-path="/guides/" data-h44-query="?zone=build-skills">{homeTr("Build My Skills")}</a></div></div>
     </dialog>
 <dialog id="h44-reviews" class="h44-reader" aria-labelledby="h44-reviews-title">
-      <div class="h44-reader-head"><h2 id="h44-reviews-title">Reviews &amp; Comparisons</h2><button type="button" data-h44-close aria-label="Close">×</button></div>
-      <div class="h44-reader-body"><img class="h44-reader-art" src="/safety/safetyreviews.png.onocra-optimized.webp" alt="" loading="lazy"/><h3>Reviews</h3><p>Explore flagship phone coverage, independent evidence and editorial assessment.</p><hr class="h48-half-rule"/><h3>Comparisons</h3><p>Compare compatible phones using Generational Leap, Value Matrix, independent reviews and your own preferences. Explore the other technology domains for their available comparison resources.</p><div class="h44-reader-links"><a href={h44Href("/phones/flagship-reviews/")} data-h44-path="/phones/flagship-reviews/">Open Reviews</a><a href={h44Href("/phones/reviews/")} data-h44-path="/phones/reviews/">Open Comparisons</a></div></div>
+      <div class="h44-reader-head"><h2 id="h44-reviews-title">{homeTr("Reviews & Comparisons")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div>
+      <div class="h44-reader-body"><img class="h44-reader-art" src="/safety/safetyreviews.png.onocra-optimized.webp" alt="" loading="lazy"/><h3>Reviews</h3><p>{homeTr("Explore flagship phone coverage, independent evidence and editorial assessment.")}</p><hr class="h48-half-rule"/><h3>{homeTr("Comparisons")}</h3><p>{homeTr("Compare compatible phones using Generational Leap, Value Matrix, independent reviews and your own preferences. Explore the other technology domains for their available comparison resources.")}</p><div class="h44-reader-links"><a href={h44Href("/phones/flagship-reviews/")} data-h44-path="/phones/flagship-reviews/">{homeTr("Open Reviews")}</a><a href={h44Href("/phones/reviews/")} data-h44-path="/phones/reviews/">{homeTr("Open Comparisons")}</a></div></div>
     </dialog>
-    <dialog id="h48-latest" class="h44-reader" aria-labelledby="h48-latest-title"><div class="h44-reader-head"><h2 id="h48-latest-title">Latest from ONOCRA</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>Our editorial coverage explains everyday technology through useful, clearly sourced guidance. Articles distinguish evidence from opinion and identify relevant limitations. Commercial relationships do not determine our editorial conclusions.</p><p>Explore the latest articles and guidance in each technology hub.</p><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,d.latest)} data-h44-path={d.path} data-h44-hash={d.latest} data-h44-en={d.en} data-h44-de={d.de}><span>{d.en}</span></a>)}</div></div></dialog>
-    <dialog id="h48-choose" class="h44-reader" aria-labelledby="h48-choose-title"><div class="h44-reader-head"><h2 id="h48-choose-title">Choose with confidence</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>Move from understanding and comparison to practical buying guidance for your household.</p><p>Consider your actual needs, compatibility, available support, total cost and the market you live in. Compare suitable alternatives before choosing.</p><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,"#choose")} data-h44-path={d.path} data-h44-hash="#choose" data-h44-en={d.en} data-h44-de={d.de}><span>{d.en}</span></a>)}</div></div></dialog>
-    <dialog id="h48-parenting" class="h44-reader" aria-labelledby="h48-parenting-title"><div class="h44-reader-head"><h2 id="h48-parenting-title">Digital Parenting</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><img class="h44-reader-art" src="/homepage/Digital%20Parenting.png" alt="" loading="lazy"/><p>Practical help with screen time, first phones, parental controls, gaming, social media, online safety and AI.</p><p>Our family guidance is for parents, legal guardians and caregivers. We do not directly involve or contact children under 16.</p><div class="h517-parenting-partner"><img src="/seed%20and%20sapling.png" alt="Seed &amp; Sapling" loading="lazy" decoding="async"/><p>In collaboration with Seed &amp; Sapling.</p></div><div class="h517-parenting-actions"><a class="h44-read" href={digitalParentingPath} data-h44-path="/digital-parenting/">Explore Digital Parenting</a><a class="h44-read" href={h44Href("/digital-parenting/","#digital-parenting-products")} data-h44-path="/digital-parenting/" data-h44-hash="#digital-parenting-products" data-astro-reload>Digital Parenting Products</a></div><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,d.parent)} data-h44-path={d.path} data-h44-hash={d.parent} data-h44-en={d.en} data-h44-de={d.de}><span>{d.en}</span></a>)}</div></div></dialog>
-    <dialog id="h48-routes" class="h44-reader" aria-labelledby="h48-routes-title"><div class="h44-reader-head"><h2 id="h48-routes-title">ONOCRA Routes</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><img class="h44-reader-art h48-route-art" src="/exploreroutes.png" alt="Explore ONOCRA Routes — guides, diagnostics and trusted resources" loading="lazy"/><p>Not every device, service or situation falls within our focused coverage. ONOCRA Routes points you towards official manufacturer support, service-provider resources and relevant public guidance, so you can continue your search.</p><p>Our Diagnostics & Guides resources, including Peer Guidance and Build My Skills (BMS), offer broadly useful knowledge and learning pathways beyond our three core markets.</p><p>Digital Parenting provides universal learning resources for parents, guardians and caregivers. Families worldwide can adapt the guidance to their circumstances and local requirements.</p><p>Choose your technology area below to reach its dedicated Routes section. Look for guidance relevant to your country, exact model or service provider.</p><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,"#onocra-route")} data-h44-path={d.path} data-h44-hash="#onocra-route" data-h44-en={d.en} data-h44-de={d.de}><span>{d.en}</span></a>)}</div></div></dialog>
-    <dialog id="h48-philosophy" class="h44-reader" aria-labelledby="h48-philosophy-title"><div class="h44-reader-head"><h2 id="h48-philosophy-title">About &amp; Philosophy</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>Care, clarity and independent guidance — and the meaning behind Fix · Decode · Compare · Choose.</p><p>We aim to make technology understandable before a decision, with practical help that respects household needs and individual circumstances.</p><div class="h44-reader-links"><a href={philosophyPath} data-h44-path="/philosophy/">About &amp; Philosophy</a><a href={h44Href("/policies/")} data-h44-path="/policies/">Policies &amp; Site Information</a></div></div></dialog>
+    <dialog id="h48-latest" class="h44-reader" aria-labelledby="h48-latest-title"><div class="h44-reader-head"><h2 id="h48-latest-title">{homeTr("Latest from ONOCRA")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>{homeTr("Our editorial coverage explains everyday technology through useful, clearly sourced guidance. Articles distinguish evidence from opinion and identify relevant limitations. Commercial relationships do not determine our editorial conclusions.")}</p><p>{homeTr("Explore the latest articles and guidance in each technology hub.")}</p><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,d.latest)} data-h44-path={d.path} data-h44-hash={d.latest} data-h44-en={locale === "de" ? d.de : d.en} data-h44-de={d.de}><span>{locale === "de" ? d.de : d.en}</span></a>)}</div></div></dialog>
+    <dialog id="h48-choose" class="h44-reader" aria-labelledby="h48-choose-title"><div class="h44-reader-head"><h2 id="h48-choose-title">{homeTr("Choose with confidence")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>{homeTr("Move from understanding and comparison to practical buying guidance for your household.")}</p><p>{homeTr("Consider your actual needs, compatibility, available support, total cost and the market you live in. Compare suitable alternatives before choosing.")}</p><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,"#choose")} data-h44-path={d.path} data-h44-hash="#choose" data-h44-en={locale === "de" ? d.de : d.en} data-h44-de={d.de}><span>{locale === "de" ? d.de : d.en}</span></a>)}</div></div></dialog>
+    <dialog id="h48-parenting" class="h44-reader" aria-labelledby="h48-parenting-title"><div class="h44-reader-head"><h2 id="h48-parenting-title">{homeTr("Digital Parenting")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><img class="h44-reader-art" src="/homepage/Digital%20Parenting.png" alt="" loading="lazy"/><p>{homeTr("Practical help with screen time, first phones, parental controls, gaming, social media, online safety and AI.")}</p><p>{homeTr("Our family guidance is for parents, legal guardians and caregivers. We do not directly involve or contact children under 16.")}</p><div class="h517-parenting-partner"><img src="/seed%20and%20sapling.png" alt="Seed &amp; Sapling" loading="lazy" decoding="async"/><p>{homeTr("In collaboration with Seed & Sapling.")}</p></div><div class="h517-parenting-actions"><a class="h44-read" href={digitalParentingPath} data-h44-path="/digital-parenting/">{homeTr("Explore Digital Parenting")}</a><a class="h44-read" href={h44Href("/digital-parenting/","#digital-parenting-products")} data-h44-path="/digital-parenting/" data-h44-hash="#digital-parenting-products" data-astro-reload>{homeTr("Digital Parenting Products")}</a></div><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,d.parent)} data-h44-path={d.path} data-h44-hash={d.parent} data-h44-en={locale === "de" ? d.de : d.en} data-h44-de={d.de}><span>{locale === "de" ? d.de : d.en}</span></a>)}</div></div></dialog>
+    <dialog id="h48-routes" class="h44-reader" aria-labelledby="h48-routes-title"><div class="h44-reader-head"><h2 id="h48-routes-title">{homeTr("ONOCRA Routes")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><img class="h44-reader-art h48-route-art" src="/exploreroutes.png" alt="Explore ONOCRA Routes — guides, diagnostics and trusted resources" loading="lazy"/><p>Not every device, service or situation falls within our focused coverage. ONOCRA Routes points you towards official manufacturer support, service-provider resources and relevant public guidance, so you can continue your search.</p><p>{homeTr("Our Diagnostics & Guides resources, including Peer Guidance and Build My Skills (BMS), offer broadly useful knowledge and learning pathways beyond our three core markets.")}</p><p>{homeTr("Digital Parenting provides universal learning resources for parents, guardians and caregivers. Families worldwide can adapt the guidance to their circumstances and local requirements.")}</p><p>{homeTr("Choose your technology area below to reach its dedicated Routes section. Look for guidance relevant to your country, exact model or service provider.")}</p><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,"#onocra-route")} data-h44-path={d.path} data-h44-hash="#onocra-route" data-h44-en={locale === "de" ? d.de : d.en} data-h44-de={d.de}><span>{locale === "de" ? d.de : d.en}</span></a>)}</div></div></dialog>
+    <dialog id="h48-philosophy" class="h44-reader" aria-labelledby="h48-philosophy-title"><div class="h44-reader-head"><h2 id="h48-philosophy-title">{homeTr("About & Philosophy")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>{homeTr("Care, clarity and independent guidance — and the meaning behind Fix · Decode · Compare · Choose.")}</p><p>{homeTr("We aim to make technology understandable before a decision, with practical help that respects household needs and individual circumstances.")}</p><div class="h44-reader-links"><a href={philosophyPath} data-h44-path="/philosophy/">{homeTr("About & Philosophy")}</a><a href={h44Href("/policies/")} data-h44-path="/policies/">{homeTr("Policies & Site Information")}</a></div></div></dialog>
 
-    <dialog id="h49-loop" class="h44-reader" aria-labelledby="h49-loop-title"><div class="h44-reader-head"><h2 id="h49-loop-title">Stay in the Loop</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>Follow our official channels for updates, practical tips and training announcements.</p><p>Subscribe to practical technology updates. Confirm your email address before receiving updates.</p><div class="h44-reader-links"><button type="button" class="h44-read" data-oc-subscribe-open aria-haspopup="dialog" aria-controls="oc-subscription" commandfor="oc-subscription" command="show-modal">Request subscription</button></div><hr class="h48-half-rule"/><h3>Explore the technology hubs</h3><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,d.latest)} data-h44-path={d.path} data-h44-hash={d.latest} data-h44-en={d.en} data-h44-de={d.de}><span>{d.en}</span></a>)}</div></div></dialog>
+    <dialog id="h49-loop" class="h44-reader" aria-labelledby="h49-loop-title"><div class="h44-reader-head"><h2 id="h49-loop-title">{homeTr("Stay in the Loop")}</h2><button type="button" data-h44-close aria-label="Close">×</button></div><div class="h44-reader-body"><p>{homeTr("Follow our official channels for updates, practical tips and training announcements.")}</p><p>{homeTr("Subscribe to practical technology updates. Confirm your email address before receiving updates.")}</p><div class="h44-reader-links"><button type="button" class="h44-read" data-oc-subscribe-open aria-haspopup="dialog" aria-controls="oc-subscription" commandfor="oc-subscription" command="show-modal">{homeTr("Request subscription")}</button></div><hr class="h48-half-rule"/><h3>{homeTr("Explore the technology hubs")}</h3><div class="h44-reader-links">{h48Domains.map(d=><a href={h44Href(d.path,d.latest)} data-h44-path={d.path} data-h44-hash={d.latest} data-h44-en={locale === "de" ? d.de : d.en} data-h44-de={d.de}><span>{locale === "de" ? d.de : d.en}</span></a>)}</div></div></dialog>
     <div id="fix" class="scroll-mt-6"></div><div id="decode" class="scroll-mt-6"></div><div id="compare" class="scroll-mt-6"></div>
   </main>
-  <aside class="onocra-final-ad-reserve h513-final-ad" aria-label="Advertisement"><div class="onocra-final-ad-reserve-inner" data-ad-slot="homepage-footer"><span class="onocra-final-ad-label">Advertisement</span><span class="onocra-final-ad-note">Reserved space</span></div><div class="h513-ad-info"><h2>Advertising</h2><p>Paid placements must remain separate from our independent editorial guidance.</p><a href={h44Href("/policies/","#commercial")} data-h44-path="/policies/" data-h44-hash="#commercial" data-astro-reload>Advertising policies <span aria-hidden="true">↗</span></a><a href={h44Href("/contact/","#ct-advertising")} data-h44-path="/contact/" data-h44-hash="#ct-advertising" data-astro-reload>Advertise with Us <span aria-hidden="true">↗</span></a></div></aside>
+  <aside class="onocra-final-ad-reserve h513-final-ad" aria-label="Advertisement"><div class="onocra-final-ad-reserve-inner" data-ad-slot="homepage-footer"><span class="onocra-final-ad-label">{homeTr("Advertisement")}</span><span class="onocra-final-ad-note">{homeTr("Reserved space")}</span></div><div class="h513-ad-info"><h2>{homeTr("Advertising")}</h2><p>{homeTr("Paid placements must remain separate from our independent editorial guidance.")}</p><a href={h44Href("/policies/","#commercial")} data-h44-path="/policies/" data-h44-hash="#commercial" data-astro-reload>{homeTr("Advertising policies")} <span aria-hidden="true">↗</span></a><a href={h44Href("/contact/","#ct-advertising")} data-h44-path="/contact/" data-h44-hash="#ct-advertising" data-astro-reload>{homeTr("Advertise with Us")} <span aria-hidden="true">↗</span></a></div></aside>
   <div id="contact" class="onocra-footer-target" aria-hidden="true"></div><div id="policy" class="onocra-footer-target" aria-hidden="true"></div>
   <Footer />
 </Layout>
@@ -7175,368 +7178,7 @@ html:has(#main-content.onocra-home-wifi-parity) .hubbar button.hb-pill :is(.hb-n
 type HomeLanguage = "en" | "de";
 type HomeTranslationPair = { en: string; de: string; original: string };
 
-const homeGerman: Record<string, string> = {
-  "ONOCRA Reviews": "ONOCRA-Tests",
-  "Evidence-led reviews explain the strengths, limitations and real-world usefulness of technology, helping you look beyond marketing claims.": "Evidenzbasierte Tests erklären Stärken, Grenzen und den praktischen Nutzen von Technik und helfen Ihnen, Werbeaussagen einzuordnen.",
-  "ONOCRA Comparisons": "ONOCRA-Vergleiche",
-  "Compare compatible choices through generational progress, value, independent reviews and your own priorities before making a decision.": "Vergleichen Sie passende Optionen anhand von Generationsfortschritt, Preis-Leistung, unabhängigen Tests und Ihren eigenen Prioritäten, bevor Sie entscheiden.",
-  "ONOCRA Digital Parenting": "ONOCRA – Digitale Erziehung",
-  "Practical guidance for parents, guardians and caregivers on healthy digital habits, parental controls and safer technology use for young people.": "Praktische Hinweise für Eltern, Erziehungsberechtigte und Betreuungspersonen zu gesunden digitalen Gewohnheiten, Jugendschutzeinstellungen und sicherer Techniknutzung für junge Menschen.",
-  "Paid placements must remain separate from our independent editorial guidance.": "Bezahlte Platzierungen müssen von unserer unabhängigen redaktionellen Beratung getrennt bleiben.",
-  "Advertising policies": "Werberichtlinien",
-  "Practical technology help for elderly,": "Praktische Technikhilfe für ältere Menschen,",
-  "youth and ordinary householders": "Jugendliche und gewöhnliche Haushalte",
-  "in US, UK & Germany": "in den USA, Großbritannien & Deutschland",
-  "Stay connected with the topics that matter to your household. Subscribe to receive practical technology updates.": "Bleiben Sie bei den Themen auf dem Laufenden, die Ihrem Haushalt wichtig sind. Abonnieren Sie praktische Technik-Updates.",
-  "Start with a specific problem or learn at your own pace through practical reading and video guidance.": "Beginnen Sie mit einem konkreten Problem oder lernen Sie in Ihrem eigenen Tempo mit praktischen Texten und Videos.",
-  "Discover peer guidance and skills pathways that build confidence for everyday life and future opportunities.": "Entdecken Sie kollegiale Beratung und Lernwege, die Sicherheit im Alltag und für zukünftige Möglichkeiten schaffen.",
-  "Our reviews examine strengths, limitations and independent evidence, not just a list of specifications.": "Unsere Tests betrachten Stärken, Grenzen und unabhängige Belege, nicht nur technische Daten.",
-  "Compare compatible options through generational progress, value and your own priorities before making a decision.": "Vergleichen Sie passende Optionen anhand von Generationsfortschritt, Preis-Leistung und Ihren Prioritäten, bevor Sie entscheiden.",
-  "Discover practical editorial guidance from our four technology hubs, with clear explanations and useful next steps.": "Entdecken Sie praktische redaktionelle Hinweise aus unseren vier Technikbereichen mit klaren Erklärungen und hilfreichen nächsten Schritten.",
-  "Start with the needs of your household, your budget and the features you will actually use.": "Beginnen Sie mit dem Bedarf Ihres Haushalts, Ihrem Budget und den Funktionen, die Sie tatsächlich nutzen.",
-  "Consider compatibility, ongoing costs and support, then choose a suitable option in the relevant technology hub.": "Berücksichtigen Sie Kompatibilität, laufende Kosten und Support und wählen Sie eine passende Option im jeweiligen Technikbereich.",
-  "Support healthy digital habits through conversation, age-appropriate settings and guidance for everyday family decisions.": "Fördern Sie gesunde digitale Gewohnheiten durch Gespräche, altersgerechte Einstellungen und Hinweise für Familienentscheidungen im Alltag.",
-  "Our guidance is intended for parents, guardians and caregivers; it helps them make informed decisions for their families.": "Unsere Hinweise richten sich an Eltern, Erziehungsberechtigte und Betreuungspersonen und helfen ihnen bei fundierten Familienentscheidungen.",
-  "Our approach begins with care for people, authentic evidence and perseverance in making technology understandable.": "Unser Ansatz beginnt mit Fürsorge für Menschen, authentischen Belegen und Ausdauer dabei, Technik verständlich zu machen.",
-  "We explain the options and their limitations so households can make their own informed decisions without unnecessary pressure.": "Wir erklären Möglichkeiten und Grenzen, damit Haushalte ohne unnötigen Druck fundierte Entscheidungen treffen können.",
-  "When a device, brand or service is outside our present coverage, start with official manufacturer support and trusted public resources.": "Wenn ein Gerät, eine Marke oder ein Dienst außerhalb unserer Abdeckung liegt, beginnen Sie mit offiziellem Herstellersupport und vertrauenswürdigen öffentlichen Quellen.",
-  "Choose your technology area to find useful routes for your country, device model or service provider.": "Wählen Sie Ihren Technikbereich, um hilfreiche Wege für Ihr Land, Gerätemodell oder Ihren Dienstanbieter zu finden.",
-
-  "Advertising": "Werbung",
-  "Advertisement Space": "Werbefläche",
-  "Partner with ONOCRA to reach a focused and tech-aware audience.": "Erreichen Sie mit ONOCRA ein technikinteressiertes Publikum.",
-  "Advertise with Us": "Bei uns werben",
-  "Ask Now": "Jetzt fragen",
-  "Find trustworthy resources beyond our present core coverage.": "Finden Sie vertrauenswürdige Ressourcen über unsere derzeitigen Schwerpunkte hinaus.",
-  "Complex threads become one clear connection to a peaceful home.": "Komplexe Fäden werden zu einer klaren Verbindung für ein friedliches Zuhause.",
-  "Our Promise: We shall make technology clearer before your decision.": "Unser Versprechen: Wir machen Technik verständlicher, bevor Sie sich entscheiden.",
-  "Our editorial coverage explains everyday technology through useful, clearly sourced guidance. Articles distinguish evidence from opinion and identify relevant limitations. Commercial relationships do not determine our editorial conclusions.": "Unsere Redaktion erklärt Alltagstechnik mit nützlichen, nachvollziehbar belegten Hinweisen. Beiträge unterscheiden Nachweise von Meinungen und benennen Einschränkungen. Geschäftsbeziehungen bestimmen unsere redaktionellen Schlussfolgerungen nicht.",
-  "Explore the latest articles and guidance in each technology hub.": "Entdecken Sie die neuesten Beiträge und Hinweise in jedem Technikbereich.",
-  "Consider your actual needs, compatibility, available support, total cost and the market you live in. Compare suitable alternatives before choosing.": "Berücksichtigen Sie Ihren Bedarf, Kompatibilität, verfügbaren Support, Gesamtkosten und Ihren Markt. Vergleichen Sie passende Alternativen, bevor Sie sich entscheiden.",
-  "Our family guidance is for parents, legal guardians and caregivers. We do not directly involve or contact children under 16.": "Unsere Familienberatung richtet sich an Eltern, Erziehungsberechtigte und Betreuungspersonen. Kinder unter 16 Jahren beziehen wir nicht direkt ein und kontaktieren sie nicht.",
-  "In collaboration with Seed & Sapling.": "In Zusammenarbeit mit Seed & Sapling.",
-  "We aim to make technology understandable before a decision, with practical help that respects household needs and individual circumstances.": "Wir möchten Technik vor einer Entscheidung verständlich machen, mit praktischer Hilfe, die den Bedarf des Haushalts und individuelle Umstände berücksichtigt.",
-  "Field Research & Interview Skills — applicant training for students and aspiring field researchers in Pakistan is coming soon. No registration is open yet.": "Feldforschung und Interviewtechniken – die Schulung für Studierende und angehende Feldforscher in Pakistan folgt in Kürze. Die Anmeldung ist noch nicht geöffnet.",
-
-  "Complex technology passes through a clear glass panel into a warm and peaceful home.": "Komplexe Technik wird durch eine klare Glasscheibe gefiltert und führt zu einem warmen, friedlichen Zuhause.",
-  "Simplifying complexity for every home.": "Komplexe Technik für jedes Zuhause verständlich machen.",
-  "We shall make technology": "Wir machen Technik verständlicher,",
-  "clearer before your decision.": "bevor Sie sich entscheiden.",
-  "Promise": "Versprechen",
-  "Our Promise": "Unser Versprechen",
-  "Fix · Decode · Compare · Choose": "Beheben · Verstehen · Vergleichen · Auswählen",
-  "ONOCRA — Practical Technology Help for Everyday Households": "ONOCRA – Praktische Technikhilfe für den Alltag",
-  "Welcome to ONOCRA. TechnoNavigation made easy with practical technology help for ordinary householders, including Fix, Decode, Compare and Choose guidance.": "Willkommen bei ONOCRA. Technik einfach erklärt: praktische Hilfe für Haushalte beim Beheben, Verstehen, Vergleichen und Auswählen.",
-  "Practical technology help for elderly, children": "Praktische Technikhilfe für ältere Menschen, Kinder",
-  "and Ordinary householders in US, UK & Germany": "und Haushalte in den USA, Großbritannien und Deutschland",
-  "How ONOCRA helps": "So hilft ONOCRA",
-  "ONOCRA makes TechnoNavigation easy with clear, practical answers for everyday technology questions.": "ONOCRA macht den Umgang mit Technik einfach – mit klaren, praktischen Antworten auf alltägliche Technikfragen.",
-  "Fix problems, understand technology, compare options and choose with confidence — without the technical jargon.": "Probleme beheben, Technik verstehen, Optionen vergleichen und sicher auswählen – ohne Fachjargon.",
-  "We focus on selected brands and services for the": "Wir konzentrieren uns auf ausgewählte Marken und Angebote in den",
-  "US, UK and Germany": "USA, Großbritannien und Deutschland",
-  ". We care about our visitors, so if you don’t see what you need,": ". Uns liegen unsere Besucher am Herzen. Wenn Sie nicht finden, was Sie brauchen,",
-  "ONOCRA Routes": "ONOCRA Routes",
-  "points you to trustworthy resources beyond our core coverage.": "weist Ihnen den Weg zu vertrauenswürdigen Quellen außerhalb unseres Kernangebots.",
-  "ONOCRA introduction video": "ONOCRA-Einführungsvideo",
-  "Your browser does not support HTML video.": "Ihr Browser unterstützt keine HTML-Videos.",
-  "Play ONOCRA introduction video": "ONOCRA-Einführungsvideo abspielen",
-  "Watch ONOCRA": "ONOCRA kennenlernen",
-  "See how we make technology easier": "Sehen Sie, wie wir Technik einfacher machen",
-  "Close ONOCRA introduction video": "ONOCRA-Einführungsvideo schließen",
-  "Close video": "Video schließen",
-  "Ask ONOCRA": "ONOCRA fragen",
-  "Type, speak or show me": "Tippen, sprechen oder ein Bild zeigen",
-  "Tell me what's happening...": "Beschreiben Sie, was passiert …",
-  "Upload an image": "Bild hochladen",
-  "Speak your question": "Frage einsprechen",
-  "Ask": "Fragen",
-  "Try:": "Beispiele:",
-  "Wi-Fi not working": "WLAN funktioniert nicht",
-  "Best phone for parents": "Bestes Handy für Eltern",
-  "Windows update": "Windows-Update",
-  "Is this a scam?": "Ist das Betrug?",
-  "Set parental controls": "Kindersicherung einrichten",
-  "Image selected": "Bild ausgewählt",
-  "Remove selected image": "Ausgewähltes Bild entfernen",
-  "Advertisement": "Werbung",
-  "BUILD MY SKILLS · APPLICANT TRAINING": "KOMPETENZEN AUSBAUEN · BEWERBERTRAINING",
-  "Field Research & Interview Skills": "Feldforschung & Interviewkompetenz",
-  "Develop practical research, communication and interviewing skills through structured digital learning, interactive practice and competency assessments.": "Entwickeln Sie praktische Forschungs-, Kommunikations- und Interviewkompetenzen durch strukturiertes digitales Lernen, interaktive Übungen und Kompetenzbewertungen.",
-  "For students and aspiring field researchers in Pakistan.": "Für Studierende und angehende Feldforscher in Pakistan.",
-  "Enter applicant training": "Zum Bewerbertraining",
-  "COMING SOON": "DEMNÄCHST",
-  "Training portal opening soon": "Das Trainingsportal öffnet in Kürze",
-  "Explore Build My Skills": "Kompetenzen ausbauen",
-  "Start with what you need": "Beginnen Sie mit dem, was Sie brauchen",
-  "Explore Technology Topics": "Technologiethemen entdecken",
-  "Homepage navigation": "Startseiten-Navigation",
-  "Find practical help for your technology questions.": "Finden Sie praktische Hilfe für Ihre Technikfragen.",
-  "ONOCRA focused region": "ONOCRA-Schwerpunktregionen",
-  "Explore security topics": "Sicherheitsthemen entdecken",
-  "Find practical help for safer digital decisions and everyday household security.": "Finden Sie praktische Hilfe für sichere digitale Entscheidungen und den Alltag.",
-  "Explore Digital Security": "Digitale Sicherheit entdecken",
-  "Subscription & updates": "Abonnement & Neuigkeiten",
-  "Email subscriptions are subject to availability. Check the existing subscription section; no email address is collected on this homepage.": "E-Mail-Abonnements sind abhängig von der Verfügbarkeit. Prüfen Sie den bestehenden Abonnementbereich; auf dieser Startseite werden keine E-Mail-Adressen erfasst.",
-  "Request subscription": "Abonnement anfragen",
-  "Subscribe to practical technology updates. Confirm your email address before receiving updates.": "Abonnieren Sie praktische Technik-Updates. Bestätigen Sie Ihre E-Mail-Adresse, bevor Sie Updates erhalten.",
-  "Explore the technology hubs": "Technikbereiche entdecken",
-  "How can I help you today?": "Wie kann ich Ihnen heute helfen?",
-  "Describe your question or choose a topic. I can help you find relevant ONOCRA guides and comparisons.": "Beschreiben Sie Ihre Frage oder wählen Sie ein Thema. Ich helfe Ihnen, passende ONOCRA-Anleitungen und Vergleiche zu finden.",
-  "This guide suggests relevant ONOCRA resources using your question and topic links, not a live AI chat service. Please do not include passwords or sensitive personal information.": "Dieser Assistent schlägt anhand Ihrer Frage passende ONOCRA-Ressourcen vor. Er ist kein Live-KI-Chat. Bitte geben Sie keine Passwörter oder sensiblen personenbezogenen Daten ein.",
-  "Quick help": "Schnelle Hilfe",
-  "Read featured editorial": "Empfohlenen Beitrag lesen",
-  "MOST FEATURED · Digital Security": "IM FOKUS · Digitale Sicherheit",
-  "Review family safety settings together. Consider age-appropriate app access, screen-time limits and communication permissions. Explain why each setting matters and revisit it as children grow.": "Prüfen Sie die Sicherheitseinstellungen gemeinsam. Beachten Sie altersgerechten App-Zugriff, Bildschirmzeit und Kommunikationsrechte. Erklären Sie die Gründe und passen Sie die Einstellungen mit zunehmendem Alter an.",
-  "Read more": "Weiterlesen",
-  "Family phone safety: practical starting points": "Familiensicherheit am Smartphone: praktische erste Schritte",
-  "Start with a conversation about the child’s age, daily routine and online activities. Agree on expectations before changing settings.": "Beginnen Sie mit einem Gespräch über Alter, Tagesablauf und Online-Aktivitäten des Kindes. Vereinbaren Sie Erwartungen, bevor Sie Einstellungen ändern.",
-  "Check app and content permissions": "App- und Inhaltsberechtigungen prüfen",
-  "Review which apps are available, what can be downloaded, and which content restrictions are appropriate. Check purchase approval and communication settings where supported.": "Prüfen Sie verfügbare Apps, Downloads und geeignete Inhaltsbeschränkungen. Kontrollieren Sie Kaufgenehmigungen und Kommunikationseinstellungen, soweit unterstützt.",
-  "Balance screen time and safety": "Bildschirmzeit und Sicherheit ausbalancieren",
-  "Set routines that protect study, sleep and family time. Review restrictions together and adjust them as needs change. Device settings complement, rather than replace, supportive parental guidance.": "Vereinbaren Sie Routinen für Lernen, Schlaf und Familienzeit. Prüfen und ändern Sie Einschränkungen gemeinsam. Geräteeinstellungen ergänzen die unterstützende Begleitung durch Eltern.",
-  "Find the right instructions": "Passende Anleitungen finden",
-  "Settings vary by device, operating-system version and region. Use the relevant ONOCRA guidance and the device maker’s current instructions.": "Einstellungen unterscheiden sich nach Gerät, Betriebssystemversion und Region. Nutzen Sie passende ONOCRA-Hinweise und die aktuellen Herstelleranleitungen.",
-  "Find related guidance": "Passende Anleitungen finden",
-  "Explore more": "Mehr erfahren",
-  "Start with practical help for a problem, then learn how the technology works. Explore learning resources and pathways suited to your needs.": "Beginnen Sie mit praktischer Hilfe und lernen Sie anschließend die Funktionsweise der Technik kennen. Entdecken Sie passende Lernangebote.",
-  "Explore flagship phone coverage, independent evidence and editorial assessment.": "Entdecken Sie Berichte zu Spitzen-Smartphones, unabhängige Belege und redaktionelle Bewertungen.",
-  "Compare compatible phones using Generational Leap, Value Matrix, independent reviews and your own preferences. Explore the other technology domains for their available comparison resources.": "Vergleichen Sie kompatible Smartphones anhand von Generational Leap, Value Matrix, unabhängigen Tests und Ihren Präferenzen. Entdecken Sie Vergleichsangebote der weiteren Technikbereiche.",
-  "Open Reviews": "Tests öffnen",
-  "Open Comparisons": "Vergleiche öffnen",
-  "Comparisons": "Vergleiche",
-  "Close": "Schließen",
-
-  "Choose a topic below to fix, understand, compare or choose.": "Wählen Sie ein Thema zum Beheben, Verstehen, Vergleichen oder Auswählen.",
-  "Explore Phones & Tablets": "Smartphones & Tablets entdecken",
-  "Phones and tablets for everyday households": "Smartphones und Tablets für den Alltag",
-  "Phones & Tablets": "Smartphones & Tablets",
-  "Setup, problems, features and buying help.": "Einrichtung, Probleme, Funktionen und Kaufhilfe.",
-  "Phones & Tablets help options": "Hilfe zu Smartphones & Tablets",
-  "Fix Phones & Tablets problems": "Probleme mit Smartphones & Tablets beheben",
-  "FIX": "BEHEBEN",
-  "Understand Phones & Tablets": "Smartphones & Tablets verstehen",
-  "DECODE": "VERSTEHEN",
-  "Compare Phones & Tablets options": "Smartphones & Tablets vergleichen",
-  "COMPARE": "VERGLEICHEN",
-  "Choose Phones & Tablets products": "Smartphones & Tablets auswählen",
-  "CHOOSE": "AUSWÄHLEN",
-  "Explore Home Internet & Wi-Fi": "Internet zu Hause & WLAN entdecken",
-  "Home internet and Wi-Fi": "Internet zu Hause und WLAN",
-  "Home Internet & Wi-Fi": "Internet zu Hause & WLAN",
-  "Connections, routers, speed and coverage.": "Anschlüsse, Router, Geschwindigkeit und Reichweite.",
-  "Home Internet & Wi-Fi help options": "Hilfe zu Internet & WLAN",
-  "Fix Home Internet & Wi-Fi problems": "Internet- und WLAN-Probleme beheben",
-  "Understand Home Internet & Wi-Fi": "Internet & WLAN verstehen",
-  "Compare Home Internet & Wi-Fi options": "Internet- und WLAN-Angebote vergleichen",
-  "Choose Home Internet & Wi-Fi products": "Internet- und WLAN-Produkte auswählen",
-  "Explore Computers & Laptops": "Computer & Laptops entdecken",
-  "Computers and laptops": "Computer und Laptops",
-  "Computers & Laptops": "Computer & Laptops",
-  "Windows, Mac, software and everyday fixes.": "Windows, Mac, Software und Alltagshilfe.",
-  "Computers & Laptops help options": "Hilfe zu Computern & Laptops",
-  "Fix Computers & Laptops problems": "Computer- und Laptop-Probleme beheben",
-  "Understand Computers & Laptops": "Computer & Laptops verstehen",
-  "Compare Computers & Laptops options": "Computer & Laptops vergleichen",
-  "Choose Computers & Laptops products": "Computer & Laptops auswählen",
-  "Digital safety, scams and security": "Digitale Sicherheit und Betrugsschutz",
-  "Digital Security": "Digitale Sicherheit",
-  "Scams, privacy, passwords and safer accounts.": "Betrug, Datenschutz, Passwörter und sicherere Konten.",
-  "Digital Security help options": "Hilfe zur digitalen Sicherheit",
-  "Fix Digital Security problems": "Probleme der digitalen Sicherheit beheben",
-  "Understand Digital Security": "Digitale Sicherheit verstehen",
-  "Compare Digital Security options": "Optionen für digitale Sicherheit vergleichen",
-  "Choose Digital Security products": "Produkte für digitale Sicherheit auswählen",
-  "ONOCRA diagnostics and practical technology guides": "ONOCRA-Diagnose und praktische Technikratgeber",
-  "Diagnostics & Guides": "Diagnose & Anleitungen",
-  "Find the problem. Build your skills.": "Das Problem finden. Kompetenzen ausbauen.",
-  "Our central knowledge and learning platform: fix problems, understand technology, explore career pathways and develop practical skills.": "Unsere zentrale Wissens- und Lernplattform: Probleme beheben, Technik verstehen, Berufswege erkunden und praktische Kompetenzen entwickeln.",
-  "Want to explore more?": "Möchten Sie mehr entdecken?",
-  "Diagnostics & Guides pathways": "Angebote für Diagnose & Ratgeber",
-  "Quick Help": "Schnelle Hilfe",
-  "Read & Learn": "Lesen & Lernen",
-  "Watch & Learn": "Ansehen & Lernen",
-  "Peer Guidance": "Rat von anderen",
-  "Build My Skills": "Kompetenzen ausbauen",
-  "ONOCRA technology reviews and comparisons": "ONOCRA-Techniktests und Vergleiche",
-  "Reviews & Comparisons": "Tests & Vergleiche",
-  "Compare clearly. Choose with confidence.": "Klar vergleichen. Sicher auswählen.",
-  "Evidence-led reviews and comparisons designed around ordinary household needs.": "Fundierte Tests und Vergleiche, ausgerichtet auf die Bedürfnisse von Haushalten.",
-  "Reviews & Comparisons technology topics": "Technikbereiche für Tests & Vergleiche",
-  "Latest from ONOCRA": "Neu bei ONOCRA",
-  "Filter Latest from ONOCRA by topic": "Neues von ONOCRA nach Thema filtern",
-  "All topics": "Alle Themen",
-  "Parent and child learning about smartphone safety settings": "Elternteil und Kind lernen Sicherheitseinstellungen am Smartphone kennen",
-  "MOST FEATURED": "IM FOKUS",
-  "New iPhone child-safety tools: what parents should actually turn on": "Neue Kinderschutzfunktionen auf dem iPhone: Was Eltern wirklich aktivieren sollten",
-  "A practical look at the settings that matter for safer family phone use.": "Ein praktischer Blick auf wichtige Einstellungen für eine sicherere Handynutzung in der Familie.",
-  "Featured article": "Ausgewählter Artikel",
-  "Choose with confidence": "Sicher auswählen",
-  "Ready to choose?": "Bereit für die richtige Wahl?",
-  "Start with the technology you need.": "Beginnen Sie mit der Technik, die Sie brauchen.",
-  "Move from understanding and comparison to practical buying guidance for your household.": "Vom Verstehen und Vergleichen zur praktischen Kaufberatung für Ihren Haushalt.",
-  "Choose the right device": "Das passende Gerät auswählen",
-  "Choose service & equipment": "Dienste & Geräte auswählen",
-  "Choose for work, study & home": "Für Arbeit, Studium & Zuhause auswählen",
-  "Choose safer digital options": "Sicherere digitale Angebote auswählen",
-  "Digital Parenting": "Digitale Erziehung",
-  "Helping families navigate": "Familien dabei unterstützen,",
-  "technology together": "Technik gemeinsam zu nutzen",
-  "Practical help with screen time, first phones, parental controls, gaming, social media, online safety and AI.": "Praktische Hilfe zu Bildschirmzeit, ersten Handys, Kindersicherung, Gaming, sozialen Medien, Online-Sicherheit und KI.",
-  "◷ Screen time": "◷ Bildschirmzeit",
-  "▯ First phone": "▯ Erstes Handy",
-  "♙ Parental controls": "♙ Kindersicherung",
-  "♢ Online safety": "♢ Online-Sicherheit",
-  "In collaboration with": "In Zusammenarbeit mit",
-  "Explore Digital Parenting": "Digitale Erziehung entdecken",
-  "Parent and child using technology together": "Elternteil und Kind nutzen gemeinsam Technik",
-  "Technology guidance": "Technikratgeber",
-  "for the whole family.": "für die ganze Familie.",
-  "ONOCRA pelican beside a colorful technology route signpost": "ONOCRA-Pelikan neben einem farbenfrohen Technik-Wegweiser",
-  "ROUTES": "WEGWEISER",
-  "Presently": "Derzeit ist",
-  "works in": "aktiv in",
-  "United States": "Vereinigte Staaten",
-  "United Kingdom": "Vereinigtes Königreich",
-  "Germany": "Deutschland",
-  "We focus on selected brands and services in these markets. However, much of ONOCRA’s content, diagnostics, guides and everyday technology help is equally useful for people around the world. If you still do not find exactly what you need, ONOCRA Routes helps point you toward trustworthy resources beyond our present core coverage.": "Wir konzentrieren uns auf ausgewählte Marken und Angebote in diesen Märkten. Viele Inhalte, Diagnosen, Ratgeber und Alltagstipps von ONOCRA sind jedoch auch weltweit hilfreich. Falls Sie nicht genau das finden, was Sie brauchen, weist ONOCRA Routes Ihnen den Weg zu vertrauenswürdigen Quellen außerhalb unseres Kernangebots.",
-  "ONOCRA category coverage": "ONOCRA-Themenbereiche",
-  "Our focused brands and services are:": "Unsere Schwerpunkte bei Marken und Dienstleistungen:",
-  "Scams · Accounts · Malware · Privacy · Safe Browsing · Family Safety": "Betrug · Konten · Schadsoftware · Datenschutz · Sicheres Surfen · Familiensicherheit",
-  "Beyond our coverage, never beyond our care.": "Auch außerhalb unserer Schwerpunkte lassen wir Sie nicht allein.",
-  "Not every device, service or situation falls within our focused coverage. ONOCRA Routes points you towards official manufacturer support, service-provider resources and relevant public guidance, so you can continue your search with confidence.": "Nicht jedes Gerät, jede Dienstleistung oder Situation gehört zu unseren Schwerpunkten. ONOCRA Routes verweist Sie auf offizielle Herstellerhilfe, Informationen von Dienstleistern und relevante öffentliche Beratungsangebote, damit Sie sicher weitersuchen können.",
-  "Choose your technology area below to reach its dedicated Routes section. Look for guidance relevant to your country, exact model or service provider. We remain independent: an external listing is a useful starting point, not an endorsement.": "Wählen Sie unten Ihren Technikbereich, um direkt zum jeweiligen Wegweiser zu gelangen. Achten Sie auf Hinweise für Ihr Land, Ihr genaues Modell oder Ihren Anbieter. Wir bleiben unabhängig: Ein externer Eintrag ist ein nützlicher Ausgangspunkt, keine Empfehlung.",
-  "Find further help in your technology area": "Weitere Hilfe für Ihren Technikbereich",
-  "Device brands & official support": "Gerätemarken & offizieller Support",
-  "Providers & equipment resources": "Anbieter & Geräteinformationen",
-  "Computer brands & support": "Computermarken & Support",
-  "Reporting & recovery resources": "Meldung & Wiederherstellung",
-  "Selected brands": "Ausgewählte Marken",
-  "Phones and Tablets selected brands": "Ausgewählte Smartphone- und Tablet-Marken",
-  "Selected connectivity brands": "Ausgewählte Netzwerkmarken",
-  "Home Internet and Wi-Fi selected brands": "Ausgewählte Marken für Internet und WLAN",
-  "Computers and Laptops selected brands": "Ausgewählte Computer- und Laptop-Marken",
-  "Selected solutions": "Ausgewählte Lösungen",
-  "Digital Security selected brands": "Ausgewählte Marken für digitale Sicherheit",
-  "Explore ONOCRA Routes — guides, diagnostics and trusted resources": "ONOCRA Routes entdecken – Ratgeber, Diagnosen und vertrauenswürdige Quellen",
-  "Explore ONOCRA Routes categories": "Themenbereiche von ONOCRA Routes",
-  "Explore devices": "Geräte entdecken",
-  "Explore connectivity": "Verbindungen entdecken",
-  "Explore computing": "Computertechnik entdecken",
-  "Explore online safety": "Online-Sicherheit entdecken",
-  "ONOCRA helpful technology tips": "Hilfreiche Techniktipps von ONOCRA",
-  "Stay in the Loop": "Auf dem Laufenden",
-  "Useful technology, without the noise.": "Nützliche Technik, ohne Informationsflut.",
-  "Follow ONOCRA for practical household tech tips, latest updates": "Folgen Sie ONOCRA für praktische Techniktipps, aktuelle Neuigkeiten",
-  "and smarter digital decisions.": "und fundierte digitale Entscheidungen.",
-  "Follow our official channels for updates, practical tips and training announcements.": "Folgen Sie unseren offiziellen Kanälen für Neuigkeiten, praktische Tipps und Trainingsankündigungen.",
-  "Follow ONOCRA": "ONOCRA folgen",
-  "ONOCRA on YouTube": "ONOCRA auf YouTube",
-  "ONOCRA on TikTok": "ONOCRA auf TikTok",
-  "ONOCRA on Facebook": "ONOCRA auf Facebook",
-  "ONOCRA on X": "ONOCRA auf X",
-  "ONOCRA on Pinterest": "ONOCRA auf Pinterest",
-  "Why ONOCRA works this way": "Warum ONOCRA so arbeitet",
-  "About & Philosophy": "Über uns & Philosophie",
-  "Care, clarity and independent guidance — and the meaning behind Fix · Decode · Compare · Choose.": "Fürsorge, Klarheit und unabhängige Beratung – und die Bedeutung von Beheben · Verstehen · Vergleichen · Auswählen.",
-  "Explore ONOCRA About & Philosophy": "Über ONOCRA & unsere Philosophie erfahren",
-  "Open About & Philosophy": "Über uns & Philosophie öffnen",
-  "Reserved space": "Reservierte Fläche",
-  "ONOCRA makes technology easier for ordinary householders with clear, practical answers, step-by-step fixes, plain-English explanations, useful comparisons and smarter buying guidance.": "ONOCRA macht Technik für Haushalte einfacher – mit klaren, praktischen Antworten, Schritt-für-Schritt-Lösungen, verständlichen Erklärungen, nützlichen Vergleichen und fundierter Kaufberatung.",
-  "ONOCRA Home — TechnoNavigation Made Easy": "ONOCRA-Startseite – Technik einfach erklärt",
-  "ONOCRA — TechnoNavigation Made Easy": "ONOCRA – Technik einfach erklärt",
-  "Search ONOCRA": "ONOCRA durchsuchen",
-  "Search…": "Suchen …",
-  "Search...": "Suchen …",
-  "Search": "Suchen",
-  "Switch between light and dark theme": "Zwischen heller und dunkler Darstellung wechseln",
-  "Change appearance": "Darstellung ändern",
-  "Open ONOCRA navigation": "ONOCRA-Navigation öffnen",
-  "Close ONOCRA navigation": "ONOCRA-Navigation schließen",
-  "Technology topics": "Technikbereiche",
-  "ONOCRA navigation": "ONOCRA-Navigation",
-  "Fix": "Beheben",
-  "Decode": "Verstehen",
-  "Compare": "Vergleichen",
-  "Choose": "Auswählen",
-  "Solve a problem step by step": "Ein Problem Schritt für Schritt lösen",
-  "Understand the jargon": "Fachbegriffe verstehen",
-  "Options side by side": "Optionen direkt vergleichen",
-  "Pick with confidence": "Sicher auswählen",
-  "Home Wi-Fi": "WLAN zu Hause",
-  "Computers": "Computer",
-  "Also in Phones & Tablets": "Weitere Themen: Smartphones & Tablets",
-  "Open Phones & Tablets": "Smartphones & Tablets öffnen",
-  "Open Home Wi-Fi": "Internet & WLAN öffnen",
-  "Open Computers": "Computer öffnen",
-  "Open Digital Security": "Digitale Sicherheit öffnen",
-  "Phones & Tablets: Fix, Decode, Compare, Choose": "Smartphones & Tablets: Beheben, Verstehen, Vergleichen, Auswählen",
-  "Home Internet & Wi-Fi: Fix, Decode, Compare, Choose": "Internet & WLAN: Beheben, Verstehen, Vergleichen, Auswählen",
-  "Computers & Laptops: Fix, Decode, Compare, Choose": "Computer & Laptops: Beheben, Verstehen, Vergleichen, Auswählen",
-  "Digital Security: Fix, Decode, Compare, Choose": "Digitale Sicherheit: Beheben, Verstehen, Vergleichen, Auswählen",
-  "Home": "Startseite",
-  "HOME": "START",
-  "Welcome to ONOCRA": "Willkommen bei ONOCRA",
-  "Explore Technology": "Technik entdecken",
-  "How can ONOCRA help you today?": "Wie kann ONOCRA Ihnen heute helfen?",
-  "Useful Now": "Jetzt hilfreich",
-  "USEFUL NOW": "JETZT HILFREICH",
-  "Stay In The Loop": "Auf dem Laufenden bleiben",
-  "Our Core Philosophy": "Unsere Philosophie",
-  "Contact": "Kontakt",
-  "About": "Über uns",
-  "Privacy": "Datenschutz",
-  "Terms": "Nutzungsbedingungen",
-  "Sitemap": "Sitemap",
-  "Archives": "Archiv",
-  "Policies & Site Information": "Richtlinien & Website-Infos",
-  "Policies": "Richtlinien",
-  "Caring · Authenticity · Perseverance": "Fürsorge · Authentizität · Beharrlichkeit",
-  "Caring": "Fürsorge",
-  "Authenticity": "Authentizität",
-  "Perseverance": "Beharrlichkeit",
-  "Back to top": "Nach oben",
-  "Back to Top": "Nach oben",
-  "BACK TO TOP": "NACH OBEN",
-  "Scroll to top": "Nach oben scrollen",
-  "Email": "ONOCRA per E-Mail",
-  "Email ONOCRA": "E-Mail an ONOCRA",
-  "ONOCRA on Instagram": "ONOCRA auf Instagram",
-  "Listening": "Aufnahme läuft",
-  "Voice input is not supported by this browser": "Dieser Browser unterstützt keine Spracheingabe",
-  "Research & Training": "Forschung & Training",
-  "Applicant Training": "Bewerbertraining",
-  "Research and Applicant Training": "Forschung und Bewerbertraining",
-  "ONOCRA Routes — trusted resources": "ONOCRA Routes – vertrauenswürdige Quellen",
-  "Guides": "Ratgeber",
-  "Latest Updates": "Aktuelle Neuigkeiten",
-  "Choose with Confidence": "Sicher auswählen",
-  "Technology Topics": "Technikthemen",
-  "Start here": "Hier beginnen",
-  "Home ONOCRA": "ONOCRA-Startseite",
-  "Technonavigation Made Easy": "Technik einfach erklärt",
-  "TechnoNavigation Made Easy": "Technik einfach erklärt",
-  "Open the": "Öffnen:",
-  "Also in": "Weitere Themen:",
-  "Diagnostics and Guides": "Diagnose und Ratgeber",
-  "Reviews and Comparisons": "Tests und Vergleiche",
-  "Start Here": "Hier beginnen",
-  "Explore ONOCRA Routes": "ONOCRA Routes entdecken",
-  "Our Philosophy": "Unsere Philosophie",
-  "Privacy Policy": "Datenschutzerklärung",
-  "Terms of Use": "Nutzungsbedingungen",
-  "Stay in the loop": "Auf dem Laufenden bleiben",
-  "Research & Applicant Training": "Forschung & Bewerbertraining",
-  "Caring. Authenticity. Perseverance.": "Fürsorge. Authentizität. Beharrlichkeit.",
-  "Policy": "Richtlinien",
-  "Explore the hub’s editorial topics": "Redaktionelle Themen des Bereichs entdecken",
-  "For products and services outside our focused coverage, ONOCRA Routes helps you find official manufacturers, authorised dealers, service providers and relevant support resources.": "Für Produkte und Dienstleistungen außerhalb unseres Schwerpunktbereichs hilft ONOCRA Routes, offizielle Hersteller, autorisierte Händler, Dienstleister und passende Supportangebote zu finden.",
-  "Our Diagnostics & Guides resources, including Peer Guidance and Build My Skills (BMS), offer broadly useful knowledge and learning pathways beyond our three core markets.": "Unsere Diagnose- und Ratgeberangebote, einschließlich Peer Guidance und Build My Skills (BMS), bieten auch außerhalb unserer drei Kernmärkte vielseitig nutzbares Wissen und Lernwege.",
-  "Digital Parenting provides universal learning resources for parents, guardians and caregivers. Families worldwide can adapt the guidance to their circumstances and local requirements.": "Digitale Erziehung bietet allgemein nutzbare Lernmaterialien für Eltern, Erziehungsberechtigte und Betreuungspersonen. Familien weltweit können die Empfehlungen an ihre Lebensumstände und örtlichen Anforderungen anpassen.",
-  "Digital Parenting Products": "Produkte zur Medienerziehung",
-  "Instagram (platform)": "Instagram (Plattform)",
-  "Choose your technology area below to reach its dedicated Routes section. Look for guidance relevant to your country, exact model or service provider.": "Wählen Sie unten Ihren Technikbereich, um dessen Wegweiser zu öffnen. Achten Sie auf Hinweise zu Ihrem Land, Modell oder Anbieter.",
-
-};
+import { homeGerman } from "@/data/homeTranslations";
 /* Homepage V32: strictly typed page-local EN/DE dictionary. No external translation service.
    The URL selects the language; clicking the rail keeps search parameters,
    scroll position, focus, selected filters and the active video intact. */
@@ -7552,9 +7194,9 @@ for (const [en, de] of Object.entries(homeGerman)) {
   if (!homeGermanToEnglish.has(de)) homeGermanToEnglish.set(de, en);
 }
 const getHomeLanguage = (): HomeLanguage => {
+  if (/^\/de(?:\/|$)/.test(location.pathname)) return "de";
   const request = new URLSearchParams(location.search).get("lang");
-  if (request === "en" || request === "de") return request;
-  return /^\/de(?:\/|$)/.test(location.pathname) ? "de" : "en";
+  return request === "de" ? "de" : "en";
 };
 const makeHomePair = (value: string): HomeTranslationPair | undefined => {
   const key = homeNormalize(value);
@@ -7636,8 +7278,8 @@ const setHomeHubLink = (anchor: HTMLAnchorElement, lang: HomeLanguage): void => 
   if (!["/", "/internet", "/phones", "/computers", "/safety"].includes(path)) return;
   if (path === "/") {
     // Keep homepage anchors in the same document and retain the chosen query.
-    u.pathname = "/";
-    u.searchParams.set("lang",lang);
+    u.pathname = lang === "de" ? "/de/" : "/";
+    u.searchParams.delete("lang");
   } else if (path === "/internet") {
     // Approved Wi-Fi Hub uses genuine locale routes.
     u.pathname = lang === "de" ? "/de/internet/" : "/internet/";
@@ -7746,7 +7388,8 @@ function renderHomeLanguage(lang: HomeLanguage): void {
       const choice = link.dataset.homeLang;
       if (choice !== "en" && choice !== "de") continue;
       const url = new URL(location.href);
-      url.searchParams.set("lang",choice);
+      url.pathname = choice === "de" ? "/de/" : "/";
+      url.searchParams.delete("lang");
       link.setAttribute("href",url.pathname+url.search+url.hash);
       if (lang === choice) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
@@ -7756,7 +7399,7 @@ function renderHomeLanguage(lang: HomeLanguage): void {
     const path = a.dataset.h44Path || "/";
     const hash = a.dataset.h44Hash || "";
     const query = a.dataset.h44Query || "";
-    const target = path === "/" ? "/?lang=" + lang + hash : (lang === "de" ? "/de" : "") + path + query + hash;
+    const target = path === "/" ? (lang === "de" ? "/de/" : "/") + hash : (lang === "de" ? "/de" : "") + path + query + hash;
     if (a.getAttribute("href") !== target) a.setAttribute("href",target);
     const label = lang === "de" ? a.dataset.h44De : a.dataset.h44En;
     const span = a.querySelector("span");
@@ -7816,9 +7459,9 @@ document.addEventListener("click", event => {
   if (lang !== "en" && lang !== "de") return;
   event.preventDefault();
   const url = new URL(location.href);
-  url.searchParams.set("lang",lang);
-  history.replaceState(history.state,"",url.pathname+url.search+url.hash);
-  renderHomeLanguage(lang);
+  url.pathname = lang === "de" ? "/de/" : "/";
+  url.searchParams.delete("lang");
+  location.assign(url.pathname+url.search+url.hash);
 });
 document.addEventListener("astro:before-swap", releaseHomeLanguage);
 document.addEventListener("astro:page-load", mountHomeLanguage);
