@@ -5,6 +5,7 @@
 export const TRANSLATED_DE_ROUTES: readonly string[] = [
   // Bilingual routes with native page files and localized SEO metadata.
   // Final rendered-page and reciprocal hreflang checks are required before merge.
+  "/",
   "/phones/",
   "/contact/",
   "/philosophy/",

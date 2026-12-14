@@ -87,15 +87,15 @@ html:root:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #
  const routeRoots=['/phones','/internet','/computers','/safety','/guides','/digital-parenting','/contact','/policies','/philosophy','/search','/about','/privacy','/terms','/archives','/tags','/posts'];
  const known=p=>pathKey(p)==='/'||routeRoots.some(x=>pathKey(p)===x||pathKey(p).startsWith(x+'/'));
  const queryDriven=p=>['/','/computers','/safety','/phones/gallery','/tablets/gallery'].includes(pathKey(p));
- const languageOf=u=>{const q=u.searchParams.get('lang');if(queryDriven(u.pathname)&&languages.includes(q))return q;return /^\/de(?:\/|$)/.test(u.pathname)?'de':'en';};
+ const languageOf=u=>{if(pathKey(u.pathname)==='/'&&/^\/de(?:\/|$)/.test(u.pathname))return 'de';const q=u.searchParams.get('lang');if(queryDriven(u.pathname)&&languages.includes(q))return q;return /^\/de(?:\/|$)/.test(u.pathname)?'de':'en';};
  const initial=new URL(location.href);const explicit=initial.searchParams.get('lang');
  // A native localized URL is authoritative, including direct visits and SEO redirects.
  // Retain the saved preference for the query-driven homepage and other fallback routes.
- const explicitQuery=queryDriven(initial.pathname)&&languages.includes(explicit);
- const explicitRoute=/^\/(?:de|en)(?:\/|$)/.test(initial.pathname)||['/contact','/philosophy','/phones','/policies'].includes(pathKey(initial.pathname));
+ const explicitQuery=queryDriven(initial.pathname)&&languages.includes(explicit)&&!/^\/de(?:\/|$)/.test(initial.pathname);
+ const explicitRoute=/^\/(?:de|en)(?:\/|$)/.test(initial.pathname)||['/','/contact','/philosophy','/phones','/policies'].includes(pathKey(initial.pathname));
  let active=explicitQuery?explicit:explicitRoute?languageOf(initial):(read()||languageOf(initial));
  if(explicitQuery||explicitRoute)save(active);
- const localized=(u,lang)=>{const next=new URL(u.href);const p=plain(next.pathname);if(pathKey(p)==='/'){next.pathname='/';next.searchParams.set('lang',lang);}else{next.pathname=(lang==='de'?'/de':'')+p;if(queryDriven(p)||next.searchParams.has('lang'))next.searchParams.set('lang',lang);}return next;};
+ const localized=(u,lang)=>{const next=new URL(u.href);const p=plain(next.pathname);if(pathKey(p)==='/'){next.pathname=lang==='de'?'/de/':'/';next.searchParams.delete('lang');}else{next.pathname=(lang==='de'?'/de':'')+p;if(queryDriven(p)||next.searchParams.has('lang'))next.searchParams.set('lang',lang);}return next;};
  const relative=u=>u.pathname+u.search+u.hash;
  const choose=lang=>{if(!languages.includes(lang))return;save(lang);const next=localized(new URL(location.href),lang);if(next.href!==location.href){location.assign(relative(next));}else{active=lang;update();}};
  if(known(initial.pathname)&&languageOf(initial)!==active){location.replace(relative(localized(initial,active)));return;}
