@@ -260,6 +260,59 @@ async function mailSchemaReady(env) {
 async function reserveQuota(db,bucket,window,limit) {
   return !!(await mailQ(db,"INSERT INTO review_subscription_rate(bucket,window_start,attempts) VALUES(?,?,1) ON CONFLICT(bucket,window_start) DO UPDATE SET attempts=attempts+1 WHERE attempts<? RETURNING attempts",bucket,window,limit).first());
 }
+// V13-F1: self-contained bilingual transactional email; no remote images or scripts.
+// Links retain the existing GET landing page / deliberate POST confirmation flow.
+function brandedConfirmationEmail(locale, confirmUrl, cancelUrl) {
+  const de = locale === "de";
+  const copy = de ? {
+    kicker:"ABONNEMENT · E-MAIL-BESTÄTIGUNG", title:"Willkommen bei ONOCRA.TECH",
+    lead:"Nützliche Technik, ohne Ablenkung.",
+    body:"Sie haben Updates zu unabhängigen Reviews und praktischer Technikhilfe angefragt. Bestätigen Sie bitte Ihre E-Mail-Adresse, damit wir Ihnen diese Updates senden dürfen.",
+    button:"E-Mail-Adresse bestätigen", instruction:"Öffnen Sie die Bestätigungsseite und klicken Sie dort auf die Bestätigungsschaltfläche. Der Link ist 24 Stunden gültig.",
+    note:"Ohne Ihre ausdrückliche Bestätigung erhalten Sie keine Updates.",
+    fallback:"Falls die Schaltfläche nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
+    ignore:"Falls Sie diese Anfrage nicht gestellt haben, können Sie diese Nachricht ignorieren oder die Anfrage stornieren.",
+    cancel:"Anfrage stornieren / Abonnement beenden", privacy:"Datenschutz", home:"ONOCRA besuchen",
+    audience:"Praktische Technikhilfe für jedes Zuhause."
+  } : {
+    kicker:"SUBSCRIPTION · EMAIL CONFIRMATION", title:"Welcome to ONOCRA.TECH",
+    lead:"Useful technology, without the noise.",
+    body:"You requested updates on independent reviews and practical technology guidance. Please confirm your email address so we can send you these updates.",
+    button:"Confirm my email address", instruction:"Open the confirmation page and click its confirmation button. This link expires in 24 hours.",
+    note:"You will not receive updates unless you deliberately confirm your subscription.",
+    fallback:"If the button does not work, copy this link into your browser:",
+    ignore:"If you did not request this, you can ignore this message or cancel the request.",
+    cancel:"Cancel request / unsubscribe", privacy:"Privacy information", home:"Visit ONOCRA",
+    audience:"Practical technology help for every home."
+  };
+  const esc = mailEsc;
+  const home = MAIL_ORIGIN + "/?lang=" + (de ? "de" : "en");
+  const privacy = MAIL_ORIGIN + (de ? "/de" : "") + "/policies/#privacy";
+  return `<!doctype html><html lang="${de ? "de" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(copy.kicker)}</title></head>
+<body style="margin:0;padding:0;background:#f0eee5;color:#203a30;font-family:Arial,Helvetica,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f0eee5" style="background:#f0eee5;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffdf5" style="max-width:600px;background:#fffdf5;border:1px solid #d5ccb5;border-collapse:separate;">
+<tr><td bgcolor="#173b2e" style="padding:27px 26px 24px;background:#173b2e;border-bottom:3px solid #b89a57;color:#fff8e8;">
+<p style="margin:0;font-family:Georgia,serif;font-size:34px;line-height:1.1;font-weight:bold;letter-spacing:1px;color:#f5e5b9;">ONOCRA.<sup style="font-size:14px;letter-spacing:0;vertical-align:super;">TECH</sup></p>
+<p style="margin:10px 0 0;color:#fff8e8;font-size:14px;line-height:1.5;">TechnoNavigation Made Easy</p></td></tr>
+<tr><td style="padding:28px 26px 12px;color:#203a30;">
+<p style="margin:0 0 11px;font-size:11px;font-weight:bold;letter-spacing:1px;line-height:1.5;color:#805d1d;">${esc(copy.kicker)}</p>
+<h1 style="margin:0 0 12px;font-family:Georgia,serif;font-size:27px;line-height:1.25;color:#173b2e;">${esc(copy.title)}</h1>
+<p style="font-size:17px;font-weight:bold;margin:0 0 13px;line-height:1.5;color:#173b2e;">${esc(copy.lead)}</p>
+<p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#203a30;">${esc(copy.body)}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#174f3c" style="background:#174f3c;border:1px solid #174f3c;border-radius:7px;"><a href="${esc(confirmUrl)}" style="display:inline-block;padding:14px 20px;color:#ffffff;font-size:16px;font-weight:bold;line-height:1.4;text-decoration:none;">${esc(copy.button)}</a></td></tr></table>
+<p style="margin:15px 0 14px;font-size:14px;line-height:1.6;color:#344e42;">${esc(copy.instruction)}</p>
+<p style="margin:0 0 18px;border-left:3px solid #b89a57;padding:12px;background:#f1ecdf;font-size:14px;line-height:1.6;color:#203a30;">${esc(copy.note)}</p>
+<p style="margin:0 0 6px;font-size:13px;line-height:1.5;color:#344e42;">${esc(copy.fallback)}</p>
+<p style="margin:0 0 16px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;word-break:break-all;"><a href="${esc(confirmUrl)}" style="color:#174f3c;text-decoration:underline;word-break:break-all;">${esc(confirmUrl)}</a></p>
+<p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#344e42;">${esc(copy.ignore)} <a href="${esc(cancelUrl)}" style="color:#174f3c;text-decoration:underline;">${esc(copy.cancel)}</a></p>
+</td></tr><tr><td bgcolor="#eee8d8" style="padding:20px 26px;background:#eee8d8;border-top:1px solid #c5ad77;color:#203a30;">
+<p style="margin:0 0 8px;font-family:Georgia,serif;font-size:17px;font-weight:bold;color:#173b2e;">ONOCRA.TECH</p>
+<p style="margin:0 0 12px;font-size:13px;line-height:1.6;">${esc(copy.audience)}</p>
+<p style="margin:0;font-size:13px;line-height:1.6;"><a href="${esc(home)}" style="color:#174f3c;text-decoration:underline;">${esc(copy.home)}</a> &nbsp;·&nbsp; <a href="${esc(privacy)}" style="color:#174f3c;text-decoration:underline;">${esc(copy.privacy)}</a></p></td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 async function requestEmail({request,env},email,locale) {
   const db=env.REVIEW_DB;
   if(!EMAIL_ENABLED(env)){
@@ -308,7 +361,7 @@ async function requestEmail({request,env},email,locale) {
   try {
     const sent=await fetch("https://api.resend.com/emails",{
       method:"POST",headers:{"Authorization":"Bearer "+env.REVIEW_EMAIL_API_KEY,"Content-Type":"application/json","Idempotency-Key":"onocra-confirm-"+confirmHash},
-      body:JSON.stringify({from:MAIL_FROM,to:[email],subject,text:message}),
+      body:JSON.stringify({from:MAIL_FROM,to:[email],subject,text:message,html:brandedConfirmationEmail(locale,confirmUrl,cancelUrl)}),
       signal:AbortSignal.timeout(10000)
     });
     accepted=sent.ok;
