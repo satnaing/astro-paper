@@ -1,0 +1,292 @@
+name: ONOCRA - B58 Categorised Gallery Specifications
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Commit validated popup; labelled research references are NOT verified scores'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: onocra-b58-gallery-specifications
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+      - name: Apply guarded B58 patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s src/data/phones/ONOCRA_CTS_V2_Candidate.json
+          test -s src/lib/criticalSpecsCTS.ts
+          cat > "$RUNNER_TEMP/b58_patch.py" <<'PYTHON_B58'
+          from pathlib import Path
+          import json
+          p=Path('src/components/Phones/PhonesGalleryV2.astro')
+          s=p.read_text()
+          marker='ONOCRA_B58_CTS_GROUPED'
+          if marker in s:
+              print('B58 already applied; no duplicate changes')
+              raise SystemExit(0)
+          def replace(old,new):
+              global s
+              if s.count(old)!=1: raise SystemExit(f'B58 anchor changed or ambiguous: {old[:120]} ({s.count(old)})')
+              s=s.replace(old,new,1)
+          replace('import { devices, type Device } from "@/data/devices";', '''import { devices, type Device } from "@/data/devices";
+          import { getCriticalSpecsCTS, auditCriticalSpecsCTS } from "@/lib/criticalSpecsCTS";
+          // ONOCRA_B58_CTS_GROUPED — descriptive reading panel only; no score or price changes.''')
+          # The original specData remains the filter input. A separate lean reading payload has no raw research dump.
+          replace('const official: Record<string, Record<Market,string>> = {', '''const ctsSections = [
+            {en:"Performance",de:"Leistung",groups:[["processor","Processor","Prozessor"],["memoryStorage","Memory and storage","Arbeitsspeicher und Speicher"],["actualPerformance","Actual performance","Gemessene Leistung"]]},
+            {en:"Camera & video",de:"Kamera und Video",groups:[["cameraHardware","Camera hardware","Kamera-Hardware"],["photoVideo","Photo and video","Foto und Video"]]},
+            {en:"Battery & charging",de:"Akku und Laden",groups:[["battery","Battery","Akku"],["charging","Charging","Laden"]]},
+            {en:"Display",de:"Display",groups:[["screen","Screen","Bildschirm"],["brightness","Brightness","Helligkeit"]]},
+            {en:"Software & security",de:"Software und Sicherheit",groups:[["softwareLongevity","Software and longevity","Software und Nutzungsdauer"],["security","Security","Sicherheit"]]},
+            {en:"Design & connectivity",de:"Design und Konnektivität",groups:[["designDurability","Design and durability","Design und Robustheit"],["connectivity","Connectivity","Konnektivität"],["mobileNetwork","Mobile network","Mobilfunk"]]},
+          ];
+          const ctsLabels:Record<string,[string,string]> = {
+            chipset:["Processor / chipset","Prozessor / Chipsatz"],ram:["RAM","RAM"],storage:["Storage (ROM)","Speicher (ROM)"],
+            cpuTest:["CPU benchmark","CPU-Benchmark"],gpuTest:["GPU benchmark","GPU-Benchmark"],sustained:["Sustained performance","Dauerleistung"],
+            cameras:["Cameras","Kameras"],zoom:["Camera zoom","Kamerazoom"],videoCapability:["Video recording","Videoaufnahme"],cameraTest:["Photo test","Fototest"],videoTest:["Video test","Videotest"],
+            battery:["Battery","Akku"],enduranceTest:["Measured endurance","Gemessene Akkulaufzeit"],charging:["Charging","Laden"],fullChargeTest:["Measured full charge","Gemessene Ladezeit"],
+            display:["Display","Display"],refresh:["Refresh rate","Bildwiederholrate"],brightness:["Brightness","Helligkeit"],software:["Software at launch","Software bei Markteinführung"],support:["Update support","Update-Unterstützung"],security:["Security","Sicherheit"],
+            dimensions:["Size and weight","Abmessungen und Gewicht"],ipRating:["Water / dust rating","Wasser- / Staubschutz"],connectivity:["Connectivity","Konnektivität"],sim:["SIM / eSIM","SIM / eSIM"],network:["Network / 5G","Mobilfunk / 5G"],
+          };
+          const ctsVariant = new Set(["chipset","ram","storage","sim","network"]);
+          const ctsMeasured = new Set(["cpuTest","gpuTest","sustained","cameraTest","videoTest","enduranceTest","fullChargeTest"]);
+          function ctsText(v:unknown){return Array.isArray(v)?v.map(x=>typeof x==="number"?x+" GB":String(x)).join(" / "):typeof v==="string"||typeof v==="number"?String(v):"";}
+          function ctsFieldText(key:string,v:unknown){return key==="battery"&&typeof v==="number"?v+" mAh":ctsText(v);}
+          function ctsPresent(v:unknown){const t=ctsText(v).trim();return !!t&&!/^(unknown|not verified|n\\/a|not disclosed|not located|not established|research pending|not recorded)(?:$|[ .:;])/i.test(t);}
+          function ctsReadingData(d:Device){
+            return Object.fromEntries(markets.map(m=>{
+              const result=getCriticalSpecsCTS(d.id,m.id);
+              const existingRows=specData(d)[m.id]||[];
+              const source=manufacturerURL(d.identitySource,d.brand);
+              const groups=ctsSections.map(section=>({en:section.en,de:section.de,groups:section.groups.map(([id,en,de])=>{
+                const group=(result?.groups||[]).find((g:any)=>g.id===id);
+                if(!group)throw new Error("B58 missing CTS group "+id+" for "+d.id);
+                return {id,en,de,fields:(group?.fields||[]).map((f:any)=>{
+                  const key=String(f.field), label=ctsLabels[key]||[key,key];
+                  const options=(f.existing||[]).filter((e:any)=>ctsPresent(e.value)&&manufacturerURL(e.source,d.brand));
+                  const baseline=options.find((e:any)=>e.applicability==="local-source")||options[0];
+                  const old=existingRows.find(r=>r.label===specFields.find(x=>x.key===key)?.label&&ctsPresent(r.value));
+                  const primary=baseline?{value:ctsFieldText(key,baseline.value),source:baseline.source,scope:String(baseline.scope||""),status:baseline.applicability==="local-source"?"local":"source"}:old?{value:old.value,source:old.source,scope:old.scope||"",status:old.source?"source":"price"}:null;
+                  const references:any[]=[]; const seen=new Set<string>();
+                  if(!primary){
+                    for(const e of (f.candidates||[])){
+                      const raw=e.raw||{}, value=ctsFieldText(key,e.value), url=manufacturerURL(raw.source||raw["Source URL"],d.brand);
+                      const kind=String(raw.kind||raw.evidenceKind||raw["Source scope"]||raw.Scope||"").toLowerCase();
+                      const status=String(raw.status||raw.originalStatus||"").toLowerCase();
+                      if(!url||!ctsPresent(value)||ctsMeasured.has(key)||/independent|secondary|unclassified/.test(kind)||/conflict|exception|not located|not verified|undisclosed/.test(status))continue;
+                      if(ctsVariant.has(key)&&e.applicability!=="candidate-target-match")continue;
+                      if(e.market&&e.market!==m.id&&ctsVariant.has(key))continue;
+                      if(seen.has(value.toLowerCase()))continue;seen.add(value.toLowerCase());
+                      references.push({value,source:url,scope:String(raw.sourceScope||raw["Source scope"]||raw.Scope||e.market||"Source-market reference"),limit:String(raw.limit||raw.Limit||""),status:"research"});
+                    }
+                  }
+                  // Existing lab ledger is kept distinct; never convert unknown tests into zero or a rating.
+                  const measurements:any[]=[];
+                  const keys=key==="cpuTest"?["single","multi"]:key==="gpuTest"?["gpu"]:key==="enduranceTest"?["wifi","wifi_unspecified"]:[];
+                  for(const k of keys){const e=(result?.independentBenchmarkEvidence as any)?.measurements?.[k];const url=safeURL(e?.sourceUrl);if(e&&url&&ctsPresent(e.value))measurements.push({value:({single:"Single-core",multi:"Multi-core",gpu:"GPU",wifi:"Wi-Fi hours",wifi_unspecified:"Wi-Fi test"} as Record<string,string>)[k]+": "+ctsText(e.value),source:url,scope:String(e.testedConfiguration||""),status:"lab"});}
+                  return {key,en:label[0],de:label[1],primary,references:references.slice(0,3),additional:Math.max(0,references.length-3),measurements};
+                })};
+              })}));
+              return [m.id,{sections:groups,source:existingRows.find(r=>r.source)?.source||source||null}];
+            }));
+          }
+          const ctsAudit=auditCriticalSpecsCTS();
+          if(ctsAudit.liveModels!==147||ctsAudit.candidateModels!==147||ctsAudit.missingCandidates.length||ctsAudit.orphanCandidates.length||ctsAudit.duplicateLiveIds||ctsAudit.approvedNewScores)throw new Error("B58 CTS catalogue validation failed: "+JSON.stringify(ctsAudit));
+          const official: Record<string, Record<Market,string>> = {''')
+          replace('data-spec-data={JSON.stringify(specData(d))} data-year=', 'data-spec-data={JSON.stringify(specData(d))} data-cts-reading={JSON.stringify(ctsReadingData(d))} data-year=')
+          replace('<dl class="pg-specs" data-spec-list></dl>', '<div class="pg-specs pg-cts-reading" data-spec-list data-no-translate></div>')
+          # Keep original disclaimer but make it truthful with evidence classes in the new panel.
+          replace('<p class="pg-micro">Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.</p>', '<p class="pg-micro">Specifications and test references are not ratings. Check regional configurations and source limitations.</p>')
+          replace('  function renderSpec(card){', '''  const ctsCache=new WeakMap();
+            const ctsUI={
+              en:{missing:"Not verified",source:"Source ↗",local:"Local source description",sourceMarket:"Manufacturer reference · check regional applicability",price:"Published price-configuration reference",research:"Research reference · not publication-validated",lab:"Independent test observation · test unit only",scope:"Source scope",limit:"Limitation",more:"Further research references retained in database",manufacturer:"Manufacturer / further specifications ↗",intro:"Six sections · 14 critical groups. Research references and independent observations are not verified local specifications or scores."},
+              de:{missing:"Nicht verifiziert",source:"Quelle ↗",local:"Beschreibung aus lokaler Quelle",sourceMarket:"Herstellerreferenz · regionale Gültigkeit prüfen",price:"Veröffentlichte Preiskonfiguration",research:"Recherchereferenz · nicht zur Veröffentlichung validiert",lab:"Unabhängiger Testwert · nur Testgerät",scope:"Quellenbereich",limit:"Einschränkung",more:"Weitere Recherchereferenzen in der Datenbank",manufacturer:"Hersteller / weitere technische Daten ↗",intro:"Sechs Bereiche · 14 Kerngruppen. Recherchereferenzen und unabhängige Tests sind keine geprüften lokalen Spezifikationen oder Bewertungen."}
+            };
+            function renderSpec(card){''')
+          start=s.index('    if(!box?.open||!list||box.dataset.renderedMarket===region.value)return;',s.index('  function renderSpec(card){'))
+          end=s.index('\n  function prices(){',start)
+          s=s[:start]+'''    const lang=root.lang==="de"?"de":"en", token=region.value+":"+lang;
+              if(!box?.open||!list||box.dataset.renderedMarket===token)return;
+              const ui=ctsUI[lang], payload=jsonData(card,"ctsReading",ctsCache)[region.value];
+              if(!payload)return;
+              const make=(tag,cls,value)=>{const el=document.createElement(tag);el.className=cls||"";if(value!==undefined)el.textContent=value;return el;};
+              const link=(url,label)=>{const a=make("a","pg-cts-source",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
+              const note=make("p","pg-cts-intro",ui.intro);
+              const blocks=[note];
+              function showEvidence(parent,e){
+                const item=make("div","pg-cts-evidence");item.append(make("span","pg-cts-value",e.value));
+                const status=e.status==="local"?ui.local:e.status==="price"?ui.price:e.status==="research"?ui.research:e.status==="lab"?ui.lab:ui.sourceMarket;
+                const meta=make("small","pg-cts-status",status);if(e.scope)meta.append(" · "+e.scope);if(e.source)meta.append(" ",link(e.source,ui.source));item.append(meta);
+                if(e.limit)item.append(make("small","pg-cts-limit",ui.limit+": "+e.limit));parent.append(item);
+              }
+              for(const section of payload.sections){
+                const sectionEl=make("section","pg-cts-section");sectionEl.append(make("h3","pg-cts-section-title",section[lang]));
+                for(const group of section.groups){
+                  const groupEl=make("section","pg-cts-group");groupEl.dataset.ctsGroup=group.id;groupEl.append(make("h4","pg-cts-group-title",group[lang]));
+                  const dl=make("dl","pg-cts-fields");
+                  for(const f of group.fields){
+                    const row=make("div","pg-cts-field");const dt=make("dt","",f[lang]),dd=make("dd","");
+                    if(f.primary)showEvidence(dd,f.primary);else dd.append(make("span","pg-cts-missing",ui.missing));
+                    for(const ref of f.references)showEvidence(dd,ref);
+                    for(const lab of f.measurements)showEvidence(dd,lab);
+                    if(f.additional)dd.append(make("small","pg-cts-limit",ui.more+": "+f.additional));
+                    row.append(dt,dd);dl.append(row);
+                  }
+                  groupEl.append(dl);sectionEl.append(groupEl);
+                }
+                blocks.push(sectionEl);
+              }
+              if(payload.source)blocks.push(link(payload.source,ui.manufacturer));
+              list.replaceChildren(...blocks);box.dataset.renderedMarket=token;
+            }''' +s[end:]
+          replace('    root.lang=language;', '    root.lang=language;\n    cards.forEach(card=>renderSpec(card));')
+          # add the translation for the outside disclaimer, not evidence values
+          replace('"Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.":', '"Specifications and test references are not ratings. Check regional configurations and source limitations.":"Technische Daten und Testreferenzen sind keine Bewertungen. Regionale Konfigurationen und Quellenbeschränkungen prüfen.","Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.":')
+          s+='''\n<style is:global>
+          [data-phone-gallery] .pg-cts-reading{padding:0!important;display:block;line-height:1.45}
+          [data-phone-gallery] .pg-cts-intro{font-size:.86rem;color:var(--muted);margin:0 0 12px}
+          [data-phone-gallery] .pg-cts-section{border:1px solid var(--edge,#b6c4b8);border-radius:10px;margin:0 0 12px;overflow:hidden;background:var(--surface)}
+          [data-phone-gallery] .pg-cts-section-title{margin:0!important;padding:9px 12px;background:#234e40;color:#fff!important;font-size:1rem!important;font-weight:750}
+          [data-phone-gallery] .pg-cts-group{padding:8px 12px;border-top:1px solid var(--edge,#b6c4b8)}
+          [data-phone-gallery] .pg-cts-group-title{margin:0 0 4px!important;color:var(--ink);font-size:.92rem!important;font-weight:750}
+          [data-phone-gallery] .pg-cts-fields{margin:0;padding:0}
+          [data-phone-gallery] .pg-cts-field{display:grid;grid-template-columns:minmax(125px,.8fr) minmax(0,1.5fr);gap:8px;padding:6px 0;border-top:1px solid var(--edge,#b6c4b8)}
+          [data-phone-gallery] .pg-cts-field dt{font-size:.85rem;font-weight:650;color:var(--ink)}
+          [data-phone-gallery] .pg-cts-field dd{margin:0;min-width:0;font-size:.88rem;color:var(--ink);overflow-wrap:anywhere}
+          [data-phone-gallery] .pg-cts-evidence{display:block;margin-bottom:5px}
+          [data-phone-gallery] .pg-cts-value{display:block;font-weight:600}
+          [data-phone-gallery] .pg-cts-status,[data-phone-gallery] .pg-cts-limit{display:block;color:var(--muted);font-size:.74rem;font-weight:400}
+          [data-phone-gallery] .pg-cts-missing{color:var(--muted);font-style:italic}
+          [data-phone-gallery] .pg-cts-source{color:var(--teal,#176b62);font-size:.78rem;text-decoration:underline}
+          @media(max-width:650px){[data-phone-gallery] .pg-cts-field{grid-template-columns:1fr;gap:3px}[data-phone-gallery] .pg-cts-group{padding:8px 10px}}
+          </style>\n'''
+          p.write_text(s)
+          print('B58 grouped popup patched; original filter data and price markup retained')
+          PYTHON_B58
+          python "$RUNNER_TEMP/b58_patch.py"
+          git diff --check
+      - name: Compile and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Audit all 147 cards and regional records
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/b58_static.py" <<'PYTHON_B58'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json,collections
+          class Gallery(HTMLParser):
+              def __init__(self): super().__init__(); self.rows=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if 'data-card' in a and 'data-model' in a: self.rows.append(a)
+          p=Path('dist/phones/gallery/index.html')
+          assert p.exists(), 'Gallery build output absent'
+          x=Gallery(); x.feed(p.read_text()); assert len(x.rows)==147,len(x.rows)
+          assert len({a['data-model'] for a in x.rows})==147
+          assert collections.Counter(a['data-brand'] for a in x.rows)=={'Apple':21,'Samsung':75,'Google':12,'Xiaomi':24,'Motorola':4,'Nothing':11}
+          for a in x.rows:
+              assert a['data-spec-data'] and a['data-buy-data'], a['data-model']
+              j=json.loads(a['data-cts-reading']); assert set(j)=={'US','UK','DE'}
+              for market,v in j.items():
+                  assert len(v['sections'])==6,(a['data-model'],market)
+                  groups=[g for s in v['sections'] for g in s['groups']]; assert len(groups)==14
+                  assert len({g['id'] for g in groups})==14
+                  assert sum(len(g['fields']) for g in groups)==26
+                  for g in groups:
+                      for f in g['fields']:
+                          assert f['en'] and f['de']; assert all(e['status']=='research' for e in f['references']); assert all(e['status']=='lab' for e in f['measurements'])
+          print('PASS: 147 model cards, 441 regional payloads, six sections, 14 groups, 26 fields; filter and price payloads retained')
+          PYTHON_B58
+          python "$RUNNER_TEMP/b58_static.py"
+      - name: Desktop and mobile browser smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/b58-pw" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/b58-pw/node_modules/.bin/playwright" install --with-deps chromium
+          cat > "$RUNNER_TEMP/b58-pw/test.cjs" <<'JS_B58'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           try {
+           for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+            const page=await browser.newPage({viewport});
+            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('http://127.0.0.1:4173/phones/gallery/',{waitUntil:'domcontentloaded'});
+            await page.locator('[data-phone-gallery][data-ready=yes]').waitFor();
+            assert.equal(await page.locator('[data-card]').count(),147);
+            for(const market of ['US','UK','DE']){
+             await page.locator('[data-region]').selectOption(market);
+             const card=page.locator('[data-card]:visible').first();
+             await card.locator('[data-spec-box]>summary').click();
+             const panel=card.locator('dialog.pg-reader-dialog[open]');await panel.waitFor();
+             assert.equal(await panel.locator('[data-cts-group]').count(),14);
+             assert.equal(await panel.locator('.pg-cts-section').count(),6);
+             assert.equal(await panel.locator('.pg-cts-field').count(),26);
+             assert.equal(await card.locator('[data-spec-box]').getAttribute('data-rendered-market'),market+':en');
+             assert.ok(await panel.locator('[data-price-box]').count()>0);
+             await panel.locator('.pg-reader-close-x').click();
+             await panel.waitFor({state:'detached'});
+            }
+            await page.locator('[data-gallery-lang=de]').click();
+            const card=page.locator('[data-card]:visible').first();await card.locator('[data-spec-box]>summary').click();
+            const panel=card.locator('dialog.pg-reader-dialog[open]');await panel.waitFor();
+            assert.equal(await panel.locator('.pg-cts-section-title').first().textContent(),'Leistung');
+            assert.equal(await panel.locator('[data-cts-group]').count(),14);
+            await page.screenshot({path:`${process.env.RUNNER_TEMP}/b58-${viewport.width}-de.png`});
+            await panel.locator('.pg-reader-close-x').click();await panel.waitFor({state:'detached'});
+            await page.locator('[data-gallery-lang=en]').click();
+            assert.equal(errors.length,0,errors.join('\n'));
+            await page.close();console.log('PASS browser '+viewport.width);
+           }
+           } finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS_B58
+          python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b58-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/phones/gallery/ -o /dev/null && break; sleep 1; done
+          node "$RUNNER_TEMP/b58-pw/test.cjs"
+      - name: Save validation screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: B58-gallery-validation
+          path: |
+            ${{ runner.temp }}/b58-*-de.png
+            ${{ runner.temp }}/b58-server.log
+          if-no-files-found: ignore
+      - name: Commit only validated Gallery changes
+        if: inputs.publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- src/components/Phones/PhonesGalleryV2.astro
+          if git diff --cached --quiet; then echo 'B58 already applied'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'B58: categorised CTS specifications reader (EN/DE)'
+          git push origin HEAD:main
