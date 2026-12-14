@@ -235,32 +235,50 @@ jobs:
            for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
             const page=await browser.newPage({viewport});
             const errors=[];page.on('pageerror',e=>errors.push(e.message));
-            await page.goto('http://127.0.0.1:4173/phones/gallery/',{waitUntil:'domcontentloaded'});
-            await page.locator('[data-phone-gallery][data-ready=yes]').waitFor();
-            assert.equal(await page.locator('[data-card]').count(),147);
-            for(const market of ['US','UK','DE']){
-             await page.locator('[data-region]').selectOption(market);
-             const card=page.locator('[data-card]:visible').first();
-             await card.locator('[data-spec-box]>summary').click();
-             const panel=card.locator('dialog.pg-reader-dialog[open]');await panel.waitFor();
-             assert.equal(await panel.locator('[data-cts-group]').count(),14);
-             assert.equal(await panel.locator('.pg-cts-section').count(),6);
-             assert.equal(await panel.locator('.pg-cts-field').count(),26);
-             assert.equal(await card.locator('[data-spec-box]').getAttribute('data-rendered-market'),market+':en');
-             assert.ok(await panel.locator('[data-price-box]').count()>0);
-             await panel.locator('.pg-reader-close-x').click();
-             await panel.waitFor({state:'detached'});
-            }
-            await page.locator('[data-gallery-lang=de]').click();
-            const card=page.locator('[data-card]:visible').first();await card.locator('[data-spec-box]>summary').click();
-            const panel=card.locator('dialog.pg-reader-dialog[open]');await panel.waitFor();
-            assert.equal(await panel.locator('.pg-cts-section-title').first().textContent(),'Leistung');
-            assert.equal(await panel.locator('[data-cts-group]').count(),14);
-            await page.screenshot({path:`${process.env.RUNNER_TEMP}/b58-${viewport.width}-de.png`});
-            await panel.locator('.pg-reader-close-x').click();await panel.waitFor({state:'detached'});
-            await page.locator('[data-gallery-lang=en]').click();
-            assert.equal(errors.length,0,errors.join('\n'));
-            await page.close();console.log('PASS browser '+viewport.width);
+            const ready=async lang=>{
+             await page.locator(`[data-phone-gallery][data-ready=yes][lang=${lang}]`).waitFor();
+             await page.locator(`#oc-site-rail [data-oc-language=${lang}][aria-current=page]`).waitFor();
+             assert.equal(await page.locator('[data-card]').count(),147);
+            };
+            const switchLanguage=async lang=>{
+             await page.locator(`#oc-site-rail [data-oc-language=${lang}]`).click();
+             await page.waitForURL(url=>url.searchParams.get('lang')===lang);
+             await ready(lang);
+            };
+            const checkMarkets=async lang=>{
+             for(const market of ['US','UK','DE']){
+              await page.locator('[data-region]').selectOption(market);
+              const card=page.locator('[data-card]:visible').first();
+              await card.locator('[data-spec-box]>summary').click();
+              const panel=card.locator('dialog.pg-reader-dialog[open]');await panel.waitFor();
+              await page.waitForFunction(({market,lang})=>document.querySelector('dialog.pg-reader-dialog[open]')?.closest('[data-spec-box]')?.dataset.renderedMarket===market+':'+lang,{market,lang});
+              assert.equal(await panel.locator('[data-cts-group]').count(),14);
+              assert.equal(await panel.locator('.pg-cts-section').count(),6);
+              assert.equal(await panel.locator('.pg-cts-field').count(),26);
+              assert.equal(await panel.locator('.pg-cts-section-title').first().textContent(),lang==='de'?'Leistung':'Performance');
+              assert.equal(await card.locator('[data-spec-box]').getAttribute('data-rendered-market'),market+':'+lang);
+              assert.ok(await panel.locator('[data-price-box]').count()>0);
+              if(market==='DE')await page.screenshot({path:`${process.env.RUNNER_TEMP}/b58-${viewport.width}-${lang}.png`});
+              await panel.locator('.pg-reader-close-x').click();
+              await panel.waitFor({state:'detached'});
+              console.log(`PASS ${viewport.width} ${lang} ${market}`);
+             }
+            };
+            try {
+             const response=await page.goto('http://127.0.0.1:4173/phones/gallery/?lang=en',{waitUntil:'domcontentloaded'});
+             assert.ok(response?.ok(),'Gallery navigation failed');
+             await ready('en');
+             await checkMarkets('en');
+             await switchLanguage('de');
+             await checkMarkets('de');
+             await switchLanguage('en');
+             assert.equal(errors.length,0,errors.join('\n'));
+             console.log('PASS browser '+viewport.width);
+            } catch(e) {
+             console.error('Failed viewport',viewport.width,'URL',page.url(),'page errors',errors);
+             await page.screenshot({path:`${process.env.RUNNER_TEMP}/b58-${viewport.width}-failure.png`}).catch(()=>{});
+             throw e;
+            } finally{await page.close();}
            }
            } finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
@@ -268,7 +286,12 @@ jobs:
           python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b58-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/phones/gallery/ -o /dev/null && break; sleep 1; done
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/phones/gallery/ -o /dev/null 2>/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then cat "$RUNNER_TEMP/b58-server.log"; exit 1; fi
           node "$RUNNER_TEMP/b58-pw/test.cjs"
       - name: Save validation screenshots
         if: always()
@@ -276,7 +299,7 @@ jobs:
         with:
           name: B58-gallery-validation
           path: |
-            ${{ runner.temp }}/b58-*-de.png
+            ${{ runner.temp }}/b58-*.png
             ${{ runner.temp }}/b58-server.log
           if-no-files-found: ignore
       - name: Commit only validated Gallery changes

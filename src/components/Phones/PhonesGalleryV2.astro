@@ -11,6 +11,8 @@ import ComparisonIntro from "@/components/Phones/ComparisonIntro.astro";
 import CaringGuidePopup from "@/components/Phones/CaringGuidePopup.astro";
 import registryJson from "@/data/ONOCRA_B39_Source_Registry.json";
 import { devices, type Device } from "@/data/devices";
+import { getCriticalSpecsCTS, auditCriticalSpecsCTS } from "@/lib/criticalSpecsCTS";
+// ONOCRA_B58_CTS_GROUPED — descriptive reading panel only; no score or price changes.
 import { resolvePhoneId } from "@/data/phoneSelectionV19";
 import { samsungReference, samsungField } from "@/lib/samsungEvidenceBridge";
 import { applePhones } from "@/data/applePhones";
@@ -182,6 +184,66 @@ function specData(d:Device){
     return {label,value:field?.value||(key==="storage"&&optionsFor(d,m.id).length?optionsFor(d,m.id).map(storage).join(" / ")+" · published options":"Not verified"),source:field?.source,scope:field?.scope};
   })]));
 }
+const ctsSections = [
+  {en:"Performance",de:"Leistung",groups:[["processor","Processor","Prozessor"],["memoryStorage","Memory and storage","Arbeitsspeicher und Speicher"],["actualPerformance","Actual performance","Gemessene Leistung"]]},
+  {en:"Camera & video",de:"Kamera und Video",groups:[["cameraHardware","Camera hardware","Kamera-Hardware"],["photoVideo","Photo and video","Foto und Video"]]},
+  {en:"Battery & charging",de:"Akku und Laden",groups:[["battery","Battery","Akku"],["charging","Charging","Laden"]]},
+  {en:"Display",de:"Display",groups:[["screen","Screen","Bildschirm"],["brightness","Brightness","Helligkeit"]]},
+  {en:"Software & security",de:"Software und Sicherheit",groups:[["softwareLongevity","Software and longevity","Software und Nutzungsdauer"],["security","Security","Sicherheit"]]},
+  {en:"Design & connectivity",de:"Design und Konnektivität",groups:[["designDurability","Design and durability","Design und Robustheit"],["connectivity","Connectivity","Konnektivität"],["mobileNetwork","Mobile network","Mobilfunk"]]},
+];
+const ctsLabels:Record<string,[string,string]> = {
+  chipset:["Processor / chipset","Prozessor / Chipsatz"],ram:["RAM","RAM"],storage:["Storage (ROM)","Speicher (ROM)"],
+  cpuTest:["CPU benchmark","CPU-Benchmark"],gpuTest:["GPU benchmark","GPU-Benchmark"],sustained:["Sustained performance","Dauerleistung"],
+  cameras:["Cameras","Kameras"],zoom:["Camera zoom","Kamerazoom"],videoCapability:["Video recording","Videoaufnahme"],cameraTest:["Photo test","Fototest"],videoTest:["Video test","Videotest"],
+  battery:["Battery","Akku"],enduranceTest:["Measured endurance","Gemessene Akkulaufzeit"],charging:["Charging","Laden"],fullChargeTest:["Measured full charge","Gemessene Ladezeit"],
+  display:["Display","Display"],refresh:["Refresh rate","Bildwiederholrate"],brightness:["Brightness","Helligkeit"],software:["Software at launch","Software bei Markteinführung"],support:["Update support","Update-Unterstützung"],security:["Security","Sicherheit"],
+  dimensions:["Size and weight","Abmessungen und Gewicht"],ipRating:["Water / dust rating","Wasser- / Staubschutz"],connectivity:["Connectivity","Konnektivität"],sim:["SIM / eSIM","SIM / eSIM"],network:["Network / 5G","Mobilfunk / 5G"],
+};
+const ctsVariant = new Set(["chipset","ram","storage","sim","network"]);
+const ctsMeasured = new Set(["cpuTest","gpuTest","sustained","cameraTest","videoTest","enduranceTest","fullChargeTest"]);
+function ctsText(v:unknown){return Array.isArray(v)?v.map(x=>typeof x==="number"?x+" GB":String(x)).join(" / "):typeof v==="string"||typeof v==="number"?String(v):"";}
+function ctsFieldText(key:string,v:unknown){return key==="battery"&&typeof v==="number"?v+" mAh":ctsText(v);}
+function ctsPresent(v:unknown){const t=ctsText(v).trim();return !!t&&!/^(unknown|not verified|n\/a|not disclosed|not located|not established|research pending|not recorded)(?:$|[ .:;])/i.test(t);}
+function ctsReadingData(d:Device){
+  return Object.fromEntries(markets.map(m=>{
+    const result=getCriticalSpecsCTS(d.id,m.id);
+    const existingRows=specData(d)[m.id]||[];
+    const source=manufacturerURL(d.identitySource,d.brand);
+    const groups=ctsSections.map(section=>({en:section.en,de:section.de,groups:section.groups.map(([id,en,de])=>{
+      const group=(result?.groups||[]).find((g:any)=>g.id===id);
+      if(!group)throw new Error("B58 missing CTS group "+id+" for "+d.id);
+      return {id,en,de,fields:(group?.fields||[]).map((f:any)=>{
+        const key=String(f.field), label=ctsLabels[key]||[key,key];
+        const options=(f.existing||[]).filter((e:any)=>ctsPresent(e.value)&&manufacturerURL(e.source,d.brand));
+        const baseline=options.find((e:any)=>e.applicability==="local-source")||options[0];
+        const old=existingRows.find(r=>r.label===specFields.find(x=>x.key===key)?.label&&ctsPresent(r.value));
+        const primary=baseline?{value:ctsFieldText(key,baseline.value),source:baseline.source,scope:String(baseline.scope||""),status:baseline.applicability==="local-source"?"local":"source"}:old?{value:old.value,source:old.source,scope:old.scope||"",status:old.source?"source":"price"}:null;
+        const references:any[]=[]; const seen=new Set<string>();
+        if(!primary){
+          for(const e of (f.candidates||[])){
+            const raw=e.raw||{}, value=ctsFieldText(key,e.value), url=manufacturerURL(raw.source||raw["Source URL"],d.brand);
+            const kind=String(raw.kind||raw.evidenceKind||raw["Source scope"]||raw.Scope||"").toLowerCase();
+            const status=String(raw.status||raw.originalStatus||"").toLowerCase();
+            if(!url||!ctsPresent(value)||ctsMeasured.has(key)||/independent|secondary|unclassified/.test(kind)||/conflict|exception|not located|not verified|undisclosed/.test(status))continue;
+            if(ctsVariant.has(key)&&e.applicability!=="candidate-target-match")continue;
+            if(e.market&&e.market!==m.id&&ctsVariant.has(key))continue;
+            if(seen.has(value.toLowerCase()))continue;seen.add(value.toLowerCase());
+            references.push({value,source:url,scope:String(raw.sourceScope||raw["Source scope"]||raw.Scope||e.market||"Source-market reference"),limit:String(raw.limit||raw.Limit||""),status:"research"});
+          }
+        }
+        // Existing lab ledger is kept distinct; never convert unknown tests into zero or a rating.
+        const measurements:any[]=[];
+        const keys=key==="cpuTest"?["single","multi"]:key==="gpuTest"?["gpu"]:key==="enduranceTest"?["wifi","wifi_unspecified"]:[];
+        for(const k of keys){const e=(result?.independentBenchmarkEvidence as any)?.measurements?.[k];const url=safeURL(e?.sourceUrl);if(e&&url&&ctsPresent(e.value))measurements.push({value:({single:"Single-core",multi:"Multi-core",gpu:"GPU",wifi:"Wi-Fi hours",wifi_unspecified:"Wi-Fi test"} as Record<string,string>)[k]+": "+ctsText(e.value),source:url,scope:String(e.testedConfiguration||""),status:"lab"});}
+        return {key,en:label[0],de:label[1],primary,references:references.slice(0,3),additional:Math.max(0,references.length-3),measurements};
+      })};
+    })}));
+    return [m.id,{sections:groups,source:existingRows.find(r=>r.source)?.source||source||null}];
+  }));
+}
+const ctsAudit=auditCriticalSpecsCTS();
+if(ctsAudit.liveModels!==147||ctsAudit.candidateModels!==147||ctsAudit.missingCandidates.length||ctsAudit.orphanCandidates.length||ctsAudit.duplicateLiveIds||ctsAudit.approvedNewScores)throw new Error("B58 CTS catalogue validation failed: "+JSON.stringify(ctsAudit));
 const official: Record<string, Record<Market,string>> = {
   Apple: {US:"https://www.apple.com/iphone/",UK:"https://www.apple.com/uk/iphone/",DE:"https://www.apple.com/de/iphone/"},
   Samsung: {US:"https://www.samsung.com/us/smartphones/",UK:"https://www.samsung.com/uk/smartphones/",DE:"https://www.samsung.com/de/smartphones/"},
@@ -591,7 +653,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
             <div class="pg-grid">
               {shelf.items.map((d,i) => {
                 const candidates = imagePaths(d);
-                return <article class="pg-card" data-card data-model={d.id} data-name={d.name} data-brand={d.brand} data-track={shelf.id} data-match={(d.name+" "+d.brand+" "+d.year).toLowerCase()} data-buy-data={JSON.stringify(buyerData(d))} data-spec-data={JSON.stringify(specData(d))} data-year={d.year} hidden={i>=4}>
+                return <article class="pg-card" data-card data-model={d.id} data-name={d.name} data-brand={d.brand} data-track={shelf.id} data-match={(d.name+" "+d.brand+" "+d.year).toLowerCase()} data-buy-data={JSON.stringify(buyerData(d))} data-spec-data={JSON.stringify(specData(d))} data-cts-reading={JSON.stringify(ctsReadingData(d))} data-year={d.year} hidden={i>=4}>
                   <div class="pg-photo">
                     {candidates.length > 0 && <button class="pg-photo-zoom" type="button" data-zoom-photo aria-label={"Enlarge "+d.name+" photograph"} disabled><span aria-hidden="true">⌕ +60%</span></button>}
                     {candidates.length > 0 && <img data-gallery-photo data-candidates={JSON.stringify(candidates)} data-src={candidates[0]} alt={d.name} width="400" height="440" decoding="async" loading="lazy" />}
@@ -606,8 +668,8 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                     <div class="pg-model-price"><h4>{d.name}</h4><button type="button" class="pg-card-price" data-price-display title="View price evidence in specifications">{pricesFor(d,"US").find(fresh) ? money(pricesFor(d,"US").find(fresh)!.amount,pricesFor(d,"US").find(fresh)!.currency) : "Price not verified"}</button></div>
                     <div class="pg-condition"><span>Condition</span><strong>{shelf.id==="new"?"New":"Refurbished"}</strong><small data-price-label>{pricesFor(d,"US").find(fresh) ? kindLabel(pricesFor(d,"US").find(fresh)!) : ""}</small></div>
                     <details class="pg-fold pg-spec-fold" data-spec-box><summary>Specifications <span>⌄</span></summary>
-                      <dl class="pg-specs" data-spec-list></dl>
-                      <p class="pg-micro">Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.</p><p class="pg-micro" lang="en" data-no-translate>Source descriptions retain their original language.</p>
+                      <div class="pg-specs pg-cts-reading" data-spec-list data-no-translate></div>
+                      <p class="pg-micro">Specifications and test references are not ratings. Check regional configurations and source limitations.</p><p class="pg-micro" lang="en" data-no-translate>Source descriptions retain their original language.</p>
                       <div class="pg-price-evidence">
                     {markets.map(m => {
                       const refs=pricesFor(d,m.id),options=optionsFor(d,m.id),first=refs.find(fresh);
@@ -1671,17 +1733,46 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     img.addEventListener("load",()=>{img.dataset.loaded="yes";if(placeholder)placeholder.hidden=true;const zoom=card.querySelector("[data-zoom-photo]");if(zoom)zoom.disabled=false;});
     img.addEventListener("error",next);next();
   }
+  const ctsCache=new WeakMap();
+  const ctsUI={
+    en:{missing:"Not verified",source:"Source ↗",local:"Local source description",sourceMarket:"Manufacturer reference · check regional applicability",price:"Published price-configuration reference",research:"Research reference · not publication-validated",lab:"Independent test observation · test unit only",scope:"Source scope",limit:"Limitation",more:"Further research references retained in database",manufacturer:"Manufacturer / further specifications ↗",intro:"Six sections · 14 critical groups. Research references and independent observations are not verified local specifications or scores."},
+    de:{missing:"Nicht verifiziert",source:"Quelle ↗",local:"Beschreibung aus lokaler Quelle",sourceMarket:"Herstellerreferenz · regionale Gültigkeit prüfen",price:"Veröffentlichte Preiskonfiguration",research:"Recherchereferenz · nicht zur Veröffentlichung validiert",lab:"Unabhängiger Testwert · nur Testgerät",scope:"Quellenbereich",limit:"Einschränkung",more:"Weitere Recherchereferenzen in der Datenbank",manufacturer:"Hersteller / weitere technische Daten ↗",intro:"Sechs Bereiche · 14 Kerngruppen. Recherchereferenzen und unabhängige Tests sind keine geprüften lokalen Spezifikationen oder Bewertungen."}
+  };
   function renderSpec(card){
     const box=card.querySelector("[data-spec-box]"),list=box?.querySelector("[data-spec-list]");
-    if(!box?.open||!list||box.dataset.renderedMarket===region.value)return;
-    let rows=[];try{rows=JSON.parse(card.dataset.specData||"{}")[region.value]||[]}catch{}
-    list.replaceChildren(...rows.map(field=>{
-      const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
-      dt.textContent=field.label;dd.textContent=field.value;
-      if(field.source){const a=document.createElement("a");a.href=field.source;a.target="_blank";a.rel="noopener noreferrer";a.title=field.scope||"";a.textContent="Source ↗";dd.append(" ",a);}
-      row.append(dt,dd);return row;
-    }));
-    box.dataset.renderedMarket=region.value;
+    const lang=root.lang==="de"?"de":"en", token=region.value+":"+lang;
+    if(!box?.open||!list||box.dataset.renderedMarket===token)return;
+    const ui=ctsUI[lang], payload=jsonData(card,"ctsReading",ctsCache)[region.value];
+    if(!payload)return;
+    const make=(tag,cls,value)=>{const el=document.createElement(tag);el.className=cls||"";if(value!==undefined)el.textContent=value;return el;};
+    const link=(url,label)=>{const a=make("a","pg-cts-source",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
+    const note=make("p","pg-cts-intro",ui.intro);
+    const blocks=[note];
+    function showEvidence(parent,e){
+      const item=make("div","pg-cts-evidence");item.append(make("span","pg-cts-value",e.value));
+      const status=e.status==="local"?ui.local:e.status==="price"?ui.price:e.status==="research"?ui.research:e.status==="lab"?ui.lab:ui.sourceMarket;
+      const meta=make("small","pg-cts-status",status);if(e.scope)meta.append(" · "+e.scope);if(e.source)meta.append(" ",link(e.source,ui.source));item.append(meta);
+      if(e.limit)item.append(make("small","pg-cts-limit",ui.limit+": "+e.limit));parent.append(item);
+    }
+    for(const section of payload.sections){
+      const sectionEl=make("section","pg-cts-section");sectionEl.append(make("h3","pg-cts-section-title",section[lang]));
+      for(const group of section.groups){
+        const groupEl=make("section","pg-cts-group");groupEl.dataset.ctsGroup=group.id;groupEl.append(make("h4","pg-cts-group-title",group[lang]));
+        const dl=make("dl","pg-cts-fields");
+        for(const f of group.fields){
+          const row=make("div","pg-cts-field");const dt=make("dt","",f[lang]),dd=make("dd","");
+          if(f.primary)showEvidence(dd,f.primary);else dd.append(make("span","pg-cts-missing",ui.missing));
+          for(const ref of f.references)showEvidence(dd,ref);
+          for(const lab of f.measurements)showEvidence(dd,lab);
+          if(f.additional)dd.append(make("small","pg-cts-limit",ui.more+": "+f.additional));
+          row.append(dt,dd);dl.append(row);
+        }
+        groupEl.append(dl);sectionEl.append(groupEl);
+      }
+      blocks.push(sectionEl);
+    }
+    if(payload.source)blocks.push(link(payload.source,ui.manufacturer));
+    list.replaceChildren(...blocks);box.dataset.renderedMarket=token;
   }
   function prices(){
     all("[data-market]").forEach(panel=>panel.hidden=panel.dataset.market!==region.value);
@@ -2156,7 +2247,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     "Any price (unfiltered)":"Beliebiger Preis (ungefiltert)","Any year":"Beliebiges Jahr","Any RAM":"Beliebiger RAM","Any ROM":"Beliebiger Speicher","Any size":"Beliebige Größe","Any camera":"Beliebige Kamera","Any battery":"Beliebiger Akku","Any / not specified":"Beliebig / nicht festgelegt","5G documented":"5G belegt","No 5G documented":"Kein 5G belegt","Not recorded":"Nicht erfasst","Search model":"Modell suchen","Search model (e.g. iPhone 17, Galaxy S25…)":"Modell suchen (z. B. iPhone 17, Galaxy S25…)","Show matching phones ›":"Passende Smartphones anzeigen ›","↻ Reset":"↻ Zurücksetzen",
     "Regional insights":"Regionale Analyse","Regional popularity insights":"Beliebtheit nach Regionen","Coming soon":"In Kürze","Device":"Gerät","Favorites":"Favoriten","Comparison":"Vergleich","Searches":"Suchanfragen","ONOCRA · DEEPER ANALYSIS":"ONOCRA · VERTIEFTE ANALYSE","Fan favourites":"Fan-Favoriten","Popular comparisons":"Beliebte Vergleiche","Region:":"Region:","All regions":"Alle Regionen","Regional data chart":"Regionaldiagramm","Close regional insights":"Regionale Analyse schließen","Regional popularity charts will appear after verified ONOCRA records are published.":"Regionale Diagramme erscheinen nach Veröffentlichung geprüfter ONOCRA-Daten.","No invented statistics. Rankings are independent of advertising and paid partnerships.":"Keine erfundenen Statistiken. Ranglisten sind unabhängig von Werbung und bezahlten Partnerschaften.",
     "Current and previous calendar-year models · local manufacturer prices only":"Modelle des aktuellen und vorherigen Kalenderjahrs · nur lokale Herstellerpreise","Older models · professionally refurbished reference pricing":"Ältere Modelle · Referenzpreise für professionell aufbereitete Geräte",
-    "New":"Neu","Condition":"Zustand","Specifications":"Technische Daten","Not verified":"Nicht verifiziert","Price not verified":"Preis nicht verifiziert","Awaiting refresh":"Aktualisierung ausstehend","View price evidence in specifications":"Preisbelege in den technischen Daten ansehen","Storage for price evidence":"Speicher für Preisbeleg","New · manufacturer":"Neu · Hersteller","Refurbished · reference":"Generalüberholt · Referenz","New · retailer browsing links":"Neu · Händler-Websites","Manufacturer · dated reference":"Hersteller · datierter Referenzpreis","Single seller · indicative":"Einzelhändler · Richtpreis","Estimated overseas equivalent · conditional":"Umgerechneter Auslandswert · bedingt","Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.":"Nur Herstellerbeschreibungen. Regionale Ausstattung und Verfügbarkeit prüfen. Keine Bewertung der Leistung.","The dated reference has expired. Awaiting refresh.":"Die Preisreferenz ist abgelaufen. Aktualisierung ausstehend.","No current qualifying reference for this storage and market.":"Keine aktuelle qualifizierte Referenz für diesen Speicher und Markt.","Seller policy ↗":"Händlerrichtlinie ↗","Price source":"Preisquelle","Overseas evidence":"Auslandsbeleg","Source ↗":"Quelle ↗",
+    "New":"Neu","Condition":"Zustand","Specifications":"Technische Daten","Not verified":"Nicht verifiziert","Price not verified":"Preis nicht verifiziert","Awaiting refresh":"Aktualisierung ausstehend","View price evidence in specifications":"Preisbelege in den technischen Daten ansehen","Storage for price evidence":"Speicher für Preisbeleg","New · manufacturer":"Neu · Hersteller","Refurbished · reference":"Generalüberholt · Referenz","New · retailer browsing links":"Neu · Händler-Websites","Manufacturer · dated reference":"Hersteller · datierter Referenzpreis","Single seller · indicative":"Einzelhändler · Richtpreis","Estimated overseas equivalent · conditional":"Umgerechneter Auslandswert · bedingt","Specifications and test references are not ratings. Check regional configurations and source limitations.":"Technische Daten und Testreferenzen sind keine Bewertungen. Regionale Konfigurationen und Quellenbeschränkungen prüfen.","Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.":"Nur Herstellerbeschreibungen. Regionale Ausstattung und Verfügbarkeit prüfen. Keine Bewertung der Leistung.","The dated reference has expired. Awaiting refresh.":"Die Preisreferenz ist abgelaufen. Aktualisierung ausstehend.","No current qualifying reference for this storage and market.":"Keine aktuelle qualifizierte Referenz für diesen Speicher und Markt.","Seller policy ↗":"Händlerrichtlinie ↗","Price source":"Preisquelle","Overseas evidence":"Auslandsbeleg","Source ↗":"Quelle ↗",
     "Processor / chipset":"Prozessor / Chipsatz","Display":"Display","Refresh rate":"Bildwiederholrate","RAM":"RAM","Storage (ROM)":"Speicher (ROM)","Cameras":"Kameras","Battery":"Akku","Charging":"Laden","Network / 5G":"Netzwerk / 5G","Software at launch":"Software zur Markteinführung","Update support":"Update-Unterstützung","Security":"Sicherheit","Connectivity":"Konnektivität","Water / dust rating":"Wasser-/Staubschutz",
     "Still unsure?":"Noch unsicher?","Ready to buy?":"Kaufbereit?","GL, VM, independent reviews and your preferences help you reach a balanced verdict with confidence.":"GL, VM, unabhängige Tests und Ihre Wünsche helfen Ihnen, sicher zu einem ausgewogenen Urteil zu gelangen.","▶ Our methodology":"▶ Unsere Methodik","Go to Comparison & Reviews":"Zu Vergleichen & Tests","Check offers from our selected selling platforms. Commercial arrangements, if any, are disclosed. Seller terms apply.":"Prüfen Sie Angebote unserer ausgewählten Händler. Kommerzielle Vereinbarungen werden offengelegt. Es gelten die Händlerbedingungen.","Our disclosure ↓":"Unsere Offenlegung ↓","Choose to Buy ⌄":"Zum Kauf auswählen ⌄","More selling platforms coming later.":"Weitere Händlerplattformen folgen.","General catalogue links · check exact configuration, availability and seller terms.":"Allgemeine Kataloglinks · genaue Ausstattung, Verfügbarkeit und Händlerbedingungen prüfen.","Find exact offer / change market ›":"Passendes Angebot finden / Markt wechseln ›","No matching models in this shelf.":"Keine passenden Modelle in dieser Rubrik.",
     "ONOCRA · CHOOSE WITH CONFIDENCE":"ONOCRA · SICHER ENTSCHEIDEN","CHOOSE · EXTERNAL SELLER PLATFORMS":"AUSWÄHLEN · EXTERNE HÄNDLERPLATTFORMEN","TRANSPARENCY & INDEPENDENCE":"TRANSPARENZ & UNABHÄNGIGKEIT","OUR RESEARCH SCOPE":"UNSER RECHERCHEUMFANG","About our Focused Areas":"Über unsere Schwerpunkte","New · official manufacturers":"Neu · offizielle Hersteller","Refurbished · selected B48 research sources":"Generalüberholt · ausgewählte B48-Quellen","Browse platform ↗":"Plattform besuchen ↗","Individual quote check required":"Einzelangebot prüfen","New phones":"Neue Smartphones","Refurbished phones":"Generalüberholte Smartphones","Prices & regional evidence":"Preise & regionale Belege","Selling partners & disclosure":"Verkaufspartner & Offenlegung","Stores & buying platforms →":"Geschäfte & Händlerplattformen →",
@@ -2244,6 +2335,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   function applyLanguage(){
     if(!root.isConnected)return;
     root.lang=language;
+    cards.forEach(card=>renderSpec(card));
     if(siteSearchForm)siteSearchForm.action=language==="de"?"/de/search/":"/search/";
     if(galleryAskForm)galleryAskForm.action=language==="de"?"/de/search/":"/search/";
     all("[data-gallery-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.galleryLang===language)));
@@ -2710,3 +2802,22 @@ html:has([data-phone-gallery] .pg-reader-dialog[open]) { overflow: hidden; }
   }, {once:true});
 })();
 </script>
+
+<style is:global>
+[data-phone-gallery] .pg-cts-reading{padding:0!important;display:block;line-height:1.45}
+[data-phone-gallery] .pg-cts-intro{font-size:.86rem;color:var(--muted);margin:0 0 12px}
+[data-phone-gallery] .pg-cts-section{border:1px solid var(--edge,#b6c4b8);border-radius:10px;margin:0 0 12px;overflow:hidden;background:var(--surface)}
+[data-phone-gallery] .pg-cts-section-title{margin:0!important;padding:9px 12px;background:#234e40;color:#fff!important;font-size:1rem!important;font-weight:750}
+[data-phone-gallery] .pg-cts-group{padding:8px 12px;border-top:1px solid var(--edge,#b6c4b8)}
+[data-phone-gallery] .pg-cts-group-title{margin:0 0 4px!important;color:var(--ink);font-size:.92rem!important;font-weight:750}
+[data-phone-gallery] .pg-cts-fields{margin:0;padding:0}
+[data-phone-gallery] .pg-cts-field{display:grid;grid-template-columns:minmax(125px,.8fr) minmax(0,1.5fr);gap:8px;padding:6px 0;border-top:1px solid var(--edge,#b6c4b8)}
+[data-phone-gallery] .pg-cts-field dt{font-size:.85rem;font-weight:650;color:var(--ink)}
+[data-phone-gallery] .pg-cts-field dd{margin:0;min-width:0;font-size:.88rem;color:var(--ink);overflow-wrap:anywhere}
+[data-phone-gallery] .pg-cts-evidence{display:block;margin-bottom:5px}
+[data-phone-gallery] .pg-cts-value{display:block;font-weight:600}
+[data-phone-gallery] .pg-cts-status,[data-phone-gallery] .pg-cts-limit{display:block;color:var(--muted);font-size:.74rem;font-weight:400}
+[data-phone-gallery] .pg-cts-missing{color:var(--muted);font-style:italic}
+[data-phone-gallery] .pg-cts-source{color:var(--teal,#176b62);font-size:.78rem;text-decoration:underline}
+@media(max-width:650px){[data-phone-gallery] .pg-cts-field{grid-template-columns:1fr;gap:3px}[data-phone-gallery] .pg-cts-group{padding:8px 10px}}
+</style>
