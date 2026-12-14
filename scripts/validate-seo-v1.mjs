@@ -117,3 +117,17 @@ for (const route of bilingual) {
 }
 process.stdout.write("PASS native EN/DE routes override conflicting saved language preferences.\n");
 process.stdout.write("PASS 22 sitemap URLs, 8 bilingual documents, 22 noindex pages and 16 redirect rules; repaired links verified.\n");
+
+// C03-B1 candidate: native German homepage must render key editorial content
+// without JavaScript, but stays outside indexing until browser QA.
+const homeEn = page("/");
+const homeDe = page("/de/");
+assert.match(title(homeEn), /Practical Technology Help/);
+assert.match(title(homeDe), /Praktische Technikhilfe/);
+assert.match(homeDe, /Unser Versprechen/);
+assert.match(homeDe, /Praktische Technikhilfe für ältere Menschen/);
+assert.match(homeDe, /Technik entdecken/);
+assert.match(homeDe, /data-home-language="de"/);
+assert.match(robots(homeDe), /noindex/);
+assert.ok(!actual.includes(origin + "/de/"));
+process.stdout.write("PASS C03-B1 German homepage candidate: localized initial content; indexing hold retained.\n");
