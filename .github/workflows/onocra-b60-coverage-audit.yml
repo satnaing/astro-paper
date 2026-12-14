@@ -1,0 +1,187 @@
+name: ONOCRA - B60 Critical Specifications Coverage Audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: onocra-b60-coverage-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - name: Confirm B58 and B59 integration
+        run: |
+          set -euo pipefail
+          grep -q ONOCRA_B58_CTS_GROUPED src/components/Phones/PhonesGalleryV2.astro
+          grep -q ONOCRA_B59_CTS_COMPARISON src/pages/phones/reviews/verdict/index.astro
+          test -s src/lib/ctsComparisonB59.ts
+      - name: Build current main without editing website
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Reconcile actual Gallery and comparison payloads
+        shell: bash
+        env:
+          B60_OUT: ${{ runner.temp }}/b60-audit
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/b60_audit.py" <<'PY_B60'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from collections import Counter, defaultdict
+          from urllib.parse import urlparse
+          import csv, json, os, subprocess
+          
+          ROOT=Path.cwd()
+          OUT=Path(os.environ.get('B60_OUT','b60-audit')); OUT.mkdir(parents=True,exist_ok=True)
+          MARKETS=('US','UK','DE')
+          BRANDS={'Apple':21,'Samsung':75,'Google':12,'Xiaomi':24,'Motorola':4,'Nothing':11}
+          MEASURED={'cpuTest','gpuTest','sustained','cameraTest','videoTest','enduranceTest','fullChargeTest'}
+          VARIANT={'chipset','ram','storage','sim','network'}
+          GL={'performance':['chipset','ram','storage','cpuTest','gpuTest'],'camera':['cameras','zoom','cameraTest','videoTest'],'battery':['battery','charging','enduranceTest','fullChargeTest'],'display':['display','refresh','brightness'],'software':['software','support','security'],'design':['dimensions','connectivity','ipRating','sim','network']}
+          VM={'performance':['chipset','cpuTest','gpuTest','sustained'],'features':['cameras','display','software','connectivity'],'battery':['enduranceTest','fullChargeTest','charging']}
+          
+          def require(ok,msg):
+              if not ok: raise RuntimeError(msg)
+          class Page(HTMLParser):
+              def __init__(self): super().__init__(convert_charrefs=True); self.cards=[]; self.capture=False; self.data=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if 'data-card' in a and 'data-model' in a: self.cards.append(a)
+                  if tag=='script' and a.get('id')=='data' and a.get('type')=='application/json': self.capture=True
+              def handle_data(self,data):
+                  if self.capture:self.data.append(data)
+              def handle_endtag(self,tag):
+                  if tag=='script':self.capture=False
+          
+          def load_page(path):
+              p=Page();p.feed((ROOT/path).read_text(encoding='utf-8'));return p
+          
+          def secure(url):
+              try:
+                  u=urlparse(url or '');return u.scheme=='https' and bool(u.hostname) and not u.username and not u.password
+              except ValueError:return False
+          
+          def text(v):return str(v).strip() if v is not None else ''
+          def write_csv(name,rows,columns):
+              with (OUT/name).open('w',encoding='utf-8-sig',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=columns,extrasaction='ignore');w.writeheader();w.writerows(rows)
+          
+          candidate=json.loads((ROOT/'src/data/phones/ONOCRA_CTS_V2_Candidate.json').read_text())
+          models={m['modelId']:m for m in candidate['models']}
+          fields={f:g['id'] for g in candidate['groups'] for f in g['fields']}
+          require(len(models)==len(candidate['models'])==147,'Candidate roster mismatch')
+          require(Counter(m['brand'] for m in models.values())==BRANDS,'Brand roster mismatch')
+          require(len(fields)==26 and len(candidate['groups'])==14,'CTS field count mismatch')
+          require(sum(map(len,GL.values()))==24 and sum(map(len,VM.values()))+4==15,'Parameter schema mismatch')
+          require(set(fields)==set(sum(GL.values(),[]))|{'sustained','videoCapability'},'CTS vs GL mapping mismatch')
+          page=load_page('dist/phones/gallery/index.html')
+          verdict=load_page('dist/phones/reviews/verdict/index.html')
+          payload=json.loads(''.join(verdict.data));comparison=payload['ctsComparison']
+          require(len(page.cards)==147 and {a['data-model'] for a in page.cards}==set(models),'Gallery roster mismatch')
+          require(set(comparison)==set(models),'B59 roster mismatch')
+          lab=json.loads((ROOT/'src/data/phones/phoneBenchmarkEvidenceB53.json').read_text())
+          lab_models={m['modelId']:m for m in lab['models']}
+          obs_total=sum(len(m['observations']) for m in models.values())
+          queue_total=sum(len(m['queue']) for m in models.values())
+          new_score_approvals=sum(o.get('scoreApproved') is True for m in models.values() for o in m['observations'])
+          new_publication_approvals=sum(o.get('publicationApproved') is True for m in models.values() for o in m['observations'])
+          rows=[]
+          for card in page.cards:
+              mid=card['data-model']; m=models[mid];brand=m['brand'];name=card.get('data-name',m.get('name',mid))
+              require(card.get('data-brand')==brand,'Brand mismatch: '+mid)
+              gallery=json.loads(card['data-cts-reading']);require(set(gallery)==set(comparison[mid])==set(MARKETS),'Market mismatch '+mid)
+              require(card.get('data-spec-data') and card.get('data-buy-data'),'Original payload missing '+mid)
+              for market in MARKETS:
+                  sections=gallery[market]['sections'];groups=[g for s in sections for g in s['groups']]
+                  flat=[f for g in groups for f in g['fields']]
+                  require(len(sections)==6 and len(groups)==14 and len(flat)==26 and {f['key'] for f in flat}==set(fields),'Gallery schema mismatch '+mid+market)
+                  require(set(comparison[mid][market]).issubset(fields),'Unknown B59 fields '+mid+market)
+                  for f in flat:
+                      k=f['key'];primary=f.get('primary') or {}; refs=f.get('references') or []; measurements=f.get('measurements') or []
+                      br=comparison[mid][market].get(k,[])
+                      require(all(e.get('status')=='research' and secure(e.get('source')) for e in refs),'Gallery reference gate '+mid+market+k)
+                      require(all(e.get('status')=='lab' and secure(e.get('source')) for e in measurements),'Gallery measurement gate '+mid+market+k)
+                      require(all(e.get('researchOnly') is True and e.get('ctsCandidate') is True and e.get('scoreApproved') is False and e.get('publicationApproved') is False and secure(e.get('source')) for e in br),'B59 approval gate '+mid+market+k)
+                      if primary: require(primary.get('status') in ('local','source','price'),'Unknown primary status')
+                      if primary and primary.get('status') in ('local','source'):require(secure(primary.get('source')),'Missing primary source '+mid+market+k)
+                      # Candidate evidence count is an inventory, not confirmation that an observation is usable.
+                      all_o=[o for o in m['observations'] if o.get('field')==k]
+                      scoped=[o for o in all_o if o.get('market') in (None,'',market) or market in ((o.get('raw') or {}).get('targetMarkets') or [])]
+                      history=[q for q in m['queue'] if q.get('field')==k and q.get('market') in (None,'',market)]
+                      hist=sorted({text(q.get('status')) for q in history if q.get('status')})
+                      regional_exception=any('regional_market_not_established' in h or 'regional_launch_exception' in h for h in hist)
+                      if measurements:gs='independent_observation'
+                      elif primary:gs={'local':'local_source_description','source':'source_market_description','price':'storage_options_reference'}[primary['status']]
+                      elif refs:gs='research_reference_only'
+                      else:gs='not_displayed'
+                      bs='multiple_references' if len(br)>1 else 'one_reference' if br else 'no_cts_fallback'
+                      if k in MEASURED:
+                          action='matched_test_validation' if measurements else 'review_saved_test_candidate' if scoped else 'independent_test_gap'
+                      elif regional_exception and gs=='not_displayed' and not br:action='regional_exception_review'
+                      elif len(br)>1 or len(refs)>1 or any('conflicting' in h for h in hist):action='resolve_conflicting_references'
+                      elif gs=='not_displayed' and br:action='gallery_connection_check'
+                      elif gs=='not_displayed' and scoped:action='review_saved_candidate_or_gate'
+                      elif gs=='not_displayed' and all_o:action='regional_applicability_check'
+                      elif gs=='not_displayed':action='targeted_manufacturer_gap'
+                      elif gs=='research_reference_only':action='review_existing_reference'
+                      elif gs=='storage_options_reference':action='verify_storage_spec_source'
+                      elif k in VARIANT and gs!='local_source_description':action='regional_variant_check'
+                      else:action='description_present'
+                      rows.append(dict(brand=brand,model_id=mid,model=name,market=market,group=fields[k],field=k,gl_parameter='yes' if any(k in v for v in GL.values()) else 'no',vm_direct_field='yes' if any(k in v for v in VM.values()) else 'no',gallery_status=gs,cts_comparison_status=bs,action=action,local_or_shared_value=text(primary.get('value')),gallery_source=text(primary.get('source')),gallery_reference_count=len(refs)+int(f.get('additional') or 0),gallery_reference_values=' | '.join(text(x.get('value')) for x in refs),gallery_reference_sources=' | '.join(text(x.get('source')) for x in refs),lab_observations=len(measurements),lab_sources=' | '.join(text(x.get('source')) for x in measurements),b59_reference_count=len(br),b59_reference_values=' | '.join(text(x.get('value')) for x in br),b59_sources=' | '.join(text(x.get('source')) for x in br),saved_candidate_count=len(scoped),all_market_candidate_count=len(all_o),historical_queue_status=' | '.join(hist),candidate_sources=' | '.join(sorted({text((x.get('raw') or {}).get('source') or (x.get('raw') or {}).get('Source URL')) for x in scoped}-{''})),score_status='not_assessed_by_this_audit'))
+          require(len(rows)==147*3*26,'Field row count mismatch')
+          cols=list(rows[0]);write_csv('01_full_field_audit.csv',rows,cols)
+          # Deduplicate research tasks by model/field. Markets remain explicit; no global applicability assumed.
+          priority_actions={'gallery_connection_check':1,'review_saved_candidate_or_gate':2,'resolve_conflicting_references':3,'regional_applicability_check':4,'verify_storage_spec_source':5,'targeted_manufacturer_gap':6,'regional_variant_check':7,'review_existing_reference':8,'regional_exception_review':9,'review_saved_test_candidate':10,'independent_test_gap':11,'matched_test_validation':12}
+          queue=defaultdict(list)
+          for r in rows:
+              if r['action']!='description_present':queue[(r['brand'],r['model_id'],r['field'],r['action'])].append(r)
+          tasks=[]
+          for (brand,mid,k,action),rs in queue.items():
+              tasks.append(dict(priority=priority_actions[action],brand=brand,model_id=mid,model=rs[0]['model'],field=k,action=action,markets=' / '.join(r['market'] for r in rs),market_cells=len(rs),historical_status=' | '.join(sorted({r['historical_queue_status'] for r in rs if r['historical_queue_status']})),saved_candidate_count=sum(r['saved_candidate_count'] for r in rs),existing_sources=' | '.join(sorted({s for r in rs for key in ('gallery_source','gallery_reference_sources','b59_sources','candidate_sources','lab_sources') for s in r[key].split(' | ') if s}))))
+          tasks.sort(key=lambda r:(r['priority'],r['brand'],r['model'],r['field']))
+          write_csv('02_prioritised_gap_queue.csv',tasks,['priority','brand','model_id','model','field','action','markets','market_cells','historical_status','saved_candidate_count','existing_sources'])
+          summary=[]
+          for k in fields:
+              subset=[r for r in rows if r['field']==k];c=Counter(r['gallery_status'] for r in subset);a=Counter(r['action'] for r in subset)
+              summary.append(dict(field=k,group=fields[k],total=len(subset),**{x:c[x] for x in ['local_source_description','source_market_description','storage_options_reference','research_reference_only','independent_observation','not_displayed']},b59_with_reference=sum(r['b59_reference_count']>0 for r in subset),**{x:a[x] for x in priority_actions}))
+          write_csv('03_field_summary.csv',summary,list(summary[0]))
+          brand_summary=[]
+          for b in BRANDS:
+              rs=[r for r in rows if r['brand']==b];des=[r for r in rs if r['field'] not in MEASURED];meas=[r for r in rs if r['field'] in MEASURED];c=Counter(r['action'] for r in rs)
+              brand_summary.append(dict(brand=b,models=BRANDS[b],descriptive_cells=len(des),descriptive_displayed=sum(r['gallery_status']!='not_displayed' for r in des),measurement_cells=len(meas),measurement_displayed=sum(r['gallery_status']=='independent_observation' for r in meas),**{x:c[x] for x in priority_actions}))
+          write_csv('04_brand_summary.csv',brand_summary,list(brand_summary[0]))
+          # Distinguish actual lab observations (unique model/metric) from the three regional presentations.
+          lab_count=sum(len(m['measurements']) for m in lab_models.values())
+          report=dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),models=len(models),markets=len(MARKETS),regional_records=len(models)*3,field_cells=len(rows),descriptive_cells=len(models)*3*(26-len(MEASURED)),measurement_cells=len(models)*3*len(MEASURED),saved_observations=obs_total,historical_queue_entries=queue_total,new_candidate_score_approvals=new_score_approvals,new_candidate_publication_approvals=new_publication_approvals,lab_models=len(lab_models),unique_lab_observations=lab_count,gallery_status=dict(Counter(r['gallery_status'] for r in rows)),comparison_projection_status=dict(Counter(r['cts_comparison_status'] for r in rows)),action_counts=dict(Counter(r['action'] for r in rows)),deduplicated_tasks=len(tasks),task_counts=dict(Counter(t['action'] for t in tasks)),brands=brand_summary,limitations=['Gallery counts describe the built B58 payload, not editorial verification. Local-source labels do not prove local SKU equivalence.','B59 coverage counts describe CTS fallback only; legacy GL evidence is separate, so no CTS fallback is not proof of a missing comparison cell.','Raw observations and queue statuses are historical, possibly overlapping or partial. Candidate counts are not proof of sufficient specifications.','Independent observations are not matched pairwise tests. This audit does not score or validate a verdict; pricing is excluded.','Field-level coverage does not certify every underlying component of a composite specification. Targeted manufacturer gaps require review of existing legacy and saved records first.'])
+          (OUT/'00_audit_summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          lines=['# ONOCRA B60 coverage audit','',f"Commit: `{report['commit']}`",'',f"147 models · 441 regional records · {len(rows):,} field cells · {obs_total:,} saved observations",'', '## Action counts (regional field cells, not unique models)','','| Action | Cells | Deduplicated model/field/action tasks |','|---|---:|---:|']
+          for a,n in sorted(report['action_counts'].items(),key=lambda x:priority_actions.get(x[0],0)):
+              lines.append(f"| {a} | {n} | {report['task_counts'].get(a,0)} |")
+          lines+=['','## Interpretation']+['- '+x for x in report['limitations']]
+          (OUT/'README.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+          if os.getenv('GITHUB_STEP_SUMMARY'):
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:f.write('\n'.join(lines)+'\n')
+          print(json.dumps({k:v for k,v in report.items() if k not in ('brands','limitations')},indent=2))
+          print('PASS B60 read-only field inventory; no publication or score changes')
+          PY_B60
+          python "$RUNNER_TEMP/b60_audit.py"
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: B60-critical-specifications-audit
+          path: ${{ runner.temp }}/b60-audit/
+          if-no-files-found: error
+          retention-days: 14
