@@ -1,0 +1,86 @@
+---
+import {
+  getAdSlot,
+  publisherId,
+  type AdPlacement,
+} from "@/data/adPlacements";
+
+interface Props {
+  placement: AdPlacement;
+}
+
+const { placement } = Astro.props;
+const slotId = getAdSlot(placement, Astro.url.pathname);
+const isGerman =
+  /^\/de(?:\/|$)/.test(Astro.url.pathname) || Astro.currentLocale === "de";
+const label = isGerman ? "Werbung" : "Advertisements";
+---
+
+{
+  slotId ? (
+    <section class="onocra-ad-placement" data-onocra-manual-ad={placement}>
+      <template>
+        <p class="onocra-ad-label">{label}</p>
+        <ins
+          class="adsbygoogle"
+          style="display:block"
+          data-ad-client={publisherId}
+          data-ad-slot={slotId}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+      </template>
+    </section>
+  ) : (
+    <slot />
+  )
+}
+
+<script>
+  function mountManualAds() {
+    // Do not request ads on preview hosts or during CMP debug tests.
+    if (
+      window.location.hostname !== "onocra.com" ||
+      new URLSearchParams(window.location.search).has("fc") ||
+      !document.querySelector(
+        'script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="]'
+      )
+    ) {
+      return;
+    }
+
+    const adWindow = window as Window & {
+      adsbygoogle?: Record<string, never>[];
+    };
+
+    document
+      .querySelectorAll<HTMLElement>("[data-onocra-manual-ad]")
+      .forEach(section => {
+        const template = section.querySelector<HTMLTemplateElement>("template");
+        if (!template || section.clientWidth === 0 || !section.getClientRects().length) {
+          return;
+        }
+
+        // Removing the template prevents duplicate requests for the same unit.
+        template.replaceWith(template.content.cloneNode(true));
+        (adWindow.adsbygoogle ||= []).push({});
+      });
+  }
+
+  mountManualAds();
+  document.addEventListener("astro:page-load", mountManualAds);
+</script>
+
+<style>
+  .onocra-ad-placement {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .onocra-ad-label {
+    margin: 0 0 0.5rem;
+    color: var(--on-muted, currentColor);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+</style>
