@@ -1,0 +1,34 @@
+name: SEO generated output validation
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "astro.config.ts"
+      - "src/data/seoRoutes.ts"
+      - "src/data/translatedRoutes.ts"
+      - "src/layouts/Layout.astro"
+      - "scripts/validate-seo-v1.mjs"
+      - ".github/workflows/seo-output.yml"
+
+jobs:
+  seo:
+    name: SEO build and metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run build
+      - run: node scripts/validate-seo-v1.mjs
