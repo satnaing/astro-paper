@@ -1,0 +1,35 @@
+<script is:inline data-astro-rerun>
+  (() => {
+    const button = document.querySelector("[data-phone-review-refresh]");
+    if (!button || button.dataset.refreshBound === "yes") return;
+    button.dataset.refreshBound = "yes";
+    button.addEventListener("click", () => {
+      const url = new URL(window.location.href);
+      const choice = document.querySelector('input[name="journey-choice"]:checked')?.value;
+      // Preserve the choice a visitor already made, even if the original
+      // continuation script failed to update the Next button.
+      if (choice === "explore") {
+        url.searchParams.set("mode", "brands");
+        url.searchParams.set("journey", "explore");
+        url.searchParams.set("intent", "researching");
+        url.searchParams.delete("purchase");
+      } else if (choice === "new" || choice === "upgrade") {
+        url.searchParams.set("mode", "match");
+        url.searchParams.set("journey", "buy");
+        url.searchParams.set("intent", "buying");
+        url.searchParams.set("purchase", choice);
+      }
+      const language = url.searchParams.get("lang");
+      if (language !== "en" && language !== "de") {
+        try {
+          const saved = sessionStorage.getItem("onocra.phones.review.language");
+          if (saved === "en" || saved === "de") url.searchParams.set("lang", saved);
+        } catch { /* the current URL remains valid */ }
+      }
+      // Change the URL without creating an extra browser-history entry.
+      try { history.replaceState(history.state, "", url.pathname + url.search + url.hash); }
+      catch { window.location.replace(url.href); return; }
+      window.location.reload();
+    });
+  })();
+</script>
