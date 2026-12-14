@@ -313,6 +313,59 @@ function brandedConfirmationEmail(locale, confirmUrl, cancelUrl) {
 </table></td></tr></table></body></html>`;
 }
 
+// V13-F3: one welcome-email attempt per successful, deliberate confirmation.
+// No bulk sends, no retries, no historical backfill. Failure never reverses consent.
+function welcomeEmail(locale, cancelUrl) {
+  const de=locale==='de';
+  const c=de?{
+    subject:'Willkommen bei ONOCRA.TECH – Ihr Abonnement ist bestätigt',
+    kicker:'ABONNEMENT · WILLKOMMEN',title:'Herzlich willkommen!',
+    lead:'Nützliche Technik, ohne Ablenkung.',
+    body:'Vielen Dank! Ihre E-Mail-Adresse ist bestätigt. Sie sind jetzt für ONOCRA.TECH-Updates angemeldet.',
+    intro:'Was Sie von uns erwarten können:',
+    items:['Unabhängige Smartphone- und Tablet-Reviews und Vergleiche.','Praktische Hilfe bei Technikfragen, digitaler Sicherheit und Medienerziehung.','Ausgewählte Neuigkeiten und Hinweise auf unsere Ratgeber.'],
+    visit:'ONOCRA.TECH entdecken',home:'ONOCRA.TECH besuchen',privacy:'Datenschutzinformationen',
+    note:'Sie erhalten Updates entsprechend Ihrer Einwilligung. Sie können sich jederzeit abmelden.',cancel:'Abonnement beenden',
+    audience:'Praktische Technikhilfe für jedes Zuhause.'
+  }:{
+    subject:'Welcome to ONOCRA.TECH – your subscription is confirmed',
+    kicker:'SUBSCRIPTION · WELCOME',title:'Welcome to ONOCRA.TECH',
+    lead:'Useful technology, without the noise.',
+    body:'Thank you! Your email address is confirmed. You are now subscribed to ONOCRA.TECH updates.',
+    intro:'What you can expect from us:',
+    items:['Independent smartphone and tablet reviews and comparisons.','Practical technology help, digital security and digital parenting guidance.','Selected news and updates from our guides.'],
+    visit:'Explore ONOCRA.TECH',home:'Visit ONOCRA.TECH',privacy:'Privacy information',
+    note:'You receive updates in accordance with your consent. You can unsubscribe at any time.',cancel:'Unsubscribe',
+    audience:'Practical technology help for every home.'
+  };
+  const home=MAIL_ORIGIN+'/?lang='+(de?'de':'en');
+  const privacy=MAIL_ORIGIN+(de?'/de':'')+'/policies/#privacy';
+  const e=mailEsc;
+  const text=[c.title,c.lead,c.body,c.intro,...c.items.map(x=>'- '+x),c.visit+': '+home,c.note,c.cancel+': '+cancelUrl,c.privacy+': '+privacy,'ONOCRA.TECH',c.audience].join('\n\n');
+  const html=`<!doctype html><html lang="${de?'de':'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${e(c.subject)}</title></head><body style="margin:0;padding:0;background:#f0eee5;color:#203a30;font-family:Arial,Helvetica,sans-serif;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f0eee5"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffdf5" style="max-width:600px;background:#fffdf5;border:1px solid #d5ccb5;border-collapse:separate;">
+<tr><td bgcolor="#173b2e" style="padding:27px 26px 24px;background:#173b2e;border-bottom:3px solid #b89a57;color:#fff8e8;"><p style="margin:0;font-family:Georgia,serif;font-size:34px;line-height:1.1;font-weight:bold;letter-spacing:1px;color:#f5e5b9;">ONOCRA<span style="color:#dcb75e;">.</span><sup style="font-size:14px;letter-spacing:0;vertical-align:super;">TECH</sup></p><p style="margin:10px 0 0;color:#fff8e8;font-size:14px;line-height:1.5;">TechnoNavigation Made Easy</p></td></tr>
+<tr><td style="padding:28px 26px 20px;color:#203a30;"><p style="margin:0 0 11px;font-size:11px;font-weight:bold;letter-spacing:1px;line-height:1.5;color:#805d1d;">${e(c.kicker)}</p><h1 style="margin:0 0 12px;font-family:Georgia,serif;font-size:27px;line-height:1.25;color:#173b2e;">${e(c.title)}</h1><p style="font-size:17px;font-weight:bold;margin:0 0 13px;line-height:1.5;color:#173b2e;">${e(c.lead)}</p><p style="margin:0 0 20px;font-size:16px;line-height:1.6;">${e(c.body)}</p><p style="font-weight:bold;margin:0 0 8px;">${e(c.intro)}</p><ul style="margin:0 0 22px;padding-left:22px;font-size:16px;line-height:1.6;">${c.items.map(x=>`<li style="margin-bottom:8px;">${e(x)}</li>`).join('')}</ul>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#174f3c" style="background:#174f3c;border-radius:7px;"><a href="${e(home)}" style="display:inline-block;padding:14px 20px;color:#ffffff;font-size:16px;font-weight:bold;line-height:1.4;text-decoration:none;">${e(c.visit)}</a></td></tr></table><p style="margin:20px 0 0;border-left:3px solid #b89a57;padding:12px;background:#f1ecdf;font-size:14px;line-height:1.6;">${e(c.note)} <a href="${e(cancelUrl)}" style="color:#174f3c;text-decoration:underline;">${e(c.cancel)}</a></p></td></tr>
+<tr><td align="center" bgcolor="#032818" style="padding:0;background:#032818;border-top:3px solid #cba657;border-bottom:3px solid #cba657;color:#fff8e8;text-align:center;"><img src="${MAIL_ORIGIN}/email/onocra-email-footer-brand.png" width="598" height="110" alt="O. — ONOCRA.TECH" style="display:block;width:100%;max-width:598px;height:auto;border:0;background:#032818;color:#f5e5b9;font-family:Georgia,serif;font-size:26px;line-height:110px;text-align:center;"><p style="margin:0;padding:10px 18px 15px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:16px;letter-spacing:.5px;line-height:1.5;color:#fff8e8;">${e(c.audience)}</p><p style="margin:0;padding:0 18px 22px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.8;color:#fff8e8;"><a href="${e(home)}" style="color:#fff8e8;text-decoration:underline;">${e(c.home)}</a> &nbsp;<span style="color:#cba657;">|</span>&nbsp; <a href="${e(privacy)}" style="color:#fff8e8;text-decoration:underline;">${e(c.privacy)}</a></p></td></tr></table></td></tr></table></body></html>`;
+  return {subject:c.subject,text,html};
+}
+async function sendWelcomeAfterConfirmation(env, candidate, confirmedAt, confirmHash) {
+  if(!candidate || !emailConfigured(env))return;
+  try {
+    // Use the locale selected during signup, not a user-edited confirmation URL.
+    const row=await mailQ(env.REVIEW_DB,`SELECT s.email,s.locale,d.unsubscribe_id FROM review_subscribers s JOIN review_subscription_delivery d ON s.email=d.email WHERE s.email=? AND d.unsubscribe_id=? AND d.confirmed_at=? AND s.status='confirmed' AND d.delivery_state='confirmed' AND s.consent_version='v2-email-double-opt-in' AND ${excluded}`,candidate.email,candidate.unsubscribe_id,confirmedAt).first();
+    if(!row || !localeOk(row.locale))return;
+    const cancelUrl=mailLink('unsubscribe',row.unsubscribe_id+'.'+await signMail(env.REVIEW_EMAIL_TOKEN_SECRET,'unsubscribe:'+row.unsubscribe_id),row.locale);
+    const content=welcomeEmail(row.locale,cancelUrl);
+    const sent=await fetch('https://api.resend.com/emails',{
+      method:'POST',headers:{'Authorization':'Bearer '+env.REVIEW_EMAIL_API_KEY,'Content-Type':'application/json','Idempotency-Key':'onocra-welcome-'+confirmHash},
+      body:JSON.stringify({from:MAIL_FROM,to:[row.email],...content}),signal:AbortSignal.timeout(10000)
+    });
+    if(!sent.ok)console.warn('V13-F3 welcome provider rejected request');
+    await sent.body?.cancel().catch(()=>{});
+  } catch {console.warn('V13-F3 welcome delivery uncertain');}
+}
+
 async function requestEmail({request,env},email,locale) {
   const db=env.REVIEW_DB;
   if(!EMAIL_ENABLED(env)){
@@ -425,11 +478,18 @@ async function subscriptionAction({request,env}) {
   try{
     if(action==="confirm"){
       const h=await hash(token);
+      // Candidate lookup is optional; failure must not prevent confirmation.
+      let welcomeCandidate=null;
+      if(emailConfigured(env))try{
+        welcomeCandidate=await mailQ(db,`SELECT s.email,d.unsubscribe_id FROM review_subscribers s JOIN review_subscription_delivery d ON s.email=d.email WHERE d.confirm_hash=? AND d.confirm_expires>? AND s.status='pending_confirmation' AND s.consent_version='v2-email-double-opt-in' AND ${excluded}`,h,now).first();
+      }catch{console.warn('V13-F3 welcome lookup unavailable');}
       const result=await db.batch([
         mailQ(db,"UPDATE review_subscribers AS s SET status='confirmed' WHERE status='pending_confirmation' AND "+excluded+" AND EXISTS(SELECT 1 FROM review_subscription_delivery d WHERE d.email=s.email AND d.confirm_hash=? AND d.confirm_expires>?)",h,now),
         mailQ(db,"UPDATE review_subscription_delivery SET confirmed_at=?,confirm_hash=NULL,confirm_expires=0,delivery_state='confirmed' WHERE confirm_hash=? AND confirm_expires>? AND EXISTS(SELECT 1 FROM review_subscribers s WHERE s.email=review_subscription_delivery.email AND s.status='confirmed' AND "+excluded+")",now,h,now)
       ]);
       if(result[0].meta?.changes!==1)return invalid();
+      // The atomic state transition is the one-time gate. Replays cannot send.
+      if(result[1].meta?.changes===1)await sendWelcomeAfterConfirmation(env,welcomeCandidate,now,h);
       return mailPage(locale,de?"Abonnement bestätigt":"Subscription confirmed",de?"Danke. Sie haben Ihre E-Mail-Adresse bestätigt.":"Thank you. Your email address has been confirmed.");
     }
     const [id,sig]=token.split(".");
