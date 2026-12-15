@@ -7,7 +7,7 @@ import { RELEASE_POLICY, sourceEligible, releaseState, onRequest } from "../func
 
 const revision=await editorialRevision();
 const records=buildEditorialInventory(true);
-assert.equal(records.length,383);
+assert.equal(records.length,393);
 assert.ok(records.every(row=>!sourceEligible(row)));
 const row={kind:"Diagnostic pack",record:{status:"approved-for-publication",publicationAllowed:true,releaseAccess:"free",releaseAudience:"general-guidance",releaseMarkets:["US","UK","DE"],releaseLanguages:["en","de"]}};
 const quality={accepted:true,review:{event_id:12},head:34};
@@ -100,3 +100,5 @@ for(const kind of ["Priority training pathway","Prospective institution"]){
   assert.ok(records.filter(r=>r.kind===kind).every(r=>!sourceEligible(r)));
   assert.equal(sourceEligible({...row,kind}),false);
 }
+
+assert.equal(sourceEligible({...row,record:{...row.record,purpose:"provider-progression-only"}}),false);
