@@ -33,7 +33,7 @@ const response = (body, status = 200, extra = {}) => new Response(body, { status
 const curricula = { bmsDigitalSkillsAI, bmsITSupport, bmsNetworkingWiFi, bmsCybersecurity };
 const archives = { videoDigitalSkillsAI, videoITSupport, videoNetworkingWiFi, videoCybersecurity, videoPeerCareers, videoHouseholdSupplement };
 
-export function buildEditorialInventory() {
+export function buildEditorialInventory(includeRecords = false) {
   const rows = [];
   const seen = new Set();
   function add(dataset, kind, records) {
@@ -51,6 +51,7 @@ export function buildEditorialInventory() {
         sourceStatus: String(record.status ?? record.reviewStatus ?? "unverified"),
         titleCoverage: bilingual && typeof title.en === "string" && title.en.trim() && typeof title.de === "string" && title.de.trim() ? "EN + DE titles" : "Language review needed",
         gate: "Held",
+        ...(includeRecords ? { record } : {}),
       });
     }
   }
@@ -115,7 +116,7 @@ function dashboard(url) {
   const table = filtered.slice((current - 1) * size, current * size).map((r) =>
     `<tr><td>${esc(r.kind)}<br><small>${esc(r.dataset)}</small></td><td>${esc(r.en)}<br>${esc(r.de)}<br><small>${esc(r.id)}</small><br><a href="${esc("/admin/diagnosticsguides-review?" + new URLSearchParams({ key: r.key }))}">Review &amp; history</a></td><td>${esc(r.sourceStatus)}</td><td>${esc(r.titleCoverage)}</td><td class="hold">Held</td></tr>`).join("");
   return page(`<nav><a href="/admin/reviews">Reviews administration</a><a href="/admin/notifications">Subscriber notifications</a></nav>
-<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03E-02 · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
+<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03E-03 · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
 <section><h2>Inventory overview</h2><div class="grid">${tiles.map(([name,n]) => `<div class="tile"><small>${esc(name)}</small><strong>${n}</strong></div>`).join("")}</div></section>
 <section><h2>Editorial queue</h2><p>Source status is not an approval. Title coverage is not translation certification. All records are held by this console.</p>
 <form action="${ROUTE}" method="get"><label>Content category<select name="kind"><option value="">All categories</option>${kinds.map((k) => `<option value="${esc(k)}"${k === selected ? " selected" : ""}>${esc(k)}</option>`).join("")}</select></label><label>Search<input name="q" maxlength="120" value="${esc(search)}"></label><button>Filter</button><a href="${ROUTE}">Reset</a></form>
