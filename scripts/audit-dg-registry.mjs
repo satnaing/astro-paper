@@ -1,5 +1,6 @@
 // Read-only registry audit. Prints counts and stable topic IDs, never private content.
 import assert from "node:assert/strict";
+import { stdout } from "node:process";
 import { readFileSync, existsSync } from "node:fs";
 import { buildKnowledgeIndex, publicAvailability } from "../src/lib/diagnosticsguides/knowledgeEngine.mjs";
 const read = name => JSON.parse(readFileSync(new URL("../src/data/diagnosticsguides/" + name + ".json", import.meta.url), "utf8"));
@@ -40,4 +41,4 @@ const report = {topicCount:index.size,routeCounts:counts,watchGapsByArea,missing
 assert.doesNotMatch(JSON.stringify(projection),/https?:|BMS-|VID-|HG-|correctOptionId/);
 assert.equal(unresolvedKnowledge.length,0,"Unresolved knowledge references");
 assert.equal(absentFiles.length,0,"Missing resource files");
-process.stdout.write(JSON.stringify(report, null, 2) + "\n");
+stdout.write(JSON.stringify(report,null,2)+"\n");

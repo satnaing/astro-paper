@@ -67,3 +67,20 @@ for(const v of progression){
 
 assert.equal(projection["cybersecurity/cybersecurity-foundations/career-orientation"]["build-skills"],"review-pending");
 assert.ok(index.get("cybersecurity/cybersecurity-foundations/career-orientation").lessonIds.has("BMS-CS-CAREERS"));
+
+// OR04B-03A: partial candidate connections are not publication clearance.
+const watchStates=Object.values(projection).filter(p=>Object.hasOwn(p,"watch-learn"));
+assert.equal(watchStates.length,320);
+assert.equal(watchStates.filter(p=>p["watch-learn"]==="not-connected").length,58);
+const supplement=data[names.indexOf("videoHouseholdSupplement.json")];
+assert.equal(supplement.videos.length,10);
+for(const v of supplement.videos.filter(v=>v.coverageType==="partial-topic-support")){
+  assert.equal(v.publicationAllowed,false);
+  assert.equal(v.review.contentApproved,false);
+  assert.equal(v.review.fullViewingCompleted,false);
+  for(const key of v.householdTopicKeys)assert.ok(index.get(key).videoIds.has(v.id));
+}
+for(const link of supplement.topicLinks){
+  assert.equal(link.coverageType,"partial-topic-support");
+  for(const id of link.videoIds)assert.ok(index.get(link.topicKey).videoIds.has(id));
+}
