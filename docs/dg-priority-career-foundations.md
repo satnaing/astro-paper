@@ -1,0 +1,9 @@
+# DG-OR04B-02 — Priority career foundations
+
+Adds one bilingual, draft 20-minute career orientation lesson BMS-CS-CAREERS, one topic/course, one NIST NICE source lead and one formative check. CS-F04 is mapped to the lesson. All eight priority modules now have lesson references. English and German topic selection in steps 4 and 5 and the PG-SEC preview profile reference the new topic. Six general certification/progression topics now also include PG-ROBOTICS, without changing the self-report scoring or introducing personal data collection. Generic household peer connections remain general rather than falsely mapped to specific careers.
+
+The new lesson uses NIST's role/task/skills distinction (US-developed framework, not worldwide qualification rules): https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/occupations-jobs-and-work-roles. Candidate metadata checked 15 December 2026. Cisco and Google remain prospective external learning options; no affiliation, guaranteed eligibility, recognition, employment, fee or salary claims. All four provider records retain referral and affiliate holds. No real targets, account creation, personal data upload, assessment submission or physical machinery required. Translation, subject-matter review and provider-specific local evidence remain outstanding.
+
+Expected inventory: 463 topics, 1,250 route states, 70 planned courses, 62 draft lessons, 396 editorial records, 91 video candidates, seven career pathways. Static cross-reference checks performed on changed registry files; full Node regression, formatting, build, Cloudflare and browser validation pending. No production database writes or publication changes.
+
+Next OR04B-03: relevance and rights review of video candidates and library resources, prioritising the 75 missing watch-learn topic connections. Coordinate the 36 Digital Parenting gaps with the owning workstream. Avoid misleading generic search or forced mappings.

@@ -8,8 +8,8 @@ assert.equal(makeBmsPreview(curricula, library.courses, "en", false), null);
 assert.equal(makeBmsPreview(curricula, library.courses, "en", "true"), null);
 for (const lang of ["en", "de"]) {
   const preview = makeBmsPreview(curricula, library.courses, lang, true);
-  assert.equal(Object.keys(preview.topics).length, 69);
-  assert.equal(Object.keys(preview.lessons).length, 61);
+  assert.equal(Object.keys(preview.topics).length, 70);
+  assert.equal(Object.keys(preview.lessons).length, 62);
   assert.doesNotMatch(JSON.stringify(preview), /https?:|sourceIds|resourceCandidates|videoIds/);
   for (const lesson of Object.values(preview.lessons)) {
     assert.equal(checkBmsAnswer(lesson.assessment, ""), "unanswered");
@@ -27,3 +27,5 @@ for (const lang of ["en","de"]) {
   const preview=makeBmsPreview(curricula,library.courses,lang,true);
   for(const lesson of curricula.at(-1).lessons)assert.equal(preview.topics[lesson.proposedTopicKey],lesson.id);
 }
+
+for(const lang of ["en","de"])assert.equal(makeBmsPreview(curricula,library.courses,lang,true).topics["cybersecurity/cybersecurity-foundations/career-orientation"],"BMS-CS-CAREERS");

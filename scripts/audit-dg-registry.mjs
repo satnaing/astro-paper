@@ -40,4 +40,4 @@ const report = {topicCount:index.size,routeCounts:counts,watchGapsByArea,missing
 assert.doesNotMatch(JSON.stringify(projection),/https?:|BMS-|VID-|HG-|correctOptionId/);
 assert.equal(unresolvedKnowledge.length,0,"Unresolved knowledge references");
 assert.equal(absentFiles.length,0,"Missing resource files");
-console.log(JSON.stringify(report,null,2));
+process.stdout.write(JSON.stringify(report, null, 2) + "\n");
