@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: onocra/eai-phase1-foundation
+          ref: ${{ github.sha }}
       - uses: pnpm/action-setup@v4
         with:
           version: "11.3.0"
@@ -39,16 +39,21 @@ jobs:
             pnpm run format
           done
           pnpm run format:check
-      - name: Validate lint and build before committing
-        run: |
-          pnpm run lint
-          pnpm run build
-      - name: Review tracked changes and commit mechanical formatting
+      - name: Stage formatting changes only (before generated build output)
         run: |
           set -euo pipefail
           git diff --stat
           git diff --check
           git add -u
+          git diff --cached --check
+      - name: Validate lint and build before committing
+        run: |
+          set -euo pipefail
+          pnpm run lint
+          pnpm run build
+      - name: Commit verified formatting changes
+        run: |
+          set -euo pipefail
           if git diff --cached --quiet; then
             echo "No formatting changes required."
             exit 0
