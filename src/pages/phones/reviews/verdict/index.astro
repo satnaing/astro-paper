@@ -1040,67 +1040,51 @@ const ctsComparison = buildCTSComparisonIndex(devices.filter(d=>d.category==='ph
       percent:pair?pair.diff/pair.b.amount*100:null,found:!!pair,conditional:true};
   };
   const vmSigned=(n:number,formatted?:boolean)=>`${n>0?'+':n<0?'−':''}${formatted?money(state.region,Math.abs(n)):Math.abs(n).toFixed(1)}`;
-  const vmFact=(primary:any,other:any,area:VmArea):string=>{
-    const price=vmPricePair(primary,other);
-    if(area.key==='price')return price.found?`${price.diff>0?'Higher':price.diff<0?'Lower':'Same'} reference price: ${vmSigned(price.diff,true)}`:'Comparable current prices needed';
-    const field=area.key==='performance'?'chipset':area.key==='features'?'cameras':'charging';
-    const r=glComparisonMeaning(other,primary,field);
-    return r.tone==='unknown'?'Comparable evidence pending':r.impact;
+  // ONOCRA_B64_VM_VISUAL — presentation only; B44 and B52 validators unchanged.
+  const b64T=(en:string,de:string)=>b30Text(en,de);
+  const b64Title:Record<string,B63Text>={price:['Price & cost','Preis & Kosten'],performance:['Performance','Leistung'],features:['Useful features','Nützliche Funktionen'],battery:['Battery & charging','Akku & Laden']};
+  const b64TopicFields:Record<string,string[]>={processor:['chipset'],cpu:['cpuTest'],gpu:['gpuTest'],sustained:['sustained'],camera:['cameras','zoom','cameraTest','videoTest'],screen:['display','refresh','brightness'],software:['software','support','security'],design:['dimensions','connectivity','ipRating','sim','network'],endurance:['enduranceTest'],fullCharge:['fullChargeTest'],charging:['charging']};
+  const b64Rows=(primary:any,other:any,topic:VmTopic):B63Pair[]=>GL6.flatMap(cat=>b63Rows(primary,other,cat)).filter(r=>(b64TopicFields[topic.key]||[]).includes(r.key));
+  const b64Money=(n:number)=>b64T(b44VerdictMoney(n,state.region,'en'),b44VerdictMoney(n,state.region,'de'));
+  const b64SignedMoney=(n:number)=> (n>0?'+':n<0?'−':'')+b64Money(Math.abs(n));
+  const b64PriceRecord=(d:any,r:NonNullable<ReturnType<typeof b44Assessment>['reference']>)=>`<div class="b64-price-record"><strong>${safeText(d.name,75)}</strong><b class="b64-amount">${b64Money(r.amount)}</b><small>${esc(b44StorageLabel(r.storageGB))} · ${r.track==='new'?b64T('New','Neu'):b64T('Refurbished','Generalüberholt')}${r.grade?' · '+esc(r.grade):''}</small><small>${esc(r.observedOn)} · ${r.kind==='overseas-converted'?b64T('Converted overseas estimate','Umgerechneter Auslandspreis'):b64T('Dated price reference','Datierter Richtpreis')}</small>${safeExternal(r.sourceUrl)?`<a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${b64T('Price source','Preisquelle')} ↗</a>`:''}</div>`;
+  const b64PricePanel=(primary:any,other:any):string=>{
+    const pair=b44Pair(primary,other),a=pair?.a??b44Assessment(primary).reference,b=pair?.b??b44Assessment(other).reference;
+    const comparable=!!pair&&Number.isFinite(pair.a.amount)&&Number.isFinite(pair.b.amount)&&pair.a.amount>0&&pair.b.amount>0;
+    const pct=comparable&&pair?b63Pct(pair.b.amount,pair.a.amount):null;
+    const max=comparable&&pair?Math.max(pair.a.amount,pair.b.amount):1;
+    const bar=(d:any,v:number,side:string)=>`<div class="b64-price-bar"><span>${safeText(d.name,75)}</span><b>${b64Money(v)}</b><span class="b64-track" aria-hidden="true"><i class="${side}" style="width:${(100*v/max).toFixed(2)}%"></i></span></div>`;
+    return `<section class="b64-prices" data-b64-price-panel data-b64-comparable="${comparable?'yes':'no'}" data-no-translate><h4>${b64T('What would you pay?','Was würden Sie zahlen?')}</h4><div class="b64-price-grid">${a?b64PriceRecord(primary,a):`<div class="b64-price-record"><strong>${safeText(primary.name,75)}</strong><p>${b64T('No current price reference','Kein aktueller Richtpreis')}</p></div>`}${b?b64PriceRecord(other,b):`<div class="b64-price-record"><strong>${safeText(other.name,75)}</strong><p>${b64T('No current price reference','Kein aktueller Richtpreis')}</p></div>`}</div>${comparable&&pair?`<div class="b64-cost-chart" data-b64-price-chart role="group" aria-label="${esc(primary.name+' '+pair.a.amount+' '+pair.a.currency+'; '+other.name+' '+pair.b.amount+' '+pair.b.currency)}">${bar(other,pair.b.amount,'alternative')}${bar(primary,pair.a.amount,'primary')}</div><div class="b64-premium" data-b64-premium><strong>${b64SignedMoney(pair.diff)} · ${esc(b63Signed(pct!))}%</strong><p>${pair.diff>0?b64T('Extra reference cost of the primary phone','Mehrkosten des Hauptgeräts laut Richtpreis'):pair.diff<0?b64T('Lower reference cost of the primary phone','Geringerer Richtpreis des Hauptgeräts'):b64T('Equal reference prices','Gleiche Richtpreise')}</p></div>`:`<p class="b64-note" data-b64-no-pair>${b64T('These phones do not have a matching current price pair (same storage and condition). No price premium can be calculated.','Kein aktuelles vergleichbares Preispaar (gleicher Speicher und Zustand). Kein Preisaufschlag berechenbar.')}</p>`}<small class="b64-note">${pair?.overseas||a?.kind==='overseas-converted'||b?.kind==='overseas-converted'?b64T('Includes an overseas estimate, not a local offer.','Enthält einen Auslandsschätzwert, kein lokales Angebot.'):b64T('Indicative prices; confirm actual checkout cost.','Richtpreise; tatsächlichen Kaufpreis prüfen.')}</small></section>`;
   };
-  const vmEvidenceRow=(primary:any,other:any,area:VmArea,t:VmTopic,index:number):string=>{
-    const price=vmPricePair(primary,other);
-    let p='—',a='—',change='Needs evidence',impact='Unverified',tone='unknown',symbol='?';
-    if(t.kind==='price'){
-      p=price.main!==null?(money(state.region,price.main) ?? '—'):price.found?'Offer matched; amount not exposed':'—';
-      a=price.alt!==null?(money(state.region,price.alt) ?? '—'):price.found?'Offer matched; amount not exposed':'—';
-      change=price.found?'Comparable dated reference pair':'Prices not comparable';
-      impact=price.found?'Conditional B48 reference comparison; not checkout':'Use matching condition, grade, country and storage';
-      tone=price.found?'neutral':'unknown';symbol=price.found?'↔':'?';
-    } else if(t.kind==='premium'){
-      if(price.found){p=vmSigned(price.diff,true);a='Baseline: alternative';
-        change=price.diff>0?'↑ Higher cost':price.diff<0?'↓ Lower cost':'→ Same cost';
-        impact=price.diff>0?'Higher reference price':price.diff<0?'Lower reference price':'Same reference price';
-        tone=price.diff>0?'negative':price.diff<0?'positive':'same';symbol=price.diff>0?'↑':price.diff<0?'↓':'→';}
-    } else if(t.kind==='percent'){
-      if(price.percent!==null){p=`${vmSigned(price.percent)}%`;a='0% reference';
-        change=price.percent>0?'↑ Price premium':price.percent<0?'↓ Price saving':'→ No premium';
-        impact='Premium relative to alternative price';
-        tone=price.percent>0?'negative':price.percent<0?'positive':'same';symbol=price.percent>0?'↑':price.percent<0?'↓':'→';}
-      else{impact='Matching priced offers must expose both amounts';}
-    } else if(t.kind==='resale'){
-      p='Owner upgrade only';a='Not required for a new purchase';
-      impact='For a trade-in decision, subtract a credible resale estimate from the purchase cost';
-    } else if(t.field){
-      const old=glField(other,t.field),now=glField(primary,t.field);
-      p=glShownSpec(primary,t.field);
-      a=glShownSpec(other,t.field);
-      const result=glComparisonMeaning(other,primary,t.field);
-      if(old&&now){
-        const code=gl11Indication(other,primary,t.field,result);
-        change=code.change;impact=code.explanation;symbol=code.arrow;
-        tone=code.signal==='positive'?'positive':code.signal==='negative'?'negative':code.signal==='same'?'same':'neutral';
-      }else if(t.kind==='test')impact='Matched independent measurements are needed';
-    } else if(t.kind==='practical')impact='Sustained performance and everyday benefit need independent tests';
-    const graded=vmCheckedItem(primary,other,area,t.key);
-    return `<tr class="vm16-row vm16-${tone}">
-      <th scope="row"><small>${index+1}.${area.topics.indexOf(t)+1}</small> ${esc(t.title)}</th>
-      <td data-label="Primary">${p}</td><td data-label="Alternative">${a}</td>
-      <td data-label="Change"><span class="vm16-change vm16-${tone}"><b>${esc(symbol)}</b>${esc(change)}</span></td>
-      <td data-label="Value impact"><span class="vm16-impact vm16-${tone}"><i aria-hidden="true">${esc(symbol)}</i>${graded?esc(graded.impact):esc(impact)}</span></td>
-      <td data-label="Score" class="vm16-cell-score">${graded?.notApplicable===true?'N/A':graded?`${graded.earned} / ${graded.weight}`:'—'}</td>
-    </tr>`;
+  const b64RowFact=(r:B63Pair,primary:any,other:any)=>`<div class="b64-fact"><strong>${b63T(r.title)}</strong><div class="b64-delta">${b63T(r.change)}</div>${r.bars?b63Bars(r,primary,other):`<div class="b64-compare-values"><span><small>${safeText(other.name,65)}</small>${safeText(r.a,230)}</span><span><small>${safeText(primary.name,65)}</small>${safeText(r.b,230)}</span></div>`}<p>${b63T(r.benefit)}</p>${r.note?`<small class="b64-note">${b63T(r.note)}</small>`:''}${b63Source(r)}</div>`;
+  const b64PriorityFields:Record<string,string[]>={battery:['battery','charging','enduranceTest','fullChargeTest'],camera:['cameras','zoom','cameraTest','videoTest'],display:['display','refresh','brightness'],storage:['storage'],gaming:['cpuTest','gpuTest','ram','sustained'],longevity:['support','security','software'],ecosystem:['connectivity','software'],price:[]};
+  const b64PriorityCards=(primary:any,other:any)=>{
+    const all=GL6.flatMap(cat=>b63Rows(primary,other,cat));
+    const items=vmPriorityOrder.flatMap(id=>{
+      if(id==='price'){const pair=b44Pair(primary,other);return pair?[`<article class="b64-priority-item"><h5>${b64T('Price & value','Preis & Nutzen')}</h5><strong>${b64SignedMoney(pair.diff)}</strong><p>${b64T('Difference between dated comparable references.','Differenz vergleichbarer datierter Richtpreise.')}</p></article>`]:[];}
+      const matches=all.filter(r=>(b64PriorityFields[id]||[]).includes(r.key)&&r.direction!=='same');
+      const r=matches.find(x=>x.highlight)||matches.find(x=>x.kind==='lab')||matches[0];if(!r)return [];
+      return [`<article class="b64-priority-item"><h5>${esc(vmPriorityInfo[id]?.label||id)}</h5>${b64RowFact(r,primary,other)}</article>`];
+    });
+    return items.length?`<section class="b64-priority-evidence" data-b64-priorities data-no-translate><h4>${b64T('Benefits relevant to your priorities','Vorteile für Ihre Prioritäten')}</h4><div class="b64-priority-grid">${items.join('')}</div></section>`:'';
+  };
+  const b64TopicTitle:Record<string,B63Text>={offers:['Comparable prices','Vergleichbare Preise'],premium:['Price difference','Preisunterschied'],percentage:['Percentage difference','Prozentualer Unterschied'],netCost:['Net upgrade cost','Netto-Wechselkosten'],processor:['Processor','Prozessor'],cpu:['CPU speed','CPU-Geschwindigkeit'],gpu:['Graphics performance','Grafikleistung'],sustained:['Sustained speed','Dauerleistung'],camera:['Camera & video','Kamera & Video'],screen:['Screen','Bildschirm'],software:['Software & security','Software & Sicherheit'],design:['Design & connections','Design & Verbindungen'],endurance:['Measured battery life','Gemessene Akkulaufzeit'],fullCharge:['Full-charge time','Volle Ladezeit'],charging:['Charging options','Lademöglichkeiten']};
+  const b64Topic=(primary:any,other:any,area:VmArea,t:VmTopic,index:number):string=>{
+    let body='';const pair=b44Pair(primary,other),rows=b64Rows(primary,other,t);
+    if(t.kind==='price')body=b64PricePanel(primary,other);
+    else if(t.kind==='premium'&&pair)body=`<strong class="b64-delta">${b64SignedMoney(pair.diff)}</strong><p>${b64T('Primary minus alternative reference price.','Richtpreis des Hauptgeräts minus Alternative.')}</p>`;
+    else if(t.kind==='percent'&&pair&&pair.b.amount>0)body=`<strong class="b64-delta">${esc(b63Signed(b63Pct(pair.b.amount,pair.a.amount)))}%</strong><p>${b64T('Relative to the alternative reference price.','Relativ zum Richtpreis der Alternative.')}</p>`;
+    else if(t.kind==='resale'&&!buying)body=`<p>${b64T('Purchase price minus the actual resale or trade-in amount of your old phone.','Kaufpreis minus tatsächlicher Verkaufs- oder Eintauschbetrag des alten Geräts.')}</p>`;
+    else if(rows.length)body=rows.map(r=>b64RowFact(r,primary,other)).join('');
+    if(!body)return '';
+    const grade=vmCheckedItem(primary,other,area,t.key);
+    return `<article class="b64-topic" data-b64-topic="${esc(t.key)}"><header><h5>${index+1}.${area.topics.indexOf(t)+1} ${b63T(b64TopicTitle[t.key]||[t.title,t.title])}</h5>${grade?`<strong class="b64-score">${grade.notApplicable===true?'N/A':esc(String(grade.earned)+' / '+String(grade.weight))}</strong>`:''}</header>${body}${grade?.impact?`<p>${esc(grade.impact)}</p>`:''}</article>`;
   };
   const vmDetail=(primary:any,other:any,area:VmArea,i:number,pair:number):string=>{
-    const grade=vmCategory(primary,other,area);
-    return `<details id="vm16-detail-${pair}-${area.key}" class="vm16-detail vm16-${esc(area.colour)}" data-vm16-area="${esc(area.key)}">
-      <summary><span class="vm16-num">${i+1}</span><span class="vm16-detail-icon" aria-hidden="true">${esc(area.icon)}</span><strong>${esc(area.title)}</strong><small>${area.weight}% weight</small><span aria-hidden="true">⌄</span></summary>
-      <div class="vm16-scroll"><table class="vm16-table"><thead><tr><th>Area</th><th>Primary · ${safeText(primary.name,45)}</th><th>Alternative · ${safeText(other.name,45)}</th><th>Change</th><th>Value impact</th><th>Score</th></tr></thead>
-        <tbody>${area.topics.map(t=>vmEvidenceRow(primary,other,area,t,i)).join('')}</tbody>
-        <tfoot><tr><th scope="row" colspan="5">${esc(area.title)} · total</th><td>${grade?`${grade.earned} / ${grade.max}`:`— / ${area.weight}`}</td></tr></tfoot>
-      </table></div>
-      <p class="vm16-table-note">The score requires a reviewed rating for every subtopic. Technical facts can be displayed before scoring is approved.</p>
-    </details>`;
+    const grade=vmCategory(primary,other,area),topics=area.topics.map(t=>b64Topic(primary,other,area,t,i)).filter(Boolean);
+    return `<details id="vm16-detail-${pair}-${area.key}" class="vm16-detail vm16-${esc(area.colour)}" data-vm16-area="${esc(area.key)}"><summary><span class="vm16-num">${i+1}</span><span class="vm16-detail-icon" aria-hidden="true">${esc(area.icon)}</span><strong>${b63T(b64Title[area.key])}</strong><small>${area.weight}%</small><span aria-hidden="true">⌄</span></summary><div class="b64-detail-grid" data-no-translate>${topics.join('')||`<p class="b64-note">${b64T('No supported paired information to display for this area.','Keine belegten Vergleichsangaben für diesen Bereich.')}</p>`}</div>${grade?`<p class="b64-score">${b64T('Reviewed area score','Geprüfte Bereichswertung')}: ${grade.earned} / ${grade.max}</p>`:''}</details>`;
   };
+
   // VM BP03: ranked priorities are preserved from Step 3.  The first three are
   // the dominant interpretation lens, while fourth/fifth preferences remain visible.
   // They never replace the four locked VM module weights (40/25/25/10).
@@ -1166,48 +1150,23 @@ const ctsComparison = buildCTSComparisonIndex(devices.filter(d=>d.category==='ph
   const vmCard=(primary:any,other:any,i:number,isReference:boolean):string=>{
     const score=vmTotal(primary,other),price=vmPricePair(primary,other),gl=glIndexScore(primary,other);
     const verdict=vmVerifiedVerdict(primary,other,price,score,gl);
-    const premium=price.found?vmSigned(price.diff,true):'—';
-    const signedPercent=price.percent!==null?`${vmSigned(price.percent)}%`:'';
-    const sameOrLess=price.found&&price.diff<=0;
-    const priceHeading=sameOrLess?'Price difference':'Price premium for primary model';
-    const currentLabel='Primary · dated reference price';
-    const takeaway=verdict?safeText(verdict.takeaway,470):vmPriorityResult(primary,other);
-    const outcome=verdict?safeText(verdict.verdict,160):'Fair-value decision pending';
-    const onePairPrice=price.found ?
-      `The primary model is ${price.diff>0?'more expensive':price.diff<0?'less expensive':'the same price'} by ${premium}${price.percent===null?'':` (${signedPercent})`} on the conditional, same-storage B44 reference basis (not confirmed local checkout).`:
-      `We need current, matching B48 price references for ${safeText(region.label,55)}, including matching storage, before stating a premium.`;
-    return `<article class="vm16-pair vm17-pair" data-b59-primary="${esc(primary.id)}" data-b59-alternative="${esc(other.id)}" aria-label="Value comparison ${i}">
-      <div class="vm16-pair-head"><span>${isReference?'AUTOMATIC PREVIOUS-GENERATION REFERENCE':`SELECTED ALTERNATIVE ${i}`}</span><small>${safeText(region.label,50)} · ${safeText(({US:'USD',UK:'GBP',DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR'} as Record<string,string>)[state.region]||state.region,15)} · B44 conditional references</small></div>
-      <section class="vm17-priority-zone" aria-label="Your ranked buying priorities">
-        <div class="vm17-priority-head"><span class="vm17-priority-emblem" aria-hidden="true">🎯</span><div><h4>Your buying priorities</h4><p>In your chosen order; the first ${Math.min(3,vmPriorityOrder.length)||3} carry the most influence on this value judgement.</p></div></div>
-        ${vmPriorityStrip()}
-      </section>
-      <div class="vm16-top vm17-top"><div class="vm16-snapshot vm17-snapshot"><h4>AT A GLANCE · SIDE-BY-SIDE</h4>
-        <div class="vm17-versus">${vmHeroPhone(primary,'primary')}<span class="vm16-vs">VS</span>${vmHeroPhone(other,'alternative')}</div>
-        <div class="vm16-price-stats vm17-price-stats"><div><small>${esc(currentLabel)}</small><strong>${price.main!==null?(money(state.region,price.main)??'—'):'—'}</strong></div><div><small>Alternative ${i} · dated reference price</small><strong>${price.alt!==null?(money(state.region,price.alt)??'—'):'—'}</strong></div><div class="vm16-premium"><small>${esc(priceHeading)}</small><strong>${premium}${signedPercent?` <span>(${signedPercent})</span>`:''}</strong></div></div>
-      </div><div class="vm16-score-panel vm17-score-panel"><h4>Value Matrix score</h4>${vmGauge(score)}
-        <strong class="vm16-decision">${score===null?'Awaiting validated scoring':'Four-area value result'}</strong>
-        <div class="vm17-bars-heading">Value judgement · four assessed areas</div>
-        ${vmBarList(primary,other)}
-      </div></div>
-      <section class="vm17-verdict" aria-label="ONOCRA Value Matrix judgement">
-        <div class="vm17-verdict-mark" aria-hidden="true">⚖️</div>
-        <div class="vm17-verdict-main"><div class="vm17-overline">ONOCRA VALUE MATRIX VERDICT</div><h4>${outcome}</h4><p>${takeaway}</p></div>
-        <div class="vm17-verdict-context"><strong>${vmLeadPriorities.length?`Your top ${vmLeadPriorities.length} buying ${vmLeadPriorities.length===1?'priority':'priorities'}`:'Your buying priorities'}</strong>
-          ${vmPriorityStrip(true)}<p>${onePairPrice} ${verdict?'The judgement also accounts for the reviewed technical benefits and your ranked needs.':'A numerical buying verdict needs validated prices and technical benefits; see the conditional ONOCRA guidance above.'}</p></div>
-      </section>
-      <div class="vm16-areas-head"><h4>FOUR VALUE MATRIX ASSESSMENT AREAS</h4><small>Same approved module weights · your priorities guide the interpretation</small></div>
+    const pair=b44Pair(primary,other);
+    const all=GL6.flatMap(cat=>b63Rows(primary,other,cat));
+    const covered=VM4.flatMap(area=>area.topics).filter(t=>t.kind==='price'?!!pair:t.kind==='premium'||t.kind==='percent'?!!pair:(b64TopicFields[t.key]||[]).some(k=>all.some(r=>r.key===k))).length;
+    return `<article class="vm16-pair vm17-pair b64-card" data-b59-primary="${esc(primary.id)}" data-b59-alternative="${esc(other.id)}" data-b64-schema="15" aria-label="Value comparison ${i}">
+      <div class="vm16-pair-head"><span>${isReference?b64T('Previous generation','Vorgängergeneration'):b64T('Selected alternative','Gewählte Alternative')} ${i}</span><small>${safeText(region.label,50)}</small></div>
+      <div class="b64-hero"><div class="b64-phones">${gl7Phone(primary,'primary')}<span class="b64-vs">VS</span>${gl7Phone(other,'alternative')}</div>${b64PricePanel(primary,other)}</div>
+      <section class="b64-decision" data-no-translate><h4>${b64T('Is the extra cost worth it?','Lohnen sich die Mehrkosten?')}</h4>${verdict?`<strong>${safeText(verdict.verdict,160)}</strong><p>${safeText(verdict.takeaway,470)}</p>`:`<p>${pair?b64T('Compare the price difference with the benefits you would actually use.','Vergleichen Sie den Preisunterschied mit den Vorteilen, die Sie tatsächlich nutzen.'):b64T('Check matching purchase prices before deciding whether the technical differences are worth paying for.','Prüfen Sie vergleichbare Kaufpreise, bevor Sie über den Mehrwert entscheiden.')}</p>`}${score!==null?vmGauge(score):`<small>${b64T('No overall value score yet: price and technical evidence must pass review.','Noch keine Gesamtwertung: Preis- und Technikbelege müssen geprüft werden.')}</small>`}</section>
+      <section class="vm17-priority-zone" aria-label="Your ranked buying priorities"><h4>${b64T('Your priorities','Ihre Prioritäten')}</h4>${vmPriorityStrip()}</section>
+      ${b64PriorityCards(primary,other)}
+      <div class="vm16-areas-head" data-no-translate><h4>${b64T('Four value assessment areas','Vier Bereiche der Nutzenbewertung')}</h4><small>${b64T('Select an area to explore the evidence. Weights are not scores.','Bereich für Details auswählen. Gewichte sind keine Wertungen.')}</small></div>
       <div class="vm16-area-grid vm17-area-grid">${VM4.map((area,j)=>{
-        const rated=vmCategory(primary,other,area);
-        const pct=rated?Math.min(100,100*rated.earned/rated.max):0;
-        return `<button type="button" class="vm16-area-button vm17-area-button vm16-${area.colour}" data-vm16-go="${i}:${area.key}" aria-expanded="false" aria-controls="vm16-detail-${i}-${area.key}">
-          <span class="vm17-area-top"><span class="vm16-area-icon" aria-hidden="true">${area.icon}</span><em>${area.weight}% weight</em></span>
-          <span class="vm16-area-info"><b>${j+1}. ${esc(area.title)}</b><small>${esc(vmFact(primary,other,area))}</small><small class="vm17-priority-hint">${esc(vmPriorityRelevance(area))}</small></span>
-          <span class="vm17-area-foot"><span class="vm17-mini-gauge ${rated?'':'vm17-mini-empty'}" style="--vm17-pct:${pct}%"><b>${rated?Math.round(100*rated.earned/rated.max):'—'}</b><small>${rated?'/100':'score pending'}</small></span><span class="vm17-view">View details <span aria-hidden="true">↗</span></span></span>
-        </button>`;
+        const rated=vmCategory(primary,other,area),facts=area.topics.flatMap(t=>b64Rows(primary,other,t));
+        const top=facts.find(r=>r.highlight&&r.direction!=='same')||facts.find(r=>r.kind==='lab'&&r.direction!=='same');
+        return `<button type="button" class="vm16-area-button vm17-area-button vm16-${esc(area.colour)}" data-vm16-go="${i}:${area.key}" aria-expanded="false" aria-controls="vm16-detail-${i}-${area.key}"><span class="vm17-area-top"><span class="vm16-area-icon" aria-hidden="true">${area.icon}</span><em>${area.weight}%</em></span><span class="vm16-area-info"><b>${j+1}. ${b63T(b64Title[area.key])}</b>${area.key==='price'&&pair?`<strong class="b64-delta">${b64SignedMoney(pair.diff)}</strong>`:top?`<small>${b63T(top.title)}: ${b63T(top.change)}</small>`:''}${rated?`<small>${rated.earned} / ${rated.max} ${b64T('points','Punkte')}</small>`:''}</span><span class="vm17-view">${b64T('View details','Details ansehen')} ↗</span></button>`;
       }).join('')}</div>
       <div class="vm16-details vm17-details">${VM4.map((area,j)=>vmDetail(primary,other,area,j,i)).join('')}</div>
-      <p class="vm16-footnote">The VM assesses the price premium against actual benefits in your ranked priorities. The final ONOCRA Verdict will also evaluate technical progress, fit and long-term ownership. A poor fit should lead to better-matched models, not a dead end.</p>
+      <p class="b64-note" data-no-translate>${covered}/15 ${b64T('topics have paired facts or a comparable price reference; the other topics are not treated as zero.','Themen mit Vergleichsdaten oder vergleichbarem Richtpreis; übrige Themen werden nicht mit null bewertet.')}</p>
     </article>`;
   };
   const vmReport=(primary:any,others:any[],predecessor:any|null):string=>{
@@ -1215,9 +1174,7 @@ const ctsComparison = buildCTSComparisonIndex(devices.filter(d=>d.category==='ph
     const matches=alternatives.length?alternatives:(predecessor?[predecessor]:[]);
     return `<details class="s5-panel vm16-main" id="s5-vm">
       <summary class="s5-report-title vm16-main-summary"><span class="s5-num">5</span><h2>Value Matrix (VM)</h2><span class="s5-chip">Is the extra cost justified?</span><span class="s5-only-chevron" aria-hidden="true"><span>⌄</span></span></summary>
-      <div class="vm16-main-body"><p class="vm16-intro">Buyer-focused value: four fixed assessment areas and your ranked priorities, balanced against the conditional dated reference cost. The numeric Value Matrix remains separate from the conditional ONOCRA guidance above.</p>
-        ${matches.map((other:any)=>b30ReferenceComparison(primary,other)).join("")}
-        ${`<p class="flow-note" data-no-translate>${b30Text("B48 references above are conditional. The numerical price score and full buying verdict remain pending until matching checkout and technical scoring evidence is approved.","B48-Richtpreise sind bedingt. Die numerische Preiswertung und vollständige Kaufempfehlung bleiben bis zur Freigabe vergleichbarer Kaufpreis- und Technikbelege offen.")}</p>`}
+      <div class="vm16-main-body"><p class="vm16-intro" data-no-translate>${b64T("Compare the cost, useful benefits and your priorities. Indicative prices and test results are separate from reviewed scores.","Vergleichen Sie Kosten, nützliche Vorteile und Ihre Prioritäten. Richtpreise und Testergebnisse sind von geprüften Wertungen getrennt.")}</p>
         ${matches.map((other:any,i:number)=>vmCard(primary,other,i+1,alternatives.length===0)).join("")}
         ${matches.length?'':'<p class="s5-quiet">Please select an alternative model in Step 4 before asking for a value comparison.</p>'}
       </div>
@@ -3121,4 +3078,41 @@ html[data-theme="dark"] #verdict #s5-gl .b63-tile,html.dark #verdict #s5-gl .b63
 html[data-theme="dark"] #verdict #s5-gl .b63-delta,html.dark #verdict #s5-gl .b63-delta,html[data-onocra-appearance="darker"] #verdict #s5-gl .b63-delta{color:#d1dfb6}
 @media(max-width:900px){#verdict #s5-gl .b63-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){#verdict #s5-gl .b63-grid,#verdict #s5-gl .b63-lab-grid{grid-template-columns:1fr}#verdict #s5-gl .gl7-phone-versus{gap:4px}#verdict #s5-gl .gl7-phone .gl7-photo{height:clamp(112px,36vw,170px)!important}#verdict #s5-gl .gl7-phone-info strong{font-size:16px!important}#verdict #s5-gl .b63-tile,#verdict #s5-gl .b63-lab-item{padding:13px}#verdict #s5-gl .gl10-table tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px;padding:10px;min-width:0}#verdict #s5-gl .gl10-table tbody td,#verdict #s5-gl .gl10-table tbody th{display:block!important;width:auto!important;min-width:0;max-width:100%;grid-column:1/-1!important}#verdict #s5-gl .gl10-table thead{display:none!important}#verdict #s5-gl .gl10-table td[data-label]::before{display:block;font-weight:700;font-size:12px;content:attr(data-label)}#verdict #s5-gl .gl10-table tfoot tr{display:flex;justify-content:space-between;gap:8px}#verdict #s5-gl .gl10-table tfoot td{display:block}}
+</style>
+<style is:global>
+/* ONOCRA B64 VM visual presentation only */
+#verdict .b64-card{font-size:1rem;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+#verdict .b64-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+#verdict .b64-phones{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.5rem;align-items:start;padding:1rem;border:1px solid #859a8f66;border-radius:12px}
+#verdict .b64-phones .gl7-phone{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;min-width:0;min-height:0;padding:0}
+#verdict .b64-phones .gl7-photo{height:clamp(120px,15vw,230px)!important;width:100%;max-width:100%;padding:0}
+#verdict .b64-phones .gl7-phone-info{align-items:center!important;text-align:center!important;width:100%}
+#verdict .b64-phones .gl7-phone-info strong{font-size:clamp(16px,1.6vw,24px)!important;color:inherit!important}
+#verdict .b64-vs{align-self:center;font-weight:800;font-size:.9rem}
+#verdict .b64-prices,#verdict .b64-decision,#verdict .b64-priority-evidence,#verdict .b64-topic{padding:1rem;border:1px solid #859a8f66;border-radius:12px;min-width:0}
+#verdict .b64-prices h4,#verdict .b64-decision h4,#verdict .b64-priority-evidence h4{font-size:1.2rem;margin:0 0 .6rem}
+#verdict .b64-price-grid,#verdict .b64-compare-values,#verdict .b64-priority-grid,#verdict .b64-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+#verdict .b64-price-record,#verdict .b64-compare-values span{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+#verdict .b64-amount{font-size:clamp(1.15rem,2vw,1.65rem);font-variant-numeric:tabular-nums}
+#verdict .b64-note,#verdict .b64-price-record small,#verdict .b64-compare-values small{font-size:.85rem;line-height:1.5;opacity:.9}
+#verdict .b64-price-record a{font-size:.85rem;text-decoration:underline}
+#verdict .b64-price-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .5rem;margin-top:.75rem}
+#verdict .b64-track{grid-column:1/-1;height:12px;border-radius:4px;background:#9aa8af33;overflow:hidden}
+#verdict .b64-track i{height:100%;display:block;background:#889ba4;border-radius:4px}
+#verdict .b64-track i.primary{background:#347960}
+#verdict .b64-premium{margin-top:1rem;border-top:1px solid #859a8f66;padding-top:.7rem}
+#verdict .b64-premium strong,#verdict .b64-delta{font-size:1.25rem;font-weight:750;font-variant-numeric:tabular-nums}
+#verdict .b64-card .vm17-priority-zone,#verdict .b64-decision,#verdict .b64-priority-evidence{margin-top:1rem}
+#verdict .b64-card .vm16-area-info small{font-size:.94rem;line-height:1.4;display:block;overflow:visible}
+#verdict .b64-card .vm17-view{font-size:.95rem}
+#verdict .b64-card .b64-topic h5,#verdict .b64-card .b64-priority-item h5{font-size:1.05rem;margin:0}
+#verdict .b64-priority-item{padding:.8rem;border:1px solid #859a8f66;border-radius:8px;min-width:0}
+#verdict .b64-topic header{display:flex;justify-content:space-between;align-items:start;gap:.5rem;margin-bottom:.75rem}
+#verdict .b64-fact{padding:.75rem 0;border-top:1px solid #859a8f55}
+#verdict .b64-fact p,#verdict .b64-topic p{margin:.4rem 0;font-size:.98rem;line-height:1.5}
+#verdict .b64-detail-grid{padding:1rem}
+#verdict .b64-topic[data-b64-topic="offers"]{grid-column:1/-1}
+#verdict .b64-card .b63-bars{min-width:0}
+@media(max-width:900px){#verdict .b64-hero{grid-template-columns:1fr}}
+@media(max-width:600px){#verdict .b64-detail-grid,#verdict .b64-priority-grid{grid-template-columns:1fr;padding:.6rem}#verdict .b64-phones{padding:.6rem}#verdict .b64-card .b64-prices,#verdict .b64-card .b64-topic{padding:.7rem}#verdict .b64-card .vm16-area-grid{grid-template-columns:1fr 1fr}#verdict .b64-card .vm16-area-info small{font-size:.86rem}}
 </style>
