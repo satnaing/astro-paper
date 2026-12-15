@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import PhonesHeader from "@/components/Phones/Header.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
-import "@/styles/phonesReviewTheme.css";
+import "@/styles/tabletPresentation.css";
 import db from "@/data/tablets/cts-v2-preview.json";
 import independent from "@/data/tablets/independent-tests-p16.json";
 import { devices } from "@/data/devices";
@@ -64,9 +64,6 @@ const data = JSON.stringify({
         >Tablets Gallery</a
       ><span>›</span><span data-crumb>Reviews &amp; Comparisons</span>
     </nav>
-    <div class="tj-top">
-      <span>ONOCRA</span>
-    </div>
     <ol class="flow-crumbs" data-progress aria-label="Progress"></ol>
     <div
       class="flow-bar"
@@ -85,6 +82,21 @@ const data = JSON.stringify({
       <div data-body></div>
     </section>
     <div class="flow-nav" data-nav></div>
+    <dialog
+      class="tj-spec-dialog"
+      data-tj-spec-dialog
+      aria-labelledby="tj-spec-title"
+    >
+      <header class="tj-spec-head">
+        <h2 id="tj-spec-title"></h2>
+        <button type="button" data-act="close-spec" aria-label="Close">×</button
+        >
+      </header>
+      <div class="tj-spec-body" data-tj-spec-body></div>
+      <footer class="tj-spec-foot">
+        <button type="button" data-act="close-spec" data-spec-close>Close</button>
+      </footer>
+    </dialog>
     <noscript
       >JavaScript is required to compare tablets. Für den Tabletvergleich ist
       JavaScript erforderlich.</noscript
@@ -330,7 +342,14 @@ const data = JSON.stringify({
       byId = new Map(models.map(m => [m.id, m]));
     const $ = s => root.querySelector(s),
       body = $("[data-body]"),
-      nav = $("[data-nav]");
+      nav = $("[data-nav]"),
+      specDialog = $("[data-tj-spec-dialog]");
+    let specTrigger = null;
+    specDialog.addEventListener("close", () => {
+      $("[data-tj-spec-body]").replaceChildren();
+      if (specTrigger?.isConnected) specTrigger.focus({ preventScroll: true });
+      specTrigger = null;
+    });
     const E = s =>
       String(s ?? "").replace(
         /[&<>"']/g,
@@ -546,9 +565,12 @@ const data = JSON.stringify({
       E(act) +
       '" data-value="' +
       E(value) +
-      '" aria-pressed="' +
-      String(active) +
       '" ' +
+      (["spec", "next", "back", "close-spec"].includes(act)
+        ? act === "spec"
+          ? 'aria-haspopup="dialog" '
+          : ""
+        : 'aria-pressed="' + String(active) + '" ') +
       (disabled ? "disabled" : "") +
       ">" +
       E(label) +
@@ -763,11 +785,7 @@ const data = JSON.stringify({
             ) +
             "</p>"
           : "") +
-        "<details><summary>" +
-        t("Specifications", "Spezifikationen") +
-        "</summary>" +
-        spec(m) +
-        "</details>" +
+        button(t("Specifications", "Spezifikationen"), "spec", m.id) +
         button(
           t("Set as primary", "Hauptmodell wählen"),
           "primary",
@@ -803,7 +821,9 @@ const data = JSON.stringify({
         E(m.name) +
         " · " +
         alternatives.length +
-        '/2</p><div class="tj-controls">' +
+        "/2</p>" +
+        button(t("Specifications", "Spezifikationen"), "spec", m.id) +
+        '<div class="tj-controls">' +
         [
           ["same", "Same brand", "Gleiche Marke"],
           ["other", "Other brands", "Andere Marken"],
@@ -853,11 +873,8 @@ const data = JSON.stringify({
               E(byId.get(id).name) +
               " " +
               button(t("Remove", "Entfernen"), "alternative", id, true) +
-              "<details><summary>" +
-              t("Specifications", "Spezifikationen") +
-              "</summary>" +
-              spec(byId.get(id)) +
-              "</details></div>"
+              button(t("Specifications", "Spezifikationen"), "spec", id) +
+              "</div>"
           )
           .join("") +
         "</div></div>"
@@ -1435,6 +1452,10 @@ const data = JSON.stringify({
         ["Compare", "Vergleichen"],
         ["Verdict", "Fazit"],
       ];
+      $("[data-progress]").setAttribute(
+        "aria-label",
+        t("Progress through the comparison journey", "Fortschritt des Vergleichs")
+      );
       $("[data-progress]").innerHTML = labels
         .map(
           (x, i) =>
@@ -1443,9 +1464,14 @@ const data = JSON.stringify({
             ' class="' +
             (i + 1 < step ? "done" : "") +
             '">' +
-            (i + 1) +
+            "<span>" +
+            String(i + 1).padStart(2, "0") +
             " · " +
             E(t(x[0], x[1])) +
+            "</span>" +
+            (i + 1 < step
+              ? '<span class="tj-complete" aria-hidden="true">✓</span>'
+              : "") +
             "</li>"
         )
         .join("");
@@ -1734,9 +1760,9 @@ const data = JSON.stringify({
       }
       body.innerHTML = h;
       nav.innerHTML =
-        (step > 1 ? button(t("← Back", "← Zurück"), "back") : "") +
+        (step > 1 ? button(t("← Previous", "← Zurück"), "back") : "") +
         (step < 5
-          ? button(t("Continue →", "Weiter →"), "next", "", false, !ok)
+          ? button(t("Next →", "Weiter →"), "next", "", false, !ok)
           : "");
     }
     root.addEventListener("click", e => {
@@ -1745,6 +1771,26 @@ const data = JSON.stringify({
       const act = b.dataset.act,
         v = b.dataset.value;
       if (!act) return;
+      if (act === "close-spec") {
+        specDialog.close();
+        return;
+      }
+      if (act === "spec" && byId.has(v)) {
+        const model = byId.get(v);
+        specTrigger = b;
+        $("#tj-spec-title").textContent =
+          model.name + " · " + t("Specifications", "Spezifikationen");
+        $("[data-tj-spec-body]").innerHTML = spec(model);
+        specDialog
+          .querySelector(".tj-spec-head button")
+          .setAttribute(
+            "aria-label",
+            t("Close specifications", "Spezifikationen schließen")
+          );
+        $("[data-spec-close]").textContent = t("Close", "Schließen");
+        specDialog.showModal();
+        return;
+      }
       if (act === "journey") {
         journey = v;
         profile = "";
