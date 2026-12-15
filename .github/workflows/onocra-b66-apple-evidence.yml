@@ -139,7 +139,7 @@ jobs:
           assert.ok((await battery.innerText()).includes(region==='US'?'39':'37'));assert.ok((await battery.innerText()).includes('33'));
           assert.ok((await brightness.innerText()).replace(/[,\.]/g,'').includes('3000'));
           await recovered.locator('[data-b63-summary]').screenshot({path:path.join(out,tag+'-gl-recovered.png')});
-          
+
           assert.equal(errors.length,0,errors.join('\n'));
           await board.locator('.b65-hero').screenshot({path:path.join(out,tag+'-hero.png')});
           if(region==='US')await board.screenshot({path:path.join(out,tag+'-verdict.png')});
