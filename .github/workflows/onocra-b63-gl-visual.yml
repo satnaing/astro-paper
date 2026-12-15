@@ -103,7 +103,7 @@ jobs:
           # Do not depict an empty score as a 0-point chart.
           replace('<div class="gl13-score-orbit ${valid?\'is-validated\':\'is-pending\'}" style="--gl13-angle:${angle}deg" role="img" aria-label="${valid?`Validated GL index ${score} out of 100`:\'GL Index pending validation; no numeric rating published\'}">\n            <div class="gl13-score-core"><b>${valid?score:\'—\'}</b><small>/100</small></div>\n          </div>', '''${valid?`<div class="gl13-score-orbit is-validated" style="--gl13-angle:${angle}deg" role="img" aria-label="Validated GL index ${score} out of 100"><div class="gl13-score-core"><b>${score}</b><small>/100</small></div></div>`:`<div class="gl13-score-core b63-score-pending"><b>—</b></div>`}''')
           replace('<div class="gl8-scale" role="img" aria-label="GL scale: 0 significant regression, 50 no net change, 100 meaningful improvement"></div>\n          <div class="gl8-ticks"><span>0</span><span>50</span><span>100</span></div>','${valid?`<div class="gl8-scale" role="img" aria-label="GL scale: 0 significant regression, 50 no net change, 100 meaningful improvement"></div><div class="gl8-ticks"><span>0</span><span>50</span><span>100</span></div>`:\'\'}')
-          s += '\n'+CSS+'\n'
+          s = s.rstrip() + '\n\n' + CSS.rstrip() + '\n'
           p.write_text(s,encoding='utf-8')
           print('PASS B63 presentation-only patch')
           PY_B63
