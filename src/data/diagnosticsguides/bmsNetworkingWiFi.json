@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "release": "DG-OR02C-03",
+  "asOf": "2026-12-15",
+  "status": "draft-not-published",
+  "registry": "src/data/diagnosticsguides/library.json",
+  "family": "networking-wifi",
+  "audience": "beginner adult and general learners; supervised age-appropriate offline guidance only for minors",
+  "scope": {
+    "markets": [
+      "US",
+      "UK",
+      "DE"
+    ],
+    "languages": [
+      "en",
+      "de"
+    ],
+    "noAccreditation": true
+  },
+  "policy": {
+    "access": "proposed free foundational learning; no checkout or pricing activated",
+    "method": "Learn, practise, self-check, review. Formative checks are not validated competency examinations.",
+    "privacy": "Use fictional data and paper simulations; no required account or upload, real network addresses, passwords or configuration secrets.",
+    "safety": "No unauthorised networks, disruptive changes, exposed management, production changes or destructive resets. Consider dependent services before interruption.",
+    "video": "Official reference pages are not verified video entries. Curate direct video IDs in DG-OR02D.",
+    "archive": "Retain existing broadband and Wi-Fi documents as candidates; no claim of document-level editorial approval. Emerging Wi-Fi 8 material omitted from beginner candidate links pending separate currency review.",
+    "ethicalAI": "No duplication of EAI specialist courses."
+  },
+  "sources": [
+    {
+      "id": "CISCO-BASICS",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html",
+      "title": "Networking Basics",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "CISCO-ACADEMY",
+      "publisher": "Cisco Networking Academy",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/netacad/index.html",
+      "title": "Networking Academy",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "CISCO-CCST",
+      "publisher": "Cisco",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccst-networking.html",
+      "title": "CCST Networking training",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "OFCOM-WIFI",
+      "publisher": "Ofcom",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/improving-your-wifi-experience",
+      "title": "Improving your Wi-Fi experience",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "OFCOM-SPEED",
+      "publisher": "Ofcom",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/broadband-speeds",
+      "title": "Practical tips for improving broadband speed",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "OFCOM-HELP",
+      "publisher": "Ofcom",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/service-quality/broadband-wifi-help",
+      "title": "Help with broadband and Wi-Fi problems",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "FTC-WIFI",
+      "publisher": "US Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network",
+      "title": "Securing home Wi-Fi",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "FTC-IOT",
+      "publisher": "US Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/securing-your-internet-connected-devices-home",
+      "title": "Securing connected home devices",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "official-page-identified-editorial-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    }
+  ],
+  "lessons": [
+    {
+      "id": "BMS-NW-BASICS",
+      "topicKeys": [
+        "networking-wifi/networking-foundations/network-basics"
+      ],
+      "title": {
+        "en": "Networking basics",
+        "de": "Netzwerkgrundlagen"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "CISCO-BASICS",
+        "CISCO-CCST"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "A local network connects nearby devices. A switch connects devices on a wired local network, an access point provides wireless access, and a router forwards traffic between networks. A home gateway may combine these roles. Internet access is a separate service: devices may communicate locally even when the internet connection fails.",
+        "de": "Ein lokales Netz verbindet Geräte in der Umgebung. Ein Switch verbindet Geräte im kabelgebundenen lokalen Netz, ein Access Point ermöglicht Funkzugang und ein Router leitet Daten zwischen Netzen weiter. Ein Heim-Gateway kann diese Rollen vereinen. Internetzugang ist ein separater Dienst: Geräte können lokal kommunizieren, auch wenn die Internetverbindung ausfällt."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draw a fictional home network with three devices, an access point, a router and the provider connection. Label each role.",
+          "de": "Zeichnen Sie ein fiktives Heimnetz mit drei Geräten, Access Point, Router und Anbieteranschluss. Beschriften Sie jede Rolle."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-BASICS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which device normally forwards traffic between networks?",
+          "de": "Welches Gerät leitet normalerweise Daten zwischen Netzen weiter?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Router",
+              "de": "Router"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Monitor",
+              "de": "Monitor"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Keyboard",
+              "de": "Tastatur"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Routing connects separate networks.",
+          "de": "Routing verbindet getrennte Netze."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-IPDNS",
+      "topicKeys": [
+        "networking-wifi/networking-foundations/ip-dns",
+        "networking-wifi/network-troubleshooting-skills/ip-dns"
+      ],
+      "title": {
+        "en": "IP, DNS and internet basics",
+        "de": "IP, DNS und Internetgrundlagen"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "CISCO-BASICS",
+        "CISCO-CCST"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-public-ip-cgnat-ipv6-port-forwarding-remote-access"
+      ],
+      "learn": {
+        "en": "An IP address identifies a network interface for communication. DNS resolves names to records, including addresses. DHCP commonly supplies local network settings automatically. The default gateway forwards traffic outside the local network. Private addresses are not normally reachable directly from the public internet; IPv6 and provider address-sharing arrangements differ. Do not expose devices or change DNS settings merely as a test.",
+        "de": "Eine IP-Adresse identifiziert eine Netzwerkschnittstelle zur Kommunikation. DNS löst Namen in Einträge einschließlich Adressen auf. DHCP vergibt häufig lokale Netzwerkeinstellungen automatisch. Das Standardgateway leitet Daten außerhalb des lokalen Netzes weiter. Private Adressen sind normalerweise nicht direkt aus dem öffentlichen Internet erreichbar; IPv6 und Adressteilung durch Anbieter unterscheiden sich. Stellen Sie keine Geräte öffentlich bereit und ändern Sie DNS nicht nur zum Test."
+      },
+      "practice": {
+        "instructions": {
+          "en": "In a paper simulation, label a device address, default gateway and DNS resolver. Explain how opening a named website differs from contacting an address.",
+          "de": "Beschriften Sie in einer Papiersimulation Geräteadresse, Standardgateway und DNS-Resolver. Erklären Sie den Unterschied zwischen Aufruf eines Webnamens und einer Adresse."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-IPDNS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is a common function of DNS?",
+          "de": "Was ist eine häufige Funktion von DNS?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Supply electrical power",
+              "de": "Stromversorgung bereitstellen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Increase the contracted broadband speed",
+              "de": "Vertragliche Breitbandgeschwindigkeit erhöhen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Resolve names to network records such as addresses",
+              "de": "Namen in Netzwerkeinträge wie Adressen auflösen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "DNS and broadband capacity perform different functions.",
+          "de": "DNS und Breitbandkapazität erfüllen verschiedene Aufgaben."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-HOME",
+      "topicKeys": [
+        "networking-wifi/networking-foundations/home-networking"
+      ],
+      "title": {
+        "en": "Home networking",
+        "de": "Heimnetzwerke"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "CISCO-BASICS",
+        "OFCOM-WIFI"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "Separate the provider connection from the home network. Fibre, cable, DSL and fixed wireless may require different termination equipment. Ethernet and Wi-Fi distribute the connection indoors. Identify what is managed by the provider before changing anything. Account for coverage, device compatibility and emergency communications that may depend on the router.",
+        "de": "Trennen Sie den Anbieteranschluss vom Heimnetz. Glasfaser, Kabel, DSL und Festnetzfunk können unterschiedliche Abschlussgeräte erfordern. Ethernet und WLAN verteilen die Verbindung im Haus. Ermitteln Sie vor Änderungen, welche Technik vom Anbieter verwaltet wird. Berücksichtigen Sie Abdeckung, Gerätekompatibilität und vom Router abhängige Notfallkommunikation."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draw two fictional homes, one with a fibre ONT and one with a cable modem. Mark the provider and local network boundaries.",
+          "de": "Zeichnen Sie zwei fiktive Haushalte, einen mit Glasfaser-ONT und einen mit Kabelmodem. Markieren Sie Anbieter- und Heimnetzgrenzen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-HOME",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Does replacing a Wi-Fi access point necessarily increase the provider's line speed?",
+          "de": "Erhöht der Austausch eines WLAN-Access-Points zwangsläufig die Anschlussgeschwindigkeit?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only if its colour changes",
+              "de": "Nur bei anderer Farbe"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "No; local performance and provider capacity differ",
+              "de": "Nein; lokale Leistung und Anbieterkapazität unterscheiden sich"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes, always",
+              "de": "Ja, immer"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A faster local link does not change contracted or delivered access capacity by itself.",
+          "de": "Eine schnellere lokale Verbindung ändert allein nicht die vertragliche oder gelieferte Anschlusskapazität."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-PRACTICE",
+      "topicKeys": [
+        "networking-wifi/networking-foundations/network-practice"
+      ],
+      "title": {
+        "en": "Networking practice",
+        "de": "Netzwerkpraxis"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "CISCO-ACADEMY",
+        "CISCO-CCST"
+      ],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Build confidence by modelling a network before configuring one. Record assumptions, expected connections and verification steps. Use paper exercises or an isolated authorised lab. Compare predicted and actual outcomes, and keep a change log. Do not scan, access or modify networks you do not own or have permission to use.",
+        "de": "Bauen Sie Sicherheit auf, indem Sie ein Netz vor der Konfiguration modellieren. Dokumentieren Sie Annahmen, erwartete Verbindungen und Prüfschritte. Nutzen Sie Papierübungen oder ein isoliertes freigegebenes Labor. Vergleichen Sie erwartete und tatsächliche Ergebnisse und führen Sie ein Änderungsprotokoll. Scannen, nutzen oder ändern Sie keine fremden Netze ohne Erlaubnis."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a fictional network diagram and a test table with expected results for three connections. Explain one safe rollback plan.",
+          "de": "Erstellen Sie ein fiktives Netzdiagramm und eine Prüftabelle mit erwarteten Ergebnissen für drei Verbindungen. Erläutern Sie einen sicheren Rücknahmeplan."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-PRACTICE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Where should a beginner test an unfamiliar network configuration?",
+          "de": "Wo sollte eine unerfahrene Person eine unbekannte Netzwerkkonfiguration testen?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "In an isolated authorised lab or simulation",
+              "de": "In einem isolierten freigegebenen Labor oder einer Simulation"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "On a stranger's network",
+              "de": "In einem fremden Netz"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "On a critical business system without approval",
+              "de": "Ohne Freigabe in einem kritischen Betriebssystem"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Permission and isolation protect other users and services.",
+          "de": "Befugnis und Isolation schützen andere Nutzende und Dienste."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-WIFI",
+      "topicKeys": [
+        "networking-wifi/wifi-setup-skills/wifi-basics"
+      ],
+      "title": {
+        "en": "Wi-Fi and router basics",
+        "de": "WLAN- und Routergrundlagen"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "OFCOM-WIFI",
+        "CISCO-BASICS"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "Wi-Fi uses radio links between clients and access points. Frequency bands, channel use, building materials and client capabilities affect the link. Newer generations can improve capacity or efficiency when supported by compatible equipment; they do not guarantee higher internet speeds. Use a protected network and distinguish the Wi-Fi password from the router administrator credentials.",
+        "de": "WLAN nutzt Funkverbindungen zwischen Endgeräten und Access Points. Frequenzbänder, Kanalnutzung, Baumaterial und Gerätefähigkeiten beeinflussen die Verbindung. Neuere Generationen können mit kompatibler Technik Kapazität oder Effizienz verbessern; sie garantieren keine höhere Internetgeschwindigkeit. Nutzen Sie ein geschütztes Netz und unterscheiden Sie WLAN-Passwort und Router-Administratorzugang."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Compare two fictional rooms and devices with different Wi-Fi capabilities. List factors that could explain different performance without changing settings.",
+          "de": "Vergleichen Sie zwei fiktive Räume und Geräte mit unterschiedlichen WLAN-Fähigkeiten. Nennen Sie mögliche Ursachen verschiedener Leistung ohne Einstellungsänderungen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-WIFI",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which factor can affect a wireless connection?",
+          "de": "Welcher Faktor kann eine Funkverbindung beeinflussen?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Only the broadband plan name",
+              "de": "Nur der Name des Breitbandtarifs"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only the router's packaging",
+              "de": "Nur die Routerverpackung"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Walls and client compatibility",
+              "de": "Wände und Gerätekompatibilität"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Wireless performance depends on the local environment and equipment.",
+          "de": "WLAN-Leistung hängt von Umgebung und Technik ab."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-CONFIG",
+      "topicKeys": [
+        "networking-wifi/wifi-setup-skills/router-configuration"
+      ],
+      "title": {
+        "en": "Router configuration",
+        "de": "Routerkonfiguration"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "OFCOM-HELP",
+        "FTC-WIFI"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "A router's settings may include network names, wireless encryption, DHCP, firmware and guest access. Locate the manufacturer's instructions for the exact model and identify provider-managed settings. Record a safe recovery route before any authorised change. Do not reset a router, disable its firewall, alter provider authentication or expose administration to the internet as a routine exercise.",
+        "de": "Routereinstellungen können Netznamen, Funkverschlüsselung, DHCP, Firmware und Gastzugang umfassen. Suchen Sie die Herstelleranleitung für das genaue Modell und ermitteln Sie vom Anbieter verwaltete Einstellungen. Dokumentieren Sie vor freigegebenen Änderungen einen sicheren Wiederherstellungsweg. Setzen Sie Router nicht zurück, deaktivieren Sie keine Firewall, ändern Sie keine Anbieterauthentifizierung und öffnen Sie keine Verwaltung zum Internet als Routineübung."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Using a fictional router settings diagram, label the wireless name, security mode, update section and administrator access. Write a pre-change checklist.",
+          "de": "Beschriften Sie in einem fiktiven Routermenü WLAN-Name, Sicherheitsmodus, Aktualisierungen und Administratorzugang. Schreiben Sie eine Prüfliste vor Änderungen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-CONFIG",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should you establish before an authorised router setting change?",
+          "de": "Was muss vor einer freigegebenen Routeränderung geklärt sein?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Nothing if the setting looks familiar",
+              "de": "Nichts, wenn die Einstellung bekannt aussieht"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Model instructions, permission and a recovery plan",
+              "de": "Modellanleitung, Befugnis und Wiederherstellungsplan"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "A reason to disable every security control",
+              "de": "Einen Grund zur Deaktivierung aller Sicherheitsfunktionen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A planned change reduces avoidable disruption.",
+          "de": "Eine geplante Änderung verringert vermeidbare Störungen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-COVERAGE",
+      "topicKeys": [
+        "networking-wifi/wifi-setup-skills/wifi-coverage"
+      ],
+      "title": {
+        "en": "Coverage and placement",
+        "de": "Abdeckung und Platzierung"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "OFCOM-WIFI",
+        "OFCOM-SPEED"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "Start with a central, open and suitable router location, taking account of walls, floors and interference. Mesh systems and access points can extend coverage; their connection back to the router also matters. A wired backhaul can avoid some wireless capacity constraints. Test in rooms where service is needed before buying extra equipment.",
+        "de": "Beginnen Sie mit einem zentralen, offenen und geeigneten Routerstandort unter Berücksichtigung von Wänden, Etagen und Störungen. Mesh-Systeme und Access Points können die Abdeckung erweitern; auch ihre Rückverbindung zum Router ist wichtig. Kabelgebundene Rückverbindungen können manche Funkkapazitätsgrenzen vermeiden. Testen Sie benötigte Räume vor dem Kauf zusätzlicher Geräte."
+      },
+      "practice": {
+        "instructions": {
+          "en": "On a fictional floor plan, mark two possible router positions and three measurement locations. Explain how you would compare results consistently.",
+          "de": "Markieren Sie auf einem fiktiven Grundriss zwei Routerstandorte und drei Messorte. Erklären Sie einen vergleichbaren Messablauf."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-COVERAGE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Why compare coverage in several rooms?",
+          "de": "Warum sollte die Abdeckung in mehreren Räumen verglichen werden?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Signal conditions vary by location",
+              "de": "Signalbedingungen unterscheiden sich nach Standort"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "One reading always represents the whole house",
+              "de": "Ein Messwert steht immer für das ganze Haus"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Coverage is unrelated to placement",
+              "de": "Abdeckung hängt nicht von Platzierung ab"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Obstacles and distance affect radio conditions.",
+          "de": "Hindernisse und Entfernung beeinflussen Funkbedingungen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-SECURITY",
+      "topicKeys": [
+        "networking-wifi/wifi-setup-skills/network-security",
+        "networking-wifi/network-security-skills/network-security"
+      ],
+      "title": {
+        "en": "Network security",
+        "de": "Netzwerksicherheit"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-WIFI",
+        "FTC-IOT"
+      ],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Protect home networking with supported encryption, unique credentials, current firmware and a firewall. Prefer WPA3 where compatible, or WPA2-AES when necessary; avoid obsolete security modes. Keep router administration restricted and review which devices need access. Security settings are not a substitute for updating connected devices and protecting their accounts.",
+        "de": "Schützen Sie Heimnetze mit unterstützter Verschlüsselung, eindeutigen Zugangsdaten, aktueller Firmware und Firewall. Bevorzugen Sie bei Kompatibilität WPA3, sonst bei Bedarf WPA2-AES; vermeiden Sie veraltete Sicherheitsmodi. Beschränken Sie Routerverwaltung und prüfen Sie benötigte Gerätezugriffe. Netzwerksicherheit ersetzt keine Geräteupdates und keinen Kontoschutz."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Review a fictional router settings card and identify three protective measures plus one change that requires approval. Do not modify a real router.",
+          "de": "Prüfen Sie eine fiktive Router-Einstellungskarte und nennen Sie drei Schutzmaßnahmen sowie eine freigabepflichtige Änderung. Ändern Sie keinen realen Router."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-SECURITY",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which wireless security approach is appropriate for compatible modern devices?",
+          "de": "Welcher WLAN-Sicherheitsansatz ist für kompatible moderne Geräte geeignet?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "An open network as the default",
+              "de": "Ein standardmäßig offenes Netz"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Obsolete WEP encryption",
+              "de": "Veraltete WEP-Verschlüsselung"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "WPA3 or supported WPA2-AES where needed",
+              "de": "WPA3 oder bei Bedarf unterstütztes WPA2-AES"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Use current supported security modes rather than obsolete or open access.",
+          "de": "Nutzen Sie aktuelle unterstützte Sicherheitsmodi statt veralteter oder offener Zugänge."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-CONNECTION",
+      "topicKeys": [
+        "networking-wifi/network-troubleshooting-skills/connection-diagnostics"
+      ],
+      "title": {
+        "en": "Connection diagnostics",
+        "de": "Verbindungsdiagnose"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "OFCOM-HELP",
+        "OFCOM-SPEED"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "First distinguish one-device, one-room and whole-home failures. Check whether the device is connected to the intended network, whether the router and provider equipment indicate service, and whether another device has the same symptom. Consult provider outage information. A normal restart may help if authorised and safe; consider dependencies such as home phone or care equipment before interrupting service.",
+        "de": "Unterscheiden Sie zuerst Fehler eines Geräts, eines Raums und des ganzen Haushalts. Prüfen Sie das richtige Netz, den Status von Router und Anbietergerät sowie das Verhalten eines zweiten Geräts. Prüfen Sie Anbieter-Störungsinformationen. Ein normaler Neustart kann bei Freigabe und Sicherheit helfen; berücksichtigen Sie vorher abhängige Dienste wie Festnetztelefon oder Pflegegeräte."
+      },
+      "practice": {
+        "instructions": {
+          "en": "For three fictional reports—one phone offline, upstairs weak signal, every device offline—create separate low-risk check sequences and escalation conditions.",
+          "de": "Erstellen Sie für drei fiktive Meldungen—ein Handy offline, schwaches Signal oben, alle Geräte offline—getrennte risikoarme Prüfreihenfolgen und Eskalationsbedingungen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-CONNECTION",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "If every device loses internet access, what should you check early?",
+          "de": "Was prüfen Sie frühzeitig, wenn alle Geräte den Internetzugang verlieren?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Replace every device immediately",
+              "de": "Alle Geräte sofort ersetzen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Shared router/provider connection and outage information",
+              "de": "Gemeinsamen Router-/Anbieteranschluss und Störungsinformationen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Only one phone's camera settings",
+              "de": "Nur Kameraeinstellungen eines Handys"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A shared failure suggests investigating shared infrastructure.",
+          "de": "Ein gemeinsamer Fehler spricht für die Prüfung gemeinsamer Infrastruktur."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-SPEED",
+      "topicKeys": [
+        "networking-wifi/network-troubleshooting-skills/speed-diagnostics"
+      ],
+      "title": {
+        "en": "Speed and latency diagnostics",
+        "de": "Geschwindigkeits- und Latenzdiagnose"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "OFCOM-SPEED",
+        "OFCOM-WIFI"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "Throughput measures delivered data per time; latency measures delay; jitter describes delay variation. Upload and download are separate. Compare tests under similar conditions and note concurrent usage, time and connection type. If practical, a wired comparison helps isolate a Wi-Fi bottleneck. One speed test alone cannot establish the exact cause of a fault.",
+        "de": "Durchsatz misst übertragene Daten pro Zeit; Latenz misst Verzögerung, Jitter deren Schwankung. Upload und Download sind getrennt. Vergleichen Sie Messungen unter ähnlichen Bedingungen und notieren Sie parallele Nutzung, Uhrzeit und Verbindungsart. Wenn praktikabel, hilft ein Kabelvergleich bei der Eingrenzung von WLAN-Engpässen. Ein einzelner Test beweist keine genaue Fehlerursache."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Use fictional morning and evening wired/Wi-Fi test values to distinguish a possible wireless limitation from a shared line slowdown. State what further evidence is needed.",
+          "de": "Nutzen Sie fiktive morgendliche und abendliche Kabel-/WLAN-Messwerte zur Unterscheidung eines möglichen Funkengpasses von einer gemeinsamen Anschlussverlangsamung. Nennen Sie zusätzlich benötigte Hinweise."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-SPEED",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What does latency measure?",
+          "de": "Was misst Latenz?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Delay",
+              "de": "Verzögerung"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Storage capacity",
+              "de": "Speicherkapazität"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Number of connected cables",
+              "de": "Anzahl angeschlossener Kabel"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Delay and throughput are different performance measures.",
+          "de": "Verzögerung und Durchsatz sind unterschiedliche Leistungsmaße."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-DROPOUTS",
+      "topicKeys": [
+        "networking-wifi/network-troubleshooting-skills/wifi-diagnostics"
+      ],
+      "title": {
+        "en": "Wi-Fi coverage and dropouts",
+        "de": "WLAN-Abdeckung und Verbindungsabbrüche"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "OFCOM-WIFI",
+        "OFCOM-HELP"
+      ],
+      "resourceCandidates": [
+        "onocra-guide-broadband-speed-upload-latency-jitter-peak-time-consistency",
+        "onocra-guide-router-vs-mesh-vs-access-points-vs-extender",
+        "onocra-guide-wifi-6-vs-wifi-6e",
+        "onocra-guide-wifi-6e-vs-wifi-7",
+        "onocra-guide-wifi-generations-explained-wifi-4-5-6-6e-7",
+        "onocra-guide-which-home-internet-type-fits-my-home"
+      ],
+      "learn": {
+        "en": "Note where and when dropouts occur and which devices are affected. Compare performance close to the access point and at the problem location, keeping test conditions similar. Check recent layout or equipment changes. In a mesh network, investigate node placement and backhaul before assuming the broadband provider is responsible. Preserve safety and avoid unnecessary resets.",
+        "de": "Notieren Sie Ort, Zeit und betroffene Geräte bei Abbrüchen. Vergleichen Sie nahe am Access Point und am Problemort unter ähnlichen Bedingungen. Prüfen Sie letzte Raum- oder Technikänderungen. Untersuchen Sie im Mesh Knotenstandorte und Rückverbindungen, bevor Sie den Anbieter verantwortlich machen. Beachten Sie Sicherheit und vermeiden Sie unnötige Rücksetzungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a fictional dropout diary with room, time, device and symptom. Identify a test that would distinguish poor coverage from a wider outage.",
+          "de": "Erstellen Sie ein fiktives Abbruchtagebuch mit Raum, Uhrzeit, Gerät und Symptom. Nennen Sie einen Test zur Unterscheidung schwacher Abdeckung von einer größeren Störung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-DROPOUTS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "A device works near the router but disconnects in a distant room. What is a sensible first hypothesis?",
+          "de": "Ein Gerät funktioniert nahe am Router, verliert aber im entfernten Raum die Verbindung. Was ist eine sinnvolle erste Hypothese?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "A confirmed provider outage",
+              "de": "Eine bestätigte Anbieterstörung"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "A definitely broken device",
+              "de": "Ein sicher defektes Gerät"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Local coverage or interference, to be tested",
+              "de": "Lokale Abdeckung oder Störung, die geprüft werden muss"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Location-dependent behaviour suggests checking local radio conditions first.",
+          "de": "Ortsabhängiges Verhalten spricht zunächst für die Prüfung lokaler Funkbedingungen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-HARDEN",
+      "topicKeys": [
+        "networking-wifi/network-security-skills/router-hardening"
+      ],
+      "title": {
+        "en": "Router security settings",
+        "de": "Router-Sicherheitseinstellungen"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-WIFI",
+        "FTC-IOT"
+      ],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Review administrator access, supported firmware, wireless encryption and unnecessary remote-management features against manufacturer instructions. Use unique administrator credentials and avoid exposing management interfaces. Keep the firewall enabled. Changes require permission and a recovery plan, especially on provider-managed equipment; do not share actual configuration secrets in training.",
+        "de": "Prüfen Sie Administratorzugang, unterstützte Firmware, Funkverschlüsselung und unnötige Fernverwaltung anhand der Herstelleranleitung. Nutzen Sie eindeutige Administratorzugangsdaten und vermeiden Sie öffentlich erreichbare Verwaltungsoberflächen. Lassen Sie die Firewall aktiv. Änderungen erfordern Befugnis und Wiederherstellungsplan, besonders bei Anbietergeräten; teilen Sie keine echten Konfigurationsgeheimnisse in Übungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Review a fictional router checklist covering updates, encryption, administrator access and remote management. Mark items requiring manufacturer or provider confirmation.",
+          "de": "Prüfen Sie eine fiktive Routerliste zu Updates, Verschlüsselung, Administratorzugang und Fernverwaltung. Markieren Sie Punkte mit Hersteller- oder Anbieterklärungsbedarf."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-HARDEN",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is the usual safer default for internet-facing router administration?",
+          "de": "Was ist gewöhnlich die sicherere Voreinstellung für Routerverwaltung aus dem Internet?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Disable the firewall",
+              "de": "Firewall deaktivieren"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Keep it unavailable unless an authorised, justified and secured requirement exists",
+              "de": "Nicht verfügbar halten, außer bei befugtem, begründetem und abgesichertem Bedarf"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Expose it to everyone",
+              "de": "Für alle öffnen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Restricting unnecessary management access reduces exposure.",
+          "de": "Beschränkung unnötiger Verwaltungszugriffe verringert Angriffsflächen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-GUEST",
+      "topicKeys": [
+        "networking-wifi/network-security-skills/guest-network"
+      ],
+      "title": {
+        "en": "Guest network setup",
+        "de": "Gastnetz einrichten"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-WIFI",
+        "FTC-IOT"
+      ],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "A guest network can offer internet access separately from the main home network if the router supports isolation. Isolation behaviour varies by model and configuration. Use supported security, separate credentials and appropriate access limits. Verify whether guests can reach private devices using an authorised test, not just the presence of a separate network name.",
+        "de": "Ein Gastnetz kann bei unterstützter Isolation Internetzugang getrennt vom Hauptnetz bieten. Isolation unterscheidet sich nach Modell und Konfiguration. Nutzen Sie unterstützte Sicherheit, separate Zugangsdaten und geeignete Grenzen. Prüfen Sie mit einem freigegebenen Test, ob Gäste private Geräte erreichen können; ein separater Netzname allein genügt nicht."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draw a fictional main and guest network. Mark intended permitted connections and one verification needed before declaring isolation effective.",
+          "de": "Zeichnen Sie ein fiktives Haupt- und Gastnetz. Markieren Sie erlaubte Verbindungen und eine notwendige Prüfung vor Bestätigung der Isolation."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-GUEST",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Does a different Wi-Fi name alone prove guest isolation?",
+          "de": "Beweist ein anderer WLAN-Name allein die Gastisolation?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "No; check the actual isolation settings and behaviour",
+              "de": "Nein; tatsächliche Isolationseinstellungen und Verhalten prüfen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes, always",
+              "de": "Ja, immer"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only if the name is long",
+              "de": "Nur bei langem Namen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A separate name is not proof of separate access rights.",
+          "de": "Ein separater Name beweist keine getrennten Zugriffsrechte."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-NW-PUBLIC",
+      "topicKeys": [
+        "networking-wifi/network-security-skills/public-wifi"
+      ],
+      "title": {
+        "en": "Public Wi-Fi safety",
+        "de": "Sicherheit in öffentlichem WLAN"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-WIFI",
+        "FTC-IOT"
+      ],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Confirm a public network's identity with its operator and avoid automatic joining of unfamiliar networks. Prefer trusted connections or mobile data for sensitive work when possible. Use encrypted websites and apps, current software and account protection; HTTPS protects transport but does not make a site trustworthy. Do not accept unexpected certificate warnings or install unknown network profiles.",
+        "de": "Bestätigen Sie die Identität öffentlicher Netze beim Betreiber und vermeiden Sie automatischen Beitritt zu unbekannten Netzen. Bevorzugen Sie nach Möglichkeit vertrauenswürdige Verbindungen oder Mobilfunk für sensible Aufgaben. Nutzen Sie verschlüsselte Websites und Apps, aktuelle Software und Kontoschutz; HTTPS schützt den Transport, macht eine Website aber nicht vertrauenswürdig. Akzeptieren Sie keine unerwarteten Zertifikatswarnungen und installieren Sie keine unbekannten Netzwerkprofile."
+      },
+      "practice": {
+        "instructions": {
+          "en": "In a fictional café scenario, choose between two similarly named networks and mobile data. Explain how to verify the official network and which activities to defer.",
+          "de": "Wählen Sie in einem fiktiven Café zwischen zwei ähnlich benannten Netzen und Mobilfunk. Erklären Sie die Prüfung des offiziellen Netzes und welche Tätigkeiten Sie verschieben würden."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the expected result, identify a safe verification and record uncertainty or escalation.",
+          "de": "Erklären Sie das erwartete Ergebnis, nennen Sie eine sichere Prüfung und dokumentieren Sie Unsicherheit oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-NW-Q-PUBLIC",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should you do if a public network presents an unexpected certificate warning?",
+          "de": "Was tun bei einer unerwarteten Zertifikatswarnung in einem öffentlichen Netz?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Ignore it to continue quickly",
+              "de": "Für schnelles Weiterarbeiten ignorieren"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Install an unknown profile immediately",
+              "de": "Sofort ein unbekanntes Profil installieren"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Stop and verify rather than bypass the warning",
+              "de": "Anhalten und prüfen statt die Warnung zu umgehen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Warnings can indicate misconfiguration or interception; do not bypass them casually.",
+          "de": "Warnungen können auf Fehlkonfiguration oder Abfangen hinweisen; umgehen Sie sie nicht leichtfertig."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    }
+  ],
+  "mappings": [
+    {
+      "topicKey": "networking-wifi/networking-foundations/network-basics",
+      "courseId": "BMS:networking-wifi/networking-foundations/network-basics",
+      "lessonId": "BMS-NW-BASICS",
+      "assessmentId": "BMS-NW-Q-BASICS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/networking-foundations/ip-dns",
+      "courseId": "BMS:networking-wifi/networking-foundations/ip-dns",
+      "lessonId": "BMS-NW-IPDNS",
+      "assessmentId": "BMS-NW-Q-IPDNS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-troubleshooting-skills/ip-dns",
+      "courseId": "BMS:networking-wifi/network-troubleshooting-skills/ip-dns",
+      "lessonId": "BMS-NW-IPDNS",
+      "assessmentId": "BMS-NW-Q-IPDNS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/networking-foundations/home-networking",
+      "courseId": "BMS:networking-wifi/networking-foundations/home-networking",
+      "lessonId": "BMS-NW-HOME",
+      "assessmentId": "BMS-NW-Q-HOME",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/networking-foundations/network-practice",
+      "courseId": "BMS:networking-wifi/networking-foundations/network-practice",
+      "lessonId": "BMS-NW-PRACTICE",
+      "assessmentId": "BMS-NW-Q-PRACTICE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/wifi-setup-skills/wifi-basics",
+      "courseId": "BMS:networking-wifi/wifi-setup-skills/wifi-basics",
+      "lessonId": "BMS-NW-WIFI",
+      "assessmentId": "BMS-NW-Q-WIFI",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/wifi-setup-skills/router-configuration",
+      "courseId": "BMS:networking-wifi/wifi-setup-skills/router-configuration",
+      "lessonId": "BMS-NW-CONFIG",
+      "assessmentId": "BMS-NW-Q-CONFIG",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/wifi-setup-skills/wifi-coverage",
+      "courseId": "BMS:networking-wifi/wifi-setup-skills/wifi-coverage",
+      "lessonId": "BMS-NW-COVERAGE",
+      "assessmentId": "BMS-NW-Q-COVERAGE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/wifi-setup-skills/network-security",
+      "courseId": "BMS:networking-wifi/wifi-setup-skills/network-security",
+      "lessonId": "BMS-NW-SECURITY",
+      "assessmentId": "BMS-NW-Q-SECURITY",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-security-skills/network-security",
+      "courseId": "BMS:networking-wifi/network-security-skills/network-security",
+      "lessonId": "BMS-NW-SECURITY",
+      "assessmentId": "BMS-NW-Q-SECURITY",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-troubleshooting-skills/connection-diagnostics",
+      "courseId": "BMS:networking-wifi/network-troubleshooting-skills/connection-diagnostics",
+      "lessonId": "BMS-NW-CONNECTION",
+      "assessmentId": "BMS-NW-Q-CONNECTION",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-troubleshooting-skills/speed-diagnostics",
+      "courseId": "BMS:networking-wifi/network-troubleshooting-skills/speed-diagnostics",
+      "lessonId": "BMS-NW-SPEED",
+      "assessmentId": "BMS-NW-Q-SPEED",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-troubleshooting-skills/wifi-diagnostics",
+      "courseId": "BMS:networking-wifi/network-troubleshooting-skills/wifi-diagnostics",
+      "lessonId": "BMS-NW-DROPOUTS",
+      "assessmentId": "BMS-NW-Q-DROPOUTS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-security-skills/router-hardening",
+      "courseId": "BMS:networking-wifi/network-security-skills/router-hardening",
+      "lessonId": "BMS-NW-HARDEN",
+      "assessmentId": "BMS-NW-Q-HARDEN",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-security-skills/guest-network",
+      "courseId": "BMS:networking-wifi/network-security-skills/guest-network",
+      "lessonId": "BMS-NW-GUEST",
+      "assessmentId": "BMS-NW-Q-GUEST",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "networking-wifi/network-security-skills/public-wifi",
+      "courseId": "BMS:networking-wifi/network-security-skills/public-wifi",
+      "lessonId": "BMS-NW-PUBLIC",
+      "assessmentId": "BMS-NW-Q-PUBLIC",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    }
+  ],
+  "releaseGates": [
+    "Independent networking and German-language review",
+    "Validate archive content, direct references and localised equivalents",
+    "Curate direct videos",
+    "Implement lesson rendering and formative feedback",
+    "Validate mobile, keyboard, dark mode and EN/DE",
+    "No publication before explicit approval"
+  ]
+}
