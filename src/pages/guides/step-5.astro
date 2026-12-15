@@ -39,6 +39,7 @@ import dgData10 from "@/data/diagnosticsguides/videoNetworkingWiFi.json";
 import dgData11 from "@/data/diagnosticsguides/videoCybersecurity.json";
 import dgData12 from "@/data/diagnosticsguides/videoPeerCareers.json";
 import dgData13 from "@/data/diagnosticsguides/videoHouseholdSupplement.json";
+import roboticsVideos from "@/data/diagnosticsguides/videoRobotics.json";
 
 const dgKnowledgeStatus = publicAvailability(
   buildKnowledgeIndex(
@@ -47,7 +48,7 @@ const dgKnowledgeStatus = publicAvailability(
     dgData2,
     [dgData3, dgData4, dgData5, dgData6, roboticsData],
     dgData7,
-    [dgData8, dgData9, dgData10, dgData11, dgData12, dgData13]
+    [dgData8, dgData9, dgData10, dgData11, dgData12, dgData13, roboticsVideos]
   )
 );
 
@@ -2118,10 +2119,13 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       "Digital Safety & Cybersecurity": "Digitale Sicherheit & Cybersicherheit",
       "Robotics & Automation": "Robotik & Automatisierung",
       "Robotics Foundations": "Grundlagen der Robotik",
-      "Robots, automation and physical AI": "Roboter, Automatisierung und physische KI",
+      "Robots, automation and physical AI":
+        "Roboter, Automatisierung und physische KI",
       "Sensors, actuators and feedback": "Sensoren, Aktoren und Rückkopplung",
-      "Programming logic and simulated movement": "Programmierlogik und simulierte Bewegung",
-      "Industrial safety and further learning": "Industrielle Sicherheit und weiteres Lernen",
+      "Programming logic and simulated movement":
+        "Programmierlogik und simulierte Bewegung",
+      "Industrial safety and further learning":
+        "Industrielle Sicherheit und weiteres Lernen",
       "Career & Certification Guidance": "Berufs- & Zertifizierungsberatung",
       "Phones & Tablets": "Smartphones & Tablets",
       "Internet & Wi‑Fi": "Internet & WLAN",

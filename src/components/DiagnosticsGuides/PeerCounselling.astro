@@ -23,7 +23,9 @@ const titles = Object.fromEntries(
 const gatewayOptions = focus.pathways.map(p => ({
   title: p.title[lang],
   institutions: p.providerIds.flatMap(id =>
-    focus.providers.filter(provider => provider.id === id).map(provider => provider.title[lang])
+    focus.providers
+      .filter(provider => provider.id === id)
+      .map(provider => provider.title[lang])
   ),
 }));
 const profileData = careers.pathways.map(p => ({
@@ -134,12 +136,30 @@ const context = [
   </header>
 
   <section class="peer-fieldset" aria-labelledby="peer-gateway-title">
-    <h4 id="peer-gateway-title">{t("Global education gateway — planned", "Globaler Bildungsweg – geplant")}</h4>
-    <p>{t("Priority foundation areas are open in principle to learners worldwide. These prospective institutions are general information, not personalised recommendations or established partnerships. External access, age requirements, language, costs and recognition require verification. No referral links or learner data are sent.", "Die geplanten Grundlagenangebote richten sich weltweit an Lernende. Diese möglichen Institutionen dienen der allgemeinen Information und sind keine persönlichen Empfehlungen oder bestehenden Partnerschaften. Zugang, Altersanforderungen, Sprache, Kosten und Anerkennung müssen geprüft werden. Es werden keine Vermittlungslinks oder Lernerdaten übermittelt.")}</p>
+    <h4 id="peer-gateway-title">
+      {
+        t(
+          "Global education gateway — planned",
+          "Globaler Bildungsweg – geplant"
+        )
+      }
+    </h4>
+    <p>
+      {
+        t(
+          "Priority foundation areas are open in principle to learners worldwide. These prospective institutions are general information, not personalised recommendations or established partnerships. External access, age requirements, language, costs and recognition require verification. No referral links or learner data are sent.",
+          "Die geplanten Grundlagenangebote richten sich weltweit an Lernende. Diese möglichen Institutionen dienen der allgemeinen Information und sind keine persönlichen Empfehlungen oder bestehenden Partnerschaften. Zugang, Altersanforderungen, Sprache, Kosten und Anerkennung müssen geprüft werden. Es werden keine Vermittlungslinks oder Lernerdaten übermittelt."
+        )
+      }
+    </p>
     <ul>
-      {gatewayOptions.map(option => (
-        <li><strong>{option.title}</strong>: {option.institutions.join(" · ")}</li>
-      ))}
+      {
+        gatewayOptions.map(option => (
+          <li>
+            <strong>{option.title}</strong>: {option.institutions.join(" · ")}
+          </li>
+        ))
+      }
     </ul>
   </section>
   <fieldset class="peer-fieldset">

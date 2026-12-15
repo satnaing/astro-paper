@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "functions/admin/diagnosticsguides.js"
+      - "functions/admin/diagnosticsguides-readiness.js"
+      - "scripts/test-dg-operational-readiness.mjs"
       - "functions/_lib/dg-eai-handoff.json"
       - "functions/_lib/dg-bms-focus.json"
       - "functions/_lib/dg-platform-scope.json"
@@ -45,3 +47,4 @@ jobs:
       - run: node scripts/test-dg-knowledge-engine.mjs
       - run: node scripts/test-dg-bms-preview.mjs
       - run: node scripts/test-dg-peer-counselling.mjs
+      - run: node scripts/test-dg-operational-readiness.mjs
