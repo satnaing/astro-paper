@@ -1,0 +1,211 @@
+---
+import { makeBmsPreview } from "@/lib/diagnosticsguides/bmsPreview.mjs";
+import library from "@/data/diagnosticsguides/library.json";
+import digital from "@/data/diagnosticsguides/bmsDigitalSkillsAI.json";
+import support from "@/data/diagnosticsguides/bmsITSupport.json";
+import networking from "@/data/diagnosticsguides/bmsNetworkingWiFi.json";
+import security from "@/data/diagnosticsguides/bmsCybersecurity.json";
+
+interface Props {
+  isGerman: boolean;
+  previewEnabled: boolean;
+}
+const { isGerman, previewEnabled } = Astro.props;
+const lang = isGerman ? "de" : "en";
+const t = (en: string, de: string) => isGerman ? de : en;
+const payload = makeBmsPreview([digital, support, networking, security], library.courses, lang, previewEnabled);
+---
+
+{payload && (
+  <section id="dg-bms-learning" class="bms-learning" data-bms-preview={JSON.stringify(payload)} data-bms-lang={lang} aria-labelledby="bms-preview-title" hidden>
+    <header class="bms-learn-card">
+      <p class="bms-preview-kicker">ONOCRA · {t("Build My Skills", "Kompetenzen aufbauen")}</p>
+      <h3 id="bms-preview-title"></h3>
+      <p id="bms-preview-time"></p>
+      <p class="bms-preview-note">{t("Editorial preview — draft learning material, not an approved course or qualification. The knowledge check is for practice, not a competency examination.", "Redaktionelle Vorschau – Lernmaterial im Entwurf, kein freigegebener Kurs oder Abschluss. Die Wissensprüfung dient der Übung, nicht dem Kompetenznachweis.")}</p>
+      <p class="bms-preview-note">{t("Use fictional examples and paper exercises. Do not submit work, enter credentials, use real customer data or change live systems. No account, payment, uploads or saved progress required.", "Nutzen Sie fiktive Beispiele und Übungen auf Papier. Keine Arbeiten hochladen, Zugangsdaten oder echte Kundendaten eingeben oder produktive Systeme ändern. Kein Konto, keine Zahlung und kein gespeicherter Lernfortschritt erforderlich.")}</p>
+    </header>
+    <ol class="bms-learning-steps" aria-label={t("Learning stages", "Lernstufen")}>
+      <li id="bms-stage-1" aria-current="step">{t("1 · Learn", "1 · Lernen")}</li>
+      <li id="bms-stage-2">{t("2 · Practise", "2 · Üben")}</li>
+      <li id="bms-stage-3">{t("3 · Assess", "3 · Wissen prüfen")}</li>
+      <li id="bms-stage-4">{t("4 · Review", "4 · Wiederholen")}</li>
+    </ol>
+    <section class="bms-learn-card" data-bms-stage="1" aria-labelledby="bms-learn-title">
+      <h4 id="bms-learn-title" tabindex="-1">{t("Understand the topic", "Das Thema verstehen")}</h4>
+      <p id="bms-learn-text"></p>
+      <p class="bms-preview-note">{t("External videos are withheld until individual editorial approval.", "Externe Videos bleiben bis zur individuellen redaktionellen Freigabe zurückgehalten.")}</p>
+    </section>
+    <section class="bms-learn-card" data-bms-stage="2" aria-labelledby="bms-practice-title" hidden>
+      <h4 id="bms-practice-title" tabindex="-1">{t("Try the practical exercise", "Die praktische Übung ausprobieren")}</h4>
+      <p id="bms-practice-text"></p>
+      <h5>{t("Check your own work", "Eigene Arbeit prüfen")}</h5>
+      <p id="bms-self-check"></p>
+      <label class="bms-practice-check"><input type="checkbox" id="bms-practised" autocomplete="off" /> {t("I have attempted the exercise or reflected on the scenario.", "Ich habe die Übung versucht oder über das Szenario nachgedacht.")}</label>
+      <p class="bms-preview-note">{t("Optional self-report only; it is not verified evidence of competence.", "Freiwillige Selbstauskunft; kein geprüfter Kompetenznachweis.")}</p>
+    </section>
+    <section class="bms-learn-card" data-bms-stage="3" aria-labelledby="bms-assess-title" hidden>
+      <h4 id="bms-assess-title" tabindex="-1">{t("Check your understanding", "Ihr Verständnis prüfen")}</h4>
+      <fieldset>
+        <legend id="bms-question"></legend>
+        <div id="bms-options" class="bms-options"></div>
+      </fieldset>
+      <div class="bms-learning-actions">
+        <button type="button" id="bms-check-answer" class="bms-primary">{t("Check answer", "Antwort prüfen")}</button>
+      </div>
+      <p id="bms-feedback" role="status"></p>
+    </section>
+    <section class="bms-learn-card" data-bms-stage="4" aria-labelledby="bms-review-title" hidden>
+      <h4 id="bms-review-title" tabindex="-1">{t("Review your learning", "Ihr Lernen wiederholen")}</h4>
+      <p id="bms-review-summary"></p>
+      <p id="bms-review-practice"></p>
+      <p class="bms-preview-note">{t("This is a formative learning activity. No qualification, certificate, grade, credential or verified competency has been awarded. You may revisit the topic at any time.", "Dies ist eine formative Lernaktivität. Es wurden weder Abschluss, Zertifikat, Note, Lernnachweis noch geprüfte Kompetenz vergeben. Sie können das Thema jederzeit erneut bearbeiten.")}</p>
+    </section>
+    <div class="bms-learning-actions">
+      <button type="button" id="bms-back" class="bms-secondary">{t("Previous stage", "Vorherige Stufe")}</button>
+      <button type="button" id="bms-next" class="bms-primary">{t("Next stage", "Nächste Stufe")}</button>
+      <button type="button" id="bms-reset" class="bms-secondary">{t("Restart lesson", "Lektion neu beginnen")}</button>
+    </div>
+  </section>
+)}
+
+<script>
+  import { checkBmsAnswer } from "@/lib/diagnosticsguides/bmsPreview.mjs";
+  type Assessment = {
+    question: string;
+    options: {id: string; label: string}[];
+    correctOptionId: string;
+    explanation: string;
+  };
+  type Lesson = {
+    title: string; minutes: number; learn: string; practice: string;
+    selfCheck: string; assessment: Assessment;
+  };
+  const initialiseBms = () => {
+    const panel = document.querySelector<HTMLElement>("#dg-bms-learning");
+    if (!panel || panel.dataset.bmsReady === "true") return;
+    const de = panel.dataset.bmsLang === "de";
+    const t = (en: string, german: string) => de ? german : en;
+    const el = <T extends HTMLElement>(id: string) => panel.querySelector<T>("#" + id);
+    const set = (id: string, value: string) => { const target = el(id); if (target) target.textContent = value; };
+    const options = el<HTMLElement>("bms-options");
+    const practice = el<HTMLInputElement>("bms-practised");
+    const back = el<HTMLButtonElement>("bms-back");
+    const next = el<HTMLButtonElement>("bms-next");
+    if (!options || !practice || !back || !next) return;
+    let data: { topics: Record<string, string>; lessons: Record<string, Lesson> };
+    try { data = JSON.parse(panel.dataset.bmsPreview || ""); } catch { return; }
+    let lesson: Lesson | undefined;
+    let stage = 1;
+    let checked = "unanswered";
+    const show = (step: number, focus = true) => {
+      stage = step;
+      panel.querySelectorAll<HTMLElement>("[data-bms-stage]").forEach(s => {
+        s.hidden = s.dataset.bmsStage !== String(stage);
+      });
+      for (let i = 1; i <= 4; i++) {
+        const marker = el("bms-stage-" + i);
+        if (i === stage) marker?.setAttribute("aria-current", "step");
+        else marker?.removeAttribute("aria-current");
+      }
+      back.disabled = stage === 1;
+      next.hidden = stage === 4;
+      next.textContent = stage === 3 ? t("Review", "Wiederholen") : t("Next stage", "Nächste Stufe");
+      // A learner can review after an attempted check even if incorrect.
+      next.disabled = stage === 3 && checked === "unanswered";
+      if (stage === 4) {
+        set("bms-review-summary", checked === "correct"
+          ? t("You answered this practice question correctly. Revisit the explanation to consolidate understanding.", "Sie haben diese Übungsfrage richtig beantwortet. Wiederholen Sie die Erklärung, um Ihr Verständnis zu festigen.")
+          : t("The practice question needs further review. Return to the lesson and try again when ready.", "Die Übungsfrage benötigt weitere Wiederholung. Kehren Sie zur Lektion zurück und versuchen Sie es erneut."));
+        set("bms-review-practice", practice.checked
+          ? t("You reported attempting the exercise.", "Sie haben angegeben, die Übung versucht zu haben.")
+          : t("The practical exercise is not marked as attempted.", "Die praktische Übung ist nicht als versucht markiert."));
+      }
+      if (focus) panel.querySelector<HTMLElement>('[data-bms-stage="' + stage + '"] h4')?.focus();
+    };
+    const reset = () => {
+      checked = "unanswered";
+      practice.checked = false;
+      options.querySelectorAll<HTMLInputElement>("input").forEach(r => { r.checked = false; });
+      set("bms-feedback", "");
+      set("bms-review-summary", "");
+      set("bms-review-practice", "");
+      show(1, false);
+    };
+    const load = () => {
+      const key = panel.dataset.bmsTopicKey || "";
+      if (!Object.prototype.hasOwnProperty.call(data.topics, key)) return false;
+      const id = data.topics[key];
+      if (!Object.prototype.hasOwnProperty.call(data.lessons, id)) return false;
+      lesson = data.lessons[id];
+      set("bms-preview-title", lesson.title);
+      set("bms-preview-time", t("Estimated learning time: ", "Geschätzte Lernzeit: ") + lesson.minutes + " min");
+      set("bms-learn-text", lesson.learn);
+      set("bms-practice-text", lesson.practice);
+      set("bms-self-check", lesson.selfCheck);
+      set("bms-question", lesson.assessment.question);
+      options.replaceChildren();
+      lesson.assessment.options.forEach(option => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio"; radio.name = "bms-formative-answer"; radio.value = option.id;
+        radio.autocomplete = "off";
+        const copy = document.createElement("span");
+        copy.textContent = option.label;
+        label.append(radio, copy); options.append(label);
+      });
+      reset();
+      panel.hidden = false;
+      return true;
+    };
+    panel.addEventListener("bms:select", () => { load(); });
+    options.addEventListener("change", () => {
+      checked = "unanswered"; set("bms-feedback", "");
+      if (stage === 3) next.disabled = true;
+    });
+    el<HTMLButtonElement>("bms-check-answer")?.addEventListener("click", () => {
+      if (!lesson) return;
+      const selected = options.querySelector<HTMLInputElement>("input:checked")?.value || "";
+      checked = checkBmsAnswer(lesson.assessment, selected);
+      set("bms-feedback", checked === "unanswered"
+        ? t("Choose one answer first.", "Wählen Sie zuerst eine Antwort.")
+        : (checked === "correct" ? t("Correct. ", "Richtig. ") : t("Not quite. You can try again. ", "Nicht ganz. Sie können es erneut versuchen. ")) + lesson.assessment.explanation);
+      next.disabled = checked === "unanswered";
+    });
+    back.addEventListener("click", () => { if (lesson && stage > 1) show(stage - 1); });
+    next.addEventListener("click", () => { if (lesson && stage < 4 && !(stage === 3 && checked === "unanswered")) show(stage + 1); });
+    el<HTMLButtonElement>("bms-reset")?.addEventListener("click", () => { reset(); el("bms-learn-title")?.focus(); });
+    window.addEventListener("pageshow", event => { if (event.persisted && panel.isConnected && lesson) reset(); });
+    panel.dataset.bmsReady = "true";
+    if (panel.dataset.bmsTopicKey) load();
+  };
+  initialiseBms();
+  document.addEventListener("astro:page-load", initialiseBms);
+</script>
+
+<style>
+  .bms-learning { color: var(--dg-ink, inherit); margin: 1rem 0; line-height: 1.55; font-size: 1rem; }
+  .bms-learning[hidden], .bms-learning [hidden] { display: none !important; }
+  .bms-learn-card { padding: 1rem; border: 1px solid var(--dg-line, #849488); border-radius: .8rem; background: var(--dg-surface, transparent); margin: .8rem 0; }
+  .bms-learning h3 { font: 700 clamp(1.45rem, 2.8vw, 2rem)/1.25 Georgia, serif; }
+  .bms-learning h4 { font-size: 1.2rem; font-weight: 700; }
+  .bms-learning h5 { font-size: 1rem; font-weight: 700; margin-top: .8rem; }
+  .bms-learning p { margin: .5rem 0; }
+  .bms-preview-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .06em; }
+  .bms-preview-note { font-size: .9rem; }
+  .bms-learning-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .5rem; padding: 0; }
+  .bms-learning-steps li { padding: .65rem; border-radius: .5rem; border: 1px solid var(--dg-line, #849488); font-weight: 600; text-align: center; }
+  .bms-learning-steps [aria-current="step"] { background: #234b38; color: white; border-color: #234b38; }
+  .bms-learning fieldset { border: 0; padding: 0; min-width: 0; }
+  .bms-learning legend { font-weight: 700; padding: .6rem 0; }
+  .bms-options :global(label) { display: flex; gap: .65rem; align-items: flex-start; border: 1px solid var(--dg-line, #849488); border-radius: .5rem; margin: .5rem 0; padding: .75rem; cursor: pointer; }
+  .bms-options :global(input), .bms-practice-check input { accent-color: #234b38; flex: 0 0 auto; margin-top: .25rem; }
+  .bms-practice-check { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1rem; }
+  .bms-learning-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; }
+  .bms-learning-actions button { padding: .7rem 1rem; border: 1px solid #849488; border-radius: .5rem; cursor: pointer; font-weight: 700; }
+  .bms-primary { background: #234b38; color: #fff; }
+  .bms-secondary { color: inherit; background: var(--dg-raised, transparent); }
+  .bms-learning-actions button:disabled { opacity: .55; cursor: default; }
+  .bms-learning :is(button, input):focus-visible, .bms-options :global(input:focus-visible) { outline: 3px solid #b49a61; outline-offset: 3px; }
+  @media (max-width: 600px) { .bms-learning-steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+</style>
