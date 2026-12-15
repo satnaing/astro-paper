@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { buildEditorialInventory, onRequest } from "../functions/admin/diagnosticsguides.js";
+import { buildEditorialInventory, buildOperationalControls, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
-assert.equal(rows.length, 340);
+assert.equal(rows.length, 350);
 assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
 assert.ok(rows.every((r) => r.gate === "Held"));
 assert.equal(rows.filter((r) => r.kind === "Video").length, 81);
@@ -29,7 +29,7 @@ const call = (url, options, e = env) => onRequest({ request: new Request(url, op
 const anon = await call(origin);
 assert.equal(anon.status, 401);
 assert.equal(dbReads, 0);
-assert.doesNotMatch(await anon.text(), /340|Editorial queue/);
+assert.doesNotMatch(await anon.text(), /350|Editorial queue/);
 assert.equal((await call(origin, { method: "POST", headers })).status, 405);
 assert.equal((await call("https://preview.pages.dev/admin/diagnosticsguides", { headers })).status, 404);
 assert.equal((await call(origin, { headers }, {})).status, 401);
@@ -47,3 +47,26 @@ assert.match(emptyHtml, /No matching records/);
 assert.doesNotMatch(emptyHtml, /<script>/);
 const expired = { ...env, REVIEW_DB: { prepare: () => ({ bind: () => ({ first: async () => null }) }) } };
 assert.equal((await call(origin, { headers }, expired)).status, 401);
+
+const controls = buildOperationalControls();
+assert.equal(controls.reservations.length, 6);
+assert.equal(controls.reservations.filter(r=>r.format==="horizontal").length,4);
+assert.equal(controls.reservations.filter(r=>r.format==="vertical").length,2);
+assert.ok(controls.reservations.every(r=>r.activation==="disabled" && r.adSlot===null && r.campaignId===null && r.publicationAllowed===false));
+assert.equal(controls.services.length,2);
+assert.equal(controls.handoffs.length,2);
+const dp=controls.handoffs.find(r=>r.id==="DP-PRODUCTS");
+const eai=controls.handoffs.find(r=>r.id==="EAI-TRAINING");
+assert.equal(dp.plannedDownloadableProducts,6);
+assert.equal(eai.plannedFreeCourses,4);
+assert.equal(eai.plannedPaidCourses,2);
+assert.equal(eai.courseIds.length,6);
+assert.equal(eai.duplicateCourseCreation,false);
+assert.ok([...controls.services,...controls.handoffs].every(r=>r.publicationAllowed===false));
+assert.equal(rows.filter(r=>r.kind==="Institutional reservation").length,6);
+assert.equal(rows.filter(r=>r.kind==="Service control").length,2);
+assert.equal(rows.filter(r=>r.kind==="Programme handoff").length,2);
+assert.ok(rows.every(r=>r.gate==="Held"));
+const institutional=await call(origin+"?kind=Institutional+reservation",{headers});
+assert.equal(institutional.status,200);
+assert.match(await institutional.text(),/6 matches/);
