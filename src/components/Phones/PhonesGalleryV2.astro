@@ -7849,7 +7849,8 @@ const pgSideItems: {
         vm: "VM non-price criteria linked",
         priceMethod:
           "VM price criteria use the separate price evidence and comparison engine; indicative references are not approved price scores.",
-        evidenceOnly: "Reference coverage, not verified completeness or a rating.",
+        evidenceOnly:
+          "Reference coverage, not verified completeness or a rating.",
         noPrimary: "Verified local specification not established",
       },
       de: {
@@ -7974,8 +7975,7 @@ const pgSideItems: {
             if (f.primary) showEvidence(dd, f.primary);
             else if (!present(f))
               dd.append(make("span", "pg-cts-missing", ui.missing));
-            else
-              dd.append(make("small", "pg-cts-status", ui.noPrimary));
+            else dd.append(make("small", "pg-cts-status", ui.noPrimary));
             for (const ref of f.references) showEvidence(dd, ref);
             for (const lab of f.measurements) showEvidence(dd, lab);
             if (f.additional)
