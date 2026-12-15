@@ -1,5 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
 interface Props {
   lang: "en" | "de";
@@ -9,12 +11,22 @@ const { lang, mode } = Astro.props;
 const t = (en: string, de: string) => (lang === "de" ? de : en);
 const hub = getRelativeLocaleUrl(lang, "digital-parenting/");
 const guides = getRelativeLocaleUrl(lang, "guides/");
+const catalogueAsset = (id: string, kind: "cover" | "preview") => {
+  const name = `${id.toLowerCase()}-${lang}-${kind}.webp`;
+  const path = `/digital-parenting/ethical-ai/${name}`;
+  return existsSync(resolve(process.cwd(), "public", "." + path))
+    ? path
+    : undefined;
+};
 const products = [
   {
     id: "EAI-P01",
+    pages: 12,
+    fields: 24,
+    type: t("Parent & carer guide", "Ratgeber für Eltern"),
     title: t(
       "Raising Ethical AI Users",
-      "Kinder zu verantwortungsvoller KI-Nutzung erziehen"
+      "Kinder zu verantwortungsvoller KI-Nutzung begleiten"
     ),
     price: "£1.99 · $2.49 · €2.49",
     desc: t(
@@ -28,6 +40,9 @@ const products = [
   },
   {
     id: "EAI-P02",
+    pages: 10,
+    fields: 27,
+    type: t("Activity workbook", "Aktivitätsheft"),
     title: t("The Ethical Red Line", "Die ethische rote Linie"),
     price: "£1.49 · $1.99 · €1.99",
     desc: t(
@@ -41,9 +56,15 @@ const products = [
   },
   {
     id: "EAI-P03",
+    pages: 6,
+    fields: 30,
+    type: t(
+      "Family agreement & checklist",
+      "Familienvereinbarung & Checkliste"
+    ),
     title: t(
       "Our Family Ethical AI Agreement",
-      "Unsere Familienvereinbarung zur ethischen KI-Nutzung"
+      "Unsere Familienvereinbarung für ethische KI-Nutzung"
     ),
     price: "£0.99 · $1.49 · €1.49",
     desc: t(
@@ -55,7 +76,11 @@ const products = [
       "Wir fragen vor der Nutzung fremder Informationen, verbreiten keine schädlichen Inhalte und sprechen bei Unsicherheit mit einer Vertrauensperson. Erwachsene halten sich ebenfalls daran."
     ),
   },
-];
+].map(p => ({
+  ...p,
+  cover: catalogueAsset(p.id, "cover"),
+  preview: catalogueAsset(p.id, "preview"),
+}));
 const principles = [
   [
     t("Think independently", "Selbst denken"),
@@ -453,21 +478,75 @@ const sources = [
               "Produktvorschauen der ersten Phase. Vorläufige Preise; noch nicht käuflich. Drei weitere Materialien sind geplant."
             )}
           </p>
-          <div class="eai-grid">
+          <div class="eai-grid eai-catalogue">
             {products.map(p => (
-              <article>
-                <p class="eai-kicker">{p.id}</p>
+              <article class="eai-product">
+                <div class="eai-cover">
+                  {p.cover ? (
+                    <img
+                      src={p.cover}
+                      alt={
+                        t("Cover preview: ", "Titelblattvorschau: ") + p.title
+                      }
+                      width="636"
+                      height="934"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div class="eai-cover-fallback">
+                      <span>ONOCRA.TECH</span>
+                      <small>{p.type}</small>
+                      <strong>{p.title}</strong>
+                      <small>
+                        {t("Editorial preview", "Redaktionelle Vorschau")}
+                      </small>
+                    </div>
+                  )}
+                </div>
+                <p class="eai-kicker">
+                  {p.id} · {p.type}
+                </p>
                 <h4>{p.title}</h4>
                 <p>{p.desc}</p>
-                <strong>{p.price}</strong>
-                <details>
-                  <summary>{t("Read sample", "Leseprobe")}</summary>
-                  <p>{p.sample}</p>
-                </details>
+                <p class="eai-small">
+                  {p.pages} {t("pages", "Seiten")} · {p.fields}{" "}
+                  {t("fillable fields", "ausfüllbare Felder")}
+                </p>
                 <p class="eai-small">
                   {t(
-                    "Coming soon · checkout disabled",
-                    "In Vorbereitung · Kauf deaktiviert"
+                    "English / German · A4 / US Letter",
+                    "Englisch / Deutsch · A4 / US Letter"
+                  )}
+                </p>
+                <p class="eai-price">
+                  <small>{t("Indicative price", "Vorläufiger Preis")}</small>
+                  <strong>{p.price}</strong>
+                </p>
+                <details>
+                  <summary>{t("Read sample", "Leseprobe")}</summary>
+                  {p.preview && (
+                    <img
+                      class="eai-preview-image"
+                      src={p.preview}
+                      alt={
+                        t(
+                          "Cropped sample page: ",
+                          "Ausschnitt einer Musterseite: "
+                        ) + p.title
+                      }
+                      width="636"
+                      height="421"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <p>{p.sample}</p>
+                </details>
+                <p class="eai-small eai-product-status">
+                  {t(
+                    "Editorial review · checkout disabled",
+                    "Redaktionelle Prüfung · Kauf deaktiviert"
                   )}
                 </p>
               </article>
@@ -654,6 +733,63 @@ const sources = [
   }
   .eai-course {
     margin: 14px 0;
+  }
+  .eai-product {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .eai-cover {
+    display: grid;
+    place-items: center;
+    background: #e9eee5;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 250px;
+  }
+  .eai-cover img,
+  .eai-cover-fallback {
+    width: 100%;
+    max-width: 210px;
+    aspect-ratio: 636 / 934;
+    object-fit: contain;
+    box-shadow: 0 4px 12px #142e2633;
+  }
+  .eai-cover-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+    background: #fffdf6;
+    color: #234b39;
+    padding: 16px;
+    border-top: 5px solid #234b39;
+    font-family: Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+  .eai-cover-fallback span,
+  .eai-cover-fallback small {
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+  }
+  .eai-cover-fallback strong {
+    font-size: clamp(16px, 2vw, 23px);
+    line-height: 1.2;
+  }
+  .eai-price {
+    display: flex;
+    flex-direction: column;
+  }
+  .eai-preview-image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--eai-edge);
+    margin-top: 10px;
+  }
+  .eai-product-status {
+    margin-top: auto !important;
+    padding-top: 8px;
   }
   .eai-kicker,
   .eai-shell .eai-small {
