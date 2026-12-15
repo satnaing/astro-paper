@@ -3,6 +3,8 @@
 // Visual master: supplied PhonesGalleryV2.astro V4.9 + V4.10 reading windows.
 // Isolated tablet catalogue: no B44 phone pricing, popularity, or phone comparison session writes.
 import Layout from "@/layouts/Layout.astro";
+import TabletCriticalSpecs from "@/components/Tablets/TabletCriticalSpecs.astro";
+import ctsPreview from "@/data/tablets/cts-v2-preview.json";
 import OnocraAdSlot from "@/components/OnocraAdSlot.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
 import CaringGuidePopup from "@/components/Phones/CaringGuidePopup.astro";
@@ -330,6 +332,8 @@ const selectedRoster: {brand:string;name:string;id:string;track:Track}[] = [
     "track": "new"
   }
 ];
+const previewById = new Map(ctsPreview.models.map(m=>[m.id,m]));
+for(const m of ctsPreview.models) if(!selectedRoster.some(r=>r.id===m.id)) selectedRoster.push({brand:m.brand,name:m.name,id:m.id,track:m.track==="new"?"new":"refurbished"});
 const rosterById = new Map(selectedRoster.map(r=>[r.id,r]));
 const trackFor = (d:Device):Track => d.year>0 ? (d.year >= year-1 ? "new" : "refurbished") : (rosterById.get(d.id)?.track??"refurbished");
 const seen = new Set<string>();
@@ -337,10 +341,10 @@ const catalogueFromDevices = devices.filter(d => {
  if (String(d.category)!=="tablets" || !focusBrands.some(b=>b===d.brand) || !d.id || !d.name ||
  !Number.isInteger(d.year) || d.year<2000 || d.year>year || /forecast|rumou?r|unreleased/i.test(d.catalogueRole??"") || seen.has(d.id)) return false;
  seen.add(d.id); return true;
-}).filter(d=>String(d.brand)==="Amazon"||rosterById.has(d.id));
+}).filter(d=>rosterById.has(d.id));
 const liveIds=new Set(catalogueFromDevices.map(d=>d.id));
 const stagedIds=new Set(selectedRoster.filter(r=>!liveIds.has(r.id)).map(r=>r.id));
-const stagedModels=selectedRoster.filter(r=>stagedIds.has(r.id)).map(r=>({id:r.id,name:r.name,brand:r.brand,category:"tablets",year:0,specs:{}} as unknown as Device));
+const stagedModels=selectedRoster.filter(r=>stagedIds.has(r.id)).map(r=>({id:r.id,name:r.name,brand:r.brand,category:"tablets",year:previewById.get(r.id)?.year??0,specs:{}} as unknown as Device));
 const catalogue=[...catalogueFromDevices,...stagedModels].sort((a,b)=>b.year-a.year||b.name.localeCompare(a.name,"en",{numeric:true}));
 const safeURL=(s:unknown):string|undefined=>{if(typeof s!=="string")return;try{const u=new URL(s);if(u.protocol==="https:"&&!u.username&&!u.password)return u.href;}catch{}};
 function manufacturerURL(s:unknown,brand:string){const u=safeURL(s);if(!u)return;const host=new URL(u).hostname;const domain=brand==="Apple"?"apple.com":brand==="Samsung"?"samsung.com":brand==="Lenovo"?"lenovo.com":brand==="Amazon"?"amazon.com":"";return (domain&&(host===domain||host.endsWith("."+domain))||brand==="Amazon"&&/^(?:www\.)?amazon\.(?:co\.uk|de)$/.test(host))?u:undefined;}
@@ -365,15 +369,54 @@ function spec(d:Device,market:Market,key:string){
 }
 const storage=(gb:number)=>gb>=1024&&gb%1024===0?gb/1024+" TB":gb+" GB";
 function sizes(d:Device,m:Market,key:string){const v=spec(d,m,key)?.value||"";const out:number[]=[];for(const x of v.replace(/\([^)]*\)/g,"").matchAll(/((?:\d+(?:\.\d+)?\s*[/,]\s*)*\d+(?:\.\d+)?)\s*(GB|TB)\b/gi)){for(const n of x[1].split(/[/,]/).map(Number)){const gb=n*(x[2].toUpperCase()==="TB"?1024:1);if(gb>0&&gb<=(key==="ram"?128:8192))out.push(gb);}}return [...new Set(out)].sort((a,b)=>a-b);}
-const optionsFor=(d:Device,m:Market)=>sizes(d,m,"storage");
-function specData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,specFields.map(({key,label})=>{const field=spec(d,m.id,key);return {label,value:field?.value||"Not verified",source:field?.source,scope:field?.scope};})]));}
+type PreviewField={key:string;value?:unknown;display:{en:string;de:string};sourceUrl:string;scope:string;previewApproved:boolean;scoringApproved:boolean};
+function previewField(d:Device,key:string):PreviewField|undefined{
+ const model=previewById.get(d.id);
+ const rows=Object.values(model?.groups??{}).flat() as unknown as PreviewField[];
+ return rows.find(r=>r.key===key&&r.previewApproved===true&&r.scoringApproved===false&&!!manufacturerURL(r.sourceUrl,d.brand));
+}
+function previewSizes(d:Device,m:Market,key:"ram"|"storage"):number[]{
+ const field=previewField(d,key==="ram"?"GL:ram":"GL:storage"),v=field?.value;
+ let values:unknown[]=[];
+ if(typeof v==="number") values=[v];
+ else if(Array.isArray(v))values=v;
+ else if(v&&typeof v==="object"){
+   const o=v as Record<string,unknown>;
+   if(key==="ram"&&Array.isArray(o.pairs_ram_storage_GB))values=o.pairs_ram_storage_GB.map(p=>Array.isArray(p)?p[0]:undefined);
+   else if(key==="storage"&&Array.isArray(o.storage_GB_options))values=o.storage_GB_options;
+   else if(key==="ram"&&Object.keys(o).every(k=>/^(?:\d+(?:\/\d+)*(?: GB| TB)?)$/.test(k)))values=Object.values(o);
+ }
+ const checked=values.filter((x):x is number=>typeof x==="number"&&Number.isInteger(x)&&x>0&&x<=(key==="ram"?128:8192));
+ return [...new Set([...sizes(d,m,key),...checked])].sort((a,b)=>a-b);
+}
+const optionsFor=(d:Device,m:Market)=>[...new Set([...previewSizes(d,m,"storage"),...pricesFor(d,m).map(r=>r.storageGB)])].sort((a,b)=>a-b);
+function specData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,specFields.map(({key,label})=>{
+ const field=spec(d,m.id,key);
+ if(field)return {label,...field};
+ const mapped:Record<string,string>={display:"additional:display_size",cameras:"GL:camera_equipment",battery:"GL:battery_capacity",network:"GL:network"};
+ const row=mapped[key]?previewField(d,mapped[key]):undefined;
+ if(!row)return {label,value:"Not verified"};
+ const v=row.value as Record<string,unknown>|undefined;
+ let value="";
+ if(key==="display"&&typeof row.value==="number"&&row.value>0)value=row.value+" inches";
+ if(key==="cameras"&&typeof v?.rearMP==="number"&&v.rearMP>0)value=v.rearMP+" MP rear";
+ if(key==="battery"&&typeof v?.typical_mAh==="number"&&v.typical_mAh>0)value=v.typical_mAh+" mAh";
+ if(key==="network")value=row.display.en;
+ return {label,value:value||"Not verified",source:row.sourceUrl,scope:row.scope};
+})]));}
 // The staged T06 tablet prices were not supplied or approved for live display.
 // Typed empty feed retains the visual card contract without importing phone prices.
-type Row={kind:"manufacturer-new"|"local-single-source"|"overseas-converted";market:Market;sourceMarket:Market;storageGB:number;ramGB?:number;amount:number;currency:string;seller:string;checkedOn:string;validThrough:string;observedOn:string;grade?:string;battery?:string;warranty?:string;modelCode?:string;originalAmount?:number;originalCurrency?:string;fxDate?:string;fxSource?:string;taxBasis?:string;note?:string;policyUrl?:string;sourceUrl:string;purchaseUrl?:string};
-const pricesFor=(_d:Device,_m:Market):Row[]=>[];
+type Row={kind:"manufacturer-new"|"local-single-source"|"overseas-converted";market:Market;sourceMarket:Market;storageGB:number;ramGB?:number;amount:number;currency:string;seller:string;checkedOn:string;validThrough:string;observedOn:string;grade?:string;battery?:string;warranty?:string;modelCode?:string;originalAmount?:number;originalCurrency?:string;fxDate?:string;fxSource?:string;taxBasis?:string;note?:string;policyUrl?:string;sourceUrl:string;purchaseUrl?:string;variantLabel?:string};
+const pricesFor=(d:Device,m:Market):Row[]=>{
+ const currency=markets.find(x=>x.id===m)?.currency;
+ const track=trackFor(d);
+ const candidates=ctsPreview.prices.filter(r=>r.modelId===d.id&&r.market===m&&r.currency===currency&&r.previewApproved===true&&r.scoringApproved===false&&r.condition===track&&r.connectivity==="Wi-Fi"&&r.screenFinish==="standard"&&r.storageGB===256&&Number.isFinite(r.amount)&&r.amount>0&&!!manufacturerURL(r.sourceUrl,d.brand)&&r.observedOn<=r.checkedOn&&r.checkedOn<=r.validThrough&&r.checkedOn<=today&&Number.isFinite(Date.parse(r.validThrough)-Date.parse(r.observedOn))&&Date.parse(r.validThrough)-Date.parse(r.observedOn)<=7*86400000);
+ if(candidates.length!==1)return [];
+ return candidates.map(r=>({kind:track==="new"?"manufacturer-new":"local-single-source",market:m,sourceMarket:m,storageGB:r.storageGB,ramGB:r.ramGB,amount:r.amount,currency:r.currency,seller:r.seller,checkedOn:r.checkedOn,validThrough:r.validThrough,observedOn:r.observedOn,sourceUrl:r.sourceUrl,variantLabel:"Wi-Fi · standard glass",note:"Research preview · Wi-Fi, standard glass, exact dated configuration. Indicative only; no stock, checkout or scoring approval."}));
+};
 const fresh=(r:Row)=>r.checkedOn<=today&&today<=r.validThrough;
 const money=(v:number,currency:string)=>new Intl.NumberFormat("en",{style:"currency",currency}).format(v);
-const kindLabel=(r:Row)=>r.kind==="manufacturer-new"?"Manufacturer · dated reference":r.kind==="local-single-source"?"Single seller · indicative":"Estimated overseas equivalent · conditional";
+const kindLabel=(r:Row)=>r.kind==="manufacturer-new"?"Preview · manufacturer reference":r.kind==="local-single-source"?"Preview · refurbished reference":"Estimated overseas equivalent · conditional";
 const country=(id:Market)=>markets.find(m=>m.id===id)?.label??id;
 const comparisonLink="/tablets/reviews/";
 const appleSpecimenIds=new Set(["tablet-ipad-pro-13-m4","tablet-ipad-pro-13-m5"]);
@@ -457,7 +500,7 @@ const hubRetailers: Record<Market, HubRetailer[]> = {
 };
 
 function dropdownVendors(d:Device,m:Market){const isNew=trackFor(d)==="new";const url=isNew?official[d.brand]?.[m]:undefined;return [...(url?[{seller:d.brand,url,logo:brandLogo(d.brand),note:"Official regional manufacturer catalogue. Check the chosen model and exact configuration on the platform."}]:[]),...hubRetailers[m].map(store=>({...store,logo:exists(store.logo)?store.logo:undefined,note:isNew?"General retailer catalogue. Confirm sealed-new condition, exact model, stock, warranty and total price. Not a manufacturer-price source.":"General retailer catalogue. Search for professionally refurbished devices; availability and qualification are not verified. Check grade, battery, warranty and exact configuration."}))];}
-function buyerData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,{storage:optionsFor(d,m.id),ram:sizes(d,m.id,"ram"),vendors:dropdownVendors(d,m.id),menuVendors:dropdownVendors(d,m.id),offers:[]} ]));}
+function buyerData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,{storage:optionsFor(d,m.id),ram:previewSizes(d,m.id,"ram"),vendors:dropdownVendors(d,m.id),menuVendors:dropdownVendors(d,m.id),offers:[]} ]));}
 const sellerDisclosure="At present, ONOCRA has no commission or affiliate arrangements with the selected selling platforms. We provide these links for the convenience of our valued visitors. If any commercial or commission arrangement materialises in the future, we will transparently disclose it before you follow the relevant links.";
 const brandMovies=brands.map(b=>({brand:b,path:"/tablets/onocra-"+b.toLowerCase()+"-motion.mp4",poster:"/tablets/onocra-"+b.toLowerCase()+"-motion-poster.webp"})).map(m=>({...m,available:exists(m.path),poster:exists(m.poster)?m.poster:undefined}));
 const motionInitial=brandMovies.find(m=>m.available)??brandMovies[0];
@@ -649,7 +692,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
             </div>
           </div>
     <p class="pg-policy"><a href="/tablets/specimen/" data-pg-href-en="/tablets/specimen/?lang=en" data-pg-href-de="/tablets/specimen/?lang=de" data-tablet-comparison-entry data-astro-reload>Apple iPad Pro M4/M5 · five-step development preview</a></p>
-    <p class="pg-policy">Tablet research integration is pending. Only tablet identities from the existing catalogue and approved manufacturer specifications are displayed. Prices and exact offers remain withheld until tablet-specific evidence is approved. Confirm Wi-Fi or cellular configuration, storage, accessories, availability and final costs with the seller.</p>
+    <p class="pg-policy">Tablet research preview: 62 selected models. Source-checked manufacturer references and limited dated indicative prices are shown where evidenced. Production scoring and exact offers remain withheld. Confirm Wi-Fi or cellular configuration, storage, accessories, availability and final costs with the seller.</p>
 
 
     {focusBrands.filter(b=>!catalogue.some(d=>d.brand===b)).map(b=><div class="pg-brand-pending" data-pending-brand={b} hidden>
@@ -681,9 +724,9 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                     <div class="pg-name"><span>{d.brand}</span><span title="Release year">{d.year>0?d.year:"Not verified"}</span></div>
                     <div class="pg-model-price"><h4>{d.name}</h4><button type="button" class="pg-card-price" data-price-display title="View price evidence in specifications">{pricesFor(d,"US").find(fresh) ? money(pricesFor(d,"US").find(fresh)!.amount,pricesFor(d,"US").find(fresh)!.currency) : "Price not verified"}</button></div>
                     <div class="pg-condition"><span>Condition</span><strong>{shelf.id==="new"?"New":"Refurbished"}</strong><small data-price-label>{pricesFor(d,"US").find(fresh) ? kindLabel(pricesFor(d,"US").find(fresh)!) : ""}</small></div>
-                    {stagedIds.has(d.id)&&<p class="pg-micro pg-staged-note">Research preview · model identity only</p>}
+                    {stagedIds.has(d.id)&&<p class="pg-micro pg-staged-note">Research preview · specifications and prices where evidenced</p>}
                     <details class="pg-fold pg-spec-fold" data-spec-box><summary>Specifications <span>⌄</span></summary>
-                      <dl class="pg-specs" data-spec-list></dl>
+                      {previewById.has(d.id)?<TabletCriticalSpecs modelId={d.id}/>:<dl class="pg-specs" data-spec-list></dl>}
                       <p class="pg-micro">Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.</p><p class="pg-micro" lang="en" data-no-translate>Source descriptions retain their original language.</p>
                       <div class="pg-price-evidence">
                     {markets.map(m => {
@@ -693,15 +736,15 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                       return <div class="pg-market-price" data-market={m.id} hidden={m.id!=="US"}>
                         <details class="pg-fold pg-price-fold" data-price-box>
                           <summary><div><span class="pg-micro">{shelf.id==="new" ? "New · manufacturer" : "Refurbished · reference"}</span>
-                          <strong data-price-summary>{first ? storage(first.storageGB)+(first.ramGB?" / "+first.ramGB+" GB RAM":"")+" · "+money(first.amount,first.currency) : awaitingRefresh ? "Awaiting refresh" : "Price not verified"}</strong><small data-price-kind>{first ? kindLabel(first) : m.currency+" · check source"}</small></div><span>＋</span></summary>
+                          <strong data-price-summary>{first ? storage(first.storageGB)+(first.ramGB?" / "+first.ramGB+" GB RAM":"")+" · "+(first.variantLabel?first.variantLabel+" · ":"")+money(first.amount,first.currency) : awaitingRefresh ? "Awaiting refresh" : "Price not verified"}</strong><small data-price-kind>{first ? kindLabel(first) : m.currency+" · check source"}</small></div><span>＋</span></summary>
                           <label class="pg-storage">Storage for price evidence
                             <select data-storage data-storage-market={m.id} aria-label={d.name+" storage"}>
                               {options.length===0 && <option value="">Not verified</option>}
                               {options.map(gb=><option value={String(gb)} selected={gb===initial}>{storage(gb)}</option>)}
                             </select>
                           </label>
-                          {refs.map(r => <div class="pg-price-row" data-price-row data-storage-gb={String(r.storageGB)} data-observed={r.checkedOn} data-expires={r.validThrough} data-summary={storage(r.storageGB)+(r.ramGB?" / "+r.ramGB+" GB RAM":"")+" · "+money(r.amount,r.currency)} data-amount={String(r.amount)} data-cash={money(r.amount,r.currency)} data-reference-kind={r.kind} data-kind={kindLabel(r)} hidden={!fresh(r)}>
-                            <strong>{storage(r.storageGB)}{r.ramGB?" / "+r.ramGB+" GB RAM":""} · {money(r.amount,r.currency)}</strong><small>{kindLabel(r)} · {r.seller}</small>
+                          {refs.map(r => <div class="pg-price-row" data-price-row data-storage-gb={String(r.storageGB)} data-observed={r.checkedOn} data-expires={r.validThrough} data-summary={storage(r.storageGB)+(r.ramGB?" / "+r.ramGB+" GB RAM":"")+" · "+(r.variantLabel?r.variantLabel+" · ":"")+money(r.amount,r.currency)} data-amount={String(r.amount)} data-cash={money(r.amount,r.currency)} data-reference-kind={r.kind} data-kind={kindLabel(r)} hidden={!fresh(r)}>
+                            <strong>{storage(r.storageGB)}{r.ramGB?" / "+r.ramGB+" GB RAM":""} · {money(r.amount,r.currency)}</strong>{r.variantLabel&&<small>{r.variantLabel}</small>}<small>{kindLabel(r)} · {r.seller}</small>
                             <small>{r.observedOn} (observed) · checked {r.checkedOn} · expires {r.validThrough}</small>
                             {r.grade && <small>{r.grade} · {r.battery} · {r.warranty} warranty · {r.modelCode}</small>}
                             {r.kind==="overseas-converted" && <small>Original: {money(r.originalAmount!,r.originalCurrency!)} in {country(r.sourceMarket)}. ECB rate {r.fxDate}. Not a local price; taxes/import costs excluded. <a href={r.fxSource} target="_blank" rel="noopener noreferrer">FX source ↗</a></small>}
@@ -1982,7 +2025,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     "Specifications and prices pending.":"Technische Daten und Preise ausstehend.",
     "Comparison and buying options pending.":"Vergleichs- und Kaufoptionen ausstehend.",
     "Not verified / pending":"Nicht verifiziert / ausstehend",
-    "Research preview · model identity only":"Recherchevorschau · nur Modellidentität",
+    "Research preview · specifications and prices where evidenced":"Recherchevorschau · nur Modellidentität",
     "Filter choices are available now. Numeric filters match approved data only; select Not verified / pending to find incomplete records.":"Filter sind verfügbar. Zahlenfilter berücksichtigen nur freigegebene Daten; wählen Sie Nicht verifiziert / ausstehend für unvollständige Einträge.",
     "No matching models with approved evidence. Reset filters or select Not verified / pending.":"Keine passenden Modelle mit freigegebenen Belegen. Setzen Sie die Filter zurück oder wählen Sie Nicht verifiziert / ausstehend.",
     "Our tablet scope is Apple, Samsung, Lenovo and Amazon across three markets. Research-stage model cards are previews; specifications and prices are displayed only when supported by approved evidence.":"Unser Tablet-Angebot umfasst Apple, Samsung, Lenovo und Amazon in drei Märkten. Modellkarten in Recherche sind Vorschauen; technische Daten und Preise werden nur mit freigegebenen Belegen angezeigt.",
@@ -2082,7 +2125,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     "ONOCRA — TechnoNavigation Made Easy":"ONOCRA — TechnoNavigation leicht gemacht",
     "Switch to English":"Zu Englisch wechseln"
   };
-  Object.assign(german,{"Phones Gallery": "Smartphone-Galerie", "Tablets Gallery": "Tablet-Galerie", "New tablets": "Neue Tablets", "Refurbished tablets": "Generalüberholte Tablets", "Browse tablet models": "Tabletmodelle durchsuchen", "How tablet comparison works": "So funktioniert der Tabletvergleich", "Start tablet comparison →": "Tabletvergleich starten →", "Choose your journey, identify who will use the tablet, rank your preferences, select compatible models, then review the evidence. Tablet comparisons should consider display, portability, Wi-Fi or cellular connectivity, performance, battery, software support and the total cost including accessories.": "Wählen Sie Ihren Weg, bestimmen Sie die Nutzer, ordnen Sie Ihre Wünsche, wählen Sie vergleichbare Modelle und prüfen Sie die Belege. Berücksichtigen Sie Display, Mobilität, WLAN oder Mobilfunk, Leistung, Akku, Software-Unterstützung und Gesamtkosten einschließlich Zubehör.", "Tablet-specific research and scoring require separate validation. No phone scores are transferred to tablets.": "Tablet-Recherche und Bewertungen benötigen eine separate Validierung. Smartphone-Wertungen werden nicht übertragen.", "Tablet research integration is pending. Only tablet identities from the existing catalogue and approved manufacturer specifications are displayed. Prices and exact offers remain withheld until tablet-specific evidence is approved. Confirm Wi-Fi or cellular configuration, storage, accessories, availability and final costs with the seller.": "Die Tablet-Recherche ist noch nicht integriert. Angezeigt werden nur Tabletmodelle aus dem bestehenden Katalog und freigegebene Herstellerangaben. Preise und konkrete Angebote bleiben bis zur Freigabe der Tabletbelege ausgeblendet. Prüfen Sie WLAN- oder Mobilfunkversion, Speicher, Zubehör, Verfügbarkeit und Gesamtkosten beim Händler.", "Compare tablet features, value, independent evidence and personal preferences when the tablet assessment is available.": "Vergleichen Sie Tablet-Funktionen, Preis-Leistung, unabhängige Belege und persönliche Wünsche, sobald die Tablet-Bewertung verfügbar ist.", "Current and previous calendar-year releases. Use dated manufacturer prices where available and reliable seller evidence for discontinued models. Tablet-specific prices are not yet integrated.": "Modelle des aktuellen und vorherigen Kalenderjahrs. Datierte Herstellerpreise oder belastbare Händlerbelege für eingestellte Modelle. Tabletpreise sind noch nicht integriert.", "Compare dated references for the same configuration and condition. Single-source or converted overseas references must be labelled. Tablet pricing is pending.": "Vergleichen Sie datierte Referenzen gleicher Ausstattung und gleichen Zustands. Einzelquellen oder umgerechnete Auslandsreferenzen müssen gekennzeichnet werden. Tabletpreise stehen noch aus.", "The four general retailer links are browsing destinations only. Not every retailer stocks professionally refurbished tablets.": "Die vier Händlerlinks dienen nur der Orientierung. Nicht jeder Händler führt professionell aufbereitete Tablets.", "Our independent research, review selection and verdicts are not influenced by commercial relationships.": "Unsere unabhängige Recherche, Testauswahl und Urteile werden nicht durch Geschäftsbeziehungen beeinflusst.", "Commercial relationships must not influence research, review selection, ranking or verdict. Verify price, configuration, delivery, availability, returns and warranty at the seller.": "Geschäftsbeziehungen dürfen Recherche, Testauswahl, Ranglisten oder Urteile nicht beeinflussen. Prüfen Sie Preis, Ausstattung, Lieferung, Verfügbarkeit, Rückgabe und Garantie beim Händler.", "Show matching tablets ›": "Passende Tablets anzeigen ›", "Search model (e.g. iPad, Galaxy Tab…)": "Modell suchen (z. B. iPad, Galaxy Tab…)", "Close": "Schließen"});
+  Object.assign(german,{"Phones Gallery": "Smartphone-Galerie", "Tablets Gallery": "Tablet-Galerie", "New tablets": "Neue Tablets", "Refurbished tablets": "Generalüberholte Tablets", "Browse tablet models": "Tabletmodelle durchsuchen", "How tablet comparison works": "So funktioniert der Tabletvergleich", "Start tablet comparison →": "Tabletvergleich starten →", "Choose your journey, identify who will use the tablet, rank your preferences, select compatible models, then review the evidence. Tablet comparisons should consider display, portability, Wi-Fi or cellular connectivity, performance, battery, software support and the total cost including accessories.": "Wählen Sie Ihren Weg, bestimmen Sie die Nutzer, ordnen Sie Ihre Wünsche, wählen Sie vergleichbare Modelle und prüfen Sie die Belege. Berücksichtigen Sie Display, Mobilität, WLAN oder Mobilfunk, Leistung, Akku, Software-Unterstützung und Gesamtkosten einschließlich Zubehör.", "Tablet-specific research and scoring require separate validation. No phone scores are transferred to tablets.": "Tablet-Recherche und Bewertungen benötigen eine separate Validierung. Smartphone-Wertungen werden nicht übertragen.", "Tablet research preview: 62 selected models. Source-checked manufacturer references and limited dated indicative prices are shown where evidenced. Production scoring and exact offers remain withheld. Confirm Wi-Fi or cellular configuration, storage, accessories, availability and final costs with the seller.": "Die Tablet-Recherche ist noch nicht integriert. Angezeigt werden nur Tabletmodelle aus dem bestehenden Katalog und freigegebene Herstellerangaben. Preise und konkrete Angebote bleiben bis zur Freigabe der Tabletbelege ausgeblendet. Prüfen Sie WLAN- oder Mobilfunkversion, Speicher, Zubehör, Verfügbarkeit und Gesamtkosten beim Händler.", "Compare tablet features, value, independent evidence and personal preferences when the tablet assessment is available.": "Vergleichen Sie Tablet-Funktionen, Preis-Leistung, unabhängige Belege und persönliche Wünsche, sobald die Tablet-Bewertung verfügbar ist.", "Current and previous calendar-year releases. Use dated manufacturer prices where available and reliable seller evidence for discontinued models. Tablet-specific prices are not yet integrated.": "Modelle des aktuellen und vorherigen Kalenderjahrs. Datierte Herstellerpreise oder belastbare Händlerbelege für eingestellte Modelle. Tabletpreise sind noch nicht integriert.", "Compare dated references for the same configuration and condition. Single-source or converted overseas references must be labelled. Tablet pricing is pending.": "Vergleichen Sie datierte Referenzen gleicher Ausstattung und gleichen Zustands. Einzelquellen oder umgerechnete Auslandsreferenzen müssen gekennzeichnet werden. Tabletpreise stehen noch aus.", "The four general retailer links are browsing destinations only. Not every retailer stocks professionally refurbished tablets.": "Die vier Händlerlinks dienen nur der Orientierung. Nicht jeder Händler führt professionell aufbereitete Tablets.", "Our independent research, review selection and verdicts are not influenced by commercial relationships.": "Unsere unabhängige Recherche, Testauswahl und Urteile werden nicht durch Geschäftsbeziehungen beeinflusst.", "Commercial relationships must not influence research, review selection, ranking or verdict. Verify price, configuration, delivery, availability, returns and warranty at the seller.": "Geschäftsbeziehungen dürfen Recherche, Testauswahl, Ranglisten oder Urteile nicht beeinflussen. Prüfen Sie Preis, Ausstattung, Lieferung, Verfügbarkeit, Rückgabe und Garantie beim Händler.", "Show matching tablets ›": "Passende Tablets anzeigen ›", "Search model (e.g. iPad, Galaxy Tab…)": "Modell suchen (z. B. iPad, Galaxy Tab…)", "Close": "Schließen"});
   let language=new URLSearchParams(location.search).get("lang")==="de"||(/^\/de(?:\/|$)/.test(location.pathname)&&new URLSearchParams(location.search).get("lang")!=="en")?"de":"en";
   const originalText=new WeakMap(),originalAttr=new WeakMap();
   const translate=value=>{
