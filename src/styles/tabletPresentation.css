@@ -218,8 +218,7 @@ html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
 [data-tablet-journey] .flow-nav button[data-act="next"] {
   margin-inline-start: auto;
 }
-[data-tablet-journey]
-  :is(button, a, input, select, summary):focus-visible {
+[data-tablet-journey] :is(button, a, input, select, summary):focus-visible {
   outline: 3px solid var(--tg-focus);
   outline-offset: 2px;
 }
