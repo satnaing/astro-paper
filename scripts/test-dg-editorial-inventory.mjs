@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, buildBmsFocus, buildPlatformScope, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
-assert.equal(rows.length, 393);
+assert.equal(rows.length, 396);
 assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
 assert.ok(rows.every((r) => r.gate === "Held"));
 assert.equal(rows.filter((r) => r.kind === "Video").length, 91);
-assert.equal(rows.filter((r) => r.kind === "Lesson").length, 61);
-assert.equal(rows.filter((r) => r.kind === "Course").length, 69);
+assert.equal(rows.filter((r) => r.kind === "Lesson").length, 62);
+assert.equal(rows.filter((r) => r.kind === "Course").length, 70);
 assert.ok(rows.every((r) => !("url" in r) && !("assessment" in r)));
 const origin = "https://onocra.com/admin/diagnosticsguides";
 const token = "a".repeat(64);
@@ -29,7 +29,7 @@ const call = (url, options, e = env) => onRequest({ request: new Request(url, op
 const anon = await call(origin);
 assert.equal(anon.status, 401);
 assert.equal(dbReads, 0);
-assert.doesNotMatch(await anon.text(), /393|Editorial queue/);
+assert.doesNotMatch(await anon.text(), /396|Editorial queue/);
 assert.equal((await call(origin, { method: "POST", headers })).status, 405);
 assert.equal((await call("https://preview.pages.dev/admin/diagnosticsguides", { headers })).status, 404);
 assert.equal((await call(origin, { headers }, {})).status, 401);
