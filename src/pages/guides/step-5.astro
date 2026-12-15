@@ -6,10 +6,12 @@ import Footer from "@/components/Footer.astro";
 import config from "@/config";
 import { env } from "node:process";
 import PeerCounselling from "@/components/DiagnosticsGuides/PeerCounselling.astro";
+import BmsLearning from "@/components/DiagnosticsGuides/BmsLearning.astro";
 
 // Opt-in only for local development or an explicitly enabled non-production Pages branch.
 // A Pages preview is not an access-control boundary; do not enable on public production.
 const peerPreview = import.meta.env.DEV || (env.ONOCRA_PEER_PREVIEW === "true" && Boolean(env.CF_PAGES_BRANCH) && !["main", "master"].includes(env.CF_PAGES_BRANCH ?? ""));
+const bmsPreview = import.meta.env.DEV || (env.ONOCRA_BMS_PREVIEW === "true" && Boolean(env.CF_PAGES_BRANCH) && !["main", "master"].includes(env.CF_PAGES_BRANCH ?? ""));
 import { buildKnowledgeIndex, publicAvailability } from "@/lib/diagnosticsguides/knowledgeEngine.mjs";
 import dgData0 from "@/data/diagnosticsguides/library.json";
 import dgData1 from "@/data/diagnosticsguides/householdKnowledgeMappings.json";
@@ -238,6 +240,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
           <p id="dg-safety-copy"></p>
         </aside>
         {peerPreview && <PeerCounselling isGerman={isGerman} step5Path={step5Path} />}
+        {bmsPreview && <BmsLearning isGerman={isGerman} previewEnabled={bmsPreview} />}
         <section class="bms-training" id="bms-training" aria-labelledby="bms-training-title" hidden>
           <div class="bms-training-intro">
             <p class="bms-training-kicker">{dgT("LEARN & CERTIFY · BUILD MY SKILLS")}</p>
@@ -1607,6 +1610,17 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     // Build My Skills has its own training destination. Keep the selected IDs for
     // a future course registry; do not redirect to unrelated courses or searches.
     if (zone === "build-skills") {
+      const preview = page.querySelector<HTMLElement>("#dg-bms-learning");
+      if (preview && knowledgeState === "review-pending") {
+        preview.dataset.bmsTopicKey = knowledgeKey;
+        setText("#qh-title", german ? "Ihr Lernweg – Vorschau" : "Your learning pathway — preview");
+        setText("#qh-status-label", german ? "VORSCHAU" : "PREVIEW");
+        setText("#qh-message", german ? "Redaktionelle Vorschau: Lernmaterial im Entwurf, keine veröffentlichte Schulung oder Zertifizierung." : "Editorial preview: draft learning material, not published training or certification.");
+        ["#qh-ready", "#qh-route"].forEach(selector => setHidden(selector, false));
+        ["#qh-command-strip", "#qh-matrix", "#qh-media-panel", "#bms-training"].forEach(selector => setHidden(selector, true));
+        preview.dispatchEvent(new Event("bms:select"));
+        return;
+      }
       const training = page.querySelector<HTMLElement>("#bms-training");
       if (training) training.dataset.courseKey = `${area}/${category}/${issue}`;
       setText("#bms-training-title", issueLabel);
