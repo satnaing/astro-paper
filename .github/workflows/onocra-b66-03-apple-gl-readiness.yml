@@ -133,7 +133,7 @@ jobs:
             await item.screenshot({path:path.join(out,tag+'-vm-'+topic+'.png')});
           }
 
-          
+
           assert.equal(errors.length,0,errors.join('\n'));
           await board.locator('.b65-hero').screenshot({path:path.join(out,tag+'-hero.png')});
           if(region==='US')await board.screenshot({path:path.join(out,tag+'-verdict.png')});

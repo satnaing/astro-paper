@@ -6,6 +6,7 @@ on:
       - "functions/admin/diagnosticsguides.js"
       - "functions/admin/diagnosticsguides-readiness.js"
       - "scripts/test-dg-operational-readiness.mjs"
+      - "scripts/dg-json-test-loader.mjs"
       - "functions/_lib/dg-eai-handoff.json"
       - "functions/_lib/dg-bms-focus.json"
       - "functions/_lib/dg-platform-scope.json"
@@ -40,11 +41,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: node scripts/test-dg-editorial-inventory.mjs
-      - run: node scripts/test-dg-editorial-audit.mjs
-      - run: node scripts/test-dg-editorial-quality.mjs
-      - run: node scripts/test-dg-editorial-release.mjs
+      - run: node --import ./scripts/dg-json-test-loader.mjs scripts/test-dg-editorial-inventory.mjs
+      - run: node --import ./scripts/dg-json-test-loader.mjs scripts/test-dg-editorial-audit.mjs
+      - run: node --import ./scripts/dg-json-test-loader.mjs scripts/test-dg-editorial-quality.mjs
+      - run: node --import ./scripts/dg-json-test-loader.mjs scripts/test-dg-editorial-release.mjs
       - run: node scripts/test-dg-knowledge-engine.mjs
       - run: node scripts/test-dg-bms-preview.mjs
       - run: node scripts/test-dg-peer-counselling.mjs
-      - run: node scripts/test-dg-operational-readiness.mjs
+      - run: node --import ./scripts/dg-json-test-loader.mjs scripts/test-dg-operational-readiness.mjs

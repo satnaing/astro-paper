@@ -737,7 +737,7 @@ const ctsComparison = buildCTSComparisonIndex(
   const b65Price = (primary: any, other: any): string => {
     const p = b44Pair(primary, other);
     if (!p)
-      return `<div class="b65-price" data-b65-price="unmatched"><h4>${b30Text("Price difference", "Preisunterschied")}</h4><p>${b30Text("No matching current price pair. Compare actual offers before paying extra.", "Kein aktuelles vergleichbares Preispaar. Vor Mehrkosten tatsächliche Angebote vergleichen.")}</p></div>`;
+      return `<div class="b65-price" data-b65-price="unmatched"><h4>${b30Text("Price difference", "Preisunterschied")}</h4><p>${b30Text("No matching current price pair. Compare actual offers before paying extra.", "Kein aktuelles vergleichbares Preispaar. Vor Mehrkosten tatsächliche Angebote vergleichen.")}</p><div data-b6604-price="alternative"><strong>${safeText(other.name, 70)}</strong>${b44PriceLine(other)}</div><div data-b6604-price="primary"><strong>${safeText(primary.name, 70)}</strong>${b44PriceLine(primary)}</div><small class="b65-note">${b30Text("Individual references are indicative. Different conditions, storage, dates or missing evidence can prevent a like-for-like comparison.", "Einzelne Richtpreise sind unverbindlich. Unterschiedlicher Zustand, Speicher, Datumsangaben oder fehlende Nachweise können einen direkten Vergleich verhindern.")}</small></div>`;
     if (!(
       Number.isFinite(p.a.amount) &&
       Number.isFinite(p.b.amount) &&
