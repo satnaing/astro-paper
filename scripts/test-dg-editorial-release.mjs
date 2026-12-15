@@ -7,7 +7,7 @@ import { RELEASE_POLICY, sourceEligible, releaseState, onRequest } from "../func
 
 const revision=await editorialRevision();
 const records=buildEditorialInventory(true);
-assert.equal(records.length,350);
+assert.equal(records.length,362);
 assert.ok(records.every(row=>!sourceEligible(row)));
 const row={kind:"Diagnostic pack",record:{status:"approved-for-publication",publicationAllowed:true,releaseAccess:"free",releaseAudience:"general-guidance",releaseMarkets:["US","UK","DE"],releaseLanguages:["en","de"]}};
 const quality={accepted:true,review:{event_id:12},head:34};
@@ -88,3 +88,10 @@ db.exec("UPDATE review_admin_sessions SET expires_at=1");
 assert.equal((await get()).status,401);
 assert.equal((await post()).status,401);
 db.close();
+
+for(const kind of ["External training reference","Digital product reference"]){
+  const refs=records.filter(r=>r.kind===kind);
+  assert.equal(refs.length,6);
+  assert.ok(refs.every(r=>!sourceEligible(r)));
+  assert.equal(sourceEligible({...row,kind}),false);
+}
