@@ -7,7 +7,7 @@ import { RELEASE_POLICY, sourceEligible, releaseState, onRequest } from "../func
 
 const revision=await editorialRevision();
 const records=buildEditorialInventory(true);
-assert.equal(records.length,400);
+assert.equal(records.length,406);
 assert.ok(records.every(row=>!sourceEligible(row)));
 const row={kind:"Diagnostic pack",record:{status:"approved-for-publication",publicationAllowed:true,releaseAccess:"free",releaseAudience:"general-guidance",releaseMarkets:["US","UK","DE"],releaseLanguages:["en","de"]}};
 const quality={accepted:true,review:{event_id:12},head:34};
@@ -60,8 +60,8 @@ assert.equal((await post({}, {env:{...env,DG_RELEASE_WRITES_ENABLED:"false"}})).
 assert.equal((await post({}, {headers:{Origin:"https://other.example"}})).status,403);
 assert.equal((await post({csrf:"wrong"})).status,403);
 assert.equal((await post({revision:"0".repeat(64)})).status,409);
-assert.equal((await post({decision:"publish"})).status,400);
-assert.equal((await post({note:" "})).status,400);
+assert.equal((await post({decision:"publish"})).status,406);
+assert.equal((await post({note:" "})).status,406);
 assert.equal((await post({decision:"authorize"})).status,409);
 assert.equal(events().length,0);
 // Even fully accepted internal quality cannot bypass an unapproved source.
