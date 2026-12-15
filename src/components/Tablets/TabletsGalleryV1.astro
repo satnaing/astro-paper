@@ -369,8 +369,41 @@ function spec(d:Device,market:Market,key:string){
 }
 const storage=(gb:number)=>gb>=1024&&gb%1024===0?gb/1024+" TB":gb+" GB";
 function sizes(d:Device,m:Market,key:string){const v=spec(d,m,key)?.value||"";const out:number[]=[];for(const x of v.replace(/\([^)]*\)/g,"").matchAll(/((?:\d+(?:\.\d+)?\s*[/,]\s*)*\d+(?:\.\d+)?)\s*(GB|TB)\b/gi)){for(const n of x[1].split(/[/,]/).map(Number)){const gb=n*(x[2].toUpperCase()==="TB"?1024:1);if(gb>0&&gb<=(key==="ram"?128:8192))out.push(gb);}}return [...new Set(out)].sort((a,b)=>a-b);}
-const optionsFor=(d:Device,m:Market)=>[...new Set([...sizes(d,m,"storage"),...pricesFor(d,m).map(r=>r.storageGB)])].sort((a,b)=>a-b);
-function specData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,specFields.map(({key,label})=>{const field=spec(d,m.id,key);return {label,value:field?.value||"Not verified",source:field?.source,scope:field?.scope};})]));}
+type PreviewField={key:string;value?:unknown;display:{en:string;de:string};sourceUrl:string;scope:string;previewApproved:boolean;scoringApproved:boolean};
+function previewField(d:Device,key:string):PreviewField|undefined{
+ const model=previewById.get(d.id);
+ const rows=Object.values(model?.groups??{}).flat() as unknown as PreviewField[];
+ return rows.find(r=>r.key===key&&r.previewApproved===true&&r.scoringApproved===false&&!!manufacturerURL(r.sourceUrl,d.brand));
+}
+function previewSizes(d:Device,m:Market,key:"ram"|"storage"):number[]{
+ const field=previewField(d,key==="ram"?"GL:ram":"GL:storage"),v=field?.value;
+ let values:unknown[]=[];
+ if(typeof v==="number") values=[v];
+ else if(Array.isArray(v))values=v;
+ else if(v&&typeof v==="object"){
+   const o=v as Record<string,unknown>;
+   if(key==="ram"&&Array.isArray(o.pairs_ram_storage_GB))values=o.pairs_ram_storage_GB.map(p=>Array.isArray(p)?p[0]:undefined);
+   else if(key==="storage"&&Array.isArray(o.storage_GB_options))values=o.storage_GB_options;
+   else if(key==="ram"&&Object.keys(o).every(k=>/^(?:\d+(?:\/\d+)*(?: GB| TB)?)$/.test(k)))values=Object.values(o);
+ }
+ const checked=values.filter((x):x is number=>typeof x==="number"&&Number.isInteger(x)&&x>0&&x<=(key==="ram"?128:8192));
+ return [...new Set([...sizes(d,m,key),...checked])].sort((a,b)=>a-b);
+}
+const optionsFor=(d:Device,m:Market)=>[...new Set([...previewSizes(d,m,"storage"),...pricesFor(d,m).map(r=>r.storageGB)])].sort((a,b)=>a-b);
+function specData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,specFields.map(({key,label})=>{
+ const field=spec(d,m.id,key);
+ if(field)return {label,...field};
+ const mapped:Record<string,string>={display:"additional:display_size",cameras:"GL:camera_equipment",battery:"GL:battery_capacity",network:"GL:network"};
+ const row=mapped[key]?previewField(d,mapped[key]):undefined;
+ if(!row)return {label,value:"Not verified"};
+ const v=row.value as Record<string,unknown>|undefined;
+ let value="";
+ if(key==="display"&&typeof row.value==="number"&&row.value>0)value=row.value+" inches";
+ if(key==="cameras"&&typeof v?.rearMP==="number"&&v.rearMP>0)value=v.rearMP+" MP rear";
+ if(key==="battery"&&typeof v?.typical_mAh==="number"&&v.typical_mAh>0)value=v.typical_mAh+" mAh";
+ if(key==="network")value=row.display.en;
+ return {label,value:value||"Not verified",source:row.sourceUrl,scope:row.scope};
+})]));}
 // The staged T06 tablet prices were not supplied or approved for live display.
 // Typed empty feed retains the visual card contract without importing phone prices.
 type Row={kind:"manufacturer-new"|"local-single-source"|"overseas-converted";market:Market;sourceMarket:Market;storageGB:number;ramGB?:number;amount:number;currency:string;seller:string;checkedOn:string;validThrough:string;observedOn:string;grade?:string;battery?:string;warranty?:string;modelCode?:string;originalAmount?:number;originalCurrency?:string;fxDate?:string;fxSource?:string;taxBasis?:string;note?:string;policyUrl?:string;sourceUrl:string;purchaseUrl?:string;variantLabel?:string};
@@ -383,7 +416,7 @@ const pricesFor=(d:Device,m:Market):Row[]=>{
 };
 const fresh=(r:Row)=>r.checkedOn<=today&&today<=r.validThrough;
 const money=(v:number,currency:string)=>new Intl.NumberFormat("en",{style:"currency",currency}).format(v);
-const kindLabel=(r:Row)=>r.kind==="manufacturer-new"?"Manufacturer · dated reference":r.kind==="local-single-source"?"Single seller · indicative":"Estimated overseas equivalent · conditional";
+const kindLabel=(r:Row)=>r.kind==="manufacturer-new"?"Preview · manufacturer reference":r.kind==="local-single-source"?"Preview · refurbished reference":"Estimated overseas equivalent · conditional";
 const country=(id:Market)=>markets.find(m=>m.id===id)?.label??id;
 const comparisonLink="/tablets/reviews/";
 const appleSpecimenIds=new Set(["tablet-ipad-pro-13-m4","tablet-ipad-pro-13-m5"]);
@@ -467,7 +500,7 @@ const hubRetailers: Record<Market, HubRetailer[]> = {
 };
 
 function dropdownVendors(d:Device,m:Market){const isNew=trackFor(d)==="new";const url=isNew?official[d.brand]?.[m]:undefined;return [...(url?[{seller:d.brand,url,logo:brandLogo(d.brand),note:"Official regional manufacturer catalogue. Check the chosen model and exact configuration on the platform."}]:[]),...hubRetailers[m].map(store=>({...store,logo:exists(store.logo)?store.logo:undefined,note:isNew?"General retailer catalogue. Confirm sealed-new condition, exact model, stock, warranty and total price. Not a manufacturer-price source.":"General retailer catalogue. Search for professionally refurbished devices; availability and qualification are not verified. Check grade, battery, warranty and exact configuration."}))];}
-function buyerData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,{storage:optionsFor(d,m.id),ram:sizes(d,m.id,"ram"),vendors:dropdownVendors(d,m.id),menuVendors:dropdownVendors(d,m.id),offers:[]} ]));}
+function buyerData(d:Device){return Object.fromEntries(markets.map(m=>[m.id,{storage:optionsFor(d,m.id),ram:previewSizes(d,m.id,"ram"),vendors:dropdownVendors(d,m.id),menuVendors:dropdownVendors(d,m.id),offers:[]} ]));}
 const sellerDisclosure="At present, ONOCRA has no commission or affiliate arrangements with the selected selling platforms. We provide these links for the convenience of our valued visitors. If any commercial or commission arrangement materialises in the future, we will transparently disclose it before you follow the relevant links.";
 const brandMovies=brands.map(b=>({brand:b,path:"/tablets/onocra-"+b.toLowerCase()+"-motion.mp4",poster:"/tablets/onocra-"+b.toLowerCase()+"-motion-poster.webp"})).map(m=>({...m,available:exists(m.path),poster:exists(m.poster)?m.poster:undefined}));
 const motionInitial=brandMovies.find(m=>m.available)??brandMovies[0];
