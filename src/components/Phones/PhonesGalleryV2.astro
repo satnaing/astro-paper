@@ -6,6 +6,7 @@
 // Retains the single gallery-specific header, sidebar and vertical EN/DE rail.
 // Retains V3 catalogue, verified specification and B44 price gates.
 import Layout from "@/layouts/Layout.astro";
+import OnocraAdSlot from "@/components/OnocraAdSlot.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
 import ComparisonIntro from "@/components/Phones/ComparisonIntro.astro";
 import CaringGuidePopup from "@/components/Phones/CaringGuidePopup.astro";
@@ -589,7 +590,9 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
           </section>
         </div>
         <section id="advertising" class="pg-ad" aria-label="Advertising space">
-          <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT · RESERVED SPACE</strong><p>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
+          <OnocraAdSlot placement="phones-gallery-main">
+            <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT · RESERVED SPACE</strong><p>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
+          </OnocraAdSlot>
         </section>
         <CaringGuidePopup comparisonLink={comparisonLink} />
         <section id="gallery-models" aria-label="Browse phone models">
@@ -749,7 +752,9 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     </section>
     <p class="pg-footer-note">ONOCRA · Compare independently. Choose with confidence. <a href="/phones/#choose-stores" data-astro-reload>Stores &amp; buying platforms →</a></p>
         <section id="advertising-footer" class="pg-ad" aria-label="Advertising space">
-          <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT · RESERVED SPACE</strong><p>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
+          <OnocraAdSlot placement="phones-gallery-footer">
+            <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT · RESERVED SPACE</strong><p>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
+          </OnocraAdSlot>
         </section>
     </div></div>
 
