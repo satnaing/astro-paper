@@ -475,6 +475,76 @@ const t = (en: string, german: string) => (de ? german : en);
     filter: none !important;
     text-shadow: none !important;
   }
+  /* Tablet mobile: compact floating controls, without altering desktop or actions. */
+  @media (max-width: 899px) {
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      #oc-site-rail:not([hidden]) {
+      width: 32px !important;
+      gap: 3px !important;
+    }
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      #oc-site-rail
+      :is(a, button) {
+      width: 32px !important;
+      min-width: 32px !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      gap: 0 !important;
+      padding: 2px !important;
+      border-radius: 6px !important;
+      font-size: 10px !important;
+    }
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      #oc-site-rail
+      img {
+      width: 22px !important;
+      height: 24px !important;
+    }
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      #oc-site-rail
+      svg {
+      width: 19px !important;
+      height: 19px !important;
+    }
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      #oc-site-rail
+      :is([data-oc-ask], [data-oc-wa])
+      span {
+      display: none !important;
+    }
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      > #onocra-vertical-scroll-top {
+      width: 32px !important;
+      min-width: 32px !important;
+      max-width: 32px !important;
+      height: 34px !important;
+      min-height: 34px !important;
+      max-height: 34px !important;
+      gap: 0 !important;
+      padding: 2px !important;
+      border-radius: 6px !important;
+    }
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      > #onocra-vertical-scroll-top
+      .onocra-rail-top-arrow {
+      width: 24px !important;
+      height: 26px !important;
+      font-size: 16px !important;
+    }
+    html:has([data-tablet-gallery], [data-tablet-journey])
+      body
+      > #onocra-vertical-scroll-top
+      .onocra-rail-top-label {
+      display: none !important;
+    }
+  }
 </style>
 <script is:inline data-astro-rerun>
   (() => {
