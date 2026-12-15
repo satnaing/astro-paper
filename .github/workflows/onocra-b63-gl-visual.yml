@@ -15,11 +15,12 @@ jobs:
   integrate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: "11.3.0"
@@ -174,6 +175,73 @@ jobs:
           done
           if [ "$ready" != 1 ]; then cat "$RUNNER_TEMP/b63-visual-review/server.log"; exit 1; fi
           node "$RUNNER_TEMP/b63-pw/test.cjs"
+      - name: Publish GL presentation safely
+        if: inputs.publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=src/pages/phones/reviews/verdict/index.astro
+          git add -- "$target"
+          if git diff --cached --quiet; then echo 'B63 already applied'; exit 0; fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base=$(git rev-parse HEAD)
+          git commit -m 'B63: visual-first GL comparisons and paired evidence'
+          candidate=$(git rev-parse HEAD)
+          # Never overwrite another workstream. If main advances, carry only
+          # the reviewed GL change onto the new base and validate it again.
+          revalidate() (
+            set -euo pipefail
+            pnpm install --frozen-lockfile
+            pnpm run build
+            python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b63-visual-review/revalidation-server.log" 2>&1 &
+            server=$!
+            trap 'kill "$server" 2>/dev/null || true' EXIT
+            ready=0
+            for i in {1..30}; do
+              if curl -fsS http://127.0.0.1:4173/phones/reviews/verdict/ -o /dev/null 2>/dev/null; then ready=1; break; fi
+              sleep 1
+            done
+            test "$ready" = 1
+            node "$RUNNER_TEMP/b63-pw/test.cjs"
+          )
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin refs/heads/main
+            remote=$(git rev-parse FETCH_HEAD)
+            if [ "$remote" != "$base" ]; then
+              if ! git diff --quiet "$base" "$remote" -- "$target"; then
+                if git diff --quiet "$candidate" "$remote" -- "$target"; then
+                  echo 'B63 identical presentation is already on main.'
+                  exit 0
+                fi
+                echo '::error::The GL source itself changed on main. Start a fresh workflow dispatch; no remote changes overwritten.'
+                exit 1
+              fi
+              git diff --quiet
+              git diff --cached --quiet
+              git checkout --detach "$remote"
+              git cherry-pick "$candidate"
+              git diff --check "$remote" HEAD
+              test "$(git diff --name-only "$remote" HEAD)" = "$target"
+              base="$remote"
+              candidate=$(git rev-parse HEAD)
+              revalidate
+            fi
+            if git push origin HEAD:main; then
+              echo 'B63 published with all concurrent updates preserved.'
+              git rev-parse HEAD
+              exit 0
+            fi
+            git fetch --no-tags origin refs/heads/main
+            if [ "$(git rev-parse FETCH_HEAD)" = "$base" ]; then
+              echo '::error::Push failed without main advancing. Check repository permissions or branch protection.'
+              exit 1
+            fi
+            echo "Main advanced during publication attempt $attempt; checking latest base."
+          done
+          echo '::error::Main is still changing. Start a fresh workflow dispatch when parallel merges finish. No force push attempted.'
+          exit 1
       - name: Save browser review
         if: always()
         uses: actions/upload-artifact@v4
@@ -182,15 +250,3 @@ jobs:
           path: ${{ runner.temp }}/b63-visual-review/
           if-no-files-found: warn
           retention-days: 14
-      - name: Publish GL presentation only
-        if: inputs.publish
-        shell: bash
-        run: |
-          set -euo pipefail
-          git add -- src/pages/phones/reviews/verdict/index.astro
-          if git diff --cached --quiet; then echo 'B63 already applied'; exit 0; fi
-          git diff --cached --check
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'B63: visual-first GL comparisons and paired evidence'
-          git push origin HEAD:main
