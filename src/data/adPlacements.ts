@@ -1,20 +1,70 @@
-// ADS-07D: manual advertising only. Consent and live ad serving are separate.
+// ADS-07F: verified public AdSense unit IDs, shared by EN and DE.
+// Live ads, vertical rails and review placements are independently gated.
 export const publisherId = "ca-pub-7559507412843063";
+
+type PlacementConfig = {
+  route: string;
+  slot: string;
+  format: "horizontal" | "vertical";
+  stage: "core" | "sidebar" | "review" | "hold";
+};
 
 export const adPlacements = {
   "homepage-footer": {
     route: "/",
-    slot: import.meta.env.PUBLIC_ONOCRA_AD_SLOT_HOME_FOOTER,
+    slot: "1871594520",
+    format: "horizontal",
+    stage: "core",
   },
   "phones-gallery-main": {
     route: "/phones/gallery/",
-    slot: import.meta.env.PUBLIC_ONOCRA_AD_SLOT_PHONES_MAIN,
+    slot: "4165576217",
+    format: "horizontal",
+    stage: "core",
   },
   "phones-gallery-footer": {
     route: "/phones/gallery/",
-    slot: import.meta.env.PUBLIC_ONOCRA_AD_SLOT_PHONES_FOOTER,
+    slot: "1751165861",
+    format: "horizontal",
+    stage: "core",
   },
-} as const;
+  "phones-gallery-sidebar": {
+    route: "/phones/gallery/",
+    slot: "5631389486",
+    format: "vertical",
+    stage: "sidebar",
+  },
+  "tablets-gallery-main": {
+    route: "/tablets/gallery/",
+    slot: "2761683567",
+    format: "horizontal",
+    stage: "core",
+  },
+  "tablets-gallery-footer": {
+    route: "/tablets/gallery/",
+    slot: "8241561751",
+    format: "horizontal",
+    stage: "core",
+  },
+  "tablets-gallery-sidebar": {
+    route: "/tablets/gallery/",
+    slot: "1500572780",
+    format: "vertical",
+    stage: "sidebar",
+  },
+  "phones-flagship-reviews": {
+    route: "/phones/flagship-reviews/",
+    slot: "6317785193",
+    format: "horizontal",
+    stage: "review",
+  },
+  "phones-reviews-sidebar": {
+    route: "/phones/flagship-reviews/",
+    slot: "8062111703",
+    format: "vertical",
+    stage: "hold",
+  },
+} as const satisfies Record<string, PlacementConfig>;
 
 export type AdPlacement = keyof typeof adPlacements;
 
@@ -28,9 +78,21 @@ export function getAdSlot(placement: AdPlacement, pathname: string) {
 
   const route =
     pathname.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/\/+$/, "") + "/";
-  const entry = adPlacements[placement];
-  if (!entry || entry.route !== route) return null;
+  const entry: PlacementConfig = adPlacements[placement];
 
-  const slot = entry.slot;
-  return typeof slot === "string" && /^\d{10}$/.test(slot) ? slot : null;
+  if (!entry || entry.route !== route || entry.stage === "hold") return null;
+  if (
+    entry.stage === "sidebar" &&
+    import.meta.env.PUBLIC_ONOCRA_ADSENSE_SIDEBARS !== "true"
+  ) {
+    return null;
+  }
+  if (
+    entry.stage === "review" &&
+    import.meta.env.PUBLIC_ONOCRA_ADSENSE_REVIEWS !== "true"
+  ) {
+    return null;
+  }
+
+  return /^\d{10}$/.test(entry.slot) ? entry.slot : null;
 }
