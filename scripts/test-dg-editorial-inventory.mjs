@@ -133,7 +133,7 @@ for(const r of robotics.filter(r=>r.kind==="Lesson")){
   assert.equal(l.practice.submission,"none");
   assert.equal(l.credit,"none");
   assert.equal(l.topicKeys.length,0);
-  assert.match(l.proposedTopicKey,/^robotics\/robotics-foundations\//);
+  assert.ok(l.proposedTopicKey.startsWith("robotics/robotics-foundations/"));
   assert.ok(l.assessment.options.some(o=>o.id===l.assessment.correctOptionId));
   for(const field of [l.title,l.learn,l.practice.instructions,l.practice.selfCheck,l.assessment.question,l.assessment.explanation])assert.ok(field.en.trim()&&field.de.trim());
   assert.ok(l.sourceIds.every(id=>robotics.some(r=>r.kind==="Source"&&r.id===id)));
