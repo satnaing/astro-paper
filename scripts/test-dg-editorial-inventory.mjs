@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, buildBmsFocus, buildPlatformScope, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
-assert.equal(rows.length, 400);
+assert.equal(rows.length, 406);
 assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
 assert.ok(rows.every((r) => r.gate === "Held"));
-assert.equal(rows.filter((r) => r.kind === "Video").length, 95);
+assert.equal(rows.filter((r) => r.kind === "Video").length, 101);
 assert.equal(rows.filter((r) => r.kind === "Lesson").length, 62);
 assert.equal(rows.filter((r) => r.kind === "Course").length, 70);
 assert.ok(rows.every((r) => !("url" in r) && !("assessment" in r)));
@@ -29,7 +29,7 @@ const call = (url, options, e = env) => onRequest({ request: new Request(url, op
 const anon = await call(origin);
 assert.equal(anon.status, 401);
 assert.equal(dbReads, 0);
-assert.doesNotMatch(await anon.text(), /400|Editorial queue/);
+assert.doesNotMatch(await anon.text(), /406|Editorial queue/);
 assert.equal((await call(origin, { method: "POST", headers })).status, 405);
 assert.equal((await call("https://preview.pages.dev/admin/diagnosticsguides", { headers })).status, 404);
 assert.equal((await call(origin, { headers }, {})).status, 401);
@@ -38,8 +38,22 @@ assert.equal(ok.status, 200);
 assert.match(ok.headers.get("Cache-Control"), /no-store/);
 assert.match(ok.headers.get("X-Robots-Tag"), /noindex/);
 const html = await ok.text();
-assert.match(html, /95 matches/);
-assert.match(html, /Page 1 of 2/);
+assert.match(html, /101 matches/);
+const videoCount = rows.filter(r => r.kind === "Video").length;
+const pageSize = 50;
+const videoPages = Math.ceil(videoCount / pageSize);
+assert.ok(html.includes(`Page 1 of ${videoPages}`));
+assert.equal((html.match(/<td>Video<br>/g) || []).length, Math.min(pageSize, videoCount));
+for (let page = 2; page <= videoPages; page++) {
+  const response = await call(origin + "?kind=Video&page=" + page, { headers });
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  assert.ok(body.includes(`Page ${page} of ${videoPages}`));
+  assert.equal((body.match(/<td>Video<br>/g) || []).length, Math.min(pageSize, videoCount - (page - 1) * pageSize));
+}
+const beyondLast = await call(origin + "?kind=Video&page=" + (videoPages + 1), { headers });
+assert.equal(beyondLast.status, 200);
+assert.ok((await beyondLast.text()).includes(`Page ${videoPages} of ${videoPages}`));
 assert.doesNotMatch(html, /correctOptionId|https:\/\/www\.professormesser/);
 const empty = await call(origin + "?q=%3Cscript%3E", { headers });
 const emptyHtml = await empty.text();
