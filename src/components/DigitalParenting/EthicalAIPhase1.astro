@@ -788,6 +788,25 @@ const sources = [
           </p>
         </article>
       ))}
+      <article class="eai-course">
+        <h3>{t("Ethical AI learning pathway", "Lernpfad zur KI-Ethik")}</h3>
+        <p>
+          {
+            t(
+              "T02 remains free: An Introduction to Ethical Boundaries. Intermediate and advanced training may carry a modest fee in the future. Essential safety guidance stays free.",
+              "T02 bleibt kostenlos: Einführung in ethische Grenzen. Aufbau- und Vertiefungskurse können künftig eine geringe Gebühr kosten. Grundlegende Sicherheitshinweise bleiben kostenlos."
+            )
+          }
+        </p>
+        <p>
+          {
+            t(
+              "Planned intermediate course: applying ethical boundaries in everyday life through family exercises and fictional case studies.",
+              "Geplanter Aufbaukurs: ethische Grenzen im Alltag anhand von Familienübungen und erfundenen Fallbeispielen anwenden."
+            )
+          }
+        </p>
+      </article>
       <article class="eai-course" id="eai-t05">
         <p class="eai-kicker">
           EAI-T05 · 60 min · {t("Advanced course", "Vertiefungskurs")}
@@ -818,10 +837,12 @@ const sources = [
           <li>{t("Assessment and reflection", "Prüfung und Reflexion")}</li>
         </ol>
         <p>
-          <strong>
-            {t("Planned UK price:", "Geplanter Preis im Vereinigten Königreich:")}
-          </strong>{" "}
-          £4.99
+          {
+            t(
+              "A modest fee may apply in the future. Pricing is not yet approved.",
+              "Künftig kann eine geringe Gebühr anfallen. Preise sind noch nicht freigegeben."
+            )
+          }
         </p>
         <p class="eai-small">
           {
