@@ -37,8 +37,10 @@ const models = db.models.map(m => {
       : d && Number.isInteger(d.year) && d.year > 2000 && d.year <= now
         ? d.year
         : null;
-  return { ...m, year, image };
-});
+  // Apple confirms the iPad mini (6th generation) was introduced in 2021.
+  // https://support.apple.com/en-us/111886
+  return { ...m, year: m.id === "tablet-ipad-mini-6" ? 2021 : year, image };
+}).filter(m => m.year === null || (m.year >= now - 4 && m.year <= now));
 const data = JSON.stringify({
   models,
   prices: db.prices,
