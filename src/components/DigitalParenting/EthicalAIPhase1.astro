@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
 import homeworkCourse from "@/data/diagnosticsguides/ethicalAIHomework.json";
+import wellbeingCourse from "@/data/diagnosticsguides/ethicalAIWellbeing.json";
 interface Props {
   lang: "en" | "de";
   mode: "hub" | "training";
@@ -386,18 +387,23 @@ const courses = [
   },
 ];
 const local = (value: { en: string; de: string }) => value[lang];
-courses.push({
-  id: homeworkCourse.id,
-  title: local(homeworkCourse.title),
-  duration: homeworkCourse.duration,
-  intro: local(homeworkCourse.intro),
-  lessons: homeworkCourse.lessons.map(lesson => ({
-    title: local(lesson.title),
-    body: local(lesson.body),
-    task: local(lesson.task),
-  })),
-  quiz: [],
-});
+const additionalCourses = [homeworkCourse, wellbeingCourse];
+for (const course of additionalCourses) {
+  courses.push({
+    id: course.id,
+    title: local(course.title),
+    duration: course.duration,
+    intro: local(course.intro),
+    lessons: course.lessons.map(lesson => ({
+      title: local(lesson.title),
+      body: local(lesson.body),
+      task: local(lesson.task),
+    })),
+    quiz: [],
+  });
+}
+const courseReflection = (id: string) =>
+  additionalCourses.find(course => course.id === id)?.reflection;
 const sources = [
   {
     label: "UNESCO · AI competency framework for students",
@@ -406,6 +412,18 @@ const sources = [
   {
     label: "UNICEF · Guidance on AI and children (v3)",
     url: "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+  },
+  {
+    label: "UNICEF · Parenting in the AI age",
+    url: "https://www.unicef.org/parenting/digital-parenting/how-approach-ai-children",
+  },
+  {
+    label: "eSafety · AI chatbots and companions",
+    url: "https://www.esafety.gov.au/newsroom/blogs/ai-chatbots-and-companions-risks-to-children-and-young-people",
+  },
+  {
+    label: "klicksafe · Mein Kind und KI",
+    url: "https://www.klicksafe.de/materialien/mein-kind-und-ki-aufwachsen-mit-kuenstlicher-naehe",
   },
   {
     label: "NSPCC · Report Remove (UK)",
@@ -442,8 +460,8 @@ const sources = [
             <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
             <p>
               {t(
-                "Three free course previews in Diagnostics & Guides. No account or child details required.",
-                "Drei kostenlose Kursvorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich."
+                "Four free course previews in Diagnostics & Guides. No account or child details required.",
+                "Vier kostenlose Kursvorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich."
               )}
             </p>
             <a
@@ -761,8 +779,8 @@ const sources = [
             <strong>
               {t("Completion reflection:", "Abschlussreflexion:")}
             </strong>{" "}
-            {c.id === homeworkCourse.id
-              ? local(homeworkCourse.reflection)
+            {courseReflection(c.id)
+              ? local(courseReflection(c.id)!)
               : t(
                   "Explain one ethical rule, one learning habit and one action to take if someone is harmed.",
                   "Erklären Sie eine ethische Regel, eine Lerngewohnheit und eine Handlung, falls jemandem geschadet wird."

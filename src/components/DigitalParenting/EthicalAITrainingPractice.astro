@@ -1,5 +1,6 @@
 ---
 import homeworkCourse from "@/data/diagnosticsguides/ethicalAIHomework.json";
+import wellbeingCourse from "@/data/diagnosticsguides/ethicalAIWellbeing.json";
 interface Props {
   lang: "en" | "de";
   courseId: string;
@@ -386,29 +387,31 @@ const baseScenarios = foundation
         ),
       },
     ];
-const homework = courseId === homeworkCourse.id;
+const additionalCourse = [homeworkCourse, wellbeingCourse].find(
+  course => course.id === courseId
+);
 const local = (value: { en: string; de: string }) => value[lang];
-const objectives = homework
-  ? homeworkCourse.objectives.map(local)
+const objectives = additionalCourse
+  ? additionalCourse.objectives.map(local)
   : baseObjectives;
-const timing = homework
-  ? homeworkCourse.timing.map(item => [item.minutes, local(item.title)])
+const timing = additionalCourse
+  ? additionalCourse.timing.map(item => [item.minutes, local(item.title)])
   : baseTiming;
-const questions: Question[] = homework
-  ? homeworkCourse.questions.map(item => ({
+const questions: Question[] = additionalCourse
+  ? additionalCourse.questions.map(item => ({
       q: local(item.q),
       choices: item.choices.map(local),
       correct: item.correct,
       why: local(item.why),
     }))
   : baseQuestions;
-const scenarios = homework
-  ? homeworkCourse.scenarios.map(item => ({
+const scenarios = additionalCourse
+  ? additionalCourse.scenarios.map(item => ({
       title: local(item.title),
       body: local(item.body),
     }))
   : baseScenarios;
-const homeworkProcess = homeworkCourse.process.map(local);
+const additionalProcess = additionalCourse?.process.map(local) ?? [];
 ---
 
 <section
@@ -450,8 +453,8 @@ const homeworkProcess = homeworkCourse.process.map(local);
   <h4>{t("Remember the process", "Merke dir den Ablauf")}</h4>
   <ol class="eai-process" aria-label={t("Learning sequence", "Lernablauf")}>
     {
-      (homework
-        ? homeworkProcess
+      (additionalCourse
+        ? additionalProcess
         : foundation
           ? [
               t("Try first", "Selbst versuchen"),
