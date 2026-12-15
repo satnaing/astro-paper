@@ -51,7 +51,7 @@ jobs:
           git diff --check
           git add -u -- . ':!.github/workflows'
           git diff --cached --check
-      - name: Validate full repository
+      - name: Validate lint, full build and SEO before cleanup
         run: |
           set -euo pipefail
           pnpm run lint
