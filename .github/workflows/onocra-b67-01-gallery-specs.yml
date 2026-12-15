@@ -1,0 +1,104 @@
+name: ONOCRA - B67.01 Gallery specifications audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/components/Phones/PhonesGalleryV2.astro"
+      - "src/lib/criticalSpecsCTS.ts"
+      - "src/lib/scoreAssessmentB52.ts"
+      - "src/data/phones/**"
+      - ".github/workflows/onocra-b67-01-gallery-specs.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - name: Audit all model-market payloads and representative reading panels
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b6701-pw" "$RUNNER_TEMP/b6701-report"
+          npm install --prefix "$RUNNER_TEMP/b6701-pw" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/b6701-pw/node_modules/.bin/playwright" install --with-deps chromium
+          cat > "$RUNNER_TEMP/b6701-pw/test.cjs" <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+          const {chromium}=require('playwright');
+          const out=path.join(process.env.RUNNER_TEMP,'b6701-report');
+          const expected={Apple:21,Samsung:75,Google:12,Xiaomi:24,Motorola:4,Nothing:11};
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              for(const lang of ['en','de']){
+                const page=await browser.newPage({viewport:{width:lang==='en'?1440:390,height:900}});
+                await page.addInitScript(l=>localStorage.setItem('onocra.site.language.v1',l),lang);
+                const response=await page.goto('http://127.0.0.1:4173'+(lang==='de'?'/de':'')+'/phones/gallery/?lang='+lang,{waitUntil:'domcontentloaded'});
+                assert.ok(response?.ok());
+                const cards=await page.locator('[data-card][data-cts-reading]').evaluateAll(xs=>xs.map(x=>({id:x.dataset.model,brand:x.dataset.brand,markets:JSON.parse(x.dataset.ctsReading)})));
+                assert.equal(cards.length,147);
+                assert.equal(new Set(cards.map(c=>c.id)).size,147);
+                const counts={},audit=[];
+                for(const card of cards){
+                  counts[card.brand]=(counts[card.brand]||0)+1;
+                  assert.deepEqual(Object.keys(card.markets).sort(),['DE','UK','US']);
+                  for(const [market,p] of Object.entries(card.markets)){
+                    assert.equal(p.sections.length,6);
+                    const groups=p.sections.flatMap(s=>s.groups);
+                    assert.equal(groups.length,14);
+                    const fields=groups.flatMap(g=>g.fields);
+                    assert.equal(fields.length,26);
+                    assert.equal(new Set(fields.map(f=>f.key)).size,26);
+                    assert.equal(fields.filter(f=>f.gl).length,24);
+                    assert.equal(new Set(fields.flatMap(f=>f.vm)).size,11);
+                    audit.push({model:card.id,brand:card.brand,market,referenceFields:fields.filter(f=>f.primary||f.references.length||f.measurements.length).length,missingFields:fields.filter(f=>!f.primary&&!f.references.length&&!f.measurements.length).map(f=>f.key)});
+                  }
+                }
+                assert.deepEqual(counts,expected);
+                assert.equal(audit.length,441);
+                fs.writeFileSync(path.join(out,lang+'-coverage.json'),JSON.stringify(audit,null,2));
+                for(const brand of Object.keys(expected)){
+                  const card=page.locator('[data-card][data-brand="'+brand+'"]:visible').first();
+                  await card.locator('[data-spec-box] > summary').click();
+                  const panel=card.locator('[data-spec-list]');
+                  await panel.locator('[data-b67-coverage]').waitFor({state:'visible'});
+                  assert.equal(await panel.locator('[data-b67-field]').count(),26);
+                  assert.equal(await panel.locator('[data-cts-group]').count(),14);
+                  assert.ok((await panel.locator('[data-b67-coverage]').innerText()).includes('24/24'));
+                  assert.ok((await panel.locator('[data-b67-coverage]').innerText()).includes('11/11'));
+                  const dialog=card.locator('dialog.pg-reader-dialog[open]');
+                  await dialog.waitFor({state:'visible'});
+                  await dialog.screenshot({path:path.join(out,lang+'-'+brand+'.png')});
+                  await dialog.locator('.pg-reader-close-x').click();
+                }
+                await page.close();
+              }
+              console.log('PASS 441 model-market payloads per language and 12 representative modal checks.');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b6701-report/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/phones/gallery/ -o /dev/null 2>/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          node "$RUNNER_TEMP/b6701-pw/test.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: B67-01-Gallery-specs-audit
+          path: ${{ runner.temp }}/b6701-report
