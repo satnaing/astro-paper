@@ -14,6 +14,7 @@ import ResearchArchive from "./ResearchArchive.astro";
 import learningArchive from "@/data/ONOCRA_DP07_Research_Archive_V1.json";
 import ParentingQuestion from "./ParentingQuestion.astro";
 import ParentingMotion from "./ParentingMotion.astro";
+import EthicalAIPhase1 from "./EthicalAIPhase1.astro";
 
 type Language = "en" | "de";
 type Domain = "phones" | "internet" | "computers" | "security";
@@ -219,6 +220,7 @@ const nav = [
     glyph: "▥",
   },
   { id: "motion-in-action", name: "Motion in Action", glyph: "▷" },
+  { id: "ethical-ai", name: t("Ethical AI", "Ethische KI"), glyph: "◇" },
   {
     id: "knowledge-base",
     name: t("Knowledge Base", "Wissensbasis"),
@@ -2910,6 +2912,7 @@ const schema = {
           </details>
         </section>
         <ParentingMotion lang={lang} />
+        <EthicalAIPhase1 lang={lang} mode="hub" />
         <section
           id="knowledge-base"
           class="dp-section dp-knowledge"
@@ -3395,10 +3398,7 @@ const schema = {
                 >{t("Explore Peer Guidance", "Beratung & Austausch")} →</span
               ></a
             >
-            <div
-              class="dp-path-card dp-products"
-              id="digital-parenting-products"
-            >
+            <a class="dp-path-card" href="#digital-parenting-products">
               <strong
                 >{
                   t(
@@ -3406,17 +3406,17 @@ const schema = {
                     "Produkte für digitale Medienerziehung"
                   )
                 }</strong
-              ><p>
+              >
+              <p>
                 {
                   t(
-                    "We are developing an initial curated collection of ten practical family tools and resources. The collection is planned; products and pricing will be announced when ready.",
-                    "Wir entwickeln eine erste sorgfältig ausgewählte Sammlung von zehn praktischen Werkzeugen und Ressourcen für Familien. Produkte und Preise werden nach Fertigstellung bekannt gegeben."
+                    "Explore the first ethical AI family resource previews.",
+                    "Entdecken Sie die ersten Vorschauen der Familienmaterialien zur ethischen KI-Nutzung."
                   )
                 }
-              </p><span class="dp-badge"
-                >{t("Coming soon", "In Vorbereitung")}</span
-              >
-            </div>
+              </p>
+              <span>{t("Preview resources", "Materialvorschau")} →</span>
+            </a>
           </div>
         </section>
         <section

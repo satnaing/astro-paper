@@ -1,9 +1,9 @@
-name: CI baseline temporary repair
+name: EAI temporary final formatting repair
 
 on:
   push:
     branches:
-      - onocra/maintenance-ci-baseline
+      - onocra/eai-phase1-foundation
     paths:
       - .github/workflows/ci-baseline-repair.yml
 
@@ -26,7 +26,7 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Reapply formatting after preserving latest functional changes
+      - name: Format latest tablet CTS and D&G editorial changes
         run: |
           set -euo pipefail
           pnpm run format
@@ -63,5 +63,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: complete formatting of current baseline sources"
-          git push origin HEAD:refs/heads/onocra/maintenance-ci-baseline
+          git commit -m "chore: validate and format synchronized Ethical AI sources"
+          git push origin HEAD:refs/heads/onocra/eai-phase1-foundation

@@ -7,7 +7,7 @@ interface Props {
   isGerman: boolean;
 }
 const { id, zone, anchor, format, isGerman } = Astro.props;
-const t = (en: string, de: string) => isGerman ? de : en;
+const t = (en: string, de: string) => (isGerman ? de : en);
 ---
 
 <aside
@@ -16,12 +16,29 @@ const t = (en: string, de: string) => isGerman ? de : en;
   data-reservation-zone={zone}
   data-reservation-anchor={anchor}
   data-reservation-state="disabled"
-  aria-label={t("Inactive institutional advertising reservation", "Inaktive institutionelle Werbefläche")}
+  aria-label={t(
+    "Inactive institutional advertising reservation",
+    "Inaktive institutionelle Werbefläche"
+  )}
   hidden
 >
-  <span class="reserve-kicker">{t("Reserved institutional advertising", "Reservierte institutionelle Werbefläche")}</span>
+  <span class="reserve-kicker"
+    >{
+      t(
+        "Reserved institutional advertising",
+        "Reservierte institutionelle Werbefläche"
+      )
+    }</span
+  >
   <strong class="reserve-id">{id}</strong>
-  <span class="reserve-copy">{t("Layout preview only · no advertising active", "Nur Layoutvorschau · keine Werbung aktiv")}</span>
+  <span class="reserve-copy"
+    >{
+      t(
+        "Layout preview only · no advertising active",
+        "Nur Layoutvorschau · keine Werbung aktiv"
+      )
+    }</span
+  >
 </aside>
 
 <style>
@@ -44,13 +61,30 @@ const t = (en: string, de: string) => isGerman ? de : en;
     font-size: 0.8rem;
     line-height: 1.4;
   }
-  .institutional-reserve[hidden] { display: none !important; }
-  .institutional-reserve--horizontal { min-height: 100px; }
-  .institutional-reserve--vertical { width: 160px; min-height: 300px; margin: 0; }
-  .reserve-kicker { font-weight: 700; letter-spacing: 0.025em; }
-  .reserve-id { font-size: 1rem; }
-  .reserve-copy { font-size: 0.75rem; }
+  .institutional-reserve[hidden] {
+    display: none !important;
+  }
+  .institutional-reserve--horizontal {
+    min-height: 100px;
+  }
+  .institutional-reserve--vertical {
+    width: 160px;
+    min-height: 300px;
+    margin: 0;
+  }
+  .reserve-kicker {
+    font-weight: 700;
+    letter-spacing: 0.025em;
+  }
+  .reserve-id {
+    font-size: 1rem;
+  }
+  .reserve-copy {
+    font-size: 0.75rem;
+  }
   @media (max-width: 1099px) {
-    .institutional-reserve--vertical { display: none !important; }
+    .institutional-reserve--vertical {
+      display: none !important;
+    }
   }
 </style>
