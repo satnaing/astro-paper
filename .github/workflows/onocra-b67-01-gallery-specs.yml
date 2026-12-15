@@ -51,9 +51,13 @@ jobs:
           assert.equal(otherE.length,15);
           assert.equal(otherE.filter(e=>e.brand==='Xiaomi').length,6);
           assert.equal(otherE.filter(e=>e.brand==='Nothing').length,9);
-          const supplemental=[...apple,...samsung,...samsungC,...samsungD,...otherE];
+          const finalF=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704F.json','utf8'));
+          assert.equal(finalF.length,5);
+          assert.equal(finalF.filter(e=>e.brand==='Apple').length,3);
+          assert.equal(finalF.filter(e=>e.brand==='Motorola').length,2);
+          const supplemental=[...apple,...samsung,...samsungC,...samsungD,...otherE,...finalF];
           const supplementalModels=new Map(supplemental.map(e=>[e.modelId,e]));
-          assert.equal(supplementalModels.size,102);
+          assert.equal(supplementalModels.size,107);
           for(const e of supplemental){
             assert.equal(e.field,'videoCapability');
             assert.equal(e.publicationApproved,false);
@@ -65,6 +69,10 @@ jobs:
               assert.equal(models.get(e.modelId)?.brand,e.brand);
               const domain=e.brand==='Xiaomi'?'mi.com':'nothing.tech';
               assert.ok(host===domain||host.endsWith('.'+domain));
+            }else if(finalF.includes(e)){
+              assert.equal(models.get(e.modelId)?.brand,e.brand);
+              const domains=e.brand==='Apple'?['apple.com']:['motorola.com','motorolanews.com'];
+              assert.ok(domains.some(domain=>host===domain||host.endsWith('.'+domain)));
             }else assert.equal(host,'www.samsung.com');
             assert.ok(models.has(e.modelId));
             models.get(e.modelId).observations.push({field:e.field,value:e.value,market:null,raw:e});
@@ -95,7 +103,7 @@ jobs:
                     assert.equal(new Set(fields.map(f=>f.key)).size,26);
                     assert.equal(fields.filter(f=>f.gl).length,24);
                     assert.equal(new Set(fields.flatMap(f=>f.vm)).size,11);
-                    if(['Samsung','Google','Xiaomi','Nothing'].includes(card.brand)){
+                    {
                       const video=fields.find(f=>f.key==='videoCapability');
                       assert.ok(video&&(video.primary||video.references.length||video.measurements.length),'Recording coverage gap '+card.id+' '+market);
                     }
