@@ -1,0 +1,65 @@
+---
+import Layout from "@/layouts/Layout.astro";
+---
+<Layout title="Tablet Reviews & Comparisons | ONOCRA" description="Choose the available ONOCRA tablet comparison preview.">
+  <main class="tablet-entry" id="tablet-comparison-entry" lang="en">
+    <nav aria-label="Breadcrumb"><a href="/tablets/gallery/" data-return-gallery data-astro-reload><span data-en>Tablets Gallery</span><span data-de hidden>Tablet-Galerie</span></a> › <span data-en>Reviews &amp; Comparisons</span><span data-de hidden>Tests &amp; Vergleiche</span></nav>
+    <div class="tablet-entry-heading">
+      <div><p class="tablet-kicker">ONOCRA · CTS V2.0</p><h1><span data-en>Tablet Reviews &amp; Comparisons</span><span data-de hidden>Tablet-Tests und Vergleiche</span></h1></div>
+      <div class="tablet-language" aria-label="Language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="de" aria-pressed="false">DE</button></div>
+    </div>
+    <section class="tablet-entry-panel">
+      <h2><span data-en>Explore &amp; Compare · Help Me Choose</span><span data-de hidden>Entdecken und vergleichen · Kaufberatung</span></h2>
+      <p data-unavailable hidden role="status"><span data-en>The tablet you selected is not yet available for comparison. You can return to the Gallery or explore our separate Apple comparison preview below.</span><span data-de hidden>Das ausgewählte Tablet steht noch nicht für einen Vergleich zur Verfügung. Kehren Sie zur Galerie zurück oder erkunden Sie die separate Apple-Vorschau.</span></p>
+      <p><span data-en>Our five-step tablet comparison is currently available as a two-model development preview. Other tablet models and numerical GL/VM scores are not yet released.</span><span data-de hidden>Unser Tablet-Vergleich in fünf Schritten steht derzeit als Entwicklungsvorschau mit zwei Modellen zur Verfügung. Weitere Modelle und numerische GL-/VM-Bewertungen sind noch nicht freigegeben.</span></p>
+      <div class="tablet-preview-card">
+        <div><h3>Apple iPad Pro 13″ — M4 (2024) &amp; M5 (2025)</h3><p><span data-en>Seven specification categories, visual comparisons, dated price references and conditional guidance.</span><span data-de hidden>Sieben Spezifikationskategorien, visuelle Vergleiche, datierte Preisreferenzen und bedingte Empfehlungen.</span></p></div>
+        <a class="tablet-action" href="/tablets/specimen/" data-open-preview data-astro-reload><span data-en>Open Apple preview →</span><span data-de hidden>Apple-Vorschau öffnen →</span></a>
+      </div>
+      <p class="tablet-footnote"><span data-en>Indicative prices are not checkout offers. Reviewed scores remain unavailable until validated.</span><span data-de hidden>Richtpreise sind keine Kaufangebote. Geprüfte Bewertungen bleiben bis zur Validierung unveröffentlicht.</span></p>
+      <a href="/tablets/gallery/" data-return-gallery data-astro-reload><span data-en>← Return to Tablets Gallery</span><span data-de hidden>← Zurück zur Tablet-Galerie</span></a>
+    </section>
+  </main>
+</Layout>
+<style>
+  .tablet-entry { max-width: 1060px; margin: 0 auto; padding: clamp(18px,4vw,38px); line-height: 1.65; }
+  .tablet-entry [hidden] { display: none !important; }
+  .tablet-entry-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin:24px 0; flex-wrap:wrap; }
+  h1 { font: 700 clamp(25px,4vw,38px)/1.2 Georgia,serif; }
+  h2,h3 { font: 700 clamp(18px,2.4vw,24px)/1.35 Georgia,serif; }
+  .tablet-kicker { font-size:13px; letter-spacing:.12em; }
+  .tablet-entry-panel,.tablet-preview-card { border:1px solid #8f9a92; border-radius:14px; padding:clamp(15px,3vw,24px); }
+  .tablet-entry-panel > * + * { margin-top:16px; }
+  .tablet-preview-card { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+  .tablet-language { display:flex; gap:6px; }
+  .tablet-language button,.tablet-action { border:1px solid #28684d; border-radius:8px; padding:10px 16px; min-height:44px; cursor:pointer; }
+  .tablet-language button[aria-pressed="true"],.tablet-action { background:#28684d; color:#fff; }
+  .tablet-footnote { font-size:14px; }
+  [data-unavailable] { border-inline-start:4px solid #b58a44; padding-inline-start:12px; }
+</style>
+<script is:inline data-astro-rerun>
+(() => {
+  const root=document.getElementById("tablet-comparison-entry");
+  if(!root||root.dataset.ready==="yes")return;
+  root.dataset.ready="yes";
+  const query=new URLSearchParams(location.search);
+  const model=query.get("model");
+  const supported=["tablet-ipad-pro-13-m4","tablet-ipad-pro-13-m5"].includes(model);
+  const region=["US","UK","DE"].includes(query.get("region"))?query.get("region"):"US";
+  const unavailable=root.querySelector("[data-unavailable]");
+  unavailable.hidden=!model||supported;
+  function apply(lang){
+    root.lang=lang;
+    root.querySelectorAll("[data-en]").forEach(el=>el.hidden=lang!=="en");
+    root.querySelectorAll("[data-de]").forEach(el=>el.hidden=lang!=="de");
+    root.querySelectorAll("[data-language]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.language===lang)));
+    const base=new URLSearchParams({lang,region});
+    root.querySelectorAll("[data-return-gallery]").forEach(el=>el.href="/tablets/gallery/?"+base.toString());
+    const preview=new URLSearchParams(base);
+    if(supported)preview.set("model",model);
+    root.querySelector("[data-open-preview]").href="/tablets/specimen/?"+preview.toString();
+  }
+  root.querySelectorAll("[data-language]").forEach(el=>el.addEventListener("click",()=>apply(el.dataset.language==="de"?"de":"en")));
+  apply(query.get("lang")==="de"?"de":"en");
+})();
+</script>
