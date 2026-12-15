@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, buildBmsFocus, onRequest } from "../functions/admin/diagnosticsguides.js";
+import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, buildBmsFocus, buildPlatformScope, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
 assert.equal(rows.length, 368);
@@ -106,3 +106,18 @@ assert.equal(focus.accessPolicy.countrySelection,"optional-context-only");
 assert.equal(focus.accessPolicy.personalDataTransfer,false);
 assert.ok(focus.pathways.every(p=>p.audienceScope==="worldwide"));
 assert.ok(focus.providers.every(p=>p.audienceScope==="international-provider-eligibility-conditional" && p.referralEnabled===false));
+
+const platform = buildPlatformScope();
+assert.equal(platform.audienceScope,"worldwide");
+assert.deepEqual(platform.priorityEvidenceMarkets,["US","UK","DE"]);
+assert.deepEqual(platform.initialLanguages,["en","de"]);
+assert.equal(platform.routing.allOnocraVisitorsWelcome,true);
+assert.equal(platform.routing.directVisitorsWelcome,true);
+assert.equal(platform.routing.duplicateTrainingOrProductEngine,false);
+assert.equal(platform.areas.digitalParenting,"worldwide-general-guidance");
+assert.equal(platform.areas.bmsTraining,"worldwide-learning");
+assert.equal(platform.safeguards.commercialActivationSeparate,true);
+assert.equal(platform.unchanged.existingPublicationAndCommercialGates,true);
+assert.deepEqual(platform.unchanged.devicePricingAndComparisons,["US","UK","DE"]);
+assert.ok([...eai.courses,...eai.products].every(r=>r.audienceScope==="worldwide"&&r.publicationAllowed===false));
+assert.ok(controls.handoffs.every(r=>r.audienceScope==="worldwide"));
