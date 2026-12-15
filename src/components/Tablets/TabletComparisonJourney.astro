@@ -94,7 +94,9 @@ const data = JSON.stringify({
       </header>
       <div class="tj-spec-body" data-tj-spec-body></div>
       <footer class="tj-spec-foot">
-        <button type="button" data-act="close-spec" data-spec-close>Close</button>
+        <button type="button" data-act="close-spec" data-spec-close
+          >Close</button
+        >
       </footer>
     </dialog>
     <noscript
@@ -1454,7 +1456,10 @@ const data = JSON.stringify({
       ];
       $("[data-progress]").setAttribute(
         "aria-label",
-        t("Progress through the comparison journey", "Fortschritt des Vergleichs")
+        t(
+          "Progress through the comparison journey",
+          "Fortschritt des Vergleichs"
+        )
       );
       $("[data-progress]").innerHTML = labels
         .map(
