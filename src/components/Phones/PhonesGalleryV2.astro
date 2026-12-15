@@ -7909,14 +7909,25 @@ const pgSideItems: {
         make(
           "strong",
           "",
-          region.value + " · " + ui.coverage + ": " +
-            fields.filter(present).length + "/" + fields.length
+          region.value +
+            " · " +
+            ui.coverage +
+            ": " +
+            fields.filter(present).length +
+            "/" +
+            fields.length
         ),
         make(
           "p",
           "",
-          ui.gl + ": " + fields.filter(f => f.gl).length + "/24 · " +
-            ui.vm + ": " + new Set(fields.flatMap(f => f.vm)).size + "/11"
+          ui.gl +
+            ": " +
+            fields.filter(f => f.gl).length +
+            "/24 · " +
+            ui.vm +
+            ": " +
+            new Set(fields.flatMap(f => f.vm)).size +
+            "/11"
         ),
         make("small", "", ui.evidenceOnly),
         make("p", "", ui.priceMethod)
