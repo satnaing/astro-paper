@@ -131,7 +131,11 @@ export function getCriticalSpecsCTS(modelId: string, market: CTSMarket) {
   // Append source-linked research candidates without changing the historical ledger.
   const supplemental = [
     ...supplementB6704A.map(e => ({ ...e, brand: "Apple", batch: "B67.04A" })),
-    ...supplementB6704B.map(e => ({ ...e, brand: "Samsung", batch: "B67.04B" })),
+    ...supplementB6704B.map(e => ({
+      ...e,
+      brand: "Samsung",
+      batch: "B67.04B",
+    })),
   ]
     .filter(
       e =>
