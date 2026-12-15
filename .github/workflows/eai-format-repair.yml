@@ -1,0 +1,47 @@
+name: EAI temporary formatting repair
+
+on:
+  push:
+    branches:
+      - onocra/eai-phase1-foundation
+    paths:
+      - .github/workflows/eai-format-repair.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    if: github.ref == 'refs/heads/onocra/eai-phase1-foundation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: onocra/eai-phase1-foundation
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply repository Prettier configuration
+        run: pnpm run format
+      - name: Validate formatting
+        run: pnpm run format:check
+      - name: Review tracked changes and commit mechanical formatting
+        run: |
+          set -euo pipefail
+          git diff --stat
+          git diff --check
+          git add -u
+          if git diff --cached --quiet; then
+            echo "No formatting changes required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: apply existing Prettier configuration (format only)"
+          git push origin HEAD:refs/heads/onocra/eai-phase1-foundation
