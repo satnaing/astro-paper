@@ -14,6 +14,7 @@ import ResearchArchive from "./ResearchArchive.astro";
 import learningArchive from "@/data/ONOCRA_DP07_Research_Archive_V1.json";
 import ParentingQuestion from "./ParentingQuestion.astro";
 import ParentingMotion from "./ParentingMotion.astro";
+import EthicalAIPhase1 from "./EthicalAIPhase1.astro";
 
 type Language = "en" | "de";
 type Domain = "phones" | "internet" | "computers" | "security";
@@ -94,6 +95,7 @@ const principles = [
 const nav = [
  {id:"why-digital-parenting-matters",name:t("Why It Matters","Warum es wichtig ist"),glyph:"▥"},
  {id:"motion-in-action",name:"Motion in Action",glyph:"▷"},
+ {id:"ethical-ai",name:t("Ethical AI","Ethische KI"),glyph:"◇"},
  {id:"knowledge-base",name:t("Knowledge Base","Wissensbasis"),glyph:"▣"},
  {id:"age-wise-guidance",name:t("Age-wise Guidance","Nach Altersgruppe"),glyph:"◎"},
  {id:"family-check-in",name:t("Family Digital Plan","Familien-Medienplan"),glyph:"▤"},
@@ -569,6 +571,7 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp-footer-
           </details>
         </section>
         <ParentingMotion lang={lang}/>
+        <EthicalAIPhase1 lang={lang} mode="hub"/>
         <section id="knowledge-base" class="dp-section dp-knowledge" aria-labelledby="dp-find-title">
           <div class="dp-section-head"><h2 id="dp-find-title">{t("What Matters to Parents Today","Was Eltern heute bewegt")}</h2></div>
           <div class="dp-topic-row">{quickTopics.map(topic=><button class="dp-raised" type="button" data-dp-topic={topic.id} data-question-ids={topic.ids.join(" ")} aria-pressed="false" disabled>{topic[lang]}</button>)}</div>
@@ -629,7 +632,7 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp-footer-
           <a class="dp-path-card" href={href("guides/")+"?zone=read-learn"} data-astro-reload><strong>{t("Family Digital Plan","Familien-Medienplan")}</strong><p>{t("Family agreements, practical learning and future digital resources.","Familienvereinbarungen, praktisches Lernen und künftige digitale Ressourcen.")}</p><span>{t("Read & Learn","Lesen & Lernen")} →</span></a>
           <a class="dp-path-card" href={href("guides/")+"?zone=build-skills"} data-astro-reload><strong>{t("Training","Training")}</strong><p>{t("Build practical skills and explore available learning pathways.","Praktische Fähigkeiten aufbauen und Lernangebote entdecken.")}</p><span>{t("Build My Skills","Kompetenzen aufbauen")} →</span></a>
           <a class="dp-path-card" href={href("guides/")+"?zone=peer-guidance"} data-astro-reload><strong>{t("Peer Guidance","Beratung & Austausch")}</strong><p>{t("Connect with the D&G guidance pathway. Future parent initiatives will be listed there when ready.","Zum D&G-Beratungsbereich. Künftige Elterninitiativen werden dort nach Veröffentlichung angeboten.")}</p><span>{t("Explore Peer Guidance","Beratung & Austausch")} →</span></a>
-          <div class="dp-path-card dp-products" id="digital-parenting-products"><strong>{t("Digital Parenting Products","Produkte für digitale Medienerziehung")}</strong><p>{t("We are developing an initial curated collection of ten practical family tools and resources. The collection is planned; products and pricing will be announced when ready.","Wir entwickeln eine erste sorgfältig ausgewählte Sammlung von zehn praktischen Werkzeugen und Ressourcen für Familien. Produkte und Preise werden nach Fertigstellung bekannt gegeben.")}</p><span class="dp-badge">{t("Coming soon","In Vorbereitung")}</span></div>
+          <a class="dp-path-card" href="#digital-parenting-products"><strong>{t("Digital Parenting Products","Produkte für digitale Medienerziehung")}</strong><p>{t("Explore the first ethical AI family resource previews.","Entdecken Sie die ersten Vorschauen der Familienmaterialien zur ethischen KI-Nutzung.")}</p><span>{t("Preview resources","Materialvorschau")} →</span></a>
         </div></section>
         <section class="dp-section dp-trust" id="sources-editorial" aria-labelledby="dp-editorial-title">
           <div class="dp-section-head"><h2 id="dp-editorial-title">{page.editorialLabel}</h2><span class="dp-fine">DP02 · DP03 · DP04 · DP05</span></div>
