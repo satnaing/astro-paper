@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
+import homeworkCourse from "@/data/diagnosticsguides/ethicalAIHomework.json";
 interface Props {
   lang: "en" | "de";
   mode: "hub" | "training";
@@ -384,6 +385,19 @@ const courses = [
     ],
   },
 ];
+const local = (value: { en: string; de: string }) => value[lang];
+courses.push({
+  id: homeworkCourse.id,
+  title: local(homeworkCourse.title),
+  duration: homeworkCourse.duration,
+  intro: local(homeworkCourse.intro),
+  lessons: homeworkCourse.lessons.map(lesson => ({
+    title: local(lesson.title),
+    body: local(lesson.body),
+    task: local(lesson.task),
+  })),
+  quiz: [],
+});
 const sources = [
   {
     label: "UNESCO · AI competency framework for students",
@@ -428,8 +442,8 @@ const sources = [
             <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
             <p>
               {t(
-                "Two free foundation course previews in Diagnostics & Guides. No account or child details required.",
-                "Zwei kostenlose Grundkurs-Vorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich."
+                "Three free course previews in Diagnostics & Guides. No account or child details required.",
+                "Drei kostenlose Kursvorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich."
               )}
             </p>
             <a
@@ -747,10 +761,12 @@ const sources = [
             <strong>
               {t("Completion reflection:", "Abschlussreflexion:")}
             </strong>{" "}
-            {t(
-              "Explain one ethical rule, one learning habit and one action to take if someone is harmed.",
-              "Erklären Sie eine ethische Regel, eine Lerngewohnheit und eine Handlung, falls jemandem geschadet wird."
-            )}
+            {c.id === homeworkCourse.id
+              ? local(homeworkCourse.reflection)
+              : t(
+                  "Explain one ethical rule, one learning habit and one action to take if someone is harmed.",
+                  "Erklären Sie eine ethische Regel, eine Lerngewohnheit und eine Handlung, falls jemandem geschadet wird."
+                )}
           </p>
         </article>
       ))}

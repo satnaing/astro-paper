@@ -1,4 +1,5 @@
 ---
+import homeworkCourse from "@/data/diagnosticsguides/ethicalAIHomework.json";
 interface Props {
   lang: "en" | "de";
   courseId: string;
@@ -6,7 +7,7 @@ interface Props {
 const { lang, courseId } = Astro.props;
 const t = (en: string, de: string) => (lang === "de" ? de : en);
 const foundation = courseId === "EAI-T01";
-const objectives = foundation
+const baseObjectives = foundation
   ? [
       t(
         "Explain what generative AI can and cannot do.",
@@ -43,7 +44,7 @@ const objectives = foundation
         "Gemeinsame ethische Grenzen setzen, ohne hilfesuchenden Kindern Vorwürfe zu machen."
       ),
     ];
-const timing = foundation
+const baseTiming = foundation
   ? [
       ["4", t("Read lesson 1", "Lektion 1 lesen")],
       ["6", t("Lesson 2 and learning exercise", "Lektion 2 und Lernübung")],
@@ -68,7 +69,7 @@ const timing = foundation
       ["8", t("Knowledge check and reflection", "Wissensfragen und Reflexion")],
     ];
 type Question = { q: string; choices: string[]; correct: number; why: string };
-const questions: Question[] = foundation
+const baseQuestions: Question[] = foundation
   ? [
       {
         q: t(
@@ -352,7 +353,7 @@ const questions: Question[] = foundation
         ),
       },
     ];
-const scenarios = foundation
+const baseScenarios = foundation
   ? [
       {
         title: t("Hint, not answer", "Hinweis statt Antwort"),
@@ -385,6 +386,29 @@ const scenarios = foundation
         ),
       },
     ];
+const homework = courseId === homeworkCourse.id;
+const local = (value: { en: string; de: string }) => value[lang];
+const objectives = homework
+  ? homeworkCourse.objectives.map(local)
+  : baseObjectives;
+const timing = homework
+  ? homeworkCourse.timing.map(item => [item.minutes, local(item.title)])
+  : baseTiming;
+const questions: Question[] = homework
+  ? homeworkCourse.questions.map(item => ({
+      q: local(item.q),
+      choices: item.choices.map(local),
+      correct: item.correct,
+      why: local(item.why),
+    }))
+  : baseQuestions;
+const scenarios = homework
+  ? homeworkCourse.scenarios.map(item => ({
+      title: local(item.title),
+      body: local(item.body),
+    }))
+  : baseScenarios;
+const homeworkProcess = homeworkCourse.process.map(local);
 ---
 
 <section
@@ -426,19 +450,21 @@ const scenarios = foundation
   <h4>{t("Remember the process", "Merke dir den Ablauf")}</h4>
   <ol class="eai-process" aria-label={t("Learning sequence", "Lernablauf")}>
     {
-      (foundation
-        ? [
-            t("Try first", "Selbst versuchen"),
-            t("Ask for a hint", "Hinweis erfragen"),
-            t("Verify", "Prüfen"),
-            t("Explain yourself", "Selbst erklären"),
-          ]
-        : [
-            t("Stop sharing", "Nicht weiterteilen"),
-            t("Support", "Unterstützen"),
-            t("Tell an adult", "Vertrauensperson informieren"),
-            t("Report safely", "Sicher melden"),
-          ]
+      (homework
+        ? homeworkProcess
+        : foundation
+          ? [
+              t("Try first", "Selbst versuchen"),
+              t("Ask for a hint", "Hinweis erfragen"),
+              t("Verify", "Prüfen"),
+              t("Explain yourself", "Selbst erklären"),
+            ]
+          : [
+              t("Stop sharing", "Nicht weiterteilen"),
+              t("Support", "Unterstützen"),
+              t("Tell an adult", "Vertrauensperson informieren"),
+              t("Report safely", "Sicher melden"),
+            ]
       ).map(step => <li>{step}</li>)
     }
   </ol>
