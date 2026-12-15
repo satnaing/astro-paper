@@ -39,15 +39,19 @@ jobs:
           const expected={Apple:21,Samsung:75,Google:12,Xiaomi:24,Motorola:4,Nothing:11};
           const db=JSON.parse(fs.readFileSync('src/data/phones/ONOCRA_CTS_V2_Candidate.json','utf8'));
           const models=new Map(db.models.map(m=>[m.modelId,m]));
-          const supplemental=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704A.json','utf8'));
+          const apple=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704A.json','utf8'));
+          const samsung=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704B.json','utf8'));
+          assert.equal(apple.length,16);
+          assert.equal(samsung.length,12);
+          const supplemental=[...apple,...samsung];
           const supplementalModels=new Map(supplemental.map(e=>[e.modelId,e]));
-          assert.equal(supplementalModels.size,16);
+          assert.equal(supplementalModels.size,28);
           for(const e of supplemental){
             assert.equal(e.field,'videoCapability');
             assert.equal(e.publicationApproved,false);
             assert.equal(e.scoreApproved,false);
             assert.ok(e.limit&&e.checkedAt);
-            assert.equal(new URL(e.source).hostname,'support.apple.com');
+            assert.equal(new URL(e.source).hostname,apple.includes(e)?'support.apple.com':'www.samsung.com');
             assert.ok(models.has(e.modelId));
             models.get(e.modelId).observations.push({field:e.field,value:e.value,market:null,raw:e});
           }
