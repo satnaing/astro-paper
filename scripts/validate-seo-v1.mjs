@@ -99,10 +99,12 @@ for (const route of bilingual) {
   for (const [prefix, lang, saved] of [["", "en", "de"], ["/de", "de", "en"]]) {
     const path = prefix + route;
     const html = page(path);
-    const start = html.indexOf("const KEY='onocra.site.language.v1'");
-    const stop = html.indexOf("window.onocraSiteLanguage=active;", start);
-    assert.ok(start >= 0 && stop > start, path + " language startup script");
-    const startup = html.slice(start, stop);
+    // Locate the executable startup fragment independently of Prettier's whitespace and quote style.
+    const start = html.search(/\bconst\s+KEY\s*=\s*(['"])onocra\.site\.language\.v1\1\s*;/);
+    assert.ok(start >= 0, path + " language startup script");
+    const end = html.slice(start).search(/\bwindow\.onocraSiteLanguage\s*=\s*active\s*;/);
+    assert.ok(end > 0, path + " language startup assignment");
+    const startup = html.slice(start, start + end);
     let stored = saved;
     const redirects = [];
     const result = runInNewContext("(() => {" + startup + "\nreturn active;})()", {
