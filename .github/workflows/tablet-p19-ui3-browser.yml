@@ -1,0 +1,56 @@
+name: Tablet presentation browser audit
+on:
+  pull_request:
+    paths:
+      - "src/components/Tablets/TabletComparisonJourney.astro"
+      - "src/components/Tablets/TabletsGalleryV1.astro"
+      - "src/styles/tabletPresentation.css"
+      - "scripts/test-tablet-p19-ui3.cjs"
+      - ".github/workflows/tablet-p19-ui3-browser.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Report formatting differences without writing to the branch
+        run: |
+          pnpm exec prettier --write src/styles/tabletPresentation.css src/components/Tablets/TabletComparisonJourney.astro src/components/Tablets/TabletsGalleryV1.astro
+          git diff -- src/styles/tabletPresentation.css src/components/Tablets/TabletComparisonJourney.astro src/components/Tablets/TabletsGalleryV1.astro
+      - name: Build preview
+        run: pnpm exec astro build
+      - name: Install Chromium browser harness
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tablet-browser" --no-save playwright
+          "$RUNNER_TEMP/tablet-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check five steps, reading dialogs and contrast
+        env:
+          TABLET_AUDIT_DIR: ${{ runner.temp }}/tablet-audit
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --directory dist > "$RUNNER_TEMP/tablet-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fs http://127.0.0.1:4173/tablets/gallery/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/tablet-browser/node_modules" node scripts/test-tablet-p19-ui3.cjs
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tablet-p19-ui3-browser
+          path: ${{ runner.temp }}/tablet-audit/
+          if-no-files-found: warn
