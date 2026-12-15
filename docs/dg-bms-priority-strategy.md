@@ -1,0 +1,21 @@
+# DG-OR03F-02 — BMS and Peer Guidance strategic focus
+
+## Decision
+Cybersecurity and robotics/automation are the two priority specialist pathways. ONOCRA provides free introductory training and career orientation, not advanced professional qualifications or an alternative to established institutions. Existing digital literacy, IT support, networking and AI material is retained as supporting foundations. The separate Ethical AI/Digital Parenting programme and its approved planning scope are unchanged.
+
+## Development sequence
+1. Reuse existing cybersecurity lessons and the PG-SEC career pathway. Review technical accuracy and both languages. Package selected content into the four foundation modules; add career orientation only where missing.
+2. Robotics is a new subject absent from the current central topic taxonomy. Build and validate its taxonomy across D&G Steps 2–5; author four short bilingual foundation modules and an appropriate Peer Guidance pathway. Use fictional and simulated exercises only; no live industrial equipment operations or bypassing safeguards. Validate the knowledge resolver, preview gates, editorial review and delivery before release.
+3. Peer Guidance should explain career options, prerequisite skills, possible learning progression, time and budget considerations, and the limits of self-assessment. Do not promise aptitude, employment or enrolment; no candidate records or assessment answers sent to institutions.
+4. Review four prospective institutions independently: Cisco Networking Academy, Grow with Google, Universal Robots Academy and ABB Robotics Academy. Official programme pages identified 15 December 2026; verify programme suitability, availability, fees, age rules, language and regional conditions for US/UK/DE before adding public outbound links. Do not confuse training completion certificates with professional certification.
+5. Approach suitable institutions only after the programme is credible and reviewed. Establish documented eligibility for academy, education, referral or affiliate arrangements, as appropriate. Do not imply that any programme offers a commission or accepts ONOCRA as a partner. No outreach has been sent; no referrals, tracking, commercial agreement, endorsement, accreditation or revenue arrangements exist under this change. Any future sponsorship/referral disclosure must be transparent and independent of recommendations.
+
+The private strategy register contains two draft pathways and four prospective institution records. It is not a second course catalogue. No public navigation or content is changed, no new database migration is required, and all six records remain excluded from ordinary release. Existing source revision changes invalidate prior editorial approvals conservatively.
+
+Official references:
+- https://www.netacad.com/
+- https://grow.google/intl/europe/google-career-certificates/cybersecurity/
+- https://academy.universal-robots.com/
+- https://www.abb.com/global/en/areas/robotics/services/training
+
+After merging, prioritize the robotics taxonomy/content gap and then the operational database and administration audit. CI and production verification remain pending.
