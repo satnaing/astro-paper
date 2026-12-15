@@ -27,10 +27,22 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Apply repository Prettier configuration
-        run: pnpm run format
-      - name: Validate formatting
-        run: pnpm run format:check
+      - name: Apply Prettier until formatting converges (maximum 5 passes)
+        run: |
+          set -euo pipefail
+          pnpm run format
+          for attempt in 2 3 4 5; do
+            if pnpm run format:check; then
+              exit 0
+            fi
+            echo "Formatting pass $attempt"
+            pnpm run format
+          done
+          pnpm run format:check
+      - name: Validate lint and build before committing
+        run: |
+          pnpm run lint
+          pnpm run build
       - name: Review tracked changes and commit mechanical formatting
         run: |
           set -euo pipefail
