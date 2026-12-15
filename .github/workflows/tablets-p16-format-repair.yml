@@ -35,6 +35,7 @@ jobs:
             src/components/Tablets/TabletsGalleryV1.astro
             src/data/appleRegionalData.ts
             src/data/tablets/cts-v2-preview.json
+            src/data/diagnosticsguides/bmsRobotics.json
           )
           for attempt in 1 2 3 4 5; do
             echo "Formatting pass $attempt"
@@ -48,7 +49,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "P16-F2: stabilize formatting of affected source files"
+            git commit -m "P16-F3: stabilize formatting after main synchronization"
             git push origin HEAD:refs/heads/onocra/tablets-p16-native-journey
           fi
       - name: Check full repository formatting
