@@ -13,6 +13,48 @@
   },
   "videos": [
     {
+      "id": "VID-SUP-ESAFETY-SHARENTING",
+      "title": "How to safely share photos of your kids",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/parents/issues-and-advice/privacy-child",
+      "language": "en",
+      "publishedOn": null,
+      "durationSeconds": null,
+      "sourceType": "public authority education",
+      "level": "household foundations",
+      "summary": {
+        "en": "A short visual guide for adults about privacy when sharing children's photos, limiting audiences and avoiding identifiable location or routine details.",
+        "de": "Kurzer visueller Ratgeber für Erwachsene zum Datenschutz beim Teilen von Kinderfotos, zur Begrenzung des Empfängerkreises und zum Schutz identifizierbarer Standort- und Alltagsangaben."
+      },
+      "caution": "General privacy concepts only. The surrounding publisher page contains Australian-specific legal advice; do not generalize it. Respect the child's wishes and avoid treating privacy settings as a guarantee.",
+      "markets": ["US", "UK", "DE"],
+      "guidanceJurisdiction": "AU; general concepts only elsewhere",
+      "marketPlaybackVerified": false,
+      "captions": "unverified",
+      "evidence": "Named video and publisher visual transcript inspected; playback not tested",
+      "metadataCheckedOn": "2026-12-15",
+      "expiresOn": null,
+      "status": "candidate-editorial-review-required",
+      "publicationAllowed": false,
+      "rights": {
+        "mode": "external-link-only",
+        "embeddingAllowed": false,
+        "rehostingAllowed": false
+      },
+      "review": {
+        "fullViewingCompleted": false,
+        "regionalPlaybackChecked": false,
+        "captionCheckCompleted": false,
+        "contentApproved": false
+      },
+      "mappings": [],
+      "householdTopicKeys": ["digital-parenting/online-safety/social-privacy"],
+      "packReferences": [],
+      "coverageType": "partial-topic-support",
+      "adultAudience": true,
+      "transcriptIdentified": true
+    },
+    {
       "id": "VID-SUP-CHROMEBOOK-CHARGE",
       "title": "Fix battery issues on your Chromebook",
       "publisher": "Google Help",
@@ -954,6 +996,30 @@
   ],
   "topicLinks": [
     {
+      "topicKey": "tablets/tablet-software/signin-license",
+      "videoIds": ["VID-IT-LICENSE"],
+      "coverageType": "partial-topic-support",
+      "reviewNote": "Licensing concepts only; account sign-in troubleshooting remains incomplete."
+    },
+    {
+      "topicKey": "tablets/tablet-software/security",
+      "videoIds": ["VID-CS-CISA-UPDATE"],
+      "coverageType": "partial-topic-support",
+      "reviewNote": "Supported software update prevention only; suspicious software response and platform specifics require reviewed written guidance."
+    },
+    {
+      "topicKey": "digital-security/privacy-permissions/app-permissions",
+      "videoIds": ["VID-CS-APPLE-SAFETY"],
+      "coverageType": "partial-topic-support",
+      "reviewNote": "Apple Safety Check is a supported iPhone example, not a general Android or tablet permission guide. Consider personal safety before changing access."
+    },
+    {
+      "topicKey": "digital-parenting/privacy-location/app-permissions",
+      "videoIds": ["VID-CS-APPLE-SAFETY"],
+      "coverageType": "partial-topic-support",
+      "reviewNote": "Parent-facing contextual example only; Safety Check is not a child-monitoring tool. Use consensual, age-appropriate permission review and current platform instructions."
+    },
+    {
       "topicKey": "digital-parenting/online-safety/scams",
       "videoIds": ["VID-CS-CISA-PHISH"],
       "coverageType": "partial-topic-support",
@@ -1014,7 +1080,45 @@
     "remainingUnconnectedTopics": 38,
     "status": "partial-candidates-only"
   },
+  "coverageAudit03D": {
+    "baselineWatchGaps": 38,
+    "newCandidateCount": 1,
+    "newCandidateTopicConnections": 1,
+    "existingCandidateTopicConnections": 4,
+    "remainingUnconnectedTopics": 33,
+    "status": "partial-candidates-only"
+  },
   "additionalWrittenReferences": [
+    {
+      "title": "Google — Set a schedule on your child's device",
+      "url": "https://support.google.com/families/answer/15938652",
+      "market": "GLOBAL",
+      "topic": "School time and schedules on supported supervised devices; written reference only."
+    },
+    {
+      "title": "Google — Manage your child's screen time",
+      "url": "https://support.google.com/families/answer/7103340?hl=en-GB",
+      "market": "GLOBAL",
+      "topic": "Screen time, locking and usage; written reference only."
+    },
+    {
+      "title": "Google — Manage your child's Google Play apps",
+      "url": "https://support.google.com/families/answer/7103028",
+      "market": "GLOBAL",
+      "topic": "App controls and approvals; verify age and country rules. Written reference only."
+    },
+    {
+      "title": "Apple — Set up parental controls to manage your child's iPhone or iPad",
+      "url": "https://support.apple.com/en-gb/105121?ac=192413",
+      "market": "UK",
+      "topic": "Content, app and privacy controls; written reference only."
+    },
+    {
+      "title": "eSafety — Unwanted or unsafe contact",
+      "url": "https://www.esafety.gov.au/key-topics/staying-safe/unwanted-contact",
+      "market": "AU",
+      "topic": "General unwanted-contact safety; local reporting must be separately verified. Written reference only."
+    },
     {
       "title": "Apple — If your Mac battery won’t charge",
       "url": "https://support.apple.com/en-euro/guide/mac-help/mh29198/27/mac/27",
