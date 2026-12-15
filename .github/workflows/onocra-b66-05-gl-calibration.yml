@@ -1,0 +1,81 @@
+name: ONOCRA - B66.05 GL calibration safeguards
+on:
+  pull_request:
+    paths:
+      - "src/lib/scoreAssessmentB52.ts"
+      - "src/data/phones/appleGLCalibrationB6605.json"
+      - ".github/workflows/onocra-b66-05-gl-calibration.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate current scoring engine using synthetic records only
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { B52_GL_SCHEMA, B52_VM_SCHEMA, b52Total, b52CategoryScore } from './src/lib/scoreAssessmentB52.ts';
+          const draft=JSON.parse(fs.readFileSync('src/data/phones/appleGLCalibrationB6605.json','utf8'));
+          assert.equal(draft.scoringApproved,false);
+          assert.equal(draft.publicationApproved,false);
+          assert.equal(draft.support.market,'UK');
+          assert.equal(draft.support.earned,null);
+          assert.equal(draft.support.primary.minimumHorizon,'2030-09-19');
+          assert.equal(draft.support.alternative.minimumHorizon,'2029-09-20');
+          for(const m of draft.measurements){
+            assert.equal(m.earned,null);
+            assert.equal(Math.round((m.primary/m.alternative-1)*1000)/10,m.relativeChangePercent);
+          }
+          assert.equal(B52_GL_SCHEMA.flatMap(c=>c.keys).length,24);
+          assert.equal(B52_VM_SCHEMA.flatMap(c=>c.keys).length,15);
+          assert.equal(B52_GL_SCHEMA.reduce((n,c)=>n+c.weight,0),100);
+          assert.equal(B52_VM_SCHEMA.reduce((n,c)=>n+c.weight,0),100);
+          const tests=new Set(['cpuTest','gpuTest','cameraTest','videoTest','enduranceTest','fullChargeTest']);
+          for(const c of B52_GL_SCHEMA){
+            assert.deepEqual(Object.keys(draft.weights[c.key]).sort(),[...c.keys].sort());
+            assert.equal(Object.values(draft.weights[c.key]).reduce((n,w)=>n+w,0),c.weight);
+          }
+          for(const region of ['US','UK','DE']){
+            const ctx={primaryId:'synthetic-newer',alternativeId:'synthetic-older',region,today:'2026-12-15',primaryVariant:'synthetic-a',alternativeVariant:'synthetic-b'};
+            assert.equal(b52Total(draft,ctx,'gl'),null);
+            const record={schema:'ONOCRA-B52',kind:'gl',validated:true,primaryId:ctx.primaryId,alternativeId:ctx.alternativeId,region,primaryVariant:ctx.primaryVariant,alternativeVariant:ctx.alternativeVariant,approval:{approved:true,reviewer:'SYNTHETIC TEST ONLY',rubricVersion:'synthetic-fixture',rubricSource:'https://example.invalid/rubric',approvedOn:ctx.today},categories:{}};
+            for(const c of B52_GL_SCHEMA){
+              const rows={};
+              for(const key of c.keys){
+                const test=tests.has(key),weight=draft.weights[c.key][key];
+                rows[key]={validated:true,rubricVersion:'synthetic-fixture',rubricItem:key,impact:'Synthetic fixture',rationale:'Synthetic fixture',basis:test?'matched-test':'documented-spec',weight,earned:weight/2,evidence:[ctx.primaryId,ctx.alternativeId].map((modelId,i)=>({modelId,verified:true,publicationApproved:true,variantVerified:true,researchOnly:false,conditional:false,market:region,variantId:i?ctx.alternativeVariant:ctx.primaryVariant,sourceUrl:'https://example.invalid/test',observation:'Synthetic fixture',methodId:key,observedOn:ctx.today,checkedOn:ctx.today,kind:test?'independent':'manufacturer',...(test?{measuredValue:100,unit:'synthetic',protocol:'synthetic'}:{})}))};
+              }
+              record.categories[c.key]={validated:true,rows};
+            }
+            assert.equal(b52Total(record,ctx,'gl'),50);
+            for(const fraction of [0,0.25,0.5,0.75,1]){
+              const fixture=structuredClone(record);
+              for(const c of Object.values(fixture.categories))for(const r of Object.values(c.rows))r.earned=r.weight*fraction;
+              assert.equal(b52Total(fixture,ctx,'gl'),100*fraction);
+            }
+            const mutate=(fn)=>{const x=structuredClone(record);fn(x);assert.equal(b52Total(x,ctx,'gl'),null);};
+            mutate(x=>delete x.categories.camera.rows.videoTest);
+            mutate(x=>x.categories.camera.rows.videoTest.earned=null);
+            mutate(x=>x.categories.camera.rows.videoTest.earned=-1);
+            mutate(x=>x.categories.camera.rows.videoTest.earned=5);
+            mutate(x=>x.categories.camera.rows.videoTest.evidence[0].protocol='different');
+            mutate(x=>x.categories.camera.rows.videoTest.evidence[0].researchOnly=true);
+            mutate(x=>x.categories.camera.rows.videoTest.evidence[0].variantVerified=false);
+            mutate(x=>x.categories.camera.rows.videoTest.evidence[0].publicationApproved=false);
+            mutate(x=>x.categories.camera.rows.videoTest.evidence[0].market='unmatched');
+            mutate(x=>x.categories.camera.rows.videoTest.weight+=1);
+            mutate(x=>x.approval.approved=false);
+            assert.equal(b52CategoryScore(draft,ctx,'vm','price',false),null);
+            assert.equal(b52Total(draft,ctx,'vm',false),null);
+          }
+          console.log('PASS B66.05 synthetic arithmetic, missing rows, evidence gates and draft isolation; no real score approved.');
+          JS

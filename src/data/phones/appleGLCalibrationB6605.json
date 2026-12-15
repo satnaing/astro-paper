@@ -1,0 +1,122 @@
+{
+  "batch": "B66.05",
+  "checkedOn": "2026-12-15",
+  "status": "editorial-calibration-draft",
+  "primaryId": "iphone17-promax",
+  "alternativeId": "iphone16-promax",
+  "publicationApproved": false,
+  "scoringApproved": false,
+  "weights": {
+    "performance": {
+      "chipset": 3,
+      "ram": 4,
+      "storage": 3,
+      "cpuTest": 8,
+      "gpuTest": 7
+    },
+    "camera": {
+      "cameras": 6,
+      "zoom": 4,
+      "cameraTest": 6,
+      "videoTest": 4
+    },
+    "battery": {
+      "battery": 3,
+      "charging": 3,
+      "enduranceTest": 6,
+      "fullChargeTest": 3
+    },
+    "display": {
+      "display": 4,
+      "refresh": 4,
+      "brightness": 7
+    },
+    "software": {
+      "software": 3,
+      "support": 5,
+      "security": 2
+    },
+    "design": {
+      "dimensions": 4,
+      "connectivity": 3,
+      "ipRating": 3,
+      "sim": 2,
+      "network": 3
+    }
+  },
+  "measurements": [
+    {
+      "key": "cameraTest",
+      "unit": "PhoneArena photo score",
+      "alternative": 158,
+      "primary": 162,
+      "relativeChangePercent": 2.5,
+      "source": "https://www.phonearena.com/reviews/iphone-17-pro-max-vs-iphone-16-pro-max_id7209",
+      "scope": "Published test units; protocol and regional equivalence not approved",
+      "earned": null
+    },
+    {
+      "key": "videoTest",
+      "unit": "PhoneArena video score",
+      "alternative": 150,
+      "primary": 150,
+      "relativeChangePercent": 0,
+      "source": "https://www.phonearena.com/reviews/iphone-17-pro-max-vs-iphone-16-pro-max_id7209",
+      "scope": "Published test units; protocol and regional equivalence not approved",
+      "earned": null
+    },
+    {
+      "key": "fullChargeTest",
+      "unit": "minutes",
+      "alternative": 102,
+      "primary": 76,
+      "relativeChangePercent": -25.5,
+      "source": "https://www.phonearena.com/reviews/iphone-17-pro-max-vs-iphone-16-pro-max_id7209",
+      "scope": "Published wired charging test; adapter, protocol and regional equivalence not approved",
+      "earned": null
+    }
+  ],
+  "support": {
+    "key": "support",
+    "market": "UK",
+    "kind": "manufacturer-declaration",
+    "alternative": {
+      "variant": "A3296",
+      "firstSupply": "2024-09-20",
+      "minimumYears": 5,
+      "minimumHorizon": "2029-09-20",
+      "source": "https://www.three.co.uk/content/dam/threedigital/terms-and-conditions/psti/apple/iphone-16-pro-max-model-a3296.pdf"
+    },
+    "primary": {
+      "variant": "A3526",
+      "firstSupply": "2025-09-19",
+      "minimumYears": 5,
+      "minimumHorizon": "2030-09-19",
+      "source": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=securityTelecommunication%2FA3526_UKPSTI_DoC_Annex_V1.pdf"
+    },
+    "variantSource": "https://support.apple.com/en-gb/108044",
+    "scope": "UK PSTI minimum security support, not a final date or major iOS commitment; US and DE not inferred",
+    "earned": null
+  },
+  "calibrationPolicy": {
+    "bands": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "status": "Draft inherited from B66.03; criterion thresholds and independent editorial approval still required.",
+    "missing": "null, never zero",
+    "drawbacks": "Disclose separately; nonnegative B52 scoring cannot express negative points.",
+    "doubleCounting": "Do not award the same improvement across hardware and measured outcome rows.",
+    "relativeChanges": "Descriptive only; not earned points."
+  },
+  "holds": [
+    "US and DE support commitments",
+    "Matched-test protocol and exact variant applicability",
+    "Software feature-level comparison and regional network comparison",
+    "Criterion-specific rubric thresholds and named editorial approval",
+    "B44 missing and expired references; VM gate remains locked"
+  ]
+}
