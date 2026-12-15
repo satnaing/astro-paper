@@ -17,7 +17,8 @@ const names = [
   "videoNetworkingWiFi.json",
   "videoCybersecurity.json",
   "videoPeerCareers.json",
-  "videoHouseholdSupplement.json"
+  "videoHouseholdSupplement.json",
+  "videoRobotics.json"
 ];
 const data = names.map((name) =>
   JSON.parse(readFileSync(new URL("../src/data/diagnosticsguides/" + name, import.meta.url), "utf8"))
