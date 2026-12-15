@@ -7,6 +7,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import Layout from "@/layouts/Layout.astro";
+import OnocraAdSlot from "@/components/OnocraAdSlot.astro";
 import PhonesHeader from "@/components/Phones/Header.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
 import { devices, type Device } from "@/data/devices";
@@ -280,7 +281,7 @@ const rssPath = link("phones/flagship-reviews/rss.xml").replace(/\/+$/, "");
       </div>
     </section>
 
-    <aside class="fr-ad" aria-label={t("Reserved advertising space","Reservierter Werbeplatz")}><span>{t("ADVERTISEMENT · RESERVED SPACE","WERBUNG · RESERVIERTER PLATZ")}</span></aside>
+    <aside class="fr-ad" aria-label={t("Reserved advertising space","Reservierter Werbeplatz")}><OnocraAdSlot placement="phones-flagship-reviews"><span>{t("ADVERTISEMENT · RESERVED SPACE","WERBUNG · RESERVIERTER PLATZ")}</span></OnocraAdSlot></aside>
 
     <section id="nominees" aria-labelledby="fr-nominee-title">
       <div class="fr-section-heading"><div><p class="fr-kicker">{t("Weekly spotlight · Proposed opening pair","Wöchentlicher Fokus · Vorgeschlagenes erstes Paar")}</p><h2 id="fr-nominee-title">{t("Meet the two nominated models","Die zwei vorgeschlagenen Modelle")}</h2></div><p>{t("Equal exposure. Evidence before conclusions.","Gleiche Sichtbarkeit. Belege vor Schlussfolgerungen.")}</p></div>
