@@ -376,11 +376,7 @@ for (const m of ctsPreview.models)
     });
 const rosterById = new Map(selectedRoster.map(r => [r.id, r]));
 const trackFor = (d: Device): Track =>
-  d.year > 0
-    ? d.year >= year - 1
-      ? "new"
-      : "refurbished"
-    : (rosterById.get(d.id)?.track ?? "refurbished");
+  rosterById.get(d.id)?.track ?? "refurbished";
 const seen = new Set<string>();
 const catalogueFromDevices = devices
   .filter(d => {
@@ -417,10 +413,12 @@ const stagedModels = selectedRoster
         specs: {},
       }) as unknown as Device
   );
-const catalogue = [...catalogueFromDevices, ...stagedModels].sort(
-  (a, b) =>
-    b.year - a.year || b.name.localeCompare(a.name, "en", { numeric: true })
-);
+const catalogue = [...catalogueFromDevices, ...stagedModels]
+  .filter(d => d.year === 0 || d.year >= year - 4)
+  .sort(
+    (a, b) =>
+      b.year - a.year || a.name.localeCompare(b.name, "en", { numeric: true })
+  );
 const safeURL = (s: unknown): string | undefined => {
   if (typeof s !== "string") return;
   try {
@@ -705,7 +703,7 @@ const pricesFor = (d: Device, m: Market): Row[] => {
     observedOn: r.observedOn,
     sourceUrl: r.sourceUrl,
     variantLabel: "Wi-Fi · standard glass",
-    note: "Research preview · Wi-Fi, standard glass, exact dated configuration. Indicative only; no stock, checkout or scoring approval.",
+    note: "Indicative price. Confirm the final price with the seller.",
   }));
 };
 const fresh = (r: Row) => r.checkedOn <= today && today <= r.validThrough;
@@ -713,9 +711,9 @@ const money = (v: number, currency: string) =>
   new Intl.NumberFormat("en", { style: "currency", currency }).format(v);
 const kindLabel = (r: Row) =>
   r.kind === "manufacturer-new"
-    ? "Preview · manufacturer reference"
+    ? "Indicative manufacturer price"
     : r.kind === "local-single-source"
-      ? "Preview · refurbished reference"
+      ? "Indicative refurbished price"
       : "Estimated overseas equivalent · conditional";
 const country = (id: Market) => markets.find(m => m.id === id)?.label ?? id;
 const comparisonLink = "/tablets/reviews/";
@@ -732,14 +730,14 @@ const official: Record<string, Record<Market, string>> = {
     DE: "https://www.samsung.com/de/tablets/",
   },
   Lenovo: {
-    US: "https://www.lenovo.com/us/en/",
-    UK: "https://www.lenovo.com/gb/en/",
-    DE: "https://www.lenovo.com/de/de/",
+    US: "https://www.lenovo.com/us/en/c/tablets/android-tablets",
+    UK: "https://www.lenovo.com/gb/en/tablets/",
+    DE: "https://www.lenovo.com/de/de/tablets/",
   },
   Amazon: {
-    US: "https://www.amazon.com/",
-    UK: "https://www.amazon.co.uk/",
-    DE: "https://www.amazon.de/",
+    US: "https://www.amazon.com/s?k=tablets",
+    UK: "https://www.amazon.co.uk/s?k=tablets",
+    DE: "https://www.amazon.de/s?k=tablets",
   },
 };
 const rankSections = [
@@ -772,66 +770,66 @@ const hubRetailers: Record<Market, HubRetailer[]> = {
     {
       seller: "Amazon",
       logo: "/phones/retailers/amazon.svg",
-      url: "https://www.amazon.com/",
+      url: "https://www.amazon.com/s?k=tablets",
     },
     {
       seller: "Best Buy",
       logo: "/phones/retailers/best-buy.svg",
-      url: "https://www.bestbuy.com/",
+      url: "https://www.bestbuy.com/productlist/browse/computers-pcs/ipad-tablets-ereaders/pcmcat209000050006.c?id=pcmcat209000050006",
     },
     {
       seller: "Walmart",
       logo: "/phones/retailers/walmart.svg",
-      url: "https://www.walmart.com/",
+      url: "https://www.walmart.com/browse/electronics/tablet-pcs/3944_1078524_1078084",
     },
     {
       seller: "B&H Photo",
       logo: "/phones/retailers/b-and-h.svg",
-      url: "https://www.bhphotovideo.com/",
+      url: "https://www.bhphotovideo.com/c/buy/iPads-Media-Tablets/ci/16688",
     },
   ],
   UK: [
     {
       seller: "Amazon UK",
       logo: "/phones/retailers/amazon.svg",
-      url: "https://www.amazon.co.uk/",
+      url: "https://www.amazon.co.uk/s?k=tablets",
     },
     {
       seller: "Currys",
       logo: "/phones/retailers/currys.svg",
-      url: "https://www.currys.co.uk/",
+      url: "https://www.currys.co.uk/computing/ipad-tablets-and-ereaders/tablets",
     },
     {
       seller: "Argos",
       logo: "/phones/retailers/argos.svg",
-      url: "https://www.argos.co.uk/",
+      url: "https://www.argos.co.uk/browse/technology/tablets-and-ipad/tablets/c%3A30159/",
     },
     {
       seller: "John Lewis",
       logo: "/phones/retailers/john-lewis.svg",
-      url: "https://www.johnlewis.com/",
+      url: "https://www.johnlewis.com/electricals/ipad-tablets/c600002154",
     },
   ],
   DE: [
     {
       seller: "Amazon DE",
       logo: "/phones/retailers/amazon.svg",
-      url: "https://www.amazon.de/",
+      url: "https://www.amazon.de/s?k=tablets",
     },
     {
       seller: "MediaMarkt",
       logo: "/phones/retailers/mediamarkt.svg",
-      url: "https://www.mediamarkt.de/",
+      url: "https://www.mediamarkt.de/de/category/tablets-398.html",
     },
     {
       seller: "Saturn",
       logo: "/phones/retailers/saturn.svg",
-      url: "https://www.saturn.de/",
+      url: "https://www.saturn.de/de/category/tablets-122.html",
     },
     {
       seller: "Cyberport",
       logo: "/phones/retailers/cyberport.svg",
-      url: "https://www.cyberport.de/",
+      url: "https://www.cyberport.de/smartphone-und-foto/tablets.html",
     },
   ],
 };
@@ -894,12 +892,12 @@ const shelves = focusBrands.map(brand => ({
       id: "new" as const,
       label: "New Tablets",
       caption:
-        "Current and previous calendar-year models · dated references pending",
+        "Models in current production",
     },
     {
       id: "refurbished" as const,
       label: "Refurbished",
-      caption: "Older models · professionally refurbished reference pricing",
+      caption: "Discontinued models · refurbished buying options",
     },
   ].map(t => ({
     ...t,
@@ -1485,9 +1483,7 @@ const pgSideItems: {
               Our Scope of Work &amp; Focused Areas
             </h2>
             <p>
-              Our tablet scope is Apple, Samsung, Lenovo and Amazon across three
-              markets. Research-stage model cards are previews; specifications
-              and prices are displayed only when supported by approved evidence.
+              Explore Apple, Samsung, Lenovo and Amazon tablets in the US, UK and Germany. Our focus is the latest five calendar years.
             </p>
             <div class="pg-scope-grid">
               <div>
@@ -1747,11 +1743,7 @@ const pgSideItems: {
             >
           </p>
           <p class="pg-policy">
-            Tablet research preview: 62 selected models. Source-checked
-            manufacturer references and limited dated indicative prices are
-            shown where evidenced. Production scoring and exact offers remain
-            withheld. Confirm Wi-Fi or cellular configuration, storage,
-            accessories, availability and final costs with the seller.
+            Explore tablets from the latest five calendar years. Prices are indicative. Check the configuration, final price and availability with the seller.
           </p>
 
           {
@@ -1991,14 +1983,15 @@ const pgSideItems: {
                                   type="button"
                                   class="pg-card-price"
                                   data-price-display
-                                  title="View price evidence in specifications"
+                                  title="View indicative price"
+                                  hidden={!pricesFor(d, "US").some(fresh)}
                                 >
                                   {pricesFor(d, "US").find(fresh)
                                     ? money(
                                         pricesFor(d, "US").find(fresh)!.amount,
                                         pricesFor(d, "US").find(fresh)!.currency
                                       )
-                                    : "Price not verified"}
+                                    : ""}
                                 </button>
                               </div>
                               <div class="pg-condition">
@@ -2012,12 +2005,7 @@ const pgSideItems: {
                                     : ""}
                                 </small>
                               </div>
-                              {stagedIds.has(d.id) && (
-                                <p class="pg-micro pg-staged-note">
-                                  Research preview · specifications and prices
-                                  where evidenced
-                                </p>
-                              )}
+                              
                               <details
                                 class="pg-fold pg-spec-fold"
                                 data-spec-box
@@ -2031,14 +2019,9 @@ const pgSideItems: {
                                   <dl class="pg-specs" data-spec-list />
                                 )}
                                 <p class="pg-micro">
-                                  Manufacturer descriptions only. Check regional
-                                  configurations and availability. No rating or
-                                  performance judgement.
+                                  Specifications may vary by configuration and region.
                                 </p>
-                                <p class="pg-micro" lang="en" data-no-translate>
-                                  Source descriptions retain their original
-                                  language.
-                                </p>
+                                
                                 <div class="pg-price-evidence">
                                   {markets.map(m => {
                                     const refs = pricesFor(d, m.id),
@@ -2046,18 +2029,11 @@ const pgSideItems: {
                                       first = refs.find(fresh);
                                     const initial =
                                       first?.storageGB ?? options[0];
-                                    const awaitingRefresh =
-                                      !first &&
-                                      refs.some(
-                                        r =>
-                                          r.storageGB === initial &&
-                                          r.validThrough < today
-                                      );
                                     return (
                                       <div
                                         class="pg-market-price"
                                         data-market={m.id}
-                                        hidden={m.id !== "US"}
+                                        hidden={m.id !== "US" || !first}
                                       >
                                         <details
                                           class="pg-fold pg-price-fold"
@@ -2087,9 +2063,7 @@ const pgSideItems: {
                                                       first.amount,
                                                       first.currency
                                                     )
-                                                  : awaitingRefresh
-                                                    ? "Awaiting refresh"
-                                                    : "Price not verified"}
+                                                  : ""}
                                               </strong>
                                               <small data-price-kind>
                                                 {first
@@ -2164,11 +2138,7 @@ const pgSideItems: {
                                               <small>
                                                 {kindLabel(r)} · {r.seller}
                                               </small>
-                                              <small>
-                                                {r.observedOn} (observed) ·
-                                                checked {r.checkedOn} · expires{" "}
-                                                {r.validThrough}
-                                              </small>
+                                              
                                               {r.grade && (
                                                 <small>
                                                   {r.grade} · {r.battery} ·{" "}
@@ -2185,9 +2155,7 @@ const pgSideItems: {
                                                     r.originalCurrency!
                                                   )}{" "}
                                                   in {country(r.sourceMarket)}.
-                                                  ECB rate {r.fxDate}. Not a
-                                                  local price; taxes/import
-                                                  costs excluded.{" "}
+                                                  Not a local price. Import costs are excluded.{" "}
                                                   <a
                                                     href={r.fxSource}
                                                     target="_blank"
@@ -2220,15 +2188,7 @@ const pgSideItems: {
                                               </a>
                                             </div>
                                           ))}
-                                          <p
-                                            class="pg-micro"
-                                            data-price-empty
-                                            hidden={!!first}
-                                          >
-                                            {awaitingRefresh
-                                              ? "The dated reference has expired. Awaiting refresh."
-                                              : "No current qualifying reference for this storage and market."}
-                                          </p>
+                                          <p class="pg-micro" data-price-empty hidden />
                                         </details>
                                       </div>
                                     );
@@ -2444,8 +2404,7 @@ const pgSideItems: {
           </div>
           <p class="pg-disclosure-copy">{sellerDisclosure}</p>
           <p class="pg-micro">
-            Our independent research, review selection and verdicts are not
-            influenced by commercial relationships. <a href="#gallery-policy"
+            Our comparisons are independent of commercial relationships. <a href="#gallery-policy"
               >Read our policy ↓</a
             >
           </p>
@@ -2468,10 +2427,7 @@ const pgSideItems: {
                 ></summary
               ><div class="pg-policy-text">
                 <p>
-                  Current and previous calendar-year releases. Use dated
-                  manufacturer prices where available and reliable seller
-                  evidence for discontinued models. Tablet-specific prices are
-                  not yet integrated.
+                  Models still in production by their manufacturer, from the latest five calendar years.
                 </p>
               </div>
             </details>
@@ -2483,19 +2439,11 @@ const pgSideItems: {
                 ></summary
               ><div class="pg-policy-text">
                 <p>
-                  Earlier releases. Our minimum qualification is professional
-                  seller, Good or higher condition, operational functions, at
-                  least 85% included battery, minimum 12-month warranty, exact
-                  storage and regional model, known mandatory charges and dated
-                  evidence.
+                  Discontinued models from the latest five calendar years. Choose professionally refurbished devices in good or better working condition, with at least 85% battery health and a 12-month warranty.
                 </p><p>
-                  Compare dated references for the same configuration and
-                  condition. Single-source or converted overseas references must
-                  be labelled. Tablet pricing is pending.
+                  Compare the same configuration and condition. Overseas estimates are labelled separately.
                 </p><p>
-                  The four general retailer links are browsing destinations
-                  only. Not every retailer stocks professionally refurbished
-                  tablets.
+                  Confirm condition, storage, battery health and warranty before buying.
                 </p>
               </div>
             </details>
@@ -2507,10 +2455,7 @@ const pgSideItems: {
                 ></summary
               ><div class="pg-policy-text">
                 <p>
-                  Dated references expire within seven days. Expired amounts are
-                  not shown as current. A converted overseas reference is for
-                  conditional comparison only and is not a local offer or buy
-                  link.
+                  Prices are indicative and may vary by region, configuration and seller. Overseas estimates are not local offers.
                 </p>
               </div>
             </details>
@@ -2531,7 +2476,7 @@ const pgSideItems: {
               </div>
             </details>
           </div>
-          <details class="pg-reference-sources pg-fold">
+          <details class="pg-reference-sources pg-fold" hidden>
             <summary
               ><span>Tablet refurbished reference sources · pending</span><span
                 >⌄</span
@@ -6983,7 +6928,7 @@ const pgSideItems: {
       price: [
         100, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000, 2500, 3000, 4000,
       ],
-      year: Array.from({ length: 8 }, (_, i) => new Date().getFullYear() - i),
+      year: Array.from({ length: 5 }, (_, i) => new Date().getFullYear() - i),
       ram: [2, 3, 4, 6, 8, 12, 16, 24, 32],
       storage: [16, 32, 64, 128, 256, 512, 1024, 2048],
       screen: [7, 8, 9, 10, 11, 12, 13, 14, 15],
@@ -7006,7 +6951,12 @@ const pgSideItems: {
           prior = select.value;
         const actual = scoped
           .flatMap(c => filterValues(c, key))
-          .filter(n => Number.isFinite(n) && n > 0);
+          .filter(
+            n =>
+              Number.isFinite(n) &&
+              n > 0 &&
+              (key !== "year" || baseFilterValues.year.includes(n))
+          );
         const values = [...new Set([...baseFilterValues[key], ...actual])].sort(
           (a, b) => (key === "year" ? b - a : a - b)
         );
@@ -7073,11 +7023,7 @@ const pgSideItems: {
       search.value = url.searchParams.get("q").slice(0, 120);
     const safeDay = () => new Date().toISOString().slice(0, 10);
     const correctTrack = card =>
-      card.dataset.staged === "yes" ||
-      card.dataset.track ===
-        (Number(card.dataset.year) >= Number(safeDay().slice(0, 4)) - 1
-          ? "new"
-          : "refurbished");
+      ["new", "refurbished"].includes(card.dataset.track);
     const fresh = el =>
       el.dataset.observed <= safeDay() && safeDay() <= el.dataset.expires;
     function loadPhoto(card) {
@@ -7145,7 +7091,10 @@ const pgSideItems: {
     }
     function prices() {
       all("[data-market]").forEach(
-        panel => (panel.hidden = panel.dataset.market !== region.value)
+        panel =>
+          (panel.hidden =
+            panel.dataset.market !== region.value ||
+            !all("[data-price-row]", panel).some(fresh))
       );
       cards.forEach(card => {
         renderSpec(card);
@@ -7194,20 +7143,14 @@ const pgSideItems: {
                 row.dataset.storageGb !== storage)
           );
           const current = rows.find(row => !row.hidden);
-          const expired =
-            !correctTrack(card) ||
-            rows.some(
-              row =>
-                row.dataset.storageGb === storage &&
-                row.dataset.expires < safeDay()
-            );
-          const status = expired ? "Awaiting refresh" : "Price not verified";
+          const status = "";
           box.querySelector("[data-price-summary]").textContent = current
             ? current.dataset.summary
             : status;
           const display = card.querySelector("[data-price-display]"),
             label = card.querySelector("[data-price-label]");
           display.textContent = current ? current.dataset.cash : status;
+          display.hidden = !current;
           display.title = current
             ? current.dataset.summary + " · " + current.dataset.kind
             : "View price evidence in specifications";
@@ -7221,12 +7164,9 @@ const pgSideItems: {
           label.hidden = !current;
           box.querySelector("[data-price-kind]").textContent = current
             ? current.dataset.kind
-            : "Check source";
+            : "";
           const empty = box.querySelector("[data-price-empty]");
-          empty.hidden = !!current;
-          empty.textContent = expired
-            ? "The dated reference has expired. Awaiting refresh."
-            : "No current qualifying reference for this storage and market.";
+          empty.hidden = true;
         }
       });
     }
@@ -8683,6 +8623,23 @@ const pgSideItems: {
         "Modell suchen (z. B. iPad, Galaxy Tab…)",
       Close: "Schließen",
     });
+    Object.assign(german, {
+      "Explore Apple, Samsung, Lenovo and Amazon tablets in the US, UK and Germany. Our focus is the latest five calendar years.": "Entdecken Sie Tablets von Apple, Samsung, Lenovo und Amazon in den USA, Großbritannien und Deutschland. Unser Fokus liegt auf den letzten fünf Kalenderjahren.",
+      "Explore tablets from the latest five calendar years. Prices are indicative. Check the configuration, final price and availability with the seller.": "Entdecken Sie Tablets der letzten fünf Kalenderjahre. Preise sind Richtwerte. Prüfen Sie Ausstattung, Endpreis und Verfügbarkeit beim Händler.",
+      "Models still in production by their manufacturer, from the latest five calendar years.": "Modelle aus den letzten fünf Kalenderjahren, die der Hersteller weiterhin produziert.",
+      "Discontinued models from the latest five calendar years. Choose professionally refurbished devices in good or better working condition, with at least 85% battery health and a 12-month warranty.": "Eingestellte Modelle aus den letzten fünf Kalenderjahren. Wählen Sie professionell generalüberholte Geräte in gutem oder besserem Zustand mit mindestens 85 % Akkukapazität und zwölf Monaten Garantie.",
+      "Compare the same configuration and condition. Overseas estimates are labelled separately.": "Vergleichen Sie die gleiche Ausstattung und den gleichen Zustand. Auslandsrichtwerte werden gesondert gekennzeichnet.",
+      "Confirm condition, storage, battery health and warranty before buying.": "Prüfen Sie Zustand, Speicher, Akkukapazität und Garantie vor dem Kauf.",
+      "Prices are indicative and may vary by region, configuration and seller. Overseas estimates are not local offers.": "Preise sind Richtwerte und können nach Region, Ausstattung und Händler variieren. Auslandsrichtwerte sind keine lokalen Angebote.",
+      "Specifications may vary by configuration and region.": "Technische Daten können je nach Ausstattung und Region abweichen.",
+      "Our comparisons are independent of commercial relationships.": "Unsere Vergleiche sind unabhängig von Geschäftsbeziehungen.",
+      "Models in current production": "Modelle in laufender Produktion",
+      "Discontinued models · refurbished buying options": "Eingestellte Modelle · generalüberholte Geräte",
+      "Indicative manufacturer price": "Unverbindlicher Herstellerpreis",
+      "Indicative refurbished price": "Richtpreis für generalüberholte Geräte",
+      "Indicative price. Confirm the final price with the seller.": "Richtpreis. Prüfen Sie den Endpreis beim Händler.",
+      "View indicative price": "Richtpreis ansehen"
+    });
     let language =
       new URLSearchParams(location.search).get("lang") === "de" ||
       (/^\/de(?:\/|$)/.test(location.pathname) &&
@@ -9533,5 +9490,80 @@ const pgSideItems: {
     ) {
     scrollbar-color: var(--tg-scroll-thumb) var(--tg-scroll-track);
     scrollbar-width: thin;
+  }
+
+  /* P19 walkthrough: matched opening panels and readable policy capsules. */
+  [data-tablet-gallery] .pg-opening {
+    align-items: stretch;
+  }
+  [data-tablet-gallery] .pg-opening #focused-areas {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+  }
+  [data-tablet-gallery] .pg-opening #focused-areas > p:not(.pg-kicker) {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  [data-tablet-gallery] .pg-opening .pg-scope-grid {
+    flex: 1;
+    align-content: space-evenly;
+    gap: 10px;
+  }
+  [data-tablet-gallery] .pg-opening .pg-scope-grid h3,
+  [data-tablet-gallery] .pg-opening .pg-scope-chip span {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  [data-tablet-gallery] .pg-policy-capsule summary {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 16px;
+    align-items: center;
+    min-height: 56px;
+    text-shadow: none;
+    box-shadow: none;
+  }
+  [data-tablet-gallery] .pg-policy-capsule summary strong {
+    text-align: center;
+    overflow-wrap: normal;
+  }
+  [data-tablet-gallery] .pg-policy-text {
+    padding: 12px;
+  }
+  [data-tablet-gallery] .pg-policy-text p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    [data-tablet-gallery] .pg-policy-capsule summary {
+    background: var(--panel);
+    color: var(--ink);
+    border-color: var(--capsule-edge);
+  }
+  [data-tablet-gallery] :is([data-price-display], [data-market])[hidden] {
+    display: none !important;
+  }
+  @media (min-width: 900px) {
+    [data-tablet-gallery].pg > .pg-hero {
+      row-gap: 9px !important;
+      grid-template-columns:
+        clamp(275px, 30vw, 375px) minmax(0, 1fr)
+        auto !important;
+    }
+    [data-tablet-gallery] .pg-hero > .pg-header-logo {
+      height: 94px !important;
+    }
+  }
+  @media (max-width: 899px) {
+    [data-tablet-gallery].pg > .pg-hero {
+      row-gap: 7px !important;
+    }
+    [data-tablet-gallery] .pg-hero > .pg-header-logo {
+      height: 52px;
+    }
+    [data-tablet-gallery] .pg-content {
+      padding-right: 36px;
+    }
   }
 </style>
