@@ -13,4 +13,4 @@ All source records remain partial candidates, with no full viewing, captions, re
 
 Remaining topics: Digital Parenting 21, tablets 7, home internet 4, laptops 3, digital security 3. Phones and computers have at least one candidate per watch topic; candidate coverage does not establish accuracy, completeness or publication authorization.
 
-Regression count updates committed for inventory, readiness and knowledge engine. Release inventory assertion reconciliation remains outstanding because a tool operation was blocked; verify that the expected count is 411 before marking this draft ready. Full CI and deployment validation outstanding. No migration or publication setting changes.
+Regression count updates committed for inventory, readiness and knowledge engine. Release inventory assertion reconciled to 411; fresh CI validation pending. Full CI and deployment validation outstanding. No migration or publication setting changes.
