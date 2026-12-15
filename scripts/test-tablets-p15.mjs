@@ -31,4 +31,4 @@ for (const p of db.prices) {
   assert.ok(p.observedOn<=p.checkedOn&&p.checkedOn<=p.validThrough);
   assert.ok(Date.parse(p.validThrough)-Date.parse(p.observedOn)<=7*86400000);
 }
-console.log("PASS: 62 models, 943 preview fields, six dated price references, scoring gates.");
+
