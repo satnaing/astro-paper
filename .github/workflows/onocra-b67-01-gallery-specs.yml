@@ -89,7 +89,7 @@ jobs:
                 assert.equal(audit.length,441);
                 fs.writeFileSync(path.join(out,lang+'-coverage.json'),JSON.stringify(audit,null,2));
                 fs.writeFileSync(path.join(out,lang+'-candidate-recovery.json'),JSON.stringify({recoveredFields:recovered.length,remainingFields:review.length,recovered,review},null,2));
-                assert.equal(recovered.length+review.length+audit.reduce((n,r)=>n+r.referenceFields,0)-recovered.length,147*3*26);
+                assert.equal(review.length+audit.reduce((n,r)=>n+r.referenceFields,0),147*3*26);
                 for(const brand of Object.keys(expected)){
                   const card=page.locator('[data-card][data-brand="'+brand+'"]:visible').first();
                   await card.locator('[data-spec-box] > summary').click();
