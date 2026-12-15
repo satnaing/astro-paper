@@ -18,6 +18,7 @@ const english = [
 const bilingual = ["/", "/contact/", "/philosophy/", "/phones/", "/policies/"];
 const excluded = [
   "/phones/apple/",
+  "/tablets/reviews/",
   "/computers/flagship-reviews/", "/computers/gallery/", "/computers/reviews/",
   ...["models", "priorities", "verdict", "who"].map(x => "/computers/reviews/" + x + "/"),
   ...[2, 3, 4, 5].map(x => "/guides/step-" + x + "/"),
@@ -118,7 +119,7 @@ for (const route of bilingual) {
   }
 }
 process.stdout.write("PASS native EN/DE routes override conflicting saved language preferences.\n");
-process.stdout.write("PASS 23 sitemap URLs, 10 bilingual documents, 22 noindex pages and 16 redirect rules; repaired links verified.\n");
+process.stdout.write("PASS 23 sitemap URLs, 10 bilingual documents, 23 noindex pages and 16 redirect rules; repaired links verified.\n");
 
 // C03-B2: native German homepage must render key editorial content
 // without JavaScript and be included in the approved sitemap.

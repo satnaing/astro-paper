@@ -13,6 +13,8 @@ const excludedTrees = [
   "/computers/gallery/",
   "/computers/reviews/",
   "/computers/flagship-reviews/",
+  // Two-model development preview: keep out of search until editorial release.
+  "/tablets/reviews/",
   "/internet/reviews/",
   // Retain the existing editorial preview hold until release approval.
   "/phones/flagship-reviews/",

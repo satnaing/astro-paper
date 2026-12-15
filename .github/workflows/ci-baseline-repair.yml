@@ -26,7 +26,7 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Format synchronized baseline and Ethical AI integration
+      - name: Format remaining source files after tablet preview SEO correction
         run: |
           set -euo pipefail
           pnpm run format
