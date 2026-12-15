@@ -28,9 +28,7 @@ const assert=require('node:assert/strict');
   await page.setViewportSize({width:390,height:844});
   await page.goto(base+'/tablets/gallery/preview/?region=UK',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('[data-card]').count(),62);
-  // eslint-disable-next-line no-console -- CLI validation output is intentional.
-  console.log('PASS desktop, four brand counts, three currencies, reference selection, comparison handoff and mobile page load');
+  process.stdout.write('PASS desktop, four brand counts, three currencies, reference selection, comparison handoff and mobile page load\n');
   assert.deepEqual(errors,[]);
  } finally {await browser.close();}
-// eslint-disable-next-line no-console -- CLI validation output is intentional.
-})().catch(e=>{console.error(e);process.exitCode=1});
+})().catch(e=>{process.stderr.write(require('node:util').format(e)+'\n');process.exitCode=1});
