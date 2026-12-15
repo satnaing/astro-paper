@@ -1,0 +1,1278 @@
+{
+  "schemaVersion": 1,
+  "release": "DG-OR02C-04",
+  "asOf": "2026-12-15",
+  "status": "draft-not-published",
+  "registry": "src/data/diagnosticsguides/library.json",
+  "family": "cybersecurity",
+  "audience": "beginner adult and general learners; age-appropriate supervised offline learning for minors",
+  "scope": {
+    "markets": [
+      "US",
+      "UK",
+      "DE"
+    ],
+    "languages": [
+      "en",
+      "de"
+    ],
+    "noAccreditation": true
+  },
+  "policy": {
+    "access": "proposed free foundational learning; no checkout or pricing activated",
+    "method": "Learn, practise, self-check, review. Formative checks are not validated competency examinations.",
+    "privacy": "Fictional examples only; no real credentials, sensitive records, uploads or account requirement.",
+    "safety": "Defensive learning only. No real phishing, impersonation, malicious sites, unauthorised testing, remote access or live incident exercises.",
+    "video": "Source pages are not vetted videos. Direct video review pending DG-OR02D.",
+    "regional": "Use locally appropriate verified reporting channels. Do not imply financial recovery guarantees.",
+    "ethicalAI": "DP04 candidates support reuse; EAI specialist courses remain separate."
+  },
+  "sources": [
+    {
+      "id": "NCSC-ACCOUNT",
+      "market": "UK",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts",
+      "title": "Account protection",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en",
+      "notVideo": true
+    },
+    {
+      "id": "NCSC-DEVICE",
+      "market": "UK",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices",
+      "title": "Device protection",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en",
+      "notVideo": true
+    },
+    {
+      "id": "NCSC-RECOVER",
+      "market": "UK",
+      "publisher": "NCSC",
+      "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
+      "title": "Account recovery",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en",
+      "notVideo": true
+    },
+    {
+      "id": "FTC-PHISH",
+      "market": "US",
+      "publisher": "FTC",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+      "title": "Phishing awareness",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en",
+      "notVideo": true
+    },
+    {
+      "id": "FTC-IMPOSTER",
+      "market": "US",
+      "publisher": "FTC",
+      "url": "https://consumer.ftc.gov/features/how-avoid-imposter-scams",
+      "title": "Impersonation",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en",
+      "notVideo": true
+    },
+    {
+      "id": "FTC-RESPONSE",
+      "market": "US",
+      "publisher": "FTC",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "title": "Scam response",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en",
+      "notVideo": true
+    },
+    {
+      "id": "VZ-PHISH",
+      "market": "DE",
+      "publisher": "Verbraucherzentrale",
+      "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/phishingradar/phishingmails-woran-sie-sie-erkennen-und-worauf-sie-achten-muessen-6073",
+      "title": "Phishing",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "de",
+      "notVideo": true
+    },
+    {
+      "id": "VZ-PASSKEY",
+      "market": "DE",
+      "publisher": "Verbraucherzentrale",
+      "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/passkeys-als-alternative-zu-passwoertern-94842",
+      "title": "Passkeys",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "de",
+      "notVideo": true
+    },
+    {
+      "id": "VZ-PRIVACY",
+      "market": "DE",
+      "publisher": "Verbraucherzentrale",
+      "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/mobilfunk-und-festnetz/apps-und-datenschutz-so-schuetzen-sie-ihre-persoenlichen-daten-6431",
+      "title": "App privacy",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "de",
+      "notVideo": true
+    },
+    {
+      "id": "VZ-DATA",
+      "market": "DE",
+      "publisher": "Verbraucherzentrale",
+      "url": "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/datenleaks-vorbeugen-mit-daten-geizen-eigene-infos-schuetzen-33521",
+      "title": "Data minimisation",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "de",
+      "notVideo": true
+    },
+    {
+      "id": "VZ-RESPONSE",
+      "market": "DE",
+      "publisher": "Verbraucherzentrale",
+      "url": "https://www.verbraucherzentrale.de/internetkriminalitaet-notfallcheck",
+      "title": "Online crime response",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "de",
+      "notVideo": true
+    }
+  ],
+  "lessons": [
+    {
+      "id": "BMS-CS-BASICS",
+      "topicKeys": [
+        "cybersecurity/cybersecurity-foundations/security-basics"
+      ],
+      "title": {
+        "en": "Cybersecurity basics",
+        "de": "Cybersicherheitsgrundlagen"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "NCSC-ACCOUNT",
+        "NCSC-DEVICE"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Cybersecurity protects access, information and reliable operation. Start with supported software, strong account protection, independent backups and careful handling of unexpected requests. No single measure prevents every incident. Recognise suspicious activity, stop unsafe actions and ask an appropriate specialist for help.",
+        "de": "Cybersicherheit schützt Zugriffe, Informationen und zuverlässigen Betrieb. Beginnen Sie mit unterstützter Software, starkem Kontoschutz, unabhängigen Sicherungen und Vorsicht bei unerwarteten Anfragen. Keine einzelne Maßnahme verhindert jeden Vorfall. Erkennen Sie Auffälligkeiten, stoppen Sie unsichere Handlungen und holen Sie geeignete Fachhilfe."
+      },
+      "practice": {
+        "instructions": {
+          "en": "For a fictional household, identify one account risk, one device risk and one backup risk. Suggest one preventive measure for each.",
+          "de": "Nennen Sie für einen fiktiven Haushalt je ein Konto-, Geräte- und Sicherungsrisiko sowie eine vorbeugende Maßnahme."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-BASICS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which approach offers better protection?",
+          "de": "Welcher Ansatz bietet besseren Schutz?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Several complementary safeguards",
+              "de": "Mehrere ergänzende Schutzmaßnahmen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "One antivirus app guarantees safety",
+              "de": "Eine Antiviren-App garantiert Sicherheit"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Ignore updates if a password is strong",
+              "de": "Updates bei starkem Passwort ignorieren"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Different safeguards address different risks.",
+          "de": "Verschiedene Maßnahmen decken unterschiedliche Risiken ab."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-PHISH",
+      "topicKeys": [
+        "cybersecurity/cybersecurity-foundations/phishing-awareness",
+        "cybersecurity/scam-awareness-skills/phishing-awareness"
+      ],
+      "title": {
+        "en": "Scams and phishing awareness",
+        "de": "Betrug und Phishing erkennen"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-PHISH",
+        "VZ-PHISH"
+      ],
+      "knowledgeCandidates": [
+        {
+          "dataset": "DP04",
+          "id": "SE02"
+        }
+      ],
+      "learn": {
+        "en": "Unexpected requests for credentials, payment or urgent action deserve independent verification. Messages may look professional and appear to come from a familiar sender. Avoid their links and attachments; contact the claimed organisation through a separately obtained trusted address or number. Report suspicious messages using appropriate channels.",
+        "de": "Unerwartete Forderungen nach Zugangsdaten, Zahlungen oder schnellem Handeln erfordern unabhängige Prüfung. Nachrichten können professionell wirken und scheinbar von bekannten Absendern stammen. Meiden Sie Links und Anhänge; kontaktieren Sie die Organisation über unabhängig ermittelte vertrauenswürdige Adressen oder Nummern. Melden Sie verdächtige Nachrichten über geeignete Wege."
+      },
+      "practice": {
+        "instructions": {
+          "en": "A fictional message demands immediate payment to prevent account closure. Describe three warning signs and an independent verification step. Do not create or send a real deceptive message.",
+          "de": "Eine fiktive Nachricht fordert sofortige Zahlung zur Vermeidung einer Kontosperre. Beschreiben Sie drei Warnzeichen und eine unabhängige Prüfung. Erstellen oder versenden Sie keine echte Täuschungsnachricht."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-PHISH",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "How should you verify an unexpected bank message?",
+          "de": "Wie prüfen Sie eine unerwartete Banknachricht?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Use the message's link",
+              "de": "Den Link der Nachricht nutzen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Reply with your PIN",
+              "de": "Mit Ihrer PIN antworten"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Use the bank's known app or independently verified contact",
+              "de": "Bekannte Bank-App oder unabhängig geprüften Kontakt nutzen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Independent verification avoids trusting the sender's claimed identity.",
+          "de": "Unabhängige Prüfung vermeidet Vertrauen in die behauptete Absenderidentität."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-PASSWORD",
+      "topicKeys": [
+        "cybersecurity/cybersecurity-foundations/password-security",
+        "cybersecurity/account-security-skills/password-security"
+      ],
+      "title": {
+        "en": "Passwords and account security",
+        "de": "Passwörter und Kontosicherheit"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "NCSC-ACCOUNT",
+        "VZ-PASSKEY"
+      ],
+      "knowledgeCandidates": [
+        {
+          "dataset": "DP04",
+          "id": "SE01"
+        }
+      ],
+      "learn": {
+        "en": "Use different strong passwords for accounts that require passwords. A reputable password manager can generate and retain them. Protect the manager and primary email account carefully. Enable additional sign-in protection where appropriate and consider passkeys when supported. Change exposed or reused credentials promptly through the genuine service.",
+        "de": "Nutzen Sie unterschiedliche starke Passwörter für Konten, die Passwörter erfordern. Ein vertrauenswürdiger Passwortmanager kann sie erzeugen und speichern. Schützen Sie den Manager und das Haupt-E-Mail-Konto besonders. Aktivieren Sie geeigneten zusätzlichen Anmeldeschutz und erwägen Sie unterstützte Passkeys. Ändern Sie offengelegte oder wiederverwendete Zugangsdaten zeitnah über den echten Dienst."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Make a fictional account inventory indicating unique credentials, additional protection and recovery readiness. Never write real passwords in the exercise.",
+          "de": "Erstellen Sie ein fiktives Kontoverzeichnis mit eindeutigen Zugangsdaten, zusätzlichem Schutz und Wiederherstellungsbereitschaft. Schreiben Sie keine echten Passwörter auf."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-PASSWORD",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Why should passwords differ between services?",
+          "de": "Warum sollten Passwörter je Dienst unterschiedlich sein?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "It disables phishing entirely",
+              "de": "Es verhindert Phishing vollständig"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "A breach of one service is less likely to compromise other accounts",
+              "de": "Ein Datenleck bei einem Dienst gefährdet andere Konten weniger"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "All passwords expire together",
+              "de": "Alle Passwörter laufen gleichzeitig ab"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Unique credentials limit the consequences of password reuse.",
+          "de": "Eindeutige Zugangsdaten begrenzen Folgen der Wiederverwendung."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-BROWSE",
+      "topicKeys": [
+        "cybersecurity/cybersecurity-foundations/safe-browsing-learning",
+        "cybersecurity/privacy-safety-skills/safe-browsing-learning"
+      ],
+      "title": {
+        "en": "Safe browsing and online safety",
+        "de": "Sicheres Surfen und Online-Sicherheit"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "NCSC-DEVICE",
+        "FTC-PHISH"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Navigate to important services through known addresses or official apps. Verify the actual website name, especially when following search results or unexpected messages. An encrypted connection does not prove that the operator is trustworthy. Do not bypass unexpected browser security warnings or install unknown extensions. Keep browsers supported and updated.",
+        "de": "Rufen Sie wichtige Dienste über bekannte Adressen oder offizielle Apps auf. Prüfen Sie den tatsächlichen Websitenamen, besonders bei Suchergebnissen oder unerwarteten Nachrichten. Eine verschlüsselte Verbindung beweist keine Vertrauenswürdigkeit des Betreibers. Umgehen Sie keine unerwarteten Browserwarnungen und installieren Sie keine unbekannten Erweiterungen. Halten Sie Browser unterstützt und aktuell."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Using fictional browser scenarios, identify which warning requires you to stop and which action uses a known official route. Do not visit suspected scam sites.",
+          "de": "Ermitteln Sie anhand fiktiver Browsersituationen, bei welcher Warnung Sie anhalten und welche Handlung einen bekannten offiziellen Weg nutzt. Besuchen Sie keine mutmaßlichen Betrugsseiten."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-BROWSE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Does HTTPS alone establish a website is legitimate?",
+          "de": "Beweist HTTPS allein die Echtheit einer Website?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "No",
+              "de": "Nein"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes, always",
+              "de": "Ja, immer"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only on a phone",
+              "de": "Nur auf dem Handy"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Encryption protects transport, not the operator's honesty.",
+          "de": "Verschlüsselung schützt die Übertragung, nicht die Ehrlichkeit des Betreibers."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-MFA",
+      "topicKeys": [
+        "cybersecurity/account-security-skills/two-factor"
+      ],
+      "title": {
+        "en": "Two-factor authentication",
+        "de": "Zwei-Faktor-Authentifizierung"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "NCSC-ACCOUNT"
+      ],
+      "knowledgeCandidates": [
+        {
+          "dataset": "DP04",
+          "id": "SE01"
+        }
+      ],
+      "learn": {
+        "en": "Additional authentication makes stolen passwords less useful. Depending on the service, use an authenticator, security key or other supported method; phishing-resistant options are preferable where available. Never approve an unexpected sign-in request or disclose a one-time code to a caller. Keep supported recovery options accessible and protected.",
+        "de": "Zusätzliche Authentifizierung macht gestohlene Passwörter weniger nützlich. Nutzen Sie je nach Dienst Authenticator, Sicherheitsschlüssel oder andere unterstützte Methoden; phishingresistente Optionen sind vorzuziehen. Bestätigen Sie keine unerwartete Anmeldung und nennen Sie Anrufenden keine Einmalcodes. Halten Sie unterstützte Wiederherstellungsoptionen verfügbar und geschützt."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draw a fictional sign-in and recovery sequence. Mark where an unexpected approval request must be rejected.",
+          "de": "Zeichnen Sie eine fiktive Anmeldung und Wiederherstellung. Markieren Sie, wo eine unerwartete Bestätigungsanfrage abzulehnen ist."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-MFA",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should you do with an unexpected authentication approval prompt?",
+          "de": "Was tun bei einer unerwarteten Authentifizierungsanfrage?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Approve it to remove the notification",
+              "de": "Bestätigen, um die Meldung zu entfernen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Read its code to a caller",
+              "de": "Einem Anrufenden den Code vorlesen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Reject it and investigate through the official service",
+              "de": "Ablehnen und über den offiziellen Dienst prüfen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Unexpected prompts can indicate an unauthorised sign-in attempt.",
+          "de": "Unerwartete Anfragen können auf einen unbefugten Anmeldeversuch hinweisen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-PASSKEY",
+      "topicKeys": [
+        "cybersecurity/account-security-skills/passkeys"
+      ],
+      "title": {
+        "en": "Passkeys and passwordless login",
+        "de": "Passkeys und passwortlose Anmeldung"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "NCSC-ACCOUNT",
+        "VZ-PASSKEY"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Passkeys use cryptographic credentials associated with a service rather than a reusable password. They are resistant to ordinary credential phishing. Access may depend on a device, credential manager or security key. Understand synchronisation and recovery before changing sign-in methods. Passkeys do not prevent every scam or compromised-device risk.",
+        "de": "Passkeys nutzen kryptografische Zugangsdaten für einen Dienst statt eines wiederverwendbaren Passworts. Sie sind gegen gewöhnliches Zugangsdaten-Phishing widerstandsfähig. Zugriff kann von Gerät, Zugangsdatenmanager oder Sicherheitsschlüssel abhängen. Verstehen Sie Synchronisierung und Wiederherstellung vor Änderungen. Passkeys verhindern nicht jeden Betrug oder jedes Risiko kompromittierter Geräte."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Compare two fictional account recovery plans: one with a single device and one with a supported backup access method. Explain the risk if the device is lost.",
+          "de": "Vergleichen Sie zwei fiktive Wiederherstellungspläne: ein Einzelgerät und eine unterstützte Ersatz-Zugriffsmethode. Erläutern Sie das Risiko bei Geräteverlust."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-PASSKEY",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should you check before switching an important account to passkeys?",
+          "de": "Was sollten Sie vor dem Umstieg eines wichtigen Kontos auf Passkeys prüfen?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Whether the passkey can be read to a caller",
+              "de": "Ob der Passkey einem Anrufenden vorgelesen werden kann"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Supported devices and recovery options",
+              "de": "Unterstützte Geräte und Wiederherstellungsoptionen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Whether all other accounts can be deleted",
+              "de": "Ob alle anderen Konten gelöscht werden können"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Recovery planning matters even when authentication is stronger.",
+          "de": "Wiederherstellungsplanung bleibt auch bei stärkerer Authentifizierung wichtig."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-RECOVERY",
+      "topicKeys": [
+        "cybersecurity/account-security-skills/recovery"
+      ],
+      "title": {
+        "en": "Account recovery",
+        "de": "Kontowiederherstellung"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "NCSC-RECOVER",
+        "FTC-RESPONSE"
+      ],
+      "knowledgeCandidates": [
+        {
+          "dataset": "DP04",
+          "id": "SE08"
+        }
+      ],
+      "learn": {
+        "en": "If an account may be compromised, access the provider through its genuine website or app and follow the official recovery procedure. From a trusted device, review credentials, recovery settings, sessions and forwarding rules where relevant. Protect the email account used for resets. If financial details may be affected, contact the financial provider promptly. Avoid recovery agents who demand advance payment or secrets.",
+        "de": "Bei möglicher Kontokompromittierung rufen Sie die echte Anbieterwebsite oder App auf und folgen der offiziellen Wiederherstellung. Prüfen Sie von einem vertrauenswürdigen Gerät aus Zugangsdaten, Wiederherstellungseinstellungen, Sitzungen und gegebenenfalls Weiterleitungen. Schützen Sie das E-Mail-Konto für Rücksetzungen. Bei möglichen Finanzdatenrisiken kontaktieren Sie zeitnah den Finanzanbieter. Meiden Sie Wiederherstellungsdienste mit Vorauszahlungs- oder Geheimnisforderungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Plan a fictional account recovery checklist including official access, session review, recovery settings and appropriate escalation. Do not attempt to recover another person's real account.",
+          "de": "Planen Sie eine fiktive Wiederherstellungscheckliste mit offiziellem Zugang, Sitzungsprüfung, Wiederherstellungseinstellungen und Eskalation. Versuchen Sie nicht, fremde echte Konten wiederherzustellen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-RECOVERY",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Where should recovery begin?",
+          "de": "Wo sollte die Wiederherstellung beginnen?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "The provider's genuine recovery route",
+              "de": "Beim echten Wiederherstellungsweg des Anbieters"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "A stranger promising instant recovery",
+              "de": "Bei Fremden mit Sofortversprechen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "An unverified payment link",
+              "de": "Bei einem ungeprüften Zahlungslink"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Official recovery avoids secondary fraud and respects account ownership.",
+          "de": "Offizielle Wiederherstellung vermeidet Folgebetrug und respektiert Kontoinhaberschaft."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-FAKESITE",
+      "topicKeys": [
+        "cybersecurity/scam-awareness-skills/fake-website"
+      ],
+      "title": {
+        "en": "Recognising fake websites",
+        "de": "Gefälschte Websites erkennen"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-PHISH",
+        "VZ-PHISH"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Fraudulent sites may imitate a recognised organisation or shop. Verify the actual domain and independently established contact information; inspect claims and unusual payment requests. Do not rely on polished design, logos, padlocks or reviews alone. If uncertain, leave the page and use a known official route.",
+        "de": "Betrugsseiten können bekannte Organisationen oder Shops nachahmen. Prüfen Sie die tatsächliche Domain und unabhängig ermittelte Kontaktdaten; hinterfragen Sie Behauptungen und ungewöhnliche Zahlungsforderungen. Verlassen Sie sich nicht allein auf Gestaltung, Logos, Schlosssymbole oder Bewertungen. Verlassen Sie bei Unsicherheit die Seite und nutzen Sie einen bekannten offiziellen Weg."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Compare two paper descriptions of fictional shops. Identify information that requires independent confirmation before any purchase. Do not create or access a fake shop.",
+          "de": "Vergleichen Sie zwei Papierbeschreibungen fiktiver Shops. Ermitteln Sie Informationen, die vor einem Kauf unabhängig bestätigt werden müssen. Erstellen oder besuchen Sie keinen Fakeshop."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-FAKESITE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is sufficient proof of a genuine shop?",
+          "de": "Was ist ein ausreichender Beweis für einen echten Shop?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "An attractive logo",
+              "de": "Ein ansprechendes Logo"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "A countdown timer",
+              "de": "Ein Countdown"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "No single appearance feature; independent verification is needed",
+              "de": "Kein einzelnes Erscheinungsmerkmal; unabhängige Prüfung ist nötig"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Visual appearance is not reliable identity evidence.",
+          "de": "Optische Gestaltung ist kein verlässlicher Identitätsnachweis."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-FAKECALL",
+      "topicKeys": [
+        "cybersecurity/scam-awareness-skills/fake-call"
+      ],
+      "title": {
+        "en": "Recognising impersonation",
+        "de": "Identitätstäuschung erkennen"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-IMPOSTER",
+        "VZ-PHISH"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Caller ID, familiar voices and convincing messages can be misleading. Treat unexpected demands to transfer money, install remote-access software, reveal codes or keep a matter secret as warning signs. End the contact and independently reach the genuine organisation or trusted person. Give yourself time and consult someone you trust.",
+        "de": "Rufnummernanzeige, vertraute Stimmen und überzeugende Nachrichten können täuschen. Unerwartete Forderungen nach Geldtransfer, Fernzugriffssoftware, Codes oder Geheimhaltung sind Warnzeichen. Beenden Sie den Kontakt und erreichen Sie die echte Organisation oder Vertrauensperson unabhängig. Nehmen Sie sich Zeit und beraten Sie sich mit einer Vertrauensperson."
+      },
+      "practice": {
+        "instructions": {
+          "en": "A fictional caller claims to be from technical support and asks for remote access. Explain a safe refusal and independent verification route.",
+          "de": "Ein fiktiver Anruf gibt sich als technischer Support aus und verlangt Fernzugriff. Erläutern Sie eine sichere Ablehnung und unabhängige Prüfung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-FAKECALL",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is the safest response to an unsolicited demand for remote access?",
+          "de": "Was ist die sicherste Reaktion auf unerwartet verlangten Fernzugriff?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Share the administrator password",
+              "de": "Administratorpasswort teilen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Refuse and independently verify the request",
+              "de": "Ablehnen und die Anfrage unabhängig prüfen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Install the software immediately",
+              "de": "Software sofort installieren"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Unsolicited remote-access requests can lead to loss of control over devices or accounts.",
+          "de": "Unerwartete Fernzugriffsanfragen können zum Kontrollverlust über Geräte oder Konten führen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-RESPONSE",
+      "topicKeys": [
+        "cybersecurity/scam-awareness-skills/scam-response"
+      ],
+      "title": {
+        "en": "Responding to suspected scams",
+        "de": "Auf mutmaßlichen Betrug reagieren"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "FTC-RESPONSE",
+        "NCSC-RECOVER",
+        "VZ-RESPONSE"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Stop further contact or payments. If money or payment information is involved, contact the bank or payment provider immediately through verified details. Secure affected accounts using official recovery and preserve relevant evidence without spreading malicious content. Report through the appropriate regional service or police. Do not blame the affected person or promise recovery of funds.",
+        "de": "Stoppen Sie weitere Kontakte oder Zahlungen. Bei Geld oder Zahlungsdaten kontaktieren Sie sofort Bank oder Zahlungsdienst über geprüfte Kontaktdaten. Sichern Sie betroffene Konten offiziell und bewahren Sie relevante Belege ohne Verbreitung schädlicher Inhalte. Melden Sie den Vorfall bei der geeigneten regionalen Stelle oder Polizei. Geben Sie Betroffenen keine Schuld und versprechen Sie keine Geldrückholung."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a fictional response plan for an unauthorised payment and compromised email account. Identify the financial provider, account recovery and regional reporting steps in priority order.",
+          "de": "Erstellen Sie einen fiktiven Reaktionsplan für unbefugte Zahlung und kompromittiertes E-Mail-Konto. Ordnen Sie Finanzanbieter, Kontowiederherstellung und regionale Meldung nach Priorität."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-RESPONSE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "If you suspect a fraudulent payment, whom should you contact promptly?",
+          "de": "Wen kontaktieren Sie bei Verdacht auf eine betrügerische Zahlung zeitnah?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Your bank or payment provider via verified contact information",
+              "de": "Bank oder Zahlungsdienst über geprüfte Kontaktdaten"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "An unsolicited recovery agent",
+              "de": "Einen unerwarteten Rückholagenten"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "The suspected scammer for another payment",
+              "de": "Den mutmaßlichen Betrüger für eine weitere Zahlung"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Early contact with the payment provider may limit harm; recovery is not guaranteed.",
+          "de": "Früher Kontakt zum Zahlungsdienst kann Schäden begrenzen; Rückholung ist nicht garantiert."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-PRIVACY",
+      "topicKeys": [
+        "cybersecurity/privacy-safety-skills/privacy-basics"
+      ],
+      "title": {
+        "en": "Privacy and permissions",
+        "de": "Datenschutz und Berechtigungen"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "VZ-PRIVACY",
+        "VZ-DATA"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Apps may request location, camera, microphone, contacts or file access. Grant only permissions justified by the feature you use and review them periodically. Some restrictions can affect functionality. Consider whether a service needs your information at all, and avoid sharing another person's data without appropriate authority or consent.",
+        "de": "Apps können Standort, Kamera, Mikrofon, Kontakte oder Dateien anfordern. Gewähren Sie nur für genutzte Funktionen begründete Rechte und prüfen Sie diese regelmäßig. Einschränkungen können Funktionen beeinflussen. Überlegen Sie, ob ein Dienst Ihre Daten überhaupt benötigt, und teilen Sie fremde Daten nicht ohne geeignete Befugnis oder Einwilligung."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Review a fictional weather app and document editor permissions list. Explain which requests need justification and which might be unnecessary.",
+          "de": "Prüfen Sie eine fiktive Berechtigungsliste für Wetter-App und Dokumenteditor. Erklären Sie, welche Anfragen begründet werden müssen und welche unnötig sein könnten."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-PRIVACY",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is a sensible default for unnecessary app permissions?",
+          "de": "Was ist eine sinnvolle Voreinstellung für unnötige App-Berechtigungen?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Grant everything automatically",
+              "de": "Alles automatisch gewähren"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Share account credentials instead",
+              "de": "Stattdessen Zugangsdaten teilen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Deny or restrict them",
+              "de": "Ablehnen oder einschränken"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Least necessary access reduces unnecessary exposure.",
+          "de": "Minimal erforderlicher Zugriff verringert unnötige Offenlegung."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-DEVICE",
+      "topicKeys": [
+        "cybersecurity/privacy-safety-skills/device-security-general"
+      ],
+      "title": {
+        "en": "Device security",
+        "de": "Gerätesicherheit"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "NCSC-DEVICE",
+        "NCSC-ACCOUNT"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Keep operating systems and applications within supported lifetimes and install updates through trusted channels. Use a screen lock, supported security controls and backups. Remove unnecessary applications through supported methods. If malware is suspected, avoid sensitive activity and seek suitable trusted support; do not disable protection or run unknown cleaning utilities.",
+        "de": "Halten Sie Betriebssysteme und Anwendungen innerhalb unterstützter Laufzeiten und installieren Sie Updates über vertrauenswürdige Kanäle. Nutzen Sie Bildschirmsperre, unterstützte Sicherheitsfunktionen und Sicherungen. Entfernen Sie unnötige Apps mit unterstützten Verfahren. Bei Schadsoftwareverdacht vermeiden Sie sensible Tätigkeiten und holen vertrauenswürdige Hilfe; deaktivieren Sie keine Schutzfunktionen und starten Sie keine unbekannten Bereinigungstools."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Prepare a fictional device security checklist with supported software, screen lock, backup and escalation. Mark checks that are observational only.",
+          "de": "Erstellen Sie eine fiktive Gerätesicherheitsliste mit unterstützter Software, Bildschirmsperre, Sicherung und Eskalation. Kennzeichnen Sie rein beobachtende Prüfungen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-DEVICE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Where should security updates normally come from?",
+          "de": "Woher sollten Sicherheitsupdates normalerweise stammen?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Unknown attachments",
+              "de": "Unbekannte Anhänge"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Official or authorised update channels",
+              "de": "Offizielle oder freigegebene Update-Kanäle"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Unexpected pop-up downloads",
+              "de": "Unerwartete Pop-up-Downloads"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Trusted update mechanisms reduce exposure to malicious files.",
+          "de": "Vertrauenswürdige Aktualisierungswege verringern Risiken schädlicher Dateien."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-CS-SHARING",
+      "topicKeys": [
+        "cybersecurity/privacy-safety-skills/data-sharing"
+      ],
+      "title": {
+        "en": "Data sharing and accounts",
+        "de": "Datenweitergabe und Konten"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [
+        "VZ-DATA",
+        "VZ-PRIVACY",
+        "NCSC-ACCOUNT"
+      ],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Before sharing data, identify the purpose, intended recipient, minimum necessary content and access period. Prefer restricted access over public links when possible. Review old shares and unused accounts. Separate account access from file ownership and do not share authentication secrets. Use fictional examples for training.",
+        "de": "Klären Sie vor Datenweitergabe Zweck, vorgesehene Empfänger, minimal nötigen Inhalt und Zugriffsdauer. Bevorzugen Sie möglichst beschränkte Freigaben statt öffentlicher Links. Prüfen Sie alte Freigaben und ungenutzte Konten. Trennen Sie Kontozugriff von Dateieigentum und teilen Sie keine Authentifizierungsgeheimnisse. Nutzen Sie fiktive Übungsbeispiele."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Plan sharing a fictional family event checklist with one invited person. Specify required access, what information to omit and how access could later be withdrawn.",
+          "de": "Planen Sie die Freigabe einer fiktiven Familienveranstaltungs-Checkliste für eine eingeladene Person. Bestimmen Sie nötige Rechte, auszulassende Angaben und späteren Entzug der Freigabe."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the risk, safe action, verification and escalation route in your own words.",
+          "de": "Erklären Sie Risiko, sichere Handlung, Prüfung und Eskalationsweg mit eigenen Worten."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-SHARING",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which sharing arrangement is preferable for a private document?",
+          "de": "Welche Freigabe ist für ein privates Dokument vorzuziehen?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Restricted access for intended recipients only",
+              "de": "Beschränkter Zugriff nur für vorgesehene Empfänger"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "An unrestricted public link by default",
+              "de": "Standardmäßig ein unbeschränkter öffentlicher Link"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Sharing the entire account password",
+              "de": "Weitergabe des gesamten Kontopassworts"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Limited sharing preserves control and reduces exposure.",
+          "de": "Beschränkte Freigaben erhalten Kontrolle und verringern Offenlegung."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    }
+  ],
+  "mappings": [
+    {
+      "topicKey": "cybersecurity/cybersecurity-foundations/security-basics",
+      "courseId": "BMS:cybersecurity/cybersecurity-foundations/security-basics",
+      "lessonId": "BMS-CS-BASICS",
+      "assessmentId": "BMS-CS-Q-BASICS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/cybersecurity-foundations/phishing-awareness",
+      "courseId": "BMS:cybersecurity/cybersecurity-foundations/phishing-awareness",
+      "lessonId": "BMS-CS-PHISH",
+      "assessmentId": "BMS-CS-Q-PHISH",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/scam-awareness-skills/phishing-awareness",
+      "courseId": "BMS:cybersecurity/scam-awareness-skills/phishing-awareness",
+      "lessonId": "BMS-CS-PHISH",
+      "assessmentId": "BMS-CS-Q-PHISH",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/cybersecurity-foundations/password-security",
+      "courseId": "BMS:cybersecurity/cybersecurity-foundations/password-security",
+      "lessonId": "BMS-CS-PASSWORD",
+      "assessmentId": "BMS-CS-Q-PASSWORD",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/account-security-skills/password-security",
+      "courseId": "BMS:cybersecurity/account-security-skills/password-security",
+      "lessonId": "BMS-CS-PASSWORD",
+      "assessmentId": "BMS-CS-Q-PASSWORD",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/cybersecurity-foundations/safe-browsing-learning",
+      "courseId": "BMS:cybersecurity/cybersecurity-foundations/safe-browsing-learning",
+      "lessonId": "BMS-CS-BROWSE",
+      "assessmentId": "BMS-CS-Q-BROWSE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/privacy-safety-skills/safe-browsing-learning",
+      "courseId": "BMS:cybersecurity/privacy-safety-skills/safe-browsing-learning",
+      "lessonId": "BMS-CS-BROWSE",
+      "assessmentId": "BMS-CS-Q-BROWSE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/account-security-skills/two-factor",
+      "courseId": "BMS:cybersecurity/account-security-skills/two-factor",
+      "lessonId": "BMS-CS-MFA",
+      "assessmentId": "BMS-CS-Q-MFA",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/account-security-skills/passkeys",
+      "courseId": "BMS:cybersecurity/account-security-skills/passkeys",
+      "lessonId": "BMS-CS-PASSKEY",
+      "assessmentId": "BMS-CS-Q-PASSKEY",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/account-security-skills/recovery",
+      "courseId": "BMS:cybersecurity/account-security-skills/recovery",
+      "lessonId": "BMS-CS-RECOVERY",
+      "assessmentId": "BMS-CS-Q-RECOVERY",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/scam-awareness-skills/fake-website",
+      "courseId": "BMS:cybersecurity/scam-awareness-skills/fake-website",
+      "lessonId": "BMS-CS-FAKESITE",
+      "assessmentId": "BMS-CS-Q-FAKESITE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/scam-awareness-skills/fake-call",
+      "courseId": "BMS:cybersecurity/scam-awareness-skills/fake-call",
+      "lessonId": "BMS-CS-FAKECALL",
+      "assessmentId": "BMS-CS-Q-FAKECALL",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/scam-awareness-skills/scam-response",
+      "courseId": "BMS:cybersecurity/scam-awareness-skills/scam-response",
+      "lessonId": "BMS-CS-RESPONSE",
+      "assessmentId": "BMS-CS-Q-RESPONSE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/privacy-safety-skills/privacy-basics",
+      "courseId": "BMS:cybersecurity/privacy-safety-skills/privacy-basics",
+      "lessonId": "BMS-CS-PRIVACY",
+      "assessmentId": "BMS-CS-Q-PRIVACY",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/privacy-safety-skills/device-security-general",
+      "courseId": "BMS:cybersecurity/privacy-safety-skills/device-security-general",
+      "lessonId": "BMS-CS-DEVICE",
+      "assessmentId": "BMS-CS-Q-DEVICE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "cybersecurity/privacy-safety-skills/data-sharing",
+      "courseId": "BMS:cybersecurity/privacy-safety-skills/data-sharing",
+      "lessonId": "BMS-CS-SHARING",
+      "assessmentId": "BMS-CS-Q-SHARING",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    }
+  ],
+  "releaseGates": [
+    "Independent cybersecurity and safeguarding review",
+    "German-language review",
+    "Verify source applicability and all regional incident response links",
+    "Curate direct videos",
+    "Implement public rendering and formative feedback",
+    "Validate accessibility, mobile, dark mode and EN/DE",
+    "Explicit publication approval"
+  ]
+}
