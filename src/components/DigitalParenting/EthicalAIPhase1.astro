@@ -460,8 +460,8 @@ const sources = [
             <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
             <p>
               {t(
-                "Four free course previews in Diagnostics & Guides. No account or child details required.",
-                "Vier kostenlose Kursvorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich."
+                "Four free course previews and an upcoming premium course in Diagnostics & Guides. No account or child details required for the free courses.",
+                "Vier kostenlose Kursvorschauen und ein geplanter Premiumkurs in Diagnose & Ratgeber. Für die kostenlosen Kurse sind kein Konto und keine Kinderdaten erforderlich."
               )}
             </p>
             <a
@@ -747,8 +747,8 @@ const sources = [
         </p>
         <h2 id="eai-training-title">
           {t(
-            "Growing Up with AI — free foundation training",
-            "Aufwachsen mit KI – kostenlose Grundkurse"
+            "Growing Up with AI — training for families",
+            "Aufwachsen mit KI – Kurse für Familien"
           )}
         </h2>
       </>
@@ -788,6 +788,80 @@ const sources = [
           </p>
         </article>
       ))}
+      <article
+        class="eai-course"
+        id="ethical-ai-t05-preview"
+        aria-labelledby="eai-t05-title"
+      >
+        <p class="eai-kicker">
+          EAI-T05 · 90 min · {t("Premium preview", "Premium-Vorschau")}
+        </p>
+        <h3 id="eai-t05-title">
+          {t(
+            "Ethical AI Parenting in Practice",
+            "Ethische KI-Medienerziehung in der Praxis"
+          )}
+        </h3>
+        <p>
+          {t(
+            "For parents and carers who want to turn the four free foundation courses into a practical family routine. Six applied modules, fictional case studies, printable planning exercises and a knowledge check are planned.",
+            "Für Eltern und Betreuungspersonen, die aus den vier kostenlosen Grundkursen eine praktische Familienroutine entwickeln möchten. Geplant sind sechs Anwendungsmodule, erfundene Fallbeispiele, ausdruckbare Planungsübungen und Wissensfragen."
+          )}
+        </p>
+        <ol>
+          {
+            [
+              t(
+                "Build your family AI policy",
+                "Eine familiäre KI-Vereinbarung entwickeln"
+              ),
+              t(
+                "Coach learning without replacing thinking",
+                "Lernen begleiten, ohne Denken zu ersetzen"
+              ),
+              t(
+                "Apply the five ethical questions",
+                "Die fünf ethischen Fragen anwenden"
+              ),
+              t(
+                "Manage privacy, age boundaries and wellbeing",
+                "Datenschutz, Altersgrenzen und Wohlbefinden berücksichtigen"
+              ),
+              t(
+                "Practise supportive conversations and safe reporting",
+                "Unterstützende Gespräche und sicheres Melden üben"
+              ),
+              t(
+                "Review habits and agree a 30-day family plan",
+                "Gewohnheiten prüfen und einen 30-Tage-Plan vereinbaren"
+              ),
+            ].map(module => (
+              <li>{module}</li>
+            ))
+          }
+        </ol>
+        <p>
+          <strong>
+            {t(
+              "Proposed UK price: £4.99 · not yet available to purchase.",
+              "Vorgeschlagener UK-Preis: £4.99 · noch nicht käuflich erhältlich."
+            )}
+          </strong>{" "}
+          {t(
+            "US and German prices will be confirmed before release. Checkout and full-course access are disabled.",
+            "US- und Deutschlandpreise werden vor der Freigabe bestätigt. Kauf und Zugriff auf den vollständigen Kurs sind deaktiviert."
+          )}
+        </p>
+        <p class="eai-small">
+          {t(
+            "Editorial preview only. No certification claimed. Essential safety guidance and the four foundation courses remain free.",
+            "Nur redaktionelle Vorschau. Keine Zertifizierung. Wichtige Sicherheitshinweise und die vier Grundkurse bleiben kostenlos."
+          )}{" "}
+          <a href={hub + "#ethical-ai-free-resources"}>
+            {t("Free family resources", "Kostenlose Familienmaterialien")}
+          </a>
+        </p>
+      </article>
       <>
         <h3>{t("Five ethical questions", "Fünf ethische Fragen")}</h3>
         <ol>
