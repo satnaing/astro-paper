@@ -43,3 +43,24 @@ assert.throws(() => build(duplicate), /duplicate knowledge topic/);
 for (const l of data[7].lessons) {
   assert.deepEqual(projection[l.proposedTopicKey], {"build-skills":"review-pending"});
 }
+
+const roboticsArchive=data.at(-1);
+const cyberArchive=data[names.indexOf("videoCybersecurity.json")];
+assert.equal(roboticsArchive.videos.length,6);
+assert.equal(cyberArchive.videos.length,19);
+for(const lesson of data[7].lessons){
+  const candidates=roboticsArchive.videos.filter(v=>v.mappings.some(m=>m.lessonId===lesson.id));
+  assert.ok(candidates.length>0);
+  assert.ok(candidates.every(v=>index.get(lesson.proposedTopicKey).videoIds.has(v.id)));
+}
+for(const v of [...roboticsArchive.videos,...cyberArchive.videos]){
+  assert.equal(v.publicationAllowed,false);
+  assert.equal(v.rights.mode,"external-link-only");
+  assert.equal(v.review.contentApproved,false);
+}
+const progression=cyberArchive.videos.filter(v=>v.purpose==="provider-progression-only");
+assert.equal(progression.length,2);
+for(const v of progression){
+  assert.equal(v.mappings.length,0);
+  assert.ok([...index.values()].every(entry=>!entry.videoIds.has(v.id)));
+}
