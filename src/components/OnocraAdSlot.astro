@@ -111,8 +111,8 @@ const vertical = adPlacements[placement].format === "vertical";
       observer?.unobserve(section);
       try {
         (adWindow.adsbygoogle ||= []).push({});
-      } catch (error) {
-        console.warn("ONOCRA ad initialization failed", error);
+      } catch {
+        section.dataset.onocraAdError = "initialization";
       }
     }
 
