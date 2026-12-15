@@ -414,7 +414,12 @@ const stagedModels = selectedRoster
       }) as unknown as Device
   );
 const catalogue = [...catalogueFromDevices, ...stagedModels]
-  .filter(d => d.year === 0 || d.year >= year - 4)
+  .filter(d => {
+    // Apple confirms the iPad mini (6th generation) was introduced in 2021.
+    // https://support.apple.com/en-us/111886
+    const releaseYear = d.id === "tablet-ipad-mini-6" ? 2021 : d.year;
+    return releaseYear === 0 || (releaseYear >= year - 4 && releaseYear <= year);
+  })
   .sort(
     (a, b) =>
       b.year - a.year || a.name.localeCompare(b.name, "en", { numeric: true })
@@ -1484,6 +1489,7 @@ const pgSideItems: {
             </h2>
             <p>
               Explore Apple, Samsung, Lenovo and Amazon tablets in the US, UK and Germany. Our focus is the latest five calendar years.
+              <span data-no-translate>({year - 4}–{year})</span>
             </p>
             <div class="pg-scope-grid">
               <div>
@@ -1974,7 +1980,7 @@ const pgSideItems: {
                               <div class="pg-name">
                                 <span>{d.brand}</span>
                                 <span title="Release year">
-                                  {d.year > 0 ? d.year : "Not verified"}
+                                  {d.year > 0 ? d.year : ""}
                                 </span>
                               </div>
                               <div class="pg-model-price">
@@ -2005,7 +2011,7 @@ const pgSideItems: {
                                     : ""}
                                 </small>
                               </div>
-                              
+
                               <details
                                 class="pg-fold pg-spec-fold"
                                 data-spec-box
@@ -2021,11 +2027,13 @@ const pgSideItems: {
                                 <p class="pg-micro">
                                   Specifications may vary by configuration and region.
                                 </p>
-                                
+
                                 <div class="pg-price-evidence">
                                   {markets.map(m => {
                                     const refs = pricesFor(d, m.id),
-                                      options = optionsFor(d, m.id),
+                                      options = [...new Set(refs.filter(fresh).map(r => r.storageGB))].sort(
+                                        (a, b) => a - b
+                                      ),
                                       first = refs.find(fresh);
                                     const initial =
                                       first?.storageGB ?? options[0];
@@ -2068,8 +2076,7 @@ const pgSideItems: {
                                               <small data-price-kind>
                                                 {first
                                                   ? kindLabel(first)
-                                                  : m.currency +
-                                                    " · check source"}
+                                                  : ""}
                                               </small>
                                             </div>
                                             <span>＋</span>
@@ -2138,7 +2145,7 @@ const pgSideItems: {
                                               <small>
                                                 {kindLabel(r)} · {r.seller}
                                               </small>
-                                              
+
                                               {r.grade && (
                                                 <small>
                                                   {r.grade} · {r.battery} ·{" "}
@@ -7153,7 +7160,7 @@ const pgSideItems: {
           display.hidden = !current;
           display.title = current
             ? current.dataset.summary + " · " + current.dataset.kind
-            : "View price evidence in specifications";
+            : "View indicative price";
           label.textContent = current
             ? current.dataset.referenceKind === "overseas-converted"
               ? "Overseas estimate · " + storage + " GB"
