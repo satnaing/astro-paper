@@ -480,17 +480,17 @@ const t = (en: string, german: string) => (de ? german : en);
     html:has([data-tablet-gallery], [data-tablet-journey])
       body
       #oc-site-rail:not([hidden]) {
-      width: 32px !important;
-      gap: 3px !important;
+      width: 28px !important;
+      gap: 2px !important;
     }
     html:has([data-tablet-gallery], [data-tablet-journey])
       body
       #oc-site-rail
       :is(a, button) {
-      width: 32px !important;
-      min-width: 32px !important;
-      height: 32px !important;
-      min-height: 32px !important;
+      width: 28px !important;
+      min-width: 28px !important;
+      height: 28px !important;
+      min-height: 28px !important;
       gap: 0 !important;
       padding: 2px !important;
       border-radius: 6px !important;
@@ -500,15 +500,15 @@ const t = (en: string, german: string) => (de ? german : en);
       body
       #oc-site-rail
       img {
-      width: 22px !important;
-      height: 24px !important;
+      width: 20px !important;
+      height: 22px !important;
     }
     html:has([data-tablet-gallery], [data-tablet-journey])
       body
       #oc-site-rail
       svg {
-      width: 19px !important;
-      height: 19px !important;
+      width: 17px !important;
+      height: 17px !important;
     }
     html:has([data-tablet-gallery], [data-tablet-journey])
       body
@@ -520,12 +520,12 @@ const t = (en: string, german: string) => (de ? german : en);
     html:has([data-tablet-gallery], [data-tablet-journey])
       body
       > #onocra-vertical-scroll-top {
-      width: 32px !important;
-      min-width: 32px !important;
-      max-width: 32px !important;
-      height: 34px !important;
-      min-height: 34px !important;
-      max-height: 34px !important;
+      width: 28px !important;
+      min-width: 28px !important;
+      max-width: 28px !important;
+      height: 30px !important;
+      min-height: 30px !important;
+      max-height: 30px !important;
       gap: 0 !important;
       padding: 2px !important;
       border-radius: 6px !important;
@@ -534,8 +534,8 @@ const t = (en: string, german: string) => (de ? german : en);
       body
       > #onocra-vertical-scroll-top
       .onocra-rail-top-arrow {
-      width: 24px !important;
-      height: 26px !important;
+      width: 22px !important;
+      height: 24px !important;
       font-size: 16px !important;
     }
     html:has([data-tablet-gallery], [data-tablet-journey])
@@ -544,6 +544,9 @@ const t = (en: string, german: string) => (de ? german : en);
       .onocra-rail-top-label {
       display: none !important;
     }
+  }
+  html:has([data-tablet-journey]) body #oc-site-rail [data-oc-language] {
+    display: none !important;
   }
 </style>
 <script is:inline data-astro-rerun>
