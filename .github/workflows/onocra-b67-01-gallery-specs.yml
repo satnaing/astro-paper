@@ -43,9 +43,11 @@ jobs:
           const samsung=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704B.json','utf8'));
           assert.equal(apple.length,16);
           assert.equal(samsung.length,12);
-          const supplemental=[...apple,...samsung];
+          const samsungC=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704C.json','utf8'));
+          assert.equal(samsungC.length,19);
+          const supplemental=[...apple,...samsung,...samsungC];
           const supplementalModels=new Map(supplemental.map(e=>[e.modelId,e]));
-          assert.equal(supplementalModels.size,28);
+          assert.equal(supplementalModels.size,47);
           for(const e of supplemental){
             assert.equal(e.field,'videoCapability');
             assert.equal(e.publicationApproved,false);

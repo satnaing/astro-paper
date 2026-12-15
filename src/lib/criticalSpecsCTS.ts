@@ -2,6 +2,7 @@
 import candidateJson from "../data/phones/ONOCRA_CTS_V2_Candidate.json";
 import supplementB6704A from "../data/phones/ctsSupplementB6704A.json";
 import supplementB6704B from "../data/phones/ctsSupplementB6704B.json";
+import supplementB6704C from "../data/phones/ctsSupplementB6704C.json";
 import { appleRegionalData } from "../data/appleRegionalData";
 import { samsungReference } from "./samsungEvidenceBridge";
 import otherJson from "../data/phones/otherPhonesB45.json";
@@ -135,6 +136,11 @@ export function getCriticalSpecsCTS(modelId: string, market: CTSMarket) {
       ...e,
       brand: "Samsung",
       batch: "B67.04B",
+    })),
+    ...supplementB6704C.map(e => ({
+      ...e,
+      brand: "Samsung",
+      batch: "B67.04C",
     })),
   ]
     .filter(
