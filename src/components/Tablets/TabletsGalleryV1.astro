@@ -719,10 +719,7 @@ const kindLabel = (r: Row) =>
       : "Estimated overseas equivalent · conditional";
 const country = (id: Market) => markets.find(m => m.id === id)?.label ?? id;
 const comparisonLink = "/tablets/reviews/";
-const appleSpecimenIds = new Set([
-  "tablet-ipad-pro-13-m4",
-  "tablet-ipad-pro-13-m5",
-]);
+
 const official: Record<string, Record<Market, string>> = {
   Apple: {
     US: "https://www.apple.com/ipad/",
@@ -2262,17 +2259,10 @@ const pgSideItems: {
                                     class="pg-action pg-comparison"
                                     data-compare
                                     data-tablet-comparison-entry
-                                    data-apple-specimen={
-                                      appleSpecimenIds.has(d.id)
-                                        ? d.id
-                                        : undefined
-                                    }
-                                    href={`${appleSpecimenIds.has(d.id) ? "/tablets/specimen/" : comparisonLink}?model=${encodeURIComponent(d.id)}`}
+                                    href={`${comparisonLink}?model=${encodeURIComponent(d.id)}`}
                                     data-astro-reload
                                   >
-                                    {appleSpecimenIds.has(d.id)
-                                      ? "Comparison & Reviews · Apple preview"
-                                      : "Go to Comparison & Reviews"}
+                                    Go to Comparison &amp; Reviews
                                   </a>
                                 </div>
                                 <div class="pg-decision-half">
