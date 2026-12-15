@@ -9,38 +9,40 @@ import { devices } from "@/data/devices";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 const now = new Date().getUTCFullYear();
-const models = db.models.map(m => {
-  const d = devices.find(
-    d => d.id === m.id && String(d.category) === "tablets"
-  );
-  const candidate = d?.image;
-  const canonical = [
-    candidate,
-    ...["webp", "png", "jpg", "jpeg", "avif"].flatMap(ext => {
-      const p = "/tablets/" + m.brand.toLowerCase() + "/" + m.id + "." + ext;
-      return [p + ".onocra-optimized.webp", p];
-    }),
-  ].filter(
-    (p): p is string =>
-      typeof p === "string" &&
-      /^\/tablets\/(?:apple|samsung|lenovo|amazon)\/[a-z0-9_.%-]+\.(?:png|jpe?g|webp|avif)$/i.test(
-        p
-      ) &&
-      !p.includes("..")
-  );
-  const image = canonical.find(p =>
-    existsSync(resolve(process.cwd(), "public", "." + p))
-  );
-  const year =
-    typeof m.year === "number" && Number.isInteger(m.year) && m.year <= now
-      ? m.year
-      : d && Number.isInteger(d.year) && d.year > 2000 && d.year <= now
-        ? d.year
-        : null;
-  // Apple confirms the iPad mini (6th generation) was introduced in 2021.
-  // https://support.apple.com/en-us/111886
-  return { ...m, year: m.id === "tablet-ipad-mini-6" ? 2021 : year, image };
-}).filter(m => m.year === null || (m.year >= now - 4 && m.year <= now));
+const models = db.models
+  .map(m => {
+    const d = devices.find(
+      d => d.id === m.id && String(d.category) === "tablets"
+    );
+    const candidate = d?.image;
+    const canonical = [
+      candidate,
+      ...["webp", "png", "jpg", "jpeg", "avif"].flatMap(ext => {
+        const p = "/tablets/" + m.brand.toLowerCase() + "/" + m.id + "." + ext;
+        return [p + ".onocra-optimized.webp", p];
+      }),
+    ].filter(
+      (p): p is string =>
+        typeof p === "string" &&
+        /^\/tablets\/(?:apple|samsung|lenovo|amazon)\/[a-z0-9_.%-]+\.(?:png|jpe?g|webp|avif)$/i.test(
+          p
+        ) &&
+        !p.includes("..")
+    );
+    const image = canonical.find(p =>
+      existsSync(resolve(process.cwd(), "public", "." + p))
+    );
+    const year =
+      typeof m.year === "number" && Number.isInteger(m.year) && m.year <= now
+        ? m.year
+        : d && Number.isInteger(d.year) && d.year > 2000 && d.year <= now
+          ? d.year
+          : null;
+    // Apple confirms the iPad mini (6th generation) was introduced in 2021.
+    // https://support.apple.com/en-us/111886
+    return { ...m, year: m.id === "tablet-ipad-mini-6" ? 2021 : year, image };
+  })
+  .filter(m => m.year === null || (m.year >= now - 4 && m.year <= now));
 const data = JSON.stringify({
   models,
   prices: db.prices,
@@ -1489,9 +1491,15 @@ const data = JSON.stringify({
           "</h2><ul><li>" +
           t("Exploring new technology", "Neue Technologien entdecken") +
           "</li><li>" +
-          t("Exploring comparisons among generations", "Generationen vergleichen") +
+          t(
+            "Exploring comparisons among generations",
+            "Generationen vergleichen"
+          ) +
           "</li><li>" +
-          t("Comparing models within and across brands", "Modelle innerhalb und zwischen Marken vergleichen") +
+          t(
+            "Comparing models within and across brands",
+            "Modelle innerhalb und zwischen Marken vergleichen"
+          ) +
           '</li></ul></div><div class="tj-route-actions">' +
           button(
             t("Explore & Compare", "Entdecken und vergleichen"),
@@ -1504,7 +1512,10 @@ const data = JSON.stringify({
           '"><img class="tj-route-image" src="/images/reviews/help-me-choose.png" alt=""><div class="tj-route-body"><h2>' +
           t("Help Me Choose", "Kaufberatung") +
           "</h2><p>" +
-          t("Find the right tablet for your needs and budget.", "Finden Sie das passende Tablet für Ihre Bedürfnisse und Ihr Budget.") +
+          t(
+            "Find the right tablet for your needs and budget.",
+            "Finden Sie das passende Tablet für Ihre Bedürfnisse und Ihr Budget."
+          ) +
           '</p></div><div class="tj-route-actions"><strong>' +
           t("What are you planning to do?", "Was haben Sie vor?") +
           "</strong>" +
@@ -1515,13 +1526,19 @@ const data = JSON.stringify({
             journey === "new"
           ) +
           button(
-            t("Upgrade — sell my current tablet to buy a new one", "Wechseln — mein aktuelles Tablet verkaufen und ein neues kaufen"),
+            t(
+              "Upgrade — sell my current tablet to buy a new one",
+              "Wechseln — mein aktuelles Tablet verkaufen und ein neues kaufen"
+            ),
             "journey",
             "upgrade",
             journey === "upgrade"
           ) +
           '</div></section></div><p class="tj-route-hint">' +
-          t("You can change your choice later.", "Sie können Ihre Auswahl später ändern.") +
+          t(
+            "You can change your choice later.",
+            "Sie können Ihre Auswahl später ändern."
+          ) +
           "</p>";
         ok = !!journey;
       }

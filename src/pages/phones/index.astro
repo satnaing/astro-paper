@@ -3497,7 +3497,12 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
                     isGerman
                       ? "Tablets für Alltag, Familie, Studium und Arbeit aus den letzten fünf Kalenderjahren."
                       : "Browse tablets for everyday use, family, study and work from the latest five calendar years."
-                  } <span data-no-translate>{new Date().getUTCFullYear() - 4}–{new Date().getUTCFullYear()}</span></small
+                  }
+                  <span data-no-translate
+                    >{new Date().getUTCFullYear() - 4}–{
+                      new Date().getUTCFullYear()
+                    }</span
+                  ></small
                 ><b
                   >{t("Open tablets gallery")}
                   <span aria-hidden="true">→</span></b
@@ -27896,13 +27901,15 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
 <style is:inline id="onocra-ph-dg-portrait-cross-layout">
   /* D&G only: alternating 60/40 portrait rows; retain existing modal and typography. */
   #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .ph15-services {
+    #ph12-guides
+    .ph15-services {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 14px;
   }
   #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .oc-dg-cross {
+    #ph12-guides
+    .oc-dg-cross {
     display: grid !important;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important;
     grid-template-areas: "copy art";
@@ -27915,18 +27922,21 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
     background: var(--phs-sheet);
   }
   #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .oc-dg-cross.oc-dg-cross-reverse {
+    #ph12-guides
+    .oc-dg-cross.oc-dg-cross-reverse {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
     grid-template-areas: "art copy";
   }
   #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .oc-dg-copy {
+    #ph12-guides
+    .oc-dg-copy {
     grid-area: copy;
     min-width: 0;
     overflow-wrap: anywhere;
   }
   #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .oc-dg-portrait {
+    #ph12-guides
+    .oc-dg-portrait {
     grid-area: art;
     display: block !important;
     width: 100% !important;
@@ -27940,11 +27950,14 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
     align-self: center;
   }
   #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .oc-dg-journey {
+    #ph12-guides
+    .oc-dg-journey {
     margin-bottom: 18px;
   }
   #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .oc-dg-copy > strong {
+    #ph12-guides
+    .oc-dg-copy
+    > strong {
     display: block;
     margin-bottom: 5px;
     font-size: inherit;
@@ -27952,21 +27965,26 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
   }
   html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
     #main-content.phones-hub.internet-hub.phones-internet-parity
-    #ph12-guides .oc-dg-copy > h3 {
+    #ph12-guides
+    .oc-dg-copy
+    > h3 {
     color: #f2d28a !important;
     -webkit-text-fill-color: #f2d28a !important;
   }
   @media (max-width: 700px) {
     #main-content.phones-hub.internet-hub.phones-internet-parity
-      #ph12-guides .oc-dg-cross,
+      #ph12-guides
+      .oc-dg-cross,
     #main-content.phones-hub.internet-hub.phones-internet-parity
-      #ph12-guides .oc-dg-cross.oc-dg-cross-reverse {
+      #ph12-guides
+      .oc-dg-cross.oc-dg-cross-reverse {
       grid-template-columns: minmax(0, 1fr) !important;
       grid-template-areas: "copy" "art";
       gap: 12px;
     }
     #main-content.phones-hub.internet-hub.phones-internet-parity
-      #ph12-guides .oc-dg-portrait {
+      #ph12-guides
+      .oc-dg-portrait {
       width: min(100%, 300px) !important;
       justify-self: center;
     }

@@ -418,7 +418,9 @@ const catalogue = [...catalogueFromDevices, ...stagedModels]
     // Apple confirms the iPad mini (6th generation) was introduced in 2021.
     // https://support.apple.com/en-us/111886
     const releaseYear = d.id === "tablet-ipad-mini-6" ? 2021 : d.year;
-    return releaseYear === 0 || (releaseYear >= year - 4 && releaseYear <= year);
+    return (
+      releaseYear === 0 || (releaseYear >= year - 4 && releaseYear <= year)
+    );
   })
   .sort(
     (a, b) =>
@@ -896,8 +898,7 @@ const shelves = focusBrands.map(brand => ({
     {
       id: "new" as const,
       label: "New Tablets",
-      caption:
-        "Models in current production",
+      caption: "Models in current production",
     },
     {
       id: "refurbished" as const,
@@ -1488,7 +1489,8 @@ const pgSideItems: {
               Our Scope of Work &amp; Focused Areas
             </h2>
             <p>
-              Explore Apple, Samsung, Lenovo and Amazon tablets in the US, UK and Germany. Our focus is the latest five calendar years.
+              Explore Apple, Samsung, Lenovo and Amazon tablets in the US, UK
+              and Germany. Our focus is the latest five calendar years.
               <span data-no-translate>({year - 4}–{year})</span>
             </p>
             <div class="pg-scope-grid">
@@ -1749,7 +1751,9 @@ const pgSideItems: {
             >
           </p>
           <p class="pg-policy">
-            Explore tablets from the latest five calendar years. Prices are indicative. Check the configuration, final price and availability with the seller.
+            Explore tablets from the latest five calendar years. Prices are
+            indicative. Check the configuration, final price and availability
+            with the seller.
           </p>
 
           {
@@ -2025,15 +2029,20 @@ const pgSideItems: {
                                   <dl class="pg-specs" data-spec-list />
                                 )}
                                 <p class="pg-micro">
-                                  Specifications may vary by configuration and region.
+                                  Specifications may vary by configuration and
+                                  region.
                                 </p>
 
                                 <div class="pg-price-evidence">
                                   {markets.map(m => {
                                     const refs = pricesFor(d, m.id),
-                                      options = [...new Set(refs.filter(fresh).map(r => r.storageGB))].sort(
-                                        (a, b) => a - b
-                                      ),
+                                      options = [
+                                        ...new Set(
+                                          refs
+                                            .filter(fresh)
+                                            .map(r => r.storageGB)
+                                        ),
+                                      ].sort((a, b) => a - b),
                                       first = refs.find(fresh);
                                     const initial =
                                       first?.storageGB ?? options[0];
@@ -2074,9 +2083,7 @@ const pgSideItems: {
                                                   : ""}
                                               </strong>
                                               <small data-price-kind>
-                                                {first
-                                                  ? kindLabel(first)
-                                                  : ""}
+                                                {first ? kindLabel(first) : ""}
                                               </small>
                                             </div>
                                             <span>＋</span>
@@ -2162,7 +2169,8 @@ const pgSideItems: {
                                                     r.originalCurrency!
                                                   )}{" "}
                                                   in {country(r.sourceMarket)}.
-                                                  Not a local price. Import costs are excluded.{" "}
+                                                  Not a local price. Import
+                                                  costs are excluded.{" "}
                                                   <a
                                                     href={r.fxSource}
                                                     target="_blank"
@@ -2195,7 +2203,11 @@ const pgSideItems: {
                                               </a>
                                             </div>
                                           ))}
-                                          <p class="pg-micro" data-price-empty hidden />
+                                          <p
+                                            class="pg-micro"
+                                            data-price-empty
+                                            hidden
+                                          />
                                         </details>
                                       </div>
                                     );
@@ -2411,8 +2423,8 @@ const pgSideItems: {
           </div>
           <p class="pg-disclosure-copy">{sellerDisclosure}</p>
           <p class="pg-micro">
-            Our comparisons are independent of commercial relationships. <a href="#gallery-policy"
-              >Read our policy ↓</a
+            Our comparisons are independent of commercial relationships. <a
+              href="#gallery-policy">Read our policy ↓</a
             >
           </p>
         </section>
@@ -2434,7 +2446,8 @@ const pgSideItems: {
                 ></summary
               ><div class="pg-policy-text">
                 <p>
-                  Models still in production by their manufacturer, from the latest five calendar years.
+                  Models still in production by their manufacturer, from the
+                  latest five calendar years.
                 </p>
               </div>
             </details>
@@ -2446,11 +2459,16 @@ const pgSideItems: {
                 ></summary
               ><div class="pg-policy-text">
                 <p>
-                  Discontinued models from the latest five calendar years. Choose professionally refurbished devices in good or better working condition, with at least 85% battery health and a 12-month warranty.
+                  Discontinued models from the latest five calendar years.
+                  Choose professionally refurbished devices in good or better
+                  working condition, with at least 85% battery health and a
+                  12-month warranty.
                 </p><p>
-                  Compare the same configuration and condition. Overseas estimates are labelled separately.
+                  Compare the same configuration and condition. Overseas
+                  estimates are labelled separately.
                 </p><p>
-                  Confirm condition, storage, battery health and warranty before buying.
+                  Confirm condition, storage, battery health and warranty before
+                  buying.
                 </p>
               </div>
             </details>
@@ -2462,7 +2480,8 @@ const pgSideItems: {
                 ></summary
               ><div class="pg-policy-text">
                 <p>
-                  Prices are indicative and may vary by region, configuration and seller. Overseas estimates are not local offers.
+                  Prices are indicative and may vary by region, configuration
+                  and seller. Overseas estimates are not local offers.
                 </p>
               </div>
             </details>
@@ -8631,21 +8650,32 @@ const pgSideItems: {
       Close: "Schließen",
     });
     Object.assign(german, {
-      "Explore Apple, Samsung, Lenovo and Amazon tablets in the US, UK and Germany. Our focus is the latest five calendar years.": "Entdecken Sie Tablets von Apple, Samsung, Lenovo und Amazon in den USA, Großbritannien und Deutschland. Unser Fokus liegt auf den letzten fünf Kalenderjahren.",
-      "Explore tablets from the latest five calendar years. Prices are indicative. Check the configuration, final price and availability with the seller.": "Entdecken Sie Tablets der letzten fünf Kalenderjahre. Preise sind Richtwerte. Prüfen Sie Ausstattung, Endpreis und Verfügbarkeit beim Händler.",
-      "Models still in production by their manufacturer, from the latest five calendar years.": "Modelle aus den letzten fünf Kalenderjahren, die der Hersteller weiterhin produziert.",
-      "Discontinued models from the latest five calendar years. Choose professionally refurbished devices in good or better working condition, with at least 85% battery health and a 12-month warranty.": "Eingestellte Modelle aus den letzten fünf Kalenderjahren. Wählen Sie professionell generalüberholte Geräte in gutem oder besserem Zustand mit mindestens 85 % Akkukapazität und zwölf Monaten Garantie.",
-      "Compare the same configuration and condition. Overseas estimates are labelled separately.": "Vergleichen Sie die gleiche Ausstattung und den gleichen Zustand. Auslandsrichtwerte werden gesondert gekennzeichnet.",
-      "Confirm condition, storage, battery health and warranty before buying.": "Prüfen Sie Zustand, Speicher, Akkukapazität und Garantie vor dem Kauf.",
-      "Prices are indicative and may vary by region, configuration and seller. Overseas estimates are not local offers.": "Preise sind Richtwerte und können nach Region, Ausstattung und Händler variieren. Auslandsrichtwerte sind keine lokalen Angebote.",
-      "Specifications may vary by configuration and region.": "Technische Daten können je nach Ausstattung und Region abweichen.",
-      "Our comparisons are independent of commercial relationships.": "Unsere Vergleiche sind unabhängig von Geschäftsbeziehungen.",
+      "Explore Apple, Samsung, Lenovo and Amazon tablets in the US, UK and Germany. Our focus is the latest five calendar years.":
+        "Entdecken Sie Tablets von Apple, Samsung, Lenovo und Amazon in den USA, Großbritannien und Deutschland. Unser Fokus liegt auf den letzten fünf Kalenderjahren.",
+      "Explore tablets from the latest five calendar years. Prices are indicative. Check the configuration, final price and availability with the seller.":
+        "Entdecken Sie Tablets der letzten fünf Kalenderjahre. Preise sind Richtwerte. Prüfen Sie Ausstattung, Endpreis und Verfügbarkeit beim Händler.",
+      "Models still in production by their manufacturer, from the latest five calendar years.":
+        "Modelle aus den letzten fünf Kalenderjahren, die der Hersteller weiterhin produziert.",
+      "Discontinued models from the latest five calendar years. Choose professionally refurbished devices in good or better working condition, with at least 85% battery health and a 12-month warranty.":
+        "Eingestellte Modelle aus den letzten fünf Kalenderjahren. Wählen Sie professionell generalüberholte Geräte in gutem oder besserem Zustand mit mindestens 85 % Akkukapazität und zwölf Monaten Garantie.",
+      "Compare the same configuration and condition. Overseas estimates are labelled separately.":
+        "Vergleichen Sie die gleiche Ausstattung und den gleichen Zustand. Auslandsrichtwerte werden gesondert gekennzeichnet.",
+      "Confirm condition, storage, battery health and warranty before buying.":
+        "Prüfen Sie Zustand, Speicher, Akkukapazität und Garantie vor dem Kauf.",
+      "Prices are indicative and may vary by region, configuration and seller. Overseas estimates are not local offers.":
+        "Preise sind Richtwerte und können nach Region, Ausstattung und Händler variieren. Auslandsrichtwerte sind keine lokalen Angebote.",
+      "Specifications may vary by configuration and region.":
+        "Technische Daten können je nach Ausstattung und Region abweichen.",
+      "Our comparisons are independent of commercial relationships.":
+        "Unsere Vergleiche sind unabhängig von Geschäftsbeziehungen.",
       "Models in current production": "Modelle in laufender Produktion",
-      "Discontinued models · refurbished buying options": "Eingestellte Modelle · generalüberholte Geräte",
+      "Discontinued models · refurbished buying options":
+        "Eingestellte Modelle · generalüberholte Geräte",
       "Indicative manufacturer price": "Unverbindlicher Herstellerpreis",
       "Indicative refurbished price": "Richtpreis für generalüberholte Geräte",
-      "Indicative price. Confirm the final price with the seller.": "Richtpreis. Prüfen Sie den Endpreis beim Händler.",
-      "View indicative price": "Richtpreis ansehen"
+      "Indicative price. Confirm the final price with the seller.":
+        "Richtpreis. Prüfen Sie den Endpreis beim Händler.",
+      "View indicative price": "Richtpreis ansehen",
     });
     let language =
       new URLSearchParams(location.search).get("lang") === "de" ||
@@ -9543,7 +9573,9 @@ const pgSideItems: {
     line-height: 1.6;
   }
   html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
-    [data-tablet-gallery] .pg-policy-capsule summary {
+    [data-tablet-gallery]
+    .pg-policy-capsule
+    summary {
     background: var(--panel);
     color: var(--ink);
     border-color: var(--capsule-edge);
