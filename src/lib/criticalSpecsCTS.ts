@@ -1,5 +1,6 @@
 /** CTS V2 candidate evidence resolver. Read-only; never changes Gallery prices or scores. */
 import candidateJson from "../data/phones/ONOCRA_CTS_V2_Candidate.json";
+import supplementB6704A from "../data/phones/ctsSupplementB6704A.json";
 import { appleRegionalData } from "../data/appleRegionalData";
 import { samsungReference } from "./samsungEvidenceBridge";
 import otherJson from "../data/phones/otherPhonesB45.json";
@@ -126,12 +127,36 @@ export function getCriticalSpecsCTS(modelId: string, market: CTSMarket) {
   const c = candidates.get(modelId);
   if (!device || !c || !["US", "UK", "DE"].includes(market)) return null;
   const existing = baseline(modelId, device.brand, market);
+  // Append source-linked research candidates without changing the historical ledger.
+  const supplemental = supplementB6704A
+    .filter(
+      e =>
+        device.brand === "Apple" &&
+        e.modelId === modelId &&
+        e.field === "videoCapability" &&
+        e.kind === "manufacturer" &&
+        official(e.source, device.brand) &&
+        present(e.value) &&
+        e.publicationApproved === false &&
+        e.scoreApproved === false
+    )
+    .map(e => ({
+      field: e.field,
+      group: "photoVideo",
+      value: e.value,
+      market: null,
+      batch: "B67.04A",
+      publicationApproved: false,
+      scoreApproved: false,
+      raw: e,
+    }));
+  const observations = [...c.observations, ...supplemental];
   const groups = candidate.groups.map((g: any) => ({
     ...g,
     fields: g.fields.map((field: string) => ({
       field,
       existing: existing[field] ?? [],
-      candidates: c.observations
+      candidates: observations
         .filter((e: any) => e.field === field)
         .map((e: any) => ({
           ...e,
