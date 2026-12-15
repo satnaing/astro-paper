@@ -1,3 +1,4 @@
+import householdKnowledgeMappings from "../../src/data/diagnosticsguides/householdKnowledgeMappings.json" with { type: "json" };
 import library from "../../src/data/diagnosticsguides/library.json" with { type: "json" };
 import householdGapPacks from "../../src/data/diagnosticsguides/householdGapPacks.json" with { type: "json" };
 import bmsDigitalSkillsAI from "../../src/data/diagnosticsguides/bmsDigitalSkillsAI.json" with { type: "json" };
@@ -69,7 +70,7 @@ export function buildEditorialInventory() {
   return rows;
 }
 
-async function sessionFor(request, env) {
+export async function sessionFor(request, env) {
   const token = (request.headers.get("Cookie") || "").split(";").map((s) => s.trim())
     .find((s) => s.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1) || "";
   const password = env.REVIEW_ADMIN_PASSWORD;
@@ -79,8 +80,15 @@ async function sessionFor(request, env) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const hash = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode("session:" + token))),
     (b) => b.toString(16).padStart(2, "0")).join("");
-  return env.REVIEW_DB.prepare("SELECT expires_at FROM review_admin_sessions WHERE token_hash=? AND expires_at>?")
+  return env.REVIEW_DB.prepare("SELECT csrf, expires_at FROM review_admin_sessions WHERE token_hash=? AND expires_at>?")
     .bind(hash, Math.floor(Date.now() / 1000)).first();
+}
+
+export async function editorialRevision() {
+  // Conservative dependency policy: any change in the covered registry invalidates all prior reviews.
+  const material = JSON.stringify([library, householdGapPacks, householdKnowledgeMappings, curricula, peerCareerPaths, archives]);
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(material));
+  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function page(body) {
@@ -105,14 +113,14 @@ function dashboard(url) {
   const tiles = [["Registered topics", library.topicRecords.length], ["Inventory records", rows.length], ["Publication actions enabled", 0],
     ...kinds.map((k) => [k, rows.filter((r) => r.kind === k).length])];
   const table = filtered.slice((current - 1) * size, current * size).map((r) =>
-    `<tr><td>${esc(r.kind)}<br><small>${esc(r.dataset)}</small></td><td>${esc(r.en)}<br>${esc(r.de)}<br><small>${esc(r.id)}</small></td><td>${esc(r.sourceStatus)}</td><td>${esc(r.titleCoverage)}</td><td class="hold">Held</td></tr>`).join("");
+    `<tr><td>${esc(r.kind)}<br><small>${esc(r.dataset)}</small></td><td>${esc(r.en)}<br>${esc(r.de)}<br><small>${esc(r.id)}</small><br><a href="${esc("/admin/diagnosticsguides-review?" + new URLSearchParams({ key: r.key }))}">Review &amp; history</a></td><td>${esc(r.sourceStatus)}</td><td>${esc(r.titleCoverage)}</td><td class="hold">Held</td></tr>`).join("");
   return page(`<nav><a href="/admin/reviews">Reviews administration</a><a href="/admin/notifications">Subscriber notifications</a></nav>
-<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03E-01 · Read-only source registry. No content, advertising, counselling, payments or AI services are activated here.</p>
+<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03E-02 · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
 <section><h2>Inventory overview</h2><div class="grid">${tiles.map(([name,n]) => `<div class="tile"><small>${esc(name)}</small><strong>${n}</strong></div>`).join("")}</div></section>
 <section><h2>Editorial queue</h2><p>Source status is not an approval. Title coverage is not translation certification. All records are held by this console.</p>
 <form action="${ROUTE}" method="get"><label>Content category<select name="kind"><option value="">All categories</option>${kinds.map((k) => `<option value="${esc(k)}"${k === selected ? " selected" : ""}>${esc(k)}</option>`).join("")}</select></label><label>Search<input name="q" maxlength="120" value="${esc(search)}"></label><button>Filter</button><a href="${ROUTE}">Reset</a></form>
 <p>${filtered.length} matches · Page ${current} of ${maxPage}</p><div class="scroll"><table><thead><tr><th>Category</th><th>Title / ID</th><th>Source status</th><th>Title language coverage</th><th>Console gate</th></tr></thead><tbody>${table || '<tr><td colspan="5">No matching records.</td></tr>'}</tbody></table></div><nav>${current > 1 ? `<a href="${link(current-1)}">Previous</a>` : ""}${current < maxPage ? `<a href="${link(current+1)}">Next</a>` : ""}</nav></section>
-<section><h2>Next editorial controls</h2><p>Version-bound review decisions, independent translation and safeguarding checks, D1 audit history and explicit release approval require a separately validated implementation. The legacy local library prototype is not a production publishing authority. Digital product and advertising registers are not connected in this phase.</p></section>`);
+<section><h2>Next editorial controls</h2><p>Review decisions and D1 audit history are handled by the private review route. Independent translation, safeguarding and explicit release approval remain separate controls. The legacy local library prototype is not a production publishing authority. Digital product and advertising registers are not connected in this phase.</p></section>`);
 }
 
 export async function onRequest({ request, env }) {
