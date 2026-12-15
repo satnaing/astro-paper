@@ -3494,10 +3494,10 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
               <span class="bp13-choice-body"
                 ><strong>Tablets</strong><small
                   >{
-                    t(
-                      "Browse tablets for everyday use, family, study and work."
-                    )
-                  }</small
+                    isGerman
+                      ? "Tablets für Alltag, Familie, Studium und Arbeit aus den letzten fünf Kalenderjahren."
+                      : "Browse tablets for everyday use, family, study and work from the latest five calendar years."
+                  } <span data-no-translate>{new Date().getUTCFullYear() - 4}–{new Date().getUTCFullYear()}</span></small
                 ><b
                   >{t("Open tablets gallery")}
                   <span aria-hidden="true">→</span></b
