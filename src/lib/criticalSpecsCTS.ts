@@ -1,6 +1,7 @@
 /** CTS V2 candidate evidence resolver. Read-only; never changes Gallery prices or scores. */
 import candidateJson from "../data/phones/ONOCRA_CTS_V2_Candidate.json";
 import supplementB6704A from "../data/phones/ctsSupplementB6704A.json";
+import supplementB6704B from "../data/phones/ctsSupplementB6704B.json";
 import { appleRegionalData } from "../data/appleRegionalData";
 import { samsungReference } from "./samsungEvidenceBridge";
 import otherJson from "../data/phones/otherPhonesB45.json";
@@ -128,10 +129,13 @@ export function getCriticalSpecsCTS(modelId: string, market: CTSMarket) {
   if (!device || !c || !["US", "UK", "DE"].includes(market)) return null;
   const existing = baseline(modelId, device.brand, market);
   // Append source-linked research candidates without changing the historical ledger.
-  const supplemental = supplementB6704A
+  const supplemental = [
+    ...supplementB6704A.map(e => ({ ...e, brand: "Apple", batch: "B67.04A" })),
+    ...supplementB6704B.map(e => ({ ...e, brand: "Samsung", batch: "B67.04B" })),
+  ]
     .filter(
       e =>
-        device.brand === "Apple" &&
+        device.brand === e.brand &&
         e.modelId === modelId &&
         e.field === "videoCapability" &&
         e.kind === "manufacturer" &&
@@ -145,7 +149,7 @@ export function getCriticalSpecsCTS(modelId: string, market: CTSMarket) {
       group: "photoVideo",
       value: e.value,
       market: null,
-      batch: "B67.04A",
+      batch: e.batch,
       publicationApproved: false,
       scoreApproved: false,
       raw: e,
