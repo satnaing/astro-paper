@@ -1,5 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
+import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
 interface Props { lang: "en" | "de"; mode: "hub" | "training" }
 const { lang, mode } = Astro.props;
 const t = (en: string, de: string) => lang === "de" ? de : en;
@@ -69,7 +70,7 @@ const sources = [
   <section class="eai-shell" id="ethical-ai-training" aria-labelledby="eai-training-title">
     <p class="eai-kicker">D&amp;G · {t("Build My Skills","Kompetenzen aufbauen")}</p><h2 id="eai-training-title">{t("Growing Up with AI — free foundation training","Aufwachsen mit KI – kostenlose Grundkurse")}</h2>
     <p>{t("Self-paced reading, family activities and knowledge checks. Editorial course previews; no certification or registration. Suggested study times include practical exercises.","Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Kursvorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen.")}</p>
-    {courses.map(c=><article class="eai-course"><p class="eai-kicker">{c.id} · {c.duration} min · {t("Free","Kostenlos")}</p><h3>{c.title}</h3><p>{c.intro}</p>{c.lessons.map(l=><details><summary>{l.title}</summary><p>{l.body}</p><p><strong>{t("Practise:","Übung:")}</strong> {l.task}</p></details>)}<h4>{t("Check your understanding","Prüfe dein Verständnis")}</h4>{c.quiz.map(q=><details><summary>{q.q}</summary><p>{q.a}</p></details>)}<p><strong>{t("Completion reflection:","Abschlussreflexion:")}</strong> {t("Explain one ethical rule, one learning habit and one action to take if someone is harmed.","Erklären Sie eine ethische Regel, eine Lerngewohnheit und eine Handlung, falls jemandem geschadet wird.")}</p></article>)}
+    {courses.map(c=><article class="eai-course"><p class="eai-kicker">{c.id} · {c.duration} min · {t("Free","Kostenlos")}</p><h3>{c.title}</h3><p>{c.intro}</p>{c.lessons.map(l=><details><summary>{l.title}</summary><p>{l.body}</p><p><strong>{t("Practise:","Übung:")}</strong> {l.task}</p></details>)}<EthicalAITrainingPractice lang={lang} courseId={c.id}/><p><strong>{t("Completion reflection:","Abschlussreflexion:")}</strong> {t("Explain one ethical rule, one learning habit and one action to take if someone is harmed.","Erklären Sie eine ethische Regel, eine Lerngewohnheit und eine Handlung, falls jemandem geschadet wird.")}</p></article>)}
     <h3>{t("Five ethical questions","Fünf ethische Fragen")}</h3><ol>{ethical.map(q=><li>{q}</li>)}</ol>
     <p><a href={hub+"#ethical-ai"}>{t("Return to Digital Parenting resources","Zurück zu den Materialien für digitale Medienerziehung")} →</a></p><ul>{sources.map(s=><li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
     <p class="eai-small">{t("Educational draft. Safeguarding and language review pending; no accreditation claimed.","Bildungsentwurf. Kinderschutz- und Sprachprüfung ausstehend; keine Akkreditierung.")}</p>
