@@ -24,8 +24,7 @@ export function sourceEligible(row) {
   return Boolean(row && ALLOWED_KINDS.has(row.kind) &&
     row.record?.publicationAllowed===true && row.record.status==="approved-for-publication" &&
     row.record.releaseAccess==="free" && row.record.releaseAudience==="general-guidance" &&
-    row.record.releaseMarkets?.length===3 && ["US","UK","DE"].every(m=>row.record.releaseMarkets.includes(m)) &&
-    Array.isArray(row.record.releaseMarkets) &&
+    Array.isArray(row.record.releaseMarkets) && row.record.releaseMarkets.length===3 && ["US","UK","DE"].every(m=>row.record.releaseMarkets.includes(m)) &&
     Array.isArray(row.record.releaseLanguages) && row.record.releaseLanguages.length===2 &&
     ["en","de"].every(l=>row.record.releaseLanguages.includes(l)) &&
     (row.kind!=="Lesson" || (row.record.requiresAccount===false && row.record.credit==="none" && row.record.practice?.submission==="none")) &&
