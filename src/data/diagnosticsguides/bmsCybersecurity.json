@@ -22,6 +22,18 @@
   },
   "sources": [
     {
+      "id": "NIST-NICE-ROLES",
+      "market": "US",
+      "publisher": "NIST NICE",
+      "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/occupations-jobs-and-work-roles",
+      "title": "Occupations, Jobs, and Work Roles",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en",
+      "notVideo": true
+    },
+    {
       "id": "NCSC-ACCOUNT",
       "market": "UK",
       "publisher": "NCSC",
@@ -155,6 +167,76 @@
     }
   ],
   "lessons": [
+    {
+      "id": "BMS-CS-CAREERS",
+      "topicKeys": [
+        "cybersecurity/cybersecurity-foundations/career-orientation"
+      ],
+      "title": {
+        "en": "Cybersecurity careers and next learning steps",
+        "de": "Berufe in der Cybersicherheit und nächste Lernschritte"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["NIST-NICE-ROLES"],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Cybersecurity is a range of tasks, not one job. Security support may help users protect accounts and report incidents; defensive monitoring may help teams recognise suspicious activity; risk and policy work may help organisations document and reduce risks. Job titles and required education differ by employer and country. The NIST NICE framework describes work roles, tasks, knowledge and skills; it is a US-developed reference, not a worldwide qualification rule. Build digital skills, networking basics, safe account practices and clear communication first. Explore Cisco Networking Academy and Grow with Google as prospective external learning options, not ONOCRA partners. Check official eligibility, language, time, total fees, assessment and local recognition before enrolling. No course guarantees employment. Practise only with fictional information or explicitly authorised isolated environments.",
+        "de": "Cybersicherheit umfasst verschiedene Aufgaben und nicht nur einen Beruf. Sicherheits-Support kann Nutzern beim Kontoschutz und bei der Meldung von Vorfällen helfen; defensive Überwachung kann Teams beim Erkennen auffälliger Aktivitäten unterstützen; Risiko- und Richtlinienarbeit kann Organisationen helfen, Risiken zu dokumentieren und zu verringern. Berufsbezeichnungen und Bildungsanforderungen unterscheiden sich nach Arbeitgeber und Land. Das in den USA entwickelte NIST-NICE-Rahmenwerk beschreibt Arbeitsrollen, Aufgaben, Wissen und Fähigkeiten; es ist keine weltweit verbindliche Qualifikationsregel. Entwickeln Sie zunächst digitale Kompetenzen, Netzwerkgrundlagen, sichere Kontonutzung und klare Kommunikation. Erkunden Sie Cisco Networking Academy und Grow with Google als mögliche externe Lernangebote, nicht als ONOCRA-Partner. Prüfen Sie vor einer Anmeldung offizielle Zugangsvoraussetzungen, Sprache, Zeitaufwand, Gesamtkosten, Prüfungen und lokale Anerkennung. Kein Kurs garantiert eine Arbeitsstelle. Üben Sie nur mit fiktiven Informationen oder ausdrücklich autorisierten isolierten Umgebungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "On paper, choose a fictional role in security support, defensive monitoring or risk management. List two foundation skills to develop and a safe practice task. Compare two hypothetical courses using prerequisites, language, time, total cost and recognition; mark unknown details for later verification. Do not create accounts, upload personal information or test real systems.",
+          "de": "Wählen Sie auf Papier eine fiktive Rolle im Sicherheits-Support, in der defensiven Überwachung oder im Risikomanagement. Nennen Sie zwei zu entwickelnde Grundkompetenzen und eine sichere Übungsaufgabe. Vergleichen Sie zwei hypothetische Kurse anhand von Voraussetzungen, Sprache, Zeitaufwand, Gesamtkosten und Anerkennung; markieren Sie Unbekanntes zur späteren Prüfung. Erstellen Sie keine Konten, laden Sie keine personenbezogenen Daten hoch und testen Sie keine realen Systeme."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain why a course is not a job guarantee, and identify one skill gap and one official requirement to verify.",
+          "de": "Erklären Sie, warum ein Kurs keine Arbeitsstelle garantiert, und nennen Sie eine Kompetenzlücke sowie eine offiziell zu prüfende Voraussetzung."
+        }
+      },
+      "assessment": {
+        "id": "BMS-CS-Q-CAREERS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is a responsible next step before choosing a cybersecurity course?",
+          "de": "Was ist ein verantwortungsvoller nächster Schritt vor der Wahl eines Cybersicherheitskurses?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Compare role skills, official eligibility, costs and safe practice options",
+              "de": "Kompetenzen, offizielle Voraussetzungen, Kosten und sichere Übungsmöglichkeiten vergleichen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Assume a certificate guarantees a job",
+              "de": "Annehmen, dass ein Zertifikat eine Stelle garantiert"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Test a stranger’s system without permission",
+              "de": "Ein fremdes System ohne Erlaubnis testen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A realistic plan connects skills to learning and verifies requirements without unsafe practice or employment promises.",
+          "de": "Ein realistischer Plan verbindet Kompetenzen mit Lernzielen und prüft Voraussetzungen ohne unsichere Übungen oder Beschäftigungsversprechen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
     {
       "id": "BMS-CS-BASICS",
       "topicKeys": ["cybersecurity/cybersecurity-foundations/security-basics"],
@@ -1072,6 +1154,14 @@
     }
   ],
   "mappings": [
+    {
+      "topicKey": "cybersecurity/cybersecurity-foundations/career-orientation",
+      "courseId": "BMS:cybersecurity/cybersecurity-foundations/career-orientation",
+      "lessonId": "BMS-CS-CAREERS",
+      "assessmentId": "BMS-CS-Q-CAREERS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
     {
       "topicKey": "cybersecurity/cybersecurity-foundations/security-basics",
       "courseId": "BMS:cybersecurity/cybersecurity-foundations/security-basics",
