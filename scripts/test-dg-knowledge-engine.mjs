@@ -71,9 +71,9 @@ assert.ok(index.get("cybersecurity/cybersecurity-foundations/career-orientation"
 // OR04B-03A: partial candidate connections are not publication clearance.
 const watchStates=Object.values(projection).filter(p=>Object.hasOwn(p,"watch-learn"));
 assert.equal(watchStates.length,320);
-assert.equal(watchStates.filter(p=>p["watch-learn"]==="not-connected").length,38);
+assert.equal(watchStates.filter(p=>p["watch-learn"]==="not-connected").length,33);
 const supplement=data[names.indexOf("videoHouseholdSupplement.json")];
-assert.equal(supplement.videos.length,21);
+assert.equal(supplement.videos.length,22);
 for(const v of supplement.videos.filter(v=>v.coverageType==="partial-topic-support")){
   assert.equal(v.publicationAllowed,false);
   assert.equal(v.review.contentApproved,false);
