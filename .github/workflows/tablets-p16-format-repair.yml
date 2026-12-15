@@ -1,0 +1,50 @@
+name: P16 scoped formatting and build diagnosis
+
+on:
+  push:
+    branches:
+      - onocra/tablets-p16-native-journey
+    paths:
+      - .github/workflows/tablets-p16-format-repair.yml
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Format only P16 components
+        run: |
+          set -euo pipefail
+          files=(src/components/Tablets/TabletComparisonJourney.astro src/components/Tablets/TabletsGalleryV1.astro)
+          pnpm exec prettier --write "${files[@]}"
+          pnpm exec prettier --check "${files[@]}"
+          git diff --check
+          git add -- "${files[@]}"
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "P16: format native tablet gallery and comparison components"
+            git push origin HEAD:refs/heads/onocra/tablets-p16-native-journey
+          fi
+      - name: Verify lint and full build
+        run: |
+          set -euo pipefail
+          pnpm run lint
+          pnpm run build
+      - name: Check repository formatting baseline
+        if: always()
+        run: pnpm run format:check
