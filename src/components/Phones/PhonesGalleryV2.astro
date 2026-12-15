@@ -1,4 +1,5 @@
 ---
+// V5.6: six-brand cinema with final-frame covers and replay.
 // V5.5: direct regional mobile-phone seller destinations.
 // V5.4: year-scoped filter options, separate capacity/playback and result navigation.
 // NEW: src/components/Phones/PhonesGalleryV2.astro
@@ -3383,6 +3384,9 @@ const pgSideItems: {
     height: 100%;
     background: #071d21;
     object-fit: contain;
+  }
+  .pg-cinema-start[hidden] {
+    display: none !important;
   }
   .pg-cinema-start {
     position: absolute;
@@ -9006,17 +9010,82 @@ const pgSideItems: {
       },
       true
     );
-    // Large brand cinema: no video request until a user interacts.
+    // V5.6: brand-specific final-frame covers, with lazy video loading.
     const motionBrand = $("[data-motion-brand]"),
       motion = $("[data-motion-video]"),
       motionStart = $("[data-motion-start]"),
       motionStatus = $("[data-motion-status]");
+    const motionCovers = new Map();
+    let motionRevision = 0;
+    let coverReader;
+    function selectedMotion() {
+      return motionBrand.options[motionBrand.selectedIndex];
+    }
+    function prepareMotionCover() {
+      const opt = selectedMotion();
+      const revision = ++motionRevision;
+      if (coverReader) {
+        coverReader.removeAttribute("src");
+        coverReader.load();
+        coverReader = undefined;
+      }
+      const path = opt.dataset.video;
+      const fallback = motionCovers.get(path) || opt.dataset.poster;
+      if (fallback) motion.poster = fallback;
+      else motion.removeAttribute("poster");
+      if (!path || motionCovers.has(path)) return;
+      // Read the closing frame without playing audio or moving the main player.
+      const reader = document.createElement("video");
+      coverReader = reader;
+      reader.muted = true;
+      reader.playsInline = true;
+      reader.preload = "metadata";
+      const release = () => {
+        reader.removeAttribute("src");
+        reader.load();
+        if (coverReader === reader) coverReader = undefined;
+      };
+      reader.addEventListener(
+        "loadedmetadata",
+        () => {
+          if (Number.isFinite(reader.duration) && reader.duration > 0)
+            reader.currentTime = Math.max(0, reader.duration - 0.05);
+          else release();
+        },
+        { once: true }
+      );
+      reader.addEventListener(
+        "seeked",
+        () => {
+          try {
+            if (revision !== motionRevision || !reader.videoWidth) return;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.min(reader.videoWidth, 1280);
+            canvas.height = Math.round(
+              (canvas.width * reader.videoHeight) / reader.videoWidth
+            );
+            const context = canvas.getContext("2d");
+            if (!context) return;
+            context.drawImage(reader, 0, 0, canvas.width, canvas.height);
+            const cover = canvas.toDataURL("image/webp", 0.85);
+            motionCovers.set(path, cover);
+            motion.poster = cover;
+          } catch {
+            // Keep the uploaded poster or branded fallback if extraction fails.
+          } finally {
+            release();
+          }
+        },
+        { once: true }
+      );
+      reader.addEventListener("error", release, { once: true });
+      reader.src = path;
+    }
     function playMotion() {
-      const opt = motionBrand.options[motionBrand.selectedIndex];
+      const opt = selectedMotion();
+      const revision = motionRevision;
       motion.pause();
       $("[data-motion-title]").textContent = opt.value + " in Motion";
-      if (opt.dataset.poster) motion.poster = opt.dataset.poster;
-      else motion.removeAttribute("poster");
       if (!opt.dataset.video) {
         motion.removeAttribute("src");
         motion.load();
@@ -9031,16 +9100,28 @@ const pgSideItems: {
       if (motion.getAttribute("src") !== opt.dataset.video) {
         motion.src = opt.dataset.video;
         motion.load();
+      } else if (motion.ended) {
+        motion.currentTime = 0;
       }
       motionStatus.textContent = "ONOCRA · " + opt.value + " in Motion";
       motion.play().catch(() => {
+        if (revision !== motionRevision) return;
         motionStart.hidden = false;
         motionStart.querySelector("small").textContent = "Press play to watch";
       });
     }
+    prepareMotionCover();
     motionStart.addEventListener("click", playMotion);
-    motionBrand.addEventListener("change", playMotion);
+    motionBrand.addEventListener("change", () => {
+      prepareMotionCover();
+      playMotion();
+    });
+    motion.addEventListener("play", () => {
+      motionStart.hidden = true;
+    });
     motion.addEventListener("ended", () => {
+      motion.removeAttribute("src");
+      motion.load();
       motionStart.hidden = false;
       motionStart.querySelector("small").textContent = "Watch again";
     });
@@ -9049,6 +9130,18 @@ const pgSideItems: {
       motionStatus.textContent =
         "The video could not be loaded. Select the brand again to retry.";
     });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        motionRevision++;
+        if (coverReader) {
+          coverReader.removeAttribute("src");
+          coverReader.load();
+          coverReader = undefined;
+        }
+      },
+      { once: true }
+    );
     document.addEventListener(
       "astro:before-swap",
       () => {
