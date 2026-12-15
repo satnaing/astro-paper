@@ -1,4 +1,4 @@
-name: P16 scoped formatting and build diagnosis
+name: P16 repository formatting and build diagnosis
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
 jobs:
   repair:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,35 +26,41 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Format affected source files until stable
+      - name: Stabilize repository formatting
         run: |
           set -euo pipefail
-          files=(
-            src/components/Tablets/TabletComparisonJourney.astro
-            src/components/Tablets/TabletCriticalSpecs.astro
-            src/components/Tablets/TabletsGalleryV1.astro
-            src/data/appleRegionalData.ts
-            src/data/tablets/cts-v2-preview.json
-            src/data/diagnosticsguides/bmsRobotics.json
-          )
           for attempt in 1 2 3 4 5; do
             echo "Formatting pass $attempt"
-            pnpm exec prettier --write "${files[@]}"
-            if pnpm exec prettier --check "${files[@]}"; then break; fi
+            pnpm run format
+            if pnpm run format:check; then break; fi
           done
-          pnpm exec prettier --check "${files[@]}"
+          pnpm run format:check
           git diff --check
           git diff --stat
-          git add -- "${files[@]}"
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          import { isDeepStrictEqual } from 'node:util';
+          const files = execFileSync('git', ['diff', '--name-only', '-z'], {encoding:'utf8'}).split('\0').filter(Boolean);
+          for (const file of files.filter(f => f.endsWith('.json'))) {
+            const previous = JSON.parse(execFileSync('git', ['show', 'HEAD:' + file], {encoding:'utf8', maxBuffer:100*1024*1024}));
+            const formatted = JSON.parse(readFileSync(file, 'utf8'));
+            if (!isDeepStrictEqual(previous, formatted)) throw new Error('JSON data changed: ' + file);
+          }
+          console.log('All modified JSON files retain identical parsed data.');
+          JS
+          if ! git diff --quiet -- .github/workflows; then
+            git diff -- .github/workflows
+            echo "::error::Workflow formatting requires a separate authorized connector update."
+            exit 1
+          fi
+          git add -u
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "P16-F3: stabilize formatting after main synchronization"
+            git commit -m "P16-F4: stabilize repository-wide formatting on synchronized branch"
             git push origin HEAD:refs/heads/onocra/tablets-p16-native-journey
           fi
-      - name: Check full repository formatting
-        if: always()
-        run: pnpm run format:check
       - name: Verify lint
         if: always()
         run: pnpm run lint
