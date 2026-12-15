@@ -1,0 +1,102 @@
+{
+  "batch": "B66.04",
+  "status": "editorial-candidates-not-approved",
+  "checkedOn": "2026-12-15",
+  "primary": "iphone17-promax",
+  "alternative": "iphone16-promax",
+  "scoringApproved": false,
+  "publicationApproved": false,
+  "existingEvidencePreserved": true,
+  "observations": [
+    {
+      "key": "cameraTest",
+      "publisher": "PhoneArena",
+      "metric": "Photo Score",
+      "alternative": 158,
+      "primary": 162,
+      "source": "https://www.phonearena.com/reviews/iphone-17-pro-max-vs-iphone-16-pro-max_id7209",
+      "scope": "Tested units only",
+      "hold": "Verify matching protocol revision, firmware and configurations; no regional extrapolation or ONOCRA score."
+    },
+    {
+      "key": "videoTest",
+      "publisher": "PhoneArena",
+      "metric": "Video Score",
+      "alternative": 150,
+      "primary": 150,
+      "source": "https://www.phonearena.com/reviews/iphone-17-pro-max-vs-iphone-16-pro-max_id7209",
+      "scope": "Tested units only",
+      "hold": "Verify matching protocol revision, firmware and configurations; no regional extrapolation or ONOCRA score."
+    },
+    {
+      "key": "fullChargeTest",
+      "publisher": "PhoneArena",
+      "metric": "Full wired charge (minutes)",
+      "alternative": 102,
+      "primary": 76,
+      "source": "https://www.phonearena.com/reviews/iphone-17-pro-max-vs-iphone-16-pro-max_id7209",
+      "scope": "4685 mAh and 5088 mAh test units respectively",
+      "hold": "Adapter, protocol, exact model and market applicability require review; do not merge with Notebookcheck measurements."
+    },
+    {
+      "key": "software",
+      "publisher": "Apple",
+      "metric": "iOS 26 compatibility",
+      "alternative": "Supported",
+      "primary": "Supported",
+      "source": "https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-26-iphe3fa5df43/26",
+      "scope": "Shared version compatibility",
+      "hold": "Feature-by-feature regional comparison remains pending."
+    },
+    {
+      "key": "network",
+      "publisher": "Apple",
+      "market": "US",
+      "alternative": "Sub-6 GHz and mmWave 5G; published FDD band n76",
+      "primary": "Sub-6 GHz and mmWave 5G; n76 not listed",
+      "sources": [
+        "https://support.apple.com/en-us/121032",
+        "https://support.apple.com/en-us/125091"
+      ],
+      "hold": "Confirm exact Pro Max SKU and carrier; no coverage or speed claim."
+    },
+    {
+      "key": "network",
+      "publisher": "Apple",
+      "market": "UK",
+      "alternative": "Sub-6 GHz 5G; published FDD band n76",
+      "primary": "Sub-6 GHz 5G; n76 not listed",
+      "sources": [
+        "https://support.apple.com/en-gb/121032",
+        "https://support.apple.com/en-gb/125091"
+      ],
+      "hold": "Confirm exact Pro Max SKU and carrier; no coverage or speed claim."
+    },
+    {
+      "key": "network",
+      "publisher": "Apple",
+      "market": "DE",
+      "alternative": "Sub-6 GHz 5G; published regional band list",
+      "primary": "Sub-6 GHz 5G; published regional band list",
+      "sources": [
+        "https://support.apple.com/de-de/121032",
+        "https://support.apple.com/de-de/125091"
+      ],
+      "hold": "Confirm exact Pro Max SKU, band comparison and carrier; no coverage or speed claim."
+    }
+  ],
+  "remaining": [
+    {
+      "key": "support",
+      "reason": "Exact regional remaining security commitments and OS upgrade policy not yet reconciled; no inferred end dates."
+    }
+  ],
+  "priceAudit": {
+    "asOf": "2026-12-15",
+    "source": "src/data/B44_GALLERY_PRICE_FEED.json",
+    "primary": "No verified configurations in US, UK or DE",
+    "alternative": "Nine dated refurbished configuration records; all expired December 10–13, 2026",
+    "pairGate": "Different new/refurbished tracks cannot produce a like-for-like price delta",
+    "action": "Show individual guarded references or statuses in Verdict; preserve existing feed and gates. Refresh only missing or expired relevant configurations from permitted sources."
+  }
+}
