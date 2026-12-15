@@ -4,6 +4,7 @@
 // Isolated tablet catalogue: no B44 phone pricing, popularity, or phone comparison session writes.
 import Layout from "@/layouts/Layout.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
+import CaringGuidePopup from "@/components/Phones/CaringGuidePopup.astro";
 import { devices, type Device } from "@/data/devices";
 import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
@@ -609,32 +610,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
         <section id="advertising" class="pg-ad" aria-label="Advertising space">
           <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT · RESERVED SPACE</strong><p>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
         </section>
-        <section id="caring-guide" class="pg-feature pg-caring-guide" aria-labelledby="pg-caring-title">
-          <p class="pg-kicker">TECHNOLOGY WITH CARE</p>
-          <h2 id="pg-caring-title">ONOCRA Caring Guide for Elderlies and Children</h2>
-          <div class="pg-caring-intro">
-            <p>Technology should fit the person, not the other way around.</p>
-            <p>For older loved ones, prioritise accessibility, easy communication and everyday confidence.</p>
-            <p>For children, balance learning and connection with age-appropriate safeguards and family guidance.</p>
-          </div>
-          <details class="pg-fold pg-caring-details">
-            <summary><span>Read our guidance for older people and children</span><span class="pg-caring-plus" aria-hidden="true">＋</span></summary>
-            <div class="pg-caring-text">
-              <h3>For older loved ones</h3>
-              <p>Choose a tablet with clearly readable text, comfortable controls, adjustable sound and dependable battery life. A familiar interface, a simple home screen and well-placed contacts can matter more than additional features.</p>
-              <p>Check accessibility options, hearing or vision preferences, emergency calling and software support before purchasing. Involve the person in the choice and help them practise everyday tasks at their own pace; preserve their independence and privacy.</p>
-              <p>Discuss suspicious calls, messages and payment requests. Agree on a trusted way to ask for help without sharing passwords, verification codes or unnecessary personal information.</p>
-              <h3>For children and young people</h3>
-              <p>Choose according to age, maturity, actual communication and learning needs, not brand pressure. Consider a durable device, suitable software support and family-managed settings that can evolve as the child grows.</p>
-              <p>Set age-appropriate app permissions, purchase approvals, privacy and content controls together. Agree on healthy routines, discuss online contact and scams, and encourage children to seek help if something feels uncomfortable. Use controls as guidance, not a substitute for conversation.</p>
-              <p>Compare the total cost, accessibility, update support and relevant specifications across compatible devices. The right choice is one that serves the family's needs without paying for features they do not require.</p>
-              <nav class="pg-caring-links" aria-label="Further caring guidance">
-                <a href="/phones/#parenting-heading" data-astro-reload>Explore Digital Parenting →</a>
-                <a href={comparisonLink} data-tablet-comparison-entry data-astro-reload>Compare suitable tablets →</a>
-              </nav>
-            </div>
-          </details>
-        </section>
+        <CaringGuidePopup comparisonLink={comparisonLink} />
         <section id="gallery-models" aria-label="Browse tablet models">
           <header class="pg-section-heading pg-gallery-heading"><div><h1>Tablets Gallery</h1><p>Compare independently. Choose with confidence.</p></div></header>
           <div class="pg-upper">
@@ -1453,6 +1429,35 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   if(!root || root.dataset.ready==="yes") return;
   root.dataset.ready="yes";
   const $=s=>root.querySelector(s), all=(s,r=root)=>Array.from(r.querySelectorAll(s));
+  // TG-GUIDE-PARITY: use the Phones Gallery's shared native dialog and artwork.
+  // Adapt only tablet-specific terms and link metadata, before the language observer starts.
+  const caringGuide = $("#caring-guide.cg");
+  if (caringGuide) {
+    for (const span of caringGuide.querySelectorAll(".cg-copy p .cg-en, .cg-copy p .cg-de")) {
+      const current = span.textContent || "";
+      const next = span.classList.contains("cg-de")
+        ? current.replace(/Smartphones/g, "Tablets").replace(/Smartphone/g, "Tablet")
+            .replace(/Notruffunktionen/g, "Möglichkeiten zur Kontaktaufnahme im Notfall")
+            .replace(/zuverlässige Anrufe, Nachrichten, Bankgeschäfte, Fotos, Navigation und Kommunikation in der Familie/g, "Videoanrufe, Nachrichten, Lernen, Bankgeschäfte, Fotos und Kommunikation in der Familie")
+        : current.replace(/\bphones\b/g, "tablets").replace(/\bphone\b/g, "tablet")
+            .replace(/emergency calling/g, "emergency contact options")
+            .replace(/reliable calls, messaging, banking, photos, navigation and family communication/g, "video calls, messaging, learning, banking, photos and family communication");
+      if (next !== current) span.textContent = next;
+    }
+    const compare = caringGuide.querySelector(".cg-links a[data-onocra-comparison-entry]");
+    if (compare) {
+      compare.removeAttribute("data-onocra-comparison-entry");
+      compare.setAttribute("data-tablet-comparison-entry", "");
+      const en = compare.querySelector(".cg-en"), de = compare.querySelector(".cg-de");
+      if (en) en.textContent = "Compare suitable tablets →";
+      if (de) de.textContent = "Geeignete Tablets vergleichen →";
+    }
+    const parenting = caringGuide.querySelector('.cg-links a[href="/phones/#parenting-heading"]');
+    if (parenting) {
+      parenting.setAttribute("data-pg-href-en", "/phones/#parenting-heading");
+      parenting.setAttribute("data-pg-href-de", "/de/phones/#parenting-heading");
+    }
+  }
   const siteSearch=$("[data-pg-site-search]"), siteSearchForm=$("[data-pg-search-form]");
   if(siteSearch&&siteSearchForm){
     const searchInput=siteSearchForm.querySelector("input[name=q]");
@@ -1920,7 +1925,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   },{once:true});
   // Stop playback when a native modal opens above the cinema.
   document.addEventListener("click",e=>{
-    if(e.target.closest?.("[data-tablet-method],[data-tablet-comparison-entry],[data-rank-insights],[data-choose],[data-zoom-photo]")&&motionActive)motionCover();
+    if(e.target.closest?.("[data-cg-open],[data-tablet-method],[data-tablet-comparison-entry],[data-rank-insights],[data-choose],[data-zoom-photo]")&&motionActive)motionCover();
   },{signal:motionLife.signal});
   const insights=$("[data-insights-dialog]"),chart=$("[data-insights-chart]"),insightNote=$("[data-insights-note]");
   let rankData={hits:[],comparisons:[]},insightMode="hits",insightMarket="all",insightTrigger=null;
@@ -2123,7 +2128,12 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
   function scheduleLanguage(){if(!translationFrame)translationFrame=requestAnimationFrame(()=>{translationFrame=0;applyLanguage();});}
   // Single shell: only the gallery rail is rendered; no mutation of other pages.
   const galleryHeader=$("[data-pg-header]");
-  const syncHeaderHeight=()=>{if(galleryHeader)root.style.setProperty("--pg-header-height",Math.ceil(galleryHeader.getBoundingClientRect().height)+"px");};
+  const syncHeaderHeight=()=>{
+    if (!galleryHeader) return;
+    const bounds = galleryHeader.getBoundingClientRect();
+    root.style.setProperty("--pg-header-height",Math.ceil(bounds.height)+"px");
+    root.style.setProperty("--pg-header-bottom",Math.max(0,Math.ceil(bounds.bottom))+"px");
+  };
   syncHeaderHeight();
   // Keep the rail panels exactly level with the associated content as filters,
   // pagination, specs, media, language and viewport geometry change.
@@ -2387,7 +2397,7 @@ html:has([data-tablet-gallery] .pg-reader-dialog[open]) { overflow: hidden; }
   root.dataset.readerReady = "yes";
 
   // Limit the enhancement to content disclosures. Search and filter selects retain their current behavior.
-  const readable = "details.pg-caring-details,details[data-spec-box],details.pg-decision-copy,details.pg-policy-capsule,details.pg-reference-sources,details[data-seller-menu],details[data-price-box]";
+  const readable = "details[data-spec-box],details.pg-decision-copy,details.pg-policy-capsule,details.pg-reference-sources,details[data-seller-menu],details[data-price-box]";
   const active = new Map();
   const abort = new AbortController();
   let serial = 0;
@@ -2499,3 +2509,66 @@ html:has([data-tablet-gallery] .pg-reader-dialog[open]) { overflow: hidden; }
   }, {once:true});
 })();
 </script>
+
+<!-- TG-GALLERY-PARITY: final scoped cosmetic adjustments; no catalogue or price changes. -->
+<style is:global>
+  [data-tablet-gallery] {
+    --tg-scroll-thumb: #718678;
+    --tg-scroll-track: #e9ece3;
+  }
+  html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) [data-tablet-gallery] {
+    --tg-scroll-thumb: #597469;
+    --tg-scroll-track: #203a32;
+  }
+  /* The live measured header bottom, not a hard-coded screen offset, controls the rail. */
+  [data-tablet-gallery].pg > .pg-home-language {
+    position: fixed !important;
+    top: calc(var(--pg-header-bottom, var(--pg-header-height, 106px)) + 26px) !important;
+    bottom: auto !important;
+    right: 5px !important;
+    left: auto !important;
+    transform: none !important;
+    z-index: 74 !important;
+    box-sizing: border-box;
+    max-height: max(0px, calc(100dvh - var(--pg-header-bottom, var(--pg-header-height, 106px)) - 36px));
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  [data-tablet-gallery].pg > .pg-home-language > * { flex-shrink: 0; }
+  [data-tablet-gallery].pg > .pg-home-language::-webkit-scrollbar { display: none; }
+  /* Preserve the logo, search and navigation; remove only excess space between rows. */
+  @media (min-width: 900px) {
+    [data-tablet-gallery].pg > .pg-hero {
+      min-height: 0 !important;
+      grid-template-columns: clamp(255px,28vw,350px) minmax(0,1fr) auto !important;
+      grid-template-rows: auto auto !important;
+      row-gap: 4px !important;
+      column-gap: 10px !important;
+      padding: 5px 38px 5px 8px !important;
+    }
+    [data-tablet-gallery] .pg-hero > .pg-header-logo { height: 86px !important; align-self: center !important; }
+    [data-tablet-gallery] .pg-hero > .pg-header-tools {
+      align-self: end !important; justify-self: end !important;
+      padding: 0 !important; margin: 0 !important; transform: none !important; gap: 5px;
+    }
+    [data-tablet-gallery] .pg-hero > .pg-theme-nav {
+      align-self: start !important; align-content: start !important;
+      padding: 0 !important; margin: 0 !important; gap: 5px;
+    }
+    [data-tablet-gallery] .pg-hero .pg-header-tool { width: 34px; height: 34px; }
+    [data-tablet-gallery] .pg-hero .pg-theme-nav a { min-height: 34px; }
+  }
+  @media (max-width: 899px) {
+    [data-tablet-gallery].pg > .pg-hero { row-gap: 3px !important; }
+    [data-tablet-gallery] .pg-hero > .pg-header-tools { padding: 0 !important; margin: 0 !important; transform: none !important; }
+    [data-tablet-gallery] .pg-hero > .pg-theme-nav { padding-block: 1px 3px !important; margin: 0 !important; }
+    [data-tablet-gallery].pg > .pg-home-language { right: 4px !important; }
+  }
+  /* Slightly darker scrolling handles, including the shared Caring Guide reading window. */
+  html:has([data-tablet-gallery]) { scrollbar-color: #718678 #e9ece3; }
+  html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has([data-tablet-gallery]) { scrollbar-color: #597469 #203a32; }
+  [data-tablet-gallery] :is(.pg-side,.pg-side-inner,.pg-theme-nav,.cg-scroll,.pg-reader-dialog,.pg-dialog,.pg-seller-dropdown) {
+    scrollbar-color: var(--tg-scroll-thumb) var(--tg-scroll-track);
+    scrollbar-width: thin;
+  }
+</style>
