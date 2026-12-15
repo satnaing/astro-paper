@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { buildEditorialInventory, buildOperationalControls, onRequest } from "../functions/admin/diagnosticsguides.js";
+import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
-assert.equal(rows.length, 350);
+assert.equal(rows.length, 362);
 assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
 assert.ok(rows.every((r) => r.gate === "Held"));
 assert.equal(rows.filter((r) => r.kind === "Video").length, 81);
@@ -29,7 +29,7 @@ const call = (url, options, e = env) => onRequest({ request: new Request(url, op
 const anon = await call(origin);
 assert.equal(anon.status, 401);
 assert.equal(dbReads, 0);
-assert.doesNotMatch(await anon.text(), /350|Editorial queue/);
+assert.doesNotMatch(await anon.text(), /362|Editorial queue/);
 assert.equal((await call(origin, { method: "POST", headers })).status, 405);
 assert.equal((await call("https://preview.pages.dev/admin/diagnosticsguides", { headers })).status, 404);
 assert.equal((await call(origin, { headers }, {})).status, 401);
@@ -70,3 +70,18 @@ assert.ok(rows.every(r=>r.gate==="Held"));
 const institutional=await call(origin+"?kind=Institutional+reservation",{headers});
 assert.equal(institutional.status,200);
 assert.match(await institutional.text(),/6 matches/);
+
+const eai = buildEaiHandoff();
+assert.equal(eai.courses.length,6);
+assert.equal(eai.products.length,6);
+assert.equal(eai.courses.filter(r=>r.plannedAccess==="free").length,4);
+assert.equal(eai.courses.filter(r=>r.plannedAccess==="paid").length,2);
+assert.equal(eai.courses.filter(r=>r.previewMaterialIdentified).length,2);
+assert.equal(eai.products.filter(r=>r.previewMaterialIdentified).length,3);
+assert.deepEqual(eai.courses.map(r=>r.id).sort(), controls.handoffs.find(r=>r.id==="EAI-TRAINING").courseIds.slice().sort());
+assert.ok([...eai.courses,...eai.products].every(r=>r.publicationAllowed===false && r.sourceSnapshot.every(s=>/^[0-9a-f]{40}$/.test(s.blob))));
+assert.equal(rows.filter(r=>r.kind==="External training reference").length,6);
+assert.equal(rows.filter(r=>r.kind==="Digital product reference").length,6);
+const eaiPage=await call(origin+"?kind=External+training+reference",{headers});
+assert.equal(eaiPage.status,200);
+assert.match(await eaiPage.text(),/6 matches/);
