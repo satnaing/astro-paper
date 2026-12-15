@@ -2,43 +2,47 @@
 import Layout from "@/layouts/Layout.astro";
 import PhonesHeader from "@/components/Phones/Header.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
-import "@/styles/phonesReviewTheme.css";
+import "@/styles/tabletPresentation.css";
 import db from "@/data/tablets/cts-v2-preview.json";
 import independent from "@/data/tablets/independent-tests-p16.json";
 import { devices } from "@/data/devices";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 const now = new Date().getUTCFullYear();
-const models = db.models.map(m => {
-  const d = devices.find(
-    d => d.id === m.id && String(d.category) === "tablets"
-  );
-  const candidate = d?.image;
-  const canonical = [
-    candidate,
-    ...["webp", "png", "jpg", "jpeg", "avif"].flatMap(ext => {
-      const p = "/tablets/" + m.brand.toLowerCase() + "/" + m.id + "." + ext;
-      return [p + ".onocra-optimized.webp", p];
-    }),
-  ].filter(
-    (p): p is string =>
-      typeof p === "string" &&
-      /^\/tablets\/(?:apple|samsung|lenovo|amazon)\/[a-z0-9_.%-]+\.(?:png|jpe?g|webp|avif)$/i.test(
-        p
-      ) &&
-      !p.includes("..")
-  );
-  const image = canonical.find(p =>
-    existsSync(resolve(process.cwd(), "public", "." + p))
-  );
-  const year =
-    typeof m.year === "number" && Number.isInteger(m.year) && m.year <= now
-      ? m.year
-      : d && Number.isInteger(d.year) && d.year > 2000 && d.year <= now
-        ? d.year
-        : null;
-  return { ...m, year, image };
-});
+const models = db.models
+  .map(m => {
+    const d = devices.find(
+      d => d.id === m.id && String(d.category) === "tablets"
+    );
+    const candidate = d?.image;
+    const canonical = [
+      candidate,
+      ...["webp", "png", "jpg", "jpeg", "avif"].flatMap(ext => {
+        const p = "/tablets/" + m.brand.toLowerCase() + "/" + m.id + "." + ext;
+        return [p + ".onocra-optimized.webp", p];
+      }),
+    ].filter(
+      (p): p is string =>
+        typeof p === "string" &&
+        /^\/tablets\/(?:apple|samsung|lenovo|amazon)\/[a-z0-9_.%-]+\.(?:png|jpe?g|webp|avif)$/i.test(
+          p
+        ) &&
+        !p.includes("..")
+    );
+    const image = canonical.find(p =>
+      existsSync(resolve(process.cwd(), "public", "." + p))
+    );
+    const year =
+      typeof m.year === "number" && Number.isInteger(m.year) && m.year <= now
+        ? m.year
+        : d && Number.isInteger(d.year) && d.year > 2000 && d.year <= now
+          ? d.year
+          : null;
+    // Apple confirms the iPad mini (6th generation) was introduced in 2021.
+    // https://support.apple.com/en-us/111886
+    return { ...m, year: m.id === "tablet-ipad-mini-6" ? 2021 : year, image };
+  })
+  .filter(m => m.year === null || (m.year >= now - 4 && m.year <= now));
 const data = JSON.stringify({
   models,
   prices: db.prices,
@@ -60,12 +64,6 @@ const data = JSON.stringify({
         >Tablets Gallery</a
       ><span>›</span><span data-crumb>Reviews &amp; Comparisons</span>
     </nav>
-    <div class="tj-top">
-      <span>ONOCRA · CTS V2.0</span><div>
-        <button type="button" data-language="en">EN</button>
-        <button type="button" data-language="de">DE</button>
-      </div>
-    </div>
     <ol class="flow-crumbs" data-progress aria-label="Progress"></ol>
     <div
       class="flow-bar"
@@ -84,6 +82,23 @@ const data = JSON.stringify({
       <div data-body></div>
     </section>
     <div class="flow-nav" data-nav></div>
+    <dialog
+      class="tj-spec-dialog"
+      data-tj-spec-dialog
+      aria-labelledby="tj-spec-title"
+    >
+      <header class="tj-spec-head">
+        <h2 id="tj-spec-title"></h2>
+        <button type="button" data-act="close-spec" aria-label="Close">×</button
+        >
+      </header>
+      <div class="tj-spec-body" data-tj-spec-body></div>
+      <footer class="tj-spec-foot">
+        <button type="button" data-act="close-spec" data-spec-close
+          >Close</button
+        >
+      </footer>
+    </dialog>
     <noscript
       >JavaScript is required to compare tablets. Für den Tabletvergleich ist
       JavaScript erforderlich.</noscript
@@ -274,6 +289,48 @@ const data = JSON.stringify({
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  .tablet-journey .tj-guide-intro {
+    background: var(--f-surface, #edf3e9);
+    border: 1px solid var(--f-border, #cadbca);
+    border-radius: 16px;
+    padding: 12px 16px;
+    line-height: 1.6;
+    margin: 14px 0 16px;
+  }
+  .tablet-journey .tj-guide-intro strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .tablet-journey .tj-route-choices {
+    align-items: stretch;
+  }
+  .tablet-journey .tj-route-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .tablet-journey .tj-route-card.is-selected {
+    border-color: #28684d;
+    outline: 2px solid #28684d;
+  }
+  .tablet-journey .tj-route-body {
+    flex: 1;
+  }
+  .tablet-journey .tj-route-body ul {
+    list-style: disc;
+    padding-inline-start: 1.3rem;
+    line-height: 1.6;
+  }
+  .tablet-journey .tj-route-actions {
+    display: grid;
+    gap: 8px;
+  }
+  .tablet-journey .tj-route-actions button {
+    width: 100%;
+    text-align: left;
+  }
+  .tablet-journey .tj-route-hint {
+    margin: 14px 0 0;
+  }
 </style>
 
 <script is:inline data-astro-rerun>
@@ -287,7 +344,14 @@ const data = JSON.stringify({
       byId = new Map(models.map(m => [m.id, m]));
     const $ = s => root.querySelector(s),
       body = $("[data-body]"),
-      nav = $("[data-nav]");
+      nav = $("[data-nav]"),
+      specDialog = $("[data-tj-spec-dialog]");
+    let specTrigger = null;
+    specDialog.addEventListener("close", () => {
+      $("[data-tj-spec-body]").replaceChildren();
+      if (specTrigger?.isConnected) specTrigger.focus({ preventScroll: true });
+      specTrigger = null;
+    });
     const E = s =>
       String(s ?? "").replace(
         /[&<>"']/g,
@@ -302,8 +366,18 @@ const data = JSON.stringify({
       );
     const valid = (s, a, f) => (a.includes(s) ? s : f);
     const params = new URLSearchParams(location.search);
-    let lang = valid(params.get("lang"), ["en", "de"], "en"),
-      region = valid(params.get("region"), ["US", "UK", "DE"], "US");
+    let savedLanguage = "";
+    try {
+      savedLanguage = localStorage.getItem("onocra.site.language.v1") || "";
+    } catch {}
+    const lang = valid(
+      params.get("lang"),
+      ["en", "de"],
+      /^\/de(?:\/|$)/.test(location.pathname)
+        ? "de"
+        : valid(savedLanguage, ["en", "de"], "en")
+    );
+    let region = valid(params.get("region"), ["US", "UK", "DE"], "US");
     let step = 1,
       journey = "",
       profile = "",
@@ -493,9 +567,12 @@ const data = JSON.stringify({
       E(act) +
       '" data-value="' +
       E(value) +
-      '" aria-pressed="' +
-      String(active) +
       '" ' +
+      (["spec", "next", "back", "close-spec"].includes(act)
+        ? act === "spec"
+          ? 'aria-haspopup="dialog" '
+          : ""
+        : 'aria-pressed="' + String(active) + '" ') +
       (disabled ? "disabled" : "") +
       ">" +
       E(label) +
@@ -710,11 +787,7 @@ const data = JSON.stringify({
             ) +
             "</p>"
           : "") +
-        "<details><summary>" +
-        t("Specifications", "Spezifikationen") +
-        "</summary>" +
-        spec(m) +
-        "</details>" +
+        button(t("Specifications", "Spezifikationen"), "spec", m.id) +
         button(
           t("Set as primary", "Hauptmodell wählen"),
           "primary",
@@ -750,7 +823,9 @@ const data = JSON.stringify({
         E(m.name) +
         " · " +
         alternatives.length +
-        '/2</p><div class="tj-controls">' +
+        "/2</p>" +
+        button(t("Specifications", "Spezifikationen"), "spec", m.id) +
+        '<div class="tj-controls">' +
         [
           ["same", "Same brand", "Gleiche Marke"],
           ["other", "Other brands", "Andere Marken"],
@@ -800,11 +875,8 @@ const data = JSON.stringify({
               E(byId.get(id).name) +
               " " +
               button(t("Remove", "Entfernen"), "alternative", id, true) +
-              "<details><summary>" +
-              t("Specifications", "Spezifikationen") +
-              "</summary>" +
-              spec(byId.get(id)) +
-              "</details></div>"
+              button(t("Specifications", "Spezifikationen"), "spec", id) +
+              "</div>"
           )
           .join("") +
         "</div></div>"
@@ -1368,11 +1440,6 @@ const data = JSON.stringify({
     }
     function render() {
       root.lang = lang;
-      root
-        .querySelectorAll("[data-language]")
-        .forEach(b =>
-          b.setAttribute("aria-pressed", String(b.dataset.language === lang))
-        );
       $("[data-gallery]").href =
         "/tablets/gallery/?" + new URLSearchParams({ region, lang });
       $("[data-gallery]").textContent = t("Tablets Gallery", "Tablet-Galerie");
@@ -1387,6 +1454,13 @@ const data = JSON.stringify({
         ["Compare", "Vergleichen"],
         ["Verdict", "Fazit"],
       ];
+      $("[data-progress]").setAttribute(
+        "aria-label",
+        t(
+          "Progress through the comparison journey",
+          "Fortschritt des Vergleichs"
+        )
+      );
       $("[data-progress]").innerHTML = labels
         .map(
           (x, i) =>
@@ -1395,9 +1469,14 @@ const data = JSON.stringify({
             ' class="' +
             (i + 1 < step ? "done" : "") +
             '">' +
-            (i + 1) +
+            "<span>" +
+            String(i + 1).padStart(2, "0") +
             " · " +
             E(t(x[0], x[1])) +
+            "</span>" +
+            (i + 1 < step
+              ? '<span class="tj-complete" aria-hidden="true">✓</span>'
+              : "") +
             "</li>"
         )
         .join("");
@@ -1406,8 +1485,8 @@ const data = JSON.stringify({
       $("[data-step]").textContent =
         t("Step ", "Schritt ") + step + t(" of 5", " von 5");
       $("[data-disclosure]").textContent = t(
-        "Research preview · 62 catalogue models. Source-market specifications may differ locally. Scores remain unapproved.",
-        "Forschungsvorschau · 62 Katalogmodelle. Herstellerangaben können lokal abweichen. Bewertungen sind nicht freigegeben."
+        "Features and indicative prices may vary by configuration and region.",
+        "Funktionen und Richtpreise können je nach Ausstattung und Region abweichen."
       );
       const titles = [
         ["What would you like to do?", "Was möchten Sie tun?"],
@@ -1424,38 +1503,74 @@ const data = JSON.stringify({
       let h = "",
         ok = false;
       if (step === 1) {
+        $("[data-lead]").textContent = t(
+          "Choose the path that suits you.",
+          "Wählen Sie den Weg, der zu Ihnen passt."
+        );
         h =
-          '<div class="tj-grid"><section class="tj-card"><img class="tj-route-image" src="/images/reviews/explore-compare.png" alt=""><h2>' +
-          t("Explore & Compare", "Entdecken und vergleichen") +
-          "</h2><p>" +
+          '<p class="tj-guide-intro"><strong>' +
+          t("ONOCRA, your pelican guide", "ONOCRA, Ihr Pelikan-Ratgeber") +
+          "</strong>" +
           t(
-            "Explore technology, generations and brands.",
-            "Technik, Generationen und Marken entdecken."
+            "I’ll help you explore the differences or find what fits. Your priorities help me focus on what matters to you.",
+            "Ich helfe Ihnen, Unterschiede zu entdecken oder das passende Tablet zu finden. Ihre Prioritäten zeigen mir, was Ihnen wichtig ist."
           ) +
-          "</p>" +
+          '</p><div class="tj-grid tj-route-choices"><section class="tj-card tj-route-card' +
+          (journey === "explore" ? " is-selected" : "") +
+          '"><img class="tj-route-image" src="/images/reviews/explore-compare.png" alt=""><div class="tj-route-body"><h2>' +
+          t("Explore & Compare", "Entdecken und vergleichen") +
+          "</h2><ul><li>" +
+          t("Exploring new technology", "Neue Technologien entdecken") +
+          "</li><li>" +
+          t(
+            "Exploring comparisons among generations",
+            "Generationen vergleichen"
+          ) +
+          "</li><li>" +
+          t(
+            "Comparing models within and across brands",
+            "Modelle innerhalb und zwischen Marken vergleichen"
+          ) +
+          '</li></ul></div><div class="tj-route-actions">' +
           button(
             t("Explore & Compare", "Entdecken und vergleichen"),
             "journey",
             "explore",
             journey === "explore"
           ) +
-          '</section><section class="tj-card"><img class="tj-route-image" src="/images/reviews/help-me-choose.png" alt=""><h2>' +
+          '</div></section><section class="tj-card tj-route-card' +
+          (journey === "new" || journey === "upgrade" ? " is-selected" : "") +
+          '"><img class="tj-route-image" src="/images/reviews/help-me-choose.png" alt=""><div class="tj-route-body"><h2>' +
           t("Help Me Choose", "Kaufberatung") +
-          "</h2>" +
+          "</h2><p>" +
+          t(
+            "Find the right tablet for your needs and budget.",
+            "Finden Sie das passende Tablet für Ihre Bedürfnisse und Ihr Budget."
+          ) +
+          '</p></div><div class="tj-route-actions"><strong>' +
+          t("What are you planning to do?", "Was haben Sie vor?") +
+          "</strong>" +
           button(
             t("Buy a new tablet", "Neues Tablet kaufen"),
             "journey",
             "new",
             journey === "new"
           ) +
-          " " +
           button(
-            t("Upgrade my tablet", "Tablet ersetzen"),
+            t(
+              "Upgrade — sell my current tablet to buy a new one",
+              "Wechseln — mein aktuelles Tablet verkaufen und ein neues kaufen"
+            ),
             "journey",
             "upgrade",
             journey === "upgrade"
           ) +
-          "</section></div>";
+          '</div></section></div><p class="tj-route-hint">' +
+          t(
+            "You can change your choice later.",
+            "Sie können Ihre Auswahl später ändern."
+          ) +
+          "</p>";
         ok = !!journey;
       }
       if (step === 2) {
@@ -1650,22 +1765,37 @@ const data = JSON.stringify({
       }
       body.innerHTML = h;
       nav.innerHTML =
-        (step > 1 ? button(t("← Back", "← Zurück"), "back") : "") +
+        (step > 1 ? button(t("← Previous", "← Zurück"), "back") : "") +
         (step < 5
-          ? button(t("Continue →", "Weiter →"), "next", "", false, !ok)
+          ? button(t("Next →", "Weiter →"), "next", "", false, !ok)
           : "");
     }
     root.addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b || b.disabled) return;
-      if (b.dataset.language) {
-        lang = b.dataset.language;
-        render();
-        return;
-      }
       const act = b.dataset.act,
         v = b.dataset.value;
       if (!act) return;
+      if (act === "close-spec") {
+        specDialog.close();
+        return;
+      }
+      if (act === "spec" && byId.has(v)) {
+        const model = byId.get(v);
+        specTrigger = b;
+        $("#tj-spec-title").textContent =
+          model.name + " · " + t("Specifications", "Spezifikationen");
+        $("[data-tj-spec-body]").innerHTML = spec(model);
+        specDialog
+          .querySelector(".tj-spec-head button")
+          .setAttribute(
+            "aria-label",
+            t("Close specifications", "Spezifikationen schließen")
+          );
+        $("[data-spec-close]").textContent = t("Close", "Schließen");
+        specDialog.showModal();
+        return;
+      }
       if (act === "journey") {
         journey = v;
         profile = "";

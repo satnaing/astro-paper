@@ -42,5 +42,8 @@ jobs:
       - name: "📝 Checking code format"
         run: pnpm run format:check
 
+      - name: "Commerce contract tests"
+        run: node --test tests/commerce/catalogue.test.mjs
+
       - name: "🚀 Build the project"
         run: pnpm run build

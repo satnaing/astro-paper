@@ -460,8 +460,8 @@ const sources = [
             <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
             <p>
               {t(
-                "Four free course previews in Diagnostics & Guides. No account or child details required.",
-                "Vier kostenlose Kursvorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich."
+                "Four free course previews and an upcoming premium course in Diagnostics & Guides. No account or child details required for the free courses.",
+                "Vier kostenlose Kursvorschauen und ein geplanter Premiumkurs in Diagnose & Ratgeber. Für die kostenlosen Kurse sind kein Konto und keine Kinderdaten erforderlich."
               )}
             </p>
             <a
@@ -747,15 +747,15 @@ const sources = [
         </p>
         <h2 id="eai-training-title">
           {t(
-            "Growing Up with AI — family training",
-            "Aufwachsen mit KI – Familienkurse"
+            "Growing Up with AI — training for families",
+            "Aufwachsen mit KI – Kurse für Familien"
           )}
         </h2>
       </>
       <p>
         {t(
-          "Four free foundation courses and an outline of advanced training. Editorial previews; no certification or registration. Suggested study times include practical exercises.",
-          "Vier kostenlose Grundkurse und eine Übersicht zur Vertiefung. Redaktionelle Vorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
+          "Four free foundation courses and an outline of advanced training. Self-paced reading, family activities and knowledge checks. Editorial previews; no certification or registration. Suggested study times include practical exercises.",
+          "Vier kostenlose Grundkurse und eine Übersicht zur Vertiefung. Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Vorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
         )}
       </p>
       {courses.map(c => (
@@ -803,44 +803,76 @@ const sources = [
           )}
         </p>
       </article>
-      <article class="eai-course" id="eai-t05">
+      <article
+        class="eai-course"
+        id="ethical-ai-t05-preview"
+        aria-labelledby="eai-t05-title"
+      >
         <p class="eai-kicker">
-          EAI-T05 · 60 min · {t("Advanced course", "Vertiefungskurs")}
+          EAI-T05 · 90 min · {t("Premium preview", "Premium-Vorschau")}
         </p>
-        <h3>
+        <h3 id="eai-t05-title">
           {t(
             "Ethical AI Parenting in Practice",
-            "Verantwortungsvolle KI-Erziehung in der Praxis"
+            "Ethische KI-Medienerziehung in der Praxis"
           )}
         </h3>
         <p>
           {t(
-            "Turn the foundation courses into a practical family approach. Work through fictional cases, agree proportionate boundaries and practise responding to difficult situations without blame.",
-            "Übertragt die Grundkurse in den Familienalltag. Bearbeitet erfundene Fälle, vereinbart angemessene Grenzen und übt, auf schwierige Situationen ohne Vorwürfe zu reagieren."
+            "For parents and carers who want to turn the four free foundation courses into a practical family routine. Six applied modules, fictional case studies, printable planning exercises and a knowledge check are planned.",
+            "Für Eltern und Betreuungspersonen, die aus den vier kostenlosen Grundkursen eine praktische Familienroutine entwickeln möchten. Geplant sind sechs Anwendungsmodule, erfundene Fallbeispiele, ausdruckbare Planungsübungen und Wissensfragen."
           )}
         </p>
-        <h4>{t("Course outline", "Kursübersicht")}</h4>
         <ol>
-          <li>{t("Family values and boundaries", "Werte und Grenzen")}</li>
-          <li>
-            {t("Privacy and reliable information", "Datenschutz und Fakten")}
-          </li>
-          <li>{t("Learning and honesty", "Lernen und Ehrlichkeit")}</li>
-          <li>{t("Dignity, consent and safety", "Würde und Sicherheit")}</li>
-          <li>{t("Case studies and family plan", "Fälle und Familienplan")}</li>
-          <li>{t("Assessment and reflection", "Prüfung und Reflexion")}</li>
+          {[
+            t(
+              "Build your family AI policy",
+              "Eine familiäre KI-Vereinbarung entwickeln"
+            ),
+            t(
+              "Coach learning without replacing thinking",
+              "Lernen begleiten, ohne Denken zu ersetzen"
+            ),
+            t(
+              "Apply the five ethical questions",
+              "Die fünf ethischen Fragen anwenden"
+            ),
+            t(
+              "Manage privacy, age boundaries and wellbeing",
+              "Datenschutz, Altersgrenzen und Wohlbefinden berücksichtigen"
+            ),
+            t(
+              "Practise supportive conversations and safe reporting",
+              "Unterstützende Gespräche und sicheres Melden üben"
+            ),
+            t(
+              "Review habits and agree a 30-day family plan",
+              "Gewohnheiten prüfen und einen 30-Tage-Plan vereinbaren"
+            ),
+          ].map(module => (
+            <li>{module}</li>
+          ))}
         </ol>
         <p>
+          <strong>
+            {t(
+              "Proposed UK price: £4.99 · not yet available to purchase.",
+              "Vorgeschlagener UK-Preis: £4.99 · noch nicht käuflich erhältlich."
+            )}
+          </strong>{" "}
           {t(
-            "A modest fee may apply in the future. Pricing is not yet approved.",
-            "Künftig kann eine geringe Gebühr anfallen. Preise sind noch nicht freigegeben."
+            "US and German prices will be confirmed before release. Checkout and full-course access are disabled.",
+            "US- und Deutschlandpreise werden vor der Freigabe bestätigt. Kauf und Zugriff auf den vollständigen Kurs sind deaktiviert."
           )}
         </p>
         <p class="eai-small">
           {t(
-            "Course outline only. Full materials, translations, safeguarding review and secure delivery are pending. Not available for purchase. No registration or certification.",
-            "Nur Kursübersicht. Vollständige Materialien, Übersetzungen, Kinderschutzprüfung und sichere Bereitstellung stehen noch aus. Nicht käuflich erhältlich. Keine Anmeldung oder Zertifizierung."
-          )}
+            "Editorial preview only. Full materials, translations, safeguarding review and secure delivery are pending. No registration or certification. Essential safety guidance and the four foundation courses remain free.",
+            "Nur redaktionelle Vorschau. Vollständige Materialien, Übersetzungen, Kinderschutzprüfung und sichere Bereitstellung stehen noch aus. Keine Anmeldung oder Zertifizierung. Wichtige Sicherheitshinweise und die vier Grundkurse bleiben kostenlos."
+          )}{" "}
+          <a href={hub + "#ethical-ai-free-resources"}>
+            {t("Free family resources", "Kostenlose Familienmaterialien")}
+          </a>
         </p>
       </article>
       <>

@@ -57,6 +57,11 @@ const sections = [
     de: "Produktivität und Zubehör",
     groups: ["Connectivity and accessories", "Productivity and accessories"],
   },
+  {
+    en: "Family & Parental Controls",
+    de: "Familie und Kindersicherung",
+    groups: Object.keys(groups),
+  },
 ]
   .map((s, i) => ({
     ...s,
@@ -68,10 +73,13 @@ const sections = [
           r.scoringApproved === false &&
           !!r.display?.en &&
           !!r.display?.de &&
-          (i === 6
-            ? accessoryKeys.has(r.key) ||
-              (groups["Productivity and accessories"] ?? []).includes(r)
-            : !accessoryKeys.has(r.key))
+          (i === 7
+            ? r.key === "additional:parental_controls"
+            : r.key !== "additional:parental_controls" &&
+              (i === 6
+                ? accessoryKeys.has(r.key) ||
+                  (groups["Productivity and accessories"] ?? []).includes(r)
+                : !accessoryKeys.has(r.key)))
       ),
   }))
   .filter(s => s.rows.length);
@@ -113,12 +121,12 @@ const technical = sections
       <p class="cts-preview-note">
         <>
           <span class="cts-en">
-            Source-checked manufacturer references · research preview. Local
-            configurations may differ; no scoring approval.
+            Specifications from manufacturers. Features may vary by region and
+            configuration.
           </span>
           <span class="cts-de">
-            Quellengeprüfte Herstellerangaben · Forschungsvorschau. Lokale
-            Konfigurationen können abweichen; keine Bewertungsfreigabe.
+            Herstellerangaben. Funktionen können je nach Region und Ausstattung
+            abweichen.
           </span>
         </>
       </p>
@@ -142,7 +150,6 @@ const technical = sections
                     <span class="cts-de">{r.display.de}</span>{" "}
                     <a
                       href={safeSource(r.sourceUrl)}
-                      title={r.scope}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
