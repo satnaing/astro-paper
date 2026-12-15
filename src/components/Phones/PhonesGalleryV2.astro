@@ -7893,6 +7893,7 @@ const pgSideItems: {
         price: "Published price-configuration reference",
         research: "Research reference · not publication-validated",
         lab: "Independent test observation · test unit only",
+        labResearch: "Independent research candidate · test unit only · not approved",
         scope: "Source scope",
         limit: "Limitation",
         more: "Further research references retained in database",
@@ -7915,6 +7916,7 @@ const pgSideItems: {
         price: "Veröffentlichte Preiskonfiguration",
         research: "Recherchereferenz · nicht zur Veröffentlichung validiert",
         lab: "Unabhängiger Testwert · nur Testgerät",
+        labResearch: "Unabhängiger Recherchekandidat · nur Testgerät · nicht freigegeben",
         scope: "Quellenbereich",
         limit: "Einschränkung",
         more: "Weitere Recherchereferenzen in der Datenbank",
@@ -7999,7 +8001,9 @@ const pgSideItems: {
               : e.status === "research"
                 ? ui.research
                 : e.status === "lab"
-                  ? ui.lab
+                  ? e.recoveredB6703
+                    ? ui.labResearch
+                    : ui.lab
                   : ui.sourceMarket;
         const meta = make("small", "pg-cts-status", status);
         if (e.scope) meta.append(" · " + e.scope);
