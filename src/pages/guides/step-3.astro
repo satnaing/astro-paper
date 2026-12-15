@@ -5,46 +5,56 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
-const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) ? "de" : (Astro.currentLocale ?? config.site.lang);
+const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname)
+  ? "de"
+  : (Astro.currentLocale ?? config.site.lang);
 const isGerman = locale === "de";
 const step2Path = getRelativeLocaleUrl(locale, "guides/step-2");
 const step4Path = getRelativeLocaleUrl(locale, "guides/step-4");
-const dgWords: Record<string,string> = {
+const dgWords: Record<string, string> = {
   "1 · Main purpose": "1 · Hauptanliegen",
   "2 · Technology area": "2 · Technologiebereich",
   "Back to Step 2": "Zurück zu Schritt 2",
   "Choose a category": "Kategorie wählen",
   "Choose the category": "Kategorie wählen",
-  "Choose the category that best matches your device or need. You can go back and change the technology area at any time.": "Wählen Sie die Kategorie, die am besten zu Ihrem Gerät oder Anliegen passt. Sie können jederzeit zurückgehen und den Technologiebereich ändern.",
-  "Choose the category that best matches your selected technology area.": "Wählen Sie die Kategorie, die am besten zu Ihrem gewählten Technologiebereich passt.",
-  "Choose the category that most closely matches your device or need.": "Wählen Sie die Kategorie, die am besten zu Ihrem Gerät oder Anliegen passt.",
+  "Choose the category that best matches your device or need. You can go back and change the technology area at any time.":
+    "Wählen Sie die Kategorie, die am besten zu Ihrem Gerät oder Anliegen passt. Sie können jederzeit zurückgehen und den Technologiebereich ändern.",
+  "Choose the category that best matches your selected technology area.":
+    "Wählen Sie die Kategorie, die am besten zu Ihrem gewählten Technologiebereich passt.",
+  "Choose the category that most closely matches your device or need.":
+    "Wählen Sie die Kategorie, die am besten zu Ihrem Gerät oder Anliegen passt.",
   "Continue to Step 4": "Weiter zu Schritt 4",
   "Diagnostics and Guidance progress": "Fortschritt bei Diagnose und Beratung",
   "Exact interaction you need": "Die passende Unterstützung",
   "Exact topic or issue": "Konkretes Thema oder Problem",
   "Interactive D&G Platform": "Interaktive Diagnose & Ratgeber",
-  "Interactive D&G — Step 3 | ONOCRA": "Interaktive Diagnose & Ratgeber – Schritt 3 | ONOCRA",
+  "Interactive D&G — Step 3 | ONOCRA":
+    "Interaktive Diagnose & Ratgeber – Schritt 3 | ONOCRA",
   "More specific": "Genauer auswählen",
   "ONOCRA guide note": "Hinweis von ONOCRA",
   "Refine your need": "Anliegen präzisieren",
-  "Select one category to continue. I will help you narrow down your next step.": "Wählen Sie eine Kategorie, um fortzufahren. Ich helfe Ihnen, den nächsten Schritt einzugrenzen.",
+  "Select one category to continue. I will help you narrow down your next step.":
+    "Wählen Sie eine Kategorie, um fortzufahren. Ich helfe Ihnen, den nächsten Schritt einzugrenzen.",
   "Selected area": "Gewählter Bereich",
   "Selected purpose": "Gewähltes Anliegen",
-  "Which category do you need help with?": "Bei welcher Kategorie benötigen Sie Hilfe?",
+  "Which category do you need help with?":
+    "Bei welcher Kategorie benötigen Sie Hilfe?",
   "YOUR ONOCRA GUIDE": "IHR ONOCRA-RATGEBER",
   "Your ONOCRA platform": "Ihre ONOCRA-Plattform",
-  "Focus on the category that matches your device, concern or learning goal. A clear choice here helps you find more relevant guidance.": "Wählen Sie die Kategorie, die zu Ihrem Gerät, Ihrem Anliegen oder Ihrem Lernziel passt. Eine klare Auswahl hilft Ihnen, passendere Hinweise zu finden.",
+  "Focus on the category that matches your device, concern or learning goal. A clear choice here helps you find more relevant guidance.":
+    "Wählen Sie die Kategorie, die zu Ihrem Gerät, Ihrem Anliegen oder Ihrem Lernziel passt. Eine klare Auswahl hilft Ihnen, passendere Hinweise zu finden.",
   "Find the right category": "Passende Kategorie finden",
   "Focus your question": "Frage konkretisieren",
-  "Explore the next step": "Nächsten Schritt erkunden"
+  "Explore the next step": "Nächsten Schritt erkunden",
 };
-const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
-
+const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 ---
 
 <Layout
   title={dgT("Interactive D&G — Step 3 | ONOCRA")}
-  description={dgT("Choose the category that best matches your selected technology area.")}
+  description={dgT(
+    "Choose the category that best matches your selected technology area."
+  )}
 >
   <Header />
 
@@ -59,9 +69,20 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     <section class="dg-shell" aria-labelledby="dg-step3-title">
       <header class="dg-hero">
         <div class="dg-hero-heading">
-          <p class="dg-eyebrow" id="dg-route-label">{dgT("Interactive D&G Platform")}</p>
-          <h1 id="dg-step3-title"><span class="dg-title-number">3.</span> {dgT("Choose the category")}</h1>
-          <p class="dg-orientation">{dgT("Focus on the category that matches your device, concern or learning goal. A clear choice here helps you find more relevant guidance.")}</p>
+          <p class="dg-eyebrow" id="dg-route-label">
+            {dgT("Interactive D&G Platform")}
+          </p>
+          <h1 id="dg-step3-title">
+            <span class="dg-title-number">3.</span>
+            {dgT("Choose the category")}
+          </h1>
+          <p class="dg-orientation">
+            {
+              dgT(
+                "Focus on the category that matches your device, concern or learning goal. A clear choice here helps you find more relevant guidance."
+              )
+            }
+          </p>
           <ul class="dg-hero-tags">
             <li>{dgT("Find the right category")}</li>
             <li>{dgT("Focus your question")}</li>
@@ -83,49 +104,98 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
           </div>
           <div class="dg-guide-copy">
             <strong class="dg-guide-kicker">{dgT("YOUR ONOCRA GUIDE")}</strong>
-            <p id="dg-guide-copy">{dgT("Choose the category that best matches your device or need. You can go back and change the technology area at any time.")}</p>
-            <p>{dgT("Select one category to continue. I will help you narrow down your next step.")}</p>
+            <p id="dg-guide-copy">
+              {
+                dgT(
+                  "Choose the category that best matches your device or need. You can go back and change the technology area at any time."
+                )
+              }
+            </p>
+            <p>
+              {
+                dgT(
+                  "Select one category to continue. I will help you narrow down your next step."
+                )
+              }
+            </p>
           </div>
         </aside>
       </header>
 
-      <nav class="dg-progress" aria-label={dgT("Diagnostics and Guidance progress")}>
+      <nav
+        class="dg-progress"
+        aria-label={dgT("Diagnostics and Guidance progress")}
+      >
         <div class="dg-step is-complete">
           <span class="dg-step-number">✓</span>
-          <span><strong>{dgT("1 · Main purpose")}</strong><small id="dg-purpose-label">{dgT("Selected purpose")}</small></span>
+          <span
+            ><strong>{dgT("1 · Main purpose")}</strong><small
+              id="dg-purpose-label">{dgT("Selected purpose")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step is-complete">
           <span class="dg-step-number">✓</span>
-          <span><strong>{dgT("2 · Technology area")}</strong><small id="dg-area-label">{dgT("Selected area")}</small></span>
+          <span
+            ><strong>{dgT("2 · Technology area")}</strong><small
+              id="dg-area-label">{dgT("Selected area")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step is-active" aria-current="step">
           <span class="dg-step-number">3</span>
-          <span><strong>{dgT("Choose a category")}</strong><small>{dgT("More specific")}</small></span>
+          <span
+            ><strong>{dgT("Choose a category")}</strong><small
+              >{dgT("More specific")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step">
           <span class="dg-step-number">4</span>
-          <span><strong>{dgT("Refine your need")}</strong><small>{dgT("Exact topic or issue")}</small></span>
+          <span
+            ><strong>{dgT("Refine your need")}</strong><small
+              >{dgT("Exact topic or issue")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step">
           <span class="dg-step-number">5</span>
-          <span><strong>{dgT("Your ONOCRA platform")}</strong><small>{dgT("Exact interaction you need")}</small></span>
+          <span
+            ><strong>{dgT("Your ONOCRA platform")}</strong><small
+              >{dgT("Exact interaction you need")}</small
+            ></span
+          >
         </div>
       </nav>
 
-      <form class="dg-form" id="dg-step-one-form" method="get" action={step4Path} data-astro-reload>
+      <form
+        class="dg-form"
+        id="dg-step-one-form"
+        method="get"
+        action={step4Path}
+        data-astro-reload
+      >
         <input type="hidden" name="zone" value="" />
         <input type="hidden" name="area" value="" />
         <section class="dg-question-box" aria-labelledby="dg-category-heading">
-          <h2 id="dg-category-heading">{dgT("Which category do you need help with?")}</h2>
-          <p id="dg-category-intro">{dgT("Choose the category that most closely matches your device or need.")}</p>
+          <h2 id="dg-category-heading">
+            {dgT("Which category do you need help with?")}
+          </h2>
+          <p id="dg-category-intro">
+            {
+              dgT(
+                "Choose the category that most closely matches your device or need."
+              )
+            }
+          </p>
         </section>
 
         <fieldset>
@@ -134,7 +204,12 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
         </fieldset>
 
         <div class="dg-footer-row dg-step2-footer">
-          <a class="dg-back" id="dg-back-link" data-astro-reload href={step2Path}>
+          <a
+            class="dg-back"
+            id="dg-back-link"
+            data-astro-reload
+            href={step2Path}
+          >
             <span aria-hidden="true">←</span>
             {dgT("Back to Step 2")}
           </a>
@@ -182,81 +257,252 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     tablets: {
       label: "Tablets",
       heading: "Which tablet category do you need help with?",
-      description: "Choose the tablet family or software area that best matches your issue.",
+      description:
+        "Choose the tablet family or software area that best matches your issue.",
       cards: [
-        { id: "ipad", title: "iPad", note: "Apple iPad and iPadOS", icon: "tablet" },
-        { id: "samsung-tablet", title: "Samsung Galaxy Tab", note: "Galaxy Tab tablets and Samsung features", icon: "tablet" },
-        { id: "android-tablet", title: "Other Android Tablets", note: "Lenovo, Xiaomi and other Android tablets", icon: "android" },
-        { id: "windows-tablet", title: "Windows Tablets & 2-in-1s", note: "Surface and other Windows tablet devices", icon: "windows" },
-        { id: "tablet-software", title: "Software & Apps", note: "Apps, updates, accounts and tablet software", icon: "software" },
+        {
+          id: "ipad",
+          title: "iPad",
+          note: "Apple iPad and iPadOS",
+          icon: "tablet",
+        },
+        {
+          id: "samsung-tablet",
+          title: "Samsung Galaxy Tab",
+          note: "Galaxy Tab tablets and Samsung features",
+          icon: "tablet",
+        },
+        {
+          id: "android-tablet",
+          title: "Other Android Tablets",
+          note: "Lenovo, Xiaomi and other Android tablets",
+          icon: "android",
+        },
+        {
+          id: "windows-tablet",
+          title: "Windows Tablets & 2-in-1s",
+          note: "Surface and other Windows tablet devices",
+          icon: "windows",
+        },
+        {
+          id: "tablet-software",
+          title: "Software & Apps",
+          note: "Apps, updates, accounts and tablet software",
+          icon: "software",
+        },
       ],
     },
 
     "home-internet": {
       label: "Home Internet",
       heading: "Which home internet category do you need help with?",
-      description: "Choose the type of home internet or provider-side issue that best matches your problem.",
+      description:
+        "Choose the type of home internet or provider-side issue that best matches your problem.",
       cards: [
-        { id: "fiber-internet", title: "Fibre / Full Fibre", note: "FTTP, fibre modem or ONT connection issues", icon: "internet" },
-        { id: "cable-internet", title: "Cable Internet", note: "Cable modem and broadband connection issues", icon: "internet" },
-        { id: "dsl-internet", title: "DSL / Copper Broadband", note: "ADSL, VDSL and phone-line broadband", icon: "internet" },
-        { id: "mobile-home-internet", title: "4G / 5G Home Internet", note: "Mobile-data home broadband and gateways", icon: "mobile" },
-        { id: "isp-modem", title: "ISP / Modem Issues", note: "Provider outage, modem, account or service activation", icon: "modem" },
+        {
+          id: "fiber-internet",
+          title: "Fibre / Full Fibre",
+          note: "FTTP, fibre modem or ONT connection issues",
+          icon: "internet",
+        },
+        {
+          id: "cable-internet",
+          title: "Cable Internet",
+          note: "Cable modem and broadband connection issues",
+          icon: "internet",
+        },
+        {
+          id: "dsl-internet",
+          title: "DSL / Copper Broadband",
+          note: "ADSL, VDSL and phone-line broadband",
+          icon: "internet",
+        },
+        {
+          id: "mobile-home-internet",
+          title: "4G / 5G Home Internet",
+          note: "Mobile-data home broadband and gateways",
+          icon: "mobile",
+        },
+        {
+          id: "isp-modem",
+          title: "ISP / Modem Issues",
+          note: "Provider outage, modem, account or service activation",
+          icon: "modem",
+        },
       ],
     },
 
     "home-wifi": {
       label: "Home Wi‑Fi",
       heading: "Which Wi‑Fi category do you need help with?",
-      description: "Choose the Wi‑Fi equipment or coverage area that best matches your issue.",
+      description:
+        "Choose the Wi‑Fi equipment or coverage area that best matches your issue.",
       cards: [
-        { id: "wifi-router", title: "Wi‑Fi Router", note: "Router setup, connection, security and settings", icon: "wifi" },
-        { id: "mesh-wifi", title: "Mesh Wi‑Fi", note: "Mesh nodes, roaming, placement and setup", icon: "mesh" },
-        { id: "wifi-extender", title: "Wi‑Fi Extender", note: "Extenders, boosters and weak-signal coverage", icon: "signal" },
-        { id: "access-point", title: "Access Point", note: "Wired access points and additional Wi‑Fi coverage", icon: "access" },
-        { id: "wifi-devices", title: "Connected Devices", note: "Smart TVs, phones, printers and devices not joining Wi‑Fi", icon: "devices" },
+        {
+          id: "wifi-router",
+          title: "Wi‑Fi Router",
+          note: "Router setup, connection, security and settings",
+          icon: "wifi",
+        },
+        {
+          id: "mesh-wifi",
+          title: "Mesh Wi‑Fi",
+          note: "Mesh nodes, roaming, placement and setup",
+          icon: "mesh",
+        },
+        {
+          id: "wifi-extender",
+          title: "Wi‑Fi Extender",
+          note: "Extenders, boosters and weak-signal coverage",
+          icon: "signal",
+        },
+        {
+          id: "access-point",
+          title: "Access Point",
+          note: "Wired access points and additional Wi‑Fi coverage",
+          icon: "access",
+        },
+        {
+          id: "wifi-devices",
+          title: "Connected Devices",
+          note: "Smart TVs, phones, printers and devices not joining Wi‑Fi",
+          icon: "devices",
+        },
       ],
     },
 
     computers: {
       label: "Computers",
       heading: "Which computer category do you need help with?",
-      description: "Computers here means desktop computers. Laptops have their own separate Quick Help path.",
+      description:
+        "Computers here means desktop computers. Laptops have their own separate Quick Help path.",
       cards: [
-        { id: "windows-pc", title: "Windows PCs", note: "Windows desktop towers and standard desktop PCs", icon: "windows" },
-        { id: "mac-computers", title: "Mac Computers", note: "iMac, Mac mini, Mac Studio and other Apple desktops", icon: "apple" },
-        { id: "all-in-one-pc", title: "All‑in‑One PCs", note: "Desktop computers with the computer built into the display", icon: "allinone" },
-        { id: "mini-pc", title: "Mini PCs & Small Form", note: "Compact desktop computers such as NUC-style devices", icon: "mini" },
-        { id: "gaming-pc", title: "Gaming PCs", note: "Desktop gaming and high-performance computers", icon: "gaming" },
-        { id: "computer-software", title: "Software & Applications", note: "Windows/macOS software, Office, browsers, antivirus, drivers and apps", icon: "software" },
+        {
+          id: "windows-pc",
+          title: "Windows PCs",
+          note: "Windows desktop towers and standard desktop PCs",
+          icon: "windows",
+        },
+        {
+          id: "mac-computers",
+          title: "Mac Computers",
+          note: "iMac, Mac mini, Mac Studio and other Apple desktops",
+          icon: "apple",
+        },
+        {
+          id: "all-in-one-pc",
+          title: "All‑in‑One PCs",
+          note: "Desktop computers with the computer built into the display",
+          icon: "allinone",
+        },
+        {
+          id: "mini-pc",
+          title: "Mini PCs & Small Form",
+          note: "Compact desktop computers such as NUC-style devices",
+          icon: "mini",
+        },
+        {
+          id: "gaming-pc",
+          title: "Gaming PCs",
+          note: "Desktop gaming and high-performance computers",
+          icon: "gaming",
+        },
+        {
+          id: "computer-software",
+          title: "Software & Applications",
+          note: "Windows/macOS software, Office, browsers, antivirus, drivers and apps",
+          icon: "software",
+        },
       ],
     },
 
     laptops: {
       label: "Laptops",
       heading: "Which laptop category do you need help with?",
-      description: "Choose the laptop family or software area that best matches your issue.",
+      description:
+        "Choose the laptop family or software area that best matches your issue.",
       cards: [
-        { id: "windows-laptop", title: "Windows Laptops", note: "Dell, HP, Lenovo, Acer, ASUS and other Windows laptops", icon: "laptop" },
-        { id: "macbook", title: "MacBooks", note: "MacBook Air, MacBook Pro and macOS", icon: "apple" },
-        { id: "chromebook", title: "Chromebooks", note: "ChromeOS laptops for home, school and work", icon: "chrome" },
-        { id: "gaming-laptop", title: "Gaming Laptops", note: "High-performance portable gaming computers", icon: "gaming" },
-        { id: "two-in-one", title: "2‑in‑1 & Convertible Laptops", note: "Touchscreen, foldable and detachable laptop devices", icon: "convertible" },
-        { id: "laptop-software", title: "Software & Applications", note: "Apps, operating system, updates, drivers and laptop software", icon: "software" },
+        {
+          id: "windows-laptop",
+          title: "Windows Laptops",
+          note: "Dell, HP, Lenovo, Acer, ASUS and other Windows laptops",
+          icon: "laptop",
+        },
+        {
+          id: "macbook",
+          title: "MacBooks",
+          note: "MacBook Air, MacBook Pro and macOS",
+          icon: "apple",
+        },
+        {
+          id: "chromebook",
+          title: "Chromebooks",
+          note: "ChromeOS laptops for home, school and work",
+          icon: "chrome",
+        },
+        {
+          id: "gaming-laptop",
+          title: "Gaming Laptops",
+          note: "High-performance portable gaming computers",
+          icon: "gaming",
+        },
+        {
+          id: "two-in-one",
+          title: "2‑in‑1 & Convertible Laptops",
+          note: "Touchscreen, foldable and detachable laptop devices",
+          icon: "convertible",
+        },
+        {
+          id: "laptop-software",
+          title: "Software & Applications",
+          note: "Apps, operating system, updates, drivers and laptop software",
+          icon: "software",
+        },
       ],
     },
 
     "digital-security": {
       label: "Digital Security",
       heading: "Which digital security category do you need help with?",
-      description: "Choose the security area that best matches the concern you are dealing with.",
+      description:
+        "Choose the security area that best matches the concern you are dealing with.",
       cards: [
-        { id: "scams-phishing", title: "Scams & Phishing", note: "Suspicious texts, emails, calls, websites and impersonation", icon: "warning" },
-        { id: "passwords-accounts", title: "Passwords & Accounts", note: "Password problems, passkeys, account access and recovery", icon: "key" },
-        { id: "malware-antivirus", title: "Malware & Antivirus", note: "Viruses, pop-ups, suspicious apps and security scans", icon: "shield" },
-        { id: "privacy-permissions", title: "Privacy & Permissions", note: "App permissions, tracking, privacy settings and data access", icon: "privacy" },
-        { id: "safe-browsing", title: "Safe Browsing & Online Accounts", note: "Website safety, login protection and safer online use", icon: "browser" },
-        { id: "family-security", title: "Family & Parental Safety", note: "Safer family accounts, parental controls and shared-device security", icon: "family" },
+        {
+          id: "scams-phishing",
+          title: "Scams & Phishing",
+          note: "Suspicious texts, emails, calls, websites and impersonation",
+          icon: "warning",
+        },
+        {
+          id: "passwords-accounts",
+          title: "Passwords & Accounts",
+          note: "Password problems, passkeys, account access and recovery",
+          icon: "key",
+        },
+        {
+          id: "malware-antivirus",
+          title: "Malware & Antivirus",
+          note: "Viruses, pop-ups, suspicious apps and security scans",
+          icon: "shield",
+        },
+        {
+          id: "privacy-permissions",
+          title: "Privacy & Permissions",
+          note: "App permissions, tracking, privacy settings and data access",
+          icon: "privacy",
+        },
+        {
+          id: "safe-browsing",
+          title: "Safe Browsing & Online Accounts",
+          note: "Website safety, login protection and safer online use",
+          icon: "browser",
+        },
+        {
+          id: "family-security",
+          title: "Family & Parental Safety",
+          note: "Safer family accounts, parental controls and shared-device security",
+          icon: "family",
+        },
       ],
     },
     "digital-parenting": {
@@ -264,12 +510,42 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
       heading: "Which digital parenting category do you need help with?",
       description: "",
       cards: [
-        { id: "child-device-setup", title: "Child Device Setup", note: "", icon: "family" },
-        { id: "screen-time", title: "Screen Time & Schedules", note: "", icon: "software" },
-        { id: "content-app-controls", title: "Content & App Controls", note: "", icon: "shield" },
-        { id: "family-accounts", title: "Family Accounts & Access", note: "", icon: "key" },
-        { id: "privacy-location", title: "Privacy & Location", note: "", icon: "privacy" },
-        { id: "online-safety", title: "Safer Online Habits", note: "", icon: "browser" },
+        {
+          id: "child-device-setup",
+          title: "Child Device Setup",
+          note: "",
+          icon: "family",
+        },
+        {
+          id: "screen-time",
+          title: "Screen Time & Schedules",
+          note: "",
+          icon: "software",
+        },
+        {
+          id: "content-app-controls",
+          title: "Content & App Controls",
+          note: "",
+          icon: "shield",
+        },
+        {
+          id: "family-accounts",
+          title: "Family Accounts & Access",
+          note: "",
+          icon: "key",
+        },
+        {
+          id: "privacy-location",
+          title: "Privacy & Location",
+          note: "",
+          icon: "privacy",
+        },
+        {
+          id: "online-safety",
+          title: "Safer Online Habits",
+          note: "",
+          icon: "browser",
+        },
       ],
     },
 
@@ -279,10 +555,30 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
       heading: "Which digital or AI skill would you like to develop?",
       description: "Choose the learning topic closest to your goal.",
       cards: [
-        { id: "digital-foundations", title: "Digital Foundations", note: "", icon: "devices" },
-        { id: "ai-foundations", title: "AI Foundations", note: "", icon: "software" },
-        { id: "ai-prompting", title: "AI Tools & Prompting", note: "", icon: "software" },
-        { id: "digital-productivity", title: "Digital Productivity", note: "", icon: "windows" },
+        {
+          id: "digital-foundations",
+          title: "Digital Foundations",
+          note: "",
+          icon: "devices",
+        },
+        {
+          id: "ai-foundations",
+          title: "AI Foundations",
+          note: "",
+          icon: "software",
+        },
+        {
+          id: "ai-prompting",
+          title: "AI Tools & Prompting",
+          note: "",
+          icon: "software",
+        },
+        {
+          id: "digital-productivity",
+          title: "Digital Productivity",
+          note: "",
+          icon: "windows",
+        },
       ],
     },
     "it-support": {
@@ -290,10 +586,30 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
       heading: "Which technical support skill would you like to develop?",
       description: "Choose the device or support skill you want to learn.",
       cards: [
-        { id: "mobile-support-skills", title: "Phones & Tablets Support", note: "", icon: "phone" },
-        { id: "computer-support-skills", title: "Computer & Laptop Support", note: "", icon: "windows" },
-        { id: "software-support-skills", title: "Software & Applications Support", note: "", icon: "software" },
-        { id: "customer-support-skills", title: "Diagnostics & Customer Support", note: "", icon: "devices" },
+        {
+          id: "mobile-support-skills",
+          title: "Phones & Tablets Support",
+          note: "",
+          icon: "phone",
+        },
+        {
+          id: "computer-support-skills",
+          title: "Computer & Laptop Support",
+          note: "",
+          icon: "windows",
+        },
+        {
+          id: "software-support-skills",
+          title: "Software & Applications Support",
+          note: "",
+          icon: "software",
+        },
+        {
+          id: "customer-support-skills",
+          title: "Diagnostics & Customer Support",
+          note: "",
+          icon: "devices",
+        },
       ],
     },
     "networking-wifi": {
@@ -301,80 +617,195 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
       heading: "Which networking skill would you like to develop?",
       description: "Choose a networking learning topic.",
       cards: [
-        { id: "networking-foundations", title: "Networking Foundations", note: "", icon: "internet" },
-        { id: "wifi-setup-skills", title: "Wi-Fi Setup & Configuration", note: "", icon: "wifi" },
-        { id: "network-troubleshooting-skills", title: "Network Troubleshooting", note: "", icon: "signal" },
-        { id: "network-security-skills", title: "Network Security", note: "", icon: "shield" },
+        {
+          id: "networking-foundations",
+          title: "Networking Foundations",
+          note: "",
+          icon: "internet",
+        },
+        {
+          id: "wifi-setup-skills",
+          title: "Wi-Fi Setup & Configuration",
+          note: "",
+          icon: "wifi",
+        },
+        {
+          id: "network-troubleshooting-skills",
+          title: "Network Troubleshooting",
+          note: "",
+          icon: "signal",
+        },
+        {
+          id: "network-security-skills",
+          title: "Network Security",
+          note: "",
+          icon: "shield",
+        },
       ],
     },
     cybersecurity: {
       label: "Digital Safety & Cybersecurity",
       heading: "Which digital safety skill would you like to develop?",
-      description: "Choose the cybersecurity learning topic closest to your goal.",
+      description:
+        "Choose the cybersecurity learning topic closest to your goal.",
       cards: [
-        { id: "cybersecurity-foundations", title: "Cybersecurity Foundations", note: "", icon: "shield" },
-        { id: "account-security-skills", title: "Account & Password Security", note: "", icon: "key" },
-        { id: "scam-awareness-skills", title: "Scam & Phishing Awareness", note: "", icon: "warning" },
-        { id: "privacy-safety-skills", title: "Privacy & Device Safety", note: "", icon: "privacy" },
+        {
+          id: "cybersecurity-foundations",
+          title: "Cybersecurity Foundations",
+          note: "",
+          icon: "shield",
+        },
+        {
+          id: "account-security-skills",
+          title: "Account & Password Security",
+          note: "",
+          icon: "key",
+        },
+        {
+          id: "scam-awareness-skills",
+          title: "Scam & Phishing Awareness",
+          note: "",
+          icon: "warning",
+        },
+        {
+          id: "privacy-safety-skills",
+          title: "Privacy & Device Safety",
+          note: "",
+          icon: "privacy",
+        },
       ],
     },
 
     "learning-certification": {
       label: "Career & Certification Guidance",
       heading: "Which career or certification pathway interests you?",
-      description: "Choose the professional learning or certification pathway you want to compare.",
+      description:
+        "Choose the professional learning or certification pathway you want to compare.",
       cards: [
-        { id: "digital-skills-ai", title: "Digital Skills & AI", note: "", icon: "software" },
-        { id: "it-support-learning", title: "IT Support & Troubleshooting", note: "", icon: "windows" },
-        { id: "networking-learning", title: "Networking & Wi‑Fi", note: "", icon: "wifi" },
-        { id: "cybersecurity-learning", title: "Digital Safety & Cybersecurity", note: "", icon: "shield" },
-        { id: "certification-path", title: "Certification & Learning Path", note: "", icon: "devices" },
+        {
+          id: "digital-skills-ai",
+          title: "Digital Skills & AI",
+          note: "",
+          icon: "software",
+        },
+        {
+          id: "it-support-learning",
+          title: "IT Support & Troubleshooting",
+          note: "",
+          icon: "windows",
+        },
+        {
+          id: "networking-learning",
+          title: "Networking & Wi‑Fi",
+          note: "",
+          icon: "wifi",
+        },
+        {
+          id: "cybersecurity-learning",
+          title: "Digital Safety & Cybersecurity",
+          note: "",
+          icon: "shield",
+        },
+        {
+          id: "certification-path",
+          title: "Certification & Learning Path",
+          note: "",
+          icon: "devices",
+        },
       ],
     },
 
     "general-tech": {
       label: "General Technology",
       heading: "Which general technology area would you like guidance about?",
-      description: "Choose the topic closest to what you want to understand or discuss.",
+      description:
+        "Choose the topic closest to what you want to understand or discuss.",
       cards: [
-        { id: "tech-basics", title: "Technology Basics", note: "", icon: "devices" },
-        { id: "device-setup-general", title: "Device Setup & Everyday Use", note: "", icon: "phone" },
-        { id: "internet-wifi-general", title: "Internet & Wi‑Fi", note: "", icon: "wifi" },
-        { id: "apps-software-general", title: "Apps & Software", note: "", icon: "software" },
-        { id: "security-privacy-general", title: "Security & Privacy", note: "", icon: "shield" },
-        { id: "buying-choosing", title: "Buying & Choosing Technology", note: "", icon: "allinone" },
+        {
+          id: "tech-basics",
+          title: "Technology Basics",
+          note: "",
+          icon: "devices",
+        },
+        {
+          id: "device-setup-general",
+          title: "Device Setup & Everyday Use",
+          note: "",
+          icon: "phone",
+        },
+        {
+          id: "internet-wifi-general",
+          title: "Internet & Wi‑Fi",
+          note: "",
+          icon: "wifi",
+        },
+        {
+          id: "apps-software-general",
+          title: "Apps & Software",
+          note: "",
+          icon: "software",
+        },
+        {
+          id: "security-privacy-general",
+          title: "Security & Privacy",
+          note: "",
+          icon: "shield",
+        },
+        {
+          id: "buying-choosing",
+          title: "Buying & Choosing Technology",
+          note: "",
+          icon: "allinone",
+        },
       ],
     },
-
   };
 
   const ICONS: Record<string, string> = {
-    phone: '<path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M10 18h4"/>',
-    android: '<path d="M8 7 6 4M16 7l2-3M6 9h12v8H6z"/><path d="M8 17v3M16 17v3M3 10v5M21 10v5"/>',
-    tablet: '<rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="18.5" r=".7" fill="currentColor" stroke="none"/>',
-    software: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/><path d="m10 14 2-2 2 2 2-2"/>',
-    windows: '<path d="M3 5.5 10.7 4v7.2H3V5.5ZM12.7 3.7 21 2v9.2h-8.3V3.7ZM3 13h7.7v7L3 18.7V13ZM12.7 13H21v9l-8.3-1.7V13Z"/>',
-    apple: '<path d="M15.5 7.2c1.1-1.3 1-2.6 1-3.1-1.1.1-2.3.8-3 1.7-.8.9-1.3 2-1.2 3 .9.1 2.2-.4 3.2-1.6Z"/><path d="M19.5 17.2c-.5 1.2-1.1 2.2-1.8 3.2-1 1.4-2.1 2.9-3.8 2.9-1.5 0-2-.9-3.8-.9-1.9 0-2.4.9-3.9.9-1.6.1-2.8-1.5-3.8-2.9-2.1-3-3.7-8.4-1.5-12.1 1.1-1.8 3-3 5.1-3 1.6 0 3.1 1 4 1s2.7-1.2 4.6-1c.8 0 3 .3 4.4 2.4-.1.1-2.6 1.5-2.6 4.5 0 3.6 3.1 4.8 3.1 5Z" transform="scale(.78) translate(3.4 2.2)"/>',
-    allinone: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+    phone:
+      '<path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M10 18h4"/>',
+    android:
+      '<path d="M8 7 6 4M16 7l2-3M6 9h12v8H6z"/><path d="M8 17v3M16 17v3M3 10v5M21 10v5"/>',
+    tablet:
+      '<rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="18.5" r=".7" fill="currentColor" stroke="none"/>',
+    software:
+      '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/><path d="m10 14 2-2 2 2 2-2"/>',
+    windows:
+      '<path d="M3 5.5 10.7 4v7.2H3V5.5ZM12.7 3.7 21 2v9.2h-8.3V3.7ZM3 13h7.7v7L3 18.7V13ZM12.7 13H21v9l-8.3-1.7V13Z"/>',
+    apple:
+      '<path d="M15.5 7.2c1.1-1.3 1-2.6 1-3.1-1.1.1-2.3.8-3 1.7-.8.9-1.3 2-1.2 3 .9.1 2.2-.4 3.2-1.6Z"/><path d="M19.5 17.2c-.5 1.2-1.1 2.2-1.8 3.2-1 1.4-2.1 2.9-3.8 2.9-1.5 0-2-.9-3.8-.9-1.9 0-2.4.9-3.9.9-1.6.1-2.8-1.5-3.8-2.9-2.1-3-3.7-8.4-1.5-12.1 1.1-1.8 3-3 5.1-3 1.6 0 3.1 1 4 1s2.7-1.2 4.6-1c.8 0 3 .3 4.4 2.4-.1.1-2.6 1.5-2.6 4.5 0 3.6 3.1 4.8 3.1 5Z" transform="scale(.78) translate(3.4 2.2)"/>',
+    allinone:
+      '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
     mini: '<rect x="5" y="7" width="14" height="10" rx="2"/><path d="M8 10h8M8 13h4"/><circle cx="16" cy="13" r=".8" fill="currentColor" stroke="none"/>',
-    gaming: '<path d="M7 9h10a5 5 0 0 1 4.5 7.2l-1.1 2.2a2 2 0 0 1-3.2.5l-2.1-2.1H8.9l-2.1 2.1a2 2 0 0 1-3.2-.5l-1.1-2.2A5 5 0 0 1 7 9Z"/><path d="M8 12v4M6 14h4M16 13h.01M18 15h.01"/>',
+    gaming:
+      '<path d="M7 9h10a5 5 0 0 1 4.5 7.2l-1.1 2.2a2 2 0 0 1-3.2.5l-2.1-2.1H8.9l-2.1 2.1a2 2 0 0 1-3.2-.5l-1.1-2.2A5 5 0 0 1 7 9Z"/><path d="M8 12v4M6 14h4M16 13h.01M18 15h.01"/>',
     laptop: '<path d="M5 5h14v10H5z"/><path d="M3 18h18l-1 2H4l-1-2Z"/>',
-    chrome: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3h7M4 8l4 7M11 21l4-7"/>',
-    convertible: '<rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M7 19h10M8 15l-2 4M16 15l2 4"/>',
-    internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.3 6 4.3 9S15 18 12 21c-3-3-4.3-6-4.3-9S9 6 12 3Z"/>',
+    chrome:
+      '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3h7M4 8l4 7M11 21l4-7"/>',
+    convertible:
+      '<rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M7 19h10M8 15l-2 4M16 15l2 4"/>',
+    internet:
+      '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.3 6 4.3 9S15 18 12 21c-3-3-4.3-6-4.3-9S9 6 12 3Z"/>',
     mobile: '<path d="M5 19V9M9 19V6M13 19V3M17 19v-8"/><path d="M3 21h16"/>',
-    modem: '<rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 12h.01M11 12h.01M14 12h.01M7 7c2-2 8-2 10 0M9 5c1.6-1 4.4-1 6 0"/>',
+    modem:
+      '<rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 12h.01M11 12h.01M14 12h.01M7 7c2-2 8-2 10 0M9 5c1.6-1 4.4-1 6 0"/>',
     wifi: '<path d="M3 9c5-4 13-4 18 0M6 12c3.5-3 8.5-3 12 0M9 15c2-1.5 4-1.5 6 0"/><circle cx="12" cy="18.5" r="1" fill="currentColor" stroke="none"/>',
     mesh: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="m8 11 7.5-3M8 13l7.5 3"/>',
     signal: '<path d="M4 18h3v3H4zM9 14h3v7H9zM14 10h3v11h-3zM19 6h3v15h-3z"/>',
-    access: '<circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 1 8 0M5 5a9.8 9.8 0 0 1 14 0M8 16a5.6 5.6 0 0 0 8 0M5 19a9.8 9.8 0 0 0 14 0"/>',
-    devices: '<rect x="2.5" y="5" width="11" height="8" rx="1"/><path d="M6 17h4M8 13v4"/><rect x="16" y="7" width="5.5" height="10" rx="1"/>',
+    access:
+      '<circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 1 8 0M5 5a9.8 9.8 0 0 1 14 0M8 16a5.6 5.6 0 0 0 8 0M5 19a9.8 9.8 0 0 0 14 0"/>',
+    devices:
+      '<rect x="2.5" y="5" width="11" height="8" rx="1"/><path d="M6 17h4M8 13v4"/><rect x="16" y="7" width="5.5" height="10" rx="1"/>',
     warning: '<path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17h.01"/>',
     key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v3M20 12v2"/>',
-    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
-    privacy: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><circle cx="12" cy="11" r="2.5"/><path d="M8 17c.8-2 2-3 4-3s3.2 1 4 3"/>',
-    browser: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="m9 14 2 2 4-4"/>',
-    family: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.7-4 3-6 6-6s5 2 6 6M14 19c.5-3 2-4.5 4-4.5 1.5 0 3 1.1 3.7 3.5"/>',
+    shield:
+      '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+    privacy:
+      '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><circle cx="12" cy="11" r="2.5"/><path d="M8 17c.8-2 2-3 4-3s3.2 1 4 3"/>',
+    browser:
+      '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="m9 14 2 2 4-4"/>',
+    family:
+      '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.7-4 3-6 6-6s5 2 6 6M14 19c.5-3 2-4.5 4-4.5 1.5 0 3 1.1 3.7 3.5"/>',
   };
 
   const CARD_TONES = ["blue", "green", "gold", "purple", "red"] as const;
@@ -405,146 +836,205 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     "peer-guidance": "Peer Guidance",
     "build-skills": "Build My Skills",
   };
-  const TECH_AREAS = ["phones", "tablets", "home-internet", "home-wifi", "computers", "laptops", "digital-security", "digital-parenting"];
+  const TECH_AREAS = [
+    "phones",
+    "tablets",
+    "home-internet",
+    "home-wifi",
+    "computers",
+    "laptops",
+    "digital-security",
+    "digital-parenting",
+  ];
   const ROUTE_AREAS: Record<string, string[]> = {
     "quick-help": TECH_AREAS,
     "read-learn": TECH_AREAS,
     "watch-learn": TECH_AREAS,
-    "peer-guidance": ["phones", "home-internet", "computers", "digital-security", "learning-certification", "general-tech"],
-    "build-skills": ["digital-skills-ai", "it-support", "networking-wifi", "cybersecurity"],
+    "peer-guidance": [
+      "phones",
+      "home-internet",
+      "computers",
+      "digital-security",
+      "learning-certification",
+      "general-tech",
+    ],
+    "build-skills": [
+      "digital-skills-ai",
+      "it-support",
+      "networking-wifi",
+      "cybersecurity",
+    ],
   };
 
   const initStep3 = (): void => {
-    const page = document.querySelector<HTMLElement>('.dg-step-page[data-dg-step="3"]');
+    const page = document.querySelector<HTMLElement>(
+      '.dg-step-page[data-dg-step="3"]'
+    );
     if (!page || page.dataset.dgStep3Ready === "true") return;
     page.dataset.dgStep3Ready = "true";
-    const german = page.lang === "de" || /^\/de(?:\/|$)/.test(window.location.pathname);
-    const dgWords: Record<string,string> = {
-  "Fix a Problem": "Problem beheben",
-  "Read and Learn": "Lesen und lernen",
-  "Watch and Learn": "Ansehen und lernen",
-  "Peer Guidance": "Beratung & Austausch",
-  "Build My Skills": "Kompetenzen aufbauen",
-  "Phones": "Smartphones",
-  "Tablets": "Tablets",
-  "Home Internet": "Internet zu Hause",
-  "Home Wi‑Fi": "WLAN zu Hause",
-  "Computers": "Computer",
-  "Laptops": "Laptops",
-  "Digital Security": "Digitale Sicherheit",
-  "Digital Parenting": "Digitale Erziehung",
-  "Digital Skills & AI": "Digitale Kompetenzen & KI",
-  "IT Support & Troubleshooting": "IT-Support & Fehlersuche",
-  "Networking & Wi‑Fi": "Netzwerke & WLAN",
-  "Digital Safety & Cybersecurity": "Digitale Sicherheit & Cybersicherheit",
-  "Career & Certification Guidance": "Berufs- & Zertifizierungsberatung",
-  "Phones & Tablets": "Smartphones & Tablets",
-  "Internet & Wi‑Fi": "Internet & WLAN",
-  "Computers & Laptops": "Computer & Laptops",
-  "General Technology": "Allgemeine Technologie",
-  "Please choose a valid option before continuing.": "Bitte wählen Sie eine gültige Option aus, bevor Sie fortfahren.",
-  "Which phone category do you need help with?": "Bei welcher Smartphone-Kategorie benötigen Sie Hilfe?",
-  "iOS": "iOS",
-  "Android": "Android",
-  "Which tablet category do you need help with?": "Bei welcher Tablet-Kategorie benötigen Sie Hilfe?",
-  "Choose the tablet family or software area that best matches your issue.": "Wählen Sie die Tablet-Familie oder den Softwarebereich, der am besten zu Ihrem Problem passt.",
-  "iPad": "iPad",
-  "Samsung Galaxy Tab": "Samsung Galaxy Tab",
-  "Other Android Tablets": "Andere Android-Tablets",
-  "Windows Tablets & 2-in-1s": "Windows-Tablets & 2-in-1-Geräte",
-  "Software & Apps": "Software & Apps",
-  "Which home internet category do you need help with?": "Bei welcher Heimnetz-Internetkategorie benötigen Sie Hilfe?",
-  "Choose the type of home internet or provider-side issue that best matches your problem.": "Wählen Sie die Internetanschlussart oder das Anbieterproblem, das am besten zu Ihrem Anliegen passt.",
-  "Fibre / Full Fibre": "Glasfaser / Vollglasfaser",
-  "Cable Internet": "Kabelinternet",
-  "DSL / Copper Broadband": "DSL / Kupfer-Breitband",
-  "4G / 5G Home Internet": "4G / 5G Internet zu Hause",
-  "ISP / Modem Issues": "Anbieter- & Modemprobleme",
-  "Which Wi‑Fi category do you need help with?": "Bei welcher WLAN-Kategorie benötigen Sie Hilfe?",
-  "Choose the Wi‑Fi equipment or coverage area that best matches your issue.": "Wählen Sie die WLAN-Ausrüstung oder den Abdeckungsbereich, der am besten zu Ihrem Problem passt.",
-  "Wi‑Fi Router": "WLAN-Router",
-  "Mesh Wi‑Fi": "Mesh-WLAN",
-  "Wi‑Fi Extender": "WLAN-Repeater",
-  "Access Point": "Access Point",
-  "Connected Devices": "Verbundene Geräte",
-  "Which computer category do you need help with?": "Bei welcher Computerkategorie benötigen Sie Hilfe?",
-  "Computers here means desktop computers. Laptops have their own separate Quick Help path.": "Hier sind Desktop-Computer gemeint. Für Laptops gibt es einen eigenen Soforthilfe-Weg.",
-  "Windows PCs": "Windows-PCs",
-  "Mac Computers": "Mac-Computer",
-  "All‑in‑One PCs": "All-in-One-PCs",
-  "Mini PCs & Small Form": "Mini-PCs & kompakte PCs",
-  "Gaming PCs": "Gaming-PCs",
-  "Software & Applications": "Software & Anwendungen",
-  "Which laptop category do you need help with?": "Bei welcher Laptop-Kategorie benötigen Sie Hilfe?",
-  "Choose the laptop family or software area that best matches your issue.": "Wählen Sie die Laptop-Familie oder den Softwarebereich, der am besten zu Ihrem Problem passt.",
-  "Windows Laptops": "Windows-Laptops",
-  "MacBooks": "MacBooks",
-  "Chromebooks": "Chromebooks",
-  "Gaming Laptops": "Gaming-Laptops",
-  "2‑in‑1 & Convertible Laptops": "2-in-1- & Convertible-Laptops",
-  "Which digital security category do you need help with?": "Bei welcher Kategorie der digitalen Sicherheit benötigen Sie Hilfe?",
-  "Choose the security area that best matches the concern you are dealing with.": "Wählen Sie den Sicherheitsbereich, der am besten zu Ihrem Anliegen passt.",
-  "Scams & Phishing": "Betrug & Phishing",
-  "Passwords & Accounts": "Passwörter & Konten",
-  "Malware & Antivirus": "Schadsoftware & Virenschutz",
-  "Privacy & Permissions": "Datenschutz & Berechtigungen",
-  "Safe Browsing & Online Accounts": "Sicheres Surfen & Online-Konten",
-  "Family & Parental Safety": "Familien- & Kindersicherheit",
-  "Which digital parenting category do you need help with?": "Bei welcher Kategorie der digitalen Erziehung benötigen Sie Hilfe?",
-  "Child Device Setup": "Kindergeräte einrichten",
-  "Screen Time & Schedules": "Bildschirmzeit & Zeitpläne",
-  "Content & App Controls": "Inhalts- & App-Kontrollen",
-  "Family Accounts & Access": "Familienkonten & Zugriff",
-  "Privacy & Location": "Datenschutz & Standort",
-  "Safer Online Habits": "Sicheres Online-Verhalten",
-  "Which digital or AI skill would you like to develop?": "Welche digitalen oder KI-Kompetenzen möchten Sie entwickeln?",
-  "Choose the learning topic closest to your goal.": "Wählen Sie das Lernziel, das Ihrem Anliegen am nächsten kommt.",
-  "Digital Foundations": "Digitale Grundlagen",
-  "AI Foundations": "KI-Grundlagen",
-  "AI Tools & Prompting": "KI-Werkzeuge & Prompting",
-  "Digital Productivity": "Digitale Produktivität",
-  "Which technical support skill would you like to develop?": "Welche Fähigkeiten im technischen Support möchten Sie entwickeln?",
-  "Choose the device or support skill you want to learn.": "Wählen Sie das Gerät oder die Support-Kompetenz, die Sie erlernen möchten.",
-  "Phones & Tablets Support": "Smartphone- & Tablet-Support",
-  "Computer & Laptop Support": "Computer- & Laptop-Support",
-  "Software & Applications Support": "Software- & Anwendungssupport",
-  "Diagnostics & Customer Support": "Diagnose & Kundensupport",
-  "Networking & Wi-Fi": "Netzwerke & WLAN",
-  "Which networking skill would you like to develop?": "Welche Netzwerkkompetenzen möchten Sie entwickeln?",
-  "Choose a networking learning topic.": "Wählen Sie ein Netzwerkthema zum Lernen.",
-  "Networking Foundations": "Netzwerkgrundlagen",
-  "Wi-Fi Setup & Configuration": "WLAN-Einrichtung & Konfiguration",
-  "Network Troubleshooting": "Netzwerk-Fehlersuche",
-  "Network Security": "Netzwerksicherheit",
-  "Which digital safety skill would you like to develop?": "Welche Fähigkeiten im Bereich der digitalen Sicherheit möchten Sie entwickeln?",
-  "Choose the cybersecurity learning topic closest to your goal.": "Wählen Sie das Cybersicherheitsthema, das Ihrem Ziel am nächsten kommt.",
-  "Cybersecurity Foundations": "Grundlagen der Cybersicherheit",
-  "Account & Password Security": "Konto- & Passwortsicherheit",
-  "Scam & Phishing Awareness": "Betrug & Phishing erkennen",
-  "Privacy & Device Safety": "Datenschutz & Gerätesicherheit",
-  "Which career or certification pathway interests you?": "Welcher Berufs- oder Zertifizierungsweg interessiert Sie?",
-  "Choose the professional learning or certification pathway you want to compare.": "Wählen Sie den beruflichen Lern- oder Zertifizierungsweg, den Sie vergleichen möchten.",
-  "Certification & Learning Path": "Zertifizierungs- & Lernweg",
-  "Which general technology area would you like guidance about?": "Zu welchem allgemeinen Technologiebereich wünschen Sie Beratung?",
-  "Choose the topic closest to what you want to understand or discuss.": "Wählen Sie das Thema, das Sie verstehen oder besprechen möchten.",
-  "Technology Basics": "Technologiegrundlagen",
-  "Device Setup & Everyday Use": "Geräteeinrichtung & Alltagsnutzung",
-  "Apps & Software": "Apps & Software",
-  "Security & Privacy": "Sicherheit & Datenschutz",
-  "Buying & Choosing Technology": "Technologie kaufen & auswählen",
-  "Choose a category.": "Wählen Sie eine Kategorie.",
-  "Choose the category closest to your interest.": "Wählen Sie die Kategorie, die Ihrem Interesse am nächsten kommt.",
-  "Internet & Wi-Fi": "Internet & WLAN",
-  "We need your Step 2 selection first.": "Wir benötigen zunächst Ihre Auswahl aus Schritt 2.",
-  "This selection does not match your chosen route.": "Diese Auswahl passt nicht zu Ihrem gewählten Weg.",
-  "Categories for this area are not available yet.": "Kategorien für diesen Bereich sind noch nicht verfügbar.",
-  "Go back to Step 2 and choose a technology area.": "Gehen Sie zurück zu Schritt 2 und wählen Sie einen Technologiebereich.",
-  "Your selection was received. Please return to Step 2 to choose another area.": "Ihre Auswahl wurde erfasst. Bitte wählen Sie in Schritt 2 einen anderen Bereich.",
-  "Category selected. Continue to Step 4.": "Kategorie ausgewählt. Weiter zu Schritt 4.",
-  "Interactive D&G Platform": "Interaktive Diagnose & Ratgeber",
-  "Diagnostics & Guides": "Diagnose & Ratgeber"
-};
-    const dgT = (text:string): string => german ? (dgWords[text] ?? text) : text;
+    const german =
+      page.lang === "de" || /^\/de(?:\/|$)/.test(window.location.pathname);
+    const dgWords: Record<string, string> = {
+      "Fix a Problem": "Problem beheben",
+      "Read and Learn": "Lesen und lernen",
+      "Watch and Learn": "Ansehen und lernen",
+      "Peer Guidance": "Beratung & Austausch",
+      "Build My Skills": "Kompetenzen aufbauen",
+      Phones: "Smartphones",
+      Tablets: "Tablets",
+      "Home Internet": "Internet zu Hause",
+      "Home Wi‑Fi": "WLAN zu Hause",
+      Computers: "Computer",
+      Laptops: "Laptops",
+      "Digital Security": "Digitale Sicherheit",
+      "Digital Parenting": "Digitale Erziehung",
+      "Digital Skills & AI": "Digitale Kompetenzen & KI",
+      "IT Support & Troubleshooting": "IT-Support & Fehlersuche",
+      "Networking & Wi‑Fi": "Netzwerke & WLAN",
+      "Digital Safety & Cybersecurity": "Digitale Sicherheit & Cybersicherheit",
+      "Career & Certification Guidance": "Berufs- & Zertifizierungsberatung",
+      "Phones & Tablets": "Smartphones & Tablets",
+      "Internet & Wi‑Fi": "Internet & WLAN",
+      "Computers & Laptops": "Computer & Laptops",
+      "General Technology": "Allgemeine Technologie",
+      "Please choose a valid option before continuing.":
+        "Bitte wählen Sie eine gültige Option aus, bevor Sie fortfahren.",
+      "Which phone category do you need help with?":
+        "Bei welcher Smartphone-Kategorie benötigen Sie Hilfe?",
+      iOS: "iOS",
+      Android: "Android",
+      "Which tablet category do you need help with?":
+        "Bei welcher Tablet-Kategorie benötigen Sie Hilfe?",
+      "Choose the tablet family or software area that best matches your issue.":
+        "Wählen Sie die Tablet-Familie oder den Softwarebereich, der am besten zu Ihrem Problem passt.",
+      iPad: "iPad",
+      "Samsung Galaxy Tab": "Samsung Galaxy Tab",
+      "Other Android Tablets": "Andere Android-Tablets",
+      "Windows Tablets & 2-in-1s": "Windows-Tablets & 2-in-1-Geräte",
+      "Software & Apps": "Software & Apps",
+      "Which home internet category do you need help with?":
+        "Bei welcher Heimnetz-Internetkategorie benötigen Sie Hilfe?",
+      "Choose the type of home internet or provider-side issue that best matches your problem.":
+        "Wählen Sie die Internetanschlussart oder das Anbieterproblem, das am besten zu Ihrem Anliegen passt.",
+      "Fibre / Full Fibre": "Glasfaser / Vollglasfaser",
+      "Cable Internet": "Kabelinternet",
+      "DSL / Copper Broadband": "DSL / Kupfer-Breitband",
+      "4G / 5G Home Internet": "4G / 5G Internet zu Hause",
+      "ISP / Modem Issues": "Anbieter- & Modemprobleme",
+      "Which Wi‑Fi category do you need help with?":
+        "Bei welcher WLAN-Kategorie benötigen Sie Hilfe?",
+      "Choose the Wi‑Fi equipment or coverage area that best matches your issue.":
+        "Wählen Sie die WLAN-Ausrüstung oder den Abdeckungsbereich, der am besten zu Ihrem Problem passt.",
+      "Wi‑Fi Router": "WLAN-Router",
+      "Mesh Wi‑Fi": "Mesh-WLAN",
+      "Wi‑Fi Extender": "WLAN-Repeater",
+      "Access Point": "Access Point",
+      "Connected Devices": "Verbundene Geräte",
+      "Which computer category do you need help with?":
+        "Bei welcher Computerkategorie benötigen Sie Hilfe?",
+      "Computers here means desktop computers. Laptops have their own separate Quick Help path.":
+        "Hier sind Desktop-Computer gemeint. Für Laptops gibt es einen eigenen Soforthilfe-Weg.",
+      "Windows PCs": "Windows-PCs",
+      "Mac Computers": "Mac-Computer",
+      "All‑in‑One PCs": "All-in-One-PCs",
+      "Mini PCs & Small Form": "Mini-PCs & kompakte PCs",
+      "Gaming PCs": "Gaming-PCs",
+      "Software & Applications": "Software & Anwendungen",
+      "Which laptop category do you need help with?":
+        "Bei welcher Laptop-Kategorie benötigen Sie Hilfe?",
+      "Choose the laptop family or software area that best matches your issue.":
+        "Wählen Sie die Laptop-Familie oder den Softwarebereich, der am besten zu Ihrem Problem passt.",
+      "Windows Laptops": "Windows-Laptops",
+      MacBooks: "MacBooks",
+      Chromebooks: "Chromebooks",
+      "Gaming Laptops": "Gaming-Laptops",
+      "2‑in‑1 & Convertible Laptops": "2-in-1- & Convertible-Laptops",
+      "Which digital security category do you need help with?":
+        "Bei welcher Kategorie der digitalen Sicherheit benötigen Sie Hilfe?",
+      "Choose the security area that best matches the concern you are dealing with.":
+        "Wählen Sie den Sicherheitsbereich, der am besten zu Ihrem Anliegen passt.",
+      "Scams & Phishing": "Betrug & Phishing",
+      "Passwords & Accounts": "Passwörter & Konten",
+      "Malware & Antivirus": "Schadsoftware & Virenschutz",
+      "Privacy & Permissions": "Datenschutz & Berechtigungen",
+      "Safe Browsing & Online Accounts": "Sicheres Surfen & Online-Konten",
+      "Family & Parental Safety": "Familien- & Kindersicherheit",
+      "Which digital parenting category do you need help with?":
+        "Bei welcher Kategorie der digitalen Erziehung benötigen Sie Hilfe?",
+      "Child Device Setup": "Kindergeräte einrichten",
+      "Screen Time & Schedules": "Bildschirmzeit & Zeitpläne",
+      "Content & App Controls": "Inhalts- & App-Kontrollen",
+      "Family Accounts & Access": "Familienkonten & Zugriff",
+      "Privacy & Location": "Datenschutz & Standort",
+      "Safer Online Habits": "Sicheres Online-Verhalten",
+      "Which digital or AI skill would you like to develop?":
+        "Welche digitalen oder KI-Kompetenzen möchten Sie entwickeln?",
+      "Choose the learning topic closest to your goal.":
+        "Wählen Sie das Lernziel, das Ihrem Anliegen am nächsten kommt.",
+      "Digital Foundations": "Digitale Grundlagen",
+      "AI Foundations": "KI-Grundlagen",
+      "AI Tools & Prompting": "KI-Werkzeuge & Prompting",
+      "Digital Productivity": "Digitale Produktivität",
+      "Which technical support skill would you like to develop?":
+        "Welche Fähigkeiten im technischen Support möchten Sie entwickeln?",
+      "Choose the device or support skill you want to learn.":
+        "Wählen Sie das Gerät oder die Support-Kompetenz, die Sie erlernen möchten.",
+      "Phones & Tablets Support": "Smartphone- & Tablet-Support",
+      "Computer & Laptop Support": "Computer- & Laptop-Support",
+      "Software & Applications Support": "Software- & Anwendungssupport",
+      "Diagnostics & Customer Support": "Diagnose & Kundensupport",
+      "Networking & Wi-Fi": "Netzwerke & WLAN",
+      "Which networking skill would you like to develop?":
+        "Welche Netzwerkkompetenzen möchten Sie entwickeln?",
+      "Choose a networking learning topic.":
+        "Wählen Sie ein Netzwerkthema zum Lernen.",
+      "Networking Foundations": "Netzwerkgrundlagen",
+      "Wi-Fi Setup & Configuration": "WLAN-Einrichtung & Konfiguration",
+      "Network Troubleshooting": "Netzwerk-Fehlersuche",
+      "Network Security": "Netzwerksicherheit",
+      "Which digital safety skill would you like to develop?":
+        "Welche Fähigkeiten im Bereich der digitalen Sicherheit möchten Sie entwickeln?",
+      "Choose the cybersecurity learning topic closest to your goal.":
+        "Wählen Sie das Cybersicherheitsthema, das Ihrem Ziel am nächsten kommt.",
+      "Cybersecurity Foundations": "Grundlagen der Cybersicherheit",
+      "Account & Password Security": "Konto- & Passwortsicherheit",
+      "Scam & Phishing Awareness": "Betrug & Phishing erkennen",
+      "Privacy & Device Safety": "Datenschutz & Gerätesicherheit",
+      "Which career or certification pathway interests you?":
+        "Welcher Berufs- oder Zertifizierungsweg interessiert Sie?",
+      "Choose the professional learning or certification pathway you want to compare.":
+        "Wählen Sie den beruflichen Lern- oder Zertifizierungsweg, den Sie vergleichen möchten.",
+      "Certification & Learning Path": "Zertifizierungs- & Lernweg",
+      "Which general technology area would you like guidance about?":
+        "Zu welchem allgemeinen Technologiebereich wünschen Sie Beratung?",
+      "Choose the topic closest to what you want to understand or discuss.":
+        "Wählen Sie das Thema, das Sie verstehen oder besprechen möchten.",
+      "Technology Basics": "Technologiegrundlagen",
+      "Device Setup & Everyday Use": "Geräteeinrichtung & Alltagsnutzung",
+      "Apps & Software": "Apps & Software",
+      "Security & Privacy": "Sicherheit & Datenschutz",
+      "Buying & Choosing Technology": "Technologie kaufen & auswählen",
+      "Choose a category.": "Wählen Sie eine Kategorie.",
+      "Choose the category closest to your interest.":
+        "Wählen Sie die Kategorie, die Ihrem Interesse am nächsten kommt.",
+      "Internet & Wi-Fi": "Internet & WLAN",
+      "We need your Step 2 selection first.":
+        "Wir benötigen zunächst Ihre Auswahl aus Schritt 2.",
+      "This selection does not match your chosen route.":
+        "Diese Auswahl passt nicht zu Ihrem gewählten Weg.",
+      "Categories for this area are not available yet.":
+        "Kategorien für diesen Bereich sind noch nicht verfügbar.",
+      "Go back to Step 2 and choose a technology area.":
+        "Gehen Sie zurück zu Schritt 2 und wählen Sie einen Technologiebereich.",
+      "Your selection was received. Please return to Step 2 to choose another area.":
+        "Ihre Auswahl wurde erfasst. Bitte wählen Sie in Schritt 2 einen anderen Bereich.",
+      "Category selected. Continue to Step 4.":
+        "Kategorie ausgewählt. Weiter zu Schritt 4.",
+      "Interactive D&G Platform": "Interaktive Diagnose & Ratgeber",
+      "Diagnostics & Guides": "Diagnose & Ratgeber",
+    };
+    const dgT = (text: string): string =>
+      german ? (dgWords[text] ?? text) : text;
     const form = page.querySelector<HTMLFormElement>("#dg-step-one-form")!;
     const grid = page.querySelector<HTMLElement>("#dg-category-grid")!;
     const button = form.querySelector<HTMLButtonElement>(".dg-continue")!;
@@ -564,30 +1054,42 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
       storedZone = sessionStorage.getItem("onocra-dg-zone") || "";
       storedArea = sessionStorage.getItem("onocra-dg-area") || "";
       storedCategory = sessionStorage.getItem("onocra-dg-category") || "";
-    } catch { /* URL parameters are sufficient without session storage. */ }
+    } catch {
+      /* URL parameters are sufficient without session storage. */
+    }
 
     zone = zone || storedZone || "quick-help";
-    if (!Object.prototype.hasOwnProperty.call(ROUTE_LABELS, zone)) zone = "quick-help";
+    if (!Object.prototype.hasOwnProperty.call(ROUTE_LABELS, zone))
+      zone = "quick-help";
     area = area || (storedZone === zone ? storedArea : "");
     const validArea = ROUTE_AREAS[zone].includes(area);
-    const data = validArea && Object.prototype.hasOwnProperty.call(CATEGORY_MAP, area) ? CATEGORY_MAP[area] : undefined;
-    const savedCategory = (params.get("category") ?? params.get("dg-category")) ||
+    const data =
+      validArea && Object.prototype.hasOwnProperty.call(CATEGORY_MAP, area)
+        ? CATEGORY_MAP[area]
+        : undefined;
+    const savedCategory =
+      (params.get("category") ?? params.get("dg-category")) ||
       (storedZone === zone && storedArea === area ? storedCategory : "");
 
-    page.querySelector<HTMLElement>("#dg-purpose-label")!.textContent = dgT(ROUTE_LABELS[zone]);
+    page.querySelector<HTMLElement>("#dg-purpose-label")!.textContent = dgT(
+      ROUTE_LABELS[zone]
+    );
     page.querySelector<HTMLElement>("#dg-route-label")!.textContent =
       dgT("Interactive D&G Platform") + " · " + dgT(ROUTE_LABELS[zone]);
 
     const persistCategory = (category: string): void => {
       try {
-        const changed = sessionStorage.getItem("onocra-dg-zone") !== zone ||
+        const changed =
+          sessionStorage.getItem("onocra-dg-zone") !== zone ||
           sessionStorage.getItem("onocra-dg-area") !== area ||
           sessionStorage.getItem("onocra-dg-category") !== category;
         sessionStorage.setItem("onocra-dg-zone", zone);
         sessionStorage.setItem("onocra-dg-area", area);
         sessionStorage.setItem("onocra-dg-category", category);
         if (changed) sessionStorage.removeItem("onocra-dg-issue");
-      } catch { /* The destination URL carries the selection independently. */ }
+      } catch {
+        /* The destination URL carries the selection independently. */
+      }
     };
 
     const renderEmptyState = (): void => {
@@ -601,17 +1103,37 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     };
 
     if (data) {
-      const peerLabels: Record<string, string> = { phones: "Phones & Tablets", "home-internet": "Internet & Wi-Fi", computers: "Computers & Laptops" };
-      const label = zone === "peer-guidance" ? (peerLabels[area] || data.label) : (area === "phones" ? "Phones" : data.label);
+      const peerLabels: Record<string, string> = {
+        phones: "Phones & Tablets",
+        "home-internet": "Internet & Wi-Fi",
+        computers: "Computers & Laptops",
+      };
+      const label =
+        zone === "peer-guidance"
+          ? peerLabels[area] || data.label
+          : area === "phones"
+            ? "Phones"
+            : data.label;
       areaLabel.textContent = dgT(label);
-      heading.textContent = zone === "read-learn" || zone === "watch-learn"
-        ? (german ? `Zu welcher Kategorie im Bereich ${dgT(label)} möchten Sie mehr erfahren?` : `Which ${label} category would you like to learn about?`)
-        : zone === "peer-guidance"
-          ? (german ? `Zu welcher Kategorie im Bereich ${dgT(label)} möchten Sie Beratung?` : `Which ${label} category would you like guidance about?`)
-          : dgT(data.heading);
-      intro.textContent = dgT(zone === "quick-help" || zone === "build-skills" ? (data.description || "Choose a category.") : "Choose the category closest to your interest.");
+      heading.textContent =
+        zone === "read-learn" || zone === "watch-learn"
+          ? german
+            ? `Zu welcher Kategorie im Bereich ${dgT(label)} möchten Sie mehr erfahren?`
+            : `Which ${label} category would you like to learn about?`
+          : zone === "peer-guidance"
+            ? german
+              ? `Zu welcher Kategorie im Bereich ${dgT(label)} möchten Sie Beratung?`
+              : `Which ${label} category would you like guidance about?`
+            : dgT(data.heading);
+      intro.textContent = dgT(
+        zone === "quick-help" || zone === "build-skills"
+          ? data.description || "Choose a category."
+          : "Choose the category closest to your interest."
+      );
 
-      grid.innerHTML = data.cards.map((card: CategoryCard, index: number) => `
+      grid.innerHTML = data.cards
+        .map(
+          (card: CategoryCard, index: number) => `
         <article class="dg-area-card dg-card--${CARD_TONES[index % CARD_TONES.length]} dg-area-card--${card.id}" data-area-card>
           <div class="dg-area-image" aria-hidden="true">
             <span class="dg-area-large-symbol dg-icon--${card.icon}">${iconSvg(card.icon)}</span>
@@ -623,20 +1145,30 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
             <span class="dg-area-title-text">${dgT(card.title)}</span>
           </label>
         </article>
-      `).join("");
+      `
+        )
+        .join("");
 
-      const radios = grid.querySelectorAll<HTMLInputElement>('input[name="category"]');
+      const radios = grid.querySelectorAll<HTMLInputElement>(
+        'input[name="category"]'
+      );
 
-      radios.forEach((radio) => {
+      radios.forEach(radio => {
         if (savedCategory && radio.value === savedCategory) {
           radio.checked = true;
-          radio.closest<HTMLElement>("[data-area-card]")?.classList.add("is-selected");
+          radio
+            .closest<HTMLElement>("[data-area-card]")
+            ?.classList.add("is-selected");
           button.disabled = false;
         }
 
         radio.addEventListener("change", () => {
-          grid.querySelectorAll<HTMLElement>("[data-area-card]").forEach((card) => card.classList.remove("is-selected"));
-          radio.closest<HTMLElement>("[data-area-card]")?.classList.add("is-selected");
+          grid
+            .querySelectorAll<HTMLElement>("[data-area-card]")
+            .forEach(card => card.classList.remove("is-selected"));
+          radio
+            .closest<HTMLElement>("[data-area-card]")
+            ?.classList.add("is-selected");
           button.disabled = false;
           status.textContent = dgT("Category selected. Continue to Step 4.");
 
@@ -647,10 +1179,14 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
       renderEmptyState();
     }
 
-    grid.addEventListener("click", (event) => {
+    grid.addEventListener("click", event => {
       const target = event.target;
-      if (!(target instanceof Element) || target.closest("label, input")) return;
-      target.closest("[data-area-card]")?.querySelector<HTMLInputElement>('input[name="category"]')?.click();
+      if (!(target instanceof Element) || target.closest("label, input"))
+        return;
+      target
+        .closest("[data-area-card]")
+        ?.querySelector<HTMLInputElement>('input[name="category"]')
+        ?.click();
     });
 
     const step2Path = page.getAttribute("data-step2-path") || "/guides/step-2/";
@@ -661,11 +1197,18 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
     form.querySelector<HTMLInputElement>('input[name="zone"]')!.value = zone;
     form.querySelector<HTMLInputElement>('input[name="area"]')!.value = area;
-    form.addEventListener("submit", (event) => {
-      const selected = form.querySelector<HTMLInputElement>('input[name="category"]:checked');
-      if (!selected || !(data && data.cards.some((card) => card.id === selected.value))) {
+    form.addEventListener("submit", event => {
+      const selected = form.querySelector<HTMLInputElement>(
+        'input[name="category"]:checked'
+      );
+      if (
+        !selected ||
+        !(data && data.cards.some(card => card.id === selected.value))
+      ) {
         event.preventDefault();
-        status.textContent = dgT("Please choose a valid option before continuing.");
+        status.textContent = dgT(
+          "Please choose a valid option before continuing."
+        );
         return;
       }
       persistCategory(selected.value);
@@ -680,7 +1223,11 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 <style>
   :global(body) {
     background:
-      radial-gradient(circle at 90% 9%, rgba(163, 207, 168, 0.13), transparent 25rem),
+      radial-gradient(
+        circle at 90% 9%,
+        rgba(163, 207, 168, 0.13),
+        transparent 25rem
+      ),
       linear-gradient(180deg, #fffef9 0%, #fbfaf5 100%);
   }
 
@@ -709,11 +1256,11 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   }
 
   .dg-eyebrow {
-    margin: 0 0 .3rem;
+    margin: 0 0 0.3rem;
     color: var(--dg-orange);
-    font-size: .78rem;
+    font-size: 0.78rem;
     font-weight: 900;
-    letter-spacing: .15em;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
   }
 
@@ -722,49 +1269,49 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     color: var(--dg-forest-2);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(2.25rem, 4.4vw, 4.5rem);
-    line-height: .98;
-    letter-spacing: -.035em;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
 
   .dg-subtitle {
     max-width: 950px;
-    margin: .8rem 0 0;
+    margin: 0.8rem 0 0;
     color: #556b79;
-    font-size: clamp(.85rem, 1.15vw, 1.02rem);
+    font-size: clamp(0.85rem, 1.15vw, 1.02rem);
     line-height: 1.58;
   }
 
   .dg-values {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: .55rem .8rem;
+    gap: 0.55rem 0.8rem;
     align-items: center;
     margin-top: 1rem;
-    padding: .55rem 1rem;
+    padding: 0.55rem 1rem;
     border: 1px solid #d5e5d7;
     border-radius: 999px;
     background: #f2f8ef;
     color: #244f47;
-    font-size: .83rem;
+    font-size: 0.83rem;
     font-weight: 700;
   }
 
   .dg-values i {
-    width: .3rem;
-    height: .3rem;
+    width: 0.3rem;
+    height: 0.3rem;
     border-radius: 50%;
     background: #3c7e6d;
   }
 
   .dg-guide {
     display: flex;
-    gap: .75rem;
+    gap: 0.75rem;
     align-items: center;
-    padding: .9rem 1rem;
+    padding: 0.9rem 1rem;
     border: 1px solid #cadccf;
     border-radius: 1.15rem;
     background: linear-gradient(135deg, #f9fcf7, #eef7ef);
-    box-shadow: 0 12px 30px rgba(30, 73, 63, .07);
+    box-shadow: 0 12px 30px rgba(30, 73, 63, 0.07);
   }
 
   .dg-guide-mark {
@@ -774,7 +1321,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-guide p {
     margin: 0;
     color: #274f4a;
-    font-size: .72rem;
+    font-size: 0.72rem;
     line-height: 1.45;
   }
 
@@ -788,12 +1335,12 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-step {
     min-height: 68px;
     display: flex;
-    gap: .7rem;
+    gap: 0.7rem;
     align-items: center;
-    padding: .56rem .68rem;
+    padding: 0.56rem 0.68rem;
     border: 1px solid #e2e7e3;
     border-radius: 1.05rem;
-    background: rgba(255,255,255,.74);
+    background: rgba(255, 255, 255, 0.74);
     color: #8a959c;
   }
 
@@ -828,12 +1375,12 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-step strong {
     font-family: Georgia, serif;
-    font-size: .84rem;
+    font-size: 0.84rem;
   }
 
   .dg-step small {
-    margin-top: .12rem;
-    font-size: .6rem;
+    margin-top: 0.12rem;
+    font-size: 0.6rem;
     line-height: 1.25;
   }
 
@@ -846,8 +1393,8 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     padding: clamp(1rem, 1.5vw, 1.45rem);
     border: 1px solid #e1dfd4;
     border-radius: 1.4rem;
-    background: rgba(255,253,247,.9);
-    box-shadow: 0 16px 38px rgba(45, 73, 65, .06);
+    background: rgba(255, 253, 247, 0.9);
+    box-shadow: 0 16px 38px rgba(45, 73, 65, 0.06);
   }
 
   .dg-form fieldset {
@@ -860,7 +1407,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-card-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: .75rem;
+    gap: 0.75rem;
   }
 
   .dg-card {
@@ -873,31 +1420,50 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     overflow: hidden;
     border: 2px solid transparent;
     border-radius: 1.15rem;
-    background: linear-gradient(180deg, rgba(255,255,255,.96), var(--card-tint));
-    box-shadow: 0 10px 26px rgba(21, 66, 75, .07);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96),
+      var(--card-tint)
+    );
+    box-shadow: 0 10px 26px rgba(21, 66, 75, 0.07);
     cursor: pointer;
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
   }
 
   .dg-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 18px 34px rgba(21, 66, 75, .11);
+    box-shadow: 0 18px 34px rgba(21, 66, 75, 0.11);
   }
 
   .dg-card:focus-within {
-    outline: 3px solid rgba(14, 88, 75, .2);
+    outline: 3px solid rgba(14, 88, 75, 0.2);
     outline-offset: 3px;
   }
 
   .dg-card.is-selected {
     border-color: var(--card-accent);
-    box-shadow: 0 18px 38px rgba(21, 66, 75, .14);
+    box-shadow: 0 18px 38px rgba(21, 66, 75, 0.14);
   }
 
-  .dg-card--green { --card-accent: #159150; --card-tint: #eef8ef; }
-  .dg-card--red { --card-accent: #e93232; --card-tint: #fdf1ef; }
-  .dg-card--gold { --card-accent: #d99a13; --card-tint: #fff8e7; }
-  .dg-card--purple { --card-accent: #6944bd; --card-tint: #f5f0fd; }
+  .dg-card--green {
+    --card-accent: #159150;
+    --card-tint: #eef8ef;
+  }
+  .dg-card--red {
+    --card-accent: #e93232;
+    --card-tint: #fdf1ef;
+  }
+  .dg-card--gold {
+    --card-accent: #d99a13;
+    --card-tint: #fff8e7;
+  }
+  .dg-card--purple {
+    --card-accent: #6944bd;
+    --card-tint: #f5f0fd;
+  }
 
   .dg-card input {
     position: absolute;
@@ -910,8 +1476,8 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-card-radio {
     position: absolute;
     z-index: 4;
-    top: .85rem;
-    right: .85rem;
+    top: 0.85rem;
+    right: 0.85rem;
     width: 1.55rem;
     height: 1.55rem;
     border: 2px solid #8fa7b3;
@@ -931,15 +1497,19 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     height: 112px;
     overflow: hidden;
     background:
-      radial-gradient(circle at 70% 30%, rgba(255,255,255,.8), transparent 38%),
+      radial-gradient(
+        circle at 70% 30%,
+        rgba(255, 255, 255, 0.8),
+        transparent 38%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff);
   }
 
   .dg-icon-badge {
     position: absolute;
     z-index: 3;
-    left: .8rem;
-    bottom: -.02rem;
+    left: 0.8rem;
+    bottom: -0.02rem;
     display: grid;
     width: 3.35rem;
     height: 3.35rem;
@@ -948,7 +1518,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     border-radius: 50%;
     background: var(--card-accent);
     color: #fff;
-    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
   }
 
   .dg-icon-badge svg {
@@ -981,18 +1551,33 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     border: 5px solid #163f53;
     border-radius: 15px;
     background: linear-gradient(145deg, #55bdea, #2d5aaf 45%, #8fcf9e);
-    box-shadow: 0 10px 22px rgba(26, 70, 91, .18);
+    box-shadow: 0 10px 22px rgba(26, 70, 91, 0.18);
   }
 
   .scene-device.phone i,
   .scene-device.phone b {
     position: absolute;
     border-radius: 50%;
-    background: rgba(255,255,255,.9);
+    background: rgba(255, 255, 255, 0.9);
   }
 
-  .scene-device.phone i { width: 14px; height: 14px; left: 12px; top: 26px; box-shadow: 22px 0 0 rgba(255,255,255,.88), 0 24px 0 rgba(255,255,255,.75), 22px 24px 0 rgba(255,255,255,.8); }
-  .scene-device.phone b { width: 18px; height: 4px; left: 20px; top: 7px; border-radius: 999px; }
+  .scene-device.phone i {
+    width: 14px;
+    height: 14px;
+    left: 12px;
+    top: 26px;
+    box-shadow:
+      22px 0 0 rgba(255, 255, 255, 0.88),
+      0 24px 0 rgba(255, 255, 255, 0.75),
+      22px 24px 0 rgba(255, 255, 255, 0.8);
+  }
+  .scene-device.phone b {
+    width: 18px;
+    height: 4px;
+    left: 20px;
+    top: 7px;
+    border-radius: 999px;
+  }
 
   .scene-book {
     position: absolute;
@@ -1003,7 +1588,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     transform: translateX(-50%);
     border-radius: 8px 8px 14px 14px;
     background: #fff;
-    box-shadow: 0 12px 24px rgba(27, 80, 58, .15);
+    box-shadow: 0 12px 24px rgba(27, 80, 58, 0.15);
   }
 
   .scene-book i {
@@ -1015,8 +1600,14 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     background: repeating-linear-gradient(180deg, #fff 0 8px, #d9eedf 8px 10px);
   }
 
-  .scene-book i:first-child { left: 5px; transform: skewY(3deg); }
-  .scene-book i:last-child { right: 5px; transform: skewY(-3deg); }
+  .scene-book i:first-child {
+    left: 5px;
+    transform: skewY(3deg);
+  }
+  .scene-book i:last-child {
+    right: 5px;
+    transform: skewY(-3deg);
+  }
 
   .scene-screen {
     position: absolute;
@@ -1028,7 +1619,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     border: 6px solid #243e55;
     border-radius: 9px;
     background: linear-gradient(145deg, #f35a5a, #d73863 47%, #6e4aba);
-    box-shadow: 0 12px 24px rgba(61, 42, 76, .18);
+    box-shadow: 0 12px 24px rgba(61, 42, 76, 0.18);
   }
 
   .scene-screen i {
@@ -1072,7 +1663,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     transform: rotate(-2deg) skewX(-18deg);
     background: var(--card-accent);
     clip-path: polygon(50% 0, 100% 40%, 50% 80%, 0 40%);
-    box-shadow: 0 12px 24px rgba(121, 85, 16, .15);
+    box-shadow: 0 12px 24px rgba(121, 85, 16, 0.15);
   }
 
   .scene-cap i {
@@ -1125,15 +1716,26 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     background: #ffd4b4;
   }
 
-  .scene-people i:nth-child(1) { left: 4px; transform: scale(.85); opacity: .85; }
-  .scene-people i:nth-child(2) { left: 43px; z-index: 2; }
-  .scene-people i:nth-child(3) { right: 4px; transform: scale(.85); opacity: .85; }
+  .scene-people i:nth-child(1) {
+    left: 4px;
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  .scene-people i:nth-child(2) {
+    left: 43px;
+    z-index: 2;
+  }
+  .scene-people i:nth-child(3) {
+    right: 4px;
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
 
   .dg-card-copy {
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: .82rem .82rem .82rem;
+    padding: 0.82rem 0.82rem 0.82rem;
   }
 
   .dg-card-title {
@@ -1145,27 +1747,27 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   }
 
   .dg-card-tag {
-    margin-top: .12rem;
+    margin-top: 0.12rem;
     color: #2f5060;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: .72rem;
+    font-size: 0.72rem;
     font-weight: 700;
   }
 
   .dg-card-desc {
-    margin-top: .42rem;
+    margin-top: 0.42rem;
     color: #526977;
-    font-size: .72rem;
+    font-size: 0.72rem;
     line-height: 1.48;
   }
 
   .dg-card-points {
     display: grid;
-    gap: .38rem;
+    gap: 0.38rem;
     margin-top: auto;
-    padding-top: .7rem;
+    padding-top: 0.7rem;
     color: #274b56;
-    font-size: .66rem;
+    font-size: 0.66rem;
     font-weight: 700;
   }
 
@@ -1192,9 +1794,9 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-unsure {
     display: flex;
-    gap: .8rem;
+    gap: 0.8rem;
     align-items: center;
-    padding: .85rem 1rem;
+    padding: 0.85rem 1rem;
     border: 1px solid #ead9ba;
     border-radius: 1rem;
     background: #fff9eb;
@@ -1215,13 +1817,13 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-unsure p {
     margin: 0;
     color: #52636a;
-    font-size: .86rem;
+    font-size: 0.86rem;
     line-height: 1.4;
   }
 
   .dg-unsure strong {
     color: #224c45;
-    margin-right: .35rem;
+    margin-right: 0.35rem;
   }
 
   .dg-continue {
@@ -1230,21 +1832,21 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    padding: .9rem 1.35rem;
+    padding: 0.9rem 1.35rem;
     border: 0;
-    border-radius: .95rem;
+    border-radius: 0.95rem;
     background: linear-gradient(135deg, #0c5d4f, #064d43);
     color: #fff;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.15rem;
     font-weight: 800;
-    box-shadow: 0 10px 24px rgba(11, 84, 71, .2);
+    box-shadow: 0 10px 24px rgba(11, 84, 71, 0.2);
     cursor: pointer;
   }
 
   .dg-continue:disabled {
     cursor: not-allowed;
-    opacity: .42;
+    opacity: 0.42;
     box-shadow: none;
   }
 
@@ -1254,9 +1856,9 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-selection-status {
     min-height: 1.2em;
-    margin: .55rem 0 0;
+    margin: 0.55rem 0 0;
     color: #4c6d64;
-    font-size: .78rem;
+    font-size: 0.78rem;
     text-align: right;
   }
 
@@ -1267,7 +1869,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     padding: 0 !important;
     margin: -1px !important;
     overflow: hidden !important;
-    clip: rect(0,0,0,0) !important;
+    clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
   }
@@ -1284,7 +1886,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
     .dg-progress {
       grid-template-columns: repeat(5, 1fr);
-      gap: .55rem;
+      gap: 0.55rem;
     }
 
     .dg-connector {
@@ -1312,13 +1914,13 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     .dg-progress {
       overflow-x: auto;
       grid-template-columns: repeat(5, minmax(190px, 1fr));
-      padding-bottom: .35rem;
+      padding-bottom: 0.35rem;
     }
   }
 
   @media (max-width: 620px) {
     .dg-step-page {
-      padding: .75rem;
+      padding: 0.75rem;
     }
 
     .dg-card-grid {
@@ -1354,7 +1956,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
      =============================================================== */
 
   .dg-step-page {
-    padding-top: .8rem !important;
+    padding-top: 0.8rem !important;
   }
 
   .dg-shell {
@@ -1368,14 +1970,14 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     grid-template-columns: minmax(0, 1fr) 396px !important;
     gap: 1rem !important;
     align-items: start !important;
-    margin-bottom: .42rem !important;
+    margin-bottom: 0.42rem !important;
   }
 
   .dg-eyebrow {
-    margin: 0 0 .24rem !important;
-    font-size: .76rem !important;
+    margin: 0 0 0.24rem !important;
+    font-size: 0.76rem !important;
     font-weight: 900 !important;
-    letter-spacing: .14em !important;
+    letter-spacing: 0.14em !important;
     line-height: 1.1 !important;
     text-transform: uppercase !important;
   }
@@ -1385,17 +1987,17 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     font-family: Georgia, "Times New Roman", serif !important;
     font-size: clamp(2.05rem, 3.8vw, 4rem) !important;
     line-height: 1 !important;
-    letter-spacing: -.03em !important;
+    letter-spacing: -0.03em !important;
   }
 
   .dg-title-number {
-    margin-right: .16em !important;
+    margin-right: 0.16em !important;
   }
 
   .dg-subtitle {
     max-width: 950px !important;
-    margin: .48rem 0 0 !important;
-    font-size: clamp(.82rem, 1.05vw, .96rem) !important;
+    margin: 0.48rem 0 0 !important;
+    font-size: clamp(0.82rem, 1.05vw, 0.96rem) !important;
     line-height: 1.45 !important;
   }
 
@@ -1405,16 +2007,16 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     width: 396px !important;
     min-height: 78px !important;
     max-height: 78px !important;
-    gap: .7rem !important;
+    gap: 0.7rem !important;
     align-items: center !important;
     align-self: start !important;
     margin: 0 !important;
-    padding: .46rem .88rem !important;
+    padding: 0.46rem 0.88rem !important;
     border: 1px solid #cadece !important;
     border-radius: 1.08rem !important;
     background: linear-gradient(135deg, #f8fcf6, #eef7ef) !important;
     color: #294f49 !important;
-    box-shadow: 0 8px 22px rgba(30, 73, 63, .055) !important;
+    box-shadow: 0 8px 22px rgba(30, 73, 63, 0.055) !important;
     overflow: hidden !important;
   }
 
@@ -1434,7 +2036,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-guide-copy {
     display: grid !important;
-    gap: .12rem !important;
+    gap: 0.12rem !important;
     align-content: center !important;
     min-width: 0 !important;
   }
@@ -1443,7 +2045,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-guide-title {
     color: #214f47 !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .94rem !important;
+    font-size: 0.94rem !important;
     font-weight: 800 !important;
     line-height: 1.05 !important;
   }
@@ -1451,7 +2053,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-guide p {
     margin: 0 !important;
     color: #294f49 !important;
-    font-size: .72rem !important;
+    font-size: 0.72rem !important;
     line-height: 1.3 !important;
   }
 
@@ -1460,17 +2062,17 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     display: grid !important;
     grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr !important;
     align-items: center !important;
-    margin: .32rem 0 .64rem !important;
+    margin: 0.32rem 0 0.64rem !important;
   }
 
   .dg-step {
     box-sizing: border-box !important;
     min-height: 66px !important;
     display: flex !important;
-    gap: .5rem !important;
+    gap: 0.5rem !important;
     align-items: center !important;
-    padding: .48rem .58rem !important;
-    border-radius: .96rem !important;
+    padding: 0.48rem 0.58rem !important;
+    border-radius: 0.96rem !important;
   }
 
   .dg-step-number {
@@ -1492,26 +2094,26 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-step strong {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .78rem !important;
+    font-size: 0.78rem !important;
     line-height: 1.05 !important;
   }
 
   .dg-step small {
-    margin-top: .12rem !important;
-    font-size: .6rem !important;
+    margin-top: 0.12rem !important;
+    font-size: 0.6rem !important;
     line-height: 1.15 !important;
   }
 
   /* ---------- Lower content panel ---------- */
   .dg-form {
     box-sizing: border-box !important;
-    padding: .86rem !important;
+    padding: 0.86rem !important;
     border-radius: 1.18rem !important;
   }
 
   .dg-section-heading {
     display: block !important;
-    margin-bottom: .42rem !important;
+    margin-bottom: 0.42rem !important;
     text-align: center !important;
   }
 
@@ -1525,8 +2127,8 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-section-heading p:not(.dg-section-kicker) {
     max-width: 900px !important;
-    margin: .22rem auto 0 !important;
-    font-size: .75rem !important;
+    margin: 0.22rem auto 0 !important;
+    font-size: 0.75rem !important;
     line-height: 1.32 !important;
     text-align: center !important;
   }
@@ -1541,8 +2143,8 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     box-sizing: border-box !important;
     position: absolute !important;
     z-index: 5 !important;
-    top: .62rem !important;
-    right: .62rem !important;
+    top: 0.62rem !important;
+    right: 0.62rem !important;
     width: 1.55rem !important;
     height: 1.55rem !important;
     border: 2px solid #97aab2 !important;
@@ -1563,9 +2165,9 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     min-height: 104px !important;
     display: grid !important;
     grid-template-columns: 40px minmax(0, 1fr) 40px !important;
-    gap: .45rem !important;
+    gap: 0.45rem !important;
     align-items: center !important;
-    padding: .66rem !important;
+    padding: 0.66rem !important;
     border-radius: 1rem !important;
   }
 
@@ -1611,7 +2213,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     padding: 0 !important;
     color: #183f4b !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .96rem !important;
+    font-size: 0.96rem !important;
     font-weight: 800 !important;
     line-height: 1.12 !important;
     text-align: center !important;
@@ -1639,40 +2241,40 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   #dg-step-one-form .dg-card-copy {
     align-items: center !important;
-    padding: .62rem .68rem .7rem !important;
+    padding: 0.62rem 0.68rem 0.7rem !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-title {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .96rem !important;
+    font-size: 0.96rem !important;
     line-height: 1.08 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-tag {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .68rem !important;
+    font-size: 0.68rem !important;
     line-height: 1.12 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-desc {
-    font-size: .68rem !important;
+    font-size: 0.68rem !important;
     line-height: 1.34 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-points {
     width: 100% !important;
-    font-size: .62rem !important;
+    font-size: 0.62rem !important;
     line-height: 1.22 !important;
   }
 
   /* ---------- Footer controls ---------- */
   .dg-footer-row {
     align-items: center !important;
-    gap: .7rem !important;
+    gap: 0.7rem !important;
   }
 
   .dg-back,
@@ -1680,9 +2282,9 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     box-sizing: border-box !important;
     width: auto !important;
     min-height: 48px !important;
-    border-radius: .88rem !important;
+    border-radius: 0.88rem !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .85rem !important;
+    font-size: 0.85rem !important;
     font-weight: 800 !important;
   }
 
@@ -1697,7 +2299,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-status,
   .dg-selection-status {
-    font-size: .7rem !important;
+    font-size: 0.7rem !important;
   }
 
   /* ---------- Responsive consistency ---------- */
@@ -1729,7 +2331,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
         minmax(170px, 1fr) 20px
         minmax(170px, 1fr) 20px
         minmax(170px, 1fr) !important;
-      padding-bottom: .18rem !important;
+      padding-bottom: 0.18rem !important;
     }
   }
 
@@ -1768,7 +2370,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-title-number {
     color: var(--dg-orange);
-    margin-right: .16em;
+    margin-right: 0.16em;
   }
 
   .dg-step.is-complete {
@@ -1783,12 +2385,12 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   /* Separate heading box */
   .dg-question-box {
-    margin-bottom: .8rem;
-    padding: .85rem 1rem;
+    margin-bottom: 0.8rem;
+    padding: 0.85rem 1rem;
     border: 1px solid #d8e2da;
     border-radius: 1.05rem;
     background: linear-gradient(135deg, #fffef9, #f5faf4);
-    box-shadow: 0 8px 20px rgba(45,73,65,.05);
+    box-shadow: 0 8px 20px rgba(45, 73, 65, 0.05);
     text-align: center;
   }
 
@@ -1801,9 +2403,9 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   }
 
   .dg-question-box p {
-    margin: .3rem 0 0;
+    margin: 0.3rem 0 0;
     color: #60737f;
-    font-size: .8rem;
+    font-size: 0.8rem;
     line-height: 1.4;
   }
 
@@ -1811,7 +2413,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-area-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .78rem;
+    gap: 0.78rem;
   }
 
   .dg-area-card {
@@ -1822,25 +2424,47 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     overflow: hidden;
     border: 2px solid transparent;
     border-radius: 1.15rem;
-    background: linear-gradient(180deg, rgba(255,255,255,.98), var(--card-tint));
-    box-shadow: 0 10px 26px rgba(21,66,75,.07);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.98),
+      var(--card-tint)
+    );
+    box-shadow: 0 10px 26px rgba(21, 66, 75, 0.07);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
   }
 
   .dg-area-card.is-selected {
     border-color: var(--card-accent);
-    box-shadow: 0 16px 34px rgba(21,66,75,.13);
+    box-shadow: 0 16px 34px rgba(21, 66, 75, 0.13);
   }
 
   .dg-area-card:hover {
     transform: translateY(-2px);
   }
 
-  .dg-card--blue   { --card-accent: #168de2; --card-tint: #eef7fd; }
-  .dg-card--green  { --card-accent: #159150; --card-tint: #eef8ef; }
-  .dg-card--red    { --card-accent: #e93232; --card-tint: #fdf1ef; }
-  .dg-card--gold   { --card-accent: #d99a13; --card-tint: #fff8e7; }
-  .dg-card--purple { --card-accent: #6944bd; --card-tint: #f5f0fd; }
+  .dg-card--blue {
+    --card-accent: #168de2;
+    --card-tint: #eef7fd;
+  }
+  .dg-card--green {
+    --card-accent: #159150;
+    --card-tint: #eef8ef;
+  }
+  .dg-card--red {
+    --card-accent: #e93232;
+    --card-tint: #fdf1ef;
+  }
+  .dg-card--gold {
+    --card-accent: #d99a13;
+    --card-tint: #fff8e7;
+  }
+  .dg-card--purple {
+    --card-accent: #6944bd;
+    --card-tint: #f5f0fd;
+  }
 
   /* Upper 60% — image, intentionally NOT clickable */
   .dg-area-image {
@@ -1850,7 +2474,11 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     pointer-events: none;
     overflow: hidden;
     background:
-      radial-gradient(circle at 76% 24%, rgba(255,255,255,.86), transparent 34%),
+      radial-gradient(
+        circle at 76% 24%,
+        rgba(255, 255, 255, 0.86),
+        transparent 34%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff);
   }
 
@@ -1879,9 +2507,9 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     min-height: 88px;
     align-items: center;
     justify-content: center;
-    padding: .75rem 3.2rem .75rem .75rem;
+    padding: 0.75rem 3.2rem 0.75rem 0.75rem;
     border-top: 1px solid color-mix(in srgb, var(--card-accent) 20%, #dce5df);
-    background: rgba(255,255,255,.9);
+    background: rgba(255, 255, 255, 0.9);
     cursor: pointer;
     text-align: center;
   }
@@ -1900,7 +2528,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-area-title .dg-card-radio {
     top: 50% !important;
-    right: .8rem !important;
+    right: 0.8rem !important;
     width: 1.55rem !important;
     height: 1.55rem !important;
     transform: translateY(-50%);
@@ -1989,11 +2617,15 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     position: absolute;
     border: 2px solid currentColor;
     border-radius: 50%;
-    opacity: .7;
+    opacity: 0.7;
   }
 
-  .art-globe::before { inset: 7px 28px; }
-  .art-globe::after { inset: 30px 5px; }
+  .art-globe::before {
+    inset: 7px 28px;
+  }
+  .art-globe::after {
+    inset: 30px 5px;
+  }
 
   .art-wifi {
     width: 96px;
@@ -2014,9 +2646,21 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     border-radius: 90px 90px 0 0;
   }
 
-  .art-wifi::before { top: 0; width: 92px; height: 35px; }
-  .art-wifi::after { top: 23px; width: 62px; height: 26px; }
-  .art-wifi i { top: 47px; width: 31px; height: 15px; }
+  .art-wifi::before {
+    top: 0;
+    width: 92px;
+    height: 35px;
+  }
+  .art-wifi::after {
+    top: 23px;
+    width: 62px;
+    height: 26px;
+  }
+  .art-wifi i {
+    top: 47px;
+    width: 31px;
+    height: 15px;
+  }
   .art-wifi strong {
     position: absolute;
     left: 50%;
@@ -2071,14 +2715,18 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     width: 78px;
     height: 90px;
     clip-path: polygon(50% 0, 91% 15%, 85% 66%, 50% 100%, 15% 66%, 9% 15%);
-    background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 68%, white), var(--card-accent));
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--card-accent) 68%, white),
+      var(--card-accent)
+    );
   }
 
   .art-shield i {
     position: absolute;
     left: 50%;
     top: 48%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
     color: #fff;
     font-family: Georgia, serif;
     font-size: 2rem;
@@ -2112,9 +2760,20 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     background: color-mix(in srgb, var(--card-accent) 46%, white);
   }
 
-  .art-family i:nth-child(1) { left: 3px; transform: scale(.85); opacity: .9; }
-  .art-family i:nth-child(2) { left: 39px; z-index: 2; }
-  .art-family i:nth-child(3) { right: 3px; transform: scale(.85); opacity: .9; }
+  .art-family i:nth-child(1) {
+    left: 3px;
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  .art-family i:nth-child(2) {
+    left: 39px;
+    z-index: 2;
+  }
+  .art-family i:nth-child(3) {
+    right: 3px;
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
 
   .dg-step2-footer {
     grid-template-columns: auto 1fr auto;
@@ -2125,17 +2784,17 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     min-width: 170px;
     align-items: center;
     justify-content: center;
-    gap: .8rem;
-    padding: .9rem 1.15rem;
+    gap: 0.8rem;
+    padding: 0.9rem 1.15rem;
     border: 1px solid #cad9d0;
-    border-radius: .95rem;
+    border-radius: 0.95rem;
     background: #fff;
     color: #28534a;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1rem;
     font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 8px 20px rgba(45,73,65,.06);
+    box-shadow: 0 8px 20px rgba(45, 73, 65, 0.06);
   }
 
   @media (max-width: 1100px) {
@@ -2186,7 +2845,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     border-radius: 24px;
     background: color-mix(in srgb, var(--card-accent) 12%, white);
     color: var(--card-accent);
-    box-shadow: 0 8px 20px rgba(21,66,75,.08);
+    box-shadow: 0 8px 20px rgba(21, 66, 75, 0.08);
   }
 
   .dg-area-large-symbol svg {
@@ -2211,7 +2870,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   .dg-area-empty strong {
     display: block;
-    margin-bottom: .25rem;
+    margin-bottom: 0.25rem;
     color: #214f47;
     font-family: Georgia, "Times New Roman", serif;
   }
@@ -2243,14 +2902,14 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-guide-copy p,
   #dg-guide-copy {
     margin: 0 !important;
-    font-size: .62rem !important;
+    font-size: 0.62rem !important;
     line-height: 1.18 !important;
     overflow-wrap: anywhere !important;
   }
 
   /* Same 40% reduction used on Step 2 artwork. */
   .dg-area-large-symbol {
-    transform: translate(-50%, -50%) scale(.60) !important;
+    transform: translate(-50%, -50%) scale(0.6) !important;
     transform-origin: center center !important;
   }
 
@@ -2272,7 +2931,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   /* Selection circle = 300% of original 1.55rem size. */
   .dg-area-title .dg-card-radio {
     top: 50% !important;
-    right: .55rem !important;
+    right: 0.55rem !important;
     width: 4.65rem !important;
     height: 4.65rem !important;
     transform: translateY(-50%) !important;
@@ -2297,7 +2956,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
     .dg-guide-copy p,
     #dg-guide-copy {
-      font-size: .60rem !important;
+      font-size: 0.6rem !important;
       line-height: 1.16 !important;
     }
 
@@ -2331,13 +2990,17 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
     color: #fff !important;
     background:
-      radial-gradient(circle at 28% 22%, rgba(255,255,255,.42), transparent 30%),
+      radial-gradient(
+        circle at 28% 22%,
+        rgba(255, 255, 255, 0.42),
+        transparent 30%
+      ),
       linear-gradient(145deg, var(--icon-a), var(--icon-b)) !important;
-    border: 2px solid rgba(255,255,255,.85) !important;
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
     border-radius: 24px !important;
     box-shadow:
       0 10px 22px color-mix(in srgb, var(--icon-a) 25%, transparent),
-      inset 0 1px 0 rgba(255,255,255,.45) !important;
+      inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
   }
 
   .dg-area-large-symbol svg {
@@ -2345,7 +3008,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     fill: none !important;
     stroke: #fff !important;
     stroke-width: 1.65 !important;
-    filter: drop-shadow(0 1px 1px rgba(0,0,0,.10));
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
   }
 
   .dg-area-large-symbol svg path,
@@ -2469,14 +3132,22 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   /* Make the upper panel itself softer and more visual */
   .dg-area-image {
     background:
-      radial-gradient(circle at 72% 22%, rgba(255,255,255,.92), transparent 34%),
-      radial-gradient(circle at 25% 78%, color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 35%),
+      radial-gradient(
+        circle at 72% 22%,
+        rgba(255, 255, 255, 0.92),
+        transparent 34%
+      ),
+      radial-gradient(
+        circle at 25% 78%,
+        color-mix(in srgb, var(--card-accent) 14%, transparent),
+        transparent 35%
+      ),
       linear-gradient(135deg, var(--card-tint), #ffffff) !important;
   }
 
   /* Maintain the 40% reduction requested earlier */
   .dg-area-large-symbol {
-    transform: translate(-50%, -50%) scale(.60) !important;
+    transform: translate(-50%, -50%) scale(0.6) !important;
   }
 </style>
 
@@ -2494,16 +3165,20 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     place-items: center !important;
     width: 82px !important;
     height: 82px !important;
-    border: 2px solid rgba(255,255,255,.92) !important;
+    border: 2px solid rgba(255, 255, 255, 0.92) !important;
     border-radius: 24px !important;
     background:
-      radial-gradient(circle at 28% 20%, rgba(255,255,255,.42), transparent 30%),
+      radial-gradient(
+        circle at 28% 20%,
+        rgba(255, 255, 255, 0.42),
+        transparent 30%
+      ),
       linear-gradient(145deg, var(--icon-a), var(--icon-b)) !important;
     color: #fff !important;
     box-shadow:
       0 10px 24px color-mix(in srgb, var(--icon-a) 24%, transparent),
-      inset 0 1px 0 rgba(255,255,255,.5) !important;
-    transform: translate(-50%, -50%) scale(.60) !important;
+      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    transform: translate(-50%, -50%) scale(0.6) !important;
   }
 
   .dg-area-large-symbol svg {
@@ -2634,8 +3309,16 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   /* Ensure the image panel stays light, not black. */
   .dg-area-image {
     background:
-      radial-gradient(circle at 72% 22%, rgba(255,255,255,.94), transparent 34%),
-      radial-gradient(circle at 22% 82%, color-mix(in srgb, var(--card-accent) 12%, transparent), transparent 38%),
+      radial-gradient(
+        circle at 72% 22%,
+        rgba(255, 255, 255, 0.94),
+        transparent 34%
+      ),
+      radial-gradient(
+        circle at 22% 82%,
+        color-mix(in srgb, var(--card-accent) 12%, transparent),
+        transparent 38%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff) !important;
   }
 </style>
@@ -2678,7 +3361,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     top: 50% !important;
     width: 96px !important;
     height: 96px !important;
-    transform: translate(-50%, -50%) scale(.82) !important;
+    transform: translate(-50%, -50%) scale(0.82) !important;
     transform-origin: center center !important;
     border-radius: 25px !important;
   }
@@ -2695,7 +3378,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     min-height: 76px !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: .55rem 3.8rem !important;
+    padding: 0.55rem 3.8rem !important;
     text-align: center !important;
   }
 
@@ -2705,7 +3388,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     margin: 0 auto !important;
     color: #173e4c !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .98rem !important;
+    font-size: 0.98rem !important;
     font-weight: 800 !important;
     line-height: 1.14 !important;
     text-align: center !important;
@@ -2714,7 +3397,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-area-title .dg-card-radio {
     position: absolute !important;
     top: 50% !important;
-    right: .8rem !important;
+    right: 0.8rem !important;
     width: 2.35rem !important;
     height: 2.35rem !important;
     transform: translateY(-50%) !important;
@@ -2742,7 +3425,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   @media (max-width: 620px) {
     .dg-area-grid {
       grid-template-columns: 1fr !important;
-      gap: .8rem !important;
+      gap: 0.8rem !important;
     }
 
     .dg-area-card {
@@ -2758,7 +3441,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     .dg-area-large-symbol {
       width: 86px !important;
       height: 86px !important;
-      transform: translate(-50%, -50%) scale(.82) !important;
+      transform: translate(-50%, -50%) scale(0.82) !important;
     }
 
     .dg-area-large-symbol svg {
@@ -2772,11 +3455,11 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     }
 
     .dg-area-title-text {
-      font-size: .94rem !important;
+      font-size: 0.94rem !important;
     }
 
     .dg-area-title .dg-card-radio {
-      right: .65rem !important;
+      right: 0.65rem !important;
       width: 2.1rem !important;
       height: 2.1rem !important;
     }
@@ -2812,7 +3495,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-area-title .dg-card-radio {
     position: absolute !important;
     top: 50% !important;
-    right: .75rem !important;
+    right: 0.75rem !important;
     width: 3rem !important;
     height: 3rem !important;
     box-sizing: border-box !important;
@@ -2837,7 +3520,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
   @media (max-width: 620px) {
     .dg-area-title .dg-card-radio {
-      right: .6rem !important;
+      right: 0.6rem !important;
       width: 2.65rem !important;
       height: 2.65rem !important;
     }
@@ -2877,7 +3560,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   .dg-area-title .dg-card-radio {
     width: 1.8rem !important;
     height: 1.8rem !important;
-    right: .72rem !important;
+    right: 0.72rem !important;
     border-width: 2px !important;
   }
 
@@ -2896,7 +3579,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     .dg-area-title .dg-card-radio {
       width: 1.7rem !important;
       height: 1.7rem !important;
-      right: .62rem !important;
+      right: 0.62rem !important;
     }
 
     .dg-area-card.is-selected .dg-card-radio {
@@ -2941,374 +3624,998 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
 
 <style is:global>
   /* STEP 3 — visible selection state, driven by the native checked radio. */
-  #dg-category-grid .dg-area-card .dg-area-title input[type="radio"]:checked + .dg-card-radio {
+  #dg-category-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:checked
+    + .dg-card-radio {
     background: #0d584b !important;
     border-color: #0d584b !important;
     box-shadow: none !important;
     display: grid !important;
     place-items: center !important;
   }
-  #dg-category-grid .dg-area-card .dg-area-title input[type="radio"]:checked + .dg-card-radio::after {
+  #dg-category-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:checked
+    + .dg-card-radio::after {
     content: "✓";
     color: #fff !important;
     font-size: 1rem !important;
     font-weight: 900 !important;
     line-height: 1 !important;
   }
-  #dg-category-grid .dg-area-card .dg-area-title input[type="radio"]:not(:checked) + .dg-card-radio {
+  #dg-category-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:not(:checked)
+    + .dg-card-radio {
     background: #fff !important;
     border-color: #97aab2 !important;
     box-shadow: none !important;
   }
-  #dg-category-grid .dg-area-card .dg-area-title input[type="radio"]:focus-visible + .dg-card-radio {
+  #dg-category-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:focus-visible
+    + .dg-card-radio {
     outline: 2px solid #0d584b !important;
     outline-offset: 3px !important;
   }
 </style>
 
 <style is:global>
-/* ONOCRA D&G V1 — Wi-Fi / Homepage benchmark, scoped to D&G only.
+  /* ONOCRA D&G V1 — Wi-Fi / Homepage benchmark, scoped to D&G only.
    Preserve all original controls, identifiers, link targets and scripts. */
-#main-content.dg-step-page {
-  --dg-canvas:#fffdf7; --dg-panel:#fffdf7; --dg-surface:#f8faf4; --dg-raised:#cee9de;
-  --dg-heading:#414443; --dg-ink:#263b35; --dg-muted:#4b6059; --dg-line:#c7d0cc;
-  --dg-gold:#825819; --dg-action:#0d584b; --dg-action-ink:#fffdf7;
-  --dg-shadow:rgba(32,57,48,.15); --dg-glint:rgba(255,255,255,.8);
-  --dg-gap:8px; --dg-pad:clamp(12px,1.45vw,21px); --dg-radius:16px;
-  box-sizing:border-box!important; width:100%!important; max-width:1540px!important; min-width:0!important;
-  margin:0 auto!important; padding:8px 10px 12px!important;
-  color:var(--dg-ink)!important; background:transparent!important;
-  font-size:14px!important; line-height:1.55!important;
-  container-type:inline-size;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page {
-  --dg-canvas:#192f29; --dg-panel:#192f29; --dg-surface:#243b33; --dg-raised:#2c473c;
-  --dg-heading:#ffda80; --dg-ink:#fffdf5; --dg-muted:#e5ede8; --dg-line:#6c8372;
-  --dg-gold:#ffda80; --dg-action:#ffda80; --dg-action-ink:#192f29;
-  --dg-shadow:rgba(3,15,12,.48); --dg-glint:rgba(255,255,255,.14);
-  color-scheme:dark;
-}
-#main-content.dg-step-page *,#main-content.dg-step-page *::before,#main-content.dg-step-page *::after {box-sizing:border-box;}
-#main-content.dg-step-page [hidden] {display:none!important;}
-#main-content.dg-step-page .dg-shell {
-  width:100%!important; max-width:none!important; min-width:0!important;
-  margin:0!important; display:grid!important; gap:var(--dg-gap)!important;
-}
-#main-content.dg-step-page .dg-hero {
-  min-width:0!important; display:grid!important; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;
-  gap:var(--dg-gap)!important; align-items:stretch!important; margin:0!important; padding:var(--dg-pad)!important;
-  background:var(--dg-panel)!important; border:1px solid var(--dg-line)!important; border-radius:var(--dg-radius)!important;
-}
-#main-content.dg-step-page .dg-hero > div {min-width:0!important; align-self:center;}
-#main-content.dg-step-page .dg-eyebrow {
-  margin:0 0 6px!important; color:var(--dg-gold)!important; font-size:12px!important; font-weight:800!important;
-  letter-spacing:.09em!important; line-height:1.4!important;
-}
-#main-content.dg-step-page .dg-hero h1 {
-  margin:0!important; color:var(--dg-heading)!important;
-  font-family:Georgia,"Times New Roman",serif!important; font-size:clamp(29px,3.1vw,47px)!important;
-  line-height:1.12!important; letter-spacing:-.025em!important; overflow-wrap:anywhere!important;
-}
-#main-content.dg-step-page .dg-title-number {color:var(--dg-gold)!important;}
-#main-content.dg-step-page .dg-subtitle {font-size:14px!important; line-height:1.55!important; color:var(--dg-ink)!important; margin:8px 0 0!important;}
-#main-content.dg-step-page .dg-values {gap:6px 9px!important; padding:6px 10px!important; margin:10px 0 0!important; color:var(--dg-ink)!important; background:var(--dg-surface)!important; border:1px solid var(--dg-line)!important; border-radius:10px!important; font-size:12px!important;}
-#main-content.dg-step-page .dg-guide {
-  display:flex!important; align-items:center!important; align-self:stretch!important; width:100%!important; max-width:none!important;
-  height:auto!important; min-height:100px!important; max-height:none!important; margin:0!important; padding:10px!important; gap:10px!important;
-  border:1px solid var(--dg-line)!important; border-radius:12px!important; background:var(--dg-surface)!important;
-  box-shadow:none!important; overflow:visible!important; color:var(--dg-ink)!important;
-}
-#main-content.dg-step-page .dg-guide-mark {display:grid!important; place-items:center!important; flex:0 0 94px!important; width:94px!important; height:84px!important; overflow:visible!important;}
-#main-content.dg-step-page .dg-guide-pelican {display:block!important; width:100%!important; height:100%!important; max-width:100%!important; object-fit:contain!important; object-position:center!important; filter:none!important;}
-#main-content.dg-step-page .dg-guide-copy {min-width:0!important;}
-#main-content.dg-step-page .dg-guide p {color:var(--dg-ink)!important; font-size:13px!important; line-height:1.45!important; margin:0!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-progress {
-  display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important; gap:var(--dg-gap)!important;
-  align-items:stretch!important; margin:0!important; padding:0!important; min-width:0!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-connector {display:none!important;}
-#main-content.dg-step-page .dg-step {
-  display:flex!important; min-width:0!important; min-height:74px!important; height:auto!important; align-items:center!important;
-  gap:8px!important; padding:10px 9px!important; border:1px solid var(--dg-line)!important; border-radius:10px!important;
-  background:var(--dg-surface)!important; color:var(--dg-ink)!important; box-shadow:none!important;
-}
-#main-content.dg-step-page .dg-step > span:last-child {min-width:0!important; flex:1!important;}
-#main-content.dg-step-page .dg-step strong {display:block!important; color:var(--dg-heading)!important; font-family:Georgia,"Times New Roman",serif!important; font-size:13px!important; line-height:1.25!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-step small {display:block!important; color:var(--dg-muted)!important; font-size:11px!important; line-height:1.35!important; margin:3px 0 0!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-step-number {display:grid!important; place-items:center!important; flex:0 0 30px!important; width:30px!important; height:30px!important; border-radius:50%!important; font:700 15px Georgia,serif!important; background:var(--dg-raised)!important; color:var(--dg-ink)!important;}
-#main-content.dg-step-page .dg-step.is-active {border-color:var(--dg-action)!important; background:var(--dg-raised)!important; box-shadow:inset 0 -3px 0 var(--dg-action)!important;}
-#main-content.dg-step-page .dg-step.is-active .dg-step-number,#main-content.dg-step-page .dg-step.is-complete .dg-step-number {background:var(--dg-action)!important; color:var(--dg-action-ink)!important;}
-#main-content.dg-step-page .dg-step.is-complete {border-color:var(--dg-line)!important;}
-#main-content.dg-step-page .dg-form,#main-content.dg-step-page .qh-platform {
-  box-sizing:border-box!important; min-width:0!important; margin:0!important; padding:var(--dg-pad)!important; background:var(--dg-panel)!important;
-  color:var(--dg-ink)!important; border:1px solid var(--dg-line)!important; border-radius:var(--dg-radius)!important; box-shadow:none!important;
-}
-#main-content.dg-step-page .dg-form fieldset {border:0!important; padding:0!important; margin:0!important; min-width:0!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) {margin:0 0 14px!important; padding:0!important; text-align:left!important; background:none!important; border:0!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) h2 {font:700 clamp(22px,2.3vw,30px)/1.16 Georgia,serif!important; color:var(--dg-heading)!important; margin:0 0 5px!important; text-align:left!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) p {font-size:14px!important; color:var(--dg-ink)!important; line-height:1.5!important; text-align:left!important; margin:0!important;}
-#main-content.dg-step-page .dg-footer-row,#main-content.dg-step-page .qh-footer {display:flex!important; flex-wrap:wrap!important; justify-content:space-between!important; align-items:center!important; gap:10px!important; margin:14px 0 0!important; padding:0!important;}
-#main-content.dg-step-page :is(.dg-back,.dg-continue,.qh-back,.qh-restart) {
-  display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:10px!important;
-  min-width:0!important; min-height:46px!important; height:auto!important; width:auto!important; max-width:100%!important;
-  border:1px solid var(--dg-line)!important; border-bottom-width:3px!important; border-radius:10px!important; padding:10px 16px!important;
-  font-size:14px!important; font-weight:750!important; font-family:inherit!important;
-  background:var(--dg-surface)!important; color:var(--dg-ink)!important; text-decoration:none!important; box-shadow:0 3px 6px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page :is(.dg-continue,.qh-restart) {background:var(--dg-action)!important;color:var(--dg-action-ink)!important; border-color:var(--dg-action)!important; margin-left:auto!important;}
-#main-content.dg-step-page :is(.dg-continue:disabled,.dg-continue[aria-disabled="true"],.dg-continue.is-disabled) {background:var(--dg-surface)!important; color:var(--dg-muted)!important; opacity:.8!important; box-shadow:none!important; cursor:not-allowed!important; border-color:var(--dg-line)!important;}
-#main-content.dg-step-page :is(.dg-selection-status,.dg-status) {font-size:13px!important; color:var(--dg-ink)!important; line-height:1.45!important; margin:8px 0 0!important;}
-#main-content.dg-step-page :is(.dg-unsure,.dg-area-empty) {background:var(--dg-surface)!important; color:var(--dg-ink)!important; border:1px solid var(--dg-line)!important; border-radius:10px!important; padding:10px!important; min-width:0!important;}
-#main-content.dg-step-page .dg-unsure {flex:1 1 340px!important;}
-#main-content.dg-step-page :is(.dg-unsure p,.dg-unsure strong,.dg-area-empty strong,.dg-area-empty span) {font-size:13px!important; color:var(--dg-ink)!important; line-height:1.45!important;}
-#main-content.dg-step-page :is(.dg-back,.dg-continue,.qh-back,.qh-restart):focus-visible {outline:2px solid var(--dg-action)!important; outline-offset:3px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-inner {padding:8px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-nav {gap:3px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-nav a {font-size:12px!important; line-height:1.25!important;}
-@container (max-width:860px) {
- #main-content.dg-step-page .dg-hero {grid-template-columns:1fr!important;}
- #main-content.dg-step-page .dg-progress {grid-template-columns:repeat(5,minmax(145px,1fr))!important; overflow-x:auto!important; padding-bottom:4px!important;}
-}
-@media (max-width:620px) {
- #main-content.dg-step-page {padding:8px!important;}
- #main-content.dg-step-page .dg-guide-mark {flex-basis:76px!important; width:76px!important; height:68px!important;}
- #main-content.dg-step-page .dg-footer-row > :is(.dg-back,.dg-continue) {flex:1 1 100%!important;}
-}
-/* Same raised material and semantic colours on all selection cards. */
-#main-content.dg-step-page :is(.dg-card,.dg-area-card) {
- --dg-card-top:#f2f8fd; --dg-card-bottom:#e3edf5; --dg-card-edge:#91adbf; --dg-card-accent:#215777;
- --dg-card-ink:#263b35; --dg-card-text:#384e47;
- min-width:0!important; border:1px solid var(--dg-card-edge)!important; border-bottom-width:3px!important;
- border-radius:12px!important; color:var(--dg-card-ink)!important;
- background:linear-gradient(160deg,var(--dg-card-top),var(--dg-card-bottom))!important;
- box-shadow:0 4px 7px -2px var(--dg-shadow),inset 0 1px 0 var(--dg-glint)!important;
- cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-}
-#main-content.dg-step-page .dg-card--green {--dg-card-top:#f4faf3;--dg-card-bottom:#dcebdd;--dg-card-edge:#98b49a;--dg-card-accent:#286544;}
-#main-content.dg-step-page .dg-card--red {--dg-card-top:#fff5f1;--dg-card-bottom:#f2e1dc;--dg-card-edge:#c5a39a;--dg-card-accent:#933f37;}
-#main-content.dg-step-page .dg-card--purple {--dg-card-top:#faf6ff;--dg-card-bottom:#e7dff2;--dg-card-edge:#a99abe;--dg-card-accent:#634784;}
-#main-content.dg-step-page .dg-card--gold {--dg-card-top:#fffaf0;--dg-card-bottom:#f0e3c5;--dg-card-edge:#c5aa73;--dg-card-accent:#78501d;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page :is(.dg-card,.dg-area-card) {
- --dg-card-top:#31505d;--dg-card-bottom:#203640;--dg-card-edge:#7796a6;--dg-card-accent:#bde6ff;
- --dg-card-ink:#fffdf5;--dg-card-text:#f2f5f0;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--green {--dg-card-top:#3b554b;--dg-card-bottom:#253c33;--dg-card-edge:#789182;--dg-card-accent:#c2f0bf;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--red {--dg-card-top:#59403e;--dg-card-bottom:#372d30;--dg-card-edge:#ac837c;--dg-card-accent:#ffcec4;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--purple {--dg-card-top:#4a405b;--dg-card-bottom:#332d40;--dg-card-edge:#9e91b4;--dg-card-accent:#e4ccff;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--gold {--dg-card-top:#534a36;--dg-card-bottom:#36382c;--dg-card-edge:#b59e65;--dg-card-accent:#ffe1a0;}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card).is-selected {
- border-color:var(--dg-action)!important; box-shadow:0 0 0 2px var(--dg-action),0 5px 10px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card):focus-within {outline:2px solid var(--dg-action)!important;outline-offset:3px!important;}
-@media (hover:hover) and (pointer:fine) {
- #main-content.dg-step-page :is(.dg-card,.dg-area-card):hover {transform:translateY(-2px)!important;box-shadow:0 8px 12px -3px var(--dg-shadow)!important;}
-}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card):active {transform:translateY(1px)!important;}
-#main-content.dg-step-page .dg-card-radio {width:25px!important; height:25px!important; border:2px solid #839e97!important; background:#fff!important; border-radius:50%!important; box-shadow:none!important;}
-#main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio {display:grid!important;place-items:center!important;background:#0d584b!important;border-color:#0d584b!important;box-shadow:none!important;}
-#main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio::after {content:"✓"!important;color:#fff!important;font-size:15px!important;font-weight:900!important;line-height:1!important;}
-#main-content.dg-step-page input[type="radio"]:focus-visible + .dg-card-radio {outline:2px solid var(--dg-action)!important;outline-offset:3px!important;}
-@media (prefers-reduced-motion:reduce) {
- #main-content.dg-step-page :is(.dg-card,.dg-area-card,.dg-continue) {transition:none!important;transform:none!important;}
-}
+  #main-content.dg-step-page {
+    --dg-canvas: #fffdf7;
+    --dg-panel: #fffdf7;
+    --dg-surface: #f8faf4;
+    --dg-raised: #cee9de;
+    --dg-heading: #414443;
+    --dg-ink: #263b35;
+    --dg-muted: #4b6059;
+    --dg-line: #c7d0cc;
+    --dg-gold: #825819;
+    --dg-action: #0d584b;
+    --dg-action-ink: #fffdf7;
+    --dg-shadow: rgba(32, 57, 48, 0.15);
+    --dg-glint: rgba(255, 255, 255, 0.8);
+    --dg-gap: 8px;
+    --dg-pad: clamp(12px, 1.45vw, 21px);
+    --dg-radius: 16px;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1540px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 8px 10px 12px !important;
+    color: var(--dg-ink) !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    container-type: inline-size;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page {
+    --dg-canvas: #192f29;
+    --dg-panel: #192f29;
+    --dg-surface: #243b33;
+    --dg-raised: #2c473c;
+    --dg-heading: #ffda80;
+    --dg-ink: #fffdf5;
+    --dg-muted: #e5ede8;
+    --dg-line: #6c8372;
+    --dg-gold: #ffda80;
+    --dg-action: #ffda80;
+    --dg-action-ink: #192f29;
+    --dg-shadow: rgba(3, 15, 12, 0.48);
+    --dg-glint: rgba(255, 255, 255, 0.14);
+    color-scheme: dark;
+  }
+  #main-content.dg-step-page *,
+  #main-content.dg-step-page *::before,
+  #main-content.dg-step-page *::after {
+    box-sizing: border-box;
+  }
+  #main-content.dg-step-page [hidden] {
+    display: none !important;
+  }
+  #main-content.dg-step-page .dg-shell {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    display: grid !important;
+    gap: var(--dg-gap) !important;
+  }
+  #main-content.dg-step-page .dg-hero {
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+    gap: var(--dg-gap) !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+    padding: var(--dg-pad) !important;
+    background: var(--dg-panel) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: var(--dg-radius) !important;
+  }
+  #main-content.dg-step-page .dg-hero > div {
+    min-width: 0 !important;
+    align-self: center;
+  }
+  #main-content.dg-step-page .dg-eyebrow {
+    margin: 0 0 6px !important;
+    color: var(--dg-gold) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.09em !important;
+    line-height: 1.4 !important;
+  }
+  #main-content.dg-step-page .dg-hero h1 {
+    margin: 0 !important;
+    color: var(--dg-heading) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(29px, 3.1vw, 47px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.025em !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-title-number {
+    color: var(--dg-gold) !important;
+  }
+  #main-content.dg-step-page .dg-subtitle {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    color: var(--dg-ink) !important;
+    margin: 8px 0 0 !important;
+  }
+  #main-content.dg-step-page .dg-values {
+    gap: 6px 9px !important;
+    padding: 6px 10px !important;
+    margin: 10px 0 0 !important;
+    color: var(--dg-ink) !important;
+    background: var(--dg-surface) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+  }
+  #main-content.dg-step-page .dg-guide {
+    display: flex !important;
+    align-items: center !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 100px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    gap: 10px !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 12px !important;
+    background: var(--dg-surface) !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    color: var(--dg-ink) !important;
+  }
+  #main-content.dg-step-page .dg-guide-mark {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 94px !important;
+    width: 94px !important;
+    height: 84px !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-guide-pelican {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    filter: none !important;
+  }
+  #main-content.dg-step-page .dg-guide-copy {
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-guide p {
+    color: var(--dg-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-progress {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: var(--dg-gap) !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-connector {
+    display: none !important;
+  }
+  #main-content.dg-step-page .dg-step {
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 74px !important;
+    height: auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 9px !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page .dg-step > span:last-child {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+  #main-content.dg-step-page .dg-step strong {
+    display: block !important;
+    color: var(--dg-heading) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-step small {
+    display: block !important;
+    color: var(--dg-muted) !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    margin: 3px 0 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-step-number {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    font:
+      700 15px Georgia,
+      serif !important;
+    background: var(--dg-raised) !important;
+    color: var(--dg-ink) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-active {
+    border-color: var(--dg-action) !important;
+    background: var(--dg-raised) !important;
+    box-shadow: inset 0 -3px 0 var(--dg-action) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-active .dg-step-number,
+  #main-content.dg-step-page .dg-step.is-complete .dg-step-number {
+    background: var(--dg-action) !important;
+    color: var(--dg-action-ink) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-complete {
+    border-color: var(--dg-line) !important;
+  }
+  #main-content.dg-step-page .dg-form,
+  #main-content.dg-step-page .qh-platform {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--dg-pad) !important;
+    background: var(--dg-panel) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: var(--dg-radius) !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page .dg-form fieldset {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    text-align: left !important;
+    background: none !important;
+    border: 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) h2 {
+    font:
+      700 clamp(22px, 2.3vw, 30px)/1.16 Georgia,
+      serif !important;
+    color: var(--dg-heading) !important;
+    margin: 0 0 5px !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) p {
+    font-size: 14px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-footer-row,
+  #main-content.dg-step-page .qh-footer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+  }
+  #main-content.dg-step-page
+    :is(.dg-back, .dg-continue, .qh-back, .qh-restart) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    border: 1px solid var(--dg-line) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 10px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    font-family: inherit !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    text-decoration: none !important;
+    box-shadow: 0 3px 6px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page :is(.dg-continue, .qh-restart) {
+    background: var(--dg-action) !important;
+    color: var(--dg-action-ink) !important;
+    border-color: var(--dg-action) !important;
+    margin-left: auto !important;
+  }
+  #main-content.dg-step-page
+    :is(
+      .dg-continue:disabled,
+      .dg-continue[aria-disabled="true"],
+      .dg-continue.is-disabled
+    ) {
+    background: var(--dg-surface) !important;
+    color: var(--dg-muted) !important;
+    opacity: 0.8 !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    border-color: var(--dg-line) !important;
+  }
+  #main-content.dg-step-page :is(.dg-selection-status, .dg-status) {
+    font-size: 13px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.45 !important;
+    margin: 8px 0 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-unsure, .dg-area-empty) {
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-unsure {
+    flex: 1 1 340px !important;
+  }
+  #main-content.dg-step-page
+    :is(
+      .dg-unsure p,
+      .dg-unsure strong,
+      .dg-area-empty strong,
+      .dg-area-empty span
+    ) {
+    font-size: 13px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.45 !important;
+  }
+  #main-content.dg-step-page
+    :is(.dg-back, .dg-continue, .qh-back, .qh-restart):focus-visible {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-inner {
+    padding: 8px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-nav {
+    gap: 3px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-nav a {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+  @container (max-width:860px) {
+    #main-content.dg-step-page .dg-hero {
+      grid-template-columns: 1fr !important;
+    }
+    #main-content.dg-step-page .dg-progress {
+      grid-template-columns: repeat(5, minmax(145px, 1fr)) !important;
+      overflow-x: auto !important;
+      padding-bottom: 4px !important;
+    }
+  }
+  @media (max-width: 620px) {
+    #main-content.dg-step-page {
+      padding: 8px !important;
+    }
+    #main-content.dg-step-page .dg-guide-mark {
+      flex-basis: 76px !important;
+      width: 76px !important;
+      height: 68px !important;
+    }
+    #main-content.dg-step-page .dg-footer-row > :is(.dg-back, .dg-continue) {
+      flex: 1 1 100% !important;
+    }
+  }
+  /* Same raised material and semantic colours on all selection cards. */
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card) {
+    --dg-card-top: #f2f8fd;
+    --dg-card-bottom: #e3edf5;
+    --dg-card-edge: #91adbf;
+    --dg-card-accent: #215777;
+    --dg-card-ink: #263b35;
+    --dg-card-text: #384e47;
+    min-width: 0 !important;
+    border: 1px solid var(--dg-card-edge) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 12px !important;
+    color: var(--dg-card-ink) !important;
+    background: linear-gradient(
+      160deg,
+      var(--dg-card-top),
+      var(--dg-card-bottom)
+    ) !important;
+    box-shadow:
+      0 4px 7px -2px var(--dg-shadow),
+      inset 0 1px 0 var(--dg-glint) !important;
+    cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+  #main-content.dg-step-page .dg-card--green {
+    --dg-card-top: #f4faf3;
+    --dg-card-bottom: #dcebdd;
+    --dg-card-edge: #98b49a;
+    --dg-card-accent: #286544;
+  }
+  #main-content.dg-step-page .dg-card--red {
+    --dg-card-top: #fff5f1;
+    --dg-card-bottom: #f2e1dc;
+    --dg-card-edge: #c5a39a;
+    --dg-card-accent: #933f37;
+  }
+  #main-content.dg-step-page .dg-card--purple {
+    --dg-card-top: #faf6ff;
+    --dg-card-bottom: #e7dff2;
+    --dg-card-edge: #a99abe;
+    --dg-card-accent: #634784;
+  }
+  #main-content.dg-step-page .dg-card--gold {
+    --dg-card-top: #fffaf0;
+    --dg-card-bottom: #f0e3c5;
+    --dg-card-edge: #c5aa73;
+    --dg-card-accent: #78501d;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    :is(.dg-card, .dg-area-card) {
+    --dg-card-top: #31505d;
+    --dg-card-bottom: #203640;
+    --dg-card-edge: #7796a6;
+    --dg-card-accent: #bde6ff;
+    --dg-card-ink: #fffdf5;
+    --dg-card-text: #f2f5f0;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--green {
+    --dg-card-top: #3b554b;
+    --dg-card-bottom: #253c33;
+    --dg-card-edge: #789182;
+    --dg-card-accent: #c2f0bf;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--red {
+    --dg-card-top: #59403e;
+    --dg-card-bottom: #372d30;
+    --dg-card-edge: #ac837c;
+    --dg-card-accent: #ffcec4;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--purple {
+    --dg-card-top: #4a405b;
+    --dg-card-bottom: #332d40;
+    --dg-card-edge: #9e91b4;
+    --dg-card-accent: #e4ccff;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--gold {
+    --dg-card-top: #534a36;
+    --dg-card-bottom: #36382c;
+    --dg-card-edge: #b59e65;
+    --dg-card-accent: #ffe1a0;
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card).is-selected {
+    border-color: var(--dg-action) !important;
+    box-shadow:
+      0 0 0 2px var(--dg-action),
+      0 5px 10px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card):focus-within {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #main-content.dg-step-page :is(.dg-card, .dg-area-card):hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 12px -3px var(--dg-shadow) !important;
+    }
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card):active {
+    transform: translateY(1px) !important;
+  }
+  #main-content.dg-step-page .dg-card-radio {
+    width: 25px !important;
+    height: 25px !important;
+    border: 2px solid #839e97 !important;
+    background: #fff !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio {
+    display: grid !important;
+    place-items: center !important;
+    background: #0d584b !important;
+    border-color: #0d584b !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page
+    input[type="radio"]:checked
+    + .dg-card-radio::after {
+    content: "✓" !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+  }
+  #main-content.dg-step-page
+    input[type="radio"]:focus-visible
+    + .dg-card-radio {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #main-content.dg-step-page :is(.dg-card, .dg-area-card, .dg-continue) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
 
-/* ONOCRA D&G locked guide-panel standard: 40% pelican on the existing left,
+  /* ONOCRA D&G locked guide-panel standard: 40% pelican on the existing left,
    60% guidance text on the right (the ratio applies to the usable inner width). */
-#main-content.dg-step-page .dg-hero .dg-guide {
- display:grid!important;
- grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;
- align-items:center!important; align-content:center!important; align-self:stretch!important;
- width:100%!important; max-width:none!important; min-width:0!important;
- height:auto!important; min-height:0!important; max-height:none!important;
- padding:10px!important; gap:10px!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-mark {
- display:grid!important; place-items:center!important;
- width:100%!important; height:auto!important; min-width:0!important; max-width:100%!important;
- flex:none!important; aspect-ratio:auto!important; margin:0!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-pelican {
- display:block!important; width:100%!important; height:auto!important;
- max-width:100%!important; max-height:none!important; aspect-ratio:auto!important;
- object-fit:contain!important; object-position:center!important; margin:0!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-copy {
- display:grid!important; align-self:center!important; align-content:center!important;
- align-items:start!important; justify-items:start!important;
- width:100%!important; min-width:0!important; height:auto!important; gap:5px!important; margin:0!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy .dg-guide-kicker {
- display:block!important; font-family:inherit!important; font-size:12px!important;
- line-height:1.4!important; font-weight:800!important; letter-spacing:.065em!important;
- color:var(--dg-gold)!important; margin:0!important; text-align:left!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy p {
- color:var(--dg-ink)!important; font-size:13px!important; line-height:1.45!important;
- margin:0!important; text-align:left!important; overflow-wrap:anywhere!important;
-}
-/* Scope the dark sidebar fix to the Diagnostics & Guides journey only. */
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar {
- background:#192f29!important; color:#fffdf5!important; border-right-color:#6c8372!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a {
- color:#fffdf5!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a .onocra-sidebar-nav-label {
- color:#fffdf5!important; -webkit-text-fill-color:currentColor!important; opacity:1!important; text-shadow:none!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a svg {
- color:#fffdf5!important; stroke:currentColor!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:hover {
- background:#2c473c!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:is(.active,[aria-current="page"]) {
- background:#2c473c!important; color:#ffda80!important; box-shadow:inset 4px 0 0 #ffda80!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:is(.active,[aria-current="page"]) :is(.onocra-sidebar-nav-label,svg) {
- color:#ffda80!important; -webkit-text-fill-color:currentColor!important;
-}
-/* A language is chosen in Step 1 only; the locale-specific route carries it. */
-html:has(#main-content.dg-step-page:is([data-dg-step="2"],[data-dg-step="3"],[data-dg-step="4"],[data-dg-step="5"])) :is(.hubbar .hb-language,.hubbar .hb-language-choice,.hubbar .hb-language-divider,.home-sticky-language,.onocra-sticky-language,.onocra-language-rail) {
- display:none!important;
-}
+  #main-content.dg-step-page .dg-hero .dg-guide {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+    align-items: center !important;
+    align-content: center !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 10px !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-mark {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide .dg-guide-pelican {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-copy {
+    display: grid !important;
+    align-self: center !important;
+    align-content: center !important;
+    align-items: start !important;
+    justify-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    gap: 5px !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page
+    .dg-hero
+    .dg-guide
+    .dg-guide-copy
+    .dg-guide-kicker {
+    display: block !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.065em !important;
+    color: var(--dg-gold) !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy p {
+    color: var(--dg-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+  }
+  /* Scope the dark sidebar fix to the Diagnostics & Guides journey only. */
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar {
+    background: #192f29 !important;
+    color: #fffdf5 !important;
+    border-right-color: #6c8372 !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a {
+    color: #fffdf5 !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a
+    .onocra-sidebar-nav-label {
+    color: #fffdf5 !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a
+    svg {
+    color: #fffdf5 !important;
+    stroke: currentColor !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:hover {
+    background: #2c473c !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:is(.active, [aria-current="page"]) {
+    background: #2c473c !important;
+    color: #ffda80 !important;
+    box-shadow: inset 4px 0 0 #ffda80 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:is(.active, [aria-current="page"])
+    :is(.onocra-sidebar-nav-label, svg) {
+    color: #ffda80 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  /* A language is chosen in Step 1 only; the locale-specific route carries it. */
+  html:has(
+      #main-content.dg-step-page:is(
+          [data-dg-step="2"],
+          [data-dg-step="3"],
+          [data-dg-step="4"],
+          [data-dg-step="5"]
+        )
+    )
+    :is(
+      .hubbar .hb-language,
+      .hubbar .hb-language-choice,
+      .hubbar .hb-language-divider,
+      .home-sticky-language,
+      .onocra-sticky-language,
+      .onocra-language-rail
+    ) {
+    display: none !important;
+  }
 
-/* Step 3: preserve same typography, 156px visual and accessible selection marker as Steps 1–2. */
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid {
- display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:10px!important; align-items:stretch!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-card {
- position:relative!important; display:grid!important; grid-template-rows:156px minmax(76px,auto)!important;
- min-width:0!important; min-height:0!important; height:auto!important; overflow:hidden!important;
- border:1px solid var(--dg-card-edge)!important; border-bottom-width:3px!important;
- border-radius:12px!important; background:linear-gradient(160deg,var(--dg-card-top),var(--dg-card-bottom))!important;
- box-shadow:0 4px 7px -2px var(--dg-shadow),inset 0 1px 0 var(--dg-glint)!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-card.is-selected {
- border-color:var(--dg-action)!important; box-shadow:0 0 0 2px var(--dg-action),0 5px 10px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-image {
- position:relative!important; display:grid!important; place-items:center!important;
- width:100%!important; height:156px!important; min-height:156px!important; max-height:none!important;
- background:radial-gradient(circle at 68% 25%,rgba(255,255,255,.85),transparent 64%),linear-gradient(140deg,var(--card-tint),#fdfefb)!important;
- border-bottom:1px solid var(--dg-card-edge)!important; overflow:hidden!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-large-symbol {
- position:relative!important; inset:auto!important; transform:none!important; width:100px!important; height:100px!important;
- max-width:100%!important; border-radius:26px!important; display:grid!important; place-items:center!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-large-symbol svg {
- width:60px!important; height:60px!important; max-width:100%!important; max-height:100%!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-title {
- position:static!important; display:flex!important; align-items:center!important; justify-content:center!important;
- min-width:0!important; width:100%!important; min-height:76px!important; height:auto!important;
- padding:12px 10px!important; background:transparent!important; border:0!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-title-text {
- color:var(--dg-card-ink)!important; -webkit-text-fill-color:currentColor!important;
- font:700 19px/1.16 Georgia,"Times New Roman",serif!important;
- overflow-wrap:break-word!important; word-break:normal!important; text-align:center!important;
- width:100%!important; margin:0!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-card-radio {
- position:absolute!important; inset:7px 7px auto auto!important; transform:none!important;
- width:25px!important; height:25px!important; z-index:6!important;
- box-shadow:none!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid input[type="radio"]:checked + .dg-card-radio {
- display:grid!important;place-items:center!important;background:#0d584b!important;border-color:#0d584b!important;box-shadow:none!important;
-}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid input[type="radio"]:checked + .dg-card-radio::after {
- content:"✓"!important;color:#fff!important;font-size:15px!important;font-weight:900!important;line-height:1!important;
-}
-@container (max-width:780px) {
- #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
-}
-@container (max-width:350px) {
- #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid {grid-template-columns:1fr!important;}
-}
+  /* Step 3: preserve same typography, 156px visual and accessible selection marker as Steps 1–2. */
+  #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid .dg-area-card {
+    position: relative !important;
+    display: grid !important;
+    grid-template-rows: 156px minmax(76px, auto) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+    border: 1px solid var(--dg-card-edge) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(
+      160deg,
+      var(--dg-card-top),
+      var(--dg-card-bottom)
+    ) !important;
+    box-shadow:
+      0 4px 7px -2px var(--dg-shadow),
+      inset 0 1px 0 var(--dg-glint) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    .dg-area-card.is-selected {
+    border-color: var(--dg-action) !important;
+    box-shadow:
+      0 0 0 2px var(--dg-action),
+      0 5px 10px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    .dg-area-image {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: 156px !important;
+    min-height: 156px !important;
+    max-height: none !important;
+    background:
+      radial-gradient(
+        circle at 68% 25%,
+        rgba(255, 255, 255, 0.85),
+        transparent 64%
+      ),
+      linear-gradient(140deg, var(--card-tint), #fdfefb) !important;
+    border-bottom: 1px solid var(--dg-card-edge) !important;
+    overflow: hidden !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    .dg-area-large-symbol {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100px !important;
+    height: 100px !important;
+    max-width: 100% !important;
+    border-radius: 26px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    .dg-area-large-symbol
+    svg {
+    width: 60px !important;
+    height: 60px !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    .dg-area-title {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 12px 10px !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    .dg-area-title-text {
+    color: var(--dg-card-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font:
+      700 19px/1.16 Georgia,
+      "Times New Roman",
+      serif !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    .dg-card-radio {
+    position: absolute !important;
+    inset: 7px 7px auto auto !important;
+    transform: none !important;
+    width: 25px !important;
+    height: 25px !important;
+    z-index: 6 !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    input[type="radio"]:checked
+    + .dg-card-radio {
+    display: grid !important;
+    place-items: center !important;
+    background: #0d584b !important;
+    border-color: #0d584b !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid
+    input[type="radio"]:checked
+    + .dg-card-radio::after {
+    content: "✓" !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+  }
+  @container (max-width:780px) {
+    #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  @container (max-width:350px) {
+    #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
 
-/* Fit short selections without leaving a blank third column. */
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid:has(> .dg-area-card:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
-#main-content.dg-step-page[data-dg-step="3"] #dg-category-grid:has(> .dg-area-card:only-child), #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid:has(> .dg-area-empty:only-child) {grid-template-columns:minmax(0,1fr)!important;}
-@container (max-width:350px) {
- #main-content.dg-step-page[data-dg-step="3"] #dg-category-grid:has(> .dg-area-card:nth-child(2):last-child) {grid-template-columns:1fr!important;}
-}
+  /* Fit short selections without leaving a blank third column. */
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid:has(> .dg-area-card:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid:has(> .dg-area-card:only-child),
+  #main-content.dg-step-page[data-dg-step="3"]
+    #dg-category-grid:has(> .dg-area-empty:only-child) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  @container (max-width:350px) {
+    #main-content.dg-step-page[data-dg-step="3"]
+      #dg-category-grid:has(> .dg-area-card:nth-child(2):last-child) {
+      grid-template-columns: 1fr !important;
+    }
+  }
 </style>
 
-
 <style is:global>
-/* D&G Steps 2–5: one consistent, top-aligned heading and orientation treatment.
+  /* D&G Steps 2–5: one consistent, top-aligned heading and orientation treatment.
    Retain the approved Step 1 type scale and the 60:40 guide copy/image ratio. */
-#main-content.dg-step-page .dg-hero > .dg-hero-heading {
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  justify-content:flex-start!important;
-  align-self:stretch!important;
-  min-width:0!important;
-  padding:2px 4px!important;
-  gap:0!important;
-  text-align:left!important;
-}
-#main-content.dg-step-page .dg-hero-heading > .dg-eyebrow {
-  margin:0 0 6px!important;
-}
-#main-content.dg-step-page .dg-hero-heading > h1 {
-  margin:0!important;
-}
-#main-content.dg-step-page .dg-hero-heading > .dg-orientation {
-  margin:9px 0 0!important;
-  color:var(--dg-ink)!important;
-  font-family:inherit!important;
-  font-size:14px!important;
-  font-weight:400!important;
-  line-height:1.55!important;
-  max-width:66ch!important;
-  overflow-wrap:break-word;
-}
-#main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  gap:6px!important;
-  list-style:none!important;
-  padding:0!important;
-  margin:12px 0 0!important;
-  width:100%!important;
-  min-width:0!important;
-}
-#main-content.dg-step-page .dg-hero-tags > li {
-  display:flex!important;
-  align-items:center!important;
-  gap:6px!important;
-  min-width:0!important;
-  max-width:100%!important;
-  margin:0!important;
-  padding:5px 9px!important;
-  background:var(--dg-surface)!important;
-  color:var(--dg-ink)!important;
-  border:1px solid var(--dg-line)!important;
-  border-radius:10px!important;
-  font-family:inherit!important;
-  font-size:12px!important;
-  font-weight:600!important;
-  line-height:1.4!important;
-  overflow-wrap:break-word;
-}
-#main-content.dg-step-page .dg-hero-tags > li::before {
-  content:"";
-  display:block;
-  flex:0 0 5px;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--dg-gold);
-}
-@media (max-width:600px) {
-  #main-content.dg-step-page .dg-hero > .dg-hero-heading {padding:0!important;}
-  #main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {margin-top:10px!important;}
-}
+  #main-content.dg-step-page .dg-hero > .dg-hero-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    align-self: stretch !important;
+    min-width: 0 !important;
+    padding: 2px 4px !important;
+    gap: 0 !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page .dg-hero-heading > .dg-eyebrow {
+    margin: 0 0 6px !important;
+  }
+  #main-content.dg-step-page .dg-hero-heading > h1 {
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-hero-heading > .dg-orientation {
+    margin: 9px 0 0 !important;
+    color: var(--dg-ink) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    max-width: 66ch !important;
+    overflow-wrap: break-word;
+  }
+  #main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 12px 0 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-hero-tags > li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 5px 9px !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    overflow-wrap: break-word;
+  }
+  #main-content.dg-step-page .dg-hero-tags > li::before {
+    content: "";
+    display: block;
+    flex: 0 0 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--dg-gold);
+  }
+  @media (max-width: 600px) {
+    #main-content.dg-step-page .dg-hero > .dg-hero-heading {
+      padding: 0 !important;
+    }
+    #main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {
+      margin-top: 10px !important;
+    }
+  }
 </style>

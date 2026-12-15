@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Commit only after validation; no new scores or pricing changes'
+        description: "Commit only after validation; no new scores or pricing changes"
         type: boolean
         default: false
 permissions:

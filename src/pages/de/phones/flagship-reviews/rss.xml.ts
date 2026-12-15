@@ -8,9 +8,18 @@ import type { APIRoute } from "astro";
 
 export const prerender = true;
 
-const xml = (value: string) => value.replace(/[&<>"']/g, char => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;",
-}[char] ?? char));
+const xml = (value: string) =>
+  value.replace(
+    /[&<>"']/g,
+    char =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&apos;",
+      })[char] ?? char
+  );
 
 const reviewUpdates = [
   {
@@ -29,19 +38,32 @@ const reviewUpdates = [
 
 export const GET: APIRoute = ({ url }) => {
   const lang = /^\/de(?:\/|$)/.test(url.pathname) ? "de" : "en";
-  const base = "https://onocra.com" + (lang === "de" ? "/de" : "") + "/phones/flagship-reviews/";
-  const title = lang === "de" ? "ONOCRA.TECH – Smartphone-Tests" : "ONOCRA.TECH – Flagship Reviews";
-  const description = lang === "de"
-    ? "Unabhängige Smartphone-Recherche, Gemeinschaft und Auszeichnungen."
-    : "Independent flagship research, community discussion and award updates.";
-  const items = reviewUpdates.map(item => [
-    "<item>",
-    "<title>" + xml(item.title[lang]) + "</title>",
-    "<link>" + xml(base + "#" + item.anchor) + "</link>",
-    '<guid isPermaLink="false">' + xml("onocra:" + lang + ":" + item.id) + "</guid>",
-    "<description>" + xml(item.description[lang]) + "</description>",
-    "</item>",
-  ].join("\n")).join("\n");
+  const base =
+    "https://onocra.com" +
+    (lang === "de" ? "/de" : "") +
+    "/phones/flagship-reviews/";
+  const title =
+    lang === "de"
+      ? "ONOCRA.TECH – Smartphone-Tests"
+      : "ONOCRA.TECH – Flagship Reviews";
+  const description =
+    lang === "de"
+      ? "Unabhängige Smartphone-Recherche, Gemeinschaft und Auszeichnungen."
+      : "Independent flagship research, community discussion and award updates.";
+  const items = reviewUpdates
+    .map(item =>
+      [
+        "<item>",
+        "<title>" + xml(item.title[lang]) + "</title>",
+        "<link>" + xml(base + "#" + item.anchor) + "</link>",
+        '<guid isPermaLink="false">' +
+          xml("onocra:" + lang + ":" + item.id) +
+          "</guid>",
+        "<description>" + xml(item.description[lang]) + "</description>",
+        "</item>",
+      ].join("\n")
+    )
+    .join("\n");
   const feed = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -50,10 +72,14 @@ export const GET: APIRoute = ({ url }) => {
     "<link>" + xml(base) + "</link>",
     "<description>" + xml(description) + "</description>",
     "<language>" + lang + "</language>",
-    '<atom:link href="' + xml(base + "rss.xml") + '" rel="self" type="application/rss+xml"/>',
+    '<atom:link href="' +
+      xml(base + "rss.xml") +
+      '" rel="self" type="application/rss+xml"/>',
     items,
     "</channel>",
     "</rss>",
   ].join("\n");
-  return new Response(feed, {headers: {"Content-Type":"application/rss+xml; charset=utf-8"}});
+  return new Response(feed, {
+    headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
+  });
 };

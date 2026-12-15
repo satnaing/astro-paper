@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Apply Gallery corrections and shared disclosure
         shell: bash
         run: |
@@ -323,4 +323,3 @@ jobs:
           name: GAL03-final-integration-report
           path: ${{ runner.temp }}/gal03-report/
           if-no-files-found: warn
-

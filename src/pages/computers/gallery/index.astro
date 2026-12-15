@@ -5,273 +5,3240 @@ import Layout from "@/layouts/Layout.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-const asset = (path: string) => existsSync(resolve(process.cwd(), "public", path.replace(/^\//, "")));
+const asset = (path: string) =>
+  existsSync(resolve(process.cwd(), "public", path.replace(/^\//, "")));
 const brandList = [
-  {name:"Apple",url:"https://www.apple.com/mac/"}, {name:"Dell",url:"https://www.dell.com/"},
-  {name:"HP",url:"https://www.hp.com/"}, {name:"Lenovo",url:"https://www.lenovo.com/"},
-  {name:"ASUS",url:"https://www.asus.com/"}, {name:"Acer",url:"https://www.acer.com/"},
+  { name: "Apple", url: "https://www.apple.com/mac/" },
+  { name: "Dell", url: "https://www.dell.com/" },
+  { name: "HP", url: "https://www.hp.com/" },
+  { name: "Lenovo", url: "https://www.lenovo.com/" },
+  { name: "ASUS", url: "https://www.asus.com/" },
+  { name: "Acer", url: "https://www.acer.com/" },
 ].map(b => {
-  const slug=b.name.toLowerCase();
-  const logo=[`/computers/${slug}.png.onocra-optimized.webp`,`/computers/${slug}.png`].find(asset) || "";
-  const video=`/computers/onocra-${slug}-motion.mp4`;
-  const poster=`/computers/onocra-${slug}-motion-poster.webp`;
+  const slug = b.name.toLowerCase();
+  const logo =
+    [
+      `/computers/${slug}.png.onocra-optimized.webp`,
+      `/computers/${slug}.png`,
+    ].find(asset) || "";
+  const video = `/computers/onocra-${slug}-motion.mp4`;
+  const poster = `/computers/onocra-${slug}-motion-poster.webp`;
   // A banner is published only when the site owner uploads an approved creative at this exact path.
-  const banner=`/computers/advertising/${slug}-banner.webp`;
-  return {...b,slug,logo,video:asset(video)?video:"",poster:asset(poster)?poster:"",banner:asset(banner)?banner:""};
+  const banner = `/computers/advertising/${slug}-banner.webp`;
+  return {
+    ...b,
+    slug,
+    logo,
+    video: asset(video) ? video : "",
+    poster: asset(poster) ? poster : "",
+    banner: asset(banner) ? banner : "",
+  };
 });
 const regions = [
-  {code:"US",name:"United States",de:"USA",flag:"/internet/flag-us.onocra-optimized.webp",currency:"USD",stores:[
-    ["Amazon","amazon","https://www.amazon.com/"],["Best Buy","best-buy","https://www.bestbuy.com/"],["Walmart","walmart","https://www.walmart.com/"],["B&H Photo","b-and-h","https://www.bhphotovideo.com/"]]},
-  {code:"UK",name:"United Kingdom",de:"Vereinigtes Königreich",flag:"/internet/flag-uk.onocra-optimized.webp",currency:"GBP",stores:[
-    ["Amazon UK","amazon","https://www.amazon.co.uk/"],["Currys","currys","https://www.currys.co.uk/"],["Argos","argos","https://www.argos.co.uk/"],["John Lewis","john-lewis","https://www.johnlewis.com/"]]},
-  {code:"DE",name:"Germany",de:"Deutschland",flag:"/internet/flag-germany.onocra-optimized.webp",currency:"EUR",stores:[
-    ["Amazon DE","amazon","https://www.amazon.de/"],["MediaMarkt","mediamarkt","https://www.mediamarkt.de/"],["Saturn","saturn","https://www.saturn.de/"],["notebooksbilliger","notebooksbilliger","https://www.notebooksbilliger.de/"]]},
+  {
+    code: "US",
+    name: "United States",
+    de: "USA",
+    flag: "/internet/flag-us.onocra-optimized.webp",
+    currency: "USD",
+    stores: [
+      ["Amazon", "amazon", "https://www.amazon.com/"],
+      ["Best Buy", "best-buy", "https://www.bestbuy.com/"],
+      ["Walmart", "walmart", "https://www.walmart.com/"],
+      ["B&H Photo", "b-and-h", "https://www.bhphotovideo.com/"],
+    ],
+  },
+  {
+    code: "UK",
+    name: "United Kingdom",
+    de: "Vereinigtes Königreich",
+    flag: "/internet/flag-uk.onocra-optimized.webp",
+    currency: "GBP",
+    stores: [
+      ["Amazon UK", "amazon", "https://www.amazon.co.uk/"],
+      ["Currys", "currys", "https://www.currys.co.uk/"],
+      ["Argos", "argos", "https://www.argos.co.uk/"],
+      ["John Lewis", "john-lewis", "https://www.johnlewis.com/"],
+    ],
+  },
+  {
+    code: "DE",
+    name: "Germany",
+    de: "Deutschland",
+    flag: "/internet/flag-germany.onocra-optimized.webp",
+    currency: "EUR",
+    stores: [
+      ["Amazon DE", "amazon", "https://www.amazon.de/"],
+      ["MediaMarkt", "mediamarkt", "https://www.mediamarkt.de/"],
+      ["Saturn", "saturn", "https://www.saturn.de/"],
+      [
+        "notebooksbilliger",
+        "notebooksbilliger",
+        "https://www.notebooksbilliger.de/",
+      ],
+    ],
+  },
 ];
 const side = [
-  ["⌂","Home","Startseite","/"],
-  ["▦","Explore Gallery","Galerie entdecken","#shelves"],["▶","Motion in Action","Technik in Bewegung","#motion"],
-  ["⌕","Find your device","Gerät finden","#find"],["♜","Top 10","Top 10","#popular"],
-  ["▤","Sellers Platforms","Händlerplattformen","#sellers"],["♢","ONOCRA Policy","ONOCRA-Richtlinien","#policy"],
-  ["❧","Our Focused Areas","Schwerpunkte","#scope"],
-  ["⚑","Advertising","Werbung","#advertising"],["✉","Contact","Kontakt","/contact/"],
+  ["⌂", "Home", "Startseite", "/"],
+  ["▦", "Explore Gallery", "Galerie entdecken", "#shelves"],
+  ["▶", "Motion in Action", "Technik in Bewegung", "#motion"],
+  ["⌕", "Find your device", "Gerät finden", "#find"],
+  ["♜", "Top 10", "Top 10", "#popular"],
+  ["▤", "Sellers Platforms", "Händlerplattformen", "#sellers"],
+  ["♢", "ONOCRA Policy", "ONOCRA-Richtlinien", "#policy"],
+  ["❧", "Our Focused Areas", "Schwerpunkte", "#scope"],
+  ["⚑", "Advertising", "Werbung", "#advertising"],
+  ["✉", "Contact", "Kontakt", "/contact/"],
 ];
 // Preference taxonomy, NOT observed model specifications. Model results remain gated until approved data is integrated.
-type FilterOption = [string,string,string];
-type SpecFilter = {key:string;en:string;de:string;options:FilterOption[];laptop?:boolean};
-const numericOptions = (values:number[], unit:string):FilterOption[] => values.map(n=>[String(n),`${n} ${unit}`,`${n} ${unit}`]);
+type FilterOption = [string, string, string];
+type SpecFilter = {
+  key: string;
+  en: string;
+  de: string;
+  options: FilterOption[];
+  laptop?: boolean;
+};
+const numericOptions = (values: number[], unit: string): FilterOption[] =>
+  values.map(n => [String(n), `${n} ${unit}`, `${n} ${unit}`]);
 const currentYear = new Date().getUTCFullYear();
-const specFilters:SpecFilter[] = [
- {key:"price",en:"Price range",de:"Preisbereich",options:[]},
- {key:"year",en:"Release year",de:"Erscheinungsjahr",options:[...Array.from({length:7},(_,i)=>String(currentYear-i)).map((y):FilterOption=>[y,y,y]),["older","Earlier releases","Ältere Modelle"]]},
- {key:"cpu",en:"Processor family",de:"Prozessorfamilie",options:[["apple-m","Apple M-series","Apple M-Serie"],["intel-core","Intel Core / Core Ultra","Intel Core / Core Ultra"],["amd-ryzen","AMD Ryzen","AMD Ryzen"],["snapdragon","Qualcomm Snapdragon","Qualcomm Snapdragon"],["other","Other documented processor","Andere belegte Prozessoren"]]},
- {key:"ram",en:"RAM (minimum)",de:"RAM (mindestens)",options:numericOptions([4,8,12,16,24,32,48,64,96,128],"GB")},
- {key:"storage",en:"Storage (minimum)",de:"Speicher (mindestens)",options:[["128","128 GB","128 GB"],["256","256 GB","256 GB"],["512","512 GB","512 GB"],["1024","1 TB","1 TB"],["2048","2 TB","2 TB"],["4096","4 TB","4 TB"],["8192","8 TB","8 TB"]]},
- {key:"storageType",en:"Storage type",de:"Speichertyp",options:[["ssd","SSD","SSD"],["hdd","HDD","HDD"],["hybrid","SSD + HDD","SSD + HDD"],["emmc","eMMC / UFS","eMMC / UFS"]]},
- {key:"graphics",en:"Graphics",de:"Grafik",options:[["integrated","Integrated graphics","Integrierte Grafik"],["nvidia","NVIDIA dedicated","NVIDIA dediziert"],["amd","AMD dedicated","AMD dediziert"],["intel","Intel dedicated","Intel dediziert"]]},
- {key:"screen",en:"Built-in screen (minimum)",de:"Integriertes Display (mindestens)",options:numericOptions([11,12,13,14,15,16,17,18,21,24,27],"in")},
- {key:"resolution",en:"Display resolution",de:"Displayauflösung",options:[["hd","HD / HD+","HD / HD+"],["fhd","Full HD / WUXGA","Full HD / WUXGA"],["qhd","QHD / 2K class","QHD / 2K-Klasse"],["uhd","4K / UHD class","4K / UHD-Klasse"]]},
- {key:"battery",en:"Rated battery life (minimum)",de:"Angegebene Akkulaufzeit (mindestens)",options:numericOptions([4,6,8,10,12,15,18,20],"h"),laptop:true},
- {key:"weight",en:"Weight (maximum)",de:"Gewicht (höchstens)",options:numericOptions([1,1.3,1.5,2,2.5,3],"kg"),laptop:true},
- {key:"os",en:"Operating system",de:"Betriebssystem",options:[["windows","Windows","Windows"],["macos","macOS","macOS"],["chromeos","ChromeOS","ChromeOS"],["linux","Linux","Linux"],["none","No OS supplied","Ohne Betriebssystem"]]},
- {key:"wifi",en:"Wireless connectivity",de:"Drahtlose Verbindung",options:[["wifi5","Wi-Fi 5 or newer","Wi-Fi 5 oder neuer"],["wifi6","Wi-Fi 6 or newer","Wi-Fi 6 oder neuer"],["wifi6e","Wi-Fi 6E or newer","Wi-Fi 6E oder neuer"],["wifi7","Wi-Fi 7","Wi-Fi 7"]]},
+const specFilters: SpecFilter[] = [
+  { key: "price", en: "Price range", de: "Preisbereich", options: [] },
+  {
+    key: "year",
+    en: "Release year",
+    de: "Erscheinungsjahr",
+    options: [
+      ...Array.from({ length: 7 }, (_, i) => String(currentYear - i)).map(
+        (y): FilterOption => [y, y, y]
+      ),
+      ["older", "Earlier releases", "Ältere Modelle"],
+    ],
+  },
+  {
+    key: "cpu",
+    en: "Processor family",
+    de: "Prozessorfamilie",
+    options: [
+      ["apple-m", "Apple M-series", "Apple M-Serie"],
+      ["intel-core", "Intel Core / Core Ultra", "Intel Core / Core Ultra"],
+      ["amd-ryzen", "AMD Ryzen", "AMD Ryzen"],
+      ["snapdragon", "Qualcomm Snapdragon", "Qualcomm Snapdragon"],
+      ["other", "Other documented processor", "Andere belegte Prozessoren"],
+    ],
+  },
+  {
+    key: "ram",
+    en: "RAM (minimum)",
+    de: "RAM (mindestens)",
+    options: numericOptions([4, 8, 12, 16, 24, 32, 48, 64, 96, 128], "GB"),
+  },
+  {
+    key: "storage",
+    en: "Storage (minimum)",
+    de: "Speicher (mindestens)",
+    options: [
+      ["128", "128 GB", "128 GB"],
+      ["256", "256 GB", "256 GB"],
+      ["512", "512 GB", "512 GB"],
+      ["1024", "1 TB", "1 TB"],
+      ["2048", "2 TB", "2 TB"],
+      ["4096", "4 TB", "4 TB"],
+      ["8192", "8 TB", "8 TB"],
+    ],
+  },
+  {
+    key: "storageType",
+    en: "Storage type",
+    de: "Speichertyp",
+    options: [
+      ["ssd", "SSD", "SSD"],
+      ["hdd", "HDD", "HDD"],
+      ["hybrid", "SSD + HDD", "SSD + HDD"],
+      ["emmc", "eMMC / UFS", "eMMC / UFS"],
+    ],
+  },
+  {
+    key: "graphics",
+    en: "Graphics",
+    de: "Grafik",
+    options: [
+      ["integrated", "Integrated graphics", "Integrierte Grafik"],
+      ["nvidia", "NVIDIA dedicated", "NVIDIA dediziert"],
+      ["amd", "AMD dedicated", "AMD dediziert"],
+      ["intel", "Intel dedicated", "Intel dediziert"],
+    ],
+  },
+  {
+    key: "screen",
+    en: "Built-in screen (minimum)",
+    de: "Integriertes Display (mindestens)",
+    options: numericOptions([11, 12, 13, 14, 15, 16, 17, 18, 21, 24, 27], "in"),
+  },
+  {
+    key: "resolution",
+    en: "Display resolution",
+    de: "Displayauflösung",
+    options: [
+      ["hd", "HD / HD+", "HD / HD+"],
+      ["fhd", "Full HD / WUXGA", "Full HD / WUXGA"],
+      ["qhd", "QHD / 2K class", "QHD / 2K-Klasse"],
+      ["uhd", "4K / UHD class", "4K / UHD-Klasse"],
+    ],
+  },
+  {
+    key: "battery",
+    en: "Rated battery life (minimum)",
+    de: "Angegebene Akkulaufzeit (mindestens)",
+    options: numericOptions([4, 6, 8, 10, 12, 15, 18, 20], "h"),
+    laptop: true,
+  },
+  {
+    key: "weight",
+    en: "Weight (maximum)",
+    de: "Gewicht (höchstens)",
+    options: numericOptions([1, 1.3, 1.5, 2, 2.5, 3], "kg"),
+    laptop: true,
+  },
+  {
+    key: "os",
+    en: "Operating system",
+    de: "Betriebssystem",
+    options: [
+      ["windows", "Windows", "Windows"],
+      ["macos", "macOS", "macOS"],
+      ["chromeos", "ChromeOS", "ChromeOS"],
+      ["linux", "Linux", "Linux"],
+      ["none", "No OS supplied", "Ohne Betriebssystem"],
+    ],
+  },
+  {
+    key: "wifi",
+    en: "Wireless connectivity",
+    de: "Drahtlose Verbindung",
+    options: [
+      ["wifi5", "Wi-Fi 5 or newer", "Wi-Fi 5 oder neuer"],
+      ["wifi6", "Wi-Fi 6 or newer", "Wi-Fi 6 oder neuer"],
+      ["wifi6e", "Wi-Fi 6E or newer", "Wi-Fi 6E oder neuer"],
+      ["wifi7", "Wi-Fi 7", "Wi-Fi 7"],
+    ],
+  },
 ];
 const rankSections = [
- {id:"hits",en:"Top 10 by Hits",de:"Top 10 nach Aufrufen",column:"Device",columnDe:"Gerät",metric:"Hits",metricDe:"Aufrufe"},
- {id:"comparisons",en:"Top 10 by Comparisons",de:"Top 10 nach Vergleichen",column:"Comparison",columnDe:"Vergleich",metric:"Submissions",metricDe:"Vergleiche"},
+  {
+    id: "hits",
+    en: "Top 10 by Hits",
+    de: "Top 10 nach Aufrufen",
+    column: "Device",
+    columnDe: "Gerät",
+    metric: "Hits",
+    metricDe: "Aufrufe",
+  },
+  {
+    id: "comparisons",
+    en: "Top 10 by Comparisons",
+    de: "Top 10 nach Vergleichen",
+    column: "Comparison",
+    columnDe: "Vergleich",
+    metric: "Submissions",
+    metricDe: "Vergleiche",
+  },
 ];
 const quickAnswers = [
- {q:"Should I upgrade or replace my PC?",de:"PC aufrüsten oder ersetzen?",a:"Identify the bottleneck first. An SSD or additional RAM may help a supported PC; compare repair cost, performance and security-update support before replacing it.",ad:"Ermitteln Sie zuerst den Engpass. Eine SSD oder mehr RAM kann helfen. Vergleichen Sie Reparaturkosten, Leistung und Sicherheitsupdates vor dem Austausch.",href:"/guides/",tags:"upgrade replace ram ssd slow pc aufrüsten langsam"},
- {q:"What matters when choosing a laptop?",de:"Worauf kommt es beim Laptop-Kauf an?",a:"Start with the user and workload. Consider processor, memory, storage, display, battery, weight, ports and support rather than just a product name.",ad:"Beginnen Sie mit Nutzer und Aufgaben. Beachten Sie Prozessor, RAM, Speicher, Display, Akku, Gewicht, Anschlüsse und Support.",href:"/computers/reviews/?device=laptops",tags:"laptop notebook buying battery screen akku kaufen"},
- {q:"How does ONOCRA compare devices?",de:"Wie vergleicht ONOCRA Geräte?",a:"The comparison follows your needs and priorities, then assesses generation changes, value and independent evidence where available.",ad:"Der Vergleich folgt Ihren Bedürfnissen und Prioritäten und berücksichtigt Generationswechsel, Preis-Leistung und unabhängige Belege, sofern verfügbar.",href:"/computers/reviews/",tags:"compare reviews value gl vm isr vergleich tests"},
- {q:"How do I find sellers in my country?",de:"Wie finde ich Händler in meinem Land?",a:"Choose US, UK or Germany and browse the regional seller directory below. External links are general store destinations, not verified model offers.",ad:"Wählen Sie USA, UK oder Deutschland und öffnen Sie das Händlerverzeichnis. Externe Links sind allgemeine Händlerseiten, keine geprüften Modellangebote.",href:"#sellers",tags:"seller shop price buy region händler preis kaufen"},
+  {
+    q: "Should I upgrade or replace my PC?",
+    de: "PC aufrüsten oder ersetzen?",
+    a: "Identify the bottleneck first. An SSD or additional RAM may help a supported PC; compare repair cost, performance and security-update support before replacing it.",
+    ad: "Ermitteln Sie zuerst den Engpass. Eine SSD oder mehr RAM kann helfen. Vergleichen Sie Reparaturkosten, Leistung und Sicherheitsupdates vor dem Austausch.",
+    href: "/guides/",
+    tags: "upgrade replace ram ssd slow pc aufrüsten langsam",
+  },
+  {
+    q: "What matters when choosing a laptop?",
+    de: "Worauf kommt es beim Laptop-Kauf an?",
+    a: "Start with the user and workload. Consider processor, memory, storage, display, battery, weight, ports and support rather than just a product name.",
+    ad: "Beginnen Sie mit Nutzer und Aufgaben. Beachten Sie Prozessor, RAM, Speicher, Display, Akku, Gewicht, Anschlüsse und Support.",
+    href: "/computers/reviews/?device=laptops",
+    tags: "laptop notebook buying battery screen akku kaufen",
+  },
+  {
+    q: "How does ONOCRA compare devices?",
+    de: "Wie vergleicht ONOCRA Geräte?",
+    a: "The comparison follows your needs and priorities, then assesses generation changes, value and independent evidence where available.",
+    ad: "Der Vergleich folgt Ihren Bedürfnissen und Prioritäten und berücksichtigt Generationswechsel, Preis-Leistung und unabhängige Belege, sofern verfügbar.",
+    href: "/computers/reviews/",
+    tags: "compare reviews value gl vm isr vergleich tests",
+  },
+  {
+    q: "How do I find sellers in my country?",
+    de: "Wie finde ich Händler in meinem Land?",
+    a: "Choose US, UK or Germany and browse the regional seller directory below. External links are general store destinations, not verified model offers.",
+    ad: "Wählen Sie USA, UK oder Deutschland und öffnen Sie das Händlerverzeichnis. Externe Links sind allgemeine Händlerseiten, keine geprüften Modellangebote.",
+    href: "#sellers",
+    tags: "seller shop price buy region händler preis kaufen",
+  },
 ];
-const copy=(en:string,de:string)=>({"data-cg-en":en,"data-cg-de":de});
+const copy = (en: string, de: string) => ({
+  "data-cg-en": en,
+  "data-cg-de": de,
+});
 // Static decorative SVG: no external artwork, scripts or repeated SVG IDs.
 const botanicalSprig = `<g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M4 83C38 70 58 39 100 29S151 15 174 4"/><path d="M32 70Q21 53 24 39M49 57Q68 61 87 50M76 40Q65 25 73 13M114 25Q133 31 149 22"/></g><g fill="currentColor" opacity=".67"><path d="M24 39Q4 37 11 18Q32 20 24 39Z"/><path d="M34 66Q10 66 5 49Q26 43 34 66Z"/><path d="M48 57Q51 39 72 40Q76 54 48 57Z"/><path d="M76 40Q55 34 58 16Q79 17 76 40Z"/><path d="M88 49Q101 31 122 39Q116 57 88 49Z"/><path d="M105 28Q98 6 120 3Q135 20 105 28Z"/><path d="M132 25Q147 7 166 13Q164 30 132 25Z"/></g><g fill="var(--cg-botanical-gold,#b69a57)" opacity=".85"><circle cx="73" cy="13" r="2.7"/><circle cx="87" cy="50" r="2.4"/><circle cx="174" cy="4" r="2.8"/><circle cx="167" cy="8" r="1.6"/></g>`;
-const fallbackLogo="/Header/logonamehero.png";
-const lightLogo=asset("/Header/logonamehero.onocra-optimized.webp")?"/Header/logonamehero.onocra-optimized.webp":fallbackLogo;
-const darkLogo=asset("/Header/logonamehero-dark.onocra-optimized.webp")?"/Header/logonamehero-dark.onocra-optimized.webp":"/Header/logonamehero-dark.png";
+const fallbackLogo = "/Header/logonamehero.png";
+const lightLogo = asset("/Header/logonamehero.onocra-optimized.webp")
+  ? "/Header/logonamehero.onocra-optimized.webp"
+  : fallbackLogo;
+const darkLogo = asset("/Header/logonamehero-dark.onocra-optimized.webp")
+  ? "/Header/logonamehero-dark.onocra-optimized.webp"
+  : "/Header/logonamehero-dark.png";
 ---
-<Layout title="Computers & Laptops Galleries | ONOCRA" description="Explore six computer brands, compare independently and choose with confidence. Model research integration is pending.">
-<main id="main-content" class="cg" data-computer-gallery>
-  <header class="cg-hero">
-    <svg class="cg-botanical cg-botanical-header-left" viewBox="0 0 180 88" aria-hidden="true" focusable="false" set:html={botanicalSprig}></svg>
-    <svg class="cg-botanical cg-botanical-header-right" viewBox="0 0 180 88" aria-hidden="true" focusable="false" set:html={botanicalSprig}></svg>
-    <div class="cg-head-row">
-      <a href="/" data-astro-reload aria-label="ONOCRA Home"><img class="cg-logo-light" src={lightLogo} alt="ONOCRA — TechnoNavigation Made Easy" width="2048" height="682"/><img class="cg-logo-dark" src={darkLogo} alt="" width="2172" height="724"/></a>
-      <div class="cg-head-tools"><form action="/search/" role="search" method="get" data-astro-reload><input type="search" name="q" aria-label="Search ONOCRA" placeholder="Search ONOCRA…" required/><button type="submit" aria-label="Search">⌕</button></form><button id="theme-btn" type="button" title="Change appearance" aria-label="Change appearance">◐</button></div>
-    </div>
-    <nav class="cg-top-nav" aria-label="Gallery navigation"><strong {...copy("Computers & Laptops Galleries","Computer- & Laptop-Galerien")}>Computers &amp; Laptops Galleries</strong><a href="/guides/" data-astro-reload {...copy("Diagnostics & Guides","Diagnose & Ratgeber")}>Diagnostics &amp; Guides</a><a href="/computers/#family-heading" data-astro-reload {...copy("Digital Parenting","Digitale Erziehung")}>Digital Parenting</a><a href="/safety/" data-astro-reload {...copy("Digital Security","Digitale Sicherheit")}>Digital Security</a><a href="/computers/flagship-reviews/" data-astro-reload {...copy("Reviews","Tests")}>Reviews</a><a class="cg-primary" data-cg-compare href="/computers/reviews/?device=computers" data-astro-reload {...copy("Compare","Vergleichen")}>Compare</a></nav>
-  </header>
-  <nav class="cg-language" aria-label="Language and help"><button type="button" data-lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="de" aria-pressed="false" title="Deutsch">DE</button><button type="button" class="cg-ask" data-open="cg-help" title="Ask ONOCRA" aria-label="Ask ONOCRA"><img src="/computers/useful-computers.webp" alt=""/><span>Ask</span></button></nav>
-  <div class="cg-layout">
-    <aside class="cg-side"><div class="cg-side-nav-zone"><div class="cg-botanical-side" aria-hidden="true"><svg class="cg-botanical" viewBox="0 0 180 88" focusable="false" set:html={botanicalSprig}></svg><span></span><svg class="cg-botanical" viewBox="0 0 180 88" focusable="false" set:html={botanicalSprig}></svg></div><nav aria-label="Gallery sections">{side.map(([icon,en,de,href])=>href==="#policy"?<button type="button" data-open="cg-policy-dialog"><i aria-hidden="true">{icon}</i><span {...copy(en,de)}>{en}</span></button>:<a href={href} data-astro-reload={href.startsWith("/")?true:undefined}><i aria-hidden="true">{icon}</i><span {...copy(en,de)}>{en}</span></a>)}<button type="button" data-track-jump="new"><i aria-hidden="true">▯</i><span {...copy("New models","Neue Modelle")}>New models</span></button><button type="button" data-track-jump="refurbished"><i aria-hidden="true">♻</i><span {...copy("Refurbished","Generalüberholt")}>Refurbished</span></button><div class="cg-side-rule"></div>{brandList.map(b=><button type="button" data-jump={b.name}>{b.logo?<img src={b.logo} alt="" width="38" height="24"/>:<i aria-hidden="true">▦</i>}<span>{b.name}</span></button>)}<button type="button" data-open="cg-method" {...copy("How comparison works","So funktioniert der Vergleich")}>How comparison works</button></nav></div><article class="cg-panel cg-month" data-rail="month"><p class="cg-kicker">ONOCRA.TECH</p><h3 {...copy("Model of the Month","Modell des Monats")}>Model of the Month</h3><p {...copy("Coming soon","In Kürze")}>Coming soon</p></article>{["models","sellers"].map(slot=><div class="cg-ad cg-side-ad" data-rail={slot} aria-label="Advertising space"><span aria-hidden="true">⚑</span><strong {...copy("ADVERTISEMENT","WERBUNG")}>ADVERTISEMENT</strong><small {...copy("Reserved space","Reservierter Platz")}>Reserved space</small><a href="/contact/" {...copy("Advertising enquiries ↗","Werbeanfragen ↗")}>Advertising enquiries ↗</a></div>)}</aside>
-    <div class="cg-content">
-      <nav class="cg-crumb" aria-label="Breadcrumb"><a href="/" {...copy("Home","Startseite")}>Home</a> › <a href="/computers/" {...copy("Computers & Laptops","Computer & Laptops")}>Computers &amp; Laptops</a> › <span data-device-title>Computers Gallery</span></nav>
-      <div class="cg-intro"><svg class="cg-botanical cg-botanical-intro-left" viewBox="0 0 180 88" aria-hidden="true" focusable="false" set:html={botanicalSprig}></svg><svg class="cg-botanical cg-botanical-intro-right" viewBox="0 0 180 88" aria-hidden="true" focusable="false" set:html={botanicalSprig}></svg><div><p class="cg-kicker" {...copy("ONOCRA · CHOOSE WITH CONFIDENCE","ONOCRA · SICHER ENTSCHEIDEN")}>ONOCRA · CHOOSE WITH CONFIDENCE</p><h1 {...copy("Gallery","Galerie")}>Gallery</h1></div><nav class="cg-switch" aria-label="Choose device type"><a href="?device=computers" data-device="computers" data-astro-reload aria-current="page" {...copy("Computers","Computer")}>Computers</a><a href="?device=laptops" data-device="laptops" data-astro-reload {...copy("Laptops","Laptops")}>Laptops</a></nav><p {...copy("Compare independently. Choose with confidence.","Unabhängig vergleichen. Sicher entscheiden.")}>Compare independently. Choose with confidence.</p></div>
-      <div class="cg-opening">
-        <section id="motion" class="cg-panel"><div class="cg-heading"><div><h2 {...copy("Motion in Action","Technik in Bewegung")}>Motion in Action</h2><p {...copy("Experience technology in motion.","Erleben Sie Technik in Bewegung.")}>Experience technology in motion.</p></div><label><span {...copy("Brand","Marke")}>Brand</span> <select data-motion-brand>{brandList.map(b=><option value={b.name} data-video={b.video} data-poster={b.poster}>{b.name}</option>)}</select></label></div>
-          <div class="cg-cinema"><video data-motion-video controls muted playsinline preload="none" hidden aria-label="ONOCRA brand feature"></video><div class="cg-cover" data-cover><img data-poster hidden alt=""/><div class="cg-cover-text" data-cover-text><strong>ONOCRA.TECH</strong><span data-motion-name>Apple</span><small {...copy("Motion in Action","Technik in Bewegung")}>Motion in Action</small></div><button data-play type="button" aria-label="Play or replay" hidden>▶</button></div></div><p data-motion-status role="status" class="cg-small"></p>
-        </section>
-        <section id="scope" class="cg-panel cg-scope"><p class="cg-kicker" {...copy("OUR RESEARCH SCOPE","UNSER RECHERCHEUMFANG")}>OUR RESEARCH SCOPE</p><h2 {...copy("Focused Areas","Schwerpunkte")}>Focused Areas</h2><div class="cg-scope-brands">{brandList.map(b=><span>{b.logo&&<img src={b.logo} alt="" width="70" height="35"/>}<b>{b.name}</b></span>)}</div>{regions.map(r=><div class="cg-country"><img src={r.flag} alt="" width="35" height="22"/><span {...copy(r.name,r.de)}>{r.name}</span><small>{r.currency}</small></div>)}<button class="cg-wide" type="button" data-open="cg-method" {...copy("Our methodology →","Unsere Methodik →")}>Our methodology →</button></section>
-      </div>
-      <section class="cg-ad" id="advertising" aria-label="Advertising space"><span aria-hidden="true">⚑</span><strong {...copy("ADVERTISEMENT · RESERVED SPACE","WERBUNG · RESERVIERTER PLATZ")}>ADVERTISEMENT · RESERVED SPACE</strong><p {...copy("Brand campaigns & selected advertising partners","Markenkampagnen & ausgewählte Werbepartner")}>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" {...copy("Advertising enquiries ↗","Werbeanfragen ↗")}>Advertising enquiries ↗</a></section>
-      <div class="cg-upper">
-        <section class="cg-panel" id="find"><h2 class="cg-bar" {...copy("Find your device","Gerät finden")}>Find your device</h2><div class="cg-filters"><label><span {...copy("Brand","Marke")}>Brand</span><select data-filter="brand"><option value="" {...copy("All six brands","Alle sechs Marken")}>All six brands</option>{brandList.map(b=><option value={b.name}>{b.name}</option>)}</select></label><label><span {...copy("Region","Region")}>Region</span><select data-filter="region">{regions.map(r=><option value={r.code} {...copy(r.name,r.de)}>{r.name}</option>)}</select></label><label><span {...copy("Condition","Zustand")}>Condition</span><select data-filter="track"><option value="" {...copy("All conditions","Alle Zustände")}>All conditions</option><option value="new" {...copy("New","Neu")}>New</option><option value="refurbished" {...copy("Refurbished","Generalüberholt")}>Refurbished</option></select></label>{specFilters.map(f=><label data-laptop-only={f.laptop?"yes":undefined}><span {...copy(f.en,f.de)}>{f.en}</span><select data-spec-filter={f.key}><option value="" {...copy("Any / not specified","Beliebig / nicht festgelegt")}>Any / not specified</option>{f.options.map(([value,en,de])=><option value={value} {...copy(en,de)}>{en}</option>)}</select></label>)}</div><div class="cg-filter-actions"><input type="search" data-brand-search placeholder="Search brand or model…" aria-label="Search brand or model"/><button type="button" data-apply class="cg-primary" {...copy("Show matches","Treffer anzeigen")}>Show matches</button><button type="button" data-reset {...copy("Reset","Zurücksetzen")}>Reset</button></div><p class="cg-small" {...copy("Choose specification preferences above. These are proposed filter categories, not verified specifications for any model; actual model matching begins after the approved catalogue is integrated.","Wählen Sie Ausstattungspräferenzen. Dies sind vorgeschlagene Filterkategorien, keine geprüften Modelldaten. Modelltreffer sind erst nach Freigabe des Katalogs möglich.")}>Choose specification preferences above. These are proposed filter categories, not verified specifications for any model; actual model matching begins after the approved catalogue is integrated.</p><p data-filter-status class="cg-small" role="status"></p></section>
-        <section id="popular" class="cg-panel cg-rankings" aria-label="Popularity rankings">{rankSections.map(r=><section class="cg-rank-panel" id={`popular-${r.id}`}><header class="cg-rank-header"><h2 {...copy(r.en,r.de)}>{r.en}</h2><button type="button" data-insights={r.id} data-open="cg-insights" {...copy("Regional insights ↗","Regionale Einblicke ↗")}>Regional insights ↗</button><small {...copy("Coming soon","In Kürze")}>Coming soon</small></header><div class="cg-rank-scroll"><table><thead><tr><th scope="col">#</th><th scope="col" {...copy(r.column,r.columnDe)}>{r.column}</th><th scope="col" {...copy(r.metric,r.metricDe)}>{r.metric}</th></tr></thead><tbody>{Array.from({length:10},(_,i)=><tr><td>{String(i+1).padStart(2,"0")}</td><td>—</td><td>—</td></tr>)}</tbody></table></div></section>)}<p class="cg-small" {...copy("Rankings are awaiting verified popularity data. No simulated counts or positions.","Ranglisten warten auf geprüfte Nutzungsdaten. Keine simulierten Zahlen oder Platzierungen.")}>Rankings are awaiting verified popularity data. No simulated counts or positions.</p></section>
-      </div>
-      <section id="shelves"><div class="cg-heading"><div><h2 {...copy("Explore the Gallery","Galerie entdecken")}>Explore the Gallery</h2><p {...copy("New and refurbished shelves for each brand.","Neue und generalüberholte Geräte je Marke.")}>New and refurbished shelves for each brand.</p></div></div><p class="cg-notice" {...copy("Design preview: model identities, prices and specifications will appear after the computer and laptop catalogue is approved. No model availability is implied.","Designvorschau: Modelle, Preise und Daten erscheinen nach Freigabe des Katalogs. Keine Aussage zur Verfügbarkeit.")}>Design preview: model identities, prices and specifications will appear after the computer and laptop catalogue is approved. No model availability is implied.</p>
-        {brandList.map(b=><article class="cg-brand" data-brand={b.name} id={`brand-${b.slug}`}><header class="cg-brand-head">{b.logo&&<img src={b.logo} width="92" height="48" alt=""/>}<h2>{b.name}</h2><a href={b.url} target="_blank" rel="noopener noreferrer" {...copy("Official manufacturer ↗","Offizieller Hersteller ↗")}>Official manufacturer ↗</a></header>{(["new","refurbished"] as const).map(track=><div class="cg-shelf" data-track={track}><h3 {...copy(track==="new"?"New models":"Refurbished models",track==="new"?"Neue Modelle":"Generalüberholte Modelle")}>{track==="new"?"New models":"Refurbished models"}</h3><div class="cg-placeholder-card"><div class="cg-model-photo"><svg viewBox="0 0 100 70" width="100" height="70" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="14" y="8" width="72" height="44" rx="3"/><path d="M40 52v8h20v-8M28 62h44"/><path d="M7 67h86"/></svg><span {...copy("Model image pending","Modellbild ausstehend")}>Model image pending</span></div><div class="cg-model-body"><strong {...copy("Model catalogue pending","Modellkatalog ausstehend")}>Model catalogue pending</strong><small {...copy("Price: not verified · Year: pending","Preis: nicht geprüft · Jahr: ausstehend")}>Price: not verified · Year: pending</small><details><summary {...copy("Specifications","Technische Daten")}>Specifications</summary><dl class="cg-spec-list">{specFilters.filter(f=>f.key!=="price"&&f.key!=="year").map(f=><div data-laptop-only={f.laptop?"yes":undefined}><dt {...copy(f.en,f.de)}>{f.en}</dt><dd {...copy("Not verified","Nicht geprüft")}>Not verified</dd></div>)}</dl><p {...copy("No approved model specification is published yet.","Noch keine freigegebenen Modelldaten veröffentlicht.")}>No approved model specification is published yet.</p></details><button disabled type="button" {...copy("Select for comparison","Zum Vergleich auswählen")}>Select for comparison</button><button disabled type="button" {...copy("Select to buy","Zum Kauf auswählen")}>Select to buy</button></div></div></div>)}
-          <aside class="cg-ad cg-brand-ad" data-rail={`brand-${b.slug}`} data-brand-ad={b.name} aria-label={`${b.name} advertising space`}>
-            <strong {...copy("ADVERTISEMENT","WERBUNG")}>ADVERTISEMENT</strong>
-            <span class="cg-brand-ad-name">{b.name}</span>
-            {b.banner ? <img class="cg-brand-ad-creative" src={b.banner} alt={`${b.name} advertisement`} loading="lazy" decoding="async"/> : <div class="cg-brand-ad-placeholder"><span aria-hidden="true">⚑</span><small {...copy("Reserved brand advertising space","Reservierter Markenwerbeplatz")}>Reserved brand advertising space</small></div>}
-            <a href="/contact/" data-astro-reload {...copy(`Enquire about ${b.name} advertising ↗`,`Werbung für ${b.name} anfragen ↗`)}>Enquire about {b.name} advertising ↗</a>
-          </aside>
-        </article>)}
-        <p data-empty hidden class="cg-notice" {...copy("No brand shelf matches this search. Verified model search is not yet available. Reset the filters.","Kein passendes Markenregal. Geprüfte Modellsuche noch nicht verfügbar. Filter zurücksetzen.")}>No brand shelf matches this search. Verified model search is not yet available. Reset the filters.</p>
-      </section>
-      <section class="cg-ad" id="advertising-sellers" aria-label="Advertising space"><span aria-hidden="true">⚑</span><strong {...copy("ADVERTISEMENT · RESERVED SPACE","WERBUNG · RESERVIERTER PLATZ")}>ADVERTISEMENT · RESERVED SPACE</strong><p {...copy("Brand campaigns & selected advertising partners","Markenkampagnen & ausgewählte Werbepartner")}>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" {...copy("Advertising enquiries ↗","Werbeanfragen ↗")}>Advertising enquiries ↗</a></section>
-      <section id="sellers" class="cg-panel cg-sellers"><p class="cg-kicker" {...copy("CHOOSE · EXTERNAL SELLER PLATFORMS","AUSWÄHLEN · EXTERNE HÄNDLERPLATTFORMEN")}>CHOOSE · EXTERNAL SELLER PLATFORMS</p><h2 {...copy("Sellers Platforms","Händlerplattformen")}>Sellers Platforms</h2><p {...copy("Browse general store destinations. No stock or model offer is asserted.","Allgemeine Händlerseiten. Keine Aussage zu Lagerbestand oder Modellangeboten.")}>Browse general store destinations. No stock or model offer is asserted.</p>{regions.map(r=><div class="cg-region" data-region={r.code}><h3><img src={r.flag} alt="" width="42" height="26"/><span {...copy(r.name,r.de)}>{r.name}</span><small>{r.currency}</small></h3><div class="cg-stores">{r.stores.map(([name,slug,url])=><a href={url} target="_blank" rel="noopener noreferrer">{asset(`/phones/retailers/${slug}.svg`)&&<img src={`/phones/retailers/${slug}.svg`} width="96" height="60" alt=""/>}<strong>{name} ↗</strong></a>)}</div></div>)}<h3 {...copy("Official manufacturer websites","Offizielle Hersteller-Websites")}>Official manufacturer websites</h3><p class="cg-small" {...copy("General manufacturer sites — select your market on the destination site.","Allgemeine Herstellerseiten — wählen Sie Ihre Region auf der Zielseite.")}>General manufacturer sites — select your market on the destination site.</p><div class="cg-manufacturers">{brandList.map(b=><a href={b.url} target="_blank" rel="noopener noreferrer">{b.logo&&<img src={b.logo} alt="" width="85" height="45"/>}<span>{b.name} ↗</span></a>)}</div></section>
-      <section id="policy" class="cg-panel cg-policy"><p class="cg-kicker" {...copy("TRANSPARENCY & INDEPENDENCE","TRANSPARENZ & UNABHÄNGIGKEIT")}>TRANSPARENCY &amp; INDEPENDENCE</p><h2 {...copy("ONOCRA Policy","ONOCRA-Richtlinien")}>ONOCRA Policy</h2><p {...copy("ONOCRA provides independent guidance, not direct sales. Future prices will be indicative, region-specific and linked to evidence. External destinations are not verified offers; verify the configuration, condition and final cost directly with the seller.","ONOCRA bietet unabhängige Orientierung, keinen Direktverkauf. Künftige Richtpreise werden regional und quellenbezogen angegeben. Prüfen Sie Konfiguration, Zustand und Endpreis direkt beim Händler.")}>ONOCRA provides independent guidance, not direct sales. Future prices will be indicative, region-specific and linked to evidence. External destinations are not verified offers; verify the configuration, condition and final cost directly with the seller.</p><button type="button" data-open="cg-policy-dialog" class="cg-primary" {...copy("Read Computers & Laptops policy →","Richtlinien für Computer & Laptops →")}>Read Computers &amp; Laptops policy →</button></section>
-      <section class="cg-ad" id="advertising-footer" aria-label="Advertising space"><span aria-hidden="true">⚑</span><strong {...copy("ADVERTISEMENT · RESERVED SPACE","WERBUNG · RESERVIERTER PLATZ")}>ADVERTISEMENT · RESERVED SPACE</strong><p {...copy("Brand campaigns & selected advertising partners","Markenkampagnen & ausgewählte Werbepartner")}>Brand campaigns &amp; selected advertising partners</p><a href="/contact/" {...copy("Advertising enquiries ↗","Werbeanfragen ↗")}>Advertising enquiries ↗</a></section>
-      <div class="cg-bottom"><a href="/computers/#choose" {...copy("← Back to Computers & Laptops Hub","← Zurück zum Computer- & Laptop-Hub")}>← Back to Computers &amp; Laptops Hub</a><a href="#main-content" {...copy("Back to top ↑","Nach oben ↑")}>Back to top ↑</a></div>
-    </div>
-  </div>
-  <dialog id="cg-help" class="cg-dialog" aria-labelledby="cg-help-title"><div class="cg-dialog-head"><h2 id="cg-help-title">Ask ONOCRA</h2><button type="button" data-close aria-label="Close">×</button></div><p {...copy("Search practical guidance here, or open the full website search.","Suchen Sie praktische Hinweise oder öffnen Sie die Website-Suche.")}>Search practical guidance here, or open the full website search.</p><input data-help-query type="search" placeholder="Ask about your device…" aria-label="Search practical guidance"/><div class="cg-answers">{quickAnswers.map(a=><article data-answer data-tags={a.tags}><h3 {...copy(a.q,a.de)}>{a.q}</h3><p {...copy(a.a,a.ad)}>{a.a}</p><a href={a.href} {...copy("Explore guidance →","Weitere Hinweise →")}>Explore guidance →</a></article>)}</div><p data-help-empty hidden {...copy("No local answer matches. Try the full site search.","Keine passende lokale Antwort. Nutzen Sie die Website-Suche.")}>No local answer matches. Try the full site search.</p><form action="/search/" method="get" data-astro-reload><input type="hidden" name="q" data-full-query/><button type="submit" class="cg-primary" {...copy("Search all ONOCRA →","Ganz ONOCRA durchsuchen →")}>Search all ONOCRA →</button></form></dialog>
-  <dialog id="cg-method" class="cg-dialog" aria-labelledby="cg-method-title"><div class="cg-dialog-head"><h2 id="cg-method-title" {...copy("Three Avenues. One Balanced Verdict.","Drei Ansätze. Ein ausgewogenes Urteil.")}>Three Avenues. One Balanced Verdict.</h2><button type="button" data-close aria-label="Close">×</button></div><h3>GL · Generational Leap</h3><p {...copy("Examine meaningful improvements between generations, not just marketing claims.","Bewerten Sie relevante Verbesserungen zwischen Generationen statt Werbeaussagen.")}>Examine meaningful improvements between generations, not just marketing claims.</p><h3>VM · Value Matrix</h3><p {...copy("Assess value against price, configuration and user priorities when approved evidence exists.","Bewerten Sie Preis-Leistung, Ausstattung und Nutzerprioritäten anhand freigegebener Belege.")}>Assess value against price, configuration and user priorities when approved evidence exists.</p><h3>ISR · Independent Source Reports</h3><p {...copy("Use independent reviews and test evidence where available.","Nutzen Sie unabhängige Tests und Berichte, sofern verfügbar.")}>Use independent reviews and test evidence where available.</p><h3 {...copy("Your balanced verdict","Ihr ausgewogenes Urteil")}>Your balanced verdict</h3><p {...copy("The five steps start with route, user and priorities, then models and an evidence-based verdict.","Die fünf Schritte beginnen mit Route, Nutzer und Prioritäten, dann folgen Modelle und ein belegbasiertes Urteil.")}>The five steps start with route, user and priorities, then models and an evidence-based verdict.</p><a class="cg-primary" data-cg-compare href="/computers/reviews/?device=computers" {...copy("Start comparison →","Vergleich starten →")}>Start comparison →</a> <a href="/computers/flagship-reviews/" {...copy("Editorial reviews →","Redaktionelle Tests →")}>Editorial reviews →</a></dialog>
-   <dialog id="cg-policy-dialog" class="cg-dialog" aria-labelledby="cg-policy-title"><div class="cg-dialog-head"><h2 id="cg-policy-title" {...copy("Computers & Laptops · ONOCRA Policy","Computer & Laptops · ONOCRA-Richtlinien")}>Computers &amp; Laptops · ONOCRA Policy</h2><button type="button" data-close aria-label="Close">×</button></div>
-     <h3 {...copy("Scope and condition","Umfang und Zustand")}>Scope and condition</h3><p {...copy("Apple, Dell, HP, Lenovo, ASUS and Acer across US, UK and Germany. New shelves cover current and previous calendar-year releases; older models belong to the refurbished research track. A shelf label does not guarantee an available offer.","Apple, Dell, HP, Lenovo, ASUS und Acer in USA, UK und Deutschland. Neue Modelle umfassen das aktuelle und vorige Kalenderjahr; ältere Modelle gehören zur Recherche generalüberholter Geräte. Ein Regal garantiert kein Angebot.")}>Apple, Dell, HP, Lenovo, ASUS and Acer across US, UK and Germany. New shelves cover current and previous calendar-year releases; older models belong to the refurbished research track. A shelf label does not guarantee an available offer.</p>
-     <h3 {...copy("Specifications and indicative prices","Technische Daten und Richtpreise")}>Specifications and indicative prices</h3><p {...copy("Publish only approved, source-linked specifications and dated regional price evidence. Match the exact processor, RAM, storage, graphics and other relevant configuration. Manufacturer references and comparable seller references must be distinguished; overseas conversions are not domestic offers. No unverified model price or performance score is published.","Nur freigegebene, quellenbezogene Daten und datierte regionale Preisbelege veröffentlichen. Prozessor, RAM, Speicher, Grafik und weitere Ausstattung exakt zuordnen. Hersteller- und Händlerreferenzen unterscheiden; umgerechnete Auslandspreise sind keine lokalen Angebote. Keine ungeprüften Preise oder Leistungswerte.")}>Publish only approved, source-linked specifications and dated regional price evidence. Match the exact processor, RAM, storage, graphics and other relevant configuration. Manufacturer references and comparable seller references must be distinguished; overseas conversions are not domestic offers. No unverified model price or performance score is published.</p>
-     <h3 {...copy("Refurbished checks","Prüfung generalüberholter Geräte")}>Refurbished checks</h3><p {...copy("Check professional seller, condition, working functions, included components, battery condition where relevant, warranty, returns and total charges. Exact eligibility thresholds for this catalogue require approval before publication.","Professionellen Händler, Zustand, Funktionen, Zubehör, gegebenenfalls Akkuzustand, Garantie, Rückgabe und Gesamtkosten prüfen. Genaue Zulassungskriterien für diesen Katalog müssen vor Veröffentlichung freigegeben werden.")}>Check professional seller, condition, working functions, included components, battery condition where relevant, warranty, returns and total charges. Exact eligibility thresholds for this catalogue require approval before publication.</p>
-     <h3 {...copy("Editorial independence & seller disclosure","Redaktionelle Unabhängigkeit & Händlerhinweise")}>Editorial independence &amp; seller disclosure</h3><p {...copy("ONOCRA offers guidance, not checkout or direct sales. Seller links are general destinations, not verified offers. Commercial arrangements, if introduced, must be disclosed and must not determine the verdict or rankings. Confirm final price, configuration, delivery, warranty and returns with the seller.","ONOCRA bietet Orientierung, keinen Direktverkauf. Händlerlinks sind allgemeine Ziele, keine geprüften Angebote. Geschäftsbeziehungen müssen offengelegt werden und dürfen Urteil oder Ranglisten nicht bestimmen. Endpreis, Ausstattung, Lieferung, Garantie und Rückgabe beim Händler prüfen.")}>ONOCRA offers guidance, not checkout or direct sales. Seller links are general destinations, not verified offers. Commercial arrangements, if introduced, must be disclosed and must not determine the verdict or rankings. Confirm final price, configuration, delivery, warranty and returns with the seller.</p><a class="cg-primary" href="/policies/#commercial" data-cg-policy-link data-astro-reload {...copy("Full editorial & commercial policy →","Vollständige redaktionelle und kommerzielle Richtlinien →")}>Full editorial &amp; commercial policy →</a>
-   </dialog>
-   <dialog id="cg-insights" class="cg-dialog" aria-labelledby="cg-insights-title"><div class="cg-dialog-head"><h2 id="cg-insights-title" {...copy("Regional popularity insights","Regionale Beliebtheit")}>Regional popularity insights</h2><button type="button" data-close aria-label="Close">×</button></div><div class="cg-insights-controls"><label><span {...copy("Metric","Kennzahl")}>Metric</span><select data-insight-metric><option value="hits" {...copy("Model hits","Modellaufrufe")}>Model hits</option><option value="comparisons" {...copy("Comparisons","Vergleiche")}>Comparisons</option></select></label><label><span {...copy("Region","Region")}>Region</span><select data-insight-market><option value="all" {...copy("All regions","Alle Regionen")}>All regions</option>{regions.map(r=><option value={r.code} {...copy(r.name,r.de)}>{r.name}</option>)}</select></label></div><p class="cg-notice" role="status" data-insight-note></p></dialog>
 
-</main>
-<PhonesFooter compactSiteLinks />
+<Layout
+  title="Computers & Laptops Galleries | ONOCRA"
+  description="Explore six computer brands, compare independently and choose with confidence. Model research integration is pending."
+>
+  <main id="main-content" class="cg" data-computer-gallery>
+    <header class="cg-hero">
+      <svg
+        class="cg-botanical cg-botanical-header-left"
+        viewBox="0 0 180 88"
+        aria-hidden="true"
+        focusable="false"
+        set:html={botanicalSprig}
+      />
+      <svg
+        class="cg-botanical cg-botanical-header-right"
+        viewBox="0 0 180 88"
+        aria-hidden="true"
+        focusable="false"
+        set:html={botanicalSprig}
+      />
+      <div class="cg-head-row">
+        <a href="/" data-astro-reload aria-label="ONOCRA Home"
+          ><img
+            class="cg-logo-light"
+            src={lightLogo}
+            alt="ONOCRA — TechnoNavigation Made Easy"
+            width="2048"
+            height="682"
+          /><img
+            class="cg-logo-dark"
+            src={darkLogo}
+            alt=""
+            width="2172"
+            height="724"
+          /></a
+        >
+        <div class="cg-head-tools">
+          <form action="/search/" role="search" method="get" data-astro-reload>
+            <input
+              type="search"
+              name="q"
+              aria-label="Search ONOCRA"
+              placeholder="Search ONOCRA…"
+              required
+            /><button type="submit" aria-label="Search">⌕</button>
+          </form><button
+            id="theme-btn"
+            type="button"
+            title="Change appearance"
+            aria-label="Change appearance">◐</button
+          >
+        </div>
+      </div>
+      <nav class="cg-top-nav" aria-label="Gallery navigation">
+        <strong
+          {...copy(
+            "Computers & Laptops Galleries",
+            "Computer- & Laptop-Galerien"
+          )}>Computers &amp; Laptops Galleries</strong
+        ><a
+          href="/guides/"
+          data-astro-reload
+          {...copy("Diagnostics & Guides", "Diagnose & Ratgeber")}
+          >Diagnostics &amp; Guides</a
+        ><a
+          href="/computers/#family-heading"
+          data-astro-reload
+          {...copy("Digital Parenting", "Digitale Erziehung")}
+          >Digital Parenting</a
+        ><a
+          href="/safety/"
+          data-astro-reload
+          {...copy("Digital Security", "Digitale Sicherheit")}
+          >Digital Security</a
+        ><a
+          href="/computers/flagship-reviews/"
+          data-astro-reload
+          {...copy("Reviews", "Tests")}>Reviews</a
+        ><a
+          class="cg-primary"
+          data-cg-compare
+          href="/computers/reviews/?device=computers"
+          data-astro-reload
+          {...copy("Compare", "Vergleichen")}>Compare</a
+        >
+      </nav>
+    </header>
+    <nav class="cg-language" aria-label="Language and help">
+      <button type="button" data-lang="en" aria-pressed="true" title="English"
+        >EN</button
+      ><button type="button" data-lang="de" aria-pressed="false" title="Deutsch"
+        >DE</button
+      ><button
+        type="button"
+        class="cg-ask"
+        data-open="cg-help"
+        title="Ask ONOCRA"
+        aria-label="Ask ONOCRA"
+        ><img src="/computers/useful-computers.webp" alt="" /><span>Ask</span
+        ></button
+      >
+    </nav>
+    <div class="cg-layout">
+      <aside class="cg-side">
+        <div class="cg-side-nav-zone">
+          <div class="cg-botanical-side" aria-hidden="true">
+            <svg
+              class="cg-botanical"
+              viewBox="0 0 180 88"
+              focusable="false"
+              set:html={botanicalSprig}
+            /><span></span><svg
+              class="cg-botanical"
+              viewBox="0 0 180 88"
+              focusable="false"
+              set:html={botanicalSprig}
+            />
+          </div><nav aria-label="Gallery sections">
+            {
+              side.map(([icon, en, de, href]) =>
+                href === "#policy" ? (
+                  <button type="button" data-open="cg-policy-dialog">
+                    <>
+                      <i aria-hidden="true">{icon}</i>
+                      <span {...copy(en, de)}>{en}</span>
+                    </>
+                  </button>
+                ) : (
+                  <a
+                    href={href}
+                    data-astro-reload={href.startsWith("/") ? true : undefined}
+                  >
+                    <>
+                      <i aria-hidden="true">{icon}</i>
+                      <span {...copy(en, de)}>{en}</span>
+                    </>
+                  </a>
+                )
+              )
+            }<button type="button" data-track-jump="new"
+              ><i aria-hidden="true">▯</i><span
+                {...copy("New models", "Neue Modelle")}>New models</span
+              ></button
+            ><button type="button" data-track-jump="refurbished"
+              ><i aria-hidden="true">♻</i><span
+                {...copy("Refurbished", "Generalüberholt")}>Refurbished</span
+              ></button
+            ><div class="cg-side-rule"></div>{
+              brandList.map(b => (
+                <button type="button" data-jump={b.name}>
+                  {b.logo ? (
+                    <img src={b.logo} alt="" width="38" height="24" />
+                  ) : (
+                    <i aria-hidden="true">▦</i>
+                  )}
+                  <span>{b.name}</span>
+                </button>
+              ))
+            }<button
+              type="button"
+              data-open="cg-method"
+              {...copy("How comparison works", "So funktioniert der Vergleich")}
+              >How comparison works</button
+            >
+          </nav>
+        </div><article class="cg-panel cg-month" data-rail="month">
+          <p class="cg-kicker">ONOCRA.TECH</p><h3
+            {...copy("Model of the Month", "Modell des Monats")}
+          >
+            Model of the Month
+          </h3><p {...copy("Coming soon", "In Kürze")}>Coming soon</p>
+        </article>{
+          ["models", "sellers"].map(slot => (
+            <div
+              class="cg-ad cg-side-ad"
+              data-rail={slot}
+              aria-label="Advertising space"
+            >
+              <>
+                <span aria-hidden="true">⚑</span>
+                <strong {...copy("ADVERTISEMENT", "WERBUNG")}>
+                  ADVERTISEMENT
+                </strong>
+                <small {...copy("Reserved space", "Reservierter Platz")}>
+                  Reserved space
+                </small>
+                <a
+                  href="/contact/"
+                  {...copy("Advertising enquiries ↗", "Werbeanfragen ↗")}
+                >
+                  Advertising enquiries ↗
+                </a>
+              </>
+            </div>
+          ))
+        }
+      </aside>
+      <div class="cg-content">
+        <nav class="cg-crumb" aria-label="Breadcrumb">
+          <a href="/" {...copy("Home", "Startseite")}>Home</a> › <a
+            href="/computers/"
+            {...copy("Computers & Laptops", "Computer & Laptops")}
+            >Computers &amp; Laptops</a
+          > › <span data-device-title>Computers Gallery</span>
+        </nav>
+        <div class="cg-intro">
+          <svg
+            class="cg-botanical cg-botanical-intro-left"
+            viewBox="0 0 180 88"
+            aria-hidden="true"
+            focusable="false"
+            set:html={botanicalSprig}
+          /><svg
+            class="cg-botanical cg-botanical-intro-right"
+            viewBox="0 0 180 88"
+            aria-hidden="true"
+            focusable="false"
+            set:html={botanicalSprig}
+          /><div>
+            <p
+              class="cg-kicker"
+              {...copy(
+                "ONOCRA · CHOOSE WITH CONFIDENCE",
+                "ONOCRA · SICHER ENTSCHEIDEN"
+              )}
+            >
+              ONOCRA · CHOOSE WITH CONFIDENCE
+            </p><h1 {...copy("Gallery", "Galerie")}>Gallery</h1>
+          </div><nav class="cg-switch" aria-label="Choose device type">
+            <a
+              href="?device=computers"
+              data-device="computers"
+              data-astro-reload
+              aria-current="page"
+              {...copy("Computers", "Computer")}>Computers</a
+            ><a
+              href="?device=laptops"
+              data-device="laptops"
+              data-astro-reload
+              {...copy("Laptops", "Laptops")}>Laptops</a
+            >
+          </nav><p
+            {...copy(
+              "Compare independently. Choose with confidence.",
+              "Unabhängig vergleichen. Sicher entscheiden."
+            )}
+          >
+            Compare independently. Choose with confidence.
+          </p>
+        </div>
+        <div class="cg-opening">
+          <section id="motion" class="cg-panel">
+            <div class="cg-heading">
+              <div>
+                <h2 {...copy("Motion in Action", "Technik in Bewegung")}>
+                  Motion in Action
+                </h2><p
+                  {...copy(
+                    "Experience technology in motion.",
+                    "Erleben Sie Technik in Bewegung."
+                  )}
+                >
+                  Experience technology in motion.
+                </p>
+              </div><label
+                ><span {...copy("Brand", "Marke")}>Brand</span>
+                <select data-motion-brand
+                  >{
+                    brandList.map(b => (
+                      <option
+                        value={b.name}
+                        data-video={b.video}
+                        data-poster={b.poster}
+                      >
+                        {b.name}
+                      </option>
+                    ))
+                  }</select
+                ></label
+              >
+            </div>
+            <div class="cg-cinema">
+              <video
+                data-motion-video
+                controls
+                muted
+                playsinline
+                preload="none"
+                hidden
+                aria-label="ONOCRA brand feature"></video><div
+                class="cg-cover"
+                data-cover
+              >
+                <img data-poster hidden alt="" /><div
+                  class="cg-cover-text"
+                  data-cover-text
+                >
+                  <strong>ONOCRA.TECH</strong><span data-motion-name>Apple</span
+                  ><small {...copy("Motion in Action", "Technik in Bewegung")}
+                    >Motion in Action</small
+                  >
+                </div><button
+                  data-play
+                  type="button"
+                  aria-label="Play or replay"
+                  hidden>▶</button
+                >
+              </div>
+            </div><p data-motion-status role="status" class="cg-small"></p>
+          </section>
+          <section id="scope" class="cg-panel cg-scope">
+            <p
+              class="cg-kicker"
+              {...copy("OUR RESEARCH SCOPE", "UNSER RECHERCHEUMFANG")}
+            >
+              OUR RESEARCH SCOPE
+            </p><h2 {...copy("Focused Areas", "Schwerpunkte")}>
+              Focused Areas
+            </h2><div class="cg-scope-brands">
+              {
+                brandList.map(b => (
+                  <span>
+                    {b.logo && (
+                      <img src={b.logo} alt="" width="70" height="35" />
+                    )}
+                    <b>{b.name}</b>
+                  </span>
+                ))
+              }
+            </div>{
+              regions.map(r => (
+                <div class="cg-country">
+                  <>
+                    <img src={r.flag} alt="" width="35" height="22" />
+                    <span {...copy(r.name, r.de)}>{r.name}</span>
+                    <small>{r.currency}</small>
+                  </>
+                </div>
+              ))
+            }<button
+              class="cg-wide"
+              type="button"
+              data-open="cg-method"
+              {...copy("Our methodology →", "Unsere Methodik →")}
+              >Our methodology →</button
+            >
+          </section>
+        </div>
+        <section class="cg-ad" id="advertising" aria-label="Advertising space">
+          <span aria-hidden="true">⚑</span><strong
+            {...copy(
+              "ADVERTISEMENT · RESERVED SPACE",
+              "WERBUNG · RESERVIERTER PLATZ"
+            )}>ADVERTISEMENT · RESERVED SPACE</strong
+          ><p
+            {...copy(
+              "Brand campaigns & selected advertising partners",
+              "Markenkampagnen & ausgewählte Werbepartner"
+            )}
+          >
+            Brand campaigns &amp; selected advertising partners
+          </p><a
+            href="/contact/"
+            {...copy("Advertising enquiries ↗", "Werbeanfragen ↗")}
+            >Advertising enquiries ↗</a
+          >
+        </section>
+        <div class="cg-upper">
+          <section class="cg-panel" id="find">
+            <h2 class="cg-bar" {...copy("Find your device", "Gerät finden")}>
+              Find your device
+            </h2><div class="cg-filters">
+              <label
+                ><span {...copy("Brand", "Marke")}>Brand</span><select
+                  data-filter="brand"
+                  ><option
+                    value=""
+                    {...copy("All six brands", "Alle sechs Marken")}
+                    >All six brands</option
+                  >{
+                    brandList.map(b => <option value={b.name}>{b.name}</option>)
+                  }</select
+                ></label
+              ><label
+                ><span {...copy("Region", "Region")}>Region</span><select
+                  data-filter="region"
+                  >{
+                    regions.map(r => (
+                      <option value={r.code} {...copy(r.name, r.de)}>
+                        {r.name}
+                      </option>
+                    ))
+                  }</select
+                ></label
+              ><label
+                ><span {...copy("Condition", "Zustand")}>Condition</span><select
+                  data-filter="track"
+                  ><option value="" {...copy("All conditions", "Alle Zustände")}
+                    >All conditions</option
+                  ><option value="new" {...copy("New", "Neu")}>New</option
+                  ><option
+                    value="refurbished"
+                    {...copy("Refurbished", "Generalüberholt")}
+                    >Refurbished</option
+                  ></select
+                ></label
+              >{
+                specFilters.map(f => (
+                  <label data-laptop-only={f.laptop ? "yes" : undefined}>
+                    <>
+                      <span {...copy(f.en, f.de)}>{f.en}</span>
+                      <select data-spec-filter={f.key}>
+                        <option
+                          value=""
+                          {...copy(
+                            "Any / not specified",
+                            "Beliebig / nicht festgelegt"
+                          )}
+                        >
+                          Any / not specified
+                        </option>
+                        {f.options.map(([value, en, de]) => (
+                          <option value={value} {...copy(en, de)}>
+                            {en}
+                          </option>
+                        ))}
+                      </select>
+                    </>
+                  </label>
+                ))
+              }
+            </div><div class="cg-filter-actions">
+              <input
+                type="search"
+                data-brand-search
+                placeholder="Search brand or model…"
+                aria-label="Search brand or model"
+              /><button
+                type="button"
+                data-apply
+                class="cg-primary"
+                {...copy("Show matches", "Treffer anzeigen")}
+                >Show matches</button
+              ><button
+                type="button"
+                data-reset
+                {...copy("Reset", "Zurücksetzen")}>Reset</button
+              >
+            </div><p
+              class="cg-small"
+              {...copy(
+                "Choose specification preferences above. These are proposed filter categories, not verified specifications for any model; actual model matching begins after the approved catalogue is integrated.",
+                "Wählen Sie Ausstattungspräferenzen. Dies sind vorgeschlagene Filterkategorien, keine geprüften Modelldaten. Modelltreffer sind erst nach Freigabe des Katalogs möglich."
+              )}
+            >
+              Choose specification preferences above. These are proposed filter
+              categories, not verified specifications for any model; actual
+              model matching begins after the approved catalogue is integrated.
+            </p><p data-filter-status class="cg-small" role="status"></p>
+          </section>
+          <section
+            id="popular"
+            class="cg-panel cg-rankings"
+            aria-label="Popularity rankings"
+          >
+            {
+              rankSections.map(r => (
+                <section class="cg-rank-panel" id={`popular-${r.id}`}>
+                  <>
+                    <header class="cg-rank-header">
+                      <>
+                        <h2 {...copy(r.en, r.de)}>{r.en}</h2>
+                        <button
+                          type="button"
+                          data-insights={r.id}
+                          data-open="cg-insights"
+                          {...copy(
+                            "Regional insights ↗",
+                            "Regionale Einblicke ↗"
+                          )}
+                        >
+                          Regional insights ↗
+                        </button>
+                        <small {...copy("Coming soon", "In Kürze")}>
+                          Coming soon
+                        </small>
+                      </>
+                    </header>
+                    <div class="cg-rank-scroll">
+                      <table>
+                        <>
+                          <thead>
+                            <tr>
+                              <>
+                                <th scope="col">#</th>
+                                <th scope="col" {...copy(r.column, r.columnDe)}>
+                                  {r.column}
+                                </th>
+                                <th scope="col" {...copy(r.metric, r.metricDe)}>
+                                  {r.metric}
+                                </th>
+                              </>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {Array.from({ length: 10 }, (_, i) => (
+                              <tr>
+                                <td>{String(i + 1).padStart(2, "0")}</td>
+                                <td>—</td>
+                                <td>—</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </>
+                      </table>
+                    </div>
+                  </>
+                </section>
+              ))
+            }<p
+              class="cg-small"
+              {...copy(
+                "Rankings are awaiting verified popularity data. No simulated counts or positions.",
+                "Ranglisten warten auf geprüfte Nutzungsdaten. Keine simulierten Zahlen oder Platzierungen."
+              )}
+            >
+              Rankings are awaiting verified popularity data. No simulated
+              counts or positions.
+            </p>
+          </section>
+        </div>
+        <section id="shelves">
+          <div class="cg-heading">
+            <div>
+              <h2 {...copy("Explore the Gallery", "Galerie entdecken")}>
+                Explore the Gallery
+              </h2><p
+                {...copy(
+                  "New and refurbished shelves for each brand.",
+                  "Neue und generalüberholte Geräte je Marke."
+                )}
+              >
+                New and refurbished shelves for each brand.
+              </p>
+            </div>
+          </div><p
+            class="cg-notice"
+            {...copy(
+              "Design preview: model identities, prices and specifications will appear after the computer and laptop catalogue is approved. No model availability is implied.",
+              "Designvorschau: Modelle, Preise und Daten erscheinen nach Freigabe des Katalogs. Keine Aussage zur Verfügbarkeit."
+            )}
+          >
+            Design preview: model identities, prices and specifications will
+            appear after the computer and laptop catalogue is approved. No model
+            availability is implied.
+          </p>
+          {
+            brandList.map(b => (
+              <article
+                class="cg-brand"
+                data-brand={b.name}
+                id={`brand-${b.slug}`}
+              >
+                <header class="cg-brand-head">
+                  {b.logo && <img src={b.logo} width="92" height="48" alt="" />}
+                  <h2>{b.name}</h2>
+                  <a
+                    href={b.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...copy(
+                      "Official manufacturer ↗",
+                      "Offizieller Hersteller ↗"
+                    )}
+                  >
+                    Official manufacturer ↗
+                  </a>
+                </header>
+                {(["new", "refurbished"] as const).map(track => (
+                  <div class="cg-shelf" data-track={track}>
+                    <h3
+                      {...copy(
+                        track === "new" ? "New models" : "Refurbished models",
+                        track === "new"
+                          ? "Neue Modelle"
+                          : "Generalüberholte Modelle"
+                      )}
+                    >
+                      {track === "new" ? "New models" : "Refurbished models"}
+                    </h3>
+                    <div class="cg-placeholder-card">
+                      <div class="cg-model-photo">
+                        <svg
+                          viewBox="0 0 100 70"
+                          width="100"
+                          height="70"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          aria-hidden="true"
+                        >
+                          <rect x="14" y="8" width="72" height="44" rx="3" />
+                          <path d="M40 52v8h20v-8M28 62h44" />
+                          <path d="M7 67h86" />
+                        </svg>
+                        <span
+                          {...copy(
+                            "Model image pending",
+                            "Modellbild ausstehend"
+                          )}
+                        >
+                          Model image pending
+                        </span>
+                      </div>
+                      <div class="cg-model-body">
+                        <strong
+                          {...copy(
+                            "Model catalogue pending",
+                            "Modellkatalog ausstehend"
+                          )}
+                        >
+                          Model catalogue pending
+                        </strong>
+                        <small
+                          {...copy(
+                            "Price: not verified · Year: pending",
+                            "Preis: nicht geprüft · Jahr: ausstehend"
+                          )}
+                        >
+                          Price: not verified · Year: pending
+                        </small>
+                        <details>
+                          <summary
+                            {...copy("Specifications", "Technische Daten")}
+                          >
+                            Specifications
+                          </summary>
+                          <dl class="cg-spec-list">
+                            {specFilters
+                              .filter(
+                                f => f.key !== "price" && f.key !== "year"
+                              )
+                              .map(f => (
+                                <div
+                                  data-laptop-only={
+                                    f.laptop ? "yes" : undefined
+                                  }
+                                >
+                                  <dt {...copy(f.en, f.de)}>{f.en}</dt>
+                                  <dd
+                                    {...copy("Not verified", "Nicht geprüft")}
+                                  >
+                                    Not verified
+                                  </dd>
+                                </div>
+                              ))}
+                          </dl>
+                          <p
+                            {...copy(
+                              "No approved model specification is published yet.",
+                              "Noch keine freigegebenen Modelldaten veröffentlicht."
+                            )}
+                          >
+                            No approved model specification is published yet.
+                          </p>
+                        </details>
+                        <button
+                          disabled
+                          type="button"
+                          {...copy(
+                            "Select for comparison",
+                            "Zum Vergleich auswählen"
+                          )}
+                        >
+                          Select for comparison
+                        </button>
+                        <button
+                          disabled
+                          type="button"
+                          {...copy("Select to buy", "Zum Kauf auswählen")}
+                        >
+                          Select to buy
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                <aside
+                  class="cg-ad cg-brand-ad"
+                  data-rail={`brand-${b.slug}`}
+                  data-brand-ad={b.name}
+                  aria-label={`${b.name} advertising space`}
+                >
+                  <strong {...copy("ADVERTISEMENT", "WERBUNG")}>
+                    ADVERTISEMENT
+                  </strong>
+                  <span class="cg-brand-ad-name">{b.name}</span>
+                  {b.banner ? (
+                    <img
+                      class="cg-brand-ad-creative"
+                      src={b.banner}
+                      alt={`${b.name} advertisement`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div class="cg-brand-ad-placeholder">
+                      <span aria-hidden="true">⚑</span>
+                      <small
+                        {...copy(
+                          "Reserved brand advertising space",
+                          "Reservierter Markenwerbeplatz"
+                        )}
+                      >
+                        Reserved brand advertising space
+                      </small>
+                    </div>
+                  )}
+                  <a
+                    href="/contact/"
+                    data-astro-reload
+                    {...copy(
+                      `Enquire about ${b.name} advertising ↗`,
+                      `Werbung für ${b.name} anfragen ↗`
+                    )}
+                  >
+                    Enquire about {b.name} advertising ↗
+                  </a>
+                </aside>
+              </article>
+            ))
+          }
+          <p
+            data-empty
+            hidden
+            class="cg-notice"
+            {...copy(
+              "No brand shelf matches this search. Verified model search is not yet available. Reset the filters.",
+              "Kein passendes Markenregal. Geprüfte Modellsuche noch nicht verfügbar. Filter zurücksetzen."
+            )}
+          >
+            No brand shelf matches this search. Verified model search is not yet
+            available. Reset the filters.
+          </p>
+        </section>
+        <section
+          class="cg-ad"
+          id="advertising-sellers"
+          aria-label="Advertising space"
+        >
+          <span aria-hidden="true">⚑</span><strong
+            {...copy(
+              "ADVERTISEMENT · RESERVED SPACE",
+              "WERBUNG · RESERVIERTER PLATZ"
+            )}>ADVERTISEMENT · RESERVED SPACE</strong
+          ><p
+            {...copy(
+              "Brand campaigns & selected advertising partners",
+              "Markenkampagnen & ausgewählte Werbepartner"
+            )}
+          >
+            Brand campaigns &amp; selected advertising partners
+          </p><a
+            href="/contact/"
+            {...copy("Advertising enquiries ↗", "Werbeanfragen ↗")}
+            >Advertising enquiries ↗</a
+          >
+        </section>
+        <section id="sellers" class="cg-panel cg-sellers">
+          <p
+            class="cg-kicker"
+            {...copy(
+              "CHOOSE · EXTERNAL SELLER PLATFORMS",
+              "AUSWÄHLEN · EXTERNE HÄNDLERPLATTFORMEN"
+            )}
+          >
+            CHOOSE · EXTERNAL SELLER PLATFORMS
+          </p><h2 {...copy("Sellers Platforms", "Händlerplattformen")}>
+            Sellers Platforms
+          </h2><p
+            {...copy(
+              "Browse general store destinations. No stock or model offer is asserted.",
+              "Allgemeine Händlerseiten. Keine Aussage zu Lagerbestand oder Modellangeboten."
+            )}
+          >
+            Browse general store destinations. No stock or model offer is
+            asserted.
+          </p>{
+            regions.map(r => (
+              <div class="cg-region" data-region={r.code}>
+                <>
+                  <h3>
+                    <>
+                      <img src={r.flag} alt="" width="42" height="26" />
+                      <span {...copy(r.name, r.de)}>{r.name}</span>
+                      <small>{r.currency}</small>
+                    </>
+                  </h3>
+                  <div class="cg-stores">
+                    {r.stores.map(([name, slug, url]) => (
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {asset(`/phones/retailers/${slug}.svg`) && (
+                          <img
+                            src={`/phones/retailers/${slug}.svg`}
+                            width="96"
+                            height="60"
+                            alt=""
+                          />
+                        )}
+                        <strong>{name} ↗</strong>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              </div>
+            ))
+          }<h3
+            {...copy(
+              "Official manufacturer websites",
+              "Offizielle Hersteller-Websites"
+            )}
+          >
+            Official manufacturer websites
+          </h3><p
+            class="cg-small"
+            {...copy(
+              "General manufacturer sites — select your market on the destination site.",
+              "Allgemeine Herstellerseiten — wählen Sie Ihre Region auf der Zielseite."
+            )}
+          >
+            General manufacturer sites — select your market on the destination
+            site.
+          </p><div class="cg-manufacturers">
+            {
+              brandList.map(b => (
+                <a href={b.url} target="_blank" rel="noopener noreferrer">
+                  {b.logo && <img src={b.logo} alt="" width="85" height="45" />}
+                  <span>{b.name} ↗</span>
+                </a>
+              ))
+            }
+          </div>
+        </section>
+        <section id="policy" class="cg-panel cg-policy">
+          <p
+            class="cg-kicker"
+            {...copy(
+              "TRANSPARENCY & INDEPENDENCE",
+              "TRANSPARENZ & UNABHÄNGIGKEIT"
+            )}
+          >
+            TRANSPARENCY &amp; INDEPENDENCE
+          </p><h2 {...copy("ONOCRA Policy", "ONOCRA-Richtlinien")}>
+            ONOCRA Policy
+          </h2><p
+            {...copy(
+              "ONOCRA provides independent guidance, not direct sales. Future prices will be indicative, region-specific and linked to evidence. External destinations are not verified offers; verify the configuration, condition and final cost directly with the seller.",
+              "ONOCRA bietet unabhängige Orientierung, keinen Direktverkauf. Künftige Richtpreise werden regional und quellenbezogen angegeben. Prüfen Sie Konfiguration, Zustand und Endpreis direkt beim Händler."
+            )}
+          >
+            ONOCRA provides independent guidance, not direct sales. Future
+            prices will be indicative, region-specific and linked to evidence.
+            External destinations are not verified offers; verify the
+            configuration, condition and final cost directly with the seller.
+          </p><button
+            type="button"
+            data-open="cg-policy-dialog"
+            class="cg-primary"
+            {...copy(
+              "Read Computers & Laptops policy →",
+              "Richtlinien für Computer & Laptops →"
+            )}>Read Computers &amp; Laptops policy →</button
+          >
+        </section>
+        <section
+          class="cg-ad"
+          id="advertising-footer"
+          aria-label="Advertising space"
+        >
+          <span aria-hidden="true">⚑</span><strong
+            {...copy(
+              "ADVERTISEMENT · RESERVED SPACE",
+              "WERBUNG · RESERVIERTER PLATZ"
+            )}>ADVERTISEMENT · RESERVED SPACE</strong
+          ><p
+            {...copy(
+              "Brand campaigns & selected advertising partners",
+              "Markenkampagnen & ausgewählte Werbepartner"
+            )}
+          >
+            Brand campaigns &amp; selected advertising partners
+          </p><a
+            href="/contact/"
+            {...copy("Advertising enquiries ↗", "Werbeanfragen ↗")}
+            >Advertising enquiries ↗</a
+          >
+        </section>
+        <div class="cg-bottom">
+          <a
+            href="/computers/#choose"
+            {...copy(
+              "← Back to Computers & Laptops Hub",
+              "← Zurück zum Computer- & Laptop-Hub"
+            )}>← Back to Computers &amp; Laptops Hub</a
+          ><a href="#main-content" {...copy("Back to top ↑", "Nach oben ↑")}
+            >Back to top ↑</a
+          >
+        </div>
+      </div>
+    </div>
+    <dialog id="cg-help" class="cg-dialog" aria-labelledby="cg-help-title">
+      <div class="cg-dialog-head">
+        <h2 id="cg-help-title">Ask ONOCRA</h2><button
+          type="button"
+          data-close
+          aria-label="Close">×</button
+        >
+      </div><p
+        {...copy(
+          "Search practical guidance here, or open the full website search.",
+          "Suchen Sie praktische Hinweise oder öffnen Sie die Website-Suche."
+        )}
+      >
+        Search practical guidance here, or open the full website search.
+      </p><input
+        data-help-query
+        type="search"
+        placeholder="Ask about your device…"
+        aria-label="Search practical guidance"
+      /><div class="cg-answers">
+        {
+          quickAnswers.map(a => (
+            <article data-answer data-tags={a.tags}>
+              <>
+                <h3 {...copy(a.q, a.de)}>{a.q}</h3>
+                <p {...copy(a.a, a.ad)}>{a.a}</p>
+                <a
+                  href={a.href}
+                  {...copy("Explore guidance →", "Weitere Hinweise →")}
+                >
+                  Explore guidance →
+                </a>
+              </>
+            </article>
+          ))
+        }
+      </div><p
+        data-help-empty
+        hidden
+        {...copy(
+          "No local answer matches. Try the full site search.",
+          "Keine passende lokale Antwort. Nutzen Sie die Website-Suche."
+        )}
+      >
+        No local answer matches. Try the full site search.
+      </p><form action="/search/" method="get" data-astro-reload>
+        <input type="hidden" name="q" data-full-query /><button
+          type="submit"
+          class="cg-primary"
+          {...copy("Search all ONOCRA →", "Ganz ONOCRA durchsuchen →")}
+          >Search all ONOCRA →</button
+        >
+      </form>
+    </dialog>
+    <dialog id="cg-method" class="cg-dialog" aria-labelledby="cg-method-title">
+      <div class="cg-dialog-head">
+        <h2
+          id="cg-method-title"
+          {...copy(
+            "Three Avenues. One Balanced Verdict.",
+            "Drei Ansätze. Ein ausgewogenes Urteil."
+          )}
+        >
+          Three Avenues. One Balanced Verdict.
+        </h2><button type="button" data-close aria-label="Close">×</button>
+      </div><h3>GL · Generational Leap</h3><p
+        {...copy(
+          "Examine meaningful improvements between generations, not just marketing claims.",
+          "Bewerten Sie relevante Verbesserungen zwischen Generationen statt Werbeaussagen."
+        )}
+      >
+        Examine meaningful improvements between generations, not just marketing
+        claims.
+      </p><h3>VM · Value Matrix</h3><p
+        {...copy(
+          "Assess value against price, configuration and user priorities when approved evidence exists.",
+          "Bewerten Sie Preis-Leistung, Ausstattung und Nutzerprioritäten anhand freigegebener Belege."
+        )}
+      >
+        Assess value against price, configuration and user priorities when
+        approved evidence exists.
+      </p><h3>ISR · Independent Source Reports</h3><p
+        {...copy(
+          "Use independent reviews and test evidence where available.",
+          "Nutzen Sie unabhängige Tests und Berichte, sofern verfügbar."
+        )}
+      >
+        Use independent reviews and test evidence where available.
+      </p><h3 {...copy("Your balanced verdict", "Ihr ausgewogenes Urteil")}>
+        Your balanced verdict
+      </h3><p
+        {...copy(
+          "The five steps start with route, user and priorities, then models and an evidence-based verdict.",
+          "Die fünf Schritte beginnen mit Route, Nutzer und Prioritäten, dann folgen Modelle und ein belegbasiertes Urteil."
+        )}
+      >
+        The five steps start with route, user and priorities, then models and an
+        evidence-based verdict.
+      </p><a
+        class="cg-primary"
+        data-cg-compare
+        href="/computers/reviews/?device=computers"
+        {...copy("Start comparison →", "Vergleich starten →")}
+        >Start comparison →</a
+      >
+      <a
+        href="/computers/flagship-reviews/"
+        {...copy("Editorial reviews →", "Redaktionelle Tests →")}
+        >Editorial reviews →</a
+      >
+    </dialog>
+    <dialog
+      id="cg-policy-dialog"
+      class="cg-dialog"
+      aria-labelledby="cg-policy-title"
+    >
+      <div class="cg-dialog-head">
+        <h2
+          id="cg-policy-title"
+          {...copy(
+            "Computers & Laptops · ONOCRA Policy",
+            "Computer & Laptops · ONOCRA-Richtlinien"
+          )}
+        >
+          Computers &amp; Laptops · ONOCRA Policy
+        </h2><button type="button" data-close aria-label="Close">×</button>
+      </div>
+      <h3 {...copy("Scope and condition", "Umfang und Zustand")}>
+        Scope and condition
+      </h3><p
+        {...copy(
+          "Apple, Dell, HP, Lenovo, ASUS and Acer across US, UK and Germany. New shelves cover current and previous calendar-year releases; older models belong to the refurbished research track. A shelf label does not guarantee an available offer.",
+          "Apple, Dell, HP, Lenovo, ASUS und Acer in USA, UK und Deutschland. Neue Modelle umfassen das aktuelle und vorige Kalenderjahr; ältere Modelle gehören zur Recherche generalüberholter Geräte. Ein Regal garantiert kein Angebot."
+        )}
+      >
+        Apple, Dell, HP, Lenovo, ASUS and Acer across US, UK and Germany. New
+        shelves cover current and previous calendar-year releases; older models
+        belong to the refurbished research track. A shelf label does not
+        guarantee an available offer.
+      </p>
+      <h3
+        {...copy(
+          "Specifications and indicative prices",
+          "Technische Daten und Richtpreise"
+        )}
+      >
+        Specifications and indicative prices
+      </h3><p
+        {...copy(
+          "Publish only approved, source-linked specifications and dated regional price evidence. Match the exact processor, RAM, storage, graphics and other relevant configuration. Manufacturer references and comparable seller references must be distinguished; overseas conversions are not domestic offers. No unverified model price or performance score is published.",
+          "Nur freigegebene, quellenbezogene Daten und datierte regionale Preisbelege veröffentlichen. Prozessor, RAM, Speicher, Grafik und weitere Ausstattung exakt zuordnen. Hersteller- und Händlerreferenzen unterscheiden; umgerechnete Auslandspreise sind keine lokalen Angebote. Keine ungeprüften Preise oder Leistungswerte."
+        )}
+      >
+        Publish only approved, source-linked specifications and dated regional
+        price evidence. Match the exact processor, RAM, storage, graphics and
+        other relevant configuration. Manufacturer references and comparable
+        seller references must be distinguished; overseas conversions are not
+        domestic offers. No unverified model price or performance score is
+        published.
+      </p>
+      <h3 {...copy("Refurbished checks", "Prüfung generalüberholter Geräte")}>
+        Refurbished checks
+      </h3><p
+        {...copy(
+          "Check professional seller, condition, working functions, included components, battery condition where relevant, warranty, returns and total charges. Exact eligibility thresholds for this catalogue require approval before publication.",
+          "Professionellen Händler, Zustand, Funktionen, Zubehör, gegebenenfalls Akkuzustand, Garantie, Rückgabe und Gesamtkosten prüfen. Genaue Zulassungskriterien für diesen Katalog müssen vor Veröffentlichung freigegeben werden."
+        )}
+      >
+        Check professional seller, condition, working functions, included
+        components, battery condition where relevant, warranty, returns and
+        total charges. Exact eligibility thresholds for this catalogue require
+        approval before publication.
+      </p>
+      <h3
+        {...copy(
+          "Editorial independence & seller disclosure",
+          "Redaktionelle Unabhängigkeit & Händlerhinweise"
+        )}
+      >
+        Editorial independence &amp; seller disclosure
+      </h3><p
+        {...copy(
+          "ONOCRA offers guidance, not checkout or direct sales. Seller links are general destinations, not verified offers. Commercial arrangements, if introduced, must be disclosed and must not determine the verdict or rankings. Confirm final price, configuration, delivery, warranty and returns with the seller.",
+          "ONOCRA bietet Orientierung, keinen Direktverkauf. Händlerlinks sind allgemeine Ziele, keine geprüften Angebote. Geschäftsbeziehungen müssen offengelegt werden und dürfen Urteil oder Ranglisten nicht bestimmen. Endpreis, Ausstattung, Lieferung, Garantie und Rückgabe beim Händler prüfen."
+        )}
+      >
+        ONOCRA offers guidance, not checkout or direct sales. Seller links are
+        general destinations, not verified offers. Commercial arrangements, if
+        introduced, must be disclosed and must not determine the verdict or
+        rankings. Confirm final price, configuration, delivery, warranty and
+        returns with the seller.
+      </p><a
+        class="cg-primary"
+        href="/policies/#commercial"
+        data-cg-policy-link
+        data-astro-reload
+        {...copy(
+          "Full editorial & commercial policy →",
+          "Vollständige redaktionelle und kommerzielle Richtlinien →"
+        )}>Full editorial &amp; commercial policy →</a
+      >
+    </dialog>
+    <dialog
+      id="cg-insights"
+      class="cg-dialog"
+      aria-labelledby="cg-insights-title"
+    >
+      <div class="cg-dialog-head">
+        <h2
+          id="cg-insights-title"
+          {...copy("Regional popularity insights", "Regionale Beliebtheit")}
+        >
+          Regional popularity insights
+        </h2><button type="button" data-close aria-label="Close">×</button>
+      </div><div class="cg-insights-controls">
+        <label
+          ><span {...copy("Metric", "Kennzahl")}>Metric</span><select
+            data-insight-metric
+            ><option value="hits" {...copy("Model hits", "Modellaufrufe")}
+              >Model hits</option
+            ><option value="comparisons" {...copy("Comparisons", "Vergleiche")}
+              >Comparisons</option
+            ></select
+          ></label
+        ><label
+          ><span {...copy("Region", "Region")}>Region</span><select
+            data-insight-market
+            ><option value="all" {...copy("All regions", "Alle Regionen")}
+              >All regions</option
+            >{
+              regions.map(r => (
+                <option value={r.code} {...copy(r.name, r.de)}>
+                  {r.name}
+                </option>
+              ))
+            }</select
+          ></label
+        >
+      </div><p class="cg-notice" role="status" data-insight-note></p>
+    </dialog>
+  </main>
+  <PhonesFooter compactSiteLinks />
 </Layout>
 <script is:inline>
-(()=>{
- function init(){
-  const root=document.querySelector('[data-computer-gallery]'); if(!root||root.dataset.bound)return;root.dataset.bound='yes';
-  const $=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
-  const query=new URLSearchParams(location.search);const device=query.get('device')==='laptops'?'laptops':'computers';let lang=query.get('lang')==='de'?'de':'en';
-   root.dataset.device=device;
-  const txt=(en,de)=>lang==='de'?de:en;
-  const filters={brand:$('[data-filter=brand]'),region:$('[data-filter=region]'),track:$('[data-filter=track]'),search:$('[data-brand-search]')};
-   const specs=all('[data-spec-filter]');
-   const priceSelect=$('[data-spec-filter=price]');
-   function budgetOptions(){const region=filters.region.value;const old=priceSelect.value;const currency={US:'USD',UK:'GBP',DE:'EUR'}[region]||'USD';const symbol={USD:'$',GBP:'£',EUR:'€'}[currency];const bounds=[0,300,500,750,1000,1500,2000,3000];priceSelect.replaceChildren(new Option(txt('Any price','Beliebiger Preis'),''));bounds.forEach((n,i)=>{const next=bounds[i+1];const label=next?(n===0?txt('Under ','Unter ')+symbol+next:symbol+n+' – '+symbol+(next-1)):symbol+n+'+';priceSelect.add(new Option(label,String(n)));});if(Array.from(priceSelect.options).some(o=>o.value===old))priceSelect.value=old;}
-   function insights(){const metric=$('[data-insight-metric]').value;const market=$('[data-insight-market]').value;$('[data-insight-note]').textContent=txt(`${metric==='hits'?'Model hits':'Comparisons'} · ${market==='all'?'All regions':market} · no verified records yet.`,`${metric==='hits'?'Modellaufrufe':'Vergleiche'} · ${market==='all'?'Alle Regionen':market} · noch keine geprüften Daten.`);}
-   const rail=$('.cg-side'),content=$('.cg-content');let railFrame=0;
-   function alignRail(){
-     railFrame=0;if(!root.isConnected)return;
-     root.style.setProperty('--cg-header-height',Math.ceil($('.cg-hero').getBoundingClientRect().height)+'px');
-     const month=$('[data-rail=month]'), brands=all('[data-brand]'), brandAds=all('[data-brand-ad]');
-     const desktop=matchMedia('(min-width:1001px)').matches;
-     // Match each creative to its brand article, including when filters hide a brand.
-     const byBrand=new Map(brandAds.map(ad=>[ad.dataset.brandAd,ad]));
-     brands.forEach(brand=>{
-       const ad=byBrand.get(brand.dataset.brand);if(!ad)return;
-       brand.style.removeProperty('min-height');ad.hidden=brand.hidden;
-       const parent=desktop?rail:brand;
-       if(ad.parentElement!==parent)parent.appendChild(ad);
-       if(!desktop)ad.style.removeProperty('top');
-     });
-     if(!desktop){
-       if(month.parentElement!==content)content.insertBefore(month,$('.cg-upper'));
-       rail.removeAttribute('data-rail-ready');return;
-     }
-     if(month.parentElement!==rail)rail.insertBefore(month,$('[data-rail=models]'));
-     const top=rail.getBoundingClientRect().top,nav=rail.querySelector('nav');
-     // Keep the original general slots, then align brand slots beside their shelves.
-     // The navigation is sticky; use normal-flow heights rather than its scrolled position.
-     let last=rail.querySelector('.cg-botanical-side').offsetHeight+nav.offsetHeight+18;
-     function place(panel,anchor){
-       if(!panel||!anchor||panel.hidden)return 0;
-       const y=Math.max(last,Math.round(anchor.getBoundingClientRect().top-top));
-       panel.style.top=y+'px';last=y+panel.offsetHeight+12;return last;
-     }
-     const visible=brands.filter(b=>!b.hidden);
-     place(month,$('#find'));
-     place($('[data-rail=models]'),visible[0]||$('#shelves'));
-     for(const brand of visible){
-       const ad=byBrand.get(brand.dataset.brand);if(!ad)continue;
-       const end=place(ad,brand);
-       // A single filtered shelf or a tall creative must not collide with the next brand.
-       const needed=Math.ceil(end-(brand.getBoundingClientRect().top-top));
-       if(needed>brand.offsetHeight)brand.style.minHeight=needed+'px';
-     }
-     place($('[data-rail=sellers]'),$('#sellers'));
-     rail.style.setProperty('--cg-nav-zone-height',Math.max(0,parseInt(month.style.top,10)-10)+'px');
-     rail.dataset.railReady='yes';
-   }
-   function queueRail(){if(!railFrame)railFrame=requestAnimationFrame(alignRail);}
+  (() => {
+    function init() {
+      const root = document.querySelector("[data-computer-gallery]");
+      if (!root || root.dataset.bound) return;
+      root.dataset.bound = "yes";
+      const $ = s => root.querySelector(s),
+        all = s => Array.from(root.querySelectorAll(s));
+      const query = new URLSearchParams(location.search);
+      const device =
+        query.get("device") === "laptops" ? "laptops" : "computers";
+      let lang = query.get("lang") === "de" ? "de" : "en";
+      root.dataset.device = device;
+      const txt = (en, de) => (lang === "de" ? de : en);
+      const filters = {
+        brand: $("[data-filter=brand]"),
+        region: $("[data-filter=region]"),
+        track: $("[data-filter=track]"),
+        search: $("[data-brand-search]"),
+      };
+      const specs = all("[data-spec-filter]");
+      const priceSelect = $("[data-spec-filter=price]");
+      function budgetOptions() {
+        const region = filters.region.value;
+        const old = priceSelect.value;
+        const currency = { US: "USD", UK: "GBP", DE: "EUR" }[region] || "USD";
+        const symbol = { USD: "$", GBP: "£", EUR: "€" }[currency];
+        const bounds = [0, 300, 500, 750, 1000, 1500, 2000, 3000];
+        priceSelect.replaceChildren(
+          new Option(txt("Any price", "Beliebiger Preis"), "")
+        );
+        bounds.forEach((n, i) => {
+          const next = bounds[i + 1];
+          const label = next
+            ? n === 0
+              ? txt("Under ", "Unter ") + symbol + next
+              : symbol + n + " – " + symbol + (next - 1)
+            : symbol + n + "+";
+          priceSelect.add(new Option(label, String(n)));
+        });
+        if (Array.from(priceSelect.options).some(o => o.value === old))
+          priceSelect.value = old;
+      }
+      function insights() {
+        const metric = $("[data-insight-metric]").value;
+        const market = $("[data-insight-market]").value;
+        $("[data-insight-note]").textContent = txt(
+          `${metric === "hits" ? "Model hits" : "Comparisons"} · ${market === "all" ? "All regions" : market} · no verified records yet.`,
+          `${metric === "hits" ? "Modellaufrufe" : "Vergleiche"} · ${market === "all" ? "Alle Regionen" : market} · noch keine geprüften Daten.`
+        );
+      }
+      const rail = $(".cg-side"),
+        content = $(".cg-content");
+      let railFrame = 0;
+      function alignRail() {
+        railFrame = 0;
+        if (!root.isConnected) return;
+        root.style.setProperty(
+          "--cg-header-height",
+          Math.ceil($(".cg-hero").getBoundingClientRect().height) + "px"
+        );
+        const month = $("[data-rail=month]"),
+          brands = all("[data-brand]"),
+          brandAds = all("[data-brand-ad]");
+        const desktop = matchMedia("(min-width:1001px)").matches;
+        // Match each creative to its brand article, including when filters hide a brand.
+        const byBrand = new Map(brandAds.map(ad => [ad.dataset.brandAd, ad]));
+        brands.forEach(brand => {
+          const ad = byBrand.get(brand.dataset.brand);
+          if (!ad) return;
+          brand.style.removeProperty("min-height");
+          ad.hidden = brand.hidden;
+          const parent = desktop ? rail : brand;
+          if (ad.parentElement !== parent) parent.appendChild(ad);
+          if (!desktop) ad.style.removeProperty("top");
+        });
+        if (!desktop) {
+          if (month.parentElement !== content)
+            content.insertBefore(month, $(".cg-upper"));
+          rail.removeAttribute("data-rail-ready");
+          return;
+        }
+        if (month.parentElement !== rail)
+          rail.insertBefore(month, $("[data-rail=models]"));
+        const top = rail.getBoundingClientRect().top,
+          nav = rail.querySelector("nav");
+        // Keep the original general slots, then align brand slots beside their shelves.
+        // The navigation is sticky; use normal-flow heights rather than its scrolled position.
+        let last =
+          rail.querySelector(".cg-botanical-side").offsetHeight +
+          nav.offsetHeight +
+          18;
+        function place(panel, anchor) {
+          if (!panel || !anchor || panel.hidden) return 0;
+          const y = Math.max(
+            last,
+            Math.round(anchor.getBoundingClientRect().top - top)
+          );
+          panel.style.top = y + "px";
+          last = y + panel.offsetHeight + 12;
+          return last;
+        }
+        const visible = brands.filter(b => !b.hidden);
+        place(month, $("#find"));
+        place($("[data-rail=models]"), visible[0] || $("#shelves"));
+        for (const brand of visible) {
+          const ad = byBrand.get(brand.dataset.brand);
+          if (!ad) continue;
+          const end = place(ad, brand);
+          // A single filtered shelf or a tall creative must not collide with the next brand.
+          const needed = Math.ceil(
+            end - (brand.getBoundingClientRect().top - top)
+          );
+          if (needed > brand.offsetHeight)
+            brand.style.minHeight = needed + "px";
+        }
+        place($("[data-rail=sellers]"), $("#sellers"));
+        rail.style.setProperty(
+          "--cg-nav-zone-height",
+          Math.max(0, parseInt(month.style.top, 10) - 10) + "px"
+        );
+        rail.dataset.railReady = "yes";
+      }
+      function queueRail() {
+        if (!railFrame) railFrame = requestAnimationFrame(alignRail);
+      }
 
-  const video=$('[data-motion-video]'),select=$('[data-motion-brand]'),cover=$('[data-cover]'),poster=$('[data-poster]'),coverText=$('[data-cover-text]'),play=$('[data-play]'),status=$('[data-motion-status]');
-  let activeVideo='',attempted=false,inView=false,resetting=false;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function coverState(){resetting=true;video.pause();video.removeAttribute('src');video.load();video.hidden=true;cover.hidden=false;resetting=false;play.hidden=!activeVideo;status.textContent=activeVideo?txt('Click play to watch or replay.','Zum Abspielen oder Wiederholen klicken.'):txt('Brand film coming soon.','Markenfilm in Kürze.');}
-  function start(){if(!activeVideo||!video.hidden)return;attempted=true;video.src=activeVideo;video.hidden=false;cover.hidden=true;video.muted=true;const chosen=activeVideo;video.play().catch(()=>{if(activeVideo===chosen&&!video.hidden)coverState();});}
-  function chooseMovie(){const opt=select.selectedOptions[0];activeVideo=opt.dataset.video||'';attempted=false;$('[data-motion-name]').textContent=opt.value;poster.hidden=!opt.dataset.poster;coverText.hidden=!!opt.dataset.poster;if(opt.dataset.poster)poster.src=opt.dataset.poster;else poster.removeAttribute('src');coverState();if(inView&&!reduced.matches&&activeVideo)start();}
-     function filter(){const brand=filters.brand.value,track=filters.track.value,region=filters.region.value,term=filters.search.value.trim().toLowerCase();const active=specs.filter(el=>!el.closest('[data-laptop-only]')?.hidden&&el.value!=='');let count=0;all('[data-brand]').forEach(b=>{const visible=(!brand||b.dataset.brand===brand)&&(!term||b.dataset.brand.toLowerCase().includes(term));b.hidden=!visible;if(visible)count++;b.querySelectorAll('[data-track]').forEach(s=>s.hidden=!!track&&s.dataset.track!==track);});all('[data-region]').forEach(r=>{r.hidden=false;r.toggleAttribute('data-selected-market',r.dataset.region===region);});$('[data-empty]').hidden=count!==0;const criteria=active.map(el=>el.previousElementSibling.textContent+': '+el.selectedOptions[0].textContent).join(' · ');$('[data-filter-status]').textContent=txt(`${count} brand shelves · ${region} · 0 verified model matches (catalogue pending).`,`${count} Markenregale · ${region} · 0 geprüfte Modelltreffer (Katalog ausstehend).`)+(criteria?' '+txt('Selected preferences (not validated matches): ','Gewählte Präferenzen (keine geprüften Treffer): ')+criteria:'');queueRail();}
-  function help(){const input=$('[data-help-query]'),term=input.value.trim().toLowerCase();let count=0;all('[data-answer]').forEach(a=>{const hay=(a.textContent+' '+a.dataset.tags).toLowerCase();a.hidden=!!term&&!term.split(/\s+/).some(t=>hay.includes(t));if(!a.hidden)count++;});$('[data-full-query]').value=input.value;$('[data-help-empty]').hidden=count!==0;}
-  function translate(){all('[data-cg-en]').forEach(el=>el.textContent=el.dataset[lang==='de'?'cgDe':'cgEn']);root.lang=lang;all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));all('[data-device-title]').forEach(el=>el.textContent=device==='laptops'?txt('Laptops Gallery','Laptop-Galerie'):txt('Computers Gallery','Computer-Galerie'));all('[data-device]').forEach(a=>{const p=new URLSearchParams({device:a.dataset.device});if(lang==='de')p.set('lang','de');a.href='?'+p;if(a.dataset.device===device)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});all('[data-cg-compare]').forEach(a=>a.href='/computers/reviews/?device='+device);filters.search.placeholder=txt('Search brand or model…','Marke oder Modell suchen…');all('[data-cg-policy-link]').forEach(a=>a.href=lang==='de'?'/de/policies/#commercial':'/policies/#commercial');budgetOptions();insights();$('[data-help-query]').placeholder=txt('Ask about your device…','Fragen zu Ihrem Gerät…');status.textContent=activeVideo?txt('Click play to watch or replay.','Zum Abspielen oder Wiederholen klicken.'):txt('Brand film coming soon.','Markenfilm in Kürze.');filter();help();}
-  all('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;const p=new URLSearchParams(location.search);p.set('device',device);if(lang==='de')p.set('lang','de');else p.delete('lang');history.replaceState(history.state,'',location.pathname+'?'+p+location.hash);translate();}));
-  Object.values(filters).forEach(el=>el.addEventListener(el===filters.search?'input':'change',()=>{if(el===filters.region)budgetOptions();filter();}));specs.forEach(el=>el.addEventListener('change',filter));$('[data-apply]').addEventListener('click',filter);$('[data-reset]').addEventListener('click',()=>{Object.values(filters).forEach(el=>el.value=el===filters.region?'US':'');specs.forEach(el=>el.value='');budgetOptions();filter();});all('[data-laptop-only]').forEach(el=>el.hidden=device!=='laptops');all('[data-track-jump]').forEach(b=>b.addEventListener('click',()=>{filters.track.value=b.dataset.trackJump;filter();$('#shelves').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});}));all('[data-insights]').forEach(b=>b.addEventListener('click',()=>{$('[data-insight-metric]').value=b.dataset.insights;insights();}));$('[data-insight-metric]').addEventListener('change',insights);$('[data-insight-market]').addEventListener('change',insights);
-  all('[data-jump]').forEach(b=>b.addEventListener('click',()=>{filters.brand.value=b.dataset.jump;filters.search.value='';filter();const item=all('[data-brand]').find(x=>x.dataset.brand===b.dataset.jump);item?.scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});}));
-  all('[data-open]').forEach(b=>b.addEventListener('click',()=>{const dlg=root.querySelector('#'+b.dataset.open);if(dlg&&!dlg.open)dlg.showModal();}));all('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));all('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close();});});$('[data-help-query]').addEventListener('input',help);all('#cg-help a[href^="#"]').forEach(a=>a.addEventListener('click',()=>a.closest('dialog').close()));
-  select.addEventListener('change',chooseMovie);play.addEventListener('click',start);video.addEventListener('ended',coverState);video.addEventListener('pause',()=>{if(!resetting&&!video.hidden&&video.src&&video.currentTime>0)coverState();});video.addEventListener('error',()=>{if(!video.hidden){coverState();status.textContent=txt('Video could not be played. Try again.','Video konnte nicht abgespielt werden. Erneut versuchen.');}});
-  chooseMovie();translate();queueRail();const ro=typeof ResizeObserver==='function'?new ResizeObserver(queueRail):null;if(ro){ro.observe(content);ro.observe($('.cg-hero'));ro.observe(rail.querySelector('nav'));all('[data-brand-ad]').forEach(ad=>ro.observe(ad));}window.addEventListener('resize',queueRail);document.addEventListener('astro:before-swap',()=>{ro?.disconnect();window.removeEventListener('resize',queueRail);if(railFrame)cancelAnimationFrame(railFrame);},{once:true});
-  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries){inView=e.isIntersecting&&e.intersectionRatio>=.5;if(!inView&&!video.hidden)coverState();else if(inView&&!attempted&&!reduced.matches&&activeVideo)start();}},{threshold:[0,.5]});observer.observe($('.cg-cinema'));document.addEventListener('astro:before-swap',()=>{observer.disconnect();coverState();},{once:true});}
- }
- init();if(!window.__onocraComputerGalleryInit){window.__onocraComputerGalleryInit=true;document.addEventListener('astro:page-load',init);}
-})();
+      const video = $("[data-motion-video]"),
+        select = $("[data-motion-brand]"),
+        cover = $("[data-cover]"),
+        poster = $("[data-poster]"),
+        coverText = $("[data-cover-text]"),
+        play = $("[data-play]"),
+        status = $("[data-motion-status]");
+      let activeVideo = "",
+        attempted = false,
+        inView = false,
+        resetting = false;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      function coverState() {
+        resetting = true;
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        video.hidden = true;
+        cover.hidden = false;
+        resetting = false;
+        play.hidden = !activeVideo;
+        status.textContent = activeVideo
+          ? txt(
+              "Click play to watch or replay.",
+              "Zum Abspielen oder Wiederholen klicken."
+            )
+          : txt("Brand film coming soon.", "Markenfilm in Kürze.");
+      }
+      function start() {
+        if (!activeVideo || !video.hidden) return;
+        attempted = true;
+        video.src = activeVideo;
+        video.hidden = false;
+        cover.hidden = true;
+        video.muted = true;
+        const chosen = activeVideo;
+        video.play().catch(() => {
+          if (activeVideo === chosen && !video.hidden) coverState();
+        });
+      }
+      function chooseMovie() {
+        const opt = select.selectedOptions[0];
+        activeVideo = opt.dataset.video || "";
+        attempted = false;
+        $("[data-motion-name]").textContent = opt.value;
+        poster.hidden = !opt.dataset.poster;
+        coverText.hidden = !!opt.dataset.poster;
+        if (opt.dataset.poster) poster.src = opt.dataset.poster;
+        else poster.removeAttribute("src");
+        coverState();
+        if (inView && !reduced.matches && activeVideo) start();
+      }
+      function filter() {
+        const brand = filters.brand.value,
+          track = filters.track.value,
+          region = filters.region.value,
+          term = filters.search.value.trim().toLowerCase();
+        const active = specs.filter(
+          el => !el.closest("[data-laptop-only]")?.hidden && el.value !== ""
+        );
+        let count = 0;
+        all("[data-brand]").forEach(b => {
+          const visible =
+            (!brand || b.dataset.brand === brand) &&
+            (!term || b.dataset.brand.toLowerCase().includes(term));
+          b.hidden = !visible;
+          if (visible) count++;
+          b.querySelectorAll("[data-track]").forEach(
+            s => (s.hidden = !!track && s.dataset.track !== track)
+          );
+        });
+        all("[data-region]").forEach(r => {
+          r.hidden = false;
+          r.toggleAttribute(
+            "data-selected-market",
+            r.dataset.region === region
+          );
+        });
+        $("[data-empty]").hidden = count !== 0;
+        const criteria = active
+          .map(
+            el =>
+              el.previousElementSibling.textContent +
+              ": " +
+              el.selectedOptions[0].textContent
+          )
+          .join(" · ");
+        $("[data-filter-status]").textContent =
+          txt(
+            `${count} brand shelves · ${region} · 0 verified model matches (catalogue pending).`,
+            `${count} Markenregale · ${region} · 0 geprüfte Modelltreffer (Katalog ausstehend).`
+          ) +
+          (criteria
+            ? " " +
+              txt(
+                "Selected preferences (not validated matches): ",
+                "Gewählte Präferenzen (keine geprüften Treffer): "
+              ) +
+              criteria
+            : "");
+        queueRail();
+      }
+      function help() {
+        const input = $("[data-help-query]"),
+          term = input.value.trim().toLowerCase();
+        let count = 0;
+        all("[data-answer]").forEach(a => {
+          const hay = (a.textContent + " " + a.dataset.tags).toLowerCase();
+          a.hidden = !!term && !term.split(/\s+/).some(t => hay.includes(t));
+          if (!a.hidden) count++;
+        });
+        $("[data-full-query]").value = input.value;
+        $("[data-help-empty]").hidden = count !== 0;
+      }
+      function translate() {
+        all("[data-cg-en]").forEach(
+          el => (el.textContent = el.dataset[lang === "de" ? "cgDe" : "cgEn"])
+        );
+        root.lang = lang;
+        all("[data-lang]").forEach(b =>
+          b.setAttribute("aria-pressed", String(b.dataset.lang === lang))
+        );
+        all("[data-device-title]").forEach(
+          el =>
+            (el.textContent =
+              device === "laptops"
+                ? txt("Laptops Gallery", "Laptop-Galerie")
+                : txt("Computers Gallery", "Computer-Galerie"))
+        );
+        all("[data-device]").forEach(a => {
+          const p = new URLSearchParams({ device: a.dataset.device });
+          if (lang === "de") p.set("lang", "de");
+          a.href = "?" + p;
+          if (a.dataset.device === device)
+            a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        all("[data-cg-compare]").forEach(
+          a => (a.href = "/computers/reviews/?device=" + device)
+        );
+        filters.search.placeholder = txt(
+          "Search brand or model…",
+          "Marke oder Modell suchen…"
+        );
+        all("[data-cg-policy-link]").forEach(
+          a =>
+            (a.href =
+              lang === "de"
+                ? "/de/policies/#commercial"
+                : "/policies/#commercial")
+        );
+        budgetOptions();
+        insights();
+        $("[data-help-query]").placeholder = txt(
+          "Ask about your device…",
+          "Fragen zu Ihrem Gerät…"
+        );
+        status.textContent = activeVideo
+          ? txt(
+              "Click play to watch or replay.",
+              "Zum Abspielen oder Wiederholen klicken."
+            )
+          : txt("Brand film coming soon.", "Markenfilm in Kürze.");
+        filter();
+        help();
+      }
+      all("[data-lang]").forEach(b =>
+        b.addEventListener("click", () => {
+          lang = b.dataset.lang;
+          const p = new URLSearchParams(location.search);
+          p.set("device", device);
+          if (lang === "de") p.set("lang", "de");
+          else p.delete("lang");
+          history.replaceState(
+            history.state,
+            "",
+            location.pathname + "?" + p + location.hash
+          );
+          translate();
+        })
+      );
+      Object.values(filters).forEach(el =>
+        el.addEventListener(el === filters.search ? "input" : "change", () => {
+          if (el === filters.region) budgetOptions();
+          filter();
+        })
+      );
+      specs.forEach(el => el.addEventListener("change", filter));
+      $("[data-apply]").addEventListener("click", filter);
+      $("[data-reset]").addEventListener("click", () => {
+        Object.values(filters).forEach(
+          el => (el.value = el === filters.region ? "US" : "")
+        );
+        specs.forEach(el => (el.value = ""));
+        budgetOptions();
+        filter();
+      });
+      all("[data-laptop-only]").forEach(
+        el => (el.hidden = device !== "laptops")
+      );
+      all("[data-track-jump]").forEach(b =>
+        b.addEventListener("click", () => {
+          filters.track.value = b.dataset.trackJump;
+          filter();
+          $("#shelves").scrollIntoView({
+            block: "start",
+            behavior: reduced.matches ? "auto" : "smooth",
+          });
+        })
+      );
+      all("[data-insights]").forEach(b =>
+        b.addEventListener("click", () => {
+          $("[data-insight-metric]").value = b.dataset.insights;
+          insights();
+        })
+      );
+      $("[data-insight-metric]").addEventListener("change", insights);
+      $("[data-insight-market]").addEventListener("change", insights);
+      all("[data-jump]").forEach(b =>
+        b.addEventListener("click", () => {
+          filters.brand.value = b.dataset.jump;
+          filters.search.value = "";
+          filter();
+          const item = all("[data-brand]").find(
+            x => x.dataset.brand === b.dataset.jump
+          );
+          item?.scrollIntoView({
+            block: "start",
+            behavior: reduced.matches ? "auto" : "smooth",
+          });
+        })
+      );
+      all("[data-open]").forEach(b =>
+        b.addEventListener("click", () => {
+          const dlg = root.querySelector("#" + b.dataset.open);
+          if (dlg && !dlg.open) dlg.showModal();
+        })
+      );
+      all("[data-close]").forEach(b =>
+        b.addEventListener("click", () => b.closest("dialog").close())
+      );
+      all("dialog").forEach(d => {
+        d.addEventListener("click", e => {
+          if (e.target === d) d.close();
+        });
+      });
+      $("[data-help-query]").addEventListener("input", help);
+      all('#cg-help a[href^="#"]').forEach(a =>
+        a.addEventListener("click", () => a.closest("dialog").close())
+      );
+      select.addEventListener("change", chooseMovie);
+      play.addEventListener("click", start);
+      video.addEventListener("ended", coverState);
+      video.addEventListener("pause", () => {
+        if (!resetting && !video.hidden && video.src && video.currentTime > 0)
+          coverState();
+      });
+      video.addEventListener("error", () => {
+        if (!video.hidden) {
+          coverState();
+          status.textContent = txt(
+            "Video could not be played. Try again.",
+            "Video konnte nicht abgespielt werden. Erneut versuchen."
+          );
+        }
+      });
+      chooseMovie();
+      translate();
+      queueRail();
+      const ro =
+        typeof ResizeObserver === "function"
+          ? new ResizeObserver(queueRail)
+          : null;
+      if (ro) {
+        ro.observe(content);
+        ro.observe($(".cg-hero"));
+        ro.observe(rail.querySelector("nav"));
+        all("[data-brand-ad]").forEach(ad => ro.observe(ad));
+      }
+      window.addEventListener("resize", queueRail);
+      document.addEventListener(
+        "astro:before-swap",
+        () => {
+          ro?.disconnect();
+          window.removeEventListener("resize", queueRail);
+          if (railFrame) cancelAnimationFrame(railFrame);
+        },
+        { once: true }
+      );
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          entries => {
+            for (const e of entries) {
+              inView = e.isIntersecting && e.intersectionRatio >= 0.5;
+              if (!inView && !video.hidden) coverState();
+              else if (inView && !attempted && !reduced.matches && activeVideo)
+                start();
+            }
+          },
+          { threshold: [0, 0.5] }
+        );
+        observer.observe($(".cg-cinema"));
+        document.addEventListener(
+          "astro:before-swap",
+          () => {
+            observer.disconnect();
+            coverState();
+          },
+          { once: true }
+        );
+      }
+    }
+    init();
+    if (!window.__onocraComputerGalleryInit) {
+      window.__onocraComputerGalleryInit = true;
+      document.addEventListener("astro:page-load", init);
+    }
+  })();
 </script>
 <style>
-:global(html:has([data-computer-gallery]) .onocra-site-shell > .onocra-sidebar){display:none!important}
-:global(html:has([data-computer-gallery]) .onocra-site-shell > .onocra-site-content){padding:0!important;width:100%!important;min-width:0!important}
-.cg{--ink:#062c22;--muted:#526b61;--surface:#fffdf5;--panel:#f2eee2;--edge:#c9c5b2;--teal:#0d5c63;--gold:#98702a;--rise:linear-gradient(180deg,#fffdf6,#f3eee1 47%,#e8e0cc);--teal-rise:linear-gradient(180deg,#218a8c,#0d5c63 48%,#063d41);--gold-rise:linear-gradient(#fff0c7,#e8c77e);--gold-ink:#48370e;--bevel:inset 0 1px 1px #fffc,0 1px 0 #b0a58b,0 2px 4px #062c2214;color:var(--ink);font:13px/1.5 var(--font-manrope,system-ui,sans-serif);width:min(1600px,calc(100% - 24px));margin:8px auto 30px;}
-:global(html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])) .cg{--ink:#f4f3e7;--muted:#b7d0c5;--surface:#1c302a;--panel:#253a32;--edge:#496158;--teal:#8cddd0;--gold:#e1be76;--rise:linear-gradient(#374a40,#263b34 50%,#1c302a);--gold-rise:linear-gradient(#665132,#45391f);--gold-ink:#ffe7ab;--bevel:inset 0 1px 1px #a4b8a740,0 1px 0 #111c18,0 2px 4px #0005;}
-.cg *{box-sizing:border-box}.cg [hidden]{display:none!important}.cg h1,.cg h2,.cg h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--ink);margin:0}.cg h1{font-size:clamp(26px,3vw,38px)}.cg h2{font-size:clamp(19px,2vw,27px)}.cg h3{font-size:17px}.cg p{margin:6px 0;color:var(--muted)}.cg a{color:var(--teal);text-underline-offset:3px}.cg :is(button,input,select){font:inherit;color:var(--ink)}.cg :is(button,a,input,select,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}.cg button,.cg summary{cursor:pointer}.cg button:disabled,.cg select:disabled{cursor:not-allowed;opacity:.68}.cg :is(button,select,input){border:1px solid var(--edge);border-radius:7px;background:var(--surface);padding:7px;min-width:0}.cg section[id],.cg article[id]{scroll-margin-top:150px}.cg-kicker{color:var(--gold)!important;font-size:10px;letter-spacing:.1em;font-weight:800}.cg-small{font-size:11px;padding:6px 10px}.cg-hero{position:sticky;top:0;z-index:30;border:1px solid var(--edge);border-bottom:1px solid var(--gold);border-radius:0 0 12px 12px;background:var(--panel);box-shadow:0 4px 14px #0001;padding:6px 12px 10px}.cg-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.cg-head-row>a{width:min(40%,450px)}.cg-head-row img{width:100%;height:auto;max-height:76px;object-fit:contain;object-position:left}.cg-logo-dark{display:none}:global(html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])) .cg-logo-dark{display:block}:global(html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])) .cg-logo-light{display:none}.cg-head-tools,.cg-head-tools form{display:flex;gap:5px;align-items:center}.cg-head-tools input{width:clamp(95px,17vw,240px)}.cg-top-nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}.cg-top-nav>strong{margin-right:auto;color:var(--gold);font:700 14px Georgia,serif}.cg-top-nav :is(a,button),.cg-side nav :is(a,button),.cg-switch a,.cg-wide,.cg-filter-actions button,.cg-model-body button,.cg-dialog .cg-primary{border:1px solid var(--edge);background:var(--rise);box-shadow:var(--bevel);border-radius:7px;font-weight:750;text-decoration:none;color:var(--ink);padding:7px 9px;font-size:11px}.cg .cg-primary{background:var(--teal-rise)!important;color:#fffdf6!important;border-color:#0d5c63!important}.cg .cg-gold{background:var(--gold-rise);color:var(--gold-ink)}.cg-top-nav :is(a,button):hover,.cg-side nav :is(a,button):hover,.cg-switch a:hover{border-color:var(--gold)}
-.cg-layout{display:grid;grid-template-columns:clamp(150px,14vw,205px) minmax(0,1fr);gap:14px;margin-top:12px;padding-right:40px}.cg-content{min-width:0;display:grid;gap:14px}.cg-side{position:sticky;top:135px;max-height:calc(100dvh - 145px);overflow:auto;scrollbar-width:thin;padding:2px 4px 12px}.cg-side nav{display:grid;gap:6px}.cg-side nav :is(a,button){display:flex;align-items:center;gap:7px;text-align:left;width:100%;min-height:33px}.cg-side i{font-style:normal;color:var(--gold);font-size:15px;width:18px;text-align:center}.cg-side img{width:35px;height:23px;object-fit:contain;background:#fff;border-radius:3px;padding:2px}.cg-side-rule{height:1px;background:var(--gold);margin:4px 0}.cg-month{margin-top:12px;text-align:center;padding:13px!important}.cg-side-ad{margin-top:12px;display:grid!important;justify-content:center!important;text-align:center}.cg-language{position:fixed;right:6px;top:clamp(156px,38vh,360px);z-index:45;width:38px;padding:3px;display:grid;gap:5px;border-radius:9px;border:1px solid var(--edge);background:var(--panel)}.cg-language button{font-size:10px;font-weight:800;padding:6px 0;background:var(--rise)}.cg-language button[aria-pressed=true]{background:var(--teal-rise);color:white}.cg-language .cg-ask{position:relative;padding:3px 0;overflow:visible;transform-origin:right center;transition:transform .18s}.cg-ask img{width:28px;height:38px;object-fit:contain;display:block;margin:auto}.cg-ask span{display:block;text-align:center;font-size:9px}.cg-ask:hover,.cg-ask:focus-visible{transform:scale(1.45);z-index:2;box-shadow:0 4px 12px #0003}
-.cg-crumb{font-size:11px;color:var(--muted)}.cg-intro,.cg-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cg-switch{display:flex;gap:6px}.cg-switch a[aria-current=page]{background:var(--teal-rise);color:#fff}.cg-opening{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:10px}.cg-panel{background:var(--panel);border:1px solid var(--edge);border-radius:11px;padding:12px;min-width:0;box-shadow:0 2px 6px #0001}.cg-heading{margin-bottom:8px}.cg-heading label{font-size:11px;font-weight:700;display:flex;align-items:center;gap:7px}.cg-cinema{aspect-ratio:16/9;position:relative;background:#092e30;border-radius:9px;overflow:hidden;border:1px solid var(--edge)}.cg-cinema video,.cg-cover,.cg-cover>img{width:100%;height:100%;object-fit:contain}.cg-cover{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 25% 20%,#226d77,#0e454c 42%,#071e27 80%);color:#fff8df}.cg-cover>img{position:absolute;inset:0}.cg-cover-text{position:relative;display:grid;gap:8px;text-align:center;font-family:Georgia,serif}.cg-cover-text strong{font-size:clamp(18px,3vw,38px);letter-spacing:.1em}.cg-cover-text span{font-size:clamp(16px,3vw,28px);color:#efd080}.cg-cover-text small{font-size:13px}.cg-cover button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#082d3bbb;border:2px solid white;color:white;font-size:23px}.cg-cover:has(.cg-cover-text:not([hidden])) button{top:auto;bottom:8px;transform:translateX(-50%);width:42px;height:42px}.cg-scope{display:grid;gap:8px;align-content:start}.cg-scope-brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.cg-scope-brands span{display:grid;place-items:center;gap:3px;min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:6px;padding:5px;font-size:10px}.cg-scope-brands img,.cg-manufacturers img{width:100%;height:35px;object-fit:contain;background:#fff;border-radius:4px;padding:3px}.cg-country{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;border-bottom:1px solid var(--edge);padding:5px 0}.cg-country img{object-fit:contain}.cg-country small{margin-left:auto;color:var(--gold)}.cg-wide{width:100%}.cg-ad{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px dashed var(--gold);border-radius:8px;color:var(--gold);background:var(--surface);font-size:10px}.cg-upper{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}.cg-upper .cg-panel{padding:0;overflow:hidden}.cg .cg-bar{padding:8px 12px;background:var(--teal-rise);color:#fffdf6;font-size:19px}.cg-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px}.cg-filters label{display:grid;gap:4px;padding:6px;border-radius:7px;background:var(--rise);border:1px solid var(--edge);font-size:11px;font-weight:700;min-width:0}.cg-filters select{width:100%;font-size:11px;padding:5px}.cg-filter-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;padding:0 9px}.cg-rank{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}.cg-rank>div{border:1px solid var(--edge);background:var(--surface);padding:10px;border-radius:6px;min-height:100px}.cg-rank h3{font-size:15px;color:var(--gold)}.cg-notice{padding:9px 12px;background:var(--panel);border-left:3px solid var(--gold);border-radius:6px;font-size:12px}
-.cg-brand{margin-top:16px;border-bottom:1px solid var(--edge);padding-bottom:12px}.cg-brand-head{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding:7px 0;margin-bottom:8px}.cg-brand-head img{width:92px;height:48px;object-fit:contain;background:#fff;border-radius:6px;padding:4px}.cg-brand-head a{margin-left:auto;font-size:11px}.cg-shelf{margin:8px 0;display:grid;gap:6px}.cg-placeholder-card{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,2fr);max-width:530px;gap:9px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);padding:5px}.cg-model-photo{min-height:150px;background:radial-gradient(ellipse,#fff,#e7e9e3);color:#658077;display:grid;place-content:center;justify-items:center;gap:6px;border-radius:7px;text-align:center;font-size:11px}.cg-model-body{display:grid;gap:5px;padding:5px;align-content:start}.cg-model-body small{color:var(--muted)}.cg-model-body details{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:6px;font-size:11px}.cg-model-body button{font-size:11px;text-align:center;padding:5px}.cg-sellers,.cg-policy{padding:15px}.cg-region{margin:14px 0;border-top:1px solid var(--edge);padding-top:10px}.cg-region h3{display:flex;align-items:center;gap:8px;color:var(--gold);margin-bottom:8px}.cg-region h3 small{margin-left:auto;font:700 11px var(--font-manrope,system-ui)}.cg-region h3 img{object-fit:contain}.cg-stores,.cg-manufacturers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cg-manufacturers{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}.cg-stores a,.cg-manufacturers a{display:grid;justify-items:center;align-content:center;gap:5px;text-align:center;min-width:0;min-height:90px;padding:7px;border-radius:8px;border:1px solid var(--edge);background:var(--surface);text-decoration:none;font-size:10px;font-weight:700;overflow-wrap:anywhere}.cg-stores img{width:96px;max-width:100%;height:70px;object-fit:contain;background:white;border-radius:5px;padding:5px}.cg-bottom{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.cg-dialog{margin:auto;width:min(680px,calc(100% - 28px));max-height:88dvh;overflow:auto;border:1px solid var(--edge);border-radius:13px;padding:18px;background:var(--surface);color:var(--ink);box-shadow:0 20px 80px #0005}.cg-dialog::backdrop{background:#001b17b0}.cg-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:9px;position:sticky;top:-18px;background:var(--surface);padding:8px 0;z-index:2}.cg-dialog-head button{font-size:24px;line-height:1;padding:5px 10px}.cg-dialog h3{color:var(--gold);margin-top:12px}.cg-dialog [data-help-query]{width:100%;margin:9px 0}.cg-answers{display:grid;gap:8px;margin-bottom:10px}.cg-answers article{border:1px solid var(--edge);background:var(--panel);border-radius:8px;padding:9px}.cg-answers h3{margin:0}.cg-dialog a.cg-primary{display:inline-block;margin-top:8px}.cg-dialog form{margin-top:8px}
-@media(max-width:1000px){.cg-layout{grid-template-columns:minmax(0,1fr)}.cg-side{position:static;max-height:none;overflow-x:auto;padding:0}.cg-side nav{display:flex;gap:5px;width:max-content}.cg-side nav :is(a,button){width:auto;white-space:nowrap}.cg-month,.cg-side-ad,.cg-side-rule{display:none!important}.cg-opening{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.cg-manufacturers{grid-template-columns:repeat(3,1fr)}.cg-top-nav>strong{flex-basis:100%}.cg-top-nav{justify-content:flex-start}.cg section[id],.cg article[id]{scroll-margin-top:180px}}
-@media(max-width:680px){.cg{width:calc(100% - 14px)}.cg-layout{padding-right:34px;gap:8px}.cg-hero{position:relative;padding:5px}.cg-head-row>a{width:45%}.cg-head-tools input{width:95px}.cg-top-nav{gap:4px}.cg-top-nav :is(a,button){padding:5px;font-size:10px}.cg-opening,.cg-upper{grid-template-columns:1fr}.cg-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-filter-actions{grid-template-columns:1fr 1fr}.cg-filter-actions input{grid-column:1/-1}.cg-stores,.cg-manufacturers{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-placeholder-card{grid-template-columns:minmax(0,1fr)}.cg-model-photo{min-height:120px}.cg-brand-head{gap:6px;flex-wrap:wrap}.cg-brand-head img{width:70px}.cg-brand-head a{margin-left:0}.cg-language{right:2px;width:30px}.cg-ask img{width:22px}.cg section[id],.cg article[id]{scroll-margin-top:15px}}
-@media(prefers-reduced-motion:reduce){.cg *{scroll-behavior:auto!important;transition:none!important}.cg-ask:hover{transform:none}}
+  :global(
+    html:has([data-computer-gallery]) .onocra-site-shell > .onocra-sidebar
+  ) {
+    display: none !important;
+  }
+  :global(
+    html:has([data-computer-gallery]) .onocra-site-shell > .onocra-site-content
+  ) {
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .cg {
+    --ink: #062c22;
+    --muted: #526b61;
+    --surface: #fffdf5;
+    --panel: #f2eee2;
+    --edge: #c9c5b2;
+    --teal: #0d5c63;
+    --gold: #98702a;
+    --rise: linear-gradient(180deg, #fffdf6, #f3eee1 47%, #e8e0cc);
+    --teal-rise: linear-gradient(180deg, #218a8c, #0d5c63 48%, #063d41);
+    --gold-rise: linear-gradient(#fff0c7, #e8c77e);
+    --gold-ink: #48370e;
+    --bevel: inset 0 1px 1px #fffc, 0 1px 0 #b0a58b, 0 2px 4px #062c2214;
+    color: var(--ink);
+    font: 13px/1.5 var(--font-manrope, system-ui, sans-serif);
+    width: min(1600px, calc(100% - 24px));
+    margin: 8px auto 30px;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .cg {
+    --ink: #f4f3e7;
+    --muted: #b7d0c5;
+    --surface: #1c302a;
+    --panel: #253a32;
+    --edge: #496158;
+    --teal: #8cddd0;
+    --gold: #e1be76;
+    --rise: linear-gradient(#374a40, #263b34 50%, #1c302a);
+    --gold-rise: linear-gradient(#665132, #45391f);
+    --gold-ink: #ffe7ab;
+    --bevel: inset 0 1px 1px #a4b8a740, 0 1px 0 #111c18, 0 2px 4px #0005;
+  }
+  .cg * {
+    box-sizing: border-box;
+  }
+  .cg [hidden] {
+    display: none !important;
+  }
+  .cg h1,
+  .cg h2,
+  .cg h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 0;
+  }
+  .cg h1 {
+    font-size: clamp(26px, 3vw, 38px);
+  }
+  .cg h2 {
+    font-size: clamp(19px, 2vw, 27px);
+  }
+  .cg h3 {
+    font-size: 17px;
+  }
+  .cg p {
+    margin: 6px 0;
+    color: var(--muted);
+  }
+  .cg a {
+    color: var(--teal);
+    text-underline-offset: 3px;
+  }
+  .cg :is(button, input, select) {
+    font: inherit;
+    color: var(--ink);
+  }
+  .cg :is(button, a, input, select, summary):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .cg button,
+  .cg summary {
+    cursor: pointer;
+  }
+  .cg button:disabled,
+  .cg select:disabled {
+    cursor: not-allowed;
+    opacity: 0.68;
+  }
+  .cg :is(button, select, input) {
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    background: var(--surface);
+    padding: 7px;
+    min-width: 0;
+  }
+  .cg section[id],
+  .cg article[id] {
+    scroll-margin-top: 150px;
+  }
+  .cg-kicker {
+    color: var(--gold) !important;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 800;
+  }
+  .cg-small {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  .cg-hero {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border: 1px solid var(--edge);
+    border-bottom: 1px solid var(--gold);
+    border-radius: 0 0 12px 12px;
+    background: var(--panel);
+    box-shadow: 0 4px 14px #0001;
+    padding: 6px 12px 10px;
+  }
+  .cg-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cg-head-row > a {
+    width: min(40%, 450px);
+  }
+  .cg-head-row img {
+    width: 100%;
+    height: auto;
+    max-height: 76px;
+    object-fit: contain;
+    object-position: left;
+  }
+  .cg-logo-dark {
+    display: none;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .cg-logo-dark {
+    display: block;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .cg-logo-light {
+    display: none;
+  }
+  .cg-head-tools,
+  .cg-head-tools form {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .cg-head-tools input {
+    width: clamp(95px, 17vw, 240px);
+  }
+  .cg-top-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .cg-top-nav > strong {
+    margin-right: auto;
+    color: var(--gold);
+    font:
+      700 14px Georgia,
+      serif;
+  }
+  .cg-top-nav :is(a, button),
+  .cg-side nav :is(a, button),
+  .cg-switch a,
+  .cg-wide,
+  .cg-filter-actions button,
+  .cg-model-body button,
+  .cg-dialog .cg-primary {
+    border: 1px solid var(--edge);
+    background: var(--rise);
+    box-shadow: var(--bevel);
+    border-radius: 7px;
+    font-weight: 750;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .cg .cg-primary {
+    background: var(--teal-rise) !important;
+    color: #fffdf6 !important;
+    border-color: #0d5c63 !important;
+  }
+  .cg .cg-gold {
+    background: var(--gold-rise);
+    color: var(--gold-ink);
+  }
+  .cg-top-nav :is(a, button):hover,
+  .cg-side nav :is(a, button):hover,
+  .cg-switch a:hover {
+    border-color: var(--gold);
+  }
+  .cg-layout {
+    display: grid;
+    grid-template-columns: clamp(150px, 14vw, 205px) minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+    padding-right: 40px;
+  }
+  .cg-content {
+    min-width: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .cg-side {
+    position: sticky;
+    top: 135px;
+    max-height: calc(100dvh - 145px);
+    overflow: auto;
+    scrollbar-width: thin;
+    padding: 2px 4px 12px;
+  }
+  .cg-side nav {
+    display: grid;
+    gap: 6px;
+  }
+  .cg-side nav :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-align: left;
+    width: 100%;
+    min-height: 33px;
+  }
+  .cg-side i {
+    font-style: normal;
+    color: var(--gold);
+    font-size: 15px;
+    width: 18px;
+    text-align: center;
+  }
+  .cg-side img {
+    width: 35px;
+    height: 23px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 3px;
+    padding: 2px;
+  }
+  .cg-side-rule {
+    height: 1px;
+    background: var(--gold);
+    margin: 4px 0;
+  }
+  .cg-month {
+    margin-top: 12px;
+    text-align: center;
+    padding: 13px !important;
+  }
+  .cg-side-ad {
+    margin-top: 12px;
+    display: grid !important;
+    justify-content: center !important;
+    text-align: center;
+  }
+  .cg-language {
+    position: fixed;
+    right: 6px;
+    top: clamp(156px, 38vh, 360px);
+    z-index: 45;
+    width: 38px;
+    padding: 3px;
+    display: grid;
+    gap: 5px;
+    border-radius: 9px;
+    border: 1px solid var(--edge);
+    background: var(--panel);
+  }
+  .cg-language button {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 6px 0;
+    background: var(--rise);
+  }
+  .cg-language button[aria-pressed="true"] {
+    background: var(--teal-rise);
+    color: white;
+  }
+  .cg-language .cg-ask {
+    position: relative;
+    padding: 3px 0;
+    overflow: visible;
+    transform-origin: right center;
+    transition: transform 0.18s;
+  }
+  .cg-ask img {
+    width: 28px;
+    height: 38px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+  }
+  .cg-ask span {
+    display: block;
+    text-align: center;
+    font-size: 9px;
+  }
+  .cg-ask:hover,
+  .cg-ask:focus-visible {
+    transform: scale(1.45);
+    z-index: 2;
+    box-shadow: 0 4px 12px #0003;
+  }
+  .cg-crumb {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .cg-intro,
+  .cg-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cg-switch {
+    display: flex;
+    gap: 6px;
+  }
+  .cg-switch a[aria-current="page"] {
+    background: var(--teal-rise);
+    color: #fff;
+  }
+  .cg-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    gap: 10px;
+  }
+  .cg-panel {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 11px;
+    padding: 12px;
+    min-width: 0;
+    box-shadow: 0 2px 6px #0001;
+  }
+  .cg-heading {
+    margin-bottom: 8px;
+  }
+  .cg-heading label {
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .cg-cinema {
+    aspect-ratio: 16/9;
+    position: relative;
+    background: #092e30;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+  }
+  .cg-cinema video,
+  .cg-cover,
+  .cg-cover > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .cg-cover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+      ellipse at 25% 20%,
+      #226d77,
+      #0e454c 42%,
+      #071e27 80%
+    );
+    color: #fff8df;
+  }
+  .cg-cover > img {
+    position: absolute;
+    inset: 0;
+  }
+  .cg-cover-text {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    text-align: center;
+    font-family: Georgia, serif;
+  }
+  .cg-cover-text strong {
+    font-size: clamp(18px, 3vw, 38px);
+    letter-spacing: 0.1em;
+  }
+  .cg-cover-text span {
+    font-size: clamp(16px, 3vw, 28px);
+    color: #efd080;
+  }
+  .cg-cover-text small {
+    font-size: 13px;
+  }
+  .cg-cover button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #082d3bbb;
+    border: 2px solid white;
+    color: white;
+    font-size: 23px;
+  }
+  .cg-cover:has(.cg-cover-text:not([hidden])) button {
+    top: auto;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+  }
+  .cg-scope {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .cg-scope-brands {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .cg-scope-brands span {
+    display: grid;
+    place-items: center;
+    gap: 3px;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    padding: 5px;
+    font-size: 10px;
+  }
+  .cg-scope-brands img,
+  .cg-manufacturers img {
+    width: 100%;
+    height: 35px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 4px;
+    padding: 3px;
+  }
+  .cg-country {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--edge);
+    padding: 5px 0;
+  }
+  .cg-country img {
+    object-fit: contain;
+  }
+  .cg-country small {
+    margin-left: auto;
+    color: var(--gold);
+  }
+  .cg-wide {
+    width: 100%;
+  }
+  .cg-ad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    color: var(--gold);
+    background: var(--surface);
+    font-size: 10px;
+  }
+  .cg-upper {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 10px;
+  }
+  .cg-upper .cg-panel {
+    padding: 0;
+    overflow: hidden;
+  }
+  .cg .cg-bar {
+    padding: 8px 12px;
+    background: var(--teal-rise);
+    color: #fffdf6;
+    font-size: 19px;
+  }
+  .cg-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 9px;
+  }
+  .cg-filters label {
+    display: grid;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 7px;
+    background: var(--rise);
+    border: 1px solid var(--edge);
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 0;
+  }
+  .cg-filters select {
+    width: 100%;
+    font-size: 11px;
+    padding: 5px;
+  }
+  .cg-filter-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px;
+    padding: 0 9px;
+  }
+  .cg-rank {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 10px;
+  }
+  .cg-rank > div {
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    padding: 10px;
+    border-radius: 6px;
+    min-height: 100px;
+  }
+  .cg-rank h3 {
+    font-size: 15px;
+    color: var(--gold);
+  }
+  .cg-notice {
+    padding: 9px 12px;
+    background: var(--panel);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .cg-brand {
+    margin-top: 16px;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 12px;
+  }
+  .cg-brand-head {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid var(--edge);
+    padding: 7px 0;
+    margin-bottom: 8px;
+  }
+  .cg-brand-head img {
+    width: 92px;
+    height: 48px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+    padding: 4px;
+  }
+  .cg-brand-head a {
+    margin-left: auto;
+    font-size: 11px;
+  }
+  .cg-shelf {
+    margin: 8px 0;
+    display: grid;
+    gap: 6px;
+  }
+  .cg-placeholder-card {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr);
+    max-width: 530px;
+    gap: 9px;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: var(--surface);
+    padding: 5px;
+  }
+  .cg-model-photo {
+    min-height: 150px;
+    background: radial-gradient(ellipse, #fff, #e7e9e3);
+    color: #658077;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 6px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .cg-model-body {
+    display: grid;
+    gap: 5px;
+    padding: 5px;
+    align-content: start;
+  }
+  .cg-model-body small {
+    color: var(--muted);
+  }
+  .cg-model-body details {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 11px;
+  }
+  .cg-model-body button {
+    font-size: 11px;
+    text-align: center;
+    padding: 5px;
+  }
+  .cg-sellers,
+  .cg-policy {
+    padding: 15px;
+  }
+  .cg-region {
+    margin: 14px 0;
+    border-top: 1px solid var(--edge);
+    padding-top: 10px;
+  }
+  .cg-region h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .cg-region h3 small {
+    margin-left: auto;
+    font: 700 11px var(--font-manrope, system-ui);
+  }
+  .cg-region h3 img {
+    object-fit: contain;
+  }
+  .cg-stores,
+  .cg-manufacturers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cg-manufacturers {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 8px;
+  }
+  .cg-stores a,
+  .cg-manufacturers a {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 5px;
+    text-align: center;
+    min-width: 0;
+    min-height: 90px;
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .cg-stores img {
+    width: 96px;
+    max-width: 100%;
+    height: 70px;
+    object-fit: contain;
+    background: white;
+    border-radius: 5px;
+    padding: 5px;
+  }
+  .cg-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cg-dialog {
+    margin: auto;
+    width: min(680px, calc(100% - 28px));
+    max-height: 88dvh;
+    overflow: auto;
+    border: 1px solid var(--edge);
+    border-radius: 13px;
+    padding: 18px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 20px 80px #0005;
+  }
+  .cg-dialog::backdrop {
+    background: #001b17b0;
+  }
+  .cg-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 9px;
+    position: sticky;
+    top: -18px;
+    background: var(--surface);
+    padding: 8px 0;
+    z-index: 2;
+  }
+  .cg-dialog-head button {
+    font-size: 24px;
+    line-height: 1;
+    padding: 5px 10px;
+  }
+  .cg-dialog h3 {
+    color: var(--gold);
+    margin-top: 12px;
+  }
+  .cg-dialog [data-help-query] {
+    width: 100%;
+    margin: 9px 0;
+  }
+  .cg-answers {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cg-answers article {
+    border: 1px solid var(--edge);
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 9px;
+  }
+  .cg-answers h3 {
+    margin: 0;
+  }
+  .cg-dialog a.cg-primary {
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .cg-dialog form {
+    margin-top: 8px;
+  }
+  @media (max-width: 1000px) {
+    .cg-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cg-side {
+      position: static;
+      max-height: none;
+      overflow-x: auto;
+      padding: 0;
+    }
+    .cg-side nav {
+      display: flex;
+      gap: 5px;
+      width: max-content;
+    }
+    .cg-side nav :is(a, button) {
+      width: auto;
+      white-space: nowrap;
+    }
+    .cg-month,
+    .cg-side-ad,
+    .cg-side-rule {
+      display: none !important;
+    }
+    .cg-opening {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    .cg-manufacturers {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .cg-top-nav > strong {
+      flex-basis: 100%;
+    }
+    .cg-top-nav {
+      justify-content: flex-start;
+    }
+    .cg section[id],
+    .cg article[id] {
+      scroll-margin-top: 180px;
+    }
+  }
+  @media (max-width: 680px) {
+    .cg {
+      width: calc(100% - 14px);
+    }
+    .cg-layout {
+      padding-right: 34px;
+      gap: 8px;
+    }
+    .cg-hero {
+      position: relative;
+      padding: 5px;
+    }
+    .cg-head-row > a {
+      width: 45%;
+    }
+    .cg-head-tools input {
+      width: 95px;
+    }
+    .cg-top-nav {
+      gap: 4px;
+    }
+    .cg-top-nav :is(a, button) {
+      padding: 5px;
+      font-size: 10px;
+    }
+    .cg-opening,
+    .cg-upper {
+      grid-template-columns: 1fr;
+    }
+    .cg-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cg-filter-actions {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cg-filter-actions input {
+      grid-column: 1/-1;
+    }
+    .cg-stores,
+    .cg-manufacturers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cg-placeholder-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cg-model-photo {
+      min-height: 120px;
+    }
+    .cg-brand-head {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cg-brand-head img {
+      width: 70px;
+    }
+    .cg-brand-head a {
+      margin-left: 0;
+    }
+    .cg-language {
+      right: 2px;
+      width: 30px;
+    }
+    .cg-ask img {
+      width: 22px;
+    }
+    .cg section[id],
+    .cg article[id] {
+      scroll-margin-top: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cg * {
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+    .cg-ask:hover {
+      transform: none;
+    }
+  }
 
-/* CH-GAL-02: local-only layout refinements. */
-.cg .cg-stores img{height:59.5px}.cg .cg-stores a,.cg .cg-manufacturers a{font-size:11.5px}.cg .cg-manufacturers img{height:29.75px}
-.cg .cg-intro{display:grid;grid-template-columns:1fr;text-align:center;justify-items:center}.cg .cg-switch{justify-content:center;width:100%;gap:10px}.cg .cg-switch a{min-width:clamp(100px,16vw,190px);text-align:center;padding:9px 14px}
-.cg .cg-language{top:calc(var(--cg-header-height,120px) + 12px);z-index:45}.cg .cg-ask:hover,.cg .cg-ask:focus-visible{transform:scale(1.55)}
-.cg .cg-rankings{display:grid;grid-template-columns:1fr;gap:8px;background:transparent;border:none;box-shadow:none;align-content:start}.cg .cg-rank-panel{background:var(--panel);border:1px solid var(--edge);border-radius:9px;overflow:hidden}.cg .cg-rank-header{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px;background:var(--teal-rise);color:#fffdf6}.cg .cg-rank-header h2{font-size:16px;color:#fffdf6;flex:1}.cg .cg-rank-header small{color:#ffe1a1;font-size:10px}.cg .cg-rank-header button{font-size:10px;padding:4px 6px;color:var(--ink);background:var(--rise)}.cg-rank-scroll{overflow-x:auto;padding:5px}.cg-rank-scroll table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}.cg-rank-scroll th,.cg-rank-scroll td{text-align:left;border-bottom:1px solid var(--edge);padding:3px 6px;overflow-wrap:anywhere}.cg-rank-scroll th{color:var(--gold);font-weight:800}.cg-rank-scroll th:first-child{width:33px}.cg-rank-scroll th:last-child{width:32%;text-align:right}.cg-rank-scroll td:last-child{text-align:right}.cg-rank-scroll tbody tr:nth-child(even){background:var(--surface)}
-.cg .cg-ad p{font-size:10px;margin:0}.cg .cg-ad{flex-wrap:wrap}.cg .cg-spec-list{margin:6px 0}.cg-spec-list div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--edge);padding:3px}.cg-spec-list dd{margin:0;color:var(--muted)}.cg-insights-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cg-insights-controls label{display:grid;gap:5px}
-@media(min-width:1001px){.cg .cg-side{position:relative;top:auto;max-height:none;overflow:visible;align-self:stretch}.cg .cg-side-nav-zone{position:relative}.cg .cg-side [data-rail]{position:absolute;left:4px;right:4px;margin:0;visibility:hidden}.cg .cg-side[data-rail-ready=yes] [data-rail]{visibility:visible}.cg .cg-side-ad{min-height:160px;align-content:center}.cg .cg-side-ad>span{font-size:22px}}
-@media(max-width:680px){.cg .cg-language{top:calc(var(--cg-header-height,110px) + 6px)}.cg .cg-hero{position:sticky;top:0}.cg section[id],.cg article[id]{scroll-margin-top:calc(var(--cg-header-height,120px) + 10px)}}
-@media(prefers-reduced-motion:reduce){.cg .cg-ask:hover,.cg .cg-ask:focus-visible{transform:none}}
-.cg .cg-region[data-selected-market]{border-top-color:var(--gold)}
-@media(min-width:1001px){.cg .cg-side-nav-zone{height:var(--cg-nav-zone-height,auto)}.cg .cg-side-nav-zone>nav{position:sticky;top:calc(var(--cg-header-height,120px) + 12px);max-height:calc(100dvh - var(--cg-header-height,120px) - 25px);overflow:auto;scrollbar-width:thin}}
-@media(max-width:1000px){.cg .cg-content>.cg-month{display:block!important;margin:0}.cg .cg-side-ad{display:none!important}}
-/* Exact Phones Gallery footer component and O. signature, without shared sidebar offset. */
-:global(html:has([data-computer-gallery]) footer.phones-footer){width:100%!important;max-width:100%!important;margin-inline:0!important;--bp34-footer-offset-left:0px!important}
-:global(html:has([data-computer-gallery]) footer.phones-footer .footer-identity){margin-inline:0!important}
-:global(html:has([data-computer-gallery]) footer.phones-footer .footer-signature){display:block!important;visibility:visible!important;opacity:1!important}
-:global(html:has([data-computer-gallery]) footer.phones-footer .footer-values){display:flex!important;visibility:visible!important;opacity:1!important}
-/* CH-GAL-03 — independent floating controls; slightly below the header. */
-.cg .cg-language{top:calc(var(--cg-header-height,120px) + 28px);border:0;background:transparent;box-shadow:none;padding:0;gap:6px}
-.cg .cg-language button{border:1px solid var(--edge);border-radius:7px;box-shadow:var(--bevel)}
-.cg .cg-intro{gap:7px}.cg .cg-intro h1{margin-bottom:0}.cg .cg-switch{margin:0}.cg .cg-intro>p{margin:0}
-@media(max-width:680px){.cg .cg-language{top:calc(var(--cg-header-height,110px) + 18px);gap:5px}}
+  /* CH-GAL-02: local-only layout refinements. */
+  .cg .cg-stores img {
+    height: 59.5px;
+  }
+  .cg .cg-stores a,
+  .cg .cg-manufacturers a {
+    font-size: 11.5px;
+  }
+  .cg .cg-manufacturers img {
+    height: 29.75px;
+  }
+  .cg .cg-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .cg .cg-switch {
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+  }
+  .cg .cg-switch a {
+    min-width: clamp(100px, 16vw, 190px);
+    text-align: center;
+    padding: 9px 14px;
+  }
+  .cg .cg-language {
+    top: calc(var(--cg-header-height, 120px) + 12px);
+    z-index: 45;
+  }
+  .cg .cg-ask:hover,
+  .cg .cg-ask:focus-visible {
+    transform: scale(1.55);
+  }
+  .cg .cg-rankings {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    align-content: start;
+  }
+  .cg .cg-rank-panel {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .cg .cg-rank-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    background: var(--teal-rise);
+    color: #fffdf6;
+  }
+  .cg .cg-rank-header h2 {
+    font-size: 16px;
+    color: #fffdf6;
+    flex: 1;
+  }
+  .cg .cg-rank-header small {
+    color: #ffe1a1;
+    font-size: 10px;
+  }
+  .cg .cg-rank-header button {
+    font-size: 10px;
+    padding: 4px 6px;
+    color: var(--ink);
+    background: var(--rise);
+  }
+  .cg-rank-scroll {
+    overflow-x: auto;
+    padding: 5px;
+  }
+  .cg-rank-scroll table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    table-layout: fixed;
+  }
+  .cg-rank-scroll th,
+  .cg-rank-scroll td {
+    text-align: left;
+    border-bottom: 1px solid var(--edge);
+    padding: 3px 6px;
+    overflow-wrap: anywhere;
+  }
+  .cg-rank-scroll th {
+    color: var(--gold);
+    font-weight: 800;
+  }
+  .cg-rank-scroll th:first-child {
+    width: 33px;
+  }
+  .cg-rank-scroll th:last-child {
+    width: 32%;
+    text-align: right;
+  }
+  .cg-rank-scroll td:last-child {
+    text-align: right;
+  }
+  .cg-rank-scroll tbody tr:nth-child(even) {
+    background: var(--surface);
+  }
+  .cg .cg-ad p {
+    font-size: 10px;
+    margin: 0;
+  }
+  .cg .cg-ad {
+    flex-wrap: wrap;
+  }
+  .cg .cg-spec-list {
+    margin: 6px 0;
+  }
+  .cg-spec-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid var(--edge);
+    padding: 3px;
+  }
+  .cg-spec-list dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .cg-insights-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .cg-insights-controls label {
+    display: grid;
+    gap: 5px;
+  }
+  @media (min-width: 1001px) {
+    .cg .cg-side {
+      position: relative;
+      top: auto;
+      max-height: none;
+      overflow: visible;
+      align-self: stretch;
+    }
+    .cg .cg-side-nav-zone {
+      position: relative;
+    }
+    .cg .cg-side [data-rail] {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      margin: 0;
+      visibility: hidden;
+    }
+    .cg .cg-side[data-rail-ready="yes"] [data-rail] {
+      visibility: visible;
+    }
+    .cg .cg-side-ad {
+      min-height: 160px;
+      align-content: center;
+    }
+    .cg .cg-side-ad > span {
+      font-size: 22px;
+    }
+  }
+  @media (max-width: 680px) {
+    .cg .cg-language {
+      top: calc(var(--cg-header-height, 110px) + 6px);
+    }
+    .cg .cg-hero {
+      position: sticky;
+      top: 0;
+    }
+    .cg section[id],
+    .cg article[id] {
+      scroll-margin-top: calc(var(--cg-header-height, 120px) + 10px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cg .cg-ask:hover,
+    .cg .cg-ask:focus-visible {
+      transform: none;
+    }
+  }
+  .cg .cg-region[data-selected-market] {
+    border-top-color: var(--gold);
+  }
+  @media (min-width: 1001px) {
+    .cg .cg-side-nav-zone {
+      height: var(--cg-nav-zone-height, auto);
+    }
+    .cg .cg-side-nav-zone > nav {
+      position: sticky;
+      top: calc(var(--cg-header-height, 120px) + 12px);
+      max-height: calc(100dvh - var(--cg-header-height, 120px) - 25px);
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+  }
+  @media (max-width: 1000px) {
+    .cg .cg-content > .cg-month {
+      display: block !important;
+      margin: 0;
+    }
+    .cg .cg-side-ad {
+      display: none !important;
+    }
+  }
+  /* Exact Phones Gallery footer component and O. signature, without shared sidebar offset. */
+  :global(html:has([data-computer-gallery]) footer.phones-footer) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    --bp34-footer-offset-left: 0px !important;
+  }
+  :global(
+    html:has([data-computer-gallery]) footer.phones-footer .footer-identity
+  ) {
+    margin-inline: 0 !important;
+  }
+  :global(
+    html:has([data-computer-gallery]) footer.phones-footer .footer-signature
+  ) {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  :global(
+    html:has([data-computer-gallery]) footer.phones-footer .footer-values
+  ) {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  /* CH-GAL-03 — independent floating controls; slightly below the header. */
+  .cg .cg-language {
+    top: calc(var(--cg-header-height, 120px) + 28px);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    gap: 6px;
+  }
+  .cg .cg-language button {
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    box-shadow: var(--bevel);
+  }
+  .cg .cg-intro {
+    gap: 7px;
+  }
+  .cg .cg-intro h1 {
+    margin-bottom: 0;
+  }
+  .cg .cg-switch {
+    margin: 0;
+  }
+  .cg .cg-intro > p {
+    margin: 0;
+  }
+  @media (max-width: 680px) {
+    .cg .cg-language {
+      top: calc(var(--cg-header-height, 110px) + 18px);
+      gap: 5px;
+    }
+  }
 
-/* CH-GAL-04: restrained, decorative botanical details; never intercept clicks. */
-.cg{--cg-botanical-green:#557950;--cg-botanical-gold:#b69a57}
-:global(html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])) .cg{--cg-botanical-green:#a1bf91;--cg-botanical-gold:#ddbd73}
-.cg .cg-botanical{display:block;color:var(--cg-botanical-green);pointer-events:none;user-select:none;overflow:visible}
-.cg .cg-hero{isolation:isolate}
-.cg .cg-hero>.cg-botanical{position:absolute;z-index:-1;opacity:.19;width:clamp(105px,16vw,235px);height:auto}
-.cg .cg-botanical-header-left{left:29%;top:2px;transform:rotate(-8deg)}
-.cg .cg-botanical-header-right{right:3px;top:0;transform:scaleX(-1)}
-.cg .cg-botanical-side{display:flex;align-items:center;justify-content:center;height:30px;gap:4px;overflow:hidden;margin:0 0 4px;opacity:.64;pointer-events:none}
-.cg .cg-botanical-side svg{width:42%;height:28px;max-width:73px}
-.cg .cg-botanical-side svg:last-child{transform:scaleX(-1)}
-.cg .cg-botanical-side span{width:20%;height:1px;background:var(--cg-botanical-gold);opacity:.55}
-.cg .cg-intro{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--edge);border-radius:10px;padding:14px 8px;background:linear-gradient(110deg,var(--panel),var(--surface) 48%,var(--panel))}
-.cg .cg-intro>.cg-botanical{position:absolute;z-index:-1;opacity:.32;width:clamp(90px,19%,210px);height:auto;bottom:4px}
-.cg .cg-botanical-intro-left{left:7px;transform:rotate(-8deg)}
-.cg .cg-botanical-intro-right{right:7px;transform:scaleX(-1) rotate(-8deg)}
-.cg .cg-intro>.cg-switch,.cg .cg-intro>div,.cg .cg-intro>p{position:relative;z-index:1}
-/* One clearly labelled optional advertisement per brand, in addition to the original five slots. */
-.cg .cg-brand-ad{display:grid;justify-items:center;align-content:center;justify-content:stretch;text-align:center;gap:6px;min-height:155px;padding:10px 7px;border:1px dashed var(--gold);border-radius:9px;background:var(--surface);color:var(--gold);margin:8px 0 0;min-width:0;overflow-wrap:anywhere}
-.cg .cg-brand-ad>strong{font-size:9px;letter-spacing:.08em}
-.cg .cg-brand-ad-name{font:700 17px/1.2 Georgia,"Times New Roman",serif;color:var(--ink)}
-.cg .cg-brand-ad-placeholder{display:grid;gap:3px;justify-items:center;color:var(--muted);font-size:10px}
-.cg .cg-brand-ad-placeholder>span{color:var(--gold);font-size:20px;line-height:1}
-.cg .cg-brand-ad-creative{display:block;max-width:100%;width:100%;height:auto;max-height:260px;object-fit:contain;border-radius:4px}
-.cg .cg-brand-ad>a{font-size:10px;font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:2px}
-@media(min-width:1001px){.cg .cg-side .cg-brand-ad{margin:0}.cg .cg-side [data-brand-ad][hidden]{display:none!important}}
-@media(max-width:1000px){.cg .cg-botanical-side{display:none}.cg .cg-brand .cg-brand-ad{min-height:120px;max-width:530px}.cg .cg-brand-ad-creative{max-width:220px;max-height:180px}}
-@media(max-width:680px){.cg .cg-hero>.cg-botanical{opacity:.12;width:90px}.cg .cg-botanical-header-left{left:30%}.cg .cg-intro>.cg-botanical{width:70px;opacity:.18}.cg .cg-intro{padding:12px 5px}}
-
+  /* CH-GAL-04: restrained, decorative botanical details; never intercept clicks. */
+  .cg {
+    --cg-botanical-green: #557950;
+    --cg-botanical-gold: #b69a57;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .cg {
+    --cg-botanical-green: #a1bf91;
+    --cg-botanical-gold: #ddbd73;
+  }
+  .cg .cg-botanical {
+    display: block;
+    color: var(--cg-botanical-green);
+    pointer-events: none;
+    user-select: none;
+    overflow: visible;
+  }
+  .cg .cg-hero {
+    isolation: isolate;
+  }
+  .cg .cg-hero > .cg-botanical {
+    position: absolute;
+    z-index: -1;
+    opacity: 0.19;
+    width: clamp(105px, 16vw, 235px);
+    height: auto;
+  }
+  .cg .cg-botanical-header-left {
+    left: 29%;
+    top: 2px;
+    transform: rotate(-8deg);
+  }
+  .cg .cg-botanical-header-right {
+    right: 3px;
+    top: 0;
+    transform: scaleX(-1);
+  }
+  .cg .cg-botanical-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    gap: 4px;
+    overflow: hidden;
+    margin: 0 0 4px;
+    opacity: 0.64;
+    pointer-events: none;
+  }
+  .cg .cg-botanical-side svg {
+    width: 42%;
+    height: 28px;
+    max-width: 73px;
+  }
+  .cg .cg-botanical-side svg:last-child {
+    transform: scaleX(-1);
+  }
+  .cg .cg-botanical-side span {
+    width: 20%;
+    height: 1px;
+    background: var(--cg-botanical-gold);
+    opacity: 0.55;
+  }
+  .cg .cg-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    padding: 14px 8px;
+    background: linear-gradient(
+      110deg,
+      var(--panel),
+      var(--surface) 48%,
+      var(--panel)
+    );
+  }
+  .cg .cg-intro > .cg-botanical {
+    position: absolute;
+    z-index: -1;
+    opacity: 0.32;
+    width: clamp(90px, 19%, 210px);
+    height: auto;
+    bottom: 4px;
+  }
+  .cg .cg-botanical-intro-left {
+    left: 7px;
+    transform: rotate(-8deg);
+  }
+  .cg .cg-botanical-intro-right {
+    right: 7px;
+    transform: scaleX(-1) rotate(-8deg);
+  }
+  .cg .cg-intro > .cg-switch,
+  .cg .cg-intro > div,
+  .cg .cg-intro > p {
+    position: relative;
+    z-index: 1;
+  }
+  /* One clearly labelled optional advertisement per brand, in addition to the original five slots. */
+  .cg .cg-brand-ad {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    justify-content: stretch;
+    text-align: center;
+    gap: 6px;
+    min-height: 155px;
+    padding: 10px 7px;
+    border: 1px dashed var(--gold);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--gold);
+    margin: 8px 0 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .cg .cg-brand-ad > strong {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .cg .cg-brand-ad-name {
+    font:
+      700 17px/1.2 Georgia,
+      "Times New Roman",
+      serif;
+    color: var(--ink);
+  }
+  .cg .cg-brand-ad-placeholder {
+    display: grid;
+    gap: 3px;
+    justify-items: center;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .cg .cg-brand-ad-placeholder > span {
+    color: var(--gold);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .cg .cg-brand-ad-creative {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+  .cg .cg-brand-ad > a {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (min-width: 1001px) {
+    .cg .cg-side .cg-brand-ad {
+      margin: 0;
+    }
+    .cg .cg-side [data-brand-ad][hidden] {
+      display: none !important;
+    }
+  }
+  @media (max-width: 1000px) {
+    .cg .cg-botanical-side {
+      display: none;
+    }
+    .cg .cg-brand .cg-brand-ad {
+      min-height: 120px;
+      max-width: 530px;
+    }
+    .cg .cg-brand-ad-creative {
+      max-width: 220px;
+      max-height: 180px;
+    }
+  }
+  @media (max-width: 680px) {
+    .cg .cg-hero > .cg-botanical {
+      opacity: 0.12;
+      width: 90px;
+    }
+    .cg .cg-botanical-header-left {
+      left: 30%;
+    }
+    .cg .cg-intro > .cg-botanical {
+      width: 70px;
+      opacity: 0.18;
+    }
+    .cg .cg-intro {
+      padding: 12px 5px;
+    }
+  }
 </style>

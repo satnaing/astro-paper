@@ -3,72 +3,340 @@ import archive from "@/data/ONOCRA_DP07_Research_Archive_V1.json";
 type Lang = "en" | "de";
 type Category = "government" | "ngo" | "other";
 type Kind = "study" | "guidance" | "context" | "video" | "technical";
-interface Source { institution:string; title:string; url:string; published?:string; verifiedOn?:string; sourceType?:string; jurisdiction?:string; }
-interface Row { institution:string; title:string; url:string; publicationDate:string|null; checkedOn?:string; updatedOn?:string|null; category:Category; kind:Kind; scope?:string; originalLanguage?:string; note?:{en:string;de:string}; supplemental:boolean }
-interface Props { sources:Source[]; lang:Lang; }
-const {sources,lang}=Astro.props;
-const t=(en:string,de:string)=>lang==="de"?de:en;
-const categories: {id:Category;title:string;description:string}[] = [
- {id:"government",title:t("Government Institutions","Staatliche Institutionen"),description:t("National and regional authorities, public research bodies and intergovernmental development organisations, including EU institutions and UN agencies.","Nationale und regionale Behörden, öffentliche Forschung und zwischenstaatliche Entwicklungsorganisationen, einschließlich EU- und UN-Einrichtungen.")},
- {id:"ngo",title:t("Non-Government Institutions","Nichtstaatliche Institutionen"),description:t("Independent non-profit research, charities, child-protection and humanitarian organisations.","Unabhängige gemeinnützige Forschung, Hilfs-, Kinderschutz- und Entwicklungsorganisationen.")},
- {id:"other",title:t("Others","Weitere Quellen"),description:t("Manufacturer instructions, industry rating bodies and other technical references. These are not independent research.","Herstelleranleitungen, Branchen-Altersbewertungen und weitere technische Referenzen. Keine unabhängigen Studien.")}
+interface Source {
+  institution: string;
+  title: string;
+  url: string;
+  published?: string;
+  verifiedOn?: string;
+  sourceType?: string;
+  jurisdiction?: string;
+}
+interface Row {
+  institution: string;
+  title: string;
+  url: string;
+  publicationDate: string | null;
+  checkedOn?: string;
+  updatedOn?: string | null;
+  category: Category;
+  kind: Kind;
+  scope?: string;
+  originalLanguage?: string;
+  note?: { en: string; de: string };
+  supplemental: boolean;
+}
+interface Props {
+  sources: Source[];
+  lang: Lang;
+}
+const { sources, lang } = Astro.props;
+const t = (en: string, de: string) => (lang === "de" ? de : en);
+const categories: { id: Category; title: string; description: string }[] = [
+  {
+    id: "government",
+    title: t("Government Institutions", "Staatliche Institutionen"),
+    description: t(
+      "National and regional authorities, public research bodies and intergovernmental development organisations, including EU institutions and UN agencies.",
+      "Nationale und regionale Behörden, öffentliche Forschung und zwischenstaatliche Entwicklungsorganisationen, einschließlich EU- und UN-Einrichtungen."
+    ),
+  },
+  {
+    id: "ngo",
+    title: t("Non-Government Institutions", "Nichtstaatliche Institutionen"),
+    description: t(
+      "Independent non-profit research, charities, child-protection and humanitarian organisations.",
+      "Unabhängige gemeinnützige Forschung, Hilfs-, Kinderschutz- und Entwicklungsorganisationen."
+    ),
+  },
+  {
+    id: "other",
+    title: t("Others", "Weitere Quellen"),
+    description: t(
+      "Manufacturer instructions, industry rating bodies and other technical references. These are not independent research.",
+      "Herstelleranleitungen, Branchen-Altersbewertungen und weitere technische Referenzen. Keine unabhängigen Studien."
+    ),
+  },
 ];
-const labels:Record<Kind,string>={study:t("Research / evidence","Forschung / Belege"),guidance:t("Policy / guidance","Regeln / Orientierung"),context:t("Development context","Entwicklungskontext"),video:t("Educational video","Lernvideo"),technical:t("Technical reference","Technische Referenz")};
-const dateValue=(value?:string|null)=>value&&/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)?value:null;
-const safeUrl=(url:string)=>{try{const u=new URL(url);return u.protocol==="https:"&&!u.username&&!u.password;}catch{return false;}};
-const keyFor=(url:string)=>{const u=new URL(url);u.hash="";u.pathname=u.pathname.replace(/\/$/,"");return u.href;};
-function classify(source:Source):Category {
- const i=source.institution.toLowerCase(),k=(source.sourceType??"").toLowerCase();
- if(/pew research|american academy of pediatrics|national center for missing|ncmec/.test(i))return "ngo";
- if(/manufacturer|rating-authority/.test(k))return "other";
- if(/ofcom|office for national statistics|government|ministry|department for education|department of education|department of health|federal|unicef|european union|european commission|information commissioner|klicksafe|medien-kindersicher|jugendschutz\.net|medienpädagogischer forschungsverbund|medienanstalten|kultusminister|ncsc|national cyber security centre|nca-ceop|national crime agency|centers for disease control|bundeszentrale|bmbfsfj|ubskm|\bftc\b|\bfbi\b|\bfcc\b|cybersecurity and infrastructure security agency|uk legislation/.test(i))return "government";
- if(/legislat|regulator|regulation|government|federal|law-enforcement|authority|public-health|international-public-interest|international-policy-analysis/.test(k))return "government";
- return "other";
+const labels: Record<Kind, string> = {
+  study: t("Research / evidence", "Forschung / Belege"),
+  guidance: t("Policy / guidance", "Regeln / Orientierung"),
+  context: t("Development context", "Entwicklungskontext"),
+  video: t("Educational video", "Lernvideo"),
+  technical: t("Technical reference", "Technische Referenz"),
+};
+const dateValue = (value?: string | null) =>
+  value && /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value) ? value : null;
+const safeUrl = (url: string) => {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+};
+const keyFor = (url: string) => {
+  const u = new URL(url);
+  u.hash = "";
+  u.pathname = u.pathname.replace(/\/$/, "");
+  return u.href;
+};
+function classify(source: Source): Category {
+  const i = source.institution.toLowerCase(),
+    k = (source.sourceType ?? "").toLowerCase();
+  if (
+    /pew research|american academy of pediatrics|national center for missing|ncmec/.test(
+      i
+    )
+  )
+    return "ngo";
+  if (/manufacturer|rating-authority/.test(k)) return "other";
+  if (
+    /ofcom|office for national statistics|government|ministry|department for education|department of education|department of health|federal|unicef|european union|european commission|information commissioner|klicksafe|medien-kindersicher|jugendschutz\.net|medienpädagogischer forschungsverbund|medienanstalten|kultusminister|ncsc|national cyber security centre|nca-ceop|national crime agency|centers for disease control|bundeszentrale|bmbfsfj|ubskm|\bftc\b|\bfbi\b|\bfcc\b|cybersecurity and infrastructure security agency|uk legislation/.test(
+      i
+    )
+  )
+    return "government";
+  if (
+    /legislat|regulator|regulation|government|federal|law-enforcement|authority|public-health|international-public-interest|international-policy-analysis/.test(
+      k
+    )
+  )
+    return "government";
+  return "other";
 }
-function kindOf(source:Source):Kind {
- const k=(source.sourceType??"").toLowerCase();
- return /research|report|survey|statistics|surveillance/.test(k)&&!/reporting/.test(k)?"study":/manufacturer|rating-authority/.test(k)?"technical":"guidance";
+function kindOf(source: Source): Kind {
+  const k = (source.sourceType ?? "").toLowerCase();
+  return /research|report|survey|statistics|surveillance/.test(k) &&
+    !/reporting/.test(k)
+    ? "study"
+    : /manufacturer|rating-authority/.test(k)
+      ? "technical"
+      : "guidance";
 }
-const map=new Map<string,Row>();
-const existingDates=new Map(archive.existingSourceDates.map(record=>[keyFor(record.url),record]));
-for(const source of sources){
- if(!safeUrl(source.url))continue;
- const key=keyFor(source.url),old=map.get(key),dates=existingDates.get(key);
- const row:Row={institution:source.institution,title:source.title,url:source.url,publicationDate:dateValue(source.published??dates?.publicationDate),checkedOn:dates?.checkedOn??source.verifiedOn,updatedOn:dates?.updatedOn,category:classify(source),kind:kindOf(source),scope:source.jurisdiction,supplemental:false};
- // Preserve published dates and geographic detail from the original evidence registry.
- if(old){if(!old.publicationDate)old.publicationDate=row.publicationDate;if(!old.checkedOn)old.checkedOn=row.checkedOn;if(!old.scope)old.scope=row.scope;}
- else map.set(key,row);
+const map = new Map<string, Row>();
+const existingDates = new Map(
+  archive.existingSourceDates.map(record => [keyFor(record.url), record])
+);
+for (const source of sources) {
+  if (!safeUrl(source.url)) continue;
+  const key = keyFor(source.url),
+    old = map.get(key),
+    dates = existingDates.get(key);
+  const row: Row = {
+    institution: source.institution,
+    title: source.title,
+    url: source.url,
+    publicationDate: dateValue(source.published ?? dates?.publicationDate),
+    checkedOn: dates?.checkedOn ?? source.verifiedOn,
+    updatedOn: dates?.updatedOn,
+    category: classify(source),
+    kind: kindOf(source),
+    scope: source.jurisdiction,
+    supplemental: false,
+  };
+  // Preserve published dates and geographic detail from the original evidence registry.
+  if (old) {
+    if (!old.publicationDate) old.publicationDate = row.publicationDate;
+    if (!old.checkedOn) old.checkedOn = row.checkedOn;
+    if (!old.scope) old.scope = row.scope;
+  } else map.set(key, row);
 }
-for(const entry of archive.records){
- if(!safeUrl(entry.url))continue;
- const key=keyFor(entry.url),old=map.get(key);
- if(old){if(!old.publicationDate)old.publicationDate=dateValue(entry.publicationDate);continue;}
- map.set(key,{institution:entry.institution,title:entry.title,url:entry.url,publicationDate:dateValue(entry.publicationDate),checkedOn:entry.checkedOn,updatedOn:entry.updatedOn,category:entry.category as Category,kind:entry.kind as Kind,scope:entry.scope,originalLanguage:entry.originalLanguage,note:entry.note,supplemental:true});
+for (const entry of archive.records) {
+  if (!safeUrl(entry.url)) continue;
+  const key = keyFor(entry.url),
+    old = map.get(key);
+  if (old) {
+    if (!old.publicationDate)
+      old.publicationDate = dateValue(entry.publicationDate);
+    continue;
+  }
+  map.set(key, {
+    institution: entry.institution,
+    title: entry.title,
+    url: entry.url,
+    publicationDate: dateValue(entry.publicationDate),
+    checkedOn: entry.checkedOn,
+    updatedOn: entry.updatedOn,
+    category: entry.category as Category,
+    kind: entry.kind as Kind,
+    scope: entry.scope,
+    originalLanguage: entry.originalLanguage,
+    note: entry.note,
+    supplemental: true,
+  });
 }
-const rows=[...map.values()].sort((a,b)=>{if(!a.publicationDate||!b.publicationDate){if(a.publicationDate!==b.publicationDate)return a.publicationDate?-1:1;}return (b.publicationDate??"").localeCompare(a.publicationDate??"")||a.title.localeCompare(b.title,lang);});
+const rows = [...map.values()].sort((a, b) => {
+  if (!a.publicationDate || !b.publicationDate) {
+    if (a.publicationDate !== b.publicationDate)
+      return a.publicationDate ? -1 : 1;
+  }
+  return (
+    (b.publicationDate ?? "").localeCompare(a.publicationDate ?? "") ||
+    a.title.localeCompare(b.title, lang)
+  );
+});
 ---
+
 <div class="dp-research-archive" data-dp-archive>
-  <h3>{t("ONOCRA trusted research & learning archive","ONOCRA-Archiv für Forschung und Lernen")}</h3>
-  <p>{t("Explore our existing source registry and additional published research from development-sector organisations. The original statistics and regional policies remain unchanged. Wider development evidence is marked as context, and videos are optional supplementary learning.","Entdecken Sie unser bestehendes Quellenverzeichnis und weitere veröffentlichte Forschung aus der Entwicklungszusammenarbeit. Ursprüngliche Statistiken und regionale Regeln bleiben unverändert. Breitere Entwicklungsforschung ist als Kontext gekennzeichnet; Videos sind freiwillige Lernangebote.")}</p>
-  <p class="dp-fine">{t("Publication dates are shown at the precision available from the publisher. An update or review date is not a publication date. Undated sources appear last in either order. Sorting applies within each institutional category. External links open in a new tab.","Veröffentlichungsdaten werden so genau angegeben, wie sie beim Anbieter vorliegen. Aktualisierungs- oder Prüfdaten sind keine Veröffentlichungsdaten. Undatierte Quellen stehen immer am Ende. Sortiert wird innerhalb jeder Kategorie. Externe Links öffnen sich in einem neuen Tab.")}</p>
+  <h3>
+    {
+      t(
+        "ONOCRA trusted research & learning archive",
+        "ONOCRA-Archiv für Forschung und Lernen"
+      )
+    }
+  </h3>
+  <p>
+    {
+      t(
+        "Explore our existing source registry and additional published research from development-sector organisations. The original statistics and regional policies remain unchanged. Wider development evidence is marked as context, and videos are optional supplementary learning.",
+        "Entdecken Sie unser bestehendes Quellenverzeichnis und weitere veröffentlichte Forschung aus der Entwicklungszusammenarbeit. Ursprüngliche Statistiken und regionale Regeln bleiben unverändert. Breitere Entwicklungsforschung ist als Kontext gekennzeichnet; Videos sind freiwillige Lernangebote."
+      )
+    }
+  </p>
+  <p class="dp-fine">
+    {
+      t(
+        "Publication dates are shown at the precision available from the publisher. An update or review date is not a publication date. Undated sources appear last in either order. Sorting applies within each institutional category. External links open in a new tab.",
+        "Veröffentlichungsdaten werden so genau angegeben, wie sie beim Anbieter vorliegen. Aktualisierungs- oder Prüfdaten sind keine Veröffentlichungsdaten. Undatierte Quellen stehen immer am Ende. Sortiert wird innerhalb jeder Kategorie. Externe Links öffnen sich in einem neuen Tab."
+      )
+    }
+  </p>
   <div class="dp-source-controls">
-    <label>{t("Institution category","Art der Institution")}<select data-dp-source-category-filter disabled><option value="">{t("All institutions","Alle Institutionen")}</option>{categories.map(c=><option value={c.id}>{c.title}</option>)}</select></label>
-    <label>{t("Source type","Quellentyp")}<select data-dp-source-kind-filter disabled><option value="">{t("All types","Alle Typen")}</option>{Object.entries(labels).map(([id,name])=><option value={id}>{name}</option>)}</select></label>
-    <label>{t("Sort by publication date","Nach Veröffentlichungsdatum sortieren")}<select data-dp-source-order disabled><option value="latest">{t("Latest → oldest","Neueste → älteste")}</option><option value="oldest">{t("Oldest → latest","Älteste → neueste")}</option></select></label>
-    <label>{t("Publication date availability","Verfügbarkeit des Datums")}<select data-dp-source-dated disabled><option value="">{t("All sources","Alle Quellen")}</option><option value="dated">{t("Dated only","Nur datierte Quellen")}</option><option value="undated">{t("Publication date unavailable","Veröffentlichungsdatum fehlt")}</option></select></label>
-    <label>{t("Search institution, country or title","Institution, Land oder Titel suchen")}<input type="search" data-dp-source-search placeholder={t("e.g. World Bank, Germany, AI","z. B. World Bank, Deutschland, KI")} disabled/></label>
+    <label
+      >{t("Institution category", "Art der Institution")}<select
+        data-dp-source-category-filter
+        disabled
+        ><option value="">{t("All institutions", "Alle Institutionen")}</option
+        >{categories.map(c => <option value={c.id}>{c.title}</option>)}</select
+      ></label
+    >
+    <label
+      >{t("Source type", "Quellentyp")}<select
+        data-dp-source-kind-filter
+        disabled
+        ><option value="">{t("All types", "Alle Typen")}</option>{
+          Object.entries(labels).map(([id, name]) => (
+            <option value={id}>{name}</option>
+          ))
+        }</select
+      ></label
+    >
+    <label
+      >{
+        t("Sort by publication date", "Nach Veröffentlichungsdatum sortieren")
+      }<select data-dp-source-order disabled
+        ><option value="latest"
+          >{t("Latest → oldest", "Neueste → älteste")}</option
+        ><option value="oldest"
+          >{t("Oldest → latest", "Älteste → neueste")}</option
+        ></select
+      ></label
+    >
+    <label
+      >{t("Publication date availability", "Verfügbarkeit des Datums")}<select
+        data-dp-source-dated
+        disabled
+        ><option value="">{t("All sources", "Alle Quellen")}</option><option
+          value="dated">{t("Dated only", "Nur datierte Quellen")}</option
+        ><option value="undated"
+          >{
+            t("Publication date unavailable", "Veröffentlichungsdatum fehlt")
+          }</option
+        ></select
+      ></label
+    >
+    <label
+      >{
+        t(
+          "Search institution, country or title",
+          "Institution, Land oder Titel suchen"
+        )
+      }<input
+        type="search"
+        data-dp-source-search
+        placeholder={t(
+          "e.g. World Bank, Germany, AI",
+          "z. B. World Bank, Deutschland, KI"
+        )}
+        disabled
+      /></label
+    >
   </div>
-  <p class="dp-date" aria-live="polite" data-dp-source-count data-label={t("sources shown","Quellen angezeigt")}>{rows.length} {t("sources shown","Quellen angezeigt")}</p>
-  {categories.map(c=>{
-    const group=rows.filter(r=>r.category===c.id);
-    return <section class="dp-source-category" data-dp-source-category={c.id}>
-      <h3>{c.title}<span class="dp-badge" data-dp-category-count>{group.length}</span></h3><p class="dp-fine">{c.description}</p>
-      <ul>{group.map(r=><li data-date={r.publicationDate??""} data-kind={r.kind} data-title={r.title}>
-        <strong>{r.institution}</strong><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title} ↗</a>
-        <small class="dp-source-meta"><span class="dp-source-tag">{labels[r.kind]}</span>{r.scope? " · "+r.scope:""}{r.originalLanguage?" · "+r.originalLanguage.toUpperCase():""}{r.supplemental?" · "+t("Supplementary","Ergänzend"):""}</small>
-        <small class="dp-source-meta">{t("Publication","Veröffentlichung")}: {r.publicationDate?<time datetime={r.publicationDate}>{r.publicationDate}</time>:t("Date not established","Datum nicht ermittelt")}{r.updatedOn&&<span> · {t("Publisher update","Anbieter-Aktualisierung")}: {r.updatedOn}</span>}{r.checkedOn&&<span> · {t("Checked","Geprüft")}: {r.checkedOn}</span>}</small>
-        {r.note&&<p class="dp-source-note">{r.note[lang]}</p>}
-      </li>)}</ul>
-    </section>;
-  })}
+  <p
+    class="dp-date"
+    aria-live="polite"
+    data-dp-source-count
+    data-label={t("sources shown", "Quellen angezeigt")}
+  >
+    {rows.length}
+    {t("sources shown", "Quellen angezeigt")}
+  </p>
+  {
+    categories.map(c => {
+      const group = rows.filter(r => r.category === c.id);
+      return (
+        <section class="dp-source-category" data-dp-source-category={c.id}>
+          <>
+            <h3>
+              {c.title}
+              <span class="dp-badge" data-dp-category-count>
+                {group.length}
+              </span>
+            </h3>
+            <p class="dp-fine">{c.description}</p>
+          </>
+          <ul>
+            {group.map(r => (
+              <li
+                data-date={r.publicationDate ?? ""}
+                data-kind={r.kind}
+                data-title={r.title}
+              >
+                <strong>{r.institution}</strong>
+                <a href={r.url} target="_blank" rel="noopener noreferrer">
+                  {r.title} ↗
+                </a>
+                <small class="dp-source-meta">
+                  <span class="dp-source-tag">{labels[r.kind]}</span>
+                  {r.scope ? " · " + r.scope : ""}
+                  {r.originalLanguage
+                    ? " · " + r.originalLanguage.toUpperCase()
+                    : ""}
+                  {r.supplemental
+                    ? " · " + t("Supplementary", "Ergänzend")
+                    : ""}
+                </small>
+                <small class="dp-source-meta">
+                  {t("Publication", "Veröffentlichung")}:{" "}
+                  {r.publicationDate ? (
+                    <time datetime={r.publicationDate}>
+                      {r.publicationDate}
+                    </time>
+                  ) : (
+                    t("Date not established", "Datum nicht ermittelt")
+                  )}
+                  {r.updatedOn && (
+                    <span>
+                      {" "}
+                      · {t("Publisher update", "Anbieter-Aktualisierung")}:{" "}
+                      {r.updatedOn}
+                    </span>
+                  )}
+                  {r.checkedOn && (
+                    <span>
+                      {" "}
+                      · {t("Checked", "Geprüft")}: {r.checkedOn}
+                    </span>
+                  )}
+                </small>
+                {r.note && <p class="dp-source-note">{r.note[lang]}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })
+  }
 </div>

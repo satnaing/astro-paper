@@ -1,4 +1,8 @@
-import type { RegionId, PriorityId, DeviceKind } from "@/lib/computerReviewFlow";
+import type {
+  RegionId,
+  PriorityId,
+  DeviceKind,
+} from "@/lib/computerReviewFlow";
 
 export interface ComputerDevice {
   id: string;
@@ -22,15 +26,22 @@ export interface ComputerDevice {
     os?: string;
     ports?: string;
   };
-  prices?: Partial<Record<RegionId, Array<{
-    amount: number;
-    currency: string;
-    retailer?: string;
-    url?: string;
-    observedAt?: string;
-    configuration?: string;
-  }>>>;
-  priorities?: Partial<Record<PriorityId, "strong" | "adequate" | "limited" | "unverified">>;
+  prices?: Partial<
+    Record<
+      RegionId,
+      Array<{
+        amount: number;
+        currency: string;
+        retailer?: string;
+        url?: string;
+        observedAt?: string;
+        configuration?: string;
+      }>
+    >
+  >;
+  priorities?: Partial<
+    Record<PriorityId, "strong" | "adequate" | "limited" | "unverified">
+  >;
   verdict?: string[];
   valueMatrix?: string[];
   evidence?: Array<{

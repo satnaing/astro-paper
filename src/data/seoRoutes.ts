@@ -34,8 +34,10 @@ const excludedExact = new Set([
 
 export function isSeoExcluded(pathname: string): boolean {
   const route = normalizeRoute(pathname);
-  return excludedExact.has(route) ||
-    excludedTrees.some(prefix => route.startsWith(prefix));
+  return (
+    excludedExact.has(route) ||
+    excludedTrees.some(prefix => route.startsWith(prefix))
+  );
 }
 
 export function isGermanSeoFallback(pathname: string): boolean {

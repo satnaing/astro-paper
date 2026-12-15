@@ -3,77 +3,170 @@ const raw = Astro.url.pathname;
 const de = /^\/de(?:\/|$)/.test(raw) || Astro.currentLocale === "de";
 const route = raw.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/\/+$/, "");
 const policy = route === "/policies";
-const product = /^\/(?:phones|tablets|computers|internet)(?:$|\/(?:gallery|reviews|flagship-reviews|compare|compare-preview|apple)(?:\/|$))/.test(route);
+const product =
+  /^\/(?:phones|tablets|computers|internet)(?:$|\/(?:gallery|reviews|flagship-reviews|compare|compare-preview|apple)(?:\/|$))/.test(
+    route
+  );
 const show = policy || (product && route !== "/phones/gallery");
 const content = {
-  "en": {
-    "heading": "ONOCRA Visual Transparency",
-    "notice": "ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.",
-    "policyTitle": "Product Imagery and Intellectual Property",
-    "paragraphs": [
+  en: {
+    heading: "ONOCRA Visual Transparency",
+    notice:
+      "ONOCRA uses independently created illustrative product replicas for educational, identification and comparison purposes. These replicas are not official manufacturer or seller photographs. Actual product appearance, colours and finishes may vary. Source-attributed third-party images, where used, are identified separately.",
+    policyTitle: "Product Imagery and Intellectual Property",
+    paragraphs: [
       "ONOCRA may use independently created, digitally rendered or AI-assisted illustrative replicas of products to support its educational, research, navigation and comparison objectives.",
       "These replicas are not official manufacturer or seller photographs, authenticated product imagery or evidence of a particular product’s condition or availability. Colours, dimensions, finishes and design details may differ. Please consult official manufacturer resources and seller listings before purchasing.",
       "Product names, trademarks, logos and proprietary designs remain the property of their respective rights holders. Their appearance does not imply endorsement, sponsorship, affiliation or authorization. Third-party images, where used, must be appropriately authorized or otherwise lawfully used and attributed where required.",
-      "ONOCRA respects third-party intellectual property rights and welcomes legitimate requests concerning image accuracy, attribution or rights ownership. A disclosure does not replace any applicable intellectual property obligations."
+      "ONOCRA respects third-party intellectual property rights and welcomes legitimate requests concerning image accuracy, attribution or rights ownership. A disclosure does not replace any applicable intellectual property obligations.",
     ],
-    "link": "Read our product imagery policy"
+    link: "Read our product imagery policy",
   },
-  "de": {
-    "heading": "ONOCRA – Transparenz bei Produktabbildungen",
-    "notice": "ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.",
-    "policyTitle": "Produktabbildungen und geistiges Eigentum",
-    "paragraphs": [
+  de: {
+    heading: "ONOCRA – Transparenz bei Produktabbildungen",
+    notice:
+      "ONOCRA verwendet eigenständig erstellte illustrative Produktnachbildungen zu Informations-, Bildungs- und Vergleichszwecken. Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien. Das tatsächliche Aussehen, die Farben und die Oberflächen können abweichen. Abbildungen Dritter werden, sofern verwendet, gesondert mit Quellenangabe gekennzeichnet.",
+    policyTitle: "Produktabbildungen und geistiges Eigentum",
+    paragraphs: [
       "ONOCRA kann eigenständig erstellte, digital gerenderte oder KI-gestützte illustrative Produktnachbildungen für Bildungs-, Recherche-, Orientierungs- und Vergleichszwecke verwenden.",
       "Diese Nachbildungen sind keine offiziellen Hersteller- oder Händlerfotografien, keine authentifizierten Produktabbildungen und kein Nachweis für den Zustand oder die Verfügbarkeit eines konkreten Produkts. Farben, Abmessungen, Oberflächen und Designdetails können abweichen. Bitte prüfen Sie vor dem Kauf die offiziellen Herstellerinformationen und Händlerangebote.",
       "Produktnamen, Marken, Logos und geschützte Designs bleiben Eigentum der jeweiligen Rechteinhaber. Ihre Darstellung bedeutet keine Empfehlung, kein Sponsoring, keine Partnerschaft und keine Genehmigung. Abbildungen Dritter müssen, sofern verwendet, rechtmäßig genutzt und soweit erforderlich mit Quellenangabe versehen werden.",
-      "ONOCRA achtet die Rechte am geistigen Eigentum Dritter und nimmt berechtigte Anfragen zur Bildgenauigkeit, Quellenangabe und Rechteinhaberschaft entgegen. Ein Hinweis ersetzt keine geltenden Pflichten zum Schutz des geistigen Eigentums."
+      "ONOCRA achtet die Rechte am geistigen Eigentum Dritter und nimmt berechtigte Anfragen zur Bildgenauigkeit, Quellenangabe und Rechteinhaberschaft entgegen. Ein Hinweis ersetzt keine geltenden Pflichten zum Schutz des geistigen Eigentums.",
     ],
-    "link": "Unsere Richtlinie zu Produktabbildungen lesen"
-  }
+    link: "Unsere Richtlinie zu Produktabbildungen lesen",
+  },
 };
 ---
-{show && <section class="onocra-visual-transparency" data-onocra-image-notice data-no-translate data-initial-lang={de ? "de" : "en"} id={policy ? "product-imagery" : undefined} aria-label={de ? content.de.heading : content.en.heading}>
-  {(["en", "de"] as const).map(lang => <div lang={lang} data-image-language={lang} hidden={lang !== (de ? "de" : "en")}>
-    {policy ? <><h2>{content[lang].policyTitle}</h2>{content[lang].paragraphs.map(paragraph => <p>{paragraph}</p>)}</> : <><strong>{content[lang].heading}</strong><p>{content[lang].notice} <a href={lang === "de" ? "/de/policies/#product-imagery" : "/policies/#product-imagery"}>{content[lang].link}</a></p></>}
-  </div>)}
-</section>}
+
+{
+  show && (
+    <section
+      class="onocra-visual-transparency"
+      data-onocra-image-notice
+      data-no-translate
+      data-initial-lang={de ? "de" : "en"}
+      id={policy ? "product-imagery" : undefined}
+      aria-label={de ? content.de.heading : content.en.heading}
+    >
+      {(["en", "de"] as const).map(lang => (
+        <div
+          lang={lang}
+          data-image-language={lang}
+          hidden={lang !== (de ? "de" : "en")}
+        >
+          {policy ? (
+            <>
+              <h2>{content[lang].policyTitle}</h2>
+              {content[lang].paragraphs.map(paragraph => (
+                <p>{paragraph}</p>
+              ))}
+            </>
+          ) : (
+            <>
+              <strong>{content[lang].heading}</strong>
+              <p>
+                {content[lang].notice}{" "}
+                <a
+                  href={
+                    lang === "de"
+                      ? "/de/policies/#product-imagery"
+                      : "/policies/#product-imagery"
+                  }
+                >
+                  {content[lang].link}
+                </a>
+              </p>
+            </>
+          )}
+        </div>
+      ))}
+    </section>
+  )
+}
 <style is:global>
-.onocra-visual-transparency { box-sizing:border-box; max-width:1120px; margin:14px auto; padding:12px 16px; border:1px solid #a29a73; border-inline-start:3px solid #a58a48; border-radius:7px; color:#26483b; background:#f7f4e9; font:normal 13px/1.55 system-ui,sans-serif; overflow-wrap:anywhere; }
-.onocra-visual-transparency :is(strong,h2) { color:inherit; font-weight:750; }
-.onocra-visual-transparency p { margin:.35em 0; }
-.onocra-visual-transparency a { color:inherit; text-decoration:underline; }
-.onocra-visual-transparency [hidden] { display:none!important; }
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .onocra-visual-transparency { color:#ede8d4; background:#20372e; border-color:#887b50; }
+  .onocra-visual-transparency {
+    box-sizing: border-box;
+    max-width: 1120px;
+    margin: 14px auto;
+    padding: 12px 16px;
+    border: 1px solid #a29a73;
+    border-inline-start: 3px solid #a58a48;
+    border-radius: 7px;
+    color: #26483b;
+    background: #f7f4e9;
+    font:
+      normal 13px/1.55 system-ui,
+      sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .onocra-visual-transparency :is(strong, h2) {
+    color: inherit;
+    font-weight: 750;
+  }
+  .onocra-visual-transparency p {
+    margin: 0.35em 0;
+  }
+  .onocra-visual-transparency a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .onocra-visual-transparency [hidden] {
+    display: none !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    .onocra-visual-transparency {
+    color: #ede8d4;
+    background: #20372e;
+    border-color: #887b50;
+  }
 </style>
 <script is:inline data-astro-rerun>
-(() => {
-  const section = document.querySelector('.onocra-visual-transparency');
-  if (!section || section.dataset.positioned === 'yes') return;
-  section.dataset.positioned = 'yes';
-  const shell = section.closest('.onocra-site-content');
-  const main = shell?.querySelector('main');
-  const gallery = shell?.querySelector('[data-tablet-gallery]');
-  const anchor = gallery?.querySelector('.pg-policy');
-  // Keep the source notice in the normal document flow; no fixed or overlay UI.
-  if (anchor) anchor.after(section);
-  else if (main) {
-    const heading = main.querySelector('h1');
-    const directHeader = Array.from(main.children).find(el => el.tagName === 'HEADER');
-    if (section.id === 'product-imagery') main.append(section);
-    else if (directHeader) directHeader.after(section);
-    else if (heading && heading.parentElement === main) heading.after(section);
-    else main.prepend(section);
-  } else if (shell) {
-    const footer = shell.querySelector('footer');
-    if (footer) footer.before(section);
-  }
-  const sync = () => {
-    const queryLang = new URLSearchParams(location.search).get('lang');
-    const lang = gallery?.getAttribute('lang') || queryLang || section.dataset.initialLang;
-    section.querySelectorAll('[data-image-language]').forEach(el => { const hide = el.dataset.imageLanguage !== (lang === 'de' ? 'de' : 'en'); if (el.hidden !== hide) el.hidden = hide; });
-    section.setAttribute('aria-label', lang === 'de' ? 'ONOCRA – Transparenz bei Produktabbildungen' : 'ONOCRA Visual Transparency');
-  };
-  sync();
-  if (gallery) new MutationObserver(sync).observe(gallery,{attributes:true,attributeFilter:['lang']});
-})();
+  (() => {
+    const section = document.querySelector(".onocra-visual-transparency");
+    if (!section || section.dataset.positioned === "yes") return;
+    section.dataset.positioned = "yes";
+    const shell = section.closest(".onocra-site-content");
+    const main = shell?.querySelector("main");
+    const gallery = shell?.querySelector("[data-tablet-gallery]");
+    const anchor = gallery?.querySelector(".pg-policy");
+    // Keep the source notice in the normal document flow; no fixed or overlay UI.
+    if (anchor) anchor.after(section);
+    else if (main) {
+      const heading = main.querySelector("h1");
+      const directHeader = Array.from(main.children).find(
+        el => el.tagName === "HEADER"
+      );
+      if (section.id === "product-imagery") main.append(section);
+      else if (directHeader) directHeader.after(section);
+      else if (heading && heading.parentElement === main)
+        heading.after(section);
+      else main.prepend(section);
+    } else if (shell) {
+      const footer = shell.querySelector("footer");
+      if (footer) footer.before(section);
+    }
+    const sync = () => {
+      const queryLang = new URLSearchParams(location.search).get("lang");
+      const lang =
+        gallery?.getAttribute("lang") ||
+        queryLang ||
+        section.dataset.initialLang;
+      section.querySelectorAll("[data-image-language]").forEach(el => {
+        const hide = el.dataset.imageLanguage !== (lang === "de" ? "de" : "en");
+        if (el.hidden !== hide) el.hidden = hide;
+      });
+      section.setAttribute(
+        "aria-label",
+        lang === "de"
+          ? "ONOCRA – Transparenz bei Produktabbildungen"
+          : "ONOCRA Visual Transparency"
+      );
+    };
+    sync();
+    if (gallery)
+      new MutationObserver(sync).observe(gallery, {
+        attributes: true,
+        attributeFilter: ["lang"],
+      });
+  })();
 </script>

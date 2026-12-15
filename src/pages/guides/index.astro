@@ -6,21 +6,28 @@ import Footer from "@/components/Footer.astro";
 import config from "@/config";
 import EthicalAIPhase1 from "@/components/DigitalParenting/EthicalAIPhase1.astro";
 
-const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) ? "de" : (Astro.currentLocale ?? config.site.lang);
+const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname)
+  ? "de"
+  : (Astro.currentLocale ?? config.site.lang);
 const isGerman = locale === "de";
 const dgWords: Record<string, string> = {
   "YOUR ONOCRA GUIDE": "IHR ONOCRA-RATGEBER",
-  "Start with the option that best matches your purpose. I’ll help you narrow it down, one step at a time. You can change your choice at any time.": "Beginnen Sie mit der Option, die Ihrem Anliegen am besten entspricht. Ich helfe Ihnen, Ihre Auswahl Schritt für Schritt einzugrenzen. Sie können Ihre Auswahl jederzeit ändern.",
-  "Interactive Diagnostics & Guidance | ONOCRA": "Interaktive Diagnose & Ratgeber | ONOCRA",
-  "Start with what you need today: quick help, reading, video learning, peer guidance, or skills and certification. ONOCRA guides you step by step.": "Beginnen Sie mit Ihrem Anliegen: Soforthilfe, Lesen, Videolernen, Beratung oder Kompetenzaufbau und Zertifizierung. ONOCRA führt Sie Schritt für Schritt.",
+  "Start with the option that best matches your purpose. I’ll help you narrow it down, one step at a time. You can change your choice at any time.":
+    "Beginnen Sie mit der Option, die Ihrem Anliegen am besten entspricht. Ich helfe Ihnen, Ihre Auswahl Schritt für Schritt einzugrenzen. Sie können Ihre Auswahl jederzeit ändern.",
+  "Interactive Diagnostics & Guidance | ONOCRA":
+    "Interaktive Diagnose & Ratgeber | ONOCRA",
+  "Start with what you need today: quick help, reading, video learning, peer guidance, or skills and certification. ONOCRA guides you step by step.":
+    "Beginnen Sie mit Ihrem Anliegen: Soforthilfe, Lesen, Videolernen, Beratung oder Kompetenzaufbau und Zertifizierung. ONOCRA führt Sie Schritt für Schritt.",
   "Interactive D&G Platform": "Interaktive Diagnose & Ratgeber",
   "What do you want to do today?": "Was möchten Sie heute tun?",
-  "Choose your main purpose. We’ll narrow it down step by step and take you to the most relevant ONOCRA help, knowledge, learning or guidance.": "Wählen Sie Ihr Hauptanliegen. Schritt für Schritt gelangen Sie zur passenden Hilfe, zu Wissen, Lernangeboten oder Beratung von ONOCRA.",
-  "Simple": "Einfach",
-  "Personalised": "Individuell",
+  "Choose your main purpose. We’ll narrow it down step by step and take you to the most relevant ONOCRA help, knowledge, learning or guidance.":
+    "Wählen Sie Ihr Hauptanliegen. Schritt für Schritt gelangen Sie zur passenden Hilfe, zu Wissen, Lernangeboten oder Beratung von ONOCRA.",
+  Simple: "Einfach",
+  Personalised: "Individuell",
   "Step by Step": "Schritt für Schritt",
   "For Ordinary Householders": "Für den Alltag zu Hause",
-  "I’ll guide you to the right section based on your needs. You can change your choice at any time.": "Ich führe Sie zum passenden Bereich. Sie können Ihre Auswahl jederzeit ändern.",
+  "I’ll guide you to the right section based on your needs. You can change your choice at any time.":
+    "Ich führe Sie zum passenden Bereich. Sie können Ihre Auswahl jederzeit ändern.",
   "Main purpose": "Hauptanliegen",
   "Choose what you want to do": "Wählen Sie Ihr Ziel",
   "Choose your area": "Bereich wählen",
@@ -34,31 +41,37 @@ const dgWords: Record<string, string> = {
   "Choose what you want to do today": "Wählen Sie, was Sie heute tun möchten",
   "Fix a Problem": "Problem beheben",
   "(FIX · Quick Help)": "(FIX · Soforthilfe)",
-  "Get quick, step-by-step help to solve an issue with your device, internet, account or app.": "Erhalten Sie schnelle Hilfe in einzelnen Schritten bei Problemen mit Geräten, Internet, Konten oder Apps.",
+  "Get quick, step-by-step help to solve an issue with your device, internet, account or app.":
+    "Erhalten Sie schnelle Hilfe in einzelnen Schritten bei Problemen mit Geräten, Internet, Konten oder Apps.",
   "Common problems and fixes": "Häufige Probleme und Lösungen",
   "Troubleshooting guidance": "Anleitung zur Fehlersuche",
   "Quick and practical steps": "Schnelle, praktische Schritte",
   "Read and Learn": "Lesen und lernen",
   "(DECODE · Read & Learn)": "(DECODE · Lesen & Lernen)",
-  "Learn through easy guides, articles and explainers that make everyday technology clearer.": "Verständliche Ratgeber, Artikel und Erklärungen machen Alltagstechnik übersichtlicher.",
+  "Learn through easy guides, articles and explainers that make everyday technology clearer.":
+    "Verständliche Ratgeber, Artikel und Erklärungen machen Alltagstechnik übersichtlicher.",
   "Easy-to-follow articles": "Leicht verständliche Artikel",
   "Step-by-step guides": "Schritt-für-Schritt-Anleitungen",
   "Plain-language explanations": "Erklärungen in einfacher Sprache",
   "Watch and Learn": "Ansehen und lernen",
   "(DECODE · Watch & Learn)": "(DECODE · Ansehen & Lernen)",
-  "Watch short explainers, demonstrations and expert-led visual guidance.": "Sehen Sie kurze Erklärvideos, Vorführungen und anschauliche fachliche Anleitungen.",
+  "Watch short explainers, demonstrations and expert-led visual guidance.":
+    "Sehen Sie kurze Erklärvideos, Vorführungen und anschauliche fachliche Anleitungen.",
   "Short explainer videos": "Kurze Erklärvideos",
   "Demos and tutorials": "Demos und Anleitungen",
   "Topic and skill playlists": "Wiedergabelisten zu Themen und Fähigkeiten",
   "Peer Guidance": "Beratung & Austausch",
   "(COMPARE · Career Guidance)": "(COMPARE · Berufsberatung)",
-  "Explore career options, compare learning pathways and prepare for professional qualifications. AI-assisted counselling is planned.": "Erkunden Sie Berufswege, vergleichen Sie Lernangebote und bereiten Sie sich auf berufliche Qualifikationen vor. KI-gestützte Beratung ist geplant.",
+  "Explore career options, compare learning pathways and prepare for professional qualifications. AI-assisted counselling is planned.":
+    "Erkunden Sie Berufswege, vergleichen Sie Lernangebote und bereiten Sie sich auf berufliche Qualifikationen vor. KI-gestützte Beratung ist geplant.",
   "Explore career options": "Berufswege erkunden",
-  "Compare skills and qualifications": "Fähigkeiten und Qualifikationen vergleichen",
+  "Compare skills and qualifications":
+    "Fähigkeiten und Qualifikationen vergleichen",
   "Plan your next learning step": "Den nächsten Lernschritt planen",
   "Build My Skills": "Kompetenzen aufbauen",
   "(CHOOSE · Certification)": "(CHOOSE · Zertifizierung)",
-  "Take structured learning from basics to advanced skills, with professional certification pathways where relevant.": "Lernen Sie strukturiert von den Grundlagen bis zu fortgeschrittenen Fähigkeiten, gegebenenfalls mit Zertifizierungswegen.",
+  "Take structured learning from basics to advanced skills, with professional certification pathways where relevant.":
+    "Lernen Sie strukturiert von den Grundlagen bis zu fortgeschrittenen Fähigkeiten, gegebenenfalls mit Zertifizierungswegen.",
   "Basic to advanced learning": "Grundlagen bis Fortgeschrittene",
   "Practical skills development": "Praktische Fähigkeiten entwickeln",
   "Certification pathways": "Zertifizierungswege",
@@ -67,17 +80,22 @@ const dgWords: Record<string, string> = {
   "Enter applicant training": "Zur Bewerberschulung",
   "Training portal opening soon": "Schulungsportal startet in Kürze",
   "Not sure yet?": "Noch unsicher?",
-  "Choose the option that feels closest to what you want to do. Step 2 will narrow it down.": "Wählen Sie die Option, die Ihrem Anliegen am nächsten kommt. Schritt 2 grenzt es weiter ein.",
+  "Choose the option that feels closest to what you want to do. Step 2 will narrow it down.":
+    "Wählen Sie die Option, die Ihrem Anliegen am nächsten kommt. Schritt 2 grenzt es weiter ein.",
   "Continue to Step 2": "Weiter zu Schritt 2",
   "ONOCRA guide note": "Hinweis von ONOCRA",
   "Diagnostics and Guidance progress": "Fortschritt bei Diagnose und Beratung",
   "ONOCRA guidance principles": "Grundsätze der ONOCRA-Beratung",
-  "Begin with simple checks before making unnecessary changes.": "Beginnen Sie mit einfachen Prüfungen, bevor Sie unnötige Änderungen vornehmen.",
-  "Understand what matters before choosing your next step.": "Verstehen Sie, worauf es ankommt, bevor Sie den nächsten Schritt wählen.",
-  "Watch first, then follow the steps at your own pace.": "Sehen Sie zunächst zu und folgen Sie den Schritten in Ihrem Tempo.",
-  "Compare your options before investing time in a new pathway.": "Vergleichen Sie Ihre Möglichkeiten, bevor Sie Zeit in einen neuen Weg investieren."
+  "Begin with simple checks before making unnecessary changes.":
+    "Beginnen Sie mit einfachen Prüfungen, bevor Sie unnötige Änderungen vornehmen.",
+  "Understand what matters before choosing your next step.":
+    "Verstehen Sie, worauf es ankommt, bevor Sie den nächsten Schritt wählen.",
+  "Watch first, then follow the steps at your own pace.":
+    "Sehen Sie zunächst zu und folgen Sie den Schritten in Ihrem Tempo.",
+  "Compare your options before investing time in a new pathway.":
+    "Vergleichen Sie Ihre Möglichkeiten, bevor Sie Zeit in einen neuen Weg investieren.",
 };
-const dgT = (text: string) => isGerman ? (dgWords[text] ?? text) : text;
+const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 const step2Path = getRelativeLocaleUrl(locale, "guides/step-2");
 // Set the confirmed HTTPS applicant portal URL here when the training is deployed.
 // Leave blank until access is ready; do not link to a local test server.
@@ -86,7 +104,9 @@ const applicantTrainingUrl: string = "";
 
 <Layout
   title={dgT("Interactive Diagnostics & Guidance | ONOCRA")}
-  description={dgT("Start with what you need today: quick help, reading, video learning, peer guidance, or skills and certification. ONOCRA guides you step by step.")}
+  description={dgT(
+    "Start with what you need today: quick help, reading, video learning, peer guidance, or skills and certification. ONOCRA guides you step by step."
+  )}
 >
   <Header />
 
@@ -103,7 +123,11 @@ const applicantTrainingUrl: string = "";
           <p class="dg-eyebrow">{dgT("Interactive D&G Platform")}</p>
           <h1 id="dg-title">{dgT("What do you want to do today?")}</h1>
           <p class="dg-subtitle">
-            {dgT("Choose your main purpose. We’ll narrow it down step by step and take you to the most relevant ONOCRA help, knowledge, learning or guidance.")}
+            {
+              dgT(
+                "Choose your main purpose. We’ll narrow it down step by step and take you to the most relevant ONOCRA help, knowledge, learning or guidance."
+              )
+            }
           </p>
 
           <div class="dg-values" aria-label={dgT("ONOCRA guidance principles")}>
@@ -131,41 +155,78 @@ const applicantTrainingUrl: string = "";
           </div>
           <div class="dg-guide-copy">
             <strong class="dg-guide-kicker">{dgT("YOUR ONOCRA GUIDE")}</strong>
-            <p>{dgT("Start with the option that best matches your purpose. I’ll help you narrow it down, one step at a time. You can change your choice at any time.")}</p>
+            <p>
+              {
+                dgT(
+                  "Start with the option that best matches your purpose. I’ll help you narrow it down, one step at a time. You can change your choice at any time."
+                )
+              }
+            </p>
           </div>
         </aside>
       </header>
 
-      <nav class="dg-progress" aria-label={dgT("Diagnostics and Guidance progress")}>
+      <nav
+        class="dg-progress"
+        aria-label={dgT("Diagnostics and Guidance progress")}
+      >
         <div class="dg-step is-active" aria-current="step">
           <span class="dg-step-number">1</span>
-          <span><strong>{dgT("Main purpose")}</strong><small>{dgT("Choose what you want to do")}</small></span>
+          <span
+            ><strong>{dgT("Main purpose")}</strong><small
+              >{dgT("Choose what you want to do")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
         <div class="dg-step">
           <span class="dg-step-number">2</span>
-          <span><strong>{dgT("Choose your area")}</strong><small>{dgT("Relevant to your purpose")}</small></span>
+          <span
+            ><strong>{dgT("Choose your area")}</strong><small
+              >{dgT("Relevant to your purpose")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
         <div class="dg-step">
           <span class="dg-step-number">3</span>
-          <span><strong>{dgT("Choose a category")}</strong><small>{dgT("More specific")}</small></span>
+          <span
+            ><strong>{dgT("Choose a category")}</strong><small
+              >{dgT("More specific")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
         <div class="dg-step">
           <span class="dg-step-number">4</span>
-          <span><strong>{dgT("Refine your need")}</strong><small>{dgT("Exact topic or issue")}</small></span>
+          <span
+            ><strong>{dgT("Refine your need")}</strong><small
+              >{dgT("Exact topic or issue")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
         <div class="dg-step">
           <span class="dg-step-number">5</span>
-          <span><strong>{dgT("Your ONOCRA platform")}</strong><small>{dgT("Exact interaction you need")}</small></span>
+          <span
+            ><strong>{dgT("Your ONOCRA platform")}</strong><small
+              >{dgT("Exact interaction you need")}</small
+            ></span
+          >
         </div>
       </nav>
 
-      <form class="dg-form" id="dg-step-one-form" method="get" action={step2Path} data-astro-reload>
+      <form
+        class="dg-form"
+        id="dg-step-one-form"
+        method="get"
+        action={step2Path}
+        data-astro-reload
+      >
         <fieldset>
-          <legend class="sr-only">{dgT("Choose what you want to do today")}</legend>
+          <legend class="sr-only"
+            >{dgT("Choose what you want to do today")}</legend
+          >
 
           <div class="dg-card-grid">
             <label class="dg-card dg-card--blue">
@@ -175,7 +236,13 @@ const applicantTrainingUrl: string = "";
               <span class="dg-card-visual">
                 <span class="dg-icon-badge">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M14.7 6.3a4.7 4.7 0 0 0-5.8 5.8L3 18l3 3 5.9-5.9a4.7 4.7 0 0 0 5.8-5.8l-3 3-3-3 3-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path
+                      d="M14.7 6.3a4.7 4.7 0 0 0-5.8 5.8L3 18l3 3 5.9-5.9a4.7 4.7 0 0 0 5.8-5.8l-3 3-3-3 3-3Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"></path>
                   </svg>
                 </span>
                 <span class="dg-scene dg-scene--phone" aria-hidden="true">
@@ -187,13 +254,25 @@ const applicantTrainingUrl: string = "";
               <span class="dg-card-copy">
                 <span class="dg-card-title">{dgT("Fix a Problem")}</span>
                 <span class="dg-card-tag">{dgT("(FIX · Quick Help)")}</span>
-                <span class="dg-card-desc">{dgT("Get quick, step-by-step help to solve an issue with your device, internet, account or app.")}</span>
+                <span class="dg-card-desc"
+                  >{
+                    dgT(
+                      "Get quick, step-by-step help to solve an issue with your device, internet, account or app."
+                    )
+                  }</span
+                >
                 <span class="dg-card-points">
                   <span>{dgT("Common problems and fixes")}</span>
                   <span>{dgT("Troubleshooting guidance")}</span>
                   <span>{dgT("Quick and practical steps")}</span>
                 </span>
-                <span class="dg-card-detail">{dgT("Begin with simple checks before making unnecessary changes.")}</span>
+                <span class="dg-card-detail"
+                  >{
+                    dgT(
+                      "Begin with simple checks before making unnecessary changes."
+                    )
+                  }</span
+                >
               </span>
             </label>
 
@@ -204,7 +283,12 @@ const applicantTrainingUrl: string = "";
               <span class="dg-card-visual">
                 <span class="dg-icon-badge">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v17H7.5A3.5 3.5 0 0 0 4 22V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 2H13v17h3.5A3.5 3.5 0 0 1 20 22V5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path
+                      d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v17H7.5A3.5 3.5 0 0 0 4 22V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 2H13v17h3.5A3.5 3.5 0 0 1 20 22V5.5Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"></path>
                   </svg>
                 </span>
                 <span class="dg-scene dg-scene--read" aria-hidden="true">
@@ -215,14 +299,27 @@ const applicantTrainingUrl: string = "";
 
               <span class="dg-card-copy">
                 <span class="dg-card-title">{dgT("Read and Learn")}</span>
-                <span class="dg-card-tag">{dgT("(DECODE · Read & Learn)")}</span>
-                <span class="dg-card-desc">{dgT("Learn through easy guides, articles and explainers that make everyday technology clearer.")}</span>
+                <span class="dg-card-tag">{dgT("(DECODE · Read & Learn)")}</span
+                >
+                <span class="dg-card-desc"
+                  >{
+                    dgT(
+                      "Learn through easy guides, articles and explainers that make everyday technology clearer."
+                    )
+                  }</span
+                >
                 <span class="dg-card-points">
                   <span>{dgT("Easy-to-follow articles")}</span>
                   <span>{dgT("Step-by-step guides")}</span>
                   <span>{dgT("Plain-language explanations")}</span>
                 </span>
-                <span class="dg-card-detail">{dgT("Understand what matters before choosing your next step.")}</span>
+                <span class="dg-card-detail"
+                  >{
+                    dgT(
+                      "Understand what matters before choosing your next step."
+                    )
+                  }</span
+                >
               </span>
             </label>
 
@@ -233,8 +330,16 @@ const applicantTrainingUrl: string = "";
               <span class="dg-card-visual">
                 <span class="dg-icon-badge">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="m10 9 5 3-5 3V9Z" fill="currentColor"/>
+                    <rect
+                      x="3"
+                      y="5"
+                      width="18"
+                      height="14"
+                      rx="4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"></rect>
+                    <path d="m10 9 5 3-5 3V9Z" fill="currentColor"></path>
                   </svg>
                 </span>
                 <span class="dg-scene dg-scene--video" aria-hidden="true">
@@ -245,14 +350,26 @@ const applicantTrainingUrl: string = "";
 
               <span class="dg-card-copy">
                 <span class="dg-card-title">{dgT("Watch and Learn")}</span>
-                <span class="dg-card-tag">{dgT("(DECODE · Watch & Learn)")}</span>
-                <span class="dg-card-desc">{dgT("Watch short explainers, demonstrations and expert-led visual guidance.")}</span>
+                <span class="dg-card-tag"
+                  >{dgT("(DECODE · Watch & Learn)")}</span
+                >
+                <span class="dg-card-desc"
+                  >{
+                    dgT(
+                      "Watch short explainers, demonstrations and expert-led visual guidance."
+                    )
+                  }</span
+                >
                 <span class="dg-card-points">
                   <span>{dgT("Short explainer videos")}</span>
                   <span>{dgT("Demos and tutorials")}</span>
                   <span>{dgT("Topic and skill playlists")}</span>
                 </span>
-                <span class="dg-card-detail">{dgT("Watch first, then follow the steps at your own pace.")}</span>
+                <span class="dg-card-detail"
+                  >{
+                    dgT("Watch first, then follow the steps at your own pace.")
+                  }</span
+                >
               </span>
             </label>
 
@@ -263,9 +380,26 @@ const applicantTrainingUrl: string = "";
               <span class="dg-card-visual">
                 <span class="dg-icon-badge">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
-                    <circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M2.5 20c.8-4 3-6 5.5-6s4.8 2 5.5 6M13.3 19c.6-3 2.1-4.7 4.2-4.7 2 0 3.7 1.7 4 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="3"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"></circle>
+                    <circle
+                      cx="17"
+                      cy="9"
+                      r="2.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"></circle>
+                    <path
+                      d="M2.5 20c.8-4 3-6 5.5-6s4.8 2 5.5 6M13.3 19c.6-3 2.1-4.7 4.2-4.7 2 0 3.7 1.7 4 4.7"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"></path>
                   </svg>
                 </span>
                 <span class="dg-scene dg-scene--peers" aria-hidden="true">
@@ -276,14 +410,28 @@ const applicantTrainingUrl: string = "";
 
               <span class="dg-card-copy">
                 <span class="dg-card-title">{dgT("Peer Guidance")}</span>
-                <span class="dg-card-tag">{dgT("(COMPARE · Career Guidance)")}</span>
-                <span class="dg-card-desc">{dgT("Explore career options, compare learning pathways and prepare for professional qualifications. AI-assisted counselling is planned.")}</span>
+                <span class="dg-card-tag"
+                  >{dgT("(COMPARE · Career Guidance)")}</span
+                >
+                <span class="dg-card-desc"
+                  >{
+                    dgT(
+                      "Explore career options, compare learning pathways and prepare for professional qualifications. AI-assisted counselling is planned."
+                    )
+                  }</span
+                >
                 <span class="dg-card-points">
                   <span>{dgT("Explore career options")}</span>
                   <span>{dgT("Compare skills and qualifications")}</span>
                   <span>{dgT("Plan your next learning step")}</span>
                 </span>
-                <span class="dg-card-detail">{dgT("Compare your options before investing time in a new pathway.")}</span>
+                <span class="dg-card-detail"
+                  >{
+                    dgT(
+                      "Compare your options before investing time in a new pathway."
+                    )
+                  }</span
+                >
               </span>
             </label>
 
@@ -295,8 +443,18 @@ const applicantTrainingUrl: string = "";
                 <span class="dg-card-visual">
                   <span class="dg-icon-badge">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m2 8 10-5 10 5-10 5L2 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                      <path d="M6 10.5V16c3.5 2.7 8.5 2.7 12 0v-5.5M22 8v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                      <path
+                        d="m2 8 10-5 10 5-10 5L2 8Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linejoin="round"></path>
+                      <path
+                        d="M6 10.5V16c3.5 2.7 8.5 2.7 12 0v-5.5M22 8v6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"></path>
                     </svg>
                   </span>
                   <span class="dg-scene dg-scene--skills" aria-hidden="true">
@@ -307,8 +465,16 @@ const applicantTrainingUrl: string = "";
 
                 <span class="dg-card-copy">
                   <span class="dg-card-title">{dgT("Build My Skills")}</span>
-                  <span class="dg-card-tag">{dgT("(CHOOSE · Certification)")}</span>
-                  <span class="dg-card-desc">{dgT("Take structured learning from basics to advanced skills, with professional certification pathways where relevant.")}</span>
+                  <span class="dg-card-tag"
+                    >{dgT("(CHOOSE · Certification)")}</span
+                  >
+                  <span class="dg-card-desc"
+                    >{
+                      dgT(
+                        "Take structured learning from basics to advanced skills, with professional certification pathways where relevant."
+                      )
+                    }</span
+                  >
                   <span class="dg-card-points">
                     <span>{dgT("Basic to advanced learning")}</span>
                     <span>{dgT("Practical skills development")}</span>
@@ -316,19 +482,32 @@ const applicantTrainingUrl: string = "";
                   </span>
                 </span>
               </label>
-              {applicantTrainingUrl ? (
-                <a class="dg-applicant-notice" href={applicantTrainingUrl}>
-                  <span class="dg-applicant-kicker"><span class="dg-applicant-dot" aria-hidden="true"></span> {dgT("APPLICANT TRAINING")}</span>
-                  <strong>{dgT("Field Research & Interview Skills")}</strong>
-                  <span class="dg-applicant-action">{dgT("Enter applicant training")} <span aria-hidden="true">→</span></span>
-                </a>
-              ) : (
-                <div class="dg-applicant-notice">
-                  <span class="dg-applicant-kicker"><span class="dg-applicant-dot" aria-hidden="true"></span> {dgT("APPLICANT TRAINING")}</span>
-                  <strong>{dgT("Field Research & Interview Skills")}</strong>
-                  <span class="dg-applicant-action">{dgT("Training portal opening soon")}</span>
-                </div>
-              )}
+              {
+                applicantTrainingUrl ? (
+                  <a class="dg-applicant-notice" href={applicantTrainingUrl}>
+                    <span class="dg-applicant-kicker">
+                      <span class="dg-applicant-dot" aria-hidden="true" />{" "}
+                      {dgT("APPLICANT TRAINING")}
+                    </span>
+                    <strong>{dgT("Field Research & Interview Skills")}</strong>
+                    <span class="dg-applicant-action">
+                      {dgT("Enter applicant training")}{" "}
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                ) : (
+                  <div class="dg-applicant-notice">
+                    <span class="dg-applicant-kicker">
+                      <span class="dg-applicant-dot" aria-hidden="true" />{" "}
+                      {dgT("APPLICANT TRAINING")}
+                    </span>
+                    <strong>{dgT("Field Research & Interview Skills")}</strong>
+                    <span class="dg-applicant-action">
+                      {dgT("Training portal opening soon")}
+                    </span>
+                  </div>
+                )
+              }
             </div>
           </div>
         </fieldset>
@@ -338,7 +517,11 @@ const applicantTrainingUrl: string = "";
             <span class="dg-bulb" aria-hidden="true">?</span>
             <p>
               <strong>{dgT("Not sure yet?")}</strong>
-              {dgT("Choose the option that feels closest to what you want to do. Step 2 will narrow it down.")}
+              {
+                dgT(
+                  "Choose the option that feels closest to what you want to do. Step 2 will narrow it down."
+                )
+              }
             </p>
           </div>
 
@@ -348,9 +531,14 @@ const applicantTrainingUrl: string = "";
           </button>
         </div>
 
-        <p class="dg-selection-status" id="dg-selection-status" aria-live="polite"></p>
+        <p
+          class="dg-selection-status"
+          id="dg-selection-status"
+          aria-live="polite"
+        >
+        </p>
       </form>
-      <EthicalAIPhase1 lang={isGerman ? "de" : "en"} mode="training"/>
+      <EthicalAIPhase1 lang={isGerman ? "de" : "en"} mode="training" />
     </section>
   </main>
 
@@ -359,40 +547,81 @@ const applicantTrainingUrl: string = "";
 
 <script>
   const labels: Record<string, string> = {
-    "quick-help": "Fix a Problem", "read-learn": "Read and Learn", "watch-learn": "Watch and Learn",
-    "peer-guidance": "Peer Guidance", "build-skills": "Build My Skills",
+    "quick-help": "Fix a Problem",
+    "read-learn": "Read and Learn",
+    "watch-learn": "Watch and Learn",
+    "peer-guidance": "Peer Guidance",
+    "build-skills": "Build My Skills",
   };
   const initStep1 = (): void => {
-    const page = document.querySelector<HTMLElement>('.dg-step-page[data-dg-step="1"]');
+    const page = document.querySelector<HTMLElement>(
+      '.dg-step-page[data-dg-step="1"]'
+    );
     if (!page || page.dataset.dgStep1Ready === "true") return;
     const form = page.querySelector<HTMLFormElement>("#dg-step-one-form");
     const button = form?.querySelector<HTMLButtonElement>(".dg-continue");
     if (!form || !button) return;
     page.dataset.dgStep1Ready = "true";
     const status = page.querySelector<HTMLElement>("#dg-selection-status");
-    const radios = form.querySelectorAll<HTMLInputElement>('input[name="zone"]');
+    const radios =
+      form.querySelectorAll<HTMLInputElement>('input[name="zone"]');
     const german = /^\/de(?:\/|$)/.test(window.location.pathname);
-    const deLabels: Record<string, string> = {"quick-help":"Problem beheben","read-learn":"Lesen und lernen","watch-learn":"Ansehen und lernen","peer-guidance":"Beratung & Austausch","build-skills":"Kompetenzen aufbauen"};
+    const deLabels: Record<string, string> = {
+      "quick-help": "Problem beheben",
+      "read-learn": "Lesen und lernen",
+      "watch-learn": "Ansehen und lernen",
+      "peer-guidance": "Beratung & Austausch",
+      "build-skills": "Kompetenzen aufbauen",
+    };
     const sync = (): void => {
-      const selected = form.querySelector<HTMLInputElement>('input[name="zone"]:checked');
-      const valid = !!selected && Object.prototype.hasOwnProperty.call(labels, selected.value);
+      const selected = form.querySelector<HTMLInputElement>(
+        'input[name="zone"]:checked'
+      );
+      const valid =
+        !!selected &&
+        Object.prototype.hasOwnProperty.call(labels, selected.value);
       button.disabled = !valid;
-      radios.forEach(r => r.closest<HTMLElement>(".dg-card")?.classList.toggle("is-selected", r.checked));
-      if (status) status.textContent = valid && selected ? (german ? `${deLabels[selected.value]} ausgewählt. Weiter zu Schritt 2.` : `${labels[selected.value]} selected. Continue to Step 2.`) : "";
+      radios.forEach(r =>
+        r
+          .closest<HTMLElement>(".dg-card")
+          ?.classList.toggle("is-selected", r.checked)
+      );
+      if (status)
+        status.textContent =
+          valid && selected
+            ? german
+              ? `${deLabels[selected.value]} ausgewählt. Weiter zu Schritt 2.`
+              : `${labels[selected.value]} selected. Continue to Step 2.`
+            : "";
     };
     const requested = new URLSearchParams(window.location.search).get("zone");
-    if (requested && Object.prototype.hasOwnProperty.call(labels, requested)) radios.forEach(r => { r.checked = r.value === requested; });
+    if (requested && Object.prototype.hasOwnProperty.call(labels, requested))
+      radios.forEach(r => {
+        r.checked = r.value === requested;
+      });
     radios.forEach(r => r.addEventListener("change", sync));
     sync();
     form.addEventListener("submit", event => {
-      const selected = form.querySelector<HTMLInputElement>('input[name="zone"]:checked');
-      if (!selected || !Object.prototype.hasOwnProperty.call(labels, selected.value)) { event.preventDefault(); return; }
+      const selected = form.querySelector<HTMLInputElement>(
+        'input[name="zone"]:checked'
+      );
+      if (
+        !selected ||
+        !Object.prototype.hasOwnProperty.call(labels, selected.value)
+      ) {
+        event.preventDefault();
+        return;
+      }
       try {
         if (sessionStorage.getItem("onocra-dg-zone") !== selected.value) {
-          ["area", "category", "issue"].forEach(key => sessionStorage.removeItem(`onocra-dg-${key}`));
+          ["area", "category", "issue"].forEach(key =>
+            sessionStorage.removeItem(`onocra-dg-${key}`)
+          );
         }
         sessionStorage.setItem("onocra-dg-zone", selected.value);
-      } catch { /* Native GET submission carries the selection. */ }
+      } catch {
+        /* Native GET submission carries the selection. */
+      }
     });
   };
   initStep1();
@@ -400,7 +629,6 @@ const applicantTrainingUrl: string = "";
 </script>
 
 <style>
-
   .dg-step-page {
     --dg-forest: #0d584b;
     --dg-forest-2: #164d43;
@@ -426,11 +654,11 @@ const applicantTrainingUrl: string = "";
   }
 
   .dg-eyebrow {
-    margin: 0 0 .3rem;
+    margin: 0 0 0.3rem;
     color: var(--dg-orange);
-    font-size: .78rem;
+    font-size: 0.78rem;
     font-weight: 900;
-    letter-spacing: .15em;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
   }
 
@@ -439,49 +667,49 @@ const applicantTrainingUrl: string = "";
     color: var(--dg-forest-2);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(2.25rem, 4.4vw, 4.5rem);
-    line-height: .98;
-    letter-spacing: -.035em;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
 
   .dg-subtitle {
     max-width: 950px;
-    margin: .8rem 0 0;
+    margin: 0.8rem 0 0;
     color: #556b79;
-    font-size: clamp(.85rem, 1.15vw, 1.02rem);
+    font-size: clamp(0.85rem, 1.15vw, 1.02rem);
     line-height: 1.58;
   }
 
   .dg-values {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: .55rem .8rem;
+    gap: 0.55rem 0.8rem;
     align-items: center;
     margin-top: 1rem;
-    padding: .55rem 1rem;
+    padding: 0.55rem 1rem;
     border: 1px solid #d5e5d7;
     border-radius: 999px;
     background: #f2f8ef;
     color: #244f47;
-    font-size: .83rem;
+    font-size: 0.83rem;
     font-weight: 700;
   }
 
   .dg-values i {
-    width: .3rem;
-    height: .3rem;
+    width: 0.3rem;
+    height: 0.3rem;
     border-radius: 50%;
     background: #3c7e6d;
   }
 
   .dg-guide {
     display: flex;
-    gap: .75rem;
+    gap: 0.75rem;
     align-items: center;
-    padding: .9rem 1rem;
+    padding: 0.9rem 1rem;
     border: 1px solid #cadccf;
     border-radius: 1.15rem;
     background: linear-gradient(135deg, #f9fcf7, #eef7ef);
-    box-shadow: 0 12px 30px rgba(30, 73, 63, .07);
+    box-shadow: 0 12px 30px rgba(30, 73, 63, 0.07);
   }
 
   .dg-guide-mark {
@@ -491,7 +719,7 @@ const applicantTrainingUrl: string = "";
   .dg-guide p {
     margin: 0;
     color: #274f4a;
-    font-size: .72rem;
+    font-size: 0.72rem;
     line-height: 1.45;
   }
 
@@ -505,12 +733,12 @@ const applicantTrainingUrl: string = "";
   .dg-step {
     min-height: 68px;
     display: flex;
-    gap: .7rem;
+    gap: 0.7rem;
     align-items: center;
-    padding: .56rem .68rem;
+    padding: 0.56rem 0.68rem;
     border: 1px solid #e2e7e3;
     border-radius: 1.05rem;
-    background: rgba(255,255,255,.74);
+    background: rgba(255, 255, 255, 0.74);
     color: #8a959c;
   }
 
@@ -545,12 +773,12 @@ const applicantTrainingUrl: string = "";
 
   .dg-step strong {
     font-family: Georgia, serif;
-    font-size: .84rem;
+    font-size: 0.84rem;
   }
 
   .dg-step small {
-    margin-top: .12rem;
-    font-size: .6rem;
+    margin-top: 0.12rem;
+    font-size: 0.6rem;
     line-height: 1.25;
   }
 
@@ -563,8 +791,8 @@ const applicantTrainingUrl: string = "";
     padding: clamp(1rem, 1.5vw, 1.45rem);
     border: 1px solid #e1dfd4;
     border-radius: 1.4rem;
-    background: rgba(255,253,247,.9);
-    box-shadow: 0 16px 38px rgba(45, 73, 65, .06);
+    background: rgba(255, 253, 247, 0.9);
+    box-shadow: 0 16px 38px rgba(45, 73, 65, 0.06);
   }
 
   .dg-form fieldset {
@@ -577,7 +805,7 @@ const applicantTrainingUrl: string = "";
   .dg-card-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: .75rem;
+    gap: 0.75rem;
   }
 
   .dg-card {
@@ -590,31 +818,50 @@ const applicantTrainingUrl: string = "";
     overflow: hidden;
     border: 2px solid transparent;
     border-radius: 1.15rem;
-    background: linear-gradient(180deg, rgba(255,255,255,.96), var(--card-tint));
-    box-shadow: 0 10px 26px rgba(21, 66, 75, .07);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96),
+      var(--card-tint)
+    );
+    box-shadow: 0 10px 26px rgba(21, 66, 75, 0.07);
     cursor: pointer;
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
   }
 
   .dg-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 18px 34px rgba(21, 66, 75, .11);
+    box-shadow: 0 18px 34px rgba(21, 66, 75, 0.11);
   }
 
   .dg-card:focus-within {
-    outline: 3px solid rgba(14, 88, 75, .2);
+    outline: 3px solid rgba(14, 88, 75, 0.2);
     outline-offset: 3px;
   }
 
   .dg-card.is-selected {
     border-color: var(--card-accent);
-    box-shadow: 0 18px 38px rgba(21, 66, 75, .14);
+    box-shadow: 0 18px 38px rgba(21, 66, 75, 0.14);
   }
 
-  .dg-card--green { --card-accent: #159150; --card-tint: #eef8ef; }
-  .dg-card--red { --card-accent: #e93232; --card-tint: #fdf1ef; }
-  .dg-card--gold { --card-accent: #d99a13; --card-tint: #fff8e7; }
-  .dg-card--purple { --card-accent: #6944bd; --card-tint: #f5f0fd; }
+  .dg-card--green {
+    --card-accent: #159150;
+    --card-tint: #eef8ef;
+  }
+  .dg-card--red {
+    --card-accent: #e93232;
+    --card-tint: #fdf1ef;
+  }
+  .dg-card--gold {
+    --card-accent: #d99a13;
+    --card-tint: #fff8e7;
+  }
+  .dg-card--purple {
+    --card-accent: #6944bd;
+    --card-tint: #f5f0fd;
+  }
 
   .dg-card input {
     position: absolute;
@@ -627,8 +874,8 @@ const applicantTrainingUrl: string = "";
   .dg-card-radio {
     position: absolute;
     z-index: 4;
-    top: .85rem;
-    right: .85rem;
+    top: 0.85rem;
+    right: 0.85rem;
     width: 1.55rem;
     height: 1.55rem;
     border: 2px solid #8fa7b3;
@@ -648,15 +895,19 @@ const applicantTrainingUrl: string = "";
     height: 112px;
     overflow: hidden;
     background:
-      radial-gradient(circle at 70% 30%, rgba(255,255,255,.8), transparent 38%),
+      radial-gradient(
+        circle at 70% 30%,
+        rgba(255, 255, 255, 0.8),
+        transparent 38%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff);
   }
 
   .dg-icon-badge {
     position: absolute;
     z-index: 3;
-    left: .8rem;
-    bottom: -.02rem;
+    left: 0.8rem;
+    bottom: -0.02rem;
     display: grid;
     width: 3.35rem;
     height: 3.35rem;
@@ -665,7 +916,7 @@ const applicantTrainingUrl: string = "";
     border-radius: 50%;
     background: var(--card-accent);
     color: #fff;
-    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
   }
 
   .dg-icon-badge svg {
@@ -698,18 +949,33 @@ const applicantTrainingUrl: string = "";
     border: 5px solid #163f53;
     border-radius: 15px;
     background: linear-gradient(145deg, #55bdea, #2d5aaf 45%, #8fcf9e);
-    box-shadow: 0 10px 22px rgba(26, 70, 91, .18);
+    box-shadow: 0 10px 22px rgba(26, 70, 91, 0.18);
   }
 
   .scene-device.phone i,
   .scene-device.phone b {
     position: absolute;
     border-radius: 50%;
-    background: rgba(255,255,255,.9);
+    background: rgba(255, 255, 255, 0.9);
   }
 
-  .scene-device.phone i { width: 14px; height: 14px; left: 12px; top: 26px; box-shadow: 22px 0 0 rgba(255,255,255,.88), 0 24px 0 rgba(255,255,255,.75), 22px 24px 0 rgba(255,255,255,.8); }
-  .scene-device.phone b { width: 18px; height: 4px; left: 20px; top: 7px; border-radius: 999px; }
+  .scene-device.phone i {
+    width: 14px;
+    height: 14px;
+    left: 12px;
+    top: 26px;
+    box-shadow:
+      22px 0 0 rgba(255, 255, 255, 0.88),
+      0 24px 0 rgba(255, 255, 255, 0.75),
+      22px 24px 0 rgba(255, 255, 255, 0.8);
+  }
+  .scene-device.phone b {
+    width: 18px;
+    height: 4px;
+    left: 20px;
+    top: 7px;
+    border-radius: 999px;
+  }
 
   .scene-book {
     position: absolute;
@@ -720,7 +986,7 @@ const applicantTrainingUrl: string = "";
     transform: translateX(-50%);
     border-radius: 8px 8px 14px 14px;
     background: #fff;
-    box-shadow: 0 12px 24px rgba(27, 80, 58, .15);
+    box-shadow: 0 12px 24px rgba(27, 80, 58, 0.15);
   }
 
   .scene-book i {
@@ -732,8 +998,14 @@ const applicantTrainingUrl: string = "";
     background: repeating-linear-gradient(180deg, #fff 0 8px, #d9eedf 8px 10px);
   }
 
-  .scene-book i:first-child { left: 5px; transform: skewY(3deg); }
-  .scene-book i:last-child { right: 5px; transform: skewY(-3deg); }
+  .scene-book i:first-child {
+    left: 5px;
+    transform: skewY(3deg);
+  }
+  .scene-book i:last-child {
+    right: 5px;
+    transform: skewY(-3deg);
+  }
 
   .scene-screen {
     position: absolute;
@@ -745,7 +1017,7 @@ const applicantTrainingUrl: string = "";
     border: 6px solid #243e55;
     border-radius: 9px;
     background: linear-gradient(145deg, #f35a5a, #d73863 47%, #6e4aba);
-    box-shadow: 0 12px 24px rgba(61, 42, 76, .18);
+    box-shadow: 0 12px 24px rgba(61, 42, 76, 0.18);
   }
 
   .scene-screen i {
@@ -789,7 +1061,7 @@ const applicantTrainingUrl: string = "";
     transform: rotate(-2deg) skewX(-18deg);
     background: var(--card-accent);
     clip-path: polygon(50% 0, 100% 40%, 50% 80%, 0 40%);
-    box-shadow: 0 12px 24px rgba(121, 85, 16, .15);
+    box-shadow: 0 12px 24px rgba(121, 85, 16, 0.15);
   }
 
   .scene-cap i {
@@ -842,15 +1114,26 @@ const applicantTrainingUrl: string = "";
     background: #ffd4b4;
   }
 
-  .scene-people i:nth-child(1) { left: 4px; transform: scale(.85); opacity: .85; }
-  .scene-people i:nth-child(2) { left: 43px; z-index: 2; }
-  .scene-people i:nth-child(3) { right: 4px; transform: scale(.85); opacity: .85; }
+  .scene-people i:nth-child(1) {
+    left: 4px;
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  .scene-people i:nth-child(2) {
+    left: 43px;
+    z-index: 2;
+  }
+  .scene-people i:nth-child(3) {
+    right: 4px;
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
 
   .dg-card-copy {
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: .82rem .82rem .82rem;
+    padding: 0.82rem 0.82rem 0.82rem;
   }
 
   .dg-card-title {
@@ -862,27 +1145,27 @@ const applicantTrainingUrl: string = "";
   }
 
   .dg-card-tag {
-    margin-top: .12rem;
+    margin-top: 0.12rem;
     color: #2f5060;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: .72rem;
+    font-size: 0.72rem;
     font-weight: 700;
   }
 
   .dg-card-desc {
-    margin-top: .42rem;
+    margin-top: 0.42rem;
     color: #526977;
-    font-size: .72rem;
+    font-size: 0.72rem;
     line-height: 1.48;
   }
 
   .dg-card-points {
     display: grid;
-    gap: .38rem;
+    gap: 0.38rem;
     margin-top: auto;
-    padding-top: .7rem;
+    padding-top: 0.7rem;
     color: #274b56;
-    font-size: .66rem;
+    font-size: 0.66rem;
     font-weight: 700;
   }
 
@@ -909,9 +1192,9 @@ const applicantTrainingUrl: string = "";
 
   .dg-unsure {
     display: flex;
-    gap: .8rem;
+    gap: 0.8rem;
     align-items: center;
-    padding: .85rem 1rem;
+    padding: 0.85rem 1rem;
     border: 1px solid #ead9ba;
     border-radius: 1rem;
     background: #fff9eb;
@@ -932,13 +1215,13 @@ const applicantTrainingUrl: string = "";
   .dg-unsure p {
     margin: 0;
     color: #52636a;
-    font-size: .86rem;
+    font-size: 0.86rem;
     line-height: 1.4;
   }
 
   .dg-unsure strong {
     color: #224c45;
-    margin-right: .35rem;
+    margin-right: 0.35rem;
   }
 
   .dg-continue {
@@ -947,21 +1230,21 @@ const applicantTrainingUrl: string = "";
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    padding: .9rem 1.35rem;
+    padding: 0.9rem 1.35rem;
     border: 0;
-    border-radius: .95rem;
+    border-radius: 0.95rem;
     background: linear-gradient(135deg, #0c5d4f, #064d43);
     color: #fff;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.15rem;
     font-weight: 800;
-    box-shadow: 0 10px 24px rgba(11, 84, 71, .2);
+    box-shadow: 0 10px 24px rgba(11, 84, 71, 0.2);
     cursor: pointer;
   }
 
   .dg-continue:disabled {
     cursor: not-allowed;
-    opacity: .42;
+    opacity: 0.42;
     box-shadow: none;
   }
 
@@ -971,9 +1254,9 @@ const applicantTrainingUrl: string = "";
 
   .dg-selection-status {
     min-height: 1.2em;
-    margin: .55rem 0 0;
+    margin: 0.55rem 0 0;
     color: #4c6d64;
-    font-size: .78rem;
+    font-size: 0.78rem;
     text-align: right;
   }
 
@@ -984,7 +1267,7 @@ const applicantTrainingUrl: string = "";
     padding: 0 !important;
     margin: -1px !important;
     overflow: hidden !important;
-    clip: rect(0,0,0,0) !important;
+    clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
   }
@@ -1001,7 +1284,7 @@ const applicantTrainingUrl: string = "";
 
     .dg-progress {
       grid-template-columns: repeat(5, 1fr);
-      gap: .55rem;
+      gap: 0.55rem;
     }
 
     .dg-connector {
@@ -1029,13 +1312,13 @@ const applicantTrainingUrl: string = "";
     .dg-progress {
       overflow-x: auto;
       grid-template-columns: repeat(5, minmax(190px, 1fr));
-      padding-bottom: .35rem;
+      padding-bottom: 0.35rem;
     }
   }
 
   @media (max-width: 620px) {
     .dg-step-page {
-      padding: .75rem;
+      padding: 0.75rem;
     }
 
     .dg-card-grid {
@@ -1071,7 +1354,7 @@ const applicantTrainingUrl: string = "";
      =============================================================== */
 
   .dg-step-page {
-    padding-top: .8rem !important;
+    padding-top: 0.8rem !important;
   }
 
   .dg-shell {
@@ -1085,14 +1368,14 @@ const applicantTrainingUrl: string = "";
     grid-template-columns: minmax(0, 1fr) 396px !important;
     gap: 1rem !important;
     align-items: start !important;
-    margin-bottom: .42rem !important;
+    margin-bottom: 0.42rem !important;
   }
 
   .dg-eyebrow {
-    margin: 0 0 .24rem !important;
-    font-size: .76rem !important;
+    margin: 0 0 0.24rem !important;
+    font-size: 0.76rem !important;
     font-weight: 900 !important;
-    letter-spacing: .14em !important;
+    letter-spacing: 0.14em !important;
     line-height: 1.1 !important;
     text-transform: uppercase !important;
   }
@@ -1102,17 +1385,17 @@ const applicantTrainingUrl: string = "";
     font-family: Georgia, "Times New Roman", serif !important;
     font-size: clamp(2.05rem, 3.8vw, 4rem) !important;
     line-height: 1 !important;
-    letter-spacing: -.03em !important;
+    letter-spacing: -0.03em !important;
   }
 
   .dg-title-number {
-    margin-right: .16em !important;
+    margin-right: 0.16em !important;
   }
 
   .dg-subtitle {
     max-width: 950px !important;
-    margin: .48rem 0 0 !important;
-    font-size: clamp(.82rem, 1.05vw, .96rem) !important;
+    margin: 0.48rem 0 0 !important;
+    font-size: clamp(0.82rem, 1.05vw, 0.96rem) !important;
     line-height: 1.45 !important;
   }
 
@@ -1122,16 +1405,16 @@ const applicantTrainingUrl: string = "";
     width: 396px !important;
     min-height: 78px !important;
     max-height: 78px !important;
-    gap: .7rem !important;
+    gap: 0.7rem !important;
     align-items: center !important;
     align-self: start !important;
     margin: 0 !important;
-    padding: .46rem .88rem !important;
+    padding: 0.46rem 0.88rem !important;
     border: 1px solid #cadece !important;
     border-radius: 1.08rem !important;
     background: linear-gradient(135deg, #f8fcf6, #eef7ef) !important;
     color: #294f49 !important;
-    box-shadow: 0 8px 22px rgba(30, 73, 63, .055) !important;
+    box-shadow: 0 8px 22px rgba(30, 73, 63, 0.055) !important;
     overflow: hidden !important;
   }
 
@@ -1151,7 +1434,7 @@ const applicantTrainingUrl: string = "";
 
   .dg-guide-copy {
     display: grid !important;
-    gap: .12rem !important;
+    gap: 0.12rem !important;
     align-content: center !important;
     min-width: 0 !important;
   }
@@ -1160,7 +1443,7 @@ const applicantTrainingUrl: string = "";
   .dg-guide-title {
     color: #214f47 !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .94rem !important;
+    font-size: 0.94rem !important;
     font-weight: 800 !important;
     line-height: 1.05 !important;
   }
@@ -1168,7 +1451,7 @@ const applicantTrainingUrl: string = "";
   .dg-guide p {
     margin: 0 !important;
     color: #294f49 !important;
-    font-size: .72rem !important;
+    font-size: 0.72rem !important;
     line-height: 1.3 !important;
   }
 
@@ -1177,17 +1460,17 @@ const applicantTrainingUrl: string = "";
     display: grid !important;
     grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr !important;
     align-items: center !important;
-    margin: .32rem 0 .64rem !important;
+    margin: 0.32rem 0 0.64rem !important;
   }
 
   .dg-step {
     box-sizing: border-box !important;
     min-height: 66px !important;
     display: flex !important;
-    gap: .5rem !important;
+    gap: 0.5rem !important;
     align-items: center !important;
-    padding: .48rem .58rem !important;
-    border-radius: .96rem !important;
+    padding: 0.48rem 0.58rem !important;
+    border-radius: 0.96rem !important;
   }
 
   .dg-step-number {
@@ -1209,26 +1492,26 @@ const applicantTrainingUrl: string = "";
 
   .dg-step strong {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .78rem !important;
+    font-size: 0.78rem !important;
     line-height: 1.05 !important;
   }
 
   .dg-step small {
-    margin-top: .12rem !important;
-    font-size: .6rem !important;
+    margin-top: 0.12rem !important;
+    font-size: 0.6rem !important;
     line-height: 1.15 !important;
   }
 
   /* ---------- Lower content panel ---------- */
   .dg-form {
     box-sizing: border-box !important;
-    padding: .86rem !important;
+    padding: 0.86rem !important;
     border-radius: 1.18rem !important;
   }
 
   .dg-section-heading {
     display: block !important;
-    margin-bottom: .42rem !important;
+    margin-bottom: 0.42rem !important;
     text-align: center !important;
   }
 
@@ -1242,8 +1525,8 @@ const applicantTrainingUrl: string = "";
 
   .dg-section-heading p:not(.dg-section-kicker) {
     max-width: 900px !important;
-    margin: .22rem auto 0 !important;
-    font-size: .75rem !important;
+    margin: 0.22rem auto 0 !important;
+    font-size: 0.75rem !important;
     line-height: 1.32 !important;
     text-align: center !important;
   }
@@ -1258,8 +1541,8 @@ const applicantTrainingUrl: string = "";
     box-sizing: border-box !important;
     position: absolute !important;
     z-index: 5 !important;
-    top: .62rem !important;
-    right: .62rem !important;
+    top: 0.62rem !important;
+    right: 0.62rem !important;
     width: 1.55rem !important;
     height: 1.55rem !important;
     border: 2px solid #97aab2 !important;
@@ -1280,9 +1563,9 @@ const applicantTrainingUrl: string = "";
     min-height: 104px !important;
     display: grid !important;
     grid-template-columns: 40px minmax(0, 1fr) 40px !important;
-    gap: .45rem !important;
+    gap: 0.45rem !important;
     align-items: center !important;
-    padding: .66rem !important;
+    padding: 0.66rem !important;
     border-radius: 1rem !important;
   }
 
@@ -1328,7 +1611,7 @@ const applicantTrainingUrl: string = "";
     padding: 0 !important;
     color: #183f4b !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .96rem !important;
+    font-size: 0.96rem !important;
     font-weight: 800 !important;
     line-height: 1.12 !important;
     text-align: center !important;
@@ -1356,40 +1639,40 @@ const applicantTrainingUrl: string = "";
 
   #dg-step-one-form .dg-card-copy {
     align-items: center !important;
-    padding: .62rem .68rem .7rem !important;
+    padding: 0.62rem 0.68rem 0.7rem !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-title {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .96rem !important;
+    font-size: 0.96rem !important;
     line-height: 1.08 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-tag {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .68rem !important;
+    font-size: 0.68rem !important;
     line-height: 1.12 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-desc {
-    font-size: .68rem !important;
+    font-size: 0.68rem !important;
     line-height: 1.34 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-points {
     width: 100% !important;
-    font-size: .62rem !important;
+    font-size: 0.62rem !important;
     line-height: 1.22 !important;
   }
 
   /* ---------- Footer controls ---------- */
   .dg-footer-row {
     align-items: center !important;
-    gap: .7rem !important;
+    gap: 0.7rem !important;
   }
 
   .dg-back,
@@ -1397,9 +1680,9 @@ const applicantTrainingUrl: string = "";
     box-sizing: border-box !important;
     width: auto !important;
     min-height: 48px !important;
-    border-radius: .88rem !important;
+    border-radius: 0.88rem !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .85rem !important;
+    font-size: 0.85rem !important;
     font-weight: 800 !important;
   }
 
@@ -1414,7 +1697,7 @@ const applicantTrainingUrl: string = "";
 
   .dg-status,
   .dg-selection-status {
-    font-size: .7rem !important;
+    font-size: 0.7rem !important;
   }
 
   /* ---------- Responsive consistency ---------- */
@@ -1446,7 +1729,7 @@ const applicantTrainingUrl: string = "";
         minmax(170px, 1fr) 20px
         minmax(170px, 1fr) 20px
         minmax(170px, 1fr) !important;
-      padding-bottom: .18rem !important;
+      padding-bottom: 0.18rem !important;
     }
   }
 
@@ -1512,16 +1795,18 @@ const applicantTrainingUrl: string = "";
   .dg-skills-card-group {
     display: flex;
     flex-direction: column;
-    gap: .45rem;
+    gap: 0.45rem;
     min-width: 0;
   }
-  .dg-skills-card-group > .dg-card { flex: 1 1 auto; }
+  .dg-skills-card-group > .dg-card {
+    flex: 1 1 auto;
+  }
   .dg-applicant-notice {
     display: grid;
-    gap: .2rem;
-    padding: .65rem .75rem;
+    gap: 0.2rem;
+    padding: 0.65rem 0.75rem;
     border: 1px solid #bd8b29;
-    border-radius: .85rem;
+    border-radius: 0.85rem;
     background: linear-gradient(135deg, #fff8df, #fffdf5);
     color: #5e4211;
     text-align: center;
@@ -1532,301 +1817,983 @@ const applicantTrainingUrl: string = "";
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: .35rem;
-    font-size: .68rem;
+    gap: 0.35rem;
+    font-size: 0.68rem;
     font-weight: 800;
-    letter-spacing: .06em;
+    letter-spacing: 0.06em;
   }
-  .dg-applicant-notice strong { font-family: Georgia, serif; font-size: .95rem; line-height: 1.2; }
-  .dg-applicant-action { font-size: .75rem; font-weight: 700; color: #0d584b; }
+  .dg-applicant-notice strong {
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .dg-applicant-action {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0d584b;
+  }
   .dg-applicant-dot {
-    flex: 0 0 .5rem;
-    width: .5rem;
-    height: .5rem;
+    flex: 0 0 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background: #b27610;
     animation: dg-applicant-pulse 1.6s ease-out 3;
   }
   @keyframes dg-applicant-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(178, 118, 16, 0); }
-    45% { box-shadow: 0 0 0 .3rem rgba(178, 118, 16, .24); }
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(178, 118, 16, 0);
+    }
+    45% {
+      box-shadow: 0 0 0 0.3rem rgba(178, 118, 16, 0.24);
+    }
   }
-  a.dg-applicant-notice:hover { background: #fff1c7; border-color: #0d584b; }
-  a.dg-applicant-notice:focus-visible { outline: 3px solid #0d584b; outline-offset: 3px; }
+  a.dg-applicant-notice:hover {
+    background: #fff1c7;
+    border-color: #0d584b;
+  }
+  a.dg-applicant-notice:focus-visible {
+    outline: 3px solid #0d584b;
+    outline-offset: 3px;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .dg-applicant-dot { animation: none; }
+    .dg-applicant-dot {
+      animation: none;
+    }
   }
 </style>
 <style is:global>
-/* ONOCRA D&G V1 — Wi-Fi / Homepage benchmark, scoped to D&G only.
+  /* ONOCRA D&G V1 — Wi-Fi / Homepage benchmark, scoped to D&G only.
    Preserve all original controls, identifiers, link targets and scripts. */
-#main-content.dg-step-page {
-  --dg-canvas:#fffdf7; --dg-panel:#fffdf7; --dg-surface:#f8faf4; --dg-raised:#cee9de;
-  --dg-heading:#414443; --dg-ink:#263b35; --dg-muted:#4b6059; --dg-line:#c7d0cc;
-  --dg-gold:#825819; --dg-action:#0d584b; --dg-action-ink:#fffdf7;
-  --dg-shadow:rgba(32,57,48,.15); --dg-glint:rgba(255,255,255,.8);
-  --dg-gap:8px; --dg-pad:clamp(12px,1.45vw,21px); --dg-radius:16px;
-  box-sizing:border-box!important; width:100%!important; max-width:1540px!important; min-width:0!important;
-  margin:0 auto!important; padding:8px 10px 12px!important;
-  color:var(--dg-ink)!important; background:transparent!important;
-  font-size:14px!important; line-height:1.55!important;
-  container-type:inline-size;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page {
-  --dg-canvas:#192f29; --dg-panel:#192f29; --dg-surface:#243b33; --dg-raised:#2c473c;
-  --dg-heading:#ffda80; --dg-ink:#fffdf5; --dg-muted:#e5ede8; --dg-line:#6c8372;
-  --dg-gold:#ffda80; --dg-action:#ffda80; --dg-action-ink:#192f29;
-  --dg-shadow:rgba(3,15,12,.48); --dg-glint:rgba(255,255,255,.14);
-  color-scheme:dark;
-}
-#main-content.dg-step-page *,#main-content.dg-step-page *::before,#main-content.dg-step-page *::after {box-sizing:border-box;}
-#main-content.dg-step-page [hidden] {display:none!important;}
-#main-content.dg-step-page .dg-shell {
-  width:100%!important; max-width:none!important; min-width:0!important;
-  margin:0!important; display:grid!important; gap:var(--dg-gap)!important;
-}
-#main-content.dg-step-page .dg-hero {
-  min-width:0!important; display:grid!important; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;
-  gap:var(--dg-gap)!important; align-items:stretch!important; margin:0!important; padding:var(--dg-pad)!important;
-  background:var(--dg-panel)!important; border:1px solid var(--dg-line)!important; border-radius:var(--dg-radius)!important;
-}
-#main-content.dg-step-page .dg-hero > div {min-width:0!important; align-self:center;}
-#main-content.dg-step-page .dg-eyebrow {
-  margin:0 0 6px!important; color:var(--dg-gold)!important; font-size:12px!important; font-weight:800!important;
-  letter-spacing:.09em!important; line-height:1.4!important;
-}
-#main-content.dg-step-page .dg-hero h1 {
-  margin:0!important; color:var(--dg-heading)!important;
-  font-family:Georgia,"Times New Roman",serif!important; font-size:clamp(29px,3.1vw,47px)!important;
-  line-height:1.12!important; letter-spacing:-.025em!important; overflow-wrap:anywhere!important;
-}
-#main-content.dg-step-page .dg-title-number {color:var(--dg-gold)!important;}
-#main-content.dg-step-page .dg-subtitle {font-size:14px!important; line-height:1.55!important; color:var(--dg-ink)!important; margin:8px 0 0!important;}
-#main-content.dg-step-page .dg-values {gap:6px 9px!important; padding:6px 10px!important; margin:10px 0 0!important; color:var(--dg-ink)!important; background:var(--dg-surface)!important; border:1px solid var(--dg-line)!important; border-radius:10px!important; font-size:12px!important;}
-#main-content.dg-step-page .dg-guide {
-  display:flex!important; align-items:center!important; align-self:stretch!important; width:100%!important; max-width:none!important;
-  height:auto!important; min-height:100px!important; max-height:none!important; margin:0!important; padding:10px!important; gap:10px!important;
-  border:1px solid var(--dg-line)!important; border-radius:12px!important; background:var(--dg-surface)!important;
-  box-shadow:none!important; overflow:visible!important; color:var(--dg-ink)!important;
-}
-#main-content.dg-step-page .dg-guide-mark {display:grid!important; place-items:center!important; flex:0 0 94px!important; width:94px!important; height:84px!important; overflow:visible!important;}
-#main-content.dg-step-page .dg-guide-pelican {display:block!important; width:100%!important; height:100%!important; max-width:100%!important; object-fit:contain!important; object-position:center!important; filter:none!important;}
-#main-content.dg-step-page .dg-guide-copy {min-width:0!important;}
-#main-content.dg-step-page .dg-guide p {color:var(--dg-ink)!important; font-size:13px!important; line-height:1.45!important; margin:0!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-progress {
-  display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important; gap:var(--dg-gap)!important;
-  align-items:stretch!important; margin:0!important; padding:0!important; min-width:0!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-connector {display:none!important;}
-#main-content.dg-step-page .dg-step {
-  display:flex!important; min-width:0!important; min-height:74px!important; height:auto!important; align-items:center!important;
-  gap:8px!important; padding:10px 9px!important; border:1px solid var(--dg-line)!important; border-radius:10px!important;
-  background:var(--dg-surface)!important; color:var(--dg-ink)!important; box-shadow:none!important;
-}
-#main-content.dg-step-page .dg-step > span:last-child {min-width:0!important; flex:1!important;}
-#main-content.dg-step-page .dg-step strong {display:block!important; color:var(--dg-heading)!important; font-family:Georgia,"Times New Roman",serif!important; font-size:13px!important; line-height:1.25!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-step small {display:block!important; color:var(--dg-muted)!important; font-size:11px!important; line-height:1.35!important; margin:3px 0 0!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-step-number {display:grid!important; place-items:center!important; flex:0 0 30px!important; width:30px!important; height:30px!important; border-radius:50%!important; font:700 15px Georgia,serif!important; background:var(--dg-raised)!important; color:var(--dg-ink)!important;}
-#main-content.dg-step-page .dg-step.is-active {border-color:var(--dg-action)!important; background:var(--dg-raised)!important; box-shadow:inset 0 -3px 0 var(--dg-action)!important;}
-#main-content.dg-step-page .dg-step.is-active .dg-step-number,#main-content.dg-step-page .dg-step.is-complete .dg-step-number {background:var(--dg-action)!important; color:var(--dg-action-ink)!important;}
-#main-content.dg-step-page .dg-step.is-complete {border-color:var(--dg-line)!important;}
-#main-content.dg-step-page .dg-form,#main-content.dg-step-page .qh-platform {
-  box-sizing:border-box!important; min-width:0!important; margin:0!important; padding:var(--dg-pad)!important; background:var(--dg-panel)!important;
-  color:var(--dg-ink)!important; border:1px solid var(--dg-line)!important; border-radius:var(--dg-radius)!important; box-shadow:none!important;
-}
-#main-content.dg-step-page .dg-form fieldset {border:0!important; padding:0!important; margin:0!important; min-width:0!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) {margin:0 0 14px!important; padding:0!important; text-align:left!important; background:none!important; border:0!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) h2 {font:700 clamp(22px,2.3vw,30px)/1.16 Georgia,serif!important; color:var(--dg-heading)!important; margin:0 0 5px!important; text-align:left!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) p {font-size:14px!important; color:var(--dg-ink)!important; line-height:1.5!important; text-align:left!important; margin:0!important;}
-#main-content.dg-step-page .dg-footer-row,#main-content.dg-step-page .qh-footer {display:flex!important; flex-wrap:wrap!important; justify-content:space-between!important; align-items:center!important; gap:10px!important; margin:14px 0 0!important; padding:0!important;}
-#main-content.dg-step-page :is(.dg-back,.dg-continue,.qh-back,.qh-restart) {
-  display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:10px!important;
-  min-width:0!important; min-height:46px!important; height:auto!important; width:auto!important; max-width:100%!important;
-  border:1px solid var(--dg-line)!important; border-bottom-width:3px!important; border-radius:10px!important; padding:10px 16px!important;
-  font-size:14px!important; font-weight:750!important; font-family:inherit!important;
-  background:var(--dg-surface)!important; color:var(--dg-ink)!important; text-decoration:none!important; box-shadow:0 3px 6px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page :is(.dg-continue,.qh-restart) {background:var(--dg-action)!important;color:var(--dg-action-ink)!important; border-color:var(--dg-action)!important; margin-left:auto!important;}
-#main-content.dg-step-page :is(.dg-continue:disabled,.dg-continue[aria-disabled="true"],.dg-continue.is-disabled) {background:var(--dg-surface)!important; color:var(--dg-muted)!important; opacity:.8!important; box-shadow:none!important; cursor:not-allowed!important; border-color:var(--dg-line)!important;}
-#main-content.dg-step-page :is(.dg-selection-status,.dg-status) {font-size:13px!important; color:var(--dg-ink)!important; line-height:1.45!important; margin:8px 0 0!important;}
-#main-content.dg-step-page :is(.dg-unsure,.dg-area-empty) {background:var(--dg-surface)!important; color:var(--dg-ink)!important; border:1px solid var(--dg-line)!important; border-radius:10px!important; padding:10px!important; min-width:0!important;}
-#main-content.dg-step-page .dg-unsure {flex:1 1 340px!important;}
-#main-content.dg-step-page :is(.dg-unsure p,.dg-unsure strong,.dg-area-empty strong,.dg-area-empty span) {font-size:13px!important; color:var(--dg-ink)!important; line-height:1.45!important;}
-#main-content.dg-step-page :is(.dg-back,.dg-continue,.qh-back,.qh-restart):focus-visible {outline:2px solid var(--dg-action)!important; outline-offset:3px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-inner {padding:8px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-nav {gap:3px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-nav a {font-size:12px!important; line-height:1.25!important;}
-@container (max-width:860px) {
- #main-content.dg-step-page .dg-hero {grid-template-columns:1fr!important;}
- #main-content.dg-step-page .dg-progress {grid-template-columns:repeat(5,minmax(145px,1fr))!important; overflow-x:auto!important; padding-bottom:4px!important;}
-}
-@media (max-width:620px) {
- #main-content.dg-step-page {padding:8px!important;}
- #main-content.dg-step-page .dg-guide-mark {flex-basis:76px!important; width:76px!important; height:68px!important;}
- #main-content.dg-step-page .dg-footer-row > :is(.dg-back,.dg-continue) {flex:1 1 100%!important;}
-}
-/* Same raised material and semantic colours on all selection cards. */
-#main-content.dg-step-page :is(.dg-card,.dg-area-card) {
- --dg-card-top:#f2f8fd; --dg-card-bottom:#e3edf5; --dg-card-edge:#91adbf; --dg-card-accent:#215777;
- --dg-card-ink:#263b35; --dg-card-text:#384e47;
- min-width:0!important; border:1px solid var(--dg-card-edge)!important; border-bottom-width:3px!important;
- border-radius:12px!important; color:var(--dg-card-ink)!important;
- background:linear-gradient(160deg,var(--dg-card-top),var(--dg-card-bottom))!important;
- box-shadow:0 4px 7px -2px var(--dg-shadow),inset 0 1px 0 var(--dg-glint)!important;
- cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-}
-#main-content.dg-step-page .dg-card--green {--dg-card-top:#f4faf3;--dg-card-bottom:#dcebdd;--dg-card-edge:#98b49a;--dg-card-accent:#286544;}
-#main-content.dg-step-page .dg-card--red {--dg-card-top:#fff5f1;--dg-card-bottom:#f2e1dc;--dg-card-edge:#c5a39a;--dg-card-accent:#933f37;}
-#main-content.dg-step-page .dg-card--purple {--dg-card-top:#faf6ff;--dg-card-bottom:#e7dff2;--dg-card-edge:#a99abe;--dg-card-accent:#634784;}
-#main-content.dg-step-page .dg-card--gold {--dg-card-top:#fffaf0;--dg-card-bottom:#f0e3c5;--dg-card-edge:#c5aa73;--dg-card-accent:#78501d;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page :is(.dg-card,.dg-area-card) {
- --dg-card-top:#31505d;--dg-card-bottom:#203640;--dg-card-edge:#7796a6;--dg-card-accent:#bde6ff;
- --dg-card-ink:#fffdf5;--dg-card-text:#f2f5f0;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--green {--dg-card-top:#3b554b;--dg-card-bottom:#253c33;--dg-card-edge:#789182;--dg-card-accent:#c2f0bf;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--red {--dg-card-top:#59403e;--dg-card-bottom:#372d30;--dg-card-edge:#ac837c;--dg-card-accent:#ffcec4;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--purple {--dg-card-top:#4a405b;--dg-card-bottom:#332d40;--dg-card-edge:#9e91b4;--dg-card-accent:#e4ccff;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--gold {--dg-card-top:#534a36;--dg-card-bottom:#36382c;--dg-card-edge:#b59e65;--dg-card-accent:#ffe1a0;}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card).is-selected {
- border-color:var(--dg-action)!important; box-shadow:0 0 0 2px var(--dg-action),0 5px 10px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card):focus-within {outline:2px solid var(--dg-action)!important;outline-offset:3px!important;}
-@media (hover:hover) and (pointer:fine) {
- #main-content.dg-step-page :is(.dg-card,.dg-area-card):hover {transform:translateY(-2px)!important;box-shadow:0 8px 12px -3px var(--dg-shadow)!important;}
-}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card):active {transform:translateY(1px)!important;}
-#main-content.dg-step-page .dg-card-radio {width:25px!important; height:25px!important; border:2px solid #839e97!important; background:#fff!important; border-radius:50%!important; box-shadow:none!important;}
-#main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio {display:grid!important;place-items:center!important;background:#0d584b!important;border-color:#0d584b!important;box-shadow:none!important;}
-#main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio::after {content:"✓"!important;color:#fff!important;font-size:15px!important;font-weight:900!important;line-height:1!important;}
-#main-content.dg-step-page input[type="radio"]:focus-visible + .dg-card-radio {outline:2px solid var(--dg-action)!important;outline-offset:3px!important;}
-@media (prefers-reduced-motion:reduce) {
- #main-content.dg-step-page :is(.dg-card,.dg-area-card,.dg-continue) {transition:none!important;transform:none!important;}
-}
-/* Step 1 — five complete illustrations; no 82px clipping.
+  #main-content.dg-step-page {
+    --dg-canvas: #fffdf7;
+    --dg-panel: #fffdf7;
+    --dg-surface: #f8faf4;
+    --dg-raised: #cee9de;
+    --dg-heading: #414443;
+    --dg-ink: #263b35;
+    --dg-muted: #4b6059;
+    --dg-line: #c7d0cc;
+    --dg-gold: #825819;
+    --dg-action: #0d584b;
+    --dg-action-ink: #fffdf7;
+    --dg-shadow: rgba(32, 57, 48, 0.15);
+    --dg-glint: rgba(255, 255, 255, 0.8);
+    --dg-gap: 8px;
+    --dg-pad: clamp(12px, 1.45vw, 21px);
+    --dg-radius: 16px;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1540px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 8px 10px 12px !important;
+    color: var(--dg-ink) !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    container-type: inline-size;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page {
+    --dg-canvas: #192f29;
+    --dg-panel: #192f29;
+    --dg-surface: #243b33;
+    --dg-raised: #2c473c;
+    --dg-heading: #ffda80;
+    --dg-ink: #fffdf5;
+    --dg-muted: #e5ede8;
+    --dg-line: #6c8372;
+    --dg-gold: #ffda80;
+    --dg-action: #ffda80;
+    --dg-action-ink: #192f29;
+    --dg-shadow: rgba(3, 15, 12, 0.48);
+    --dg-glint: rgba(255, 255, 255, 0.14);
+    color-scheme: dark;
+  }
+  #main-content.dg-step-page *,
+  #main-content.dg-step-page *::before,
+  #main-content.dg-step-page *::after {
+    box-sizing: border-box;
+  }
+  #main-content.dg-step-page [hidden] {
+    display: none !important;
+  }
+  #main-content.dg-step-page .dg-shell {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    display: grid !important;
+    gap: var(--dg-gap) !important;
+  }
+  #main-content.dg-step-page .dg-hero {
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+    gap: var(--dg-gap) !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+    padding: var(--dg-pad) !important;
+    background: var(--dg-panel) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: var(--dg-radius) !important;
+  }
+  #main-content.dg-step-page .dg-hero > div {
+    min-width: 0 !important;
+    align-self: center;
+  }
+  #main-content.dg-step-page .dg-eyebrow {
+    margin: 0 0 6px !important;
+    color: var(--dg-gold) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.09em !important;
+    line-height: 1.4 !important;
+  }
+  #main-content.dg-step-page .dg-hero h1 {
+    margin: 0 !important;
+    color: var(--dg-heading) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(29px, 3.1vw, 47px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.025em !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-title-number {
+    color: var(--dg-gold) !important;
+  }
+  #main-content.dg-step-page .dg-subtitle {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    color: var(--dg-ink) !important;
+    margin: 8px 0 0 !important;
+  }
+  #main-content.dg-step-page .dg-values {
+    gap: 6px 9px !important;
+    padding: 6px 10px !important;
+    margin: 10px 0 0 !important;
+    color: var(--dg-ink) !important;
+    background: var(--dg-surface) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+  }
+  #main-content.dg-step-page .dg-guide {
+    display: flex !important;
+    align-items: center !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 100px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    gap: 10px !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 12px !important;
+    background: var(--dg-surface) !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    color: var(--dg-ink) !important;
+  }
+  #main-content.dg-step-page .dg-guide-mark {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 94px !important;
+    width: 94px !important;
+    height: 84px !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-guide-pelican {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    filter: none !important;
+  }
+  #main-content.dg-step-page .dg-guide-copy {
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-guide p {
+    color: var(--dg-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-progress {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: var(--dg-gap) !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-connector {
+    display: none !important;
+  }
+  #main-content.dg-step-page .dg-step {
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 74px !important;
+    height: auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 9px !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page .dg-step > span:last-child {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+  #main-content.dg-step-page .dg-step strong {
+    display: block !important;
+    color: var(--dg-heading) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-step small {
+    display: block !important;
+    color: var(--dg-muted) !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    margin: 3px 0 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-step-number {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    font:
+      700 15px Georgia,
+      serif !important;
+    background: var(--dg-raised) !important;
+    color: var(--dg-ink) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-active {
+    border-color: var(--dg-action) !important;
+    background: var(--dg-raised) !important;
+    box-shadow: inset 0 -3px 0 var(--dg-action) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-active .dg-step-number,
+  #main-content.dg-step-page .dg-step.is-complete .dg-step-number {
+    background: var(--dg-action) !important;
+    color: var(--dg-action-ink) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-complete {
+    border-color: var(--dg-line) !important;
+  }
+  #main-content.dg-step-page .dg-form,
+  #main-content.dg-step-page .qh-platform {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--dg-pad) !important;
+    background: var(--dg-panel) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: var(--dg-radius) !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page .dg-form fieldset {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    text-align: left !important;
+    background: none !important;
+    border: 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) h2 {
+    font:
+      700 clamp(22px, 2.3vw, 30px)/1.16 Georgia,
+      serif !important;
+    color: var(--dg-heading) !important;
+    margin: 0 0 5px !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) p {
+    font-size: 14px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-footer-row,
+  #main-content.dg-step-page .qh-footer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+  }
+  #main-content.dg-step-page
+    :is(.dg-back, .dg-continue, .qh-back, .qh-restart) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    border: 1px solid var(--dg-line) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 10px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    font-family: inherit !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    text-decoration: none !important;
+    box-shadow: 0 3px 6px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page :is(.dg-continue, .qh-restart) {
+    background: var(--dg-action) !important;
+    color: var(--dg-action-ink) !important;
+    border-color: var(--dg-action) !important;
+    margin-left: auto !important;
+  }
+  #main-content.dg-step-page
+    :is(
+      .dg-continue:disabled,
+      .dg-continue[aria-disabled="true"],
+      .dg-continue.is-disabled
+    ) {
+    background: var(--dg-surface) !important;
+    color: var(--dg-muted) !important;
+    opacity: 0.8 !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    border-color: var(--dg-line) !important;
+  }
+  #main-content.dg-step-page :is(.dg-selection-status, .dg-status) {
+    font-size: 13px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.45 !important;
+    margin: 8px 0 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-unsure, .dg-area-empty) {
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-unsure {
+    flex: 1 1 340px !important;
+  }
+  #main-content.dg-step-page
+    :is(
+      .dg-unsure p,
+      .dg-unsure strong,
+      .dg-area-empty strong,
+      .dg-area-empty span
+    ) {
+    font-size: 13px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.45 !important;
+  }
+  #main-content.dg-step-page
+    :is(.dg-back, .dg-continue, .qh-back, .qh-restart):focus-visible {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-inner {
+    padding: 8px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-nav {
+    gap: 3px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-nav a {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+  @container (max-width:860px) {
+    #main-content.dg-step-page .dg-hero {
+      grid-template-columns: 1fr !important;
+    }
+    #main-content.dg-step-page .dg-progress {
+      grid-template-columns: repeat(5, minmax(145px, 1fr)) !important;
+      overflow-x: auto !important;
+      padding-bottom: 4px !important;
+    }
+  }
+  @media (max-width: 620px) {
+    #main-content.dg-step-page {
+      padding: 8px !important;
+    }
+    #main-content.dg-step-page .dg-guide-mark {
+      flex-basis: 76px !important;
+      width: 76px !important;
+      height: 68px !important;
+    }
+    #main-content.dg-step-page .dg-footer-row > :is(.dg-back, .dg-continue) {
+      flex: 1 1 100% !important;
+    }
+  }
+  /* Same raised material and semantic colours on all selection cards. */
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card) {
+    --dg-card-top: #f2f8fd;
+    --dg-card-bottom: #e3edf5;
+    --dg-card-edge: #91adbf;
+    --dg-card-accent: #215777;
+    --dg-card-ink: #263b35;
+    --dg-card-text: #384e47;
+    min-width: 0 !important;
+    border: 1px solid var(--dg-card-edge) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 12px !important;
+    color: var(--dg-card-ink) !important;
+    background: linear-gradient(
+      160deg,
+      var(--dg-card-top),
+      var(--dg-card-bottom)
+    ) !important;
+    box-shadow:
+      0 4px 7px -2px var(--dg-shadow),
+      inset 0 1px 0 var(--dg-glint) !important;
+    cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+  #main-content.dg-step-page .dg-card--green {
+    --dg-card-top: #f4faf3;
+    --dg-card-bottom: #dcebdd;
+    --dg-card-edge: #98b49a;
+    --dg-card-accent: #286544;
+  }
+  #main-content.dg-step-page .dg-card--red {
+    --dg-card-top: #fff5f1;
+    --dg-card-bottom: #f2e1dc;
+    --dg-card-edge: #c5a39a;
+    --dg-card-accent: #933f37;
+  }
+  #main-content.dg-step-page .dg-card--purple {
+    --dg-card-top: #faf6ff;
+    --dg-card-bottom: #e7dff2;
+    --dg-card-edge: #a99abe;
+    --dg-card-accent: #634784;
+  }
+  #main-content.dg-step-page .dg-card--gold {
+    --dg-card-top: #fffaf0;
+    --dg-card-bottom: #f0e3c5;
+    --dg-card-edge: #c5aa73;
+    --dg-card-accent: #78501d;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    :is(.dg-card, .dg-area-card) {
+    --dg-card-top: #31505d;
+    --dg-card-bottom: #203640;
+    --dg-card-edge: #7796a6;
+    --dg-card-accent: #bde6ff;
+    --dg-card-ink: #fffdf5;
+    --dg-card-text: #f2f5f0;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--green {
+    --dg-card-top: #3b554b;
+    --dg-card-bottom: #253c33;
+    --dg-card-edge: #789182;
+    --dg-card-accent: #c2f0bf;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--red {
+    --dg-card-top: #59403e;
+    --dg-card-bottom: #372d30;
+    --dg-card-edge: #ac837c;
+    --dg-card-accent: #ffcec4;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--purple {
+    --dg-card-top: #4a405b;
+    --dg-card-bottom: #332d40;
+    --dg-card-edge: #9e91b4;
+    --dg-card-accent: #e4ccff;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--gold {
+    --dg-card-top: #534a36;
+    --dg-card-bottom: #36382c;
+    --dg-card-edge: #b59e65;
+    --dg-card-accent: #ffe1a0;
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card).is-selected {
+    border-color: var(--dg-action) !important;
+    box-shadow:
+      0 0 0 2px var(--dg-action),
+      0 5px 10px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card):focus-within {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #main-content.dg-step-page :is(.dg-card, .dg-area-card):hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 12px -3px var(--dg-shadow) !important;
+    }
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card):active {
+    transform: translateY(1px) !important;
+  }
+  #main-content.dg-step-page .dg-card-radio {
+    width: 25px !important;
+    height: 25px !important;
+    border: 2px solid #839e97 !important;
+    background: #fff !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio {
+    display: grid !important;
+    place-items: center !important;
+    background: #0d584b !important;
+    border-color: #0d584b !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page
+    input[type="radio"]:checked
+    + .dg-card-radio::after {
+    content: "✓" !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+  }
+  #main-content.dg-step-page
+    input[type="radio"]:focus-visible
+    + .dg-card-radio {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #main-content.dg-step-page :is(.dg-card, .dg-area-card, .dg-continue) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+  /* Step 1 — five complete illustrations; no 82px clipping.
    The training notice remains part of the fifth grid column. */
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-grid {
- display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important;
- gap:10px!important; align-items:stretch!important; padding:0!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card {
- position:relative!important; display:flex!important; flex-direction:column!important; align-items:stretch!important;
- min-width:0!important; min-height:0!important; height:auto!important; overflow:hidden!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-visual {
- position:relative!important; display:block!important; flex:0 0 156px!important;
- width:100%!important; height:156px!important; min-height:156px!important; max-height:none!important;
- overflow:hidden!important; border-bottom:1px solid var(--dg-card-edge)!important;
- background:radial-gradient(circle at 68% 25%,rgba(255,255,255,.85),transparent 64%),linear-gradient(140deg,var(--card-tint),#fdfefb)!important;
-}
-/* Every illustration is drawn in the original 150 × 140 scene.
+  #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-card-visual {
+    position: relative !important;
+    display: block !important;
+    flex: 0 0 156px !important;
+    width: 100% !important;
+    height: 156px !important;
+    min-height: 156px !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    border-bottom: 1px solid var(--dg-card-edge) !important;
+    background:
+      radial-gradient(
+        circle at 68% 25%,
+        rgba(255, 255, 255, 0.85),
+        transparent 64%
+      ),
+      linear-gradient(140deg, var(--card-tint), #fdfefb) !important;
+  }
+  /* Every illustration is drawn in the original 150 × 140 scene.
    Shrink-to-fit as a unit so its edges, base, cap tassel and phone remain visible. */
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-scene {
- position:absolute!important; inset:50% auto auto 50%!important;
- width:150px!important; height:140px!important;
- transform:translate(-50%,-50%) scale(.86)!important;
- transform-origin:center!important; overflow:visible!important; pointer-events:none!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-icon-badge {
- top:auto!important; bottom:7px!important; left:7px!important; width:34px!important; height:34px!important; border-width:2px!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-icon-badge svg {width:19px!important;height:19px!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-radio {top:7px!important; right:7px!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-copy {
- flex:1 1 auto!important; display:flex!important; flex-direction:column!important; align-items:stretch!important;
- gap:7px!important; padding:12px 10px 12px!important; text-align:left!important; min-width:0!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-title {color:var(--dg-card-ink)!important; font:700 19px/1.16 Georgia,serif!important; text-align:center!important; overflow-wrap:break-word!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-tag {color:var(--dg-card-accent)!important; font-size:12px!important; line-height:1.35!important; margin:0!important; text-align:center!important; font-weight:700!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-desc {color:var(--dg-card-text)!important; font-size:13px!important; line-height:1.5!important; text-align:left!important; margin:0!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-points {display:grid!important; gap:6px!important; padding:8px 0 0!important; margin:0!important; border-top:1px solid var(--dg-card-edge)!important; color:var(--dg-card-text)!important; font-size:12px!important; line-height:1.42!important; text-align:left!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-points span {padding-left:17px!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-points span::before {color:var(--dg-card-accent)!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-detail {
- display:block!important; margin-top:auto!important; padding:9px 8px!important; color:var(--dg-card-ink)!important;
- border:1px solid var(--dg-card-edge)!important; border-radius:8px!important; font-size:12px!important;
- line-height:1.42!important; text-align:left!important; background:var(--dg-card-top)!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-skills-card-group {
- display:flex!important; flex-direction:column!important; align-items:stretch!important; gap:6px!important; min-width:0!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-skills-card-group > .dg-card {flex:1 1 auto!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-applicant-notice {
- flex:0 0 auto!important; display:grid!important; gap:3px!important; padding:7px 6px!important; margin:0!important;
- border:1px solid var(--dg-line)!important; border-radius:9px!important; color:var(--dg-ink)!important; background:var(--dg-surface)!important; text-align:center!important;
-}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-applicant-kicker {font-size:9.5px!important; line-height:1.15!important; letter-spacing:.045em!important; color:var(--dg-gold)!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-applicant-notice strong {font-size:12px!important; line-height:1.2!important; color:var(--dg-ink)!important;}
-#main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-applicant-action {color:var(--dg-gold)!important; font-size:10.5px!important; font-style:italic!important; font-weight:600!important; line-height:1.25!important;}
-@container (max-width:925px) {
- #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important;}
-}
-@container (max-width:620px) {
- #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
-}
-@container (max-width:390px) {
- #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-grid {grid-template-columns:1fr!important;}
-}
+  #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-scene {
+    position: absolute !important;
+    inset: 50% auto auto 50% !important;
+    width: 150px !important;
+    height: 140px !important;
+    transform: translate(-50%, -50%) scale(0.86) !important;
+    transform-origin: center !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-icon-badge {
+    top: auto !important;
+    bottom: 7px !important;
+    left: 7px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-width: 2px !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-icon-badge
+    svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-card-radio {
+    top: 7px !important;
+    right: 7px !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-copy {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    padding: 12px 10px 12px !important;
+    text-align: left !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-card-title {
+    color: var(--dg-card-ink) !important;
+    font:
+      700 19px/1.16 Georgia,
+      serif !important;
+    text-align: center !important;
+    overflow-wrap: break-word !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-tag {
+    color: var(--dg-card-accent) !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    text-align: center !important;
+    font-weight: 700 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"] #dg-step-one-form .dg-card-desc {
+    color: var(--dg-card-text) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-card-points {
+    display: grid !important;
+    gap: 6px !important;
+    padding: 8px 0 0 !important;
+    margin: 0 !important;
+    border-top: 1px solid var(--dg-card-edge) !important;
+    color: var(--dg-card-text) !important;
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-card-points
+    span {
+    padding-left: 17px !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-card-points
+    span::before {
+    color: var(--dg-card-accent) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-card-detail {
+    display: block !important;
+    margin-top: auto !important;
+    padding: 9px 8px !important;
+    color: var(--dg-card-ink) !important;
+    border: 1px solid var(--dg-card-edge) !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+    text-align: left !important;
+    background: var(--dg-card-top) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-skills-card-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-skills-card-group
+    > .dg-card {
+    flex: 1 1 auto !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-applicant-notice {
+    flex: 0 0 auto !important;
+    display: grid !important;
+    gap: 3px !important;
+    padding: 7px 6px !important;
+    margin: 0 !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 9px !important;
+    color: var(--dg-ink) !important;
+    background: var(--dg-surface) !important;
+    text-align: center !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-applicant-kicker {
+    font-size: 9.5px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.045em !important;
+    color: var(--dg-gold) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-applicant-notice
+    strong {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    color: var(--dg-ink) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="1"]
+    #dg-step-one-form
+    .dg-applicant-action {
+    color: var(--dg-gold) !important;
+    font-size: 10.5px !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+  }
+  @container (max-width:925px) {
+    #main-content.dg-step-page[data-dg-step="1"]
+      #dg-step-one-form
+      .dg-card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+  }
+  @container (max-width:620px) {
+    #main-content.dg-step-page[data-dg-step="1"]
+      #dg-step-one-form
+      .dg-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  @container (max-width:390px) {
+    #main-content.dg-step-page[data-dg-step="1"]
+      #dg-step-one-form
+      .dg-card-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
 </style>
 
 <style is:global>
-/* ONOCRA D&G locked guide-panel standard: 40% pelican on the existing left,
+  /* ONOCRA D&G locked guide-panel standard: 40% pelican on the existing left,
    60% guidance text on the right (the ratio applies to the usable inner width). */
-#main-content.dg-step-page .dg-hero .dg-guide {
- display:grid!important;
- grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;
- align-items:center!important; align-content:center!important; align-self:stretch!important;
- width:100%!important; max-width:none!important; min-width:0!important;
- height:auto!important; min-height:0!important; max-height:none!important;
- padding:10px!important; gap:10px!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-mark {
- display:grid!important; place-items:center!important;
- width:100%!important; height:auto!important; min-width:0!important; max-width:100%!important;
- flex:none!important; aspect-ratio:auto!important; margin:0!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-pelican {
- display:block!important; width:100%!important; height:auto!important;
- max-width:100%!important; max-height:none!important; aspect-ratio:auto!important;
- object-fit:contain!important; object-position:center!important; margin:0!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-copy {
- display:grid!important; align-self:center!important; align-content:center!important;
- align-items:start!important; justify-items:start!important;
- width:100%!important; min-width:0!important; height:auto!important; gap:5px!important; margin:0!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy .dg-guide-kicker {
- display:block!important; font-family:inherit!important; font-size:12px!important;
- line-height:1.4!important; font-weight:800!important; letter-spacing:.065em!important;
- color:var(--dg-gold)!important; margin:0!important; text-align:left!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy p {
- color:var(--dg-ink)!important; font-size:13px!important; line-height:1.45!important;
- margin:0!important; text-align:left!important; overflow-wrap:anywhere!important;
-}
-/* Scope the dark sidebar fix to the Diagnostics & Guides journey only. */
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar {
- background:#192f29!important; color:#fffdf5!important; border-right-color:#6c8372!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a {
- color:#fffdf5!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a .onocra-sidebar-nav-label {
- color:#fffdf5!important; -webkit-text-fill-color:currentColor!important; opacity:1!important; text-shadow:none!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a svg {
- color:#fffdf5!important; stroke:currentColor!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:hover {
- background:#2c473c!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:is(.active,[aria-current="page"]) {
- background:#2c473c!important; color:#ffda80!important; box-shadow:inset 4px 0 0 #ffda80!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:is(.active,[aria-current="page"]) :is(.onocra-sidebar-nav-label,svg) {
- color:#ffda80!important; -webkit-text-fill-color:currentColor!important;
-}
-/* A language is chosen in Step 1 only; the locale-specific route carries it. */
-html:has(#main-content.dg-step-page:is([data-dg-step="2"],[data-dg-step="3"],[data-dg-step="4"],[data-dg-step="5"])) :is(.hubbar .hb-language,.hubbar .hb-language-choice,.hubbar .hb-language-divider,.home-sticky-language,.onocra-sticky-language,.onocra-language-rail) {
- display:none!important;
-}
+  #main-content.dg-step-page .dg-hero .dg-guide {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+    align-items: center !important;
+    align-content: center !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 10px !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-mark {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide .dg-guide-pelican {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-copy {
+    display: grid !important;
+    align-self: center !important;
+    align-content: center !important;
+    align-items: start !important;
+    justify-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    gap: 5px !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page
+    .dg-hero
+    .dg-guide
+    .dg-guide-copy
+    .dg-guide-kicker {
+    display: block !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.065em !important;
+    color: var(--dg-gold) !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy p {
+    color: var(--dg-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+  }
+  /* Scope the dark sidebar fix to the Diagnostics & Guides journey only. */
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar {
+    background: #192f29 !important;
+    color: #fffdf5 !important;
+    border-right-color: #6c8372 !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a {
+    color: #fffdf5 !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a
+    .onocra-sidebar-nav-label {
+    color: #fffdf5 !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a
+    svg {
+    color: #fffdf5 !important;
+    stroke: currentColor !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:hover {
+    background: #2c473c !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:is(.active, [aria-current="page"]) {
+    background: #2c473c !important;
+    color: #ffda80 !important;
+    box-shadow: inset 4px 0 0 #ffda80 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:is(.active, [aria-current="page"])
+    :is(.onocra-sidebar-nav-label, svg) {
+    color: #ffda80 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  /* A language is chosen in Step 1 only; the locale-specific route carries it. */
+  html:has(
+      #main-content.dg-step-page:is(
+          [data-dg-step="2"],
+          [data-dg-step="3"],
+          [data-dg-step="4"],
+          [data-dg-step="5"]
+        )
+    )
+    :is(
+      .hubbar .hb-language,
+      .hubbar .hb-language-choice,
+      .hubbar .hb-language-divider,
+      .home-sticky-language,
+      .onocra-sticky-language,
+      .onocra-language-rail
+    ) {
+    display: none !important;
+  }
 </style>

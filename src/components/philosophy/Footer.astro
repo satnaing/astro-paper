@@ -16,22 +16,25 @@ type Props = HTMLAttributes<"footer"> & {
 
 const { class: className, noMarginTop = false, ...attrs } = Astro.props;
 
-const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) || Astro.currentLocale === "de" ? "de" : "en";
+const locale =
+  /^\/de(?:\/|$)/.test(Astro.url.pathname) || Astro.currentLocale === "de"
+    ? "de"
+    : "en";
 
 const isDe = locale === "de";
 const de: Record<string, string> = {
-  "Caring": "Fürsorge",
-  "Authenticity": "Authentizität",
-  "Perseverance": "Beharrlichkeit",
-  "About": "Über ONOCRA",
+  Caring: "Fürsorge",
+  Authenticity: "Authentizität",
+  Perseverance: "Beharrlichkeit",
+  About: "Über ONOCRA",
   "Our Philosophy": "Unsere Philosophie",
   "About & Philosophy": "Über ONOCRA & Philosophie",
-  "Contact": "Kontakt",
+  Contact: "Kontakt",
   "Policies & Site Information": "Richtlinien & Website-Infos",
-  "Privacy": "Datenschutz",
-  "Terms": "Nutzungsbedingungen",
-  "Sitemap": "Sitemap",
-  "Archives": "Archiv",
+  Privacy: "Datenschutz",
+  Terms: "Nutzungsbedingungen",
+  Sitemap: "Sitemap",
+  Archives: "Archiv",
   "ONOCRA home": "ONOCRA-Startseite",
   "ONOCRA O. signature": "ONOCRA-O.-Signatur",
   "ONOCRA values": "ONOCRA-Werte",
@@ -44,105 +47,144 @@ const de: Record<string, string> = {
   "ONOCRA on Facebook": "ONOCRA auf Facebook",
   "ONOCRA on Instagram": "ONOCRA auf Instagram",
   "Email ONOCRA": "ONOCRA per E-Mail kontaktieren",
-  "Email": "E-Mail"
+  Email: "E-Mail",
 };
-const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
+const tr = (value: string): string => (isDe ? (de[value] ?? value) : value);
 ---
 
-<footer class:list={["philosophy-footer", "onocra-brand-footer", { "no-margin-top": noMarginTop }, className]} {...attrs}>
+<footer
+  class:list={[
+    "philosophy-footer",
+    "onocra-brand-footer",
+    { "no-margin-top": noMarginTop },
+    className,
+  ]}
+  {...attrs}
+>
   <!-- Decorative botanical branches mirror the locked homepage header. -->
-  <svg class="footer-botanical footer-botanical--left" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
+  <svg
+    class="footer-botanical footer-botanical--left"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
     <g class="footer-sprig-stem">
-      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-      <path d="M41 105 C24 88 20 64 27 36" />
-      <path d="M58 83 C80 92 102 90 122 79" />
-      <path d="M91 52 C84 29 92 12 109 -3" />
-      <path d="M120 29 C137 35 154 31 171 22" />
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
     </g>
     <g class="footer-sprig-leaves">
-      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
     </g>
     <g class="footer-sprig-veins">
-      <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
     </g>
     <g class="footer-sprig-berries">
-      <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-      <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
     </g>
   </svg>
-  <svg class="footer-botanical footer-botanical--right" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
+  <svg
+    class="footer-botanical footer-botanical--right"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
     <g class="footer-sprig-stem">
-      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-      <path d="M41 105 C24 88 20 64 27 36" />
-      <path d="M58 83 C80 92 102 90 122 79" />
-      <path d="M91 52 C84 29 92 12 109 -3" />
-      <path d="M120 29 C137 35 154 31 171 22" />
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
     </g>
     <g class="footer-sprig-leaves">
-      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
     </g>
     <g class="footer-sprig-veins">
-      <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
     </g>
     <g class="footer-sprig-berries">
-      <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-      <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
     </g>
   </svg>
-  <svg class="footer-botanical footer-botanical--middle" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
+  <svg
+    class="footer-botanical footer-botanical--middle"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
     <g class="footer-sprig-stem">
-      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-      <path d="M41 105 C24 88 20 64 27 36" />
-      <path d="M58 83 C80 92 102 90 122 79" />
-      <path d="M91 52 C84 29 92 12 109 -3" />
-      <path d="M120 29 C137 35 154 31 171 22" />
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
     </g>
     <g class="footer-sprig-leaves">
-      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
     </g>
     <g class="footer-sprig-veins">
-      <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
     </g>
     <g class="footer-sprig-berries">
-      <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-      <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
     </g>
   </svg>
 
   <div class="philosophy-footer-inner">
     <!-- Signature at the extreme left, followed by ONOCRA's three pelican values. -->
     <div class="footer-identity">
-      <a class="footer-brand" href={getRelativeLocaleUrl(locale, "")} aria-label={tr("ONOCRA home")}>
+      <a
+        class="footer-brand"
+        href={getRelativeLocaleUrl(locale, "")}
+        aria-label={tr("ONOCRA home")}
+      >
         <img
           src="/phones/brand/faviconsignature.png"
           alt={tr("ONOCRA O. signature")}
@@ -162,34 +204,112 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
 
     <!-- Consistent three-link navigation across the About group. -->
     <nav class="footer-links" aria-label={tr("Footer navigation")}>
-      {[
-        { route: "philosophy", label: "About & Philosophy" },
-        { route: "contact", label: "Contact" },
-        { route: "policies", label: "Policies & Site Information" },
-      ].map(item => (
-        <a href={getRelativeLocaleUrl(locale, item.route)}
-          aria-current={Astro.url.pathname.replace(/\/$/, "") === getRelativeLocaleUrl(locale, item.route).replace(/\/$/, "") ? "page" : undefined}>{tr(item.label)}</a>
-      ))}
+      {
+        [
+          { route: "philosophy", label: "About & Philosophy" },
+          { route: "contact", label: "Contact" },
+          { route: "policies", label: "Policies & Site Information" },
+        ].map(item => (
+          <a
+            href={getRelativeLocaleUrl(locale, item.route)}
+            aria-current={
+              Astro.url.pathname.replace(/\/$/, "") ===
+              getRelativeLocaleUrl(locale, item.route).replace(/\/$/, "")
+                ? "page"
+                : undefined
+            }
+          >
+            {tr(item.label)}
+          </a>
+        ))
+      }
     </nav>
 
     <!-- Verified supplied social URLs; Instagram opens the platform until a profile is supplied. -->
     <nav class="footer-socials" aria-label={tr("ONOCRA social links")}>
-      <a href="https://x.com/onocratech" target="_blank" rel="noopener noreferrer" class="social-link social-x" aria-label={tr("ONOCRA on X")} title="X">𝕏</a>
-      <a href="https://www.youtube.com/@OnocraTech" target="_blank" rel="noopener noreferrer" class="social-link" aria-label={tr("ONOCRA on YouTube")} title="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+      <a
+        href="https://x.com/onocratech"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link social-x"
+        aria-label={tr("ONOCRA on X")}
+        title="X">𝕏</a
+      >
+      <a
+        href="https://www.youtube.com/@OnocraTech"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label={tr("ONOCRA on YouTube")}
+        title="YouTube"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"
+          ></path></svg
+        >
       </a>
-      <a href="https://www.tiktok.com/@onocratech" target="_blank" rel="noopener noreferrer" class="social-link social-tiktok" aria-label={tr("ONOCRA on TikTok")} title="TikTok">♪</a>
-      <a href="https://pin.it/3oKFzhhv8" target="_blank" rel="noopener noreferrer" class="social-link" aria-label={tr("ONOCRA on Pinterest")} title="Pinterest">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1.9 0-4.1.5-6.1l1.5-6.3s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.7.9 1.7 2 0 1.2-.7 2.9-1.1 4.5-.3 1.3.7 2.4 2 2.4 2.4 0 4.2-2.5 4.2-6.1 0-3.2-2.3-5.4-5.6-5.4-3.8 0-6.1 2.9-6.1 5.8 0 1.2.4 2.4 1 3 .1.1.1.3.1.5l-.4 1.5c-.1.5-.5.6-.9.4-2.2-1-3.5-4.1-3.5-6.6C3.1 4.1 6.9 1 13.1 1c5.3 0 9.4 3.8 9.4 8.8 0 5.2-3.3 9.4-7.8 9.4-1.5 0-3-.8-3.4-1.7l-.9 3.6c-.3 1.3-1.3 2.9-1.9 3.8A12 12 0 1 0 12 0Z"/></svg>
+      <a
+        href="https://www.tiktok.com/@onocratech"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link social-tiktok"
+        aria-label={tr("ONOCRA on TikTok")}
+        title="TikTok">♪</a
+      >
+      <a
+        href="https://pin.it/3oKFzhhv8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label={tr("ONOCRA on Pinterest")}
+        title="Pinterest"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1.9 0-4.1.5-6.1l1.5-6.3s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.7.9 1.7 2 0 1.2-.7 2.9-1.1 4.5-.3 1.3.7 2.4 2 2.4 2.4 0 4.2-2.5 4.2-6.1 0-3.2-2.3-5.4-5.6-5.4-3.8 0-6.1 2.9-6.1 5.8 0 1.2.4 2.4 1 3 .1.1.1.3.1.5l-.4 1.5c-.1.5-.5.6-.9.4-2.2-1-3.5-4.1-3.5-6.6C3.1 4.1 6.9 1 13.1 1c5.3 0 9.4 3.8 9.4 8.8 0 5.2-3.3 9.4-7.8 9.4-1.5 0-3-.8-3.4-1.7l-.9 3.6c-.3 1.3-1.3 2.9-1.9 3.8A12 12 0 1 0 12 0Z"
+          ></path></svg
+        >
       </a>
-      <a href="https://www.facebook.com/profile.php?id=61597266112188" target="_blank" rel="noopener noreferrer" class="social-link" aria-label={tr("ONOCRA on Facebook")} title="Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg>
+      <a
+        href="https://www.facebook.com/profile.php?id=61597266112188"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label={tr("ONOCRA on Facebook")}
+        title="Facebook"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"
+          ></path></svg
+        >
       </a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label={isDe ? "Instagram (Plattform)" : "Instagram (platform)"} title={isDe ? "Instagram (Plattform)" : "Instagram (platform)"}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.2 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/></svg>
+      <a
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label={isDe ? "Instagram (Plattform)" : "Instagram (platform)"}
+        title={isDe ? "Instagram (Plattform)" : "Instagram (platform)"}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.2 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"
+          ></path></svg
+        >
       </a>
-      <a href="mailto:enquiries@onocra.com" class="social-link" aria-label={tr("Email ONOCRA")} title={tr("Email")}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm0 2 9 6 9-6H3Zm19 2.4-9.4 6.3a1 1 0 0 1-1.2 0L2 8.4V17a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.4Z"/></svg>
+      <a
+        href="mailto:enquiries@onocra.com"
+        class="social-link"
+        aria-label={tr("Email ONOCRA")}
+        title={tr("Email")}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M3 4h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm0 2 9 6 9-6H3Zm19 2.4-9.4 6.3a1 1 0 0 1-1.2 0L2 8.4V17a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.4Z"
+          ></path></svg
+        >
       </a>
     </nav>
   </div>
@@ -213,7 +333,7 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     font-family: var(--font-manrope), Arial, sans-serif;
     background: linear-gradient(120deg, #fffaf0 0%, #fcfaf5 45%, #fbf7ed 100%);
     border-top: 0; /* replaced by viewport-wide ::before */
-    box-shadow: 0 -2px 9px rgba(47, 54, 37, .08);
+    box-shadow: 0 -2px 9px rgba(47, 54, 37, 0.08);
   }
   /* Top rule reaches the exact browser-content right edge. */
   .philosophy-footer::before {
@@ -224,12 +344,17 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     width: var(--bp36-footer-visible-width, 100vw);
     height: 2px;
     background: linear-gradient(90deg, #829a89, #c3cebd 48%, #829a89);
-    box-shadow: 0 1px 2px rgba(35,66,51,.22);
+    box-shadow: 0 1px 2px rgba(35, 66, 51, 0.22);
     z-index: 3;
     pointer-events: none;
   }
-  .philosophy-footer, .philosophy-footer * { box-sizing: border-box; }
-  .philosophy-footer.no-margin-top { margin-top: 0; }
+  .philosophy-footer,
+  .philosophy-footer * {
+    box-sizing: border-box;
+  }
+  .philosophy-footer.no-margin-top {
+    margin-top: 0;
+  }
 
   /* Three positions repeat the botanical shapes of the homepage header. */
   .footer-botanical {
@@ -239,18 +364,35 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     z-index: 0;
     pointer-events: none;
     overflow: visible;
-    opacity: .31;
+    opacity: 0.31;
   }
-  .footer-botanical--left   { left: -17px; bottom: -32px; transform: rotate(9deg); }
-  .footer-botanical--middle { left: 49%; top: -35px; width: 118px; height: 114px; transform: rotate(7deg); opacity: .19; }
-  .footer-botanical--right  { right: -20px; top: -25px; transform: scaleX(-1) rotate(8deg); }
+  .footer-botanical--left {
+    left: -17px;
+    bottom: -32px;
+    transform: rotate(9deg);
+  }
+  .footer-botanical--middle {
+    left: 49%;
+    top: -35px;
+    width: 118px;
+    height: 114px;
+    transform: rotate(7deg);
+    opacity: 0.19;
+  }
+  .footer-botanical--right {
+    right: -20px;
+    top: -25px;
+    transform: scaleX(-1) rotate(8deg);
+  }
 
   /* BP071 — stop decorative SVGs from extending BELOW the footer.
      The original botanicals were positioned partly outside the lower border,
      adding approximately 44px of scrollable overflow on ordinary pages.
      Position the ornaments safely within the lower edge, while allowing their
      upper portions to remain a subtle part of the approved footer design. */
-  .footer-botanical { overflow: hidden; }
+  .footer-botanical {
+    overflow: hidden;
+  }
   .footer-botanical--left {
     bottom: 15px;
     width: 105px;
@@ -267,12 +409,35 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     height: 88px;
   }
 
-  .footer-sprig-stem path { stroke: #98a57b; stroke-width: 1.6; fill: none; stroke-linecap: round; }
-  .footer-sprig-leaves path { fill: #bac5a1; stroke: #9eaa86; stroke-width: .75; stroke-linejoin: round; }
-  .footer-sprig-leaves path:nth-child(3n) { fill: #d2d8ba; }
-  .footer-sprig-leaves path:nth-child(4n) { fill: #aab993; }
-  .footer-sprig-veins path { fill: none; stroke: #899b78; stroke-width: .65; opacity: .58; }
-  .footer-sprig-berries circle { fill: #c9ad74; stroke: #b59a66; stroke-width: .5; }
+  .footer-sprig-stem path {
+    stroke: #98a57b;
+    stroke-width: 1.6;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .footer-sprig-leaves path {
+    fill: #bac5a1;
+    stroke: #9eaa86;
+    stroke-width: 0.75;
+    stroke-linejoin: round;
+  }
+  .footer-sprig-leaves path:nth-child(3n) {
+    fill: #d2d8ba;
+  }
+  .footer-sprig-leaves path:nth-child(4n) {
+    fill: #aab993;
+  }
+  .footer-sprig-veins path {
+    fill: none;
+    stroke: #899b78;
+    stroke-width: 0.65;
+    opacity: 0.58;
+  }
+  .footer-sprig-berries circle {
+    fill: #c9ad74;
+    stroke: #b59a66;
+    stroke-width: 0.5;
+  }
 
   /* All three footer groups share a single compact horizontal row on desktop. */
   .philosophy-footer-inner {
@@ -282,16 +447,27 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     min-height: 76px;
     padding: 3px 14px 3px 8px;
     display: grid;
-    grid-template-columns: minmax(310px, 330px) minmax(465px, 1fr) minmax(260px, 264px);
+    grid-template-columns: minmax(310px, 330px) minmax(465px, 1fr) minmax(
+        260px,
+        264px
+      );
     align-items: center;
     column-gap: 13px;
     row-gap: 6px;
   }
-  .footer-identity { display: flex; align-items: center; justify-content: flex-start; min-width: 0; gap: 12px; }
+  .footer-identity {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    gap: 12px;
+  }
   /* Keep BP38 identity placement but omit the decorative vertical separator.
      The main sidebar and page-edge divider remain untouched. */
   @media (min-width: 900px) {
-    .footer-identity { margin-left: 64px; }
+    .footer-identity {
+      margin-left: 64px;
+    }
   }
   .footer-brand {
     flex: 0 0 auto;
@@ -321,14 +497,17 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     min-width: 0;
     white-space: nowrap;
     color: #1b6247;
-    font-family: "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive;
+    font-family:
+      "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive;
     font-size: 11.2px;
     line-height: 1.3;
     font-style: italic;
     font-weight: 700;
-    letter-spacing: -.02em;
+    letter-spacing: -0.02em;
   }
-  .footer-values span { white-space: nowrap; }
+  .footer-values span {
+    white-space: nowrap;
+  }
   .footer-values span:not(:last-child)::after {
     content: "·";
     display: inline;
@@ -355,9 +534,13 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     line-height: 1.3;
     white-space: nowrap;
     text-decoration: none;
-    transition: color .15s ease;
+    transition: color 0.15s ease;
   }
-  .footer-links a:hover { color: #c26921; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-links a:hover {
+    color: #c26921;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 
   /* All SEVEN icons: explicit non-shrinking width and sufficient column space.
      +10% icon artwork vs BP32; 10.35px retains the enlarged group spacing. */
@@ -385,7 +568,9 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     text-align: center;
     color: #173a2f;
     text-decoration: none;
-    transition: color .15s ease, transform .15s ease;
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease;
   }
   .social-link svg {
     display: block;
@@ -395,10 +580,23 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     fill: currentColor;
     stroke: none;
   }
-  .social-x { font: 500 22.7px/1 Arial, sans-serif; }
-  .social-tiktok { font: 900 25.3px/1 Arial, sans-serif; }
-  .social-link:hover { color: #c26921; transform: translateY(-2px); }
-  .footer-brand:focus-visible, .footer-links a:focus-visible, .social-link:focus-visible {
+  .social-x {
+    font:
+      500 22.7px/1 Arial,
+      sans-serif;
+  }
+  .social-tiktok {
+    font:
+      900 25.3px/1 Arial,
+      sans-serif;
+  }
+  .social-link:hover {
+    color: #c26921;
+    transform: translateY(-2px);
+  }
+  .footer-brand:focus-visible,
+  .footer-links a:focus-visible,
+  .social-link:focus-visible {
     outline: 2px solid #b87924;
     outline-offset: 3px;
   }
@@ -408,33 +606,50 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
     background: linear-gradient(120deg, #1a252a, #222d31);
     border-top-color: transparent;
     color: #f0f5ec;
-    box-shadow: 0 -2px 9px rgba(0,0,0,.2);
+    box-shadow: 0 -2px 9px rgba(0, 0, 0, 0.2);
   }
   :global(html[data-theme="dark"]) .philosophy-footer::before,
   :global(html.dark) .philosophy-footer::before {
     background: linear-gradient(90deg, #536f65, #829b8b 48%, #536f65);
-    box-shadow: 0 1px 3px rgba(0,0,0,.34);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.34);
   }
   :global(html[data-theme="dark"]) .footer-botanical,
-  :global(html.dark) .footer-botanical { opacity: .21; }
+  :global(html.dark) .footer-botanical {
+    opacity: 0.21;
+  }
   :global(html[data-theme="dark"]) .footer-botanical--middle,
-  :global(html.dark) .footer-botanical--middle { opacity: .15; }
+  :global(html.dark) .footer-botanical--middle {
+    opacity: 0.15;
+  }
   :global(html[data-theme="dark"]) .footer-sprig-leaves path,
-  :global(html.dark) .footer-sprig-leaves path { fill: #92ad99; stroke: #b0c6af; }
+  :global(html.dark) .footer-sprig-leaves path {
+    fill: #92ad99;
+    stroke: #b0c6af;
+  }
   :global(html[data-theme="dark"]) .footer-sprig-leaves path:nth-child(3n),
-  :global(html.dark) .footer-sprig-leaves path:nth-child(3n) { fill: #829c84; }
+  :global(html.dark) .footer-sprig-leaves path:nth-child(3n) {
+    fill: #829c84;
+  }
   :global(html[data-theme="dark"]) .footer-sprig-berries circle,
-  :global(html.dark) .footer-sprig-berries circle { fill: #ceb477; }
+  :global(html.dark) .footer-sprig-berries circle {
+    fill: #ceb477;
+  }
   :global(html[data-theme="dark"]) .footer-values,
-  :global(html.dark) .footer-values { color: #f0d59a; }
+  :global(html.dark) .footer-values {
+    color: #f0d59a;
+  }
   :global(html[data-theme="dark"]) .footer-links a,
   :global(html.dark) .footer-links a,
   :global(html[data-theme="dark"]) .social-link,
-  :global(html.dark) .social-link { color: #eff4eb; }
+  :global(html.dark) .social-link {
+    color: #eff4eb;
+  }
   :global(html[data-theme="dark"]) .footer-links a:hover,
   :global(html.dark) .footer-links a:hover,
   :global(html[data-theme="dark"]) .social-link:hover,
-  :global(html.dark) .social-link:hover { color: #ffcd83; }
+  :global(html.dark) .social-link:hover {
+    color: #ffcd83;
+  }
 
   /* A second row is intentional on narrower devices rather than hiding icons. */
   @media (max-width: 1250px) {
@@ -445,13 +660,26 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
       column-gap: 12px;
       row-gap: 5px;
     }
-    .footer-identity { grid-column: 1; grid-row: 1; }
-    .footer-socials { grid-column: 2; grid-row: 1; }
-    .footer-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+    .footer-identity {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .footer-socials {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .footer-links {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: center;
+    }
   }
   @media (max-width: 899px) {
     /* Sidebar is absent here; the footer already spans the entire page. */
-    .philosophy-footer { width: 100%; margin-left: 0; }
+    .philosophy-footer {
+      width: 100%;
+      margin-left: 0;
+    }
   }
   @media (max-width: 680px) {
     .philosophy-footer-inner {
@@ -460,46 +688,93 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
       padding: 9px 12px 10px;
       row-gap: 8px;
     }
-    .footer-identity { grid-row: auto; grid-column: 1; justify-content: center; }
-    .footer-signature { width: 57px; height: 57px; }
-    .footer-values { font-size: 10.8px; }
-    .footer-socials { grid-row: auto; grid-column: 1; justify-content: center; }
-    .footer-links { grid-row: auto; grid-column: 1; justify-content: center; gap: 8px 14px; }
-    .footer-links a { font-size: 14.4px; }
-    .footer-botanical--middle { opacity: .12; }
+    .footer-identity {
+      grid-row: auto;
+      grid-column: 1;
+      justify-content: center;
+    }
+    .footer-signature {
+      width: 57px;
+      height: 57px;
+    }
+    .footer-values {
+      font-size: 10.8px;
+    }
+    .footer-socials {
+      grid-row: auto;
+      grid-column: 1;
+      justify-content: center;
+    }
+    .footer-links {
+      grid-row: auto;
+      grid-column: 1;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+    .footer-links a {
+      font-size: 14.4px;
+    }
+    .footer-botanical--middle {
+      opacity: 0.12;
+    }
   }
   @media (max-width: 390px) {
-    .footer-values { font-size: 9.6px; }
-    .footer-signature { width: 50px; height: 50px; }
-    .footer-brand { padding-right: 0; }
-    .footer-identity { gap: 7px; }
-    .footer-socials { gap: 5px; }
+    .footer-values {
+      font-size: 9.6px;
+    }
+    .footer-signature {
+      width: 50px;
+      height: 50px;
+    }
+    .footer-brand {
+      padding-right: 0;
+    }
+    .footer-identity {
+      gap: 7px;
+    }
+    .footer-socials {
+      gap: 5px;
+    }
   }
 </style>
-
 
 <style is:global>
   /* BP37: The Core Philosophy page has a broad dark-mode footer override using
      !important. Restore the approved homepage footer colors only for this
      specific footer, without modifying src/pages/phones/index.astro. */
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.philosophy-footer {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.philosophy-footer {
     background: linear-gradient(120deg, #1a252a, #222d31) !important;
     border-color: transparent !important;
     color: #f0f5ec !important;
   }
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.philosophy-footer .footer-values > span {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.philosophy-footer
+    .footer-values
+    > span {
     color: #f0d59a !important;
   }
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.philosophy-footer .footer-links a,
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.philosophy-footer .footer-socials a {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.philosophy-footer
+    .footer-links
+    a,
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.philosophy-footer
+    .footer-socials
+    a {
     color: #eff4eb !important;
   }
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.philosophy-footer .footer-links a:hover,
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.philosophy-footer .footer-socials a:hover {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.philosophy-footer
+    .footer-links
+    a:hover,
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.philosophy-footer
+    .footer-socials
+    a:hover {
     color: #ffcd83 !important;
   }
 </style>
-
 
 <style is:global>
   /* ============================================================
@@ -511,13 +786,21 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
   footer.philosophy-footer {
     color: #f7f4e9 !important;
     background:
-      radial-gradient(circle at 14% 22%, rgba(157,196,159,.16), transparent 20rem),
-      radial-gradient(circle at 83% 70%, rgba(205,177,104,.10), transparent 18rem),
+      radial-gradient(
+        circle at 14% 22%,
+        rgba(157, 196, 159, 0.16),
+        transparent 20rem
+      ),
+      radial-gradient(
+        circle at 83% 70%,
+        rgba(205, 177, 104, 0.1),
+        transparent 18rem
+      ),
       linear-gradient(118deg, #12382d 0%, #194735 47%, #20513d 100%) !important;
     border-color: transparent !important;
     box-shadow:
-      0 -2px 10px rgba(18,56,45,.18),
-      inset 0 1px 0 rgba(255,255,255,.045) !important;
+      0 -2px 10px rgba(18, 56, 45, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
   }
 
   footer.philosophy-footer::before {
@@ -529,7 +812,7 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
       #d5b66d 73%,
       #9bb99f 100%
     ) !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,.26) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.26) !important;
   }
 
   footer.philosophy-footer .footer-values {
@@ -559,11 +842,11 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
   }
 
   footer.philosophy-footer .footer-botanical {
-    opacity: .30 !important;
+    opacity: 0.3 !important;
   }
 
   footer.philosophy-footer .footer-botanical--middle {
-    opacity: .20 !important;
+    opacity: 0.2 !important;
   }
 
   footer.philosophy-footer .footer-sprig-stem path {
@@ -580,7 +863,7 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
   }
 
   footer.philosophy-footer .footer-sprig-veins path {
-    stroke: rgba(223,239,220,.62) !important;
+    stroke: rgba(223, 239, 220, 0.62) !important;
   }
 
   footer.philosophy-footer .footer-sprig-berries circle {
@@ -588,25 +871,31 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
   }
 
   /* Keep Philosophy footer green in dark mode too, but deepen it slightly. */
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer {
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer {
     color: #f2f6ee !important;
     background:
-      radial-gradient(circle at 15% 24%, rgba(122,169,130,.14), transparent 18rem),
+      radial-gradient(
+        circle at 15% 24%,
+        rgba(122, 169, 130, 0.14),
+        transparent 18rem
+      ),
       linear-gradient(118deg, #0d2820 0%, #123429 48%, #173d30 100%) !important;
     border-color: transparent !important;
   }
 
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-values {
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer .footer-values {
     color: #efd59b !important;
   }
 
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-links a,
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-socials a,
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .social-link {
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer .footer-links a,
+  html:is(.dark, [data-theme="dark"])
+    footer.philosophy-footer
+    .footer-socials
+    a,
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer .social-link {
     color: #edf5ed !important;
   }
 </style>
-
 
 <style is:global>
   /* ============================================================
@@ -624,7 +913,7 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
       #fbf7ed 100%
     ) !important;
     border-color: transparent !important;
-    box-shadow: 0 -3px 12px rgba(47, 54, 37, .09) !important;
+    box-shadow: 0 -3px 12px rgba(47, 54, 37, 0.09) !important;
   }
 
   /* Same thick olive-grey rule used on the locked Philosophy header. */
@@ -681,7 +970,7 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
   }
 
   /* Dark mode matches the locked Philosophy header dark surface exactly. */
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer {
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer {
     color: #f4f7f3 !important;
     background: linear-gradient(
       115deg,
@@ -689,26 +978,37 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
       #20393b 60%,
       #172b2f 100%
     ) !important;
-    box-shadow: 0 -3px 12px rgba(0, 0, 0, .22) !important;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.22) !important;
   }
 
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer::before {
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer::before {
     background: #6e8578 !important;
   }
 
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-values {
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer .footer-values {
     color: #f0d59a !important;
   }
 
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-links a,
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-socials a,
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .social-link {
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer .footer-links a,
+  html:is(.dark, [data-theme="dark"])
+    footer.philosophy-footer
+    .footer-socials
+    a,
+  html:is(.dark, [data-theme="dark"]) footer.philosophy-footer .social-link {
     color: #eff4eb !important;
   }
 
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-links a:hover,
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .footer-socials a:hover,
-  html:is(.dark,[data-theme="dark"]) footer.philosophy-footer .social-link:hover {
+  html:is(.dark, [data-theme="dark"])
+    footer.philosophy-footer
+    .footer-links
+    a:hover,
+  html:is(.dark, [data-theme="dark"])
+    footer.philosophy-footer
+    .footer-socials
+    a:hover,
+  html:is(.dark, [data-theme="dark"])
+    footer.philosophy-footer
+    .social-link:hover {
     color: #ffcd83 !important;
   }
 
@@ -732,26 +1032,45 @@ const tr = (value: string): string => isDe ? (de[value] ?? value) : value;
   // Keep the top horizontal rule aligned to the true browser-content edge.
   // Only decorative CSS variables are updated; no layout styles are changed.
   const alignFullBleedFooterEdge = () => {
-    const footer = document.querySelector<HTMLElement>("footer.onocra-brand-footer");
+    const footer = document.querySelector<HTMLElement>(
+      "footer.onocra-brand-footer"
+    );
     if (!footer) return;
     const contentWidth = document.documentElement.clientWidth;
     const offset = footer.getBoundingClientRect().left;
     footer.style.setProperty("--bp34-footer-offset-left", `${offset}px`);
-    footer.style.setProperty("--bp36-footer-visible-width", `${contentWidth}px`);
+    footer.style.setProperty(
+      "--bp36-footer-visible-width",
+      `${contentWidth}px`
+    );
   };
   alignFullBleedFooterEdge();
-  window.addEventListener("resize", alignFullBleedFooterEdge, { passive: true });
+  window.addEventListener("resize", alignFullBleedFooterEdge, {
+    passive: true,
+  });
   document.addEventListener("astro:page-load", alignFullBleedFooterEdge);
 </script>
 
 <style is:global>
-/* Preserve the locked signature and three-column footer geometry. */
-html body footer.philosophy-footer .footer-botanical {opacity:.14 !important;}
-html body footer.philosophy-footer .social-link,
-html body footer.philosophy-footer .social-link svg {
- box-shadow:none !important; filter:none !important; text-shadow:none !important;
-}
-html body footer.philosophy-footer .social-link[aria-disabled="true"] {opacity:.55;cursor:default;}
-html body footer.philosophy-footer .footer-links a {white-space:normal;overflow-wrap:normal;}
-html body footer.philosophy-footer .footer-links {gap:clamp(8px,1.5vw,20px);}
+  /* Preserve the locked signature and three-column footer geometry. */
+  html body footer.philosophy-footer .footer-botanical {
+    opacity: 0.14 !important;
+  }
+  html body footer.philosophy-footer .social-link,
+  html body footer.philosophy-footer .social-link svg {
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
+  html body footer.philosophy-footer .social-link[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: default;
+  }
+  html body footer.philosophy-footer .footer-links a {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  html body footer.philosophy-footer .footer-links {
+    gap: clamp(8px, 1.5vw, 20px);
+  }
 </style>

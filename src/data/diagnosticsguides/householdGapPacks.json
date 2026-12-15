@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 1,
+  "release": "DG-OR02E-02",
+  "asOf": "2026-12-15",
+  "status": "draft-not-published",
+  "registry": "src/data/diagnosticsguides/library.json",
+  "gapRegister": "src/data/diagnosticsguides/householdKnowledgeMappings.json",
+  "policy": {
+    "purpose": "Close all remaining candidate mapping gaps, not approve diagnostic readiness.",
+    "review": "Bilingual draft content requires independent technical, safeguarding and local market review. Buying checklists are not approved model recommendations.",
+    "safety": "No destructive procedures, unsafe repair or account deletion. High-risk packs require explicit review and stop conditions.",
+    "sources": "Official reference pages identified; exact model/platform applicability and country-specific reporting/consumer rights remain to be verified.",
+    "publicIntegration": "No UI or activation. Do not override existing route-specific guidance until editorial approval."
+  },
+  "sources": [
+    {
+      "id": "MS-CHARGE",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/experience/power-battery/pc-is-charging-slowly-or-discharging-while-it-s-plugged-in",
+      "purpose": "Windows charging and charger compatibility",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "APPLE-CHARGE",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-gb/guide/mac-help/mchlbfb7e12a/mac",
+      "purpose": "Mac charging limits and temperature",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "GOOGLE-DIAG",
+      "publisher": "Google Chromebook Help",
+      "url": "https://support.google.com/chromebook/answer/10566784",
+      "purpose": "Chromebook diagnostics",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "DELL-BAT",
+      "publisher": "Dell",
+      "url": "https://www.dell.com/support/manuals/en-pk/dell-db04250-2-in-1-laptop/dell-14-plus-db04250_om/handling-swollen-rechargeable-li-ion-batteries?guid=guid-e3342b2e-3097-42e7-a605-284fd4d652a4&lang=en-us",
+      "purpose": "Manufacturer guidance on swollen battery",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "APPLE-TEMP",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-in/102336",
+      "purpose": "Mac laptop operating temperature",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "INTEL-FPS",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/how-to-fix-your-low-frame-rate.html?source=evergreen",
+      "purpose": "Low frame rate troubleshooting",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "INTEL-GRAPH",
+      "publisher": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000036462/graphics.html",
+      "purpose": "Gaming graphics and thermal performance",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "NMR",
+      "publisher": "No More Ransom",
+      "url": "https://www.nomoreransom.org/en/prevention-advice-for-users.html",
+      "purpose": "Consumer ransomware response",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "NCSC-RANSOM",
+      "publisher": "UK NCSC",
+      "url": "https://www.ncsc.gov.uk/section/respond-recover/sole-ransomware-attack",
+      "purpose": "Ransomware response",
+      "market": "UK",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "EUROPOL",
+      "publisher": "Europol",
+      "url": "https://www.europol.europa.eu/operations-services-and-innovation/public-awareness-and-prevention-guides/tips-advice-to-prevent-ransomware-infecting-your-electronic-devices",
+      "purpose": "Ransomware prevention and response",
+      "market": "DE",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "FTC-SCAM",
+      "publisher": "FTC",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "purpose": "Scam response if financial loss",
+      "market": "US",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "APPLE-FAMILY",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102652",
+      "purpose": "Family Sharing changes and child restrictions",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "GOOGLE-FAMILY",
+      "publisher": "Google Account Help",
+      "url": "https://support.google.com/accounts/answer/6286986?co=GENIE.Platform%3DAndroid&hl=en",
+      "purpose": "Family group changes and supervision",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "MS-CAMERA",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/camera/camera-doesn-t-work-in-windows",
+      "purpose": "Windows camera diagnosis",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "APPLE-CAMERA",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-ie/102514",
+      "purpose": "iPhone and iPad camera diagnosis",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "PIXEL-CAMERA",
+      "publisher": "Google Pixel Help",
+      "url": "https://support.google.com/pixelphone/answer/6306624",
+      "purpose": "Pixel camera diagnosis",
+      "market": "GLOBAL",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "FTC-BUY",
+      "publisher": "FTC",
+      "url": "https://consumer.ftc.gov/articles/buying-online-marketplace",
+      "purpose": "Marketplace purchasing checks",
+      "market": "US",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "UK-RETURNS",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/accepting-returns-and-giving-refunds",
+      "purpose": "UK returns and refunds",
+      "market": "UK",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    },
+    {
+      "id": "EU-RIGHTS",
+      "publisher": "Your Europe",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/",
+      "purpose": "EU shopping rights",
+      "market": "DE",
+      "checkedOn": "2026-12-15",
+      "status": "reference-identified-detail-review-required"
+    }
+  ],
+  "packs": [
+    {
+      "id": "HG-BATTERY",
+      "topicKeys": [
+        "laptops/windows-laptop/battery-charging",
+        "laptops/macbook/battery-charging",
+        "laptops/chromebook/battery-charging",
+        "laptops/two-in-one/battery-charging"
+      ],
+      "title": {
+        "en": "Laptop battery and charging",
+        "de": "Laptop-Akku und Laden"
+      },
+      "summary": {
+        "en": "Distinguish normal charging limits, insufficient power and a possible hardware fault.",
+        "de": "Normale Ladegrenzen, unzureichende Leistung und mögliche Hardwarefehler unterscheiden."
+      },
+      "kind": "diagnostic",
+      "lanes": {
+        "start": [
+          {
+            "en": "Stop using and charging immediately if the case bulges, the battery leaks, or the device smells burnt. If smoke or fire occurs, move away and contact local emergency services.",
+            "de": "Bei Gehäuseverformung, austretender Flüssigkeit oder Brandgeruch Nutzung und Laden sofort einstellen. Bei Rauch oder Feuer Abstand halten und den örtlichen Notruf kontaktieren."
+          }
+        ],
+        "check": [
+          {
+            "en": "If there is no hazard, check the supported adapter, cable, power outlet and the manufacturer's power requirements. Check the battery status in system settings; an intentional charge limit is not necessarily a fault.",
+            "de": "Ohne Gefahr unterstütztes Netzteil, Kabel, Steckdose und Leistungsanforderungen des Herstellers prüfen. Akkustatus in den Systemeinstellungen prüfen; eine beabsichtigte Ladegrenze ist nicht zwingend ein Fehler."
+          }
+        ],
+        "next": [
+          {
+            "en": "Use model-specific supported battery diagnostics. Compare behaviour with the approved charger and a light workload. Do not open, compress or puncture a battery.",
+            "de": "Modellspezifische unterstützte Akkudiagnose nutzen. Verhalten mit freigegebenem Ladegerät und geringer Last vergleichen. Akku nicht öffnen, zusammendrücken oder durchstechen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Seek qualified service for swelling, repeated charging failure, damage or unusual heat. Do not attempt recovery resets or internal battery replacement as a beginner.",
+            "de": "Bei Aufblähung, wiederholtem Ladefehler, Schaden oder ungewöhnlicher Hitze Fachservice aufsuchen. Keine Wiederherstellungs-Resets oder internen Akkuwechsel als Einsteiger durchführen."
+          }
+        ]
+      },
+      "sourceIds": ["MS-CHARGE", "APPLE-CHARGE", "GOOGLE-DIAG", "DELL-BAT"],
+      "limitations": {
+        "en": "Power requirements and charge management differ by device; no universal wattage or reset recommendation.",
+        "de": "Leistungsanforderungen und Lademanagement unterscheiden sich; keine universelle Wattzahl oder Reset-Empfehlung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-THERMAL",
+      "topicKeys": [
+        "computers/gaming-pc/heat-noise",
+        "laptops/windows-laptop/hardware-heat",
+        "laptops/macbook/hardware-heat",
+        "laptops/chromebook/hardware-heat",
+        "laptops/gaming-laptop/heat-noise",
+        "laptops/two-in-one/hardware-heat"
+      ],
+      "title": {
+        "en": "Overheating and fan noise",
+        "de": "Überhitzung und Lüftergeräusche"
+      },
+      "summary": {
+        "en": "Separate expected warmth under load from abnormal heat, instability or hazardous damage.",
+        "de": "Erwartete Wärme unter Last von ungewöhnlicher Hitze, Instabilität und gefährlichen Schäden unterscheiden."
+      },
+      "kind": "diagnostic",
+      "lanes": {
+        "start": [
+          {
+            "en": "If there is smoke, burning smell, battery swelling or repeated thermal shutdown, stop use. Do not touch hot or damaged components; move away in an emergency.",
+            "de": "Bei Rauch, Brandgeruch, Akkuaufblähung oder wiederholter temperaturbedingter Abschaltung Nutzung einstellen. Heiße oder beschädigte Teile nicht berühren; im Notfall Abstand halten."
+          }
+        ],
+        "check": [
+          {
+            "en": "When safe, let the device cool. Place it on a firm unobstructed surface and inspect accessible vents without inserting objects or opening the case.",
+            "de": "Wenn sicher, Gerät abkühlen lassen. Auf eine feste freie Fläche stellen und zugängliche Lüftungsöffnungen ohne Gegenstände oder Gehäuseöffnung prüfen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Compare idle and ordinary workload behaviour with supported system monitoring and manufacturer guidance. Reduce unnecessary background tasks. Do not bypass fan or thermal protections.",
+            "de": "Leerlauf und normale Last mit unterstützter Systemüberwachung und Herstellerhinweisen vergleichen. Unnötige Hintergrundaufgaben reduzieren. Lüfter- oder Temperaturschutz nicht umgehen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Seek qualified service for persistent excessive heat, unusual grinding noises or instability. Do not disassemble power supplies, batteries or cooling components as a beginner.",
+            "de": "Bei anhaltender starker Hitze, ungewöhnlichen Schleifgeräuschen oder Instabilität Fachservice aufsuchen. Netzteile, Akkus oder Kühlkomponenten nicht als Einsteiger zerlegen."
+          }
+        ]
+      },
+      "sourceIds": ["APPLE-TEMP", "GOOGLE-DIAG", "INTEL-GRAPH", "DELL-BAT"],
+      "limitations": {
+        "en": "No universal safe temperature threshold: use exact model guidance and distinguish desktop from laptop design.",
+        "de": "Keine universelle sichere Temperaturgrenze: genaue Modellhinweise nutzen und Desktop- von Laptop-Bauweise unterscheiden."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-GAMING",
+      "topicKeys": [
+        "computers/gaming-pc/performance-fps",
+        "laptops/gaming-laptop/performance-fps"
+      ],
+      "title": {
+        "en": "Gaming performance and frame rate",
+        "de": "Spieleleistung und Bildrate"
+      },
+      "summary": {
+        "en": "Investigate low frame rate without unsafe hardware modifications or unnecessary purchases.",
+        "de": "Niedrige Bildrate ohne riskante Hardwareänderungen oder unnötige Käufe untersuchen."
+      },
+      "kind": "diagnostic",
+      "lanes": {
+        "start": [
+          {
+            "en": "Record the game, resolution, graphics settings and symptom. Distinguish low frame rate from online lag.",
+            "de": "Spiel, Auflösung, Grafikeinstellungen und Symptom notieren. Niedrige Bildrate von Online-Verzögerung unterscheiden."
+          }
+        ],
+        "check": [
+          {
+            "en": "Check official game requirements, available storage and supported graphics drivers. If the device is overheating, stop and address safety first.",
+            "de": "Offizielle Spielanforderungen, freien Speicher und unterstützte Grafiktreiber prüfen. Bei Überhitzung zuerst Sicherheit klären."
+          }
+        ],
+        "next": [
+          {
+            "en": "Lower one in-game graphics setting at a time and compare the same scene. Use supported power modes and do not disable security or thermal limits.",
+            "de": "Jeweils eine Grafikeinstellung im Spiel reduzieren und dieselbe Szene vergleichen. Unterstützte Energiemodi nutzen; Sicherheits- und Temperaturgrenzen nicht deaktivieren."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Seek manufacturer or game support for repeated crashes, thermal shutdown or persistent faults. Avoid unverified driver tools, overclocking and unnecessary upgrades.",
+            "de": "Bei wiederholten Abstürzen, thermischer Abschaltung oder anhaltenden Fehlern Hersteller- oder Spielsupport kontaktieren. Ungeprüfte Treibertools, Übertaktung und unnötige Upgrades vermeiden."
+          }
+        ]
+      },
+      "sourceIds": ["INTEL-FPS", "INTEL-GRAPH"],
+      "limitations": {
+        "en": "No expected FPS claims without exact hardware, game version and measured conditions.",
+        "de": "Keine erwarteten FPS ohne genaue Hardware, Spielversion und Messbedingungen."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-RANSOMWARE",
+      "topicKeys": ["digital-security/malware-antivirus/ransomware"],
+      "title": {
+        "en": "Suspected ransomware",
+        "de": "Verdacht auf Ransomware"
+      },
+      "summary": {
+        "en": "Contain suspected infection and seek trusted recovery support; no promise of file recovery.",
+        "de": "Verdächtige Infektion eindämmen und vertrauenswürdige Wiederherstellungshilfe suchen; keine Garantie auf Dateiwiederherstellung."
+      },
+      "kind": "diagnostic",
+      "lanes": {
+        "start": [
+          {
+            "en": "Disconnect the affected device from networks immediately if safe, including Wi-Fi and wired connections. Do not attach backup drives or access shared files.",
+            "de": "Betroffenes Gerät sofort von Netzen trennen, sofern sicher, einschließlich WLAN und Kabelverbindungen. Keine Sicherungslaufwerke anschließen oder freigegebene Dateien öffnen."
+          }
+        ],
+        "check": [
+          {
+            "en": "Record the visible ransom message and time using a separate trusted device if safe. Do not open links or contact the attacker. Keep potential evidence and avoid deleting files or reinstalling without advice.",
+            "de": "Sichtbare Lösegeldforderung und Zeitpunkt möglichst sicher mit einem separaten vertrauenswürdigen Gerät dokumentieren. Keine Links öffnen oder Täter kontaktieren. Mögliche Belege erhalten; ohne Beratung keine Dateien löschen oder Neuinstallation durchführen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Use a trusted unaffected device to contact qualified security support. General advice is not to pay. Check reputable recovery resources such as No More Ransom with specialist guidance. Restore backups only after the affected system has been assessed and cleaned.",
+            "de": "Mit einem vertrauenswürdigen nicht betroffenen Gerät qualifizierte Sicherheitshilfe kontaktieren. Allgemein wird von Zahlungen abgeraten. Seriöse Wiederherstellungsangebote wie No More Ransom mit fachlicher Hilfe prüfen. Sicherungen erst nach Untersuchung und Bereinigung wiederherstellen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Report through the appropriate local police or cybercrime service. If payment data is involved, promptly contact the financial provider through verified details. For work or school devices notify the responsible IT team immediately.",
+            "de": "Bei örtlich zuständiger Polizei oder Cybercrime-Stelle melden. Bei Zahlungsdaten den Finanzanbieter zeitnah über geprüfte Kontaktdaten kontaktieren. Bei Arbeits- oder Schulgeräten sofort zuständige IT informieren."
+          }
+        ]
+      },
+      "sourceIds": ["NMR", "NCSC-RANSOM", "EUROPOL", "FTC-SCAM"],
+      "limitations": {
+        "en": "Not a forensic or decryption procedure. Regional reporting links need separate confirmation; no guaranteed recovery.",
+        "de": "Kein Forensik- oder Entschlüsselungsverfahren. Regionale Meldewege gesondert prüfen; keine garantierte Wiederherstellung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-FAMILY",
+      "topicKeys": ["digital-parenting/family-accounts/remove-member"],
+      "title": {
+        "en": "Changing family account membership",
+        "de": "Mitgliedschaft im Familienkonto ändern"
+      },
+      "summary": {
+        "en": "Protect access, supervision and shared content before removing a family member.",
+        "de": "Zugriff, Aufsicht und geteilte Inhalte vor Entfernung eines Familienmitglieds schützen."
+      },
+      "kind": "diagnostic",
+      "lanes": {
+        "start": [
+          {
+            "en": "Identify the platform and whether the person is an adult or a supervised child. Do not delete an account merely to remove membership.",
+            "de": "Plattform und Status als erwachsene Person oder beaufsichtigtes Kind klären. Konto nicht allein zur Entfernung aus der Gruppe löschen."
+          }
+        ],
+        "check": [
+          {
+            "en": "Review shared purchases, subscriptions, storage, recovery access, parental controls and location sharing. Check platform-specific age and country rules.",
+            "de": "Geteilte Käufe, Abonnements, Speicher, Wiederherstellungszugriff, Jugendschutz und Standortfreigaben prüfen. Plattformbezogene Alters- und Länderregeln prüfen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Use the official family management guidance. For supervised children, check supported transfer or guardian arrangements rather than assuming adult removal steps apply. Confirm backups and necessary access before any change.",
+            "de": "Offizielle Familienverwaltungsanleitung nutzen. Bei beaufsichtigten Kindern unterstützte Übertragung oder Sorgeberechtigtenregelung prüfen statt Erwachsenenschritte zu übernehmen. Sicherungen und nötigen Zugriff vor Änderungen bestätigen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Contact platform support if custody, supervision, account recovery or safety is uncertain. Where coercion or abuse is possible, seek confidential trusted help before changing shared access.",
+            "de": "Bei unklarer Sorgeberechtigung, Aufsicht, Wiederherstellung oder Sicherheit Plattform-Support kontaktieren. Bei möglichem Zwang oder Missbrauch vor Freigabeänderungen vertrauliche Hilfe suchen."
+          }
+        ]
+      },
+      "sourceIds": ["APPLE-FAMILY", "GOOGLE-FAMILY"],
+      "limitations": {
+        "en": "No universal age threshold or automatic account deletion. Microsoft family-specific procedures and local safeguarding review still required.",
+        "de": "Keine universelle Altersgrenze oder automatische Kontolöschung. Microsoft-Familienverfahren und lokale Schutzprüfung noch erforderlich."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-CAMERA",
+      "topicKeys": ["general-tech/device-setup-general/camera-media"],
+      "title": {
+        "en": "Camera and media troubleshooting",
+        "de": "Kamera- und Mediendiagnose"
+      },
+      "summary": {
+        "en": "Separate camera access, capture, storage and playback problems.",
+        "de": "Kamerazugriff, Aufnahme, Speicherung und Wiedergabe unterscheiden."
+      },
+      "kind": "diagnostic",
+      "lanes": {
+        "start": [
+          {
+            "en": "Identify whether the issue is a black preview, poor image, failed recording or missing media. Do not send private images for diagnosis.",
+            "de": "Schwarze Vorschau, schlechtes Bild, fehlgeschlagene Aufnahme oder fehlende Medien unterscheiden. Keine privaten Bilder zur Diagnose senden."
+          }
+        ],
+        "check": [
+          {
+            "en": "Check whether a physical cover obstructs the lens, whether the intended app has camera permission, and whether storage is available. Try the built-in camera with a non-sensitive subject.",
+            "de": "Physische Abdeckung, Kameraberechtigung der vorgesehenen App und freien Speicher prüfen. Integrierte Kamera mit unkritischem Motiv testen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Compare another trusted app or camera mode, and use supported app/system updates. Back up media before clearing data or removing applications.",
+            "de": "Andere vertrauenswürdige App oder Kameramodus vergleichen und unterstützte App-/Systemupdates nutzen. Medien vor Datenlöschung oder Deinstallation sichern."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Contact manufacturer support if the camera remains unavailable, there is physical damage, or important media cannot be recovered. Avoid unknown recovery software.",
+            "de": "Bei weiterhin fehlender Kamera, physischem Schaden oder nicht wiederherstellbaren wichtigen Medien Herstellersupport kontaktieren. Unbekannte Wiederherstellungssoftware meiden."
+          }
+        ]
+      },
+      "sourceIds": ["MS-CAMERA", "APPLE-CAMERA", "PIXEL-CAMERA"],
+      "limitations": {
+        "en": "Manufacturer examples apply to their own platforms; check other Android models separately.",
+        "de": "Herstellerbeispiele gelten für eigene Plattformen; andere Android-Modelle gesondert prüfen."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-BUY-NEEDS",
+      "topicKeys": ["general-tech/buying-choosing/what-to-buy"],
+      "title": {
+        "en": "Choosing the right device",
+        "de": "Passendes Gerät auswählen"
+      },
+      "summary": {
+        "en": "Start from household tasks and accessibility needs.",
+        "de": "Mit Haushaltsaufgaben und Barrierefreiheitsbedarf beginnen."
+      },
+      "kind": "decision-checklist",
+      "lanes": {
+        "start": [
+          {
+            "en": "List daily tasks, existing devices and required applications.",
+            "de": "Tägliche Aufgaben, vorhandene Geräte und benötigte Apps auflisten."
+          }
+        ],
+        "check": [
+          {
+            "en": "Compare suitable device categories, screen/input comfort and required features.",
+            "de": "Passende Gerätekategorien, Anzeige-/Eingabekomfort und nötige Funktionen vergleichen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Use ONOCRA gallery comparisons and exact manufacturer specifications where available; confirm compatibility.",
+            "de": "ONOCRA-Galerievergleiche und genaue Herstellerangaben nutzen, soweit verfügbar; Kompatibilität bestätigen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "If specialist or accessibility needs cannot be confirmed, consult a qualified adviser before purchase.",
+            "de": "Bei unklarem Spezial- oder Barrierefreiheitsbedarf vor Kauf fachlichen Rat einholen."
+          }
+        ]
+      },
+      "sourceIds": ["FTC-BUY", "UK-RETURNS", "EU-RIGHTS"],
+      "limitations": {
+        "en": "Original ONOCRA decision checklist; exact specifications, prices, seller terms and regional rights require current evidence. No seller or model recommendation.",
+        "de": "Originale ONOCRA-Entscheidungscheckliste; genaue Spezifikationen, Preise, Verkäuferbedingungen und regionale Rechte erfordern aktuelle Belege. Keine Verkäufer- oder Modellempfehlung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-BUY-SPECS",
+      "topicKeys": ["general-tech/buying-choosing/compare-specs"],
+      "title": {
+        "en": "Comparing specifications",
+        "de": "Technische Daten vergleichen"
+      },
+      "summary": {
+        "en": "Interpret specifications in relation to real tasks rather than marketing totals.",
+        "de": "Technische Daten bezogen auf reale Aufgaben statt Marketingzahlen bewerten."
+      },
+      "kind": "decision-checklist",
+      "lanes": {
+        "start": [
+          {
+            "en": "Identify exact model, regional version and configuration.",
+            "de": "Genaues Modell, regionale Version und Konfiguration ermitteln."
+          }
+        ],
+        "check": [
+          {
+            "en": "Compare relevant performance, display, memory, storage, battery, connectivity and update support.",
+            "de": "Relevante Leistung, Anzeige, Arbeitsspeicher, Speicher, Akku, Konnektivität und Update-Support vergleichen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Use official specifications and independent tests with comparable conditions; distinguish measured results from claims.",
+            "de": "Offizielle Daten und unabhängige Tests unter vergleichbaren Bedingungen nutzen; Messwerte von Behauptungen trennen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Do not infer missing specifications or guarantee performance without evidence.",
+            "de": "Fehlende Daten nicht ableiten und Leistung ohne Belege nicht garantieren."
+          }
+        ]
+      },
+      "sourceIds": ["FTC-BUY", "UK-RETURNS", "EU-RIGHTS"],
+      "limitations": {
+        "en": "Original ONOCRA decision checklist; exact specifications, prices, seller terms and regional rights require current evidence. No seller or model recommendation.",
+        "de": "Originale ONOCRA-Entscheidungscheckliste; genaue Spezifikationen, Preise, Verkäuferbedingungen und regionale Rechte erfordern aktuelle Belege. Keine Verkäufer- oder Modellempfehlung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-BUY-COMPAT",
+      "topicKeys": ["general-tech/buying-choosing/compatibility-buying"],
+      "title": {
+        "en": "Checking compatibility",
+        "de": "Kompatibilität prüfen"
+      },
+      "summary": {
+        "en": "Verify that a device works with your existing services and accessories.",
+        "de": "Prüfen, ob ein Gerät mit vorhandenen Diensten und Zubehör funktioniert."
+      },
+      "kind": "decision-checklist",
+      "lanes": {
+        "start": [
+          {
+            "en": "List essential applications, network, ports, accessories and accessibility features.",
+            "de": "Wichtige Apps, Netz, Anschlüsse, Zubehör und Barrierefreiheitsfunktionen auflisten."
+          }
+        ],
+        "check": [
+          {
+            "en": "Check exact operating system, version, connector, power and regional network requirements.",
+            "de": "Genaues Betriebssystem, Version, Anschluss, Leistungs- und regionale Netzanforderungen prüfen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Confirm model-specific manufacturer compatibility and seller return conditions before buying.",
+            "de": "Modellspezifische Herstellerkompatibilität und Rückgabebedingungen vor Kauf bestätigen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "If a critical requirement is not documented, obtain written confirmation rather than assuming it works.",
+            "de": "Bei undokumentierter kritischer Anforderung schriftliche Bestätigung einholen statt Kompatibilität anzunehmen."
+          }
+        ]
+      },
+      "sourceIds": ["FTC-BUY", "UK-RETURNS", "EU-RIGHTS"],
+      "limitations": {
+        "en": "Original ONOCRA decision checklist; exact specifications, prices, seller terms and regional rights require current evidence. No seller or model recommendation.",
+        "de": "Originale ONOCRA-Entscheidungscheckliste; genaue Spezifikationen, Preise, Verkäuferbedingungen und regionale Rechte erfordern aktuelle Belege. Keine Verkäufer- oder Modellempfehlung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-BUY-VALUE",
+      "topicKeys": ["general-tech/buying-choosing/budget-value"],
+      "title": {
+        "en": "Budget and practical value",
+        "de": "Budget und praktischer Nutzen"
+      },
+      "summary": {
+        "en": "Consider full ownership cost and useful lifetime, not only the advertised price.",
+        "de": "Gesamte Nutzungskosten und Lebensdauer statt nur Angebotspreis betrachten."
+      },
+      "kind": "decision-checklist",
+      "lanes": {
+        "start": [
+          {
+            "en": "Set an affordable total budget and identify essential versus optional features.",
+            "de": "Tragbares Gesamtbudget und notwendige gegenüber optionalen Funktionen festlegen."
+          }
+        ],
+        "check": [
+          {
+            "en": "Include taxes, shipping, necessary accessories, subscriptions and likely repair costs.",
+            "de": "Steuern, Versand, nötiges Zubehör, Abonnements und mögliche Reparaturkosten berücksichtigen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Compare new and refurbished condition, warranty, remaining support and return conditions. Indicative prices are not stock promises.",
+            "de": "Neu- und Refurbished-Zustand, Garantie, verbleibenden Support und Rückgabe vergleichen. Richtpreise sind keine Bestandszusagen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Avoid pressure sales or unverified payment requests; confirm seller identity and terms.",
+            "de": "Druckverkauf und ungeprüfte Zahlungsforderungen meiden; Verkäuferidentität und Bedingungen bestätigen."
+          }
+        ]
+      },
+      "sourceIds": ["FTC-BUY", "UK-RETURNS", "EU-RIGHTS"],
+      "limitations": {
+        "en": "Original ONOCRA decision checklist; exact specifications, prices, seller terms and regional rights require current evidence. No seller or model recommendation.",
+        "de": "Originale ONOCRA-Entscheidungscheckliste; genaue Spezifikationen, Preise, Verkäuferbedingungen und regionale Rechte erfordern aktuelle Belege. Keine Verkäufer- oder Modellempfehlung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-BUY-SUPPORT",
+      "topicKeys": ["general-tech/buying-choosing/support-longevity"],
+      "title": {
+        "en": "Support and longevity",
+        "de": "Support und Nutzungsdauer"
+      },
+      "summary": {
+        "en": "Check software support, repairability and after-sales service before purchase.",
+        "de": "Software-Support, Reparierbarkeit und Kundendienst vor Kauf prüfen."
+      },
+      "kind": "decision-checklist",
+      "lanes": {
+        "start": [
+          {
+            "en": "Identify the exact model, release date and seller condition description.",
+            "de": "Genaues Modell, Erscheinungsdatum und Zustandsbeschreibung ermitteln."
+          }
+        ],
+        "check": [
+          {
+            "en": "Check manufacturer's stated security/update policy, parts/service options and warranty scope.",
+            "de": "Herstellerangaben zu Sicherheits-/Updatepolitik, Teilen/Service und Garantieumfang prüfen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Distinguish manufacturer warranty from statutory consumer rights. Use the relevant regional official consumer guidance.",
+            "de": "Herstellergarantie von gesetzlichen Verbraucherrechten unterscheiden. Zuständige regionale Verbraucherinformationen nutzen."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Seek clarification if support dates or repair conditions are uncertain; avoid claiming a guaranteed lifetime.",
+            "de": "Bei unklaren Supportdaten oder Reparaturbedingungen nachfragen; keine garantierte Lebensdauer behaupten."
+          }
+        ]
+      },
+      "sourceIds": ["FTC-BUY", "UK-RETURNS", "EU-RIGHTS"],
+      "limitations": {
+        "en": "Original ONOCRA decision checklist; exact specifications, prices, seller terms and regional rights require current evidence. No seller or model recommendation.",
+        "de": "Originale ONOCRA-Entscheidungscheckliste; genaue Spezifikationen, Preise, Verkäuferbedingungen und regionale Rechte erfordern aktuelle Belege. Keine Verkäufer- oder Modellempfehlung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    },
+    {
+      "id": "HG-BUY-ACCESSORIES",
+      "topicKeys": ["general-tech/buying-choosing/accessories-buying"],
+      "title": {
+        "en": "Choosing compatible accessories",
+        "de": "Passendes Zubehör auswählen"
+      },
+      "summary": {
+        "en": "Choose accessories that are safe and compatible with the exact device.",
+        "de": "Sicheres, mit dem genauen Gerät kompatibles Zubehör wählen."
+      },
+      "kind": "decision-checklist",
+      "lanes": {
+        "start": [
+          {
+            "en": "Identify device model and the accessory's intended purpose.",
+            "de": "Gerätemodell und Zweck des Zubehörs ermitteln."
+          }
+        ],
+        "check": [
+          {
+            "en": "Check connector, electrical ratings, protocol, physical fit and manufacturer instructions.",
+            "de": "Anschluss, elektrische Kennwerte, Protokoll, Passform und Herstelleranleitung prüfen."
+          }
+        ],
+        "next": [
+          {
+            "en": "Choose reputable suppliers and applicable safety documentation; avoid damaged or suspect counterfeit chargers.",
+            "de": "Seriöse Anbieter und passende Sicherheitsdokumentation wählen; beschädigte oder mutmaßlich gefälschte Ladegeräte meiden."
+          }
+        ],
+        "escalate": [
+          {
+            "en": "Do not force connections or use unapproved power adapters if requirements cannot be confirmed.",
+            "de": "Anschlüsse nicht erzwingen und keine ungeprüften Netzteile nutzen, wenn Anforderungen unklar sind."
+          }
+        ]
+      },
+      "sourceIds": ["FTC-BUY", "UK-RETURNS", "EU-RIGHTS", "MS-CHARGE"],
+      "limitations": {
+        "en": "Original ONOCRA decision checklist; exact specifications, prices, seller terms and regional rights require current evidence. No seller or model recommendation.",
+        "de": "Originale ONOCRA-Entscheidungscheckliste; genaue Spezifikationen, Preise, Verkäuferbedingungen und regionale Rechte erfordern aktuelle Belege. Keine Verkäufer- oder Modellempfehlung."
+      },
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false,
+      "videoIds": [],
+      "review": {
+        "sourceDetail": false,
+        "germanCopy": false,
+        "safety": false,
+        "regionalApplicability": false
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "topicKey": "laptops/windows-laptop/battery-charging",
+      "packId": "HG-BATTERY",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/macbook/battery-charging",
+      "packId": "HG-BATTERY",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/chromebook/battery-charging",
+      "packId": "HG-BATTERY",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/two-in-one/battery-charging",
+      "packId": "HG-BATTERY",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "computers/gaming-pc/heat-noise",
+      "packId": "HG-THERMAL",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/windows-laptop/hardware-heat",
+      "packId": "HG-THERMAL",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/macbook/hardware-heat",
+      "packId": "HG-THERMAL",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/chromebook/hardware-heat",
+      "packId": "HG-THERMAL",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/gaming-laptop/heat-noise",
+      "packId": "HG-THERMAL",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/two-in-one/hardware-heat",
+      "packId": "HG-THERMAL",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "computers/gaming-pc/performance-fps",
+      "packId": "HG-GAMING",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "laptops/gaming-laptop/performance-fps",
+      "packId": "HG-GAMING",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "digital-security/malware-antivirus/ransomware",
+      "packId": "HG-RANSOMWARE",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "digital-parenting/family-accounts/remove-member",
+      "packId": "HG-FAMILY",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "general-tech/device-setup-general/camera-media",
+      "packId": "HG-CAMERA",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "general-tech/buying-choosing/what-to-buy",
+      "packId": "HG-BUY-NEEDS",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "general-tech/buying-choosing/compare-specs",
+      "packId": "HG-BUY-SPECS",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "general-tech/buying-choosing/compatibility-buying",
+      "packId": "HG-BUY-COMPAT",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "general-tech/buying-choosing/budget-value",
+      "packId": "HG-BUY-VALUE",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "general-tech/buying-choosing/support-longevity",
+      "packId": "HG-BUY-SUPPORT",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    },
+    {
+      "topicKey": "general-tech/buying-choosing/accessories-buying",
+      "packId": "HG-BUY-ACCESSORIES",
+      "classification": "draft-pack-connection-review-required",
+      "publicationAllowed": false,
+      "diagnosticPackReady": false
+    }
+  ],
+  "summary": {
+    "previousUnmapped": 21,
+    "newPackConnections": 21,
+    "remainingUnmapped": 0,
+    "uniquePacks": 12,
+    "householdTopicsConnected": 363,
+    "allRegistryTopicsConnected": 458,
+    "approvedPacks": 0
+  },
+  "outstanding": [
+    "Issue-specific diagnostic content and review for the previously mapped 342 household topics",
+    "Full source validation and German editorial review",
+    "Five or more relevant additional videos, preferably German; do not pad counts",
+    "Public integration and independent build validation"
+  ]
+}

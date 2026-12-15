@@ -59,9 +59,22 @@ export const leapReports: LeapReport[] = [
         icon: "🛠️",
         title: "Identity and launch details",
         rows: [
-          { label: "Model name", prev: "Galaxy S25 Ultra", next: "Galaxy S26 Ultra" },
-          { label: "Model numbers", prev: "SM-S938B, SM-S938U", next: "SM-S948B, SM-S948U" },
-          { label: "Status", prev: "Released January 2025", next: "Released February 2026", mark: "better" },
+          {
+            label: "Model name",
+            prev: "Galaxy S25 Ultra",
+            next: "Galaxy S26 Ultra",
+          },
+          {
+            label: "Model numbers",
+            prev: "SM-S938B, SM-S938U",
+            next: "SM-S948B, SM-S948U",
+          },
+          {
+            label: "Status",
+            prev: "Released January 2025",
+            next: "Released February 2026",
+            mark: "better",
+          },
         ],
       },
       {
@@ -69,10 +82,32 @@ export const leapReports: LeapReport[] = [
         icon: "📐",
         title: "Design and physical build",
         rows: [
-          { label: "Dimensions", prev: "162.8 x 77.6 x 8.2 mm", next: "162.3 x 79.0 x 8.4 mm", mark: "same", note: "Slightly wider" },
-          { label: "Weight", prev: "230 g", next: "232 g", mark: "same", note: "2 g heavier" },
-          { label: "Materials", prev: "Titanium Grade 2, Gorilla Glass", next: "Titanium Grade 5, Gorilla Glass Armor", mark: "better" },
-          { label: "Durability", prev: "IP68 (1.5 m for 30 min)", next: "IP68 (same rating)", mark: "same" },
+          {
+            label: "Dimensions",
+            prev: "162.8 x 77.6 x 8.2 mm",
+            next: "162.3 x 79.0 x 8.4 mm",
+            mark: "same",
+            note: "Slightly wider",
+          },
+          {
+            label: "Weight",
+            prev: "230 g",
+            next: "232 g",
+            mark: "same",
+            note: "2 g heavier",
+          },
+          {
+            label: "Materials",
+            prev: "Titanium Grade 2, Gorilla Glass",
+            next: "Titanium Grade 5, Gorilla Glass Armor",
+            mark: "better",
+          },
+          {
+            label: "Durability",
+            prev: "IP68 (1.5 m for 30 min)",
+            next: "IP68 (same rating)",
+            mark: "same",
+          },
         ],
       },
       {
@@ -80,9 +115,25 @@ export const leapReports: LeapReport[] = [
         icon: "📺",
         title: "Display specifications",
         rows: [
-          { label: "Panel type", prev: "Dynamic AMOLED 2X, 120 Hz", next: "Dynamic AMOLED 2X, 120 Hz", mark: "same" },
-          { label: "Size and resolution", prev: "6.8 in (1440 x 3120 px)", next: "6.8 in (1440 x 3120 px)", mark: "same" },
-          { label: "Brightness", prev: "2600 nits (peak)", next: "3000 nits (peak)", mark: "better", note: "About 15% brighter" },
+          {
+            label: "Panel type",
+            prev: "Dynamic AMOLED 2X, 120 Hz",
+            next: "Dynamic AMOLED 2X, 120 Hz",
+            mark: "same",
+          },
+          {
+            label: "Size and resolution",
+            prev: "6.8 in (1440 x 3120 px)",
+            next: "6.8 in (1440 x 3120 px)",
+            mark: "same",
+          },
+          {
+            label: "Brightness",
+            prev: "2600 nits (peak)",
+            next: "3000 nits (peak)",
+            mark: "better",
+            note: "About 15% brighter",
+          },
         ],
       },
       {
@@ -90,9 +141,27 @@ export const leapReports: LeapReport[] = [
         icon: "🧠",
         title: "Hardware and performance",
         rows: [
-          { label: "Chipset", prev: "Snapdragon 8 Gen 4 (4 nm)", next: "Snapdragon 8 Gen 5 (3 nm)", mark: "better", note: "+25% CPU (manufacturer claim)" },
-          { label: "Memory", prev: "12 GB LPDDR5X", next: "12 GB / 16 GB LPDDR5X", mark: "better", note: "Higher capacity available" },
-          { label: "Storage speed", prev: "UFS 4.0", next: "UFS 4.1", mark: "better", note: "Faster read and write" },
+          {
+            label: "Chipset",
+            prev: "Snapdragon 8 Gen 4 (4 nm)",
+            next: "Snapdragon 8 Gen 5 (3 nm)",
+            mark: "better",
+            note: "+25% CPU (manufacturer claim)",
+          },
+          {
+            label: "Memory",
+            prev: "12 GB LPDDR5X",
+            next: "12 GB / 16 GB LPDDR5X",
+            mark: "better",
+            note: "Higher capacity available",
+          },
+          {
+            label: "Storage speed",
+            prev: "UFS 4.0",
+            next: "UFS 4.1",
+            mark: "better",
+            note: "Faster read and write",
+          },
         ],
       },
       {
@@ -100,9 +169,25 @@ export const leapReports: LeapReport[] = [
         icon: "📷",
         title: "Camera system",
         rows: [
-          { label: "Primary sensors", prev: "200 MP main / 12 MP ultrawide", next: "200 MP main / 12 MP ultrawide", mark: "same" },
-          { label: "Telephoto", prev: "50 MP (5x) / 10 MP (3x)", next: "50 MP (5x, larger sensor) + 12 MP (3x)", mark: "better" },
-          { label: "Maximum video", prev: "4K @ 60 fps, 8K @ 30 fps", next: "4K @ 120 fps, 8K @ 30 fps", mark: "better", note: "4K slow motion" },
+          {
+            label: "Primary sensors",
+            prev: "200 MP main / 12 MP ultrawide",
+            next: "200 MP main / 12 MP ultrawide",
+            mark: "same",
+          },
+          {
+            label: "Telephoto",
+            prev: "50 MP (5x) / 10 MP (3x)",
+            next: "50 MP (5x, larger sensor) + 12 MP (3x)",
+            mark: "better",
+          },
+          {
+            label: "Maximum video",
+            prev: "4K @ 60 fps, 8K @ 30 fps",
+            next: "4K @ 120 fps, 8K @ 30 fps",
+            mark: "better",
+            note: "4K slow motion",
+          },
         ],
       },
       {
@@ -110,9 +195,25 @@ export const leapReports: LeapReport[] = [
         icon: "🔋",
         title: "Battery and power management",
         rows: [
-          { label: "Capacity", prev: "5000 mAh", next: "5000 mAh", mark: "same", note: "No change" },
-          { label: "Wired charging", prev: "45 W (PD 3.0)", next: "45 W (same charging curve)", mark: "same" },
-          { label: "Wireless charging", prev: "15 W (Qi)", next: "15 W (Qi2 magnetic standard)", mark: "better" },
+          {
+            label: "Capacity",
+            prev: "5000 mAh",
+            next: "5000 mAh",
+            mark: "same",
+            note: "No change",
+          },
+          {
+            label: "Wired charging",
+            prev: "45 W (PD 3.0)",
+            next: "45 W (same charging curve)",
+            mark: "same",
+          },
+          {
+            label: "Wireless charging",
+            prev: "15 W (Qi)",
+            next: "15 W (Qi2 magnetic standard)",
+            mark: "better",
+          },
         ],
       },
       {
@@ -120,8 +221,18 @@ export const leapReports: LeapReport[] = [
         icon: "🌐",
         title: "Connectivity and ports",
         rows: [
-          { label: "Wireless radios", prev: "5G, Wi-Fi 7, Bluetooth 5.4", next: "5G, Wi-Fi 7, Bluetooth 5.4", mark: "same" },
-          { label: "Physical ports", prev: "USB Type-C 3.2", next: "USB Type-C 3.2", mark: "same" },
+          {
+            label: "Wireless radios",
+            prev: "5G, Wi-Fi 7, Bluetooth 5.4",
+            next: "5G, Wi-Fi 7, Bluetooth 5.4",
+            mark: "same",
+          },
+          {
+            label: "Physical ports",
+            prev: "USB Type-C 3.2",
+            next: "USB Type-C 3.2",
+            mark: "same",
+          },
         ],
       },
       {
@@ -129,9 +240,25 @@ export const leapReports: LeapReport[] = [
         icon: "⚙️",
         title: "Software, audio and miscellaneous",
         rows: [
-          { label: "Operating system", prev: "Android 15, One UI 7.0", next: "Android 16, One UI 8.0", mark: "better" },
-          { label: "Update support", prev: "7 years (to 2032)", next: "7 years (to 2033)", mark: "better" },
-          { label: "Biometrics", prev: "Ultrasonic under-display", next: "Gen-3 ultrasonic", mark: "better", note: "Larger scanning area" },
+          {
+            label: "Operating system",
+            prev: "Android 15, One UI 7.0",
+            next: "Android 16, One UI 8.0",
+            mark: "better",
+          },
+          {
+            label: "Update support",
+            prev: "7 years (to 2032)",
+            next: "7 years (to 2033)",
+            mark: "better",
+          },
+          {
+            label: "Biometrics",
+            prev: "Ultrasonic under-display",
+            next: "Gen-3 ultrasonic",
+            mark: "better",
+            note: "Larger scanning area",
+          },
         ],
       },
     ],

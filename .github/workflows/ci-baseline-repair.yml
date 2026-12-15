@@ -1,19 +1,17 @@
-name: EAI temporary formatting repair
+name: EAI temporary final formatting repair
 
 on:
   push:
     branches:
       - onocra/eai-phase1-foundation
     paths:
-      - .github/workflows/eai-format-repair.yml
-      - src/content/posts/_releases/astro-paper-6.md
+      - .github/workflows/ci-baseline-repair.yml
 
 permissions:
   contents: write
 
 jobs:
-  format:
-    if: github.ref == 'refs/heads/onocra/eai-phase1-foundation'
+  repair:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,38 +26,42 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Apply Prettier until formatting converges (maximum 5 passes)
+      - name: Format synchronized baseline and Ethical AI integration
         run: |
           set -euo pipefail
           pnpm run format
           for attempt in 2 3 4 5; do
-            if pnpm run format:check; then
-              exit 0
-            fi
-            echo "Formatting pass $attempt"
+            if pnpm run format:check; then exit 0; fi
             pnpm run format
           done
           pnpm run format:check
-      - name: Stage formatting changes only (before generated build output)
+      - name: Record workflow changes for authorized connector review
         run: |
           set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, pathlib, subprocess
+          paths = subprocess.check_output(["git", "diff", "--name-only", "-z", "--", ".github/workflows"]).decode().split("\0")
+          for path in filter(None, paths):
+              if path.endswith("ci-baseline-repair.yml"):
+                  continue
+              data = base64.b64encode(pathlib.Path(path).read_bytes()).decode()
+              print("CI_BASELINE_WORKFLOW " + json.dumps({"path": path, "base64": data}))
+          PY
           git diff --stat
           git diff --check
-          git add -u
+          git add -u -- . ':!.github/workflows'
           git diff --cached --check
-      - name: Validate lint and build before committing
+      - name: Validate full repository
         run: |
           set -euo pipefail
           pnpm run lint
           pnpm run build
-      - name: Commit verified formatting changes
+          node scripts/validate-seo-v1.mjs
+      - name: Commit only non-workflow formatting
         run: |
           set -euo pipefail
-          if git diff --cached --quiet; then
-            echo "No formatting changes required."
-            exit 0
-          fi
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: apply existing Prettier configuration (format only)"
+          git commit -m "chore: validate and format synchronized Ethical AI sources"
           git push origin HEAD:refs/heads/onocra/eai-phase1-foundation

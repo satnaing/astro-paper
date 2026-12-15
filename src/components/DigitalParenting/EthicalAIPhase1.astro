@@ -1,89 +1,694 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
-interface Props { lang: "en" | "de"; mode: "hub" | "training" }
+interface Props {
+  lang: "en" | "de";
+  mode: "hub" | "training";
+}
 const { lang, mode } = Astro.props;
-const t = (en: string, de: string) => lang === "de" ? de : en;
-const hub = getRelativeLocaleUrl(lang,"digital-parenting/");
-const guides = getRelativeLocaleUrl(lang,"guides/");
+const t = (en: string, de: string) => (lang === "de" ? de : en);
+const hub = getRelativeLocaleUrl(lang, "digital-parenting/");
+const guides = getRelativeLocaleUrl(lang, "guides/");
 const products = [
-  {id:"EAI-P01",title:t("Raising Ethical AI Users","Kinder zu verantwortungsvoller KI-Nutzung erziehen"),price:"£1.99 · $2.49 · €2.49",desc:t("A practical parent guide: ethical boundaries, everyday conversations, independent learning and safe responses.","Ein Elternratgeber: ethische Grenzen, Alltagsgespräche, selbstständiges Lernen und sichere Reaktionen."),sample:t("Ask: Who could be affected by this AI output? Would it be fair if it were about you? What can we do differently?","Fragt: Wer könnte von dieser KI-Ausgabe betroffen sein? Wäre es fair, wenn es um dich ginge? Was könnten wir anders machen?")},
-  {id:"EAI-P02",title:t("The Ethical Red Line","Die ethische rote Linie"),price:"£1.49 · $1.99 · €1.99",desc:t("A family activity workbook for children and teenagers, with fictional scenarios, empathy and responsible choices.","Ein Familien-Arbeitsheft für Kinder und Jugendliche mit erfundenen Situationen, Empathie und verantwortungsvollen Entscheidungen."),sample:t("A group chat shares a fake embarrassing picture of a classmate. Do not forward it. Tell a trusted adult and offer support to the person affected.","In einem Gruppenchat wird ein gefälschtes peinliches Bild geteilt. Leite es nicht weiter. Sprich mit einer Vertrauensperson und unterstütze die betroffene Person.")},
-  {id:"EAI-P03",title:t("Our Family Ethical AI Agreement","Unsere Familienvereinbarung zur ethischen KI-Nutzung"),price:"£0.99 · $1.49 · €1.49",desc:t("A printable agreement and family check-in checklist for shared expectations, privacy and help-seeking.","Eine ausdruckbare Vereinbarung mit Checkliste für gemeinsame Regeln, Datenschutz und Unterstützung."),sample:t("We ask before using another person's information, never share harmful content, and tell a trusted adult when something feels unsafe. Adults follow the same rules.","Wir fragen vor der Nutzung fremder Informationen, verbreiten keine schädlichen Inhalte und sprechen bei Unsicherheit mit einer Vertrauensperson. Erwachsene halten sich ebenfalls daran.")}
+  {
+    id: "EAI-P01",
+    title: t(
+      "Raising Ethical AI Users",
+      "Kinder zu verantwortungsvoller KI-Nutzung erziehen"
+    ),
+    price: "£1.99 · $2.49 · €2.49",
+    desc: t(
+      "A practical parent guide: ethical boundaries, everyday conversations, independent learning and safe responses.",
+      "Ein Elternratgeber: ethische Grenzen, Alltagsgespräche, selbstständiges Lernen und sichere Reaktionen."
+    ),
+    sample: t(
+      "Ask: Who could be affected by this AI output? Would it be fair if it were about you? What can we do differently?",
+      "Fragt: Wer könnte von dieser KI-Ausgabe betroffen sein? Wäre es fair, wenn es um dich ginge? Was könnten wir anders machen?"
+    ),
+  },
+  {
+    id: "EAI-P02",
+    title: t("The Ethical Red Line", "Die ethische rote Linie"),
+    price: "£1.49 · $1.99 · €1.99",
+    desc: t(
+      "A family activity workbook for children and teenagers, with fictional scenarios, empathy and responsible choices.",
+      "Ein Familien-Arbeitsheft für Kinder und Jugendliche mit erfundenen Situationen, Empathie und verantwortungsvollen Entscheidungen."
+    ),
+    sample: t(
+      "A group chat shares a fake embarrassing picture of a classmate. Do not forward it. Tell a trusted adult and offer support to the person affected.",
+      "In einem Gruppenchat wird ein gefälschtes peinliches Bild geteilt. Leite es nicht weiter. Sprich mit einer Vertrauensperson und unterstütze die betroffene Person."
+    ),
+  },
+  {
+    id: "EAI-P03",
+    title: t(
+      "Our Family Ethical AI Agreement",
+      "Unsere Familienvereinbarung zur ethischen KI-Nutzung"
+    ),
+    price: "£0.99 · $1.49 · €1.49",
+    desc: t(
+      "A printable agreement and family check-in checklist for shared expectations, privacy and help-seeking.",
+      "Eine ausdruckbare Vereinbarung mit Checkliste für gemeinsame Regeln, Datenschutz und Unterstützung."
+    ),
+    sample: t(
+      "We ask before using another person's information, never share harmful content, and tell a trusted adult when something feels unsafe. Adults follow the same rules.",
+      "Wir fragen vor der Nutzung fremder Informationen, verbreiten keine schädlichen Inhalte und sprechen bei Unsicherheit mit einer Vertrauensperson. Erwachsene halten sich ebenfalls daran."
+    ),
+  },
 ];
 const principles = [
-  [t("Think independently","Selbst denken"),t("Try first, then ask for a hint or explanation.","Versuche es zuerst selbst und bitte dann um einen Hinweis oder eine Erklärung.")],
-  [t("Have a legitimate purpose","Ein sinnvolles Ziel haben"),t("Use AI to learn, create or help, not to deceive or humiliate.","Nutze KI zum Lernen, Gestalten oder Helfen, nicht zum Täuschen oder Demütigen.")],
-  [t("Investigate and interact","Nachforschen und nachfragen"),t("Ask questions, compare perspectives and check reliable sources.","Stelle Fragen, vergleiche Sichtweisen und prüfe verlässliche Quellen.")],
-  [t("Never accept blindly","Nichts ungeprüft übernehmen"),t("Check facts, bias, privacy, consent and possible harm.","Prüfe Fakten, Vorurteile, Datenschutz, Einwilligung und mögliche Schäden.")],
-  [t("Keep ownership","Verantwortung behalten"),t("Understand your work, disclose assistance where required and take responsibility.","Verstehe deine Arbeit, lege KI-Hilfe bei Bedarf offen und übernimm Verantwortung.")]
+  [
+    t("Think independently", "Selbst denken"),
+    t(
+      "Try first, then ask for a hint or explanation.",
+      "Versuche es zuerst selbst und bitte dann um einen Hinweis oder eine Erklärung."
+    ),
+  ],
+  [
+    t("Have a legitimate purpose", "Ein sinnvolles Ziel haben"),
+    t(
+      "Use AI to learn, create or help, not to deceive or humiliate.",
+      "Nutze KI zum Lernen, Gestalten oder Helfen, nicht zum Täuschen oder Demütigen."
+    ),
+  ],
+  [
+    t("Investigate and interact", "Nachforschen und nachfragen"),
+    t(
+      "Ask questions, compare perspectives and check reliable sources.",
+      "Stelle Fragen, vergleiche Sichtweisen und prüfe verlässliche Quellen."
+    ),
+  ],
+  [
+    t("Never accept blindly", "Nichts ungeprüft übernehmen"),
+    t(
+      "Check facts, bias, privacy, consent and possible harm.",
+      "Prüfe Fakten, Vorurteile, Datenschutz, Einwilligung und mögliche Schäden."
+    ),
+  ],
+  [
+    t("Keep ownership", "Verantwortung behalten"),
+    t(
+      "Understand your work, disclose assistance where required and take responsibility.",
+      "Verstehe deine Arbeit, lege KI-Hilfe bei Bedarf offen und übernimm Verantwortung."
+    ),
+  ],
 ];
 const ethical = [
-  t("Does it respect someone's dignity?","Wahrt es die Würde anderer?"),
-  t("Do I have appropriate permission?","Habe ich die nötige Erlaubnis?"),
-  t("Would it be fair if it happened to me?","Wäre es fair, wenn es mir passieren würde?"),
-  t("Could it hurt, frighten or mislead someone?","Könnte es jemanden verletzen, verängstigen oder täuschen?"),
-  t("Can I take responsibility for the result?","Kann ich die Verantwortung für das Ergebnis übernehmen?")
+  t("Does it respect someone's dignity?", "Wahrt es die Würde anderer?"),
+  t("Do I have appropriate permission?", "Habe ich die nötige Erlaubnis?"),
+  t(
+    "Would it be fair if it happened to me?",
+    "Wäre es fair, wenn es mir passieren würde?"
+  ),
+  t(
+    "Could it hurt, frighten or mislead someone?",
+    "Könnte es jemanden verletzen, verängstigen oder täuschen?"
+  ),
+  t(
+    "Can I take responsibility for the result?",
+    "Kann ich die Verantwortung für das Ergebnis übernehmen?"
+  ),
 ];
 const courses = [
-  {id:"EAI-T01",title:t("Understanding AI — a foundation for parents","KI verstehen – Grundlagen für Eltern"),duration:"25",intro:t("For parents and carers. Learn what generative AI does, where it can help and where human judgement is essential.","Für Eltern und Betreuungspersonen. Lernen Sie, was generative KI leistet und wo menschliches Urteilsvermögen nötig ist."),lessons:[
-    {title:t("1. What AI does","1. Was KI macht"),body:t("Generative AI produces text, images or other outputs from patterns learned in data. It can explain and suggest, but can also invent facts. It is not a person and does not know your family's needs as a trusted adult does.","Generative KI erzeugt Texte, Bilder und andere Ausgaben anhand erlernter Muster. Sie kann erklären und Vorschläge machen, aber auch Fakten erfinden. Sie ist kein Mensch und kennt Ihre Familie nicht wie eine Vertrauensperson."),task:t("Compare a fictional AI explanation with a trusted reference. Identify one claim you would verify.","Vergleichen Sie eine fiktive KI-Erklärung mit einer verlässlichen Quelle. Wählen Sie eine Aussage zur Prüfung.")},
-    {title:t("2. Learning without outsourcing thinking","2. Lernen ohne das Denken abzugeben"),body:t("Invite children to try a task, explain their reasoning, request hints when permitted and then solve the task themselves. Check school rules. A correct output is not proof of learning.","Lassen Sie Kinder eine Aufgabe versuchen und ihren Lösungsweg erklären. Falls erlaubt, können sie Hinweise erfragen und selbst weiterarbeiten. Beachten Sie Schulregeln. Eine richtige Ausgabe beweist noch keinen Lernerfolg."),task:t("Practise a paper-based example: explain a fraction, give a hint, then let the child solve a new problem.","Üben Sie auf Papier: Erklären Sie einen Bruch, geben Sie einen Hinweis und lassen Sie das Kind eine neue Aufgabe lösen.")},
-    {title:t("3. Privacy, age and supervision","3. Datenschutz, Alter und Begleitung"),body:t("Check the service's minimum age and applicable parental consent rules before use. Use offline activities or appropriate adult-led demonstrations for younger children. Do not enter addresses, passwords, school details or private images.","Prüfen Sie Mindestalter und erforderliche Einwilligungen vor der Nutzung. Für jüngere Kinder eignen sich Offline-Aktivitäten oder geeignete Vorführungen durch Erwachsene. Geben Sie keine Adressen, Passwörter, Schuldaten oder privaten Bilder ein."),task:t("Review one service's age rules and privacy settings together. No child account is needed for this course.","Prüfen Sie gemeinsam die Altersregeln und Datenschutzeinstellungen eines Dienstes. Für diesen Kurs ist kein Kinderkonto erforderlich.")},
-    {title:t("4. Family conversation and action","4. Familiengespräch und Umsetzung"),body:t("Ask what your child has seen or heard about AI. Discuss what AI can and cannot do, decide when an adult should help, and agree a weekly check-in. Avoid punishment for reporting something upsetting.","Fragen Sie, was Ihr Kind über KI gehört oder gesehen hat. Besprechen Sie Fähigkeiten und Grenzen, vereinbaren Sie Hilfe durch Erwachsene und ein wöchentliches Gespräch. Bestrafen Sie Meldungen belastender Erlebnisse nicht."),task:t("Write one learning goal, one privacy boundary and one trusted-adult contact on paper.","Notieren Sie ein Lernziel, eine Datenschutzgrenze und eine Vertrauensperson auf Papier.")}
-  ],quiz:[{q:t("AI confidently gives a surprising fact. What next?","KI nennt selbstsicher eine überraschende Tatsache. Was nun?"),a:t("Check a reliable independent source before relying on it.","Vor der Nutzung eine unabhängige verlässliche Quelle prüfen.")},{q:t("A child is too young for a service. What can you do?","Ein Kind ist zu jung für einen Dienst. Was können Sie tun?"),a:t("Use age-appropriate offline learning or a permitted adult-led demonstration, not an underage account.","Altersgerechte Offline-Übungen oder erlaubte Vorführungen durch Erwachsene nutzen, kein unzulässiges Kinderkonto.")}]},
-  {id:"EAI-T02",title:t("Raising ethical and responsible AI users","Kinder zu ethischer und verantwortungsvoller KI-Nutzung erziehen"),duration:"35",intro:t("Practise dignity, consent, fairness, accountability and safe responses to AI-assisted abuse.","Üben Sie Würde, Einwilligung, Fairness, Verantwortung und sichere Reaktionen auf KI-gestützten Missbrauch."),lessons:[
-    {title:t("1. Dignity is not optional","1. Würde ist nicht verhandelbar"),body:t("AI is a tool, not an excuse. A fake picture or abusive message may cause genuine harm even when described as a joke. Never use AI to demean, harass, discriminate, threaten or impersonate someone to deceive others.","KI ist ein Werkzeug, keine Ausrede. Ein gefälschtes Bild oder eine beleidigende Nachricht kann auch als angeblicher Scherz echten Schaden verursachen. Nutze KI nie zur Erniedrigung, Belästigung, Diskriminierung, Bedrohung oder täuschenden Nachahmung."),task:t("Discuss an imaginary group chat where a classmate is mocked. Identify the harm and a respectful alternative.","Besprecht einen erfundenen Gruppenchat, in dem ein Mitschüler verspottet wird. Benennt den Schaden und eine respektvolle Alternative.")},
-    {title:t("2. Consent and the five questions","2. Einwilligung und die fünf Fragen"),body:t("Before making or sharing content about someone, consider dignity, permission, fairness, harm and responsibility. Permission is not a licence to harm. Do not create sexualised images of children, even if someone claims to agree.","Prüfe vor dem Erstellen oder Teilen von Inhalten über andere Würde, Erlaubnis, Fairness, Schaden und Verantwortung. Erlaubnis rechtfertigt keinen Schaden. Erstelle keine sexualisierten Bilder von Kindern, auch nicht bei angeblicher Zustimmung."),task:t("Use the five questions below to discuss a fictional fake voice recording. Do not make the recording.","Nutzt die fünf Fragen unten für eine fiktive gefälschte Sprachaufnahme. Erstellt keine solche Aufnahme.")},
-    {title:t("3. Bystanders can help","3. Auch Zuschauende können helfen"),body:t("Do not like, forward or download harmful material. Support the person affected without blame, tell a trusted adult and report through the platform or school. For sexual images of minors, do not save or redistribute the images; seek specialist help.","Markiere schädliche Inhalte nicht mit Likes, leite sie nicht weiter und lade sie nicht herunter. Unterstütze Betroffene ohne Vorwürfe, informiere eine Vertrauensperson und melde den Vorfall über Plattform oder Schule. Speichere oder verbreite keine sexualisierten Bilder Minderjähriger; hole fachkundige Hilfe."),task:t("Rehearse: 'I won't share that. Let's get help.' Choose two trusted adults a child could contact.","Übt: „Ich teile das nicht. Lass uns Hilfe holen.“ Wählt zwei Vertrauenspersonen aus.")},
-    {title:t("4. Respond, repair and learn","4. Reagieren, wiedergutmachen und lernen"),body:t("If your child reports abuse, listen calmly, prioritise safety, use reporting channels and seek appropriate support. If they caused harm, stop the behaviour, involve responsible adults and plan appropriate repair without forcing contact with the affected person. In immediate danger contact local emergency services.","Wenn Ihr Kind Missbrauch meldet, hören Sie ruhig zu, achten Sie auf Sicherheit, nutzen Sie Meldewege und holen Sie Unterstützung. Hat es selbst Schaden verursacht, stoppen Sie das Verhalten, beziehen Sie verantwortliche Erwachsene ein und planen Sie angemessene Wiedergutmachung ohne erzwungenen Kontakt. Bei unmittelbarer Gefahr rufen Sie den örtlichen Notruf."),task:t("Agree a family response plan: stop sharing, seek help, report, review. Keep the plan accessible.","Vereinbaren Sie einen Familienplan: nicht weiterteilen, Hilfe holen, melden, nachbesprechen. Bewahren Sie ihn griffbereit auf.")}
-  ],quiz:[{q:t("A friend shares a humiliating AI image. What is the ethical choice?","Ein Freund teilt ein demütigendes KI-Bild. Was ist ethisch richtig?"),a:t("Do not share it; support the person and tell a trusted adult.","Nicht weiterteilen; die betroffene Person unterstützen und eine Vertrauensperson informieren.")},{q:t("Is a harmful AI-generated joke acceptable because it is fake?","Ist ein schädlicher KI-Scherz in Ordnung, weil er gefälscht ist?"),a:t("No. Real people can be harmed by fabricated material.","Nein. Erfundenes Material kann echten Menschen schaden.")}]}
+  {
+    id: "EAI-T01",
+    title: t(
+      "Understanding AI — a foundation for parents",
+      "KI verstehen – Grundlagen für Eltern"
+    ),
+    duration: "25",
+    intro: t(
+      "For parents and carers. Learn what generative AI does, where it can help and where human judgement is essential.",
+      "Für Eltern und Betreuungspersonen. Lernen Sie, was generative KI leistet und wo menschliches Urteilsvermögen nötig ist."
+    ),
+    lessons: [
+      {
+        title: t("1. What AI does", "1. Was KI macht"),
+        body: t(
+          "Generative AI produces text, images or other outputs from patterns learned in data. It can explain and suggest, but can also invent facts. It is not a person and does not know your family's needs as a trusted adult does.",
+          "Generative KI erzeugt Texte, Bilder und andere Ausgaben anhand erlernter Muster. Sie kann erklären und Vorschläge machen, aber auch Fakten erfinden. Sie ist kein Mensch und kennt Ihre Familie nicht wie eine Vertrauensperson."
+        ),
+        task: t(
+          "Compare a fictional AI explanation with a trusted reference. Identify one claim you would verify.",
+          "Vergleichen Sie eine fiktive KI-Erklärung mit einer verlässlichen Quelle. Wählen Sie eine Aussage zur Prüfung."
+        ),
+      },
+      {
+        title: t(
+          "2. Learning without outsourcing thinking",
+          "2. Lernen ohne das Denken abzugeben"
+        ),
+        body: t(
+          "Invite children to try a task, explain their reasoning, request hints when permitted and then solve the task themselves. Check school rules. A correct output is not proof of learning.",
+          "Lassen Sie Kinder eine Aufgabe versuchen und ihren Lösungsweg erklären. Falls erlaubt, können sie Hinweise erfragen und selbst weiterarbeiten. Beachten Sie Schulregeln. Eine richtige Ausgabe beweist noch keinen Lernerfolg."
+        ),
+        task: t(
+          "Practise a paper-based example: explain a fraction, give a hint, then let the child solve a new problem.",
+          "Üben Sie auf Papier: Erklären Sie einen Bruch, geben Sie einen Hinweis und lassen Sie das Kind eine neue Aufgabe lösen."
+        ),
+      },
+      {
+        title: t(
+          "3. Privacy, age and supervision",
+          "3. Datenschutz, Alter und Begleitung"
+        ),
+        body: t(
+          "Check the service's minimum age and applicable parental consent rules before use. Use offline activities or appropriate adult-led demonstrations for younger children. Do not enter addresses, passwords, school details or private images.",
+          "Prüfen Sie Mindestalter und erforderliche Einwilligungen vor der Nutzung. Für jüngere Kinder eignen sich Offline-Aktivitäten oder geeignete Vorführungen durch Erwachsene. Geben Sie keine Adressen, Passwörter, Schuldaten oder privaten Bilder ein."
+        ),
+        task: t(
+          "Review one service's age rules and privacy settings together. No child account is needed for this course.",
+          "Prüfen Sie gemeinsam die Altersregeln und Datenschutzeinstellungen eines Dienstes. Für diesen Kurs ist kein Kinderkonto erforderlich."
+        ),
+      },
+      {
+        title: t(
+          "4. Family conversation and action",
+          "4. Familiengespräch und Umsetzung"
+        ),
+        body: t(
+          "Ask what your child has seen or heard about AI. Discuss what AI can and cannot do, decide when an adult should help, and agree a weekly check-in. Avoid punishment for reporting something upsetting.",
+          "Fragen Sie, was Ihr Kind über KI gehört oder gesehen hat. Besprechen Sie Fähigkeiten und Grenzen, vereinbaren Sie Hilfe durch Erwachsene und ein wöchentliches Gespräch. Bestrafen Sie Meldungen belastender Erlebnisse nicht."
+        ),
+        task: t(
+          "Write one learning goal, one privacy boundary and one trusted-adult contact on paper.",
+          "Notieren Sie ein Lernziel, eine Datenschutzgrenze und eine Vertrauensperson auf Papier."
+        ),
+      },
+    ],
+    quiz: [
+      {
+        q: t(
+          "AI confidently gives a surprising fact. What next?",
+          "KI nennt selbstsicher eine überraschende Tatsache. Was nun?"
+        ),
+        a: t(
+          "Check a reliable independent source before relying on it.",
+          "Vor der Nutzung eine unabhängige verlässliche Quelle prüfen."
+        ),
+      },
+      {
+        q: t(
+          "A child is too young for a service. What can you do?",
+          "Ein Kind ist zu jung für einen Dienst. Was können Sie tun?"
+        ),
+        a: t(
+          "Use age-appropriate offline learning or a permitted adult-led demonstration, not an underage account.",
+          "Altersgerechte Offline-Übungen oder erlaubte Vorführungen durch Erwachsene nutzen, kein unzulässiges Kinderkonto."
+        ),
+      },
+    ],
+  },
+  {
+    id: "EAI-T02",
+    title: t(
+      "Raising ethical and responsible AI users",
+      "Kinder zu ethischer und verantwortungsvoller KI-Nutzung erziehen"
+    ),
+    duration: "35",
+    intro: t(
+      "Practise dignity, consent, fairness, accountability and safe responses to AI-assisted abuse.",
+      "Üben Sie Würde, Einwilligung, Fairness, Verantwortung und sichere Reaktionen auf KI-gestützten Missbrauch."
+    ),
+    lessons: [
+      {
+        title: t(
+          "1. Dignity is not optional",
+          "1. Würde ist nicht verhandelbar"
+        ),
+        body: t(
+          "AI is a tool, not an excuse. A fake picture or abusive message may cause genuine harm even when described as a joke. Never use AI to demean, harass, discriminate, threaten or impersonate someone to deceive others.",
+          "KI ist ein Werkzeug, keine Ausrede. Ein gefälschtes Bild oder eine beleidigende Nachricht kann auch als angeblicher Scherz echten Schaden verursachen. Nutze KI nie zur Erniedrigung, Belästigung, Diskriminierung, Bedrohung oder täuschenden Nachahmung."
+        ),
+        task: t(
+          "Discuss an imaginary group chat where a classmate is mocked. Identify the harm and a respectful alternative.",
+          "Besprecht einen erfundenen Gruppenchat, in dem ein Mitschüler verspottet wird. Benennt den Schaden und eine respektvolle Alternative."
+        ),
+      },
+      {
+        title: t(
+          "2. Consent and the five questions",
+          "2. Einwilligung und die fünf Fragen"
+        ),
+        body: t(
+          "Before making or sharing content about someone, consider dignity, permission, fairness, harm and responsibility. Permission is not a licence to harm. Do not create sexualised images of children, even if someone claims to agree.",
+          "Prüfe vor dem Erstellen oder Teilen von Inhalten über andere Würde, Erlaubnis, Fairness, Schaden und Verantwortung. Erlaubnis rechtfertigt keinen Schaden. Erstelle keine sexualisierten Bilder von Kindern, auch nicht bei angeblicher Zustimmung."
+        ),
+        task: t(
+          "Use the five questions below to discuss a fictional fake voice recording. Do not make the recording.",
+          "Nutzt die fünf Fragen unten für eine fiktive gefälschte Sprachaufnahme. Erstellt keine solche Aufnahme."
+        ),
+      },
+      {
+        title: t("3. Bystanders can help", "3. Auch Zuschauende können helfen"),
+        body: t(
+          "Do not like, forward or download harmful material. Support the person affected without blame, tell a trusted adult and report through the platform or school. For sexual images of minors, do not save or redistribute the images; seek specialist help.",
+          "Markiere schädliche Inhalte nicht mit Likes, leite sie nicht weiter und lade sie nicht herunter. Unterstütze Betroffene ohne Vorwürfe, informiere eine Vertrauensperson und melde den Vorfall über Plattform oder Schule. Speichere oder verbreite keine sexualisierten Bilder Minderjähriger; hole fachkundige Hilfe."
+        ),
+        task: t(
+          "Rehearse: 'I won't share that. Let's get help.' Choose two trusted adults a child could contact.",
+          "Übt: „Ich teile das nicht. Lass uns Hilfe holen.“ Wählt zwei Vertrauenspersonen aus."
+        ),
+      },
+      {
+        title: t(
+          "4. Respond, repair and learn",
+          "4. Reagieren, wiedergutmachen und lernen"
+        ),
+        body: t(
+          "If your child reports abuse, listen calmly, prioritise safety, use reporting channels and seek appropriate support. If they caused harm, stop the behaviour, involve responsible adults and plan appropriate repair without forcing contact with the affected person. In immediate danger contact local emergency services.",
+          "Wenn Ihr Kind Missbrauch meldet, hören Sie ruhig zu, achten Sie auf Sicherheit, nutzen Sie Meldewege und holen Sie Unterstützung. Hat es selbst Schaden verursacht, stoppen Sie das Verhalten, beziehen Sie verantwortliche Erwachsene ein und planen Sie angemessene Wiedergutmachung ohne erzwungenen Kontakt. Bei unmittelbarer Gefahr rufen Sie den örtlichen Notruf."
+        ),
+        task: t(
+          "Agree a family response plan: stop sharing, seek help, report, review. Keep the plan accessible.",
+          "Vereinbaren Sie einen Familienplan: nicht weiterteilen, Hilfe holen, melden, nachbesprechen. Bewahren Sie ihn griffbereit auf."
+        ),
+      },
+    ],
+    quiz: [
+      {
+        q: t(
+          "A friend shares a humiliating AI image. What is the ethical choice?",
+          "Ein Freund teilt ein demütigendes KI-Bild. Was ist ethisch richtig?"
+        ),
+        a: t(
+          "Do not share it; support the person and tell a trusted adult.",
+          "Nicht weiterteilen; die betroffene Person unterstützen und eine Vertrauensperson informieren."
+        ),
+      },
+      {
+        q: t(
+          "Is a harmful AI-generated joke acceptable because it is fake?",
+          "Ist ein schädlicher KI-Scherz in Ordnung, weil er gefälscht ist?"
+        ),
+        a: t(
+          "No. Real people can be harmed by fabricated material.",
+          "Nein. Erfundenes Material kann echten Menschen schaden."
+        ),
+      },
+    ],
+  },
 ];
 const sources = [
- {label:"UNESCO · AI competency framework for students",url:"https://www.unesco.org/en/articles/ai-competency-framework-students"},
- {label:"UNICEF · Guidance on AI and children (v3)",url:"https://www.unicef.org/innocenti/reports/policy-guidance-ai-children"},
- {label:"NSPCC · Report Remove (UK)",url:"https://www.nspcc.org.uk/keeping-children-safe/online-safety/online-reporting/report-remove"}
+  {
+    label: "UNESCO · AI competency framework for students",
+    url: "https://www.unesco.org/en/articles/ai-competency-framework-students",
+  },
+  {
+    label: "UNICEF · Guidance on AI and children (v3)",
+    url: "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+  },
+  {
+    label: "NSPCC · Report Remove (UK)",
+    url: "https://www.nspcc.org.uk/keeping-children-safe/online-safety/online-reporting/report-remove",
+  },
 ];
 ---
-{mode === "hub" ? (
-  <section class="eai-shell dp-section" id="ethical-ai" aria-labelledby="eai-title">
-    <p class="eai-kicker">ONOCRA · {t("Growing Up with AI","Aufwachsen mit KI")}</p>
-    <h2 id="eai-title">{t("Raise thinkers, not just AI users","Selbst denkende Menschen statt bloßer KI-Nutzer")}</h2>
-    <p>{t("Help your family use AI to learn and create without harming others or surrendering independent judgement.","Helfen Sie Ihrer Familie, KI zum Lernen und Gestalten zu nutzen, ohne anderen zu schaden oder selbstständiges Urteilen aufzugeben.")}</p>
-    <div class="eai-grid eai-two">
-      <article><h3>{t("Learn & develop","Lernen und entwickeln")}</h3><p>{t("Two free foundation course previews in Diagnostics & Guides. No account or child details required.","Zwei kostenlose Grundkurs-Vorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich.")}</p><a class="dp-raised dp-green" href={guides+"#ethical-ai-training"}>{t("Explore D&G training","D&G-Kurse entdecken")} →</a></article>
-      <article><h3>{t("Practical family resources","Praktische Familienmaterialien")}</h3><p>{t("Preview our first three affordable downloadable resources. Sales are not yet open.","Entdecken Sie Vorschauen unserer ersten drei günstigen Downloads. Der Verkauf ist noch nicht geöffnet.")}</p><a class="dp-raised" href="#digital-parenting-products">{t("Preview products","Produktvorschau")} →</a></article>
-    </div>
-    <h3>{t("The Ethical Red Line","Die ethische rote Linie")}</h3>
-    <div class="eai-grid eai-two"><article class="eai-positive"><strong>{t("Use AI to","Nutze KI zum")}</strong><p>{t("Learn, create, encourage, help and solve problems.","Lernen, Gestalten, Ermutigen, Helfen und Problemlösen.")}</p></article><article class="eai-negative"><strong>{t("Never use AI to","Nutze KI niemals zum")}</strong><p>{t("Humiliate, bully, abuse, discriminate, deceive, exploit or violate another person's dignity.","Demütigen, Mobben, Missbrauchen, Diskriminieren, Täuschen, Ausbeuten oder Verletzen der Würde anderer.")}</p></article></div>
-    <h3>{t("THINK before you use AI","THINK – vor der KI-Nutzung nachdenken")}</h3>
-    <ol class="eai-think">{principles.map(([title,body],i)=><li><strong>{"THINK"[i]} · {title}</strong><p>{body}</p></li>)}</ol>
-    <h3>{t("Five questions before creating or sharing","Fünf Fragen vor dem Erstellen oder Teilen")}</h3><ol>{ethical.map(q=><li>{q}</li>)}</ol>
-    <h3>{t("If AI is used to harm someone","Wenn KI eingesetzt wird, um jemandem zu schaden")}</h3>
-    <p>{t("Stop sharing. Support the person without blame. Tell a trusted adult and use the school or platform reporting route. For sexual images of minors, do not save or forward them; seek specialist help. In immediate danger contact local emergency services.","Nicht weiterteilen. Unterstütze Betroffene ohne Vorwürfe. Informiere eine Vertrauensperson und nutze Meldewege der Schule oder Plattform. Speichere oder verbreite keine sexualisierten Bilder Minderjähriger; hole fachkundige Hilfe. Bei unmittelbarer Gefahr rufe den örtlichen Notruf.")}</p>
-    <h3>{t("Age-aware learning","Altersgerechtes Lernen")}</h3><p>{t("Younger children: stories and offline activities with adults. Older children: supervised fact-checking and empathy exercises. Teenagers: consent, academic honesty and accountability. Always respect platform age rules and school policies.","Jüngere Kinder: Geschichten und Offline-Übungen mit Erwachsenen. Ältere Kinder: begleitete Faktenchecks und Empathieübungen. Jugendliche: Einwilligung, Ehrlichkeit in der Schule und Verantwortung. Altersregeln der Dienste und Schulregeln beachten.")}</p>
-    <section id="digital-parenting-products"><h3>{t("Little tools for a better digital family life","Kleine Hilfen für einen besseren digitalen Familienalltag")}</h3><p>{t("Phase 1 product previews. Indicative prices; not available for purchase. Three more resources are planned.","Produktvorschauen der ersten Phase. Vorläufige Preise; noch nicht käuflich. Drei weitere Materialien sind geplant.")}</p><div class="eai-grid">{products.map(p=><article><p class="eai-kicker">{p.id}</p><h4>{p.title}</h4><p>{p.desc}</p><strong>{p.price}</strong><details><summary>{t("Read sample","Leseprobe")}</summary><p>{p.sample}</p></details><p class="eai-small">{t("Coming soon · checkout disabled","In Vorbereitung · Kauf deaktiviert")}</p></article>)}</div></section>
-    <h3>{t("Trusted sources","Verlässliche Quellen")}</h3><ul>{sources.map(s=><li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
-    <p class="eai-small">{t("Original ONOCRA educational framework, informed by public guidance; no accreditation or institutional endorsement is claimed. Editorial draft · safeguarding and language review pending.","Eigenes ONOCRA-Bildungskonzept auf Grundlage öffentlicher Empfehlungen; keine Akkreditierung oder institutionelle Empfehlung. Redaktioneller Entwurf · Kinderschutz- und Sprachprüfung ausstehend.")}</p>
-  </section>
-) : (
-  <section class="eai-shell" id="ethical-ai-training" aria-labelledby="eai-training-title">
-    <p class="eai-kicker">D&amp;G · {t("Build My Skills","Kompetenzen aufbauen")}</p><h2 id="eai-training-title">{t("Growing Up with AI — free foundation training","Aufwachsen mit KI – kostenlose Grundkurse")}</h2>
-    <p>{t("Self-paced reading, family activities and knowledge checks. Editorial course previews; no certification or registration. Suggested study times include practical exercises.","Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Kursvorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen.")}</p>
-    {courses.map(c=><article class="eai-course"><p class="eai-kicker">{c.id} · {c.duration} min · {t("Free","Kostenlos")}</p><h3>{c.title}</h3><p>{c.intro}</p>{c.lessons.map(l=><details><summary>{l.title}</summary><p>{l.body}</p><p><strong>{t("Practise:","Übung:")}</strong> {l.task}</p></details>)}<EthicalAITrainingPractice lang={lang} courseId={c.id}/><p><strong>{t("Completion reflection:","Abschlussreflexion:")}</strong> {t("Explain one ethical rule, one learning habit and one action to take if someone is harmed.","Erklären Sie eine ethische Regel, eine Lerngewohnheit und eine Handlung, falls jemandem geschadet wird.")}</p></article>)}
-    <h3>{t("Five ethical questions","Fünf ethische Fragen")}</h3><ol>{ethical.map(q=><li>{q}</li>)}</ol>
-    <p><a href={hub+"#ethical-ai"}>{t("Return to Digital Parenting resources","Zurück zu den Materialien für digitale Medienerziehung")} →</a></p><ul>{sources.map(s=><li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
-    <p class="eai-small">{t("Educational draft. Safeguarding and language review pending; no accreditation claimed.","Bildungsentwurf. Kinderschutz- und Sprachprüfung ausstehend; keine Akkreditierung.")}</p>
-  </section>
-)}
+
+{
+  mode === "hub" ? (
+    <section
+      class="eai-shell dp-section"
+      id="ethical-ai"
+      aria-labelledby="eai-title"
+    >
+      <p class="eai-kicker">
+        ONOCRA · {t("Growing Up with AI", "Aufwachsen mit KI")}
+      </p>
+      <h2 id="eai-title">
+        {t(
+          "Raise thinkers, not just AI users",
+          "Selbst denkende Menschen statt bloßer KI-Nutzer"
+        )}
+      </h2>
+      <p>
+        {t(
+          "Help your family use AI to learn and create without harming others or surrendering independent judgement.",
+          "Helfen Sie Ihrer Familie, KI zum Lernen und Gestalten zu nutzen, ohne anderen zu schaden oder selbstständiges Urteilen aufzugeben."
+        )}
+      </p>
+      <div class="eai-grid eai-two">
+        <article>
+          <>
+            <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
+            <p>
+              {t(
+                "Two free foundation course previews in Diagnostics & Guides. No account or child details required.",
+                "Zwei kostenlose Grundkurs-Vorschauen in Diagnose & Ratgeber. Kein Konto und keine Kinderdaten erforderlich."
+              )}
+            </p>
+            <a
+              class="dp-raised dp-green"
+              href={guides + "#ethical-ai-training"}
+            >
+              {t("Explore D&G training", "D&G-Kurse entdecken")} →
+            </a>
+          </>
+        </article>
+        <article>
+          <>
+            <h3>
+              {t(
+                "Practical family resources",
+                "Praktische Familienmaterialien"
+              )}
+            </h3>
+            <p>
+              {t(
+                "Preview our first three affordable downloadable resources. Sales are not yet open.",
+                "Entdecken Sie Vorschauen unserer ersten drei günstigen Downloads. Der Verkauf ist noch nicht geöffnet."
+              )}
+            </p>
+            <a class="dp-raised" href="#digital-parenting-products">
+              {t("Preview products", "Produktvorschau")} →
+            </a>
+          </>
+        </article>
+      </div>
+      <h3>{t("The Ethical Red Line", "Die ethische rote Linie")}</h3>
+      <div class="eai-grid eai-two">
+        <>
+          <article class="eai-positive">
+            <>
+              <strong>{t("Use AI to", "Nutze KI zum")}</strong>
+              <p>
+                {t(
+                  "Learn, create, encourage, help and solve problems.",
+                  "Lernen, Gestalten, Ermutigen, Helfen und Problemlösen."
+                )}
+              </p>
+            </>
+          </article>
+          <article class="eai-negative">
+            <>
+              <strong>{t("Never use AI to", "Nutze KI niemals zum")}</strong>
+              <p>
+                {t(
+                  "Humiliate, bully, abuse, discriminate, deceive, exploit or violate another person's dignity.",
+                  "Demütigen, Mobben, Missbrauchen, Diskriminieren, Täuschen, Ausbeuten oder Verletzen der Würde anderer."
+                )}
+              </p>
+            </>
+          </article>
+        </>
+      </div>
+      <h3>
+        {t("THINK before you use AI", "THINK – vor der KI-Nutzung nachdenken")}
+      </h3>
+      <ol class="eai-think">
+        {principles.map(([title, body], i) => (
+          <li>
+            <strong>
+              {"THINK"[i]} · {title}
+            </strong>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <>
+        <h3>
+          {t(
+            "Five questions before creating or sharing",
+            "Fünf Fragen vor dem Erstellen oder Teilen"
+          )}
+        </h3>
+        <ol>
+          {ethical.map(q => (
+            <li>{q}</li>
+          ))}
+        </ol>
+      </>
+      <h3>
+        {t(
+          "If AI is used to harm someone",
+          "Wenn KI eingesetzt wird, um jemandem zu schaden"
+        )}
+      </h3>
+      <p>
+        {t(
+          "Stop sharing. Support the person without blame. Tell a trusted adult and use the school or platform reporting route. For sexual images of minors, do not save or forward them; seek specialist help. In immediate danger contact local emergency services.",
+          "Nicht weiterteilen. Unterstütze Betroffene ohne Vorwürfe. Informiere eine Vertrauensperson und nutze Meldewege der Schule oder Plattform. Speichere oder verbreite keine sexualisierten Bilder Minderjähriger; hole fachkundige Hilfe. Bei unmittelbarer Gefahr rufe den örtlichen Notruf."
+        )}
+      </p>
+      <>
+        <h3>{t("Age-aware learning", "Altersgerechtes Lernen")}</h3>
+        <p>
+          {t(
+            "Younger children: stories and offline activities with adults. Older children: supervised fact-checking and empathy exercises. Teenagers: consent, academic honesty and accountability. Always respect platform age rules and school policies.",
+            "Jüngere Kinder: Geschichten und Offline-Übungen mit Erwachsenen. Ältere Kinder: begleitete Faktenchecks und Empathieübungen. Jugendliche: Einwilligung, Ehrlichkeit in der Schule und Verantwortung. Altersregeln der Dienste und Schulregeln beachten."
+          )}
+        </p>
+      </>
+      <section id="digital-parenting-products">
+        <>
+          <h3>
+            {t(
+              "Little tools for a better digital family life",
+              "Kleine Hilfen für einen besseren digitalen Familienalltag"
+            )}
+          </h3>
+          <p>
+            {t(
+              "Phase 1 product previews. Indicative prices; not available for purchase. Three more resources are planned.",
+              "Produktvorschauen der ersten Phase. Vorläufige Preise; noch nicht käuflich. Drei weitere Materialien sind geplant."
+            )}
+          </p>
+          <div class="eai-grid">
+            {products.map(p => (
+              <article>
+                <p class="eai-kicker">{p.id}</p>
+                <h4>{p.title}</h4>
+                <p>{p.desc}</p>
+                <strong>{p.price}</strong>
+                <details>
+                  <summary>{t("Read sample", "Leseprobe")}</summary>
+                  <p>{p.sample}</p>
+                </details>
+                <p class="eai-small">
+                  {t(
+                    "Coming soon · checkout disabled",
+                    "In Vorbereitung · Kauf deaktiviert"
+                  )}
+                </p>
+              </article>
+            ))}
+          </div>
+        </>
+      </section>
+      <>
+        <h3>{t("Trusted sources", "Verlässliche Quellen")}</h3>
+        <ul>
+          {sources.map(s => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+      <p class="eai-small">
+        {t(
+          "Original ONOCRA educational framework, informed by public guidance; no accreditation or institutional endorsement is claimed. Editorial draft · safeguarding and language review pending.",
+          "Eigenes ONOCRA-Bildungskonzept auf Grundlage öffentlicher Empfehlungen; keine Akkreditierung oder institutionelle Empfehlung. Redaktioneller Entwurf · Kinderschutz- und Sprachprüfung ausstehend."
+        )}
+      </p>
+    </section>
+  ) : (
+    <section
+      class="eai-shell"
+      id="ethical-ai-training"
+      aria-labelledby="eai-training-title"
+    >
+      <>
+        <p class="eai-kicker">
+          D&amp;G · {t("Build My Skills", "Kompetenzen aufbauen")}
+        </p>
+        <h2 id="eai-training-title">
+          {t(
+            "Growing Up with AI — free foundation training",
+            "Aufwachsen mit KI – kostenlose Grundkurse"
+          )}
+        </h2>
+      </>
+      <p>
+        {t(
+          "Self-paced reading, family activities and knowledge checks. Editorial course previews; no certification or registration. Suggested study times include practical exercises.",
+          "Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Kursvorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
+        )}
+      </p>
+      {courses.map(c => (
+        <article class="eai-course">
+          <p class="eai-kicker">
+            {c.id} · {c.duration} min · {t("Free", "Kostenlos")}
+          </p>
+          <h3>{c.title}</h3>
+          <p>{c.intro}</p>
+          {c.lessons.map(l => (
+            <details>
+              <summary>{l.title}</summary>
+              <p>{l.body}</p>
+              <p>
+                <strong>{t("Practise:", "Übung:")}</strong> {l.task}
+              </p>
+            </details>
+          ))}
+          <EthicalAITrainingPractice lang={lang} courseId={c.id} />
+          <p>
+            <strong>
+              {t("Completion reflection:", "Abschlussreflexion:")}
+            </strong>{" "}
+            {t(
+              "Explain one ethical rule, one learning habit and one action to take if someone is harmed.",
+              "Erklären Sie eine ethische Regel, eine Lerngewohnheit und eine Handlung, falls jemandem geschadet wird."
+            )}
+          </p>
+        </article>
+      ))}
+      <>
+        <h3>{t("Five ethical questions", "Fünf ethische Fragen")}</h3>
+        <ol>
+          {ethical.map(q => (
+            <li>{q}</li>
+          ))}
+        </ol>
+      </>
+      <>
+        <p>
+          <a href={hub + "#ethical-ai"}>
+            {t(
+              "Return to Digital Parenting resources",
+              "Zurück zu den Materialien für digitale Medienerziehung"
+            )}{" "}
+            →
+          </a>
+        </p>
+        <ul>
+          {sources.map(s => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+      <p class="eai-small">
+        {t(
+          "Educational draft. Safeguarding and language review pending; no accreditation claimed.",
+          "Bildungsentwurf. Kinderschutz- und Sprachprüfung ausstehend; keine Akkreditierung."
+        )}
+      </p>
+    </section>
+  )
+}
 <style>
-.eai-shell{--eai-ink:#254b39;--eai-muted:#4c6658;--eai-surface:#fffdf6;--eai-panel:#f0f4e9;--eai-edge:#c6d3c4;color:var(--eai-ink);background:var(--eai-surface);border:1px solid var(--eai-edge);border-radius:15px;padding:clamp(16px,2.5vw,28px);margin:20px auto;max-width:100%;line-height:1.6;scroll-margin-top:100px;overflow-wrap:anywhere}
-:global(html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])) .eai-shell{--eai-ink:#e8f2e6;--eai-muted:#c3d4c8;--eai-surface:#1a3028;--eai-panel:#243e32;--eai-edge:#486658}
-.eai-shell h2,.eai-shell h3,.eai-shell h4{color:var(--eai-ink);font-family:Georgia,serif;margin:.7em 0 .4em;line-height:1.3}
-.eai-shell h2{font-size:clamp(25px,3vw,36px)}.eai-shell h3{font-size:clamp(20px,2vw,25px)}.eai-shell p,.eai-shell li{color:var(--eai-muted);font-size:16px}.eai-shell p{margin:.6em 0}.eai-shell ol,.eai-shell ul{padding-left:1.5rem;list-style:revert}
-.eai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eai-two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.eai-grid article,.eai-course{border:1px solid var(--eai-edge);background:var(--eai-panel);padding:16px;border-radius:12px}
-.eai-course{margin:14px 0}.eai-kicker,.eai-shell .eai-small{font-size:13px;letter-spacing:.02em}.eai-kicker{font-weight:750}.eai-positive{border-left:5px solid #398253!important}.eai-negative{border-left:5px solid #bf5353!important}
-.eai-shell details{border-top:1px solid var(--eai-edge);padding:10px 0;margin:8px 0}.eai-shell summary{cursor:pointer;font-weight:700;color:var(--eai-ink)}.eai-shell a{text-decoration:underline}.eai-shell :is(a,summary):focus-visible{outline:3px solid #c6a25d;outline-offset:3px}
-@media(max-width:760px){.eai-grid{grid-template-columns:1fr}}
+  .eai-shell {
+    --eai-ink: #254b39;
+    --eai-muted: #4c6658;
+    --eai-surface: #fffdf6;
+    --eai-panel: #f0f4e9;
+    --eai-edge: #c6d3c4;
+    color: var(--eai-ink);
+    background: var(--eai-surface);
+    border: 1px solid var(--eai-edge);
+    border-radius: 15px;
+    padding: clamp(16px, 2.5vw, 28px);
+    margin: 20px auto;
+    max-width: 100%;
+    line-height: 1.6;
+    scroll-margin-top: 100px;
+    overflow-wrap: anywhere;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .eai-shell {
+    --eai-ink: #e8f2e6;
+    --eai-muted: #c3d4c8;
+    --eai-surface: #1a3028;
+    --eai-panel: #243e32;
+    --eai-edge: #486658;
+  }
+  .eai-shell h2,
+  .eai-shell h3,
+  .eai-shell h4 {
+    color: var(--eai-ink);
+    font-family: Georgia, serif;
+    margin: 0.7em 0 0.4em;
+    line-height: 1.3;
+  }
+  .eai-shell h2 {
+    font-size: clamp(25px, 3vw, 36px);
+  }
+  .eai-shell h3 {
+    font-size: clamp(20px, 2vw, 25px);
+  }
+  .eai-shell p,
+  .eai-shell li {
+    color: var(--eai-muted);
+    font-size: 16px;
+  }
+  .eai-shell p {
+    margin: 0.6em 0;
+  }
+  .eai-shell ol,
+  .eai-shell ul {
+    padding-left: 1.5rem;
+    list-style: revert;
+  }
+  .eai-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .eai-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eai-grid article,
+  .eai-course {
+    border: 1px solid var(--eai-edge);
+    background: var(--eai-panel);
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .eai-course {
+    margin: 14px 0;
+  }
+  .eai-kicker,
+  .eai-shell .eai-small {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .eai-kicker {
+    font-weight: 750;
+  }
+  .eai-positive {
+    border-left: 5px solid #398253 !important;
+  }
+  .eai-negative {
+    border-left: 5px solid #bf5353 !important;
+  }
+  .eai-shell details {
+    border-top: 1px solid var(--eai-edge);
+    padding: 10px 0;
+    margin: 8px 0;
+  }
+  .eai-shell summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--eai-ink);
+  }
+  .eai-shell a {
+    text-decoration: underline;
+  }
+  .eai-shell :is(a, summary):focus-visible {
+    outline: 3px solid #c6a25d;
+    outline-offset: 3px;
+  }
+  @media (max-width: 760px) {
+    .eai-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

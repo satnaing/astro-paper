@@ -4,6 +4,31 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+import { env } from "node:process";
+import PeerCounselling from "@/components/DiagnosticsGuides/PeerCounselling.astro";
+import BmsLearning from "@/components/DiagnosticsGuides/BmsLearning.astro";
+
+// Opt-in only for local development or an explicitly enabled non-production Pages branch.
+// A Pages preview is not an access-control boundary; do not enable on public production.
+const peerPreview = import.meta.env.DEV || (env.ONOCRA_PEER_PREVIEW === "true" && Boolean(env.CF_PAGES_BRANCH) && !["main", "master"].includes(env.CF_PAGES_BRANCH ?? ""));
+const bmsPreview = import.meta.env.DEV || (env.ONOCRA_BMS_PREVIEW === "true" && Boolean(env.CF_PAGES_BRANCH) && !["main", "master"].includes(env.CF_PAGES_BRANCH ?? ""));
+import { buildKnowledgeIndex, publicAvailability } from "@/lib/diagnosticsguides/knowledgeEngine.mjs";
+import dgData0 from "@/data/diagnosticsguides/library.json";
+import dgData1 from "@/data/diagnosticsguides/householdKnowledgeMappings.json";
+import dgData2 from "@/data/diagnosticsguides/householdGapPacks.json";
+import dgData3 from "@/data/diagnosticsguides/bmsDigitalSkillsAI.json";
+import dgData4 from "@/data/diagnosticsguides/bmsITSupport.json";
+import dgData5 from "@/data/diagnosticsguides/bmsNetworkingWiFi.json";
+import dgData6 from "@/data/diagnosticsguides/bmsCybersecurity.json";
+import dgData7 from "@/data/diagnosticsguides/peerCareerPaths.json";
+import dgData8 from "@/data/diagnosticsguides/videoDigitalSkillsAI.json";
+import dgData9 from "@/data/diagnosticsguides/videoITSupport.json";
+import dgData10 from "@/data/diagnosticsguides/videoNetworkingWiFi.json";
+import dgData11 from "@/data/diagnosticsguides/videoCybersecurity.json";
+import dgData12 from "@/data/diagnosticsguides/videoPeerCareers.json";
+import dgData13 from "@/data/diagnosticsguides/videoHouseholdSupplement.json";
+
+const dgKnowledgeStatus = publicAvailability(buildKnowledgeIndex(dgData0, dgData1, dgData2, [dgData3, dgData4, dgData5, dgData6], dgData7, [dgData8, dgData9, dgData10, dgData11, dgData12, dgData13]));
 
 const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) ? "de" : (Astro.currentLocale ?? config.site.lang);
 const isGerman = locale === "de";
@@ -94,6 +119,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     data-step3-path={step3Path}
     data-step5-path={step5Path}
     data-dg-step="5"
+    data-knowledge-status={JSON.stringify(dgKnowledgeStatus)}
     lang={locale}
     data-step2-path={step2Path}
     data-step1-path={step1Path}
@@ -205,6 +231,16 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
         </div>
 
         <p id="qh-message" class="qh-message" role="status">{dgT("Checking your selected route. If this message remains, return to the previous step and try again.")}</p>
+        <aside id="dg-knowledge-notice" class="dg-knowledge-notice" aria-live="polite" hidden>
+          <strong id="dg-knowledge-title"></strong>
+          <p id="dg-knowledge-copy"></p>
+        </aside>
+        <aside id="dg-safety-notice" class="dg-knowledge-notice dg-knowledge-safety" hidden>
+          <strong>{isGerman ? "Sicherheit geht vor" : "Safety comes first"}</strong>
+          <p id="dg-safety-copy"></p>
+        </aside>
+        {peerPreview && <PeerCounselling isGerman={isGerman} step5Path={step5Path} />}
+        {bmsPreview && <BmsLearning isGerman={isGerman} previewEnabled={bmsPreview} />}
         <section class="bms-training" id="bms-training" aria-labelledby="bms-training-title" hidden>
           <div class="bms-training-intro">
             <p class="bms-training-kicker">{dgT("LEARN & CERTIFY · BUILD MY SKILLS")}</p>
@@ -1528,9 +1564,63 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
     setText("#qh-message", cfg.message);
     cfg.commands.forEach((value, i) => setText(`#qh-command-${i + 1}`, value));
     document.title = `${dgT(cfg.heading)} — ${german ? "Schritt" : "Step"} 5 | ONOCRA`;
+    // Exact central topic and route match. Do not expose unpublished content.
+    const knowledgeKey = `${area}/${category}/${issue}`;
+    let knowledgeState = "unavailable";
+    try {
+      const states = JSON.parse(page.dataset.knowledgeStatus || "{}");
+      const state = Object.prototype.hasOwnProperty.call(states, knowledgeKey) && Object.prototype.hasOwnProperty.call(states[knowledgeKey], zone)
+        ? states[knowledgeKey][zone] : null;
+      if (state === "review-pending" || state === "not-connected") knowledgeState = state;
+    } catch { /* Status-only integration: never substitute unapproved content. */ }
+    setText("#dg-knowledge-title", german ? "Redaktionell geprüfte Inhalte" : "Editorially reviewed resources");
+    setText("#dg-knowledge-copy", knowledgeState === "review-pending"
+      ? (german ? "Passende Recherche ist erfasst, aber noch nicht zur Veröffentlichung freigegeben." : "Relevant research is recorded but has not yet been approved for publication.")
+      : knowledgeState === "not-connected"
+        ? (german ? "Für diesen Weg ist noch keine passende Ressource erfasst." : "No matching resource is recorded for this route yet.")
+        : (german ? "Der Ressourcenstatus ist derzeit nicht verfügbar." : "Resource status is currently unavailable."));
+    setHidden("#dg-knowledge-notice", false);
+    // Existing first-line matrix is not an approved diagnostic pack.
+    if (isQuickHelp) {
+      setText("#dg-safety-copy", german
+        ? "Bei Rauch, Brandgeruch, aufgeblähtem Akku, Stromgefahr oder akuter Bedrohung nicht weiter testen. Nutzung einstellen, Abstand halten und bei Bedarf den örtlichen Notruf oder Fachhilfe kontaktieren. Router nur neu starten, wenn abhängige Telefon-, Pflege- und Notfalldienste nicht gefährdet werden."
+        : "If there is smoke, a burning smell, a swollen battery, electrical danger or an immediate threat, do not continue troubleshooting. Stop use, keep a safe distance and contact local emergency services or qualified help as appropriate. Restart network equipment only if dependent phone, care and emergency services will remain safe.");
+      setHidden("#dg-safety-notice", false);
+      // A generic restart/update matrix is inappropriate for suspected ransomware.
+      if (issue === "ransomware") {
+        setText("#qh-title", german ? "Verdacht auf Ransomware" : "Suspected ransomware");
+        setText("#qh-status-label", german ? "HILFE ERFORDERLICH" : "SUPPORT NEEDED");
+        setText("#qh-message", german
+          ? "Keine allgemeine Fehlerbehebung durchführen. Trennen Sie das betroffene Gerät, sofern sicher, vom Netzwerk. Schließen Sie keine Sicherungslaufwerke an. Kontaktieren Sie von einem vertrauenswürdigen Gerät aus qualifizierte Sicherheitshilfe."
+          : "Do not follow a generic troubleshooting routine. If safe, disconnect the affected device from the network. Do not attach backup drives. Contact qualified security support from an unaffected trusted device.");
+        ["#qh-ready", "#qh-route"].forEach(selector => setHidden(selector, false));
+        ["#qh-command-strip", "#qh-matrix", "#qh-media-panel"].forEach(selector => setHidden(selector, true));
+        return;
+      }
+    }
+    // Interactive career exploration is available only in the explicitly enabled preview.
+    if (zone === "peer-guidance" && area === "learning-certification" && page.querySelector("#dg-peer-counselling")) {
+      setText("#qh-title", german ? "Berufsorientierung erkunden" : "Explore career pathways");
+      setText("#qh-status-label", german ? "VORSCHAU" : "PREVIEW");
+      setText("#qh-message", german ? "Redaktionelle Vorschau: keine veröffentlichte Berufsberatung oder Kurseinschreibung." : "Editorial preview: not published career counselling or course enrolment.");
+      ["#qh-ready", "#qh-route", "#dg-peer-counselling"].forEach(selector => setHidden(selector, false));
+      ["#qh-command-strip", "#qh-matrix", "#qh-media-panel", "#bms-training"].forEach(selector => setHidden(selector, true));
+      return;
+    }
     // Build My Skills has its own training destination. Keep the selected IDs for
     // a future course registry; do not redirect to unrelated courses or searches.
     if (zone === "build-skills") {
+      const preview = page.querySelector<HTMLElement>("#dg-bms-learning");
+      if (preview && knowledgeState === "review-pending") {
+        preview.dataset.bmsTopicKey = knowledgeKey;
+        setText("#qh-title", german ? "Ihr Lernweg – Vorschau" : "Your learning pathway — preview");
+        setText("#qh-status-label", german ? "VORSCHAU" : "PREVIEW");
+        setText("#qh-message", german ? "Redaktionelle Vorschau: Lernmaterial im Entwurf, keine veröffentlichte Schulung oder Zertifizierung." : "Editorial preview: draft learning material, not published training or certification.");
+        ["#qh-ready", "#qh-route"].forEach(selector => setHidden(selector, false));
+        ["#qh-command-strip", "#qh-matrix", "#qh-media-panel", "#bms-training"].forEach(selector => setHidden(selector, true));
+        preview.dispatchEvent(new Event("bms:select"));
+        return;
+      }
       const training = page.querySelector<HTMLElement>("#bms-training");
       if (training) training.dataset.courseKey = `${area}/${category}/${issue}`;
       setText("#bms-training-title", issueLabel);
@@ -1583,6 +1673,21 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
   initStep5();
   document.addEventListener("astro:page-load", initStep5);
 </script>
+
+<style>
+  .dg-knowledge-notice {
+    margin: 0.75rem 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--dg-line, currentColor);
+    border-radius: 0.75rem;
+    background: var(--dg-surface, transparent);
+    color: var(--dg-ink, inherit);
+    line-height: 1.5;
+  }
+  .dg-knowledge-notice p { margin: 0.35rem 0 0; }
+  .dg-knowledge-notice[hidden] { display: none !important; }
+  .dg-knowledge-safety { border-inline-start: 4px solid #b49a61; }
+</style>
 
 <style>
   :global(body) {

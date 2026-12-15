@@ -376,6 +376,7 @@ const money=(v:number,currency:string)=>new Intl.NumberFormat("en",{style:"curre
 const kindLabel=(r:Row)=>r.kind==="manufacturer-new"?"Manufacturer · dated reference":r.kind==="local-single-source"?"Single seller · indicative":"Estimated overseas equivalent · conditional";
 const country=(id:Market)=>markets.find(m=>m.id===id)?.label??id;
 const comparisonLink="/tablets/reviews/";
+const appleSpecimenIds=new Set(["tablet-ipad-pro-13-m4","tablet-ipad-pro-13-m5"]);
 const official:Record<string,Record<Market,string>>={
  Apple:{US:"https://www.apple.com/ipad/",UK:"https://www.apple.com/uk/ipad/",DE:"https://www.apple.com/de/ipad/"},
  Samsung:{US:"https://www.samsung.com/us/tablets/",UK:"https://www.samsung.com/uk/tablets/",DE:"https://www.samsung.com/de/tablets/"},
@@ -647,6 +648,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
               </section>)}
             </div>
           </div>
+    <p class="pg-policy"><a href="/tablets/specimen/" data-pg-href-en="/tablets/specimen/?lang=en" data-pg-href-de="/tablets/specimen/?lang=de" data-tablet-comparison-entry data-astro-reload>Apple iPad Pro M4/M5 · five-step development preview</a></p>
     <p class="pg-policy">Tablet research integration is pending. Only tablet identities from the existing catalogue and approved manufacturer specifications are displayed. Prices and exact offers remain withheld until tablet-specific evidence is approved. Confirm Wi-Fi or cellular configuration, storage, accessories, availability and final costs with the seller.</p>
 
 
@@ -715,7 +717,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                     <div class="pg-decision-grid">
                       <div class="pg-decision-half">
                         <details class="pg-fold pg-decision-copy"><summary>Still unsure? <span>⌄</span></summary><p>Compare tablet features, value, independent evidence and personal preferences when the tablet assessment is available.</p><button type="button" class="pg-method-link" data-tablet-method>▶ Our methodology</button></details>
-                        <a class="pg-action pg-comparison" data-compare data-tablet-comparison-entry href={comparisonLink} data-astro-reload>Go to Comparison &amp; Reviews</a>
+                        <a class="pg-action pg-comparison" data-compare data-tablet-comparison-entry data-apple-specimen={appleSpecimenIds.has(d.id)?d.id:undefined} href={`${appleSpecimenIds.has(d.id)?"/tablets/specimen/":comparisonLink}?model=${encodeURIComponent(d.id)}`} data-astro-reload>{appleSpecimenIds.has(d.id)?"Comparison & Reviews · Apple preview":"Go to Comparison & Reviews"}</a>
                       </div>
                       <div class="pg-decision-half">
                         <details class="pg-fold pg-decision-copy"><summary>Ready to buy? <span>⌄</span></summary><p>Check offers from our selected selling platforms. Commercial arrangements, if any, are disclosed. Seller terms apply.</p><a class="pg-method-link" href="#gallery-policy">Our disclosure ↓</a></details>
@@ -1828,6 +1830,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
       }return;
     }
     const compare=closest("[data-compare]");if(compare)modelInterest("view",compare.closest("[data-card]"));
+    const entry=closest("a[data-tablet-comparison-entry]");if(entry){const path=new URL(entry.href,location.href);if(path.origin===location.origin&&(path.pathname.startsWith("/tablets/reviews/")||path.pathname.startsWith("/tablets/specimen/"))){path.searchParams.set("region",region.value);path.searchParams.set("lang",root.lang==="de"?"de":"en");entry.href=path.href;}}
     const method=closest("[data-tablet-method]");if(method){const d=$("[data-tablet-method-dialog]");if(d&&!d.open)d.showModal();return;}
     const marketJump=closest("[data-scope-market]");if(marketJump){region.value=marketJump.dataset.scopeMarket;updateFilterOptions();reset();$("[id=gallery-models]").scrollIntoView({behavior:"smooth"});return;}
     const jump=closest("[data-jump-brand]");if(jump){jumpToModel(jump.dataset.jumpBrand);return;}
@@ -2108,7 +2111,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
     all("[data-pg-href-en][data-pg-href-de]").forEach(a=>{const path=language==="de"?a.dataset.pgHrefDe:a.dataset.pgHrefEn;if(path&&a.getAttribute("href")!==path)a.setAttribute("href",path);});
     all("a[data-tablet-comparison-entry]").forEach(a=>{
       const path=new URL(a.href,location.href);
-      if(path.origin!==location.origin||!path.pathname.startsWith("/tablets/reviews/"))return;
+      if(path.origin!==location.origin||!(path.pathname.startsWith("/tablets/reviews/")||path.pathname.startsWith("/tablets/specimen/")))return;
       if(language==="de")path.searchParams.set("lang","de");else path.searchParams.delete("lang");
       if(a.href!==path.href)a.href=path.href;
     });

@@ -45,7 +45,11 @@ export const finalVerdicts: FinalEntry[] = [
     asOf: "Oct 2026",
     published: false,
     score: 82,
-    action: { label: "Google for value", tone: "go", pick: "google-pixel-10-pro" },
+    action: {
+      label: "Google for value",
+      tone: "go",
+      pick: "google-pixel-10-pro",
+    },
     quote:
       "The {premium} premium for the {nameB} does not translate to everyday utility over the {nameA} for the vast majority of consumers.",
     need: [
@@ -59,7 +63,11 @@ export const finalVerdicts: FinalEntry[] = [
       },
     ],
     opportunity: [
-      { lead: "Google lifecycle:", text: "Launched at {priceA}, with carrier trade-in incentives available right now.", kind: "claim" },
+      {
+        lead: "Google lifecycle:",
+        text: "Launched at {priceA}, with carrier trade-in incentives available right now.",
+        kind: "claim",
+      },
       {
         lead: "Samsung lifecycle:",
         text: "Currently {priceB} at retail. Historical tracking suggests a retail drop of roughly 15% in Q2, which would make an immediate purchase less efficient.",
@@ -78,7 +86,11 @@ export const finalVerdicts: FinalEntry[] = [
       },
     ],
     risk: [
-      { lead: "Hardware vulnerability:", text: "The Samsung's larger camera housing has a higher estimated repair cost if damaged out of warranty.", kind: "estimate" },
+      {
+        lead: "Hardware vulnerability:",
+        text: "The Samsung's larger camera housing has a higher estimated repair cost if damaged out of warranty.",
+        kind: "estimate",
+      },
       {
         lead: "Software transition:",
         text: "Moving from Samsung's One UI to Google's clean Pixel interface typically needs a 3 to 5 day adjustment. Watch for the cloud photo backup migration steps.",
@@ -86,8 +98,14 @@ export const finalVerdicts: FinalEntry[] = [
       },
     ],
     verdict: [
-      { lead: "Buy the {nameA} if:", text: "you prioritise photography consistency, value clean Android system software and want to keep the saving in your pocket." },
-      { lead: "Buy the {nameB} only if:", text: "you are locked into the Samsung ecosystem, need hyper-zoom telephoto optics, or use the S-Pen for business tasks daily." },
+      {
+        lead: "Buy the {nameA} if:",
+        text: "you prioritise photography consistency, value clean Android system software and want to keep the saving in your pocket.",
+      },
+      {
+        lead: "Buy the {nameB} only if:",
+        text: "you are locked into the Samsung ecosystem, need hyper-zoom telephoto optics, or use the S-Pen for business tasks daily.",
+      },
     ],
   },
 ];

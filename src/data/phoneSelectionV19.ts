@@ -1,7 +1,7 @@
 /** Step 4 and Step 5 shared selection contract. No forecast model is selectable. */
-import type { Device } from './devices';
-import { canonicalSamsungId } from '../lib/samsungEvidenceBridge';
-const appleIds:Record<string,string> = {
+import type { Device } from "./devices";
+import { canonicalSamsungId } from "../lib/samsungEvidenceBridge";
+const appleIds: Record<string, string> = {
   "iphone-duo": "iphone-duo",
   "apple-iphone18pro": "iphone18-pro",
   "iphone18-pro": "iphone18-pro",
@@ -42,31 +42,56 @@ const appleIds:Record<string,string> = {
   "apple-iphone14pro": "iphone14-pro",
   "iphone14-pro": "iphone14-pro",
   "apple-iphone14promax": "iphone14-promax",
-  "iphone14-promax": "iphone14-promax"
+  "iphone14-promax": "iphone14-promax",
 };
-export function resolvePhoneId(id:unknown):string {
- if(typeof id!=='string')return '';
- return appleIds[id.toLowerCase()]??canonicalSamsungId(id);
+export function resolvePhoneId(id: unknown): string {
+  if (typeof id !== "string") return "";
+  return appleIds[id.toLowerCase()] ?? canonicalSamsungId(id);
 }
-export function phoneById(id:string, catalogue:Device[]):Device|null {
- const resolved=resolvePhoneId(id);
- return catalogue.find(d=>d.id===resolved&&d.category==='phones')??null;
+export function phoneById(id: string, catalogue: Device[]): Device | null {
+  const resolved = resolvePhoneId(id);
+  return (
+    catalogue.find(d => d.id === resolved && d.category === "phones") ?? null
+  );
 }
-export function primaryGallery(brand:string,catalogue:Device[]):Device[] {
- return catalogue.filter(d=>d.category==='phones'&&d.brand===brand&&
-    (brand==='Apple'?d.year>=2024:brand==='Samsung'?d.catalogueRole==='Active research candidate':true))
- .sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name));
+export function primaryGallery(brand: string, catalogue: Device[]): Device[] {
+  return catalogue
+    .filter(
+      d =>
+        d.category === "phones" &&
+        d.brand === brand &&
+        (brand === "Apple"
+          ? d.year >= 2024
+          : brand === "Samsung"
+            ? d.catalogueRole === "Active research candidate"
+            : true)
+    )
+    .sort((a, b) => b.year - a.year || a.name.localeCompare(b.name));
 }
 // Previous and specialty references remain manually selectable, not active-retail claims.
-export function comparisonGallery(brand:string,catalogue:Device[]):Device[] {
- return catalogue.filter(d=>d.category==='phones'&&d.brand===brand).sort((a,b)=>b.year-a.year||a.name.localeCompare(b.name));
+export function comparisonGallery(
+  brand: string,
+  catalogue: Device[]
+): Device[] {
+  return catalogue
+    .filter(d => d.category === "phones" && d.brand === brand)
+    .sort((a, b) => b.year - a.year || a.name.localeCompare(b.name));
 }
-export function selectedPhones(modelId:string,compareIds:string[],catalogue:Device[]):Device[]{
- const primary=phoneById(modelId,catalogue);if(!primary)return [];
- const seen=new Set([primary.id]);const out=[primary];
- for(const id of compareIds){
-  const d=phoneById(id,catalogue);if(!d||seen.has(d.id))continue;
-  seen.add(d.id);out.push(d);if(out.length===3)break;
- }
- return out;
+export function selectedPhones(
+  modelId: string,
+  compareIds: string[],
+  catalogue: Device[]
+): Device[] {
+  const primary = phoneById(modelId, catalogue);
+  if (!primary) return [];
+  const seen = new Set([primary.id]);
+  const out = [primary];
+  for (const id of compareIds) {
+    const d = phoneById(id, catalogue);
+    if (!d || seen.has(d.id)) continue;
+    seen.add(d.id);
+    out.push(d);
+    if (out.length === 3) break;
+  }
+  return out;
 }

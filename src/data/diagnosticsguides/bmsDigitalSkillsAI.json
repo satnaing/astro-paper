@@ -1,0 +1,1274 @@
+{
+  "schemaVersion": 1,
+  "release": "DG-OR02C-01",
+  "asOf": "2026-12-15",
+  "status": "draft-not-published",
+  "registry": "src/data/diagnosticsguides/library.json",
+  "family": "digital-skills-ai",
+  "audience": "beginner adult and general learners; age-appropriate offline guidance only for minors with adult supervision",
+  "scope": {
+    "markets": ["US", "UK", "DE"],
+    "languages": ["en", "de"],
+    "noAccreditation": true
+  },
+  "policy": {
+    "access": "proposed free foundational learning; no checkout or pricing activated",
+    "method": "Learn, practise, self-check, review. Formative questions are not a validated competency examination.",
+    "privacy": "Fictional practice data; no required external accounts, uploads or collection of personal information.",
+    "video": "References are external learning pages, not vetted video records. Add verified direct video IDs in DG-OR02D; no search-result substitution.",
+    "ethicalAI": "EAI-T01–T06 owned by separate specialist workstream; no duplicate course or changes to its files."
+  },
+  "sources": [
+    {
+      "id": "LF-PC",
+      "publisher": "LearnFree",
+      "url": "https://www.learnfree.org/series/computer-basics",
+      "title": "Computer Basics",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "LF-NET",
+      "publisher": "LearnFree",
+      "url": "https://www.learnfree.org/series/internet-basics",
+      "title": "Internet Basics",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "LF-DRIVE",
+      "publisher": "LearnFree",
+      "url": "https://www.learnfree.org/series/google-drive",
+      "title": "Google Drive",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "LF-EXCEL",
+      "publisher": "LearnFree",
+      "url": "https://www.learnfree.org/series/excel-foundations",
+      "title": "Excel Foundations",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "MS-AI-WORK",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/modules/what-generative-ai/",
+      "title": "Prepare to use generative AI at work",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "MS-AI-PATH",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/",
+      "title": "Build foundational generative AI skills",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "IBM-LEARN",
+      "publisher": "IBM SkillsBuild",
+      "url": "https://skillsbuild.org/learning-catalog",
+      "title": "Learning catalogue",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "IBM-CRED",
+      "publisher": "IBM SkillsBuild",
+      "url": "https://skillsbuild.org/digital-credentials",
+      "title": "Digital credentials",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    }
+  ],
+  "lessons": [
+    {
+      "id": "BMS-DA-DEV",
+      "topicKeys": ["digital-skills-ai/digital-foundations/devices-basics"],
+      "title": {
+        "en": "Understanding devices",
+        "de": "Geräte verstehen"
+      },
+      "estimatedMinutes": 15,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-PC"],
+      "learn": {
+        "en": "A device combines physical components with software. Memory holds working data temporarily; storage retains files. Inputs supply information and outputs present results. Choose a device by the tasks you need to perform, not simply by its most impressive specification.",
+        "de": "Ein Gerät verbindet Hardware und Software. Arbeitsspeicher hält Arbeitsdaten vorübergehend, Massenspeicher bewahrt Dateien auf. Eingaben liefern Informationen, Ausgaben zeigen Ergebnisse. Wählen Sie ein Gerät nach Ihren Aufgaben statt nur nach auffälligen technischen Daten."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Identify the screen, input method, storage settings and charging method of a familiar device. Write down one task it handles well and one limitation.",
+          "de": "Ermitteln Sie Bildschirm, Eingabemethode, Speichereinstellungen und Lademethode eines vertrauten Geräts. Notieren Sie eine geeignete Aufgabe und eine Einschränkung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-DEV",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which component normally retains a saved file after power-off?",
+          "de": "Welche Komponente behält eine gespeicherte Datei normalerweise nach dem Ausschalten?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Storage",
+              "de": "Massenspeicher"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "RAM",
+              "de": "Arbeitsspeicher"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "The screen",
+              "de": "Bildschirm"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Storage is designed to retain files without power.",
+          "de": "Massenspeicher bewahrt Dateien ohne Strom auf."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-OS",
+      "topicKeys": ["digital-skills-ai/digital-foundations/os-basics"],
+      "title": {
+        "en": "Operating systems",
+        "de": "Betriebssysteme"
+      },
+      "estimatedMinutes": 15,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-PC"],
+      "learn": {
+        "en": "The operating system manages hardware, applications, files and permissions. An app is a program running within that environment. Use the device's supported update mechanism, check free space and keep important files backed up before major changes.",
+        "de": "Das Betriebssystem verwaltet Hardware, Anwendungen, Dateien und Berechtigungen. Eine App läuft in dieser Umgebung. Nutzen Sie den unterstützten Aktualisierungsweg, prüfen Sie freien Speicherplatz und sichern Sie wichtige Dateien vor größeren Änderungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Find the OS name and version in Settings. Locate the update screen without starting an update; identify how to return to the home screen.",
+          "de": "Suchen Sie Name und Version des Betriebssystems in den Einstellungen. Öffnen Sie die Update-Ansicht ohne Aktualisierung und finden Sie den Weg zurück zum Startbildschirm."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-OS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Where should you normally obtain system updates?",
+          "de": "Woher sollten Systemupdates normalerweise stammen?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "An unsolicited pop-up",
+              "de": "Ein unerwartetes Pop-up"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "An unknown attachment",
+              "de": "Ein unbekannter Anhang"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "The supported system update settings",
+              "de": "Unterstützte Systemeinstellungen für Updates"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Official update channels reduce the risk of malicious downloads.",
+          "de": "Offizielle Update-Kanäle verringern das Risiko schädlicher Downloads."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-FILES",
+      "topicKeys": [
+        "digital-skills-ai/digital-foundations/files-cloud",
+        "digital-skills-ai/digital-productivity/files-cloud"
+      ],
+      "title": {
+        "en": "Files, cloud and collaboration",
+        "de": "Dateien, Cloud und Zusammenarbeit"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-PC", "LF-DRIVE"],
+      "learn": {
+        "en": "A file has a name, format and location. Cloud synchronisation makes changes available across devices but may also synchronise accidental deletion. Keep a separate backup of important work. Share only with intended people and select the minimum required permission.",
+        "de": "Eine Datei hat Namen, Format und Speicherort. Cloud-Synchronisierung verteilt Änderungen auf Geräte, kann aber auch versehentliche Löschungen übertragen. Halten Sie eine separate Sicherung wichtiger Arbeiten vor. Teilen Sie nur mit vorgesehenen Personen und minimal nötigen Rechten."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a fictional project folder, save two sample files and make a separate copy. If you already have an eligible account, inspect sharing permissions without making the files public.",
+          "de": "Erstellen Sie einen fiktiven Projektordner mit zwei Beispieldateien und einer separaten Kopie. Prüfen Sie bei vorhandenem geeignetem Konto die Freigaberechte, ohne Dateien öffentlich zu machen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-FILES",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Does synchronisation always replace a separate backup?",
+          "de": "Ersetzt Synchronisierung immer eine separate Sicherung?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only file names need saving",
+              "de": "Nur Dateinamen müssen gesichert werden"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "No; deletion or corruption may synchronise too",
+              "de": "Nein; Löschung oder Beschädigung kann mitübertragen werden"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes, in every service",
+              "de": "Ja, bei jedem Dienst"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "An independent copy protects against some synchronised failures.",
+          "de": "Eine unabhängige Kopie schützt vor manchen synchronisierten Fehlern."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-NET",
+      "topicKeys": ["digital-skills-ai/digital-foundations/internet-basics"],
+      "title": {
+        "en": "Internet basics",
+        "de": "Internetgrundlagen"
+      },
+      "estimatedMinutes": 15,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-NET"],
+      "learn": {
+        "en": "Wi-Fi connects a device to a local wireless network; internet access connects that network to wider services. A browser opens web pages, whereas a search engine finds pages. HTTPS protects the connection but does not guarantee that the website is trustworthy.",
+        "de": "WLAN verbindet ein Gerät mit einem lokalen Funknetz; Internetzugang verbindet dieses Netz mit weiteren Diensten. Ein Browser öffnet Webseiten, eine Suchmaschine findet sie. HTTPS schützt die Verbindung, garantiert aber keine vertrauenswürdige Website."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draw device, router and internet service. Open a known official website by entering its address, then explain the difference between browser and search engine.",
+          "de": "Zeichnen Sie Gerät, Router und Internetdienst. Öffnen Sie eine bekannte offizielle Website über ihre Adresse und erklären Sie den Unterschied zwischen Browser und Suchmaschine."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-NET",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Can Wi-Fi be connected while internet access is unavailable?",
+          "de": "Kann WLAN verbunden sein, obwohl kein Internetzugang verfügbar ist?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Yes",
+              "de": "Ja"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "No",
+              "de": "Nein"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only when Bluetooth is active",
+              "de": "Nur bei aktivem Bluetooth"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Local connectivity and external internet access are separate.",
+          "de": "Lokale Verbindung und externer Internetzugang sind getrennt."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-DIG-PRACTICE",
+      "topicKeys": ["digital-skills-ai/digital-foundations/skills-practice"],
+      "title": {
+        "en": "Digital skills practice",
+        "de": "Digitale Kompetenzen üben"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-PC", "LF-NET"],
+      "learn": {
+        "en": "Combine basic skills through a small task: locate information, create a document, save it with a meaningful name and verify that it opens again. Work with fictional data. If a step fails, record the symptom and change only one thing at a time.",
+        "de": "Verbinden Sie Grundkenntnisse in einer kleinen Aufgabe: Informationen finden, ein Dokument erstellen, sinnvoll benennen und erneut öffnen. Nutzen Sie fiktive Daten. Notieren Sie bei Fehlern das Symptom und ändern Sie jeweils nur eine Sache."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a fictional travel checklist, save it in a named folder, reopen it and copy it to a separate location. Explain each step in your own words.",
+          "de": "Erstellen Sie eine fiktive Reisecheckliste, speichern Sie sie in einem benannten Ordner, öffnen Sie sie erneut und kopieren Sie sie an einen separaten Ort. Erklären Sie jeden Schritt selbst."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-DIG-PRACTICE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What confirms that your saved document is usable?",
+          "de": "Was bestätigt die Nutzbarkeit eines gespeicherten Dokuments?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Assuming saving succeeded",
+              "de": "Annahme, dass Speichern funktioniert hat"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Deleting the original immediately",
+              "de": "Sofortiges Löschen des Originals"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Reopening it and checking the contents",
+              "de": "Erneutes Öffnen und Prüfen des Inhalts"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Verification is part of completing a task.",
+          "de": "Überprüfung gehört zum Abschluss einer Aufgabe."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-AI-BASICS",
+      "topicKeys": ["digital-skills-ai/ai-foundations/ai-basics"],
+      "title": {
+        "en": "AI and digital basics",
+        "de": "KI und digitale Grundlagen"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-AI-WORK", "IBM-LEARN"],
+      "learn": {
+        "en": "AI systems use computational models to perform tasks such as classification, prediction and content generation. Generative AI produces outputs based on learned patterns and supplied context. It can support thinking but does not establish the truth of its answers. The user remains responsible for decisions.",
+        "de": "KI-Systeme verwenden Rechenmodelle für Aufgaben wie Klassifikation, Vorhersage und Inhaltserstellung. Generative KI erzeugt Ausgaben anhand gelernter Muster und bereitgestellten Kontexts. Sie kann Denken unterstützen, beweist aber nicht die Wahrheit ihrer Antworten. Nutzende bleiben für Entscheidungen verantwortlich."
+      },
+      "practice": {
+        "instructions": {
+          "en": "List three ordinary tasks where AI might assist and two where a reliable human or official source is essential. No AI account is needed.",
+          "de": "Nennen Sie drei Alltagsaufgaben, bei denen KI helfen könnte, und zwei, bei denen eine zuverlässige Fachperson oder offizielle Quelle unverzichtbar ist. Kein KI-Konto nötig."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-AI-BASICS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Does fluent AI-generated text prove factual accuracy?",
+          "de": "Beweist flüssiger KI-Text sachliche Richtigkeit?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only if it is long",
+              "de": "Nur wenn er lang ist"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "No",
+              "de": "Nein"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes",
+              "de": "Ja"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Fluency and factual accuracy are different.",
+          "de": "Sprachliche Flüssigkeit und sachliche Richtigkeit sind verschieden."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-AI-LIMIT",
+      "topicKeys": ["digital-skills-ai/ai-foundations/ai-capabilities"],
+      "title": {
+        "en": "AI capabilities and limitations",
+        "de": "Möglichkeiten und Grenzen von KI"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-AI-WORK", "IBM-CRED"],
+      "learn": {
+        "en": "Generative AI can draft, summarise and brainstorm. It can also omit facts, reproduce bias or invent convincing details. Tools may differ in access to current information and files. Match the task to the tool and independently check consequential output.",
+        "de": "Generative KI kann entwerfen, zusammenfassen und Ideen liefern. Sie kann auch Fakten auslassen, Vorurteile wiedergeben oder überzeugende Details erfinden. Werkzeuge unterscheiden sich beim Zugriff auf aktuelle Informationen und Dateien. Wählen Sie das passende Werkzeug und prüfen Sie folgenreiche Ausgaben unabhängig."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Compare a fictional answer that contains an unsupported claim with a reliable source. Identify the claim, the evidence and what remains uncertain.",
+          "de": "Vergleichen Sie eine fiktive Antwort mit unbelegter Behauptung mit einer zuverlässigen Quelle. Ermitteln Sie Behauptung, Beleg und verbleibende Unsicherheit."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-AI-LIMIT",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is the safest response to an unsupported AI claim?",
+          "de": "Wie reagieren Sie am sichersten auf eine unbelegte KI-Behauptung?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Check a reliable independent source",
+              "de": "Eine zuverlässige unabhängige Quelle prüfen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Accept it because it sounds certain",
+              "de": "Wegen überzeugender Formulierung akzeptieren"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Share it as established fact",
+              "de": "Als gesicherte Tatsache teilen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Confidence in wording does not replace evidence.",
+          "de": "Überzeugende Formulierungen ersetzen keine Belege."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-AI-SAFE",
+      "topicKeys": [
+        "digital-skills-ai/ai-foundations/safe-ai-use",
+        "digital-skills-ai/ai-prompting/safe-ai-use"
+      ],
+      "title": {
+        "en": "Safe and responsible AI use",
+        "de": "Sichere und verantwortungsvolle KI-Nutzung"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-AI-WORK"],
+      "learn": {
+        "en": "Use AI for a legitimate purpose. Avoid entering confidential information, respect other people's consent and dignity, and check output before sharing. Follow workplace and school rules. This general adult-oriented lesson complements, rather than duplicates, the specialist Ethical AI parenting programme.",
+        "de": "Nutzen Sie KI für einen legitimen Zweck. Geben Sie keine vertraulichen Informationen ein, respektieren Sie Einwilligung und Würde anderer und prüfen Sie Ausgaben vor dem Teilen. Beachten Sie Arbeitsplatz- und Schulregeln. Diese allgemeine Erwachsenenlektion ergänzt das spezielle Ethik-KI-Elternprogramm."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Rewrite a fictional request containing a full name and account number using invented placeholders. Explain why the revised request is safer.",
+          "de": "Formulieren Sie eine fiktive Anfrage mit Namen und Kontonummer mit erfundenen Platzhaltern um. Erklären Sie, warum die neue Anfrage sicherer ist."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-AI-SAFE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which material should not be entered into an unapproved AI service?",
+          "de": "Welche Inhalte gehören nicht in einen nicht freigegebenen KI-Dienst?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "A fictional shopping list",
+              "de": "Eine fiktive Einkaufsliste"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "An invented practice sentence",
+              "de": "Ein erfundener Übungssatz"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Confidential personal or workplace data",
+              "de": "Vertrauliche persönliche oder betriebliche Daten"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Data minimisation and approved tools reduce privacy risk.",
+          "de": "Datenminimierung und freigegebene Werkzeuge verringern Datenschutzrisiken."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-AI-VERIFY",
+      "topicKeys": ["digital-skills-ai/ai-foundations/ai-verification"],
+      "title": {
+        "en": "Checking AI answers",
+        "de": "KI-Antworten überprüfen"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-AI-WORK"],
+      "learn": {
+        "en": "Separate factual claims from opinions and suggestions. For important claims, identify original sources, check dates and context, and compare with independent reliable evidence. A citation can be wrong or nonexistent. If you cannot verify a claim, label it uncertain rather than passing it on as fact.",
+        "de": "Trennen Sie Tatsachenbehauptungen von Meinungen und Vorschlägen. Suchen Sie bei wichtigen Aussagen Originalquellen, prüfen Sie Datum und Kontext und vergleichen Sie unabhängige zuverlässige Belege. Quellenangaben können falsch oder erfunden sein. Kennzeichnen Sie nicht überprüfbare Aussagen als unsicher."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Take a fictional AI answer about device compatibility. Find the corresponding manufacturer specification and write a short correction or uncertainty note.",
+          "de": "Nehmen Sie eine fiktive KI-Antwort zur Gerätekompatibilität. Suchen Sie die passende Herstellerangabe und schreiben Sie eine kurze Korrektur oder einen Unsicherheitshinweis."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-AI-VERIFY",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should you do with an AI citation?",
+          "de": "Was sollten Sie mit einer KI-Quellenangabe tun?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Assume all citations are false",
+              "de": "Alle Quellenangaben als falsch ansehen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Open the source and check whether it supports the claim",
+              "de": "Quelle öffnen und prüfen, ob sie die Aussage stützt"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Trust it without opening",
+              "de": "Ungeöffnet vertrauen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A citation is useful only if it is genuine and supports the statement.",
+          "de": "Eine Quellenangabe hilft nur, wenn sie echt ist und die Aussage stützt."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-PROMPT",
+      "topicKeys": ["digital-skills-ai/ai-prompting/prompt-basics"],
+      "title": {
+        "en": "Writing effective prompts",
+        "de": "Wirksame Prompts formulieren"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-AI-PATH"],
+      "learn": {
+        "en": "A useful prompt states the goal, relevant context, constraints and desired format. Keep it clear and avoid unnecessary private data. A well-written prompt improves direction but cannot guarantee correct results.",
+        "de": "Ein hilfreicher Prompt nennt Ziel, relevanten Kontext, Grenzen und gewünschtes Format. Formulieren Sie klar und vermeiden Sie unnötige private Daten. Ein guter Prompt verbessert die Ausrichtung, garantiert aber keine korrekten Ergebnisse."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Write a prompt requesting a five-item fictional packing checklist for a rainy weekend, including a budget constraint and plain language.",
+          "de": "Schreiben Sie einen Prompt für eine fiktive Packliste mit fünf Punkten für ein regnerisches Wochenende, mit Budgetgrenze und einfacher Sprache."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-PROMPT",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What makes a prompt easier to follow?",
+          "de": "Was macht einen Prompt leichter verständlich?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "A clear goal, relevant context and format",
+              "de": "Klares Ziel, relevanter Kontext und Format"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Unrelated private information",
+              "de": "Unnötige private Informationen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "A demand to be correct without context",
+              "de": "Eine Forderung nach Richtigkeit ohne Kontext"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Specific instructions help the model understand the requested output.",
+          "de": "Konkrete Anweisungen helfen dem Modell, die gewünschte Ausgabe zu verstehen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-REFINE",
+      "topicKeys": ["digital-skills-ai/ai-prompting/prompt-refinement"],
+      "title": {
+        "en": "Refining prompts and results",
+        "de": "Prompts und Ergebnisse verbessern"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-AI-PATH"],
+      "learn": {
+        "en": "Treat the first answer as a draft. Identify what is missing or inaccurate, revise one instruction and compare the new result. Retain your original goal and verify any new factual claims.",
+        "de": "Behandeln Sie die erste Antwort als Entwurf. Ermitteln Sie fehlende oder falsche Inhalte, überarbeiten Sie eine Anweisung und vergleichen Sie das neue Ergebnis. Behalten Sie das ursprüngliche Ziel bei und prüfen Sie neue Tatsachenbehauptungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Use a fictional response with too much jargon. Rewrite the instruction to request short sentences and a beginner explanation; describe how you would evaluate improvement.",
+          "de": "Nutzen Sie eine fiktive Antwort mit zu viel Fachsprache. Verlangen Sie kurze Sätze und eine Erklärung für Einsteiger; beschreiben Sie, wie Sie die Verbesserung beurteilen würden."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-REFINE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "How should you assess a revised AI answer?",
+          "de": "Wie sollten Sie eine überarbeitete KI-Antwort beurteilen?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Choose the longest response",
+              "de": "Die längste Antwort wählen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Assume the last answer is correct",
+              "de": "Die letzte Antwort automatisch für richtig halten"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Compare it with the original goal and check facts",
+              "de": "Mit dem ursprünglichen Ziel vergleichen und Fakten prüfen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Iteration improves output only when evaluated against clear criteria.",
+          "de": "Überarbeitung verbessert Ergebnisse nur bei Prüfung anhand klarer Kriterien."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-WORKFLOW",
+      "topicKeys": ["digital-skills-ai/ai-prompting/ai-workflows"],
+      "title": {
+        "en": "Practical AI workflows",
+        "de": "Praktische KI-Arbeitsabläufe"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-AI-PATH"],
+      "learn": {
+        "en": "Break a task into steps: define the outcome, gather permitted inputs, draft, review, verify and approve. Keep human control over external messages, payments, deletions and other consequential actions. Do not allow an automated workflow to act beyond its authorised scope.",
+        "de": "Teilen Sie Aufgaben in Schritte: Ergebnis definieren, zulässige Eingaben sammeln, entwerfen, prüfen, verifizieren und freigeben. Behalten Sie menschliche Kontrolle über externe Nachrichten, Zahlungen, Löschungen und andere folgenreiche Aktionen. Automatisierung darf ihren genehmigten Umfang nicht überschreiten."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Plan a fictional meeting agenda workflow with a manual approval step. Mark where sensitive data must be excluded and where facts must be checked.",
+          "de": "Planen Sie einen fiktiven Ablauf für eine Besprechungsagenda mit manueller Freigabe. Markieren Sie Ausschluss sensibler Daten und Faktenprüfung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-WORKFLOW",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Before an AI workflow sends an external message, what should happen?",
+          "de": "Was sollte vor dem Versand einer externen Nachricht durch KI geschehen?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Remove all review steps",
+              "de": "Alle Prüfschritte entfernen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "An authorised person reviews and approves the content",
+              "de": "Eine berechtigte Person prüft und genehmigt den Inhalt"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Send every draft automatically",
+              "de": "Jeden Entwurf automatisch senden"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Human approval reduces accidental disclosure and incorrect actions.",
+          "de": "Menschliche Freigabe verringert versehentliche Offenlegung und falsche Aktionen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-TOOLS",
+      "topicKeys": [
+        "digital-skills-ai/digital-productivity/productivity-tools"
+      ],
+      "title": {
+        "en": "Productivity tools",
+        "de": "Produktivitätswerkzeuge"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-EXCEL", "LF-DRIVE"],
+      "learn": {
+        "en": "Documents communicate structured text, spreadsheets organise values and calculations, and calendars organise time. Select the appropriate tool. A spreadsheet formula should be checked against a simple manual calculation before relying on it.",
+        "de": "Dokumente vermitteln strukturierte Texte, Tabellen organisieren Werte und Berechnungen, Kalender organisieren Zeit. Wählen Sie das passende Werkzeug. Prüfen Sie Tabellenformeln anhand einer einfachen manuellen Berechnung."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a fictional three-item expense table with 10, 15 and 25 as values. Calculate the total with a spreadsheet formula and verify it manually.",
+          "de": "Erstellen Sie eine fiktive Ausgabentabelle mit den Werten 10, 15 und 25. Berechnen Sie die Summe per Formel und prüfen Sie sie manuell."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-TOOLS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is the correct total of 10, 15 and 25?",
+          "de": "Wie lautet die korrekte Summe von 10, 15 und 25?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "50",
+              "de": "50"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "40",
+              "de": "40"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "60",
+              "de": "60"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "10 + 15 + 25 = 50.",
+          "de": "10 + 15 + 25 = 50."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-ORG",
+      "topicKeys": [
+        "digital-skills-ai/digital-productivity/digital-organisation"
+      ],
+      "title": {
+        "en": "Digital organisation",
+        "de": "Digitale Organisation"
+      },
+      "estimatedMinutes": 15,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-PC", "LF-DRIVE"],
+      "learn": {
+        "en": "Use consistent file names, project folders and meaningful dates or version numbers. Separate working drafts from approved copies. Review access rights and keep backups. Archive obsolete files without deleting records you must retain.",
+        "de": "Nutzen Sie einheitliche Dateinamen, Projektordner und sinnvolle Datums- oder Versionsangaben. Trennen Sie Entwürfe von freigegebenen Fassungen. Prüfen Sie Zugriffsrechte und halten Sie Sicherungen vor. Archivieren Sie veraltete Dateien, ohne aufbewahrungspflichtige Unterlagen zu löschen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a fictional project folder with Drafts, Approved and Archive subfolders. Rename three sample files consistently and explain how to find the approved copy.",
+          "de": "Erstellen Sie einen fiktiven Projektordner mit Entwürfe, Freigegeben und Archiv. Benennen Sie drei Beispieldateien einheitlich und erläutern Sie, wie die freigegebene Fassung gefunden wird."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-ORG",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which practice makes the approved version easier to locate?",
+          "de": "Welche Vorgehensweise erleichtert das Finden der freigegebenen Fassung?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Naming every file final-final",
+              "de": "Jede Datei final-final nennen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Storing everything in random locations",
+              "de": "Alles an zufälligen Orten speichern"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Consistent names and a separate approved folder",
+              "de": "Einheitliche Namen und ein eigener Freigabeordner"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Clear structure reduces confusion and version errors.",
+          "de": "Klare Struktur verringert Verwechslungen und Versionsfehler."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-DA-PROD-PRACTICE",
+      "topicKeys": ["digital-skills-ai/digital-productivity/skills-practice"],
+      "title": {
+        "en": "Productivity skills practice",
+        "de": "Produktivität praktisch üben"
+      },
+      "estimatedMinutes": 30,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["LF-EXCEL", "LF-DRIVE"],
+      "learn": {
+        "en": "A complete small project combines a plan, structured information, calculations, readable presentation and a final check. Use fictional data and document assumptions. The quality of the finished work matters more than the number of tools used.",
+        "de": "Ein vollständiges kleines Projekt kombiniert Planung, strukturierte Informationen, Berechnungen, verständliche Darstellung und Abschlussprüfung. Nutzen Sie fiktive Daten und dokumentieren Sie Annahmen. Die Qualität des Ergebnisses ist wichtiger als die Anzahl verwendeter Werkzeuge."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Plan a fictional household event. Produce a checklist, expense table with verified totals and short summary. Save an approved copy and a backup.",
+          "de": "Planen Sie eine fiktive Haushaltsveranstaltung. Erstellen Sie Checkliste, Ausgabentabelle mit geprüften Summen und kurze Zusammenfassung. Speichern Sie eine freigegebene Fassung und Sicherung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Complete the task, explain your choices and check the result independently.",
+          "de": "Aufgabe abschließen, Entscheidungen erklären und Ergebnis eigenständig prüfen."
+        }
+      },
+      "assessment": {
+        "id": "BMS-DA-Q-PROD-PRACTICE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What best demonstrates completion of the project?",
+          "de": "Was zeigt den Projektabschluss am besten?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Sharing unverified calculations",
+              "de": "Ungeprüfte Berechnungen teilen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Readable outputs, checked totals and retrievable files",
+              "de": "Verständliche Ergebnisse, geprüfte Summen und auffindbare Dateien"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Using the largest number of apps",
+              "de": "Möglichst viele Apps verwenden"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A usable and verified result is the objective.",
+          "de": "Ein nutzbares und überprüftes Ergebnis ist das Ziel."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    }
+  ],
+  "mappings": [
+    {
+      "topicKey": "digital-skills-ai/digital-foundations/devices-basics",
+      "courseId": "BMS:digital-skills-ai/digital-foundations/devices-basics",
+      "lessonId": "BMS-DA-DEV",
+      "assessmentId": "BMS-DA-Q-DEV",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-foundations/os-basics",
+      "courseId": "BMS:digital-skills-ai/digital-foundations/os-basics",
+      "lessonId": "BMS-DA-OS",
+      "assessmentId": "BMS-DA-Q-OS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-foundations/files-cloud",
+      "courseId": "BMS:digital-skills-ai/digital-foundations/files-cloud",
+      "lessonId": "BMS-DA-FILES",
+      "assessmentId": "BMS-DA-Q-FILES",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-productivity/files-cloud",
+      "courseId": "BMS:digital-skills-ai/digital-productivity/files-cloud",
+      "lessonId": "BMS-DA-FILES",
+      "assessmentId": "BMS-DA-Q-FILES",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-foundations/internet-basics",
+      "courseId": "BMS:digital-skills-ai/digital-foundations/internet-basics",
+      "lessonId": "BMS-DA-NET",
+      "assessmentId": "BMS-DA-Q-NET",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-foundations/skills-practice",
+      "courseId": "BMS:digital-skills-ai/digital-foundations/skills-practice",
+      "lessonId": "BMS-DA-DIG-PRACTICE",
+      "assessmentId": "BMS-DA-Q-DIG-PRACTICE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-foundations/ai-basics",
+      "courseId": "BMS:digital-skills-ai/ai-foundations/ai-basics",
+      "lessonId": "BMS-DA-AI-BASICS",
+      "assessmentId": "BMS-DA-Q-AI-BASICS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-foundations/ai-capabilities",
+      "courseId": "BMS:digital-skills-ai/ai-foundations/ai-capabilities",
+      "lessonId": "BMS-DA-AI-LIMIT",
+      "assessmentId": "BMS-DA-Q-AI-LIMIT",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-foundations/safe-ai-use",
+      "courseId": "BMS:digital-skills-ai/ai-foundations/safe-ai-use",
+      "lessonId": "BMS-DA-AI-SAFE",
+      "assessmentId": "BMS-DA-Q-AI-SAFE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-prompting/safe-ai-use",
+      "courseId": "BMS:digital-skills-ai/ai-prompting/safe-ai-use",
+      "lessonId": "BMS-DA-AI-SAFE",
+      "assessmentId": "BMS-DA-Q-AI-SAFE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-foundations/ai-verification",
+      "courseId": "BMS:digital-skills-ai/ai-foundations/ai-verification",
+      "lessonId": "BMS-DA-AI-VERIFY",
+      "assessmentId": "BMS-DA-Q-AI-VERIFY",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-prompting/prompt-basics",
+      "courseId": "BMS:digital-skills-ai/ai-prompting/prompt-basics",
+      "lessonId": "BMS-DA-PROMPT",
+      "assessmentId": "BMS-DA-Q-PROMPT",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-prompting/prompt-refinement",
+      "courseId": "BMS:digital-skills-ai/ai-prompting/prompt-refinement",
+      "lessonId": "BMS-DA-REFINE",
+      "assessmentId": "BMS-DA-Q-REFINE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/ai-prompting/ai-workflows",
+      "courseId": "BMS:digital-skills-ai/ai-prompting/ai-workflows",
+      "lessonId": "BMS-DA-WORKFLOW",
+      "assessmentId": "BMS-DA-Q-WORKFLOW",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-productivity/productivity-tools",
+      "courseId": "BMS:digital-skills-ai/digital-productivity/productivity-tools",
+      "lessonId": "BMS-DA-TOOLS",
+      "assessmentId": "BMS-DA-Q-TOOLS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-productivity/digital-organisation",
+      "courseId": "BMS:digital-skills-ai/digital-productivity/digital-organisation",
+      "lessonId": "BMS-DA-ORG",
+      "assessmentId": "BMS-DA-Q-ORG",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "digital-skills-ai/digital-productivity/skills-practice",
+      "courseId": "BMS:digital-skills-ai/digital-productivity/skills-practice",
+      "lessonId": "BMS-DA-PROD-PRACTICE",
+      "assessmentId": "BMS-DA-Q-PROD-PRACTICE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    }
+  ],
+  "releaseGates": [
+    "Independent content and German-language review",
+    "Verify external references, access conditions and video suitability",
+    "Implement public lesson rendering and formative assessment feedback",
+    "Validate keyboard, mobile, dark mode and EN/DE",
+    "Verify no learner answer storage or submission without approved design",
+    "Keep training unavailable until editorial release"
+  ]
+}

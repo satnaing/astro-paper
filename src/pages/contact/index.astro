@@ -6,9 +6,11 @@ import Footer from "@/components/philosophy/Footer.astro";
 import config from "@/config";
 
 // ONOCRA Contact V13-D/E — preserve V2.5 layout; accessible communication chooser.
-const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) ? "de" : (Astro.currentLocale ?? config.site.lang);
+const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname)
+  ? "de"
+  : (Astro.currentLocale ?? config.site.lang);
 const isDe = locale === "de";
-const t = (en: string, de: string) => isDe ? de : en;
+const t = (en: string, de: string) => (isDe ? de : en);
 const path = (route: string) => getRelativeLocaleUrl(locale, route);
 const homePath = path("");
 const policiesPath = path("policies");
@@ -22,137 +24,928 @@ const advertisingSubject = t("Advertising enquiry", "Werbeanfrage");
 const advertisingWhatsappUrl = `https://wa.me/923192844710?text=${encodeURIComponent(t("Hello ONOCRA, I would like to discuss advertising opportunities.", "Hallo ONOCRA, ich möchte mich über Werbemöglichkeiten informieren."))}`;
 // Existing homepage social destinations. Instagram is a platform link until an official profile is supplied.
 const socialLinks = [
-  {name:"YouTube",image:"/homepage/youtube.png",url:"https://www.youtube.com/@OnocraTech",label:"YouTube"},
-  {name:"TikTok",image:"/homepage/tiktok.png",url:"https://www.tiktok.com/@onocratech",label:"TikTok"},
-  {name:"Instagram",image:"/homepage/instragram.png",url:"https://www.instagram.com/",label:t("Instagram (platform)", "Instagram (Plattform)")},
-  {name:"Facebook",image:"/homepage/facebook.png",url:"https://www.facebook.com/profile.php?id=61597266112188",label:"Facebook"},
-  {name:"X",image:"/homepage/x.png",url:"https://x.com/onocratech",label:"X"},
-  {name:"Pinterest",image:"/homepage/pinterest.png",url:"https://pin.it/3oKFzhhv8",label:"Pinterest"},
+  {
+    name: "YouTube",
+    image: "/homepage/youtube.png",
+    url: "https://www.youtube.com/@OnocraTech",
+    label: "YouTube",
+  },
+  {
+    name: "TikTok",
+    image: "/homepage/tiktok.png",
+    url: "https://www.tiktok.com/@onocratech",
+    label: "TikTok",
+  },
+  {
+    name: "Instagram",
+    image: "/homepage/instragram.png",
+    url: "https://www.instagram.com/",
+    label: t("Instagram (platform)", "Instagram (Plattform)"),
+  },
+  {
+    name: "Facebook",
+    image: "/homepage/facebook.png",
+    url: "https://www.facebook.com/profile.php?id=61597266112188",
+    label: "Facebook",
+  },
+  {
+    name: "X",
+    image: "/homepage/x.png",
+    url: "https://x.com/onocratech",
+    label: "X",
+  },
+  {
+    name: "Pinterest",
+    image: "/homepage/pinterest.png",
+    url: "https://pin.it/3oKFzhhv8",
+    label: "Pinterest",
+  },
 ];
 const channels = [
-  {id:"general", number:"01", icon:"✉", tone:"green", title:t("General enquiries", "Allgemeine Anfragen"), description:t("Technology guidance, website navigation, learning opportunities and everyday questions.", "Technikberatung, Website-Navigation, Lernmöglichkeiten und allgemeine Fragen."), address:"enquiries@onocra.com", subject:t("General enquiry", "Allgemeine Anfrage")},
-  {id:"editorial", number:"02", icon:"▤", tone:"blue", title:t("Editorial & research", "Redaktion & Forschung"), description:t("Review evidence, corrections, research opportunities, suggestions and technical feedback.", "Testnachweise, Korrekturen, Forschungsmöglichkeiten, Vorschläge und technische Rückmeldungen."), address:"editorial@onocra.com", subject:t("Editorial or research enquiry", "Redaktions- oder Forschungsanfrage")},
-  {id:"partnerships", number:"03", icon:"◇", tone:"gold", title:t("Partnerships & commercial relations", "Partnerschaften & Geschäftsbeziehungen"), description:t("Responsible collaboration, advertising, sponsorship, affiliations and business proposals.", "Verantwortungsvolle Zusammenarbeit, Werbung, Sponsoring, Affiliate-Partnerschaften und geschäftliche Vorschläge."), address:"partnerships@onocra.com", subject:t("Partnership or commercial enquiry", "Partnerschafts- oder Geschäftsanfrage")},
-  {id:"privacy", number:"04", icon:"◈", tone:"green", title:t("Privacy & data protection", "Datenschutz"), description:t("Privacy questions, personal data requests and concerns about how information is handled.", "Datenschutzfragen, Anfragen zu personenbezogenen Daten und Bedenken zur Verarbeitung von Informationen."), address:"privacy@onocra.com", subject:t("Privacy enquiry", "Datenschutzanfrage")},
+  {
+    id: "general",
+    number: "01",
+    icon: "✉",
+    tone: "green",
+    title: t("General enquiries", "Allgemeine Anfragen"),
+    description: t(
+      "Technology guidance, website navigation, learning opportunities and everyday questions.",
+      "Technikberatung, Website-Navigation, Lernmöglichkeiten und allgemeine Fragen."
+    ),
+    address: "enquiries@onocra.com",
+    subject: t("General enquiry", "Allgemeine Anfrage"),
+  },
+  {
+    id: "editorial",
+    number: "02",
+    icon: "▤",
+    tone: "blue",
+    title: t("Editorial & research", "Redaktion & Forschung"),
+    description: t(
+      "Review evidence, corrections, research opportunities, suggestions and technical feedback.",
+      "Testnachweise, Korrekturen, Forschungsmöglichkeiten, Vorschläge und technische Rückmeldungen."
+    ),
+    address: "editorial@onocra.com",
+    subject: t(
+      "Editorial or research enquiry",
+      "Redaktions- oder Forschungsanfrage"
+    ),
+  },
+  {
+    id: "partnerships",
+    number: "03",
+    icon: "◇",
+    tone: "gold",
+    title: t(
+      "Partnerships & commercial relations",
+      "Partnerschaften & Geschäftsbeziehungen"
+    ),
+    description: t(
+      "Responsible collaboration, advertising, sponsorship, affiliations and business proposals.",
+      "Verantwortungsvolle Zusammenarbeit, Werbung, Sponsoring, Affiliate-Partnerschaften und geschäftliche Vorschläge."
+    ),
+    address: "partnerships@onocra.com",
+    subject: t(
+      "Partnership or commercial enquiry",
+      "Partnerschafts- oder Geschäftsanfrage"
+    ),
+  },
+  {
+    id: "privacy",
+    number: "04",
+    icon: "◈",
+    tone: "green",
+    title: t("Privacy & data protection", "Datenschutz"),
+    description: t(
+      "Privacy questions, personal data requests and concerns about how information is handled.",
+      "Datenschutzfragen, Anfragen zu personenbezogenen Daten und Bedenken zur Verarbeitung von Informationen."
+    ),
+    address: "privacy@onocra.com",
+    subject: t("Privacy enquiry", "Datenschutzanfrage"),
+  },
 ];
-const emailLink = (address: string, subject: string) => `mailto:${address}?subject=${encodeURIComponent(`ONOCRA | ${subject}`)}`;
+const emailLink = (address: string, subject: string) =>
+  `mailto:${address}?subject=${encodeURIComponent(`ONOCRA | ${subject}`)}`;
 ---
-<Layout title={t("Contact ONOCRA — TechnoNavigation Made Easy", "Kontakt zu ONOCRA — Technik einfach erklärt")} description={t("Contact ONOCRA for general enquiries, editorial feedback, research, partnerships and privacy. Choose your route without completing a form.", "Kontaktieren Sie ONOCRA für allgemeine Anfragen, redaktionelle Rückmeldungen, Forschung, Partnerschaften und Datenschutz. Wählen Sie Ihren Kontaktweg ohne Formular.")}>
+
+<Layout
+  title={t(
+    "Contact ONOCRA — TechnoNavigation Made Easy",
+    "Kontakt zu ONOCRA — Technik einfach erklärt"
+  )}
+  description={t(
+    "Contact ONOCRA for general enquiries, editorial feedback, research, partnerships and privacy. Choose your route without completing a form.",
+    "Kontaktieren Sie ONOCRA für allgemeine Anfragen, redaktionelle Rückmeldungen, Forschung, Partnerschaften und Datenschutz. Wählen Sie Ihren Kontaktweg ohne Formular."
+  )}
+>
   <Header />
-  <nav slot="sidebar" class="ct-contact-sidebar" aria-label={t("Contact navigation", "Kontaktnavigation")}>
-    <a href={homePath} data-astro-reload><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6" /></svg></span>{t("Home", "Startseite")}</a>
-    <a href={philosophyPath} data-astro-reload><span aria-hidden="true">♡</span>{t("About & our philosophy", "Über uns & Philosophie")}</a>
+  <nav
+    slot="sidebar"
+    class="ct-contact-sidebar"
+    aria-label={t("Contact navigation", "Kontaktnavigation")}
+  >
+    <a href={homePath} data-astro-reload
+      ><span aria-hidden="true"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          width="18"
+          height="18"
+          ><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"></path></svg
+        ></span
+      >{t("Home", "Startseite")}</a
+    >
+    <a href={philosophyPath} data-astro-reload
+      ><span aria-hidden="true">♡</span>{
+        t("About & our philosophy", "Über uns & Philosophie")
+      }</a
+    >
     <details class="ct-enquiry-menu">
-      <summary class="ct-side-primary"><span aria-hidden="true">✉</span>{t("Choose your enquiry", "Anfrage auswählen")}<span class="ct-enquiry-chevron" aria-hidden="true">⌄</span></summary>
-    <div class="ct-enquiry-links">
-      <a href="#contact-general" data-astro-reload><span aria-hidden="true">✉</span>{t("General", "Allgemein")}</a>
-      <a href="#contact-editorial" data-astro-reload><span aria-hidden="true">▤</span>{t("Editorial", "Redaktion")}</a>
-      <a href="#contact-privacy" data-astro-reload><span aria-hidden="true">◈</span>{t("Privacy", "Datenschutz")}</a>
-      <a href="#contact-partnerships" data-astro-reload><span aria-hidden="true">◇</span>{t("Partnerships", "Partnerschaften")}</a>
-    </div>
+      <summary class="ct-side-primary"
+        ><span aria-hidden="true">✉</span>{
+          t("Choose your enquiry", "Anfrage auswählen")
+        }<span class="ct-enquiry-chevron" aria-hidden="true">⌄</span></summary
+      >
+      <div class="ct-enquiry-links">
+        <a href="#contact-general" data-astro-reload
+          ><span aria-hidden="true">✉</span>{t("General", "Allgemein")}</a
+        >
+        <a href="#contact-editorial" data-astro-reload
+          ><span aria-hidden="true">▤</span>{t("Editorial", "Redaktion")}</a
+        >
+        <a href="#contact-privacy" data-astro-reload
+          ><span aria-hidden="true">◈</span>{t("Privacy", "Datenschutz")}</a
+        >
+        <a href="#contact-partnerships" data-astro-reload
+          ><span aria-hidden="true">◇</span>{
+            t("Partnerships", "Partnerschaften")
+          }</a
+        >
+      </div>
     </details>
-    <a href="#ct-guidance" data-astro-reload><span aria-hidden="true">⌘</span>{t("Find guidance", "Ratgeber finden")}</a>
-    <a href={policiesPath} data-astro-reload><span aria-hidden="true">§</span>{t("Policies & Sitemap", "Richtlinien & Sitemap")}</a>
-    <a href="#ct-advertising" data-astro-reload><span aria-hidden="true">▣</span>{t("Advertising", "Werbung")}</a>
-    <a href="#stay-in-the-loop" data-astro-reload><span aria-hidden="true">◎</span>{t("Stay in the loop", "Auf dem Laufenden bleiben")}</a>
-    <aside class="ct-sidebar-ad" aria-label={t("Reserved sidebar advertising space", "Reservierter Werbeplatz in der Seitenleiste")}><span>{t("Advertising space", "Werbeplatz")}</span></aside>
+    <a href="#ct-guidance" data-astro-reload
+      ><span aria-hidden="true">⌘</span>{
+        t("Find guidance", "Ratgeber finden")
+      }</a
+    >
+    <a href={policiesPath} data-astro-reload
+      ><span aria-hidden="true">§</span>{
+        t("Policies & Sitemap", "Richtlinien & Sitemap")
+      }</a
+    >
+    <a href="#ct-advertising" data-astro-reload
+      ><span aria-hidden="true">▣</span>{t("Advertising", "Werbung")}</a
+    >
+    <a href="#stay-in-the-loop" data-astro-reload
+      ><span aria-hidden="true">◎</span>{
+        t("Stay in the loop", "Auf dem Laufenden bleiben")
+      }</a
+    >
+    <aside
+      class="ct-sidebar-ad"
+      aria-label={t(
+        "Reserved sidebar advertising space",
+        "Reservierter Werbeplatz in der Seitenleiste"
+      )}
+    >
+      <span>{t("Advertising space", "Werbeplatz")}</span>
+    </aside>
   </nav>
-  <nav class="onocra-about-lang" aria-label={t("Page language", "Seitensprache")}>
-    <a href={getRelativeLocaleUrl("en", "contact")} lang="en" hreflang="en" aria-label="English" aria-current={!isDe ? "page" : undefined} data-astro-reload>EN</a>
-    <a href={getRelativeLocaleUrl("de", "contact")} lang="de" hreflang="de" aria-label="Deutsch" aria-current={isDe ? "page" : undefined} data-astro-reload>DE</a>
+  <nav
+    class="onocra-about-lang"
+    aria-label={t("Page language", "Seitensprache")}
+  >
+    <a
+      href={getRelativeLocaleUrl("en", "contact")}
+      lang="en"
+      hreflang="en"
+      aria-label="English"
+      aria-current={!isDe ? "page" : undefined}
+      data-astro-reload>EN</a
+    >
+    <a
+      href={getRelativeLocaleUrl("de", "contact")}
+      lang="de"
+      hreflang="de"
+      aria-label="Deutsch"
+      aria-current={isDe ? "page" : undefined}
+      data-astro-reload>DE</a
+    >
   </nav>
-  <a class="ct-whatsapp-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={t("Open WhatsApp for general enquiries", "WhatsApp für allgemeine Anfragen öffnen")} title={t("Chat on WhatsApp", "Auf WhatsApp schreiben")}>
-    <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.55 15.02L2 22l5.12-1.4A10 10 0 1 0 12.04 2Zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.4-.23-3.04.83.81-2.96-.26-.42a8.1 8.1 0 1 1 7.14 3.94Zm4.48-6.03c-.24-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.17-.29.19-.53.07-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.41.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.47-.28Z"/></svg><span>WhatsApp</span>
+  <a
+    class="ct-whatsapp-float"
+    href={whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={t(
+      "Open WhatsApp for general enquiries",
+      "WhatsApp für allgemeine Anfragen öffnen"
+    )}
+    title={t("Chat on WhatsApp", "Auf WhatsApp schreiben")}
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="23"
+      height="23"
+      aria-hidden="true"
+      fill="currentColor"
+      ><path
+        d="M12.04 2a9.94 9.94 0 0 0-8.55 15.02L2 22l5.12-1.4A10 10 0 1 0 12.04 2Zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.4-.23-3.04.83.81-2.96-.26-.42a8.1 8.1 0 1 1 7.14 3.94Zm4.48-6.03c-.24-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.17-.29.19-.53.07-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.41.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.47-.28Z"
+      ></path></svg
+    ><span>WhatsApp</span>
   </a>
   <main id="main-content" class="ct-page ct-gallery-style ct-contact-page">
-    <aside class="ct-top-ad" aria-label={t("Reserved header advertising space", "Reservierter Werbeplatz unter der Kopfzeile")}><span>{t("Advertising space", "Werbeplatz")}</span></aside>
+    <aside
+      class="ct-top-ad"
+      aria-label={t(
+        "Reserved header advertising space",
+        "Reservierter Werbeplatz unter der Kopfzeile"
+      )}
+    >
+      <span>{t("Advertising space", "Werbeplatz")}</span>
+    </aside>
     <div class="ct-crumb"><span>{t("Contact", "Kontakt")}</span></div>
     <div class="ct-matched-rows">
-    <section class="ct-panel ct-hero ct-alternating" aria-labelledby="ct-title">
-      <div class="ct-hero-copy">
-        <p class="ct-kicker">{t("CARE · CONNECTION · CLARITY", "FÜRSORGE · VERBINDUNG · KLARHEIT")}</p>
-        <h1 id="ct-title">{t("Let's Start the Conversation", "Beginnen wir das Gespräch")}</h1>
-        <p class="ct-deck">{t("One caring guide. A conversation starts here.", "Ein fürsorglicher Begleiter. Hier beginnt ein Gespräch.")}</p>
-        <p>{t("A question, a suggestion or an idea for collaboration? Choose the right contact route. No account or contact form is required.", "Eine Frage, ein Vorschlag oder eine Idee zur Zusammenarbeit? Wählen Sie den passenden Kontaktweg. Kein Konto und kein Kontaktformular erforderlich.")}</p>
-        <div class="ct-welcome-detail">
-          <h3>{t("A human approach to technology", "Technik mit menschlichem Blick")}</h3>
-          <p>{t("Whether you are finding your way around a new device, exploring a learning opportunity or sharing feedback on our work, you are welcome to get in touch with ONOCRA. We aim to make technology easier to understand, not more complicated.", "Ob Sie sich mit einem neuen Gerät vertraut machen, Lernmöglichkeiten erkunden oder uns Rückmeldung zu unserer Arbeit geben möchten: Sie sind bei ONOCRA willkommen. Unser Ziel ist es, Technik verständlicher zu machen, nicht komplizierter.")}</p>
-          <p>{t("Write in your own words and share only what is relevant. You can choose the appropriate mailbox below, or use WhatsApp for general questions. There is no need to provide a phone number, address or other personal details just to begin.", "Schreiben Sie in Ihren eigenen Worten und teilen Sie nur mit, was relevant ist. Wählen Sie unten das passende Postfach oder nutzen Sie WhatsApp für allgemeine Fragen. Eine Telefonnummer, Anschrift oder andere persönliche Angaben sind für den Einstieg nicht erforderlich.")}</p>
+      <section
+        class="ct-panel ct-hero ct-alternating"
+        aria-labelledby="ct-title"
+      >
+        <div class="ct-hero-copy">
+          <p class="ct-kicker">
+            {
+              t(
+                "CARE · CONNECTION · CLARITY",
+                "FÜRSORGE · VERBINDUNG · KLARHEIT"
+              )
+            }
+          </p>
+          <h1 id="ct-title">
+            {t("Let's Start the Conversation", "Beginnen wir das Gespräch")}
+          </h1>
+          <p class="ct-deck">
+            {
+              t(
+                "One caring guide. A conversation starts here.",
+                "Ein fürsorglicher Begleiter. Hier beginnt ein Gespräch."
+              )
+            }
+          </p>
+          <p>
+            {
+              t(
+                "A question, a suggestion or an idea for collaboration? Choose the right contact route. No account or contact form is required.",
+                "Eine Frage, ein Vorschlag oder eine Idee zur Zusammenarbeit? Wählen Sie den passenden Kontaktweg. Kein Konto und kein Kontaktformular erforderlich."
+              )
+            }
+          </p>
+          <div class="ct-welcome-detail">
+            <h3>
+              {
+                t(
+                  "A human approach to technology",
+                  "Technik mit menschlichem Blick"
+                )
+              }
+            </h3>
+            <p>
+              {
+                t(
+                  "Whether you are finding your way around a new device, exploring a learning opportunity or sharing feedback on our work, you are welcome to get in touch with ONOCRA. We aim to make technology easier to understand, not more complicated.",
+                  "Ob Sie sich mit einem neuen Gerät vertraut machen, Lernmöglichkeiten erkunden oder uns Rückmeldung zu unserer Arbeit geben möchten: Sie sind bei ONOCRA willkommen. Unser Ziel ist es, Technik verständlicher zu machen, nicht komplizierter."
+                )
+              }
+            </p>
+            <p>
+              {
+                t(
+                  "Write in your own words and share only what is relevant. You can choose the appropriate mailbox below, or use WhatsApp for general questions. There is no need to provide a phone number, address or other personal details just to begin.",
+                  "Schreiben Sie in Ihren eigenen Worten und teilen Sie nur mit, was relevant ist. Wählen Sie unten das passende Postfach oder nutzen Sie WhatsApp für allgemeine Fragen. Eine Telefonnummer, Anschrift oder andere persönliche Angaben sind für den Einstieg nicht erforderlich."
+                )
+              }
+            </p>
+          </div>
+          <p class="ct-small">
+            {
+              t(
+                "Care · Authenticity · Perseverance",
+                "Fürsorge · Authentizität · Beharrlichkeit"
+              )
+            }
+          </p>
         </div>
-        <p class="ct-small">{t("Care · Authenticity · Perseverance", "Fürsorge · Authentizität · Beharrlichkeit")}</p>
-      </div>
-      <figure class="ct-landscape-art"><img class="ct-art-day" src="/contact/contact-welcome-light.webp" alt={t("A welcoming pelican beside a phone and letter", "Ein einladender Pelikan neben einem Telefon und einem Brief")} width="768" height="512" loading="eager" decoding="async" /><img class="ct-art-night" src="/contact/contact-welcome.webp" alt={t("A welcoming pelican beside a phone and letter", "Ein einladender Pelikan neben einem Telefon und einem Brief")} width="752" height="497" loading="eager" decoding="async" /></figure>
-    </section>
-    <section class="ct-panel ct-alternating ct-alternating-reverse" aria-label={t("Choose your enquiry", "Anfrage auswählen")} >
-      <div class="ct-alternating-copy ct-email-copy">
-    <div class="ct-overview-heading"><h2>{t("How can we help?", "Wie können wir helfen?")}</h2><p>{t("Choose the contact route that fits your enquiry.", "Wählen Sie den Kontaktweg, der zu Ihrer Anfrage passt.")}</p></div>
-    <nav id="ct-navigation" class="ct-navigation" aria-label={t("Official email contacts", "Offizielle E-Mail-Kontakte")}>
-      {channels.map(c => <article id={`contact-${c.id}`} class={`ct-nav-card ct-${c.tone}`}>
-        <span class="ct-icon" aria-hidden="true">{c.icon}</span><span class="ct-number" aria-hidden="true">{c.number}</span>
-        <h2>{c.title}</h2><p>{c.description}</p><span class="ct-address">{c.address}</span><div class="ct-email-actions"><a class="ct-go" href={emailLink(c.address,c.subject)} data-astro-reload aria-label={`${c.title}: ${c.address}`}>{t("Choose how to write ↗", "Kontaktweg wählen ↗")}</a><button type="button" class="ct-copy-address" data-ct-copy={c.address} data-ct-done={t("Copied", "Kopiert")} data-ct-fail={t("Select address to copy", "Adresse zum Kopieren auswählen")}>{t("Copy address", "Adresse kopieren")}</button></div>
-      </article>)}
-    </nav>
-    <p class="ct-mail-help">{t("Choose direct contact, webmail or your own email app.", "Wählen Sie direkten Kontakt, Webmail oder Ihre eigene E-Mail-App.")}</p>
-      </div>
-      <figure class="ct-landscape-art"><img class="ct-art-day" src="/contact/contact-channels-light.webp" alt={t("Four illustrated correspondence channels", "Vier illustrierte Kontaktwege")} width="768" height="512" loading="lazy" decoding="async" /><img class="ct-art-night" src="/contact/contact-channels.webp" alt={t("Four illustrated correspondence channels", "Vier illustrierte Kontaktwege")} width="753" height="497" loading="lazy" decoding="async" /></figure>
-    </section>
-    <section id="ct-direct" class="ct-panel ct-alternating" aria-labelledby="ct-direct-title">
-      <div class="ct-alternating-copy">
-      <header class="ct-section-head"><p class="ct-kicker">{t("DIRECT CORRESPONDENCE", "DIREKTER KONTAKT")}</p><div class="ct-section-intro"><h2 id="ct-direct-title">{t("Prefer a conversation?", "Lieber direkt schreiben?")}</h2><p>{t("Use WhatsApp for general questions, or email the relevant contact above. Choose a contact method and review your message before sending.", "Nutzen Sie WhatsApp für allgemeine Fragen oder die passende E-Mail-Adresse oben. Wählen Sie einen Kontaktweg und prüfen Sie Ihre Nachricht vor dem Versand.")}</p></div></header>
-      <div class="ct-section-body"><div class="ct-clause-grid">
-        <article class="ct-clause"><h3>WhatsApp</h3><p>{t("For general and advertising enquiries. This is not a live chat or emergency service.", "Für allgemeine Anfragen und Werbeanfragen. Dies ist kein Live-Chat oder Notfalldienst.")}</p><div class="ct-contact-action"><a class="ct-go" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{t("Open WhatsApp ↗", "WhatsApp öffnen ↗")}</a></div></article>
-        <article class="ct-clause"><h3>{t("Keep it simple", "Einfach bleiben")}</h3><p>{t("A short description is enough to start. For website feedback, the relevant page link is helpful but optional. We respond as availability permits. If you prefer a written record of your enquiry, choose email.", "Eine kurze Beschreibung genügt für den Anfang. Bei Website-Rückmeldungen ist der betreffende Seitenlink hilfreich, aber optional. Wir antworten nach Verfügbarkeit. Wenn Sie Ihre Anfrage schriftlich aufbewahren möchten, wählen Sie E-Mail.")}</p><a class="ct-route-link" href={communicationPolicyPath} data-astro-reload>{t("Read our policies →", "Unsere Richtlinien lesen →")}</a></article>
-      </div><aside class="ct-note"><p><strong>{t("Protect your personal information.", "Schützen Sie Ihre persönlichen Daten.")}</strong> {t("Do not send passwords, one-time codes, payment details, identity documents or sensitive recordings. For a data rights request, contact our privacy mailbox first. Child-related enquiries must come from a parent, legal guardian or caregiver; we do not directly involve under-16s.", "Senden Sie keine Passwörter, Einmalcodes, Zahlungsdaten, Ausweisdokumente oder sensiblen Aufnahmen. Bei Anfragen zu Datenschutzrechten wenden Sie sich zuerst an unsere Datenschutzadresse. Anfragen zu Kindern müssen von Eltern, gesetzlichen Vertretern oder Betreuungspersonen kommen; unter 16-Jährige beziehen wir nicht direkt ein.")}</p></aside></div>
+        <figure class="ct-landscape-art">
+          <img
+            class="ct-art-day"
+            src="/contact/contact-welcome-light.webp"
+            alt={t(
+              "A welcoming pelican beside a phone and letter",
+              "Ein einladender Pelikan neben einem Telefon und einem Brief"
+            )}
+            width="768"
+            height="512"
+            loading="eager"
+            decoding="async"
+          /><img
+            class="ct-art-night"
+            src="/contact/contact-welcome.webp"
+            alt={t(
+              "A welcoming pelican beside a phone and letter",
+              "Ein einladender Pelikan neben einem Telefon und einem Brief"
+            )}
+            width="752"
+            height="497"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      </section>
+      <section
+        class="ct-panel ct-alternating ct-alternating-reverse"
+        aria-label={t("Choose your enquiry", "Anfrage auswählen")}
+      >
+        <div class="ct-alternating-copy ct-email-copy">
+          <div class="ct-overview-heading">
+            <h2>{t("How can we help?", "Wie können wir helfen?")}</h2><p>
+              {
+                t(
+                  "Choose the contact route that fits your enquiry.",
+                  "Wählen Sie den Kontaktweg, der zu Ihrer Anfrage passt."
+                )
+              }
+            </p>
+          </div>
+          <nav
+            id="ct-navigation"
+            class="ct-navigation"
+            aria-label={t(
+              "Official email contacts",
+              "Offizielle E-Mail-Kontakte"
+            )}
+          >
+            {
+              channels.map(c => (
+                <article
+                  id={`contact-${c.id}`}
+                  class={`ct-nav-card ct-${c.tone}`}
+                >
+                  <>
+                    <span class="ct-icon" aria-hidden="true">
+                      {c.icon}
+                    </span>
+                    <span class="ct-number" aria-hidden="true">
+                      {c.number}
+                    </span>
+                  </>
+                  <>
+                    <h2>{c.title}</h2>
+                    <p>{c.description}</p>
+                    <span class="ct-address">{c.address}</span>
+                    <div class="ct-email-actions">
+                      <>
+                        <a
+                          class="ct-go"
+                          href={emailLink(c.address, c.subject)}
+                          data-astro-reload
+                          aria-label={`${c.title}: ${c.address}`}
+                        >
+                          {t("Choose how to write ↗", "Kontaktweg wählen ↗")}
+                        </a>
+                        <button
+                          type="button"
+                          class="ct-copy-address"
+                          data-ct-copy={c.address}
+                          data-ct-done={t("Copied", "Kopiert")}
+                          data-ct-fail={t(
+                            "Select address to copy",
+                            "Adresse zum Kopieren auswählen"
+                          )}
+                        >
+                          {t("Copy address", "Adresse kopieren")}
+                        </button>
+                      </>
+                    </div>
+                  </>
+                </article>
+              ))
+            }
+          </nav>
+          <p class="ct-mail-help">
+            {
+              t(
+                "Choose direct contact, webmail or your own email app.",
+                "Wählen Sie direkten Kontakt, Webmail oder Ihre eigene E-Mail-App."
+              )
+            }
+          </p>
+        </div>
+        <figure class="ct-landscape-art">
+          <img
+            class="ct-art-day"
+            src="/contact/contact-channels-light.webp"
+            alt={t(
+              "Four illustrated correspondence channels",
+              "Vier illustrierte Kontaktwege"
+            )}
+            width="768"
+            height="512"
+            loading="lazy"
+            decoding="async"
+          /><img
+            class="ct-art-night"
+            src="/contact/contact-channels.webp"
+            alt={t(
+              "Four illustrated correspondence channels",
+              "Vier illustrierte Kontaktwege"
+            )}
+            width="753"
+            height="497"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </section>
+      <section
+        id="ct-direct"
+        class="ct-panel ct-alternating"
+        aria-labelledby="ct-direct-title"
+      >
+        <div class="ct-alternating-copy">
+          <header class="ct-section-head">
+            <p class="ct-kicker">
+              {t("DIRECT CORRESPONDENCE", "DIREKTER KONTAKT")}
+            </p><div class="ct-section-intro">
+              <h2 id="ct-direct-title">
+                {t("Prefer a conversation?", "Lieber direkt schreiben?")}
+              </h2><p>
+                {
+                  t(
+                    "Use WhatsApp for general questions, or email the relevant contact above. Choose a contact method and review your message before sending.",
+                    "Nutzen Sie WhatsApp für allgemeine Fragen oder die passende E-Mail-Adresse oben. Wählen Sie einen Kontaktweg und prüfen Sie Ihre Nachricht vor dem Versand."
+                  )
+                }
+              </p>
+            </div>
+          </header>
+          <div class="ct-section-body">
+            <div class="ct-clause-grid">
+              <article class="ct-clause">
+                <h3>WhatsApp</h3><p>
+                  {
+                    t(
+                      "For general and advertising enquiries. This is not a live chat or emergency service.",
+                      "Für allgemeine Anfragen und Werbeanfragen. Dies ist kein Live-Chat oder Notfalldienst."
+                    )
+                  }
+                </p><div class="ct-contact-action">
+                  <a
+                    class="ct-go"
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{t("Open WhatsApp ↗", "WhatsApp öffnen ↗")}</a
+                  >
+                </div>
+              </article>
+              <article class="ct-clause">
+                <h3>{t("Keep it simple", "Einfach bleiben")}</h3><p>
+                  {
+                    t(
+                      "A short description is enough to start. For website feedback, the relevant page link is helpful but optional. We respond as availability permits. If you prefer a written record of your enquiry, choose email.",
+                      "Eine kurze Beschreibung genügt für den Anfang. Bei Website-Rückmeldungen ist der betreffende Seitenlink hilfreich, aber optional. Wir antworten nach Verfügbarkeit. Wenn Sie Ihre Anfrage schriftlich aufbewahren möchten, wählen Sie E-Mail."
+                    )
+                  }
+                </p><a
+                  class="ct-route-link"
+                  href={communicationPolicyPath}
+                  data-astro-reload
+                  >{t("Read our policies →", "Unsere Richtlinien lesen →")}</a
+                >
+              </article>
+            </div><aside class="ct-note">
+              <p>
+                <strong
+                  >{
+                    t(
+                      "Protect your personal information.",
+                      "Schützen Sie Ihre persönlichen Daten."
+                    )
+                  }</strong
+                >
+                {
+                  t(
+                    "Do not send passwords, one-time codes, payment details, identity documents or sensitive recordings. For a data rights request, contact our privacy mailbox first. Child-related enquiries must come from a parent, legal guardian or caregiver; we do not directly involve under-16s.",
+                    "Senden Sie keine Passwörter, Einmalcodes, Zahlungsdaten, Ausweisdokumente oder sensiblen Aufnahmen. Bei Anfragen zu Datenschutzrechten wenden Sie sich zuerst an unsere Datenschutzadresse. Anfragen zu Kindern müssen von Eltern, gesetzlichen Vertretern oder Betreuungspersonen kommen; unter 16-Jährige beziehen wir nicht direkt ein."
+                  )
+                }
+              </p>
+            </aside>
+          </div>
+        </div>
+        <figure class="ct-landscape-art">
+          <img
+            class="ct-art-day"
+            src="/contact/contact-conversation-light.webp"
+            alt={t(
+              "A pelican beside a phone with message bubbles",
+              "Ein Pelikan neben einem Telefon mit Sprechblasen"
+            )}
+            width="768"
+            height="512"
+            loading="lazy"
+            decoding="async"
+          /><img
+            class="ct-art-night"
+            src="/contact/contact-conversation.webp"
+            alt={t(
+              "A pelican beside a phone with message bubbles",
+              "Ein Pelikan neben einem Telefon mit Sprechblasen"
+            )}
+            width="752"
+            height="497"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </section>
+      <section
+        id="ct-guidance"
+        class="ct-panel ct-alternating ct-alternating-reverse"
+        aria-labelledby="ct-guidance-title"
+      >
+        <div class="ct-alternating-copy">
+          <header class="ct-section-head">
+            <p class="ct-kicker">
+              {t("FIND YOUR OWN DIRECTION", "FINDEN SIE IHREN EIGENEN WEG")}
+            </p><div class="ct-section-intro">
+              <h2 id="ct-guidance-title">
+                {
+                  t(
+                    "You may find your answer here",
+                    "Hier finden Sie vielleicht Ihre Antwort"
+                  )
+                }
+              </h2><p>
+                {
+                  t(
+                    "Explore these resources whenever convenient. You are always welcome to contact us directly.",
+                    "Entdecken Sie diese Angebote, wann immer es Ihnen passt. Sie können uns jederzeit direkt kontaktieren."
+                  )
+                }
+              </p>
+            </div>
+          </header>
+          <div class="ct-section-body">
+            <div class="ct-clause-grid">
+              <article class="ct-clause">
+                <h3>{t("Diagnostics & Guides", "Diagnose & Ratgeber")}</h3><p>
+                  {
+                    t(
+                      "Practical troubleshooting, learning and technology decisions.",
+                      "Praktische Fehlerbehebung, Lernen und Technikentscheidungen."
+                    )
+                  }
+                </p><a class="ct-route-link" href={guidePath}
+                  >{t("Start at Step 1 →", "Bei Schritt 1 beginnen →")}</a
+                >
+              </article>
+              <article class="ct-clause">
+                <h3>{t("Build My Skills", "Build My Skills")}</h3><p>
+                  {
+                    t(
+                      "Explore learning pathways and training where offered.",
+                      "Entdecken Sie Lernwege und Schulungen, sofern angeboten."
+                    )
+                  }
+                </p><a class="ct-route-link" href={skillsPath}
+                  >{t("Explore learning →", "Lernangebote entdecken →")}</a
+                >
+              </article>
+              <article class="ct-clause">
+                <h3>
+                  {t("About & Philosophy", "Über ONOCRA & Philosophie")}
+                </h3><p>
+                  {
+                    t(
+                      "Learn what guides ONOCRA's work and recommendations.",
+                      "Erfahren Sie, was die Arbeit und Empfehlungen von ONOCRA leitet."
+                    )
+                  }
+                </p><a class="ct-route-link" href={philosophyPath}
+                  >{t("Our philosophy →", "Unsere Philosophie →")}</a
+                >
+              </article>
+              <article class="ct-clause">
+                <h3>{t("Policies & Sitemap", "Richtlinien & Sitemap")}</h3><p>
+                  {
+                    t(
+                      "Privacy, editorial independence, commercial disclosures and website navigation.",
+                      "Datenschutz, redaktionelle Unabhängigkeit, geschäftliche Offenlegungen und Website-Navigation."
+                    )
+                  }
+                </p><a class="ct-route-link" href={policiesPath}
+                  >{t("Explore our policies →", "Richtlinien entdecken →")}</a
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+        <figure class="ct-landscape-art">
+          <img
+            class="ct-art-day"
+            src="/contact/contact-guidance-light.webp"
+            alt={t(
+              "A pelican with a compass, books and laptop",
+              "Ein Pelikan mit Kompass, Büchern und Laptop"
+            )}
+            width="768"
+            height="512"
+            loading="lazy"
+            decoding="async"
+          /><img
+            class="ct-art-night"
+            src="/contact/contact-guidance.webp"
+            alt={t(
+              "A pelican with a compass, books and laptop",
+              "Ein Pelikan mit Kompass, Büchern und Laptop"
+            )}
+            width="753"
+            height="497"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </section>
     </div>
-      <figure class="ct-landscape-art"><img class="ct-art-day" src="/contact/contact-conversation-light.webp" alt={t("A pelican beside a phone with message bubbles", "Ein Pelikan neben einem Telefon mit Sprechblasen")} width="768" height="512" loading="lazy" decoding="async" /><img class="ct-art-night" src="/contact/contact-conversation.webp" alt={t("A pelican beside a phone with message bubbles", "Ein Pelikan neben einem Telefon mit Sprechblasen")} width="752" height="497" loading="lazy" decoding="async" /></figure>
-    </section>
-    <section id="ct-guidance" class="ct-panel ct-alternating ct-alternating-reverse" aria-labelledby="ct-guidance-title">
-      <div class="ct-alternating-copy">
-      <header class="ct-section-head"><p class="ct-kicker">{t("FIND YOUR OWN DIRECTION", "FINDEN SIE IHREN EIGENEN WEG")}</p><div class="ct-section-intro"><h2 id="ct-guidance-title">{t("You may find your answer here", "Hier finden Sie vielleicht Ihre Antwort")}</h2><p>{t("Explore these resources whenever convenient. You are always welcome to contact us directly.", "Entdecken Sie diese Angebote, wann immer es Ihnen passt. Sie können uns jederzeit direkt kontaktieren.")}</p></div></header>
-      <div class="ct-section-body"><div class="ct-clause-grid">
-        <article class="ct-clause"><h3>{t("Diagnostics & Guides", "Diagnose & Ratgeber")}</h3><p>{t("Practical troubleshooting, learning and technology decisions.", "Praktische Fehlerbehebung, Lernen und Technikentscheidungen.")}</p><a class="ct-route-link" href={guidePath}>{t("Start at Step 1 →", "Bei Schritt 1 beginnen →")}</a></article>
-        <article class="ct-clause"><h3>{t("Build My Skills", "Build My Skills")}</h3><p>{t("Explore learning pathways and training where offered.", "Entdecken Sie Lernwege und Schulungen, sofern angeboten.")}</p><a class="ct-route-link" href={skillsPath}>{t("Explore learning →", "Lernangebote entdecken →")}</a></article>
-        <article class="ct-clause"><h3>{t("About & Philosophy", "Über ONOCRA & Philosophie")}</h3><p>{t("Learn what guides ONOCRA's work and recommendations.", "Erfahren Sie, was die Arbeit und Empfehlungen von ONOCRA leitet.")}</p><a class="ct-route-link" href={philosophyPath}>{t("Our philosophy →", "Unsere Philosophie →")}</a></article>
-        <article class="ct-clause"><h3>{t("Policies & Sitemap", "Richtlinien & Sitemap")}</h3><p>{t("Privacy, editorial independence, commercial disclosures and website navigation.", "Datenschutz, redaktionelle Unabhängigkeit, geschäftliche Offenlegungen und Website-Navigation.")}</p><a class="ct-route-link" href={policiesPath}>{t("Explore our policies →", "Richtlinien entdecken →")}</a></article>
-      </div></div>
-    </div>
-      <figure class="ct-landscape-art"><img class="ct-art-day" src="/contact/contact-guidance-light.webp" alt={t("A pelican with a compass, books and laptop", "Ein Pelikan mit Kompass, Büchern und Laptop")} width="768" height="512" loading="lazy" decoding="async" /><img class="ct-art-night" src="/contact/contact-guidance.webp" alt={t("A pelican with a compass, books and laptop", "Ein Pelikan mit Kompass, Büchern und Laptop")} width="753" height="497" loading="lazy" decoding="async" /></figure>
-    </section>
-    </div>
-    <section id="ct-advertising" class="ct-panel ct-bottom-panel" aria-labelledby="ct-advertising-title">
-      <header class="ct-section-head"><p class="ct-kicker">{t("RESPONSIBLE COMMERCIAL RELATIONSHIPS", "VERANTWORTUNGSVOLLE GESCHÄFTSBEZIEHUNGEN")}</p><div class="ct-section-intro"><h2 id="ct-advertising-title">{t("Advertising & brand opportunities", "Werbung & Markenkooperationen")}</h2><p>{t("Connect with ONOCRA to discuss relevant advertising placements, sponsorship or other commercial opportunities within our technology-focused domains.", "Kontaktieren Sie ONOCRA, um passende Werbeplätze, Sponsoring oder andere geschäftliche Möglichkeiten in unseren Technologiebereichen zu besprechen.")}</p></div></header>
+    <section
+      id="ct-advertising"
+      class="ct-panel ct-bottom-panel"
+      aria-labelledby="ct-advertising-title"
+    >
+      <header class="ct-section-head">
+        <p class="ct-kicker">
+          {
+            t(
+              "RESPONSIBLE COMMERCIAL RELATIONSHIPS",
+              "VERANTWORTUNGSVOLLE GESCHÄFTSBEZIEHUNGEN"
+            )
+          }
+        </p><div class="ct-section-intro">
+          <h2 id="ct-advertising-title">
+            {
+              t(
+                "Advertising & brand opportunities",
+                "Werbung & Markenkooperationen"
+              )
+            }
+          </h2><p>
+            {
+              t(
+                "Connect with ONOCRA to discuss relevant advertising placements, sponsorship or other commercial opportunities within our technology-focused domains.",
+                "Kontaktieren Sie ONOCRA, um passende Werbeplätze, Sponsoring oder andere geschäftliche Möglichkeiten in unseren Technologiebereichen zu besprechen."
+              )
+            }
+          </p>
+        </div>
+      </header>
       <div class="ct-section-body ct-advertising-grid">
-        <article class="ct-clause"><h3>{t("Advertise with responsibility", "Verantwortungsvoll werben")}</h3><p>{t("We welcome proposals that are relevant to our audience and compatible with our policies. Commercial relationships do not determine our research, reviews, rankings or recommendations. Paid placements are clearly identified.", "Wir begrüßen Vorschläge, die für unser Publikum relevant und mit unseren Richtlinien vereinbar sind. Geschäftliche Beziehungen bestimmen nicht unsere Forschung, Tests, Ranglisten oder Empfehlungen. Bezahlte Platzierungen werden klar gekennzeichnet.")}</p><a class="ct-route-link" href={policiesPath}>{t("Read our commercial policies →", "Unsere Geschäftsrichtlinien lesen →")}</a></article>
-        <article class="ct-clause"><h3>{t("Advertising enquiries", "Werbeanfragen")}</h3><p>{t("Tell us briefly about your brand, campaign and intended audience. We can discuss suitable formats and availability by email or WhatsApp. No lengthy application is necessary.", "Beschreiben Sie kurz Ihre Marke, Kampagne und Zielgruppe. Geeignete Formate und Verfügbarkeit besprechen wir per E-Mail oder WhatsApp. Ein langes Bewerbungsformular ist nicht erforderlich.")}</p><a class="ct-address ct-advert-address" href={emailLink(advertisingAddress,advertisingSubject)} data-astro-reload>{advertisingAddress}</a><div class="ct-advert-actions"><a class="ct-go" href={emailLink(advertisingAddress,advertisingSubject)} data-astro-reload>{t("Email advertising ↗", "Werbeanfrage per E-Mail ↗")}</a><button type="button" class="ct-copy-address" data-ct-copy={advertisingAddress} data-ct-done={t("Copied", "Kopiert")} data-ct-fail={t("Select address to copy", "Adresse zum Kopieren auswählen")}>{t("Copy address", "Adresse kopieren")}</button><a class="ct-go ct-wa-action" href={advertisingWhatsappUrl} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.55 15.02L2 22l5.12-1.4A10 10 0 1 0 12.04 2Zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.4-.23-3.04.83.81-2.96-.26-.42a8.1 8.1 0 1 1 7.14 3.94Zm4.48-6.03c-.24-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.17-.29.19-.53.07-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.41.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.47-.28Z"/></svg> WhatsApp ↗</a></div></article>
+        <article class="ct-clause">
+          <h3>
+            {t("Advertise with responsibility", "Verantwortungsvoll werben")}
+          </h3><p>
+            {
+              t(
+                "We welcome proposals that are relevant to our audience and compatible with our policies. Commercial relationships do not determine our research, reviews, rankings or recommendations. Paid placements are clearly identified.",
+                "Wir begrüßen Vorschläge, die für unser Publikum relevant und mit unseren Richtlinien vereinbar sind. Geschäftliche Beziehungen bestimmen nicht unsere Forschung, Tests, Ranglisten oder Empfehlungen. Bezahlte Platzierungen werden klar gekennzeichnet."
+              )
+            }
+          </p><a class="ct-route-link" href={policiesPath}
+            >{
+              t(
+                "Read our commercial policies →",
+                "Unsere Geschäftsrichtlinien lesen →"
+              )
+            }</a
+          >
+        </article>
+        <article class="ct-clause">
+          <h3>{t("Advertising enquiries", "Werbeanfragen")}</h3><p>
+            {
+              t(
+                "Tell us briefly about your brand, campaign and intended audience. We can discuss suitable formats and availability by email or WhatsApp. No lengthy application is necessary.",
+                "Beschreiben Sie kurz Ihre Marke, Kampagne und Zielgruppe. Geeignete Formate und Verfügbarkeit besprechen wir per E-Mail oder WhatsApp. Ein langes Bewerbungsformular ist nicht erforderlich."
+              )
+            }
+          </p><a
+            class="ct-address ct-advert-address"
+            href={emailLink(advertisingAddress, advertisingSubject)}
+            data-astro-reload>{advertisingAddress}</a
+          ><div class="ct-advert-actions">
+            <a
+              class="ct-go"
+              href={emailLink(advertisingAddress, advertisingSubject)}
+              data-astro-reload
+              >{t("Email advertising ↗", "Werbeanfrage per E-Mail ↗")}</a
+            ><button
+              type="button"
+              class="ct-copy-address"
+              data-ct-copy={advertisingAddress}
+              data-ct-done={t("Copied", "Kopiert")}
+              data-ct-fail={t(
+                "Select address to copy",
+                "Adresse zum Kopieren auswählen"
+              )}>{t("Copy address", "Adresse kopieren")}</button
+            ><a
+              class="ct-go ct-wa-action"
+              href={advertisingWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg
+                viewBox="0 0 24 24"
+                width="23"
+                height="23"
+                aria-hidden="true"
+                fill="currentColor"
+                ><path
+                  d="M12.04 2a9.94 9.94 0 0 0-8.55 15.02L2 22l5.12-1.4A10 10 0 1 0 12.04 2Zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.4-.23-3.04.83.81-2.96-.26-.42a8.1 8.1 0 1 1 7.14 3.94Zm4.48-6.03c-.24-.12-1.45-.72-1.67-.8-.23-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.17-.29.19-.53.07-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.41.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.47-.28Z"
+                ></path></svg
+              > WhatsApp ↗</a
+            >
+          </div>
+        </article>
       </div>
     </section>
-    <aside class="ct-panel ct-advert-reserved" aria-label={t("Reserved advertising space", "Reservierter Werbeplatz")}><span>{t("Advertising space", "Werbeplatz")}</span><small>{t("Reserved for future clearly identified advertising", "Reserviert für zukünftige klar gekennzeichnete Werbung")}</small></aside>
-    <section id="stay-in-the-loop" class="ct-panel ct-bottom-panel ct-loop-panel" aria-labelledby="ct-loop-title">
-      <header class="ct-section-head"><p class="ct-kicker">{t("CONNECT · LEARN · STAY INFORMED", "VERNETZEN · LERNEN · INFORMIERT BLEIBEN")}</p><div class="ct-section-intro"><h2 id="ct-loop-title">{t("Stay in the loop", "Auf dem Laufenden bleiben")}</h2><p>{t("Useful technology, without the noise. Find our latest updates, practical household technology tips, independent research and learning opportunities on our social channels. Follow the channels that suit you or request optional email updates.", "Nützliche Technik ohne Ablenkung. Finden Sie aktuelle Informationen, praktische Techniktipps für den Haushalt, unabhängige Forschung und Lernmöglichkeiten auf unseren sozialen Kanälen. Folgen Sie den passenden Kanälen oder abonnieren Sie freiwillige E-Mail-Updates.")}</p></div></header>
-      <div style="padding:0 16px 12px"><button type="button" data-oc-subscribe-open class="ct-go">{t("Subscription & updates", "Abonnement & Neuigkeiten")} ↗</button></div>
-      <div class="ct-loop-socials" aria-label={t("Social media links", "Links zu sozialen Medien")}>
-        {socialLinks.map(social => <a class:list={[{"ct-youtube": social.name === "YouTube"}]} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label}><img src={social.image} alt="" width={social.name === "YouTube" ? 104 : 65} height={social.name === "YouTube" ? 104 : 65} loading="lazy" decoding="async" /><span>{social.label}</span></a>)}
+    <aside
+      class="ct-panel ct-advert-reserved"
+      aria-label={t("Reserved advertising space", "Reservierter Werbeplatz")}
+    >
+      <span>{t("Advertising space", "Werbeplatz")}</span><small
+        >{
+          t(
+            "Reserved for future clearly identified advertising",
+            "Reserviert für zukünftige klar gekennzeichnete Werbung"
+          )
+        }</small
+      >
+    </aside>
+    <section
+      id="stay-in-the-loop"
+      class="ct-panel ct-bottom-panel ct-loop-panel"
+      aria-labelledby="ct-loop-title"
+    >
+      <header class="ct-section-head">
+        <p class="ct-kicker">
+          {
+            t(
+              "CONNECT · LEARN · STAY INFORMED",
+              "VERNETZEN · LERNEN · INFORMIERT BLEIBEN"
+            )
+          }
+        </p><div class="ct-section-intro">
+          <h2 id="ct-loop-title">
+            {t("Stay in the loop", "Auf dem Laufenden bleiben")}
+          </h2><p>
+            {
+              t(
+                "Useful technology, without the noise. Find our latest updates, practical household technology tips, independent research and learning opportunities on our social channels. Follow the channels that suit you or request optional email updates.",
+                "Nützliche Technik ohne Ablenkung. Finden Sie aktuelle Informationen, praktische Techniktipps für den Haushalt, unabhängige Forschung und Lernmöglichkeiten auf unseren sozialen Kanälen. Folgen Sie den passenden Kanälen oder abonnieren Sie freiwillige E-Mail-Updates."
+              )
+            }
+          </p>
+        </div>
+      </header>
+      <div style="padding:0 16px 12px">
+        <button type="button" data-oc-subscribe-open class="ct-go"
+          >{t("Subscription & updates", "Abonnement & Neuigkeiten")} ↗</button
+        >
+      </div>
+      <div
+        class="ct-loop-socials"
+        aria-label={t("Social media links", "Links zu sozialen Medien")}
+      >
+        {
+          socialLinks.map(social => (
+            <a
+              class:list={[{ "ct-youtube": social.name === "YouTube" }]}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              title={social.label}
+            >
+              <>
+                <img
+                  src={social.image}
+                  alt=""
+                  width={social.name === "YouTube" ? 104 : 65}
+                  height={social.name === "YouTube" ? 104 : 65}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{social.label}</span>
+              </>
+            </a>
+          ))
+        }
       </div>
     </section>
-    <dialog id="ct-communication" class="ct-communication" aria-labelledby="ct-comm-title" data-lang={isDe ? "de" : "en"}>
-      <header><div><strong>ONOCRA.TECH</strong><h2 id="ct-comm-title">{t("We are here to help", "Wir sind für Sie da")}</h2></div><button type="button" data-close aria-label={t("Close", "Schließen")}>×</button></header>
+    <dialog
+      id="ct-communication"
+      class="ct-communication"
+      aria-labelledby="ct-comm-title"
+      data-lang={isDe ? "de" : "en"}
+    >
+      <header>
+        <div>
+          <strong>ONOCRA.TECH</strong><h2 id="ct-comm-title">
+            {t("We are here to help", "Wir sind für Sie da")}
+          </h2>
+        </div><button
+          type="button"
+          data-close
+          aria-label={t("Close", "Schließen")}>×</button
+        >
+      </header>
       <div class="ct-comm-body">
         <p id="ct-comm-address" tabindex="0"></p>
         <div class="ct-comm-options">
-          <button type="button" data-direct>{t("Contact us directly", "Direkt Kontakt aufnehmen")}</button>
-          <a data-gmail target="_blank" rel="noopener noreferrer">{t("Compose in Gmail", "In Gmail schreiben")} ↗</a>
-          <a data-outlook target="_blank" rel="noopener noreferrer">{t("Compose in Outlook", "In Outlook schreiben")} ↗</a>
-          <button type="button" data-copy>{t("Copy email address", "E-Mail-Adresse kopieren")}</button>
-          <a data-native>{t("Open your email application (optional)", "E-Mail-App öffnen (optional)")}</a>
+          <button type="button" data-direct
+            >{t("Contact us directly", "Direkt Kontakt aufnehmen")}</button
+          >
+          <a data-gmail target="_blank" rel="noopener noreferrer"
+            >{t("Compose in Gmail", "In Gmail schreiben")} ↗</a
+          >
+          <a data-outlook target="_blank" rel="noopener noreferrer"
+            >{t("Compose in Outlook", "In Outlook schreiben")} ↗</a
+          >
+          <button type="button" data-copy
+            >{t("Copy email address", "E-Mail-Adresse kopieren")}</button
+          >
+          <a data-native
+            >{
+              t(
+                "Open your email application (optional)",
+                "E-Mail-App öffnen (optional)"
+              )
+            }</a
+          >
         </div>
         <form data-contact-form hidden>
-          <label>{t("Your name (optional)", "Ihr Name (optional)")}<input name="name" maxlength="100" autocomplete="name" /></label>
-          <label>{t("Your reply email", "Ihre Antwort-E-Mail")}<input name="email" type="email" maxlength="254" autocomplete="email" required /></label>
-          <label>{t("Your message", "Ihre Nachricht")}<textarea name="message" minlength="10" maxlength="3000" rows="5" required></textarea></label>
-          <p>{t("Do not include passwords, payment details, identity documents or sensitive information. Your message and reply address will be sent via Resend to the selected ONOCRA mailbox. This is not a subscription or emergency service.", "Senden Sie keine Passwörter, Zahlungsdaten, Ausweisdokumente oder sensiblen Informationen. Ihre Nachricht und Antwortadresse werden über Resend an das gewählte ONOCRA-Postfach gesendet. Dies ist kein Abonnement oder Notfalldienst.")} <a href={communicationPolicyPath}>{t("Privacy and communication policy", "Datenschutz und Kommunikationsrichtlinie")}</a></p>
-          <label class="ct-comm-consent"><input type="checkbox" name="consent" required />{t("I agree to send my message for the purpose of handling this enquiry.", "Ich stimme dem Versand meiner Nachricht zur Bearbeitung dieser Anfrage zu.")}</label>
+          <label
+            >{t("Your name (optional)", "Ihr Name (optional)")}<input
+              name="name"
+              maxlength="100"
+              autocomplete="name"
+            /></label
+          >
+          <label
+            >{t("Your reply email", "Ihre Antwort-E-Mail")}<input
+              name="email"
+              type="email"
+              maxlength="254"
+              autocomplete="email"
+              required
+            /></label
+          >
+          <label
+            >{t("Your message", "Ihre Nachricht")}<textarea
+              name="message"
+              minlength="10"
+              maxlength="3000"
+              rows="5"
+              required></textarea></label
+          >
+          <p>
+            {
+              t(
+                "Do not include passwords, payment details, identity documents or sensitive information. Your message and reply address will be sent via Resend to the selected ONOCRA mailbox. This is not a subscription or emergency service.",
+                "Senden Sie keine Passwörter, Zahlungsdaten, Ausweisdokumente oder sensiblen Informationen. Ihre Nachricht und Antwortadresse werden über Resend an das gewählte ONOCRA-Postfach gesendet. Dies ist kein Abonnement oder Notfalldienst."
+              )
+            }
+            <a href={communicationPolicyPath}
+              >{
+                t(
+                  "Privacy and communication policy",
+                  "Datenschutz und Kommunikationsrichtlinie"
+                )
+              }</a
+            >
+          </p>
+          <label class="ct-comm-consent"
+            ><input type="checkbox" name="consent" required />{
+              t(
+                "I agree to send my message for the purpose of handling this enquiry.",
+                "Ich stimme dem Versand meiner Nachricht zur Bearbeitung dieser Anfrage zu."
+              )
+            }</label
+          >
           <div data-challenge></div>
-          <button type="submit" disabled>{t("Send message", "Nachricht senden")}</button>
+          <button type="submit" disabled
+            >{t("Send message", "Nachricht senden")}</button
+          >
         </form>
         <p data-status role="status" aria-live="polite"></p>
       </div><footer>TechnoNavigation Made Easy</footer>
@@ -162,655 +955,2446 @@ const emailLink = (address: string, subject: string) => `mailto:${address}?subje
 </Layout>
 
 <style is:inline>
-/* ONOCRA Policies V3 — Gallery / Flagship Reviews design system.
+  /* ONOCRA Policies V3 — Gallery / Flagship Reviews design system.
    No global theme changes; only the Policies page and its own locale control. */
-#main-content.ct-page.ct-gallery-style {
-  --ct-ink:#062c22;--ct-muted:#4e6259;--ct-surface:#fffdf5;--ct-sheet:#f2eee2;--ct-edge:#c9c5b2;
-  --ct-teal:#0d5c63;--ct-deep:#063d41;--ct-gold:#a87c2d;--ct-gold-text:#79591c;--ct-button:#fffdf6;--ct-buyink:#48370e;
-  --ct-rise:linear-gradient(180deg,#fffdf6 0%,#f3eee1 47%,#e8e0cc 100%);
-  --ct-teal-rise:linear-gradient(180deg,#218a8c 0%,#0d5c63 48%,#063d41 100%);
-  --ct-gold-rise:linear-gradient(180deg,#fff0c7,#e8c77e 100%);
-  --ct-bevel:inset 0 1px 1px #fffc,0 1px 0 #b0a58b,0 2px 4px #062c2214;
-  --ct-note-bg:#fff6e2;
-  box-sizing:border-box!important;width:100%!important;max-width:1600px!important;min-width:0!important;
-  margin:8px auto 1rem!important;padding:8px 36px 20px 10px!important;background:transparent!important;
-  color:var(--ct-ink)!important;font:14px/1.55 var(--font-manrope,system-ui,sans-serif);overflow-wrap:break-word;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.ct-page.ct-gallery-style{
-  --ct-ink:#f4f3e7;--ct-muted:#d6e1d9;--ct-surface:#1c302a;--ct-sheet:#253a32;--ct-edge:#526b60;
-  --ct-teal:#a2e5d9;--ct-deep:#0c403d;--ct-gold:#e1be76;--ct-gold-text:#f2d28a;--ct-button:#f6f4e8;--ct-buyink:#ffe7ab;
-  --ct-rise:linear-gradient(180deg,#374a40,#263b34 50%,#1c302a);
-  --ct-teal-rise:linear-gradient(180deg,#197b7e,#0d5c63 50%,#073e43);
-  --ct-gold-rise:linear-gradient(180deg,#665132,#45391f);
-  --ct-bevel:inset 0 1px 1px #a4b8a740,0 1px 0 #111c18,0 2px 4px #0005;
-  --ct-note-bg:#3c3323;
-}
-#main-content.ct-gallery-style *{box-sizing:border-box}
-#main-content.ct-gallery-style :is(h1,h2,h3,p,figure){margin:0;text-shadow:none!important}
-#main-content.ct-gallery-style :is(h1,h2,h3){font-family:Georgia,"Times New Roman",serif;color:var(--ct-ink)!important;line-height:1.18;font-weight:750;letter-spacing:-.015em;overflow-wrap:break-word;hyphens:auto}
-#main-content.ct-gallery-style h1{font-size:clamp(29px,3.6vw,46px)}
-#main-content.ct-gallery-style h2{font-size:clamp(22px,2.4vw,31px)}
-#main-content.ct-gallery-style h3{font-size:clamp(16px,1.45vw,20px)}
-#main-content.ct-gallery-style p{color:var(--ct-muted)!important;font-size:clamp(14px,1.06vw,15.5px);line-height:1.65;overflow-wrap:break-word}
-#main-content.ct-gallery-style strong{color:var(--ct-ink)}
-#main-content.ct-gallery-style a{color:var(--ct-teal);text-underline-offset:3px;overflow-wrap:anywhere}
-#main-content.ct-gallery-style :is(a,button,summary):focus-visible{outline:3px solid var(--ct-gold);outline-offset:3px}
-#main-content.ct-gallery-style :is(section[id],#ct-title,#ct-navigation,#editorial,#phone-pricing-policy){scroll-margin-top:calc(var(--onocra-header-height,110px) + 14px)}
-html:has(.hubbar) #main-content.ct-gallery-style :is(section[id],#ct-title,#ct-navigation,#editorial,#phone-pricing-policy){scroll-margin-top:12px}
-#main-content.ct-gallery-style .ct-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ct-muted);margin:0 0 10px}
-#main-content.ct-gallery-style .ct-crumb a{text-decoration:none;font-weight:650}
-#main-content.ct-gallery-style .ct-panel{width:100%;min-width:0;margin:0 0 13px;padding:0;border:1px solid var(--ct-edge);border-radius:12px;overflow:hidden;background:var(--ct-surface);box-shadow:0 2px 5px #062c221d,inset 0 0 0 2px #ffffff22}
-#main-content.ct-gallery-style .ct-hero{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:stretch;gap:12px;padding:12px;background:var(--ct-sheet)}
-#main-content.ct-gallery-style .ct-hero-copy{display:flex;flex-direction:column;justify-content:center;gap:10px;border:1px solid var(--ct-edge);border-radius:10px;background:var(--ct-surface);padding:clamp(18px,2.5vw,32px)}
-#main-content.ct-gallery-style .ct-hero-copy h1{padding:0 0 9px;border-bottom:1px solid var(--ct-gold)}
-#main-content.ct-gallery-style .ct-hero-copy .ct-kicker{font:800 11px/1.4 var(--font-manrope,system-ui,sans-serif);letter-spacing:.12em;color:var(--ct-gold-text)!important}
-#main-content.ct-gallery-style .ct-deck{font-family:Georgia,serif;color:var(--ct-ink)!important;font-size:clamp(18px,2vw,24px);font-style:italic}
-#main-content.ct-gallery-style .ct-hero-copy .ct-small{font-family:Georgia,serif;font-style:italic;color:var(--ct-gold-text)!important;font-weight:700;padding-top:8px;border-top:1px solid var(--ct-edge)}
-#main-content.ct-gallery-style .ct-hero-art{margin:0;display:grid;place-items:center;border:1px solid var(--ct-edge);border-radius:10px;min-height:240px;background:radial-gradient(ellipse at 50% 30%,#fdf9e9,#e9dfc9);overflow:hidden;padding:10px}
-#main-content.ct-gallery-style .ct-hero-art img{display:block;width:100%;height:auto;max-height:330px;max-width:440px;object-fit:contain}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.ct-gallery-style .ct-hero-art{background:radial-gradient(ellipse at 50% 30%,#5d6a5e,#303b35 78%)}
-#main-content.ct-gallery-style .ct-overview-heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ct-gold);padding:4px 2px 8px;margin:0 0 9px}
-#main-content.ct-gallery-style .ct-overview-heading h2{font-size:clamp(21px,2vw,27px)}
-#main-content.ct-gallery-style .ct-overview-heading p{padding-left:12px;border-left:1px solid var(--ct-gold);font-size:13px;font-style:italic}
-#main-content.ct-gallery-style .ct-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 16px}
-#main-content.ct-gallery-style .ct-nav-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:148px;padding:13px;border:1px solid var(--ct-edge);border-top:3px solid var(--ct-gold);border-radius:9px;background:var(--ct-rise);box-shadow:var(--ct-bevel);color:var(--ct-ink);text-decoration:none}
-#main-content.ct-gallery-style .ct-nav-card:hover{border-color:var(--ct-gold);filter:brightness(1.025)}
-#main-content.ct-gallery-style .ct-nav-card h2{font:750 clamp(15px,1.38vw,19px)/1.27 Georgia,serif;letter-spacing:0}
-#main-content.ct-gallery-style .ct-nav-card p{font-size:13px;line-height:1.45}
-#main-content.ct-gallery-style .ct-icon{display:grid;place-items:center;width:37px;height:34px;border-radius:7px;border:1px solid #0d5c63;background:var(--ct-teal-rise);color:#fff5d8;font-size:19px;box-shadow:inset 0 1px 1px #ffffff55}
-#main-content.ct-gallery-style .ct-number{position:absolute;right:12px;top:12px;color:var(--ct-gold-text);font-size:12px;font-weight:800}
-#main-content.ct-gallery-style .ct-go{margin-top:auto;display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;border:1px solid #0d5c63;border-radius:6px;background:var(--ct-teal-rise);color:var(--ct-button);font-size:12px;font-weight:750;box-shadow:inset 0 1px 1px #ffffff40}
-#main-content.ct-gallery-style .ct-section-head{margin:0;background:var(--ct-surface)}
-#main-content.ct-gallery-style .ct-section-head>.ct-kicker{display:block;width:100%;padding:9px 16px;margin:0;background:var(--ct-teal-rise);color:#fffdf6!important;font:800 12px/1.4 var(--font-manrope,system-ui,sans-serif);letter-spacing:.095em;border-bottom:1px solid var(--ct-deep);box-shadow:inset 0 1px 1px #ffffff55;overflow-wrap:break-word}
-#main-content.ct-gallery-style .ct-section-intro{display:grid;gap:8px;padding:clamp(14px,1.7vw,22px) clamp(12px,1.75vw,22px) 13px;border-bottom:1px solid var(--ct-edge)}
-#main-content.ct-gallery-style .ct-section-intro p{max-width:100ch}
-#main-content.ct-gallery-style .ct-section-body{padding:clamp(12px,1.5vw,20px);display:grid;gap:12px}
-#main-content.ct-gallery-style .ct-feature{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:stretch;min-width:0}
-#main-content.ct-gallery-style .ct-feature-copy{display:grid;align-content:start;gap:9px}
-#main-content.ct-gallery-style .ct-feature-reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
-#main-content.ct-gallery-style .ct-feature-reverse .ct-feature-art{grid-row:1;grid-column:1}
-#main-content.ct-gallery-style .ct-feature-reverse .ct-feature-copy{grid-row:1;grid-column:2}
-#main-content.ct-gallery-style .ct-feature-art{margin:0;background:var(--ct-sheet);border:1px solid var(--ct-edge);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-self:start;box-shadow:0 2px 5px #062c2218}
-#main-content.ct-gallery-style .ct-feature-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#f0e7d3}
-#main-content.ct-gallery-style .ct-feature-art figcaption{display:grid;gap:3px;padding:10px 13px;border-top:1px solid var(--ct-gold);background:var(--ct-rise)}
-#main-content.ct-gallery-style .ct-feature-art figcaption span{color:var(--ct-gold-text);font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:.095em}
-#main-content.ct-gallery-style .ct-feature-art figcaption strong{font:750 clamp(15px,1.55vw,20px)/1.3 Georgia,serif}
-#main-content.ct-gallery-style .ct-clause-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
-#main-content.ct-gallery-style .ct-clause{padding:clamp(13px,1.35vw,18px);background:var(--ct-surface);border:1px solid var(--ct-edge);border-radius:9px;box-shadow:0 2px 4px #062c2210;min-width:0;overflow-wrap:break-word}
-#main-content.ct-gallery-style .ct-clause-wide{grid-column:1/-1}
-#main-content.ct-gallery-style .ct-clause h3{border-bottom:1px solid var(--ct-gold);padding:0 0 8px;margin:0 0 8px;line-height:1.27}
-#main-content.ct-gallery-style .ct-clause p+p{margin-top:10px;padding-top:10px;border-top:1px solid var(--ct-edge)}
-#main-content.ct-gallery-style .ct-clause a{font-weight:650;text-decoration:underline}
-#main-content.ct-gallery-style .ct-note{border:1px solid var(--ct-edge);border-left:3px solid var(--ct-gold);background:var(--ct-note-bg);padding:13px 15px;border-radius:8px;font-size:14px}
-#main-content.ct-gallery-style .ct-anchor{display:block;height:0}
-#main-content.ct-gallery-style .ct-section-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:9px;border-top:1px solid var(--ct-edge)}
-#main-content.ct-gallery-style :is(.ct-top,.ct-contact){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:1px solid #0d5c63;border-radius:7px;background:var(--ct-teal-rise);color:var(--ct-button)!important;box-shadow:var(--ct-bevel);font:750 12px/1.3 var(--font-manrope,system-ui,sans-serif);text-decoration:none;text-align:center}
-#main-content.ct-gallery-style :is(.ct-top,.ct-contact):hover{filter:brightness(1.06);border-color:var(--ct-gold)}
-#main-content.ct-gallery-style .ct-learning-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-#main-content.ct-gallery-style .ct-learning-flow>div{display:grid;gap:7px;padding:14px;border:1px solid var(--ct-edge);border-radius:9px;background:var(--ct-rise);box-shadow:var(--ct-bevel)}
-#main-content.ct-gallery-style .ct-learning-flow span{font-size:11px;letter-spacing:.1em;font-weight:800;color:var(--ct-gold-text)}
-#main-content.ct-gallery-style .ct-learning-flow strong{font:750 19px/1.25 Georgia,serif}
-#main-content.ct-gallery-style .ct-learning-flow p{font-size:13px;line-height:1.45}
-#main-content.ct-gallery-style .ct-site-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#main-content.ct-gallery-style .ct-site-card{padding:12px;border:1px solid var(--ct-edge);border-radius:9px;background:var(--ct-sheet)}
-#main-content.ct-gallery-style .ct-site-card h3{border-bottom:1px solid var(--ct-gold);padding-bottom:9px}
-#main-content.ct-gallery-style .ct-site-card ul{list-style:none;padding:0;margin:0}
-#main-content.ct-gallery-style .ct-site-card li+li{border-top:1px solid var(--ct-edge)}
-#main-content.ct-gallery-style .ct-site-card a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 0;font-size:13px;line-height:1.4;text-decoration:none}
-#main-content.ct-gallery-style .ct-site-card a:hover{text-decoration:underline}
-#main-content.ct-gallery-style .ct-site-card a span{color:var(--ct-gold-text)}
-#main-content.ct-gallery-style .ct-end{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px;background:var(--ct-rise);border-top:3px solid var(--ct-gold)}
-#main-content.ct-gallery-style .ct-end p{margin-top:6px}
-#main-content.ct-gallery-style .ct-contact{min-width:136px}
-/* Preserve the native EN/DE route choice; place it directly beneath the shared header. */
-html:has(#main-content.ct-gallery-style) .hubbar .hb-language{display:none!important}
-html:has(#main-content.ct-gallery-style) .onocra-about-lang{position:fixed;z-index:160;top:calc(var(--onocra-header-height,110px) + 10px);right:4px;display:grid;gap:3px;box-sizing:border-box;padding:3px;width:30px;background:#f2eee2;border:1px solid #c9c5b2;border-radius:8px;box-shadow:0 2px 5px #062c2214;font:800 10px/1.1 var(--font-manrope,Arial,sans-serif)}
-html:has(#main-content.ct-gallery-style) .onocra-about-lang a{display:grid;min-height:28px;place-items:center;color:#062c22;background:linear-gradient(180deg,#fffdf6,#e8e0cc);border:1px solid #c9c5b2;border-radius:5px;text-decoration:none;padding:2px}
-html:has(#main-content.ct-gallery-style) .onocra-about-lang a[aria-current="page"]{background:linear-gradient(180deg,#218a8c,#063d41);color:#fffdf6;border-color:#0d5c63}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.ct-gallery-style) .onocra-about-lang{background:#253a32;border-color:#526b60}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.ct-gallery-style) .onocra-about-lang a:not([aria-current="page"]){background:linear-gradient(180deg,#374a40,#1c302a);color:#f4f3e7;border-color:#526b60}
-html:has(#main-content.ct-gallery-style) .onocra-about-lang a:focus-visible{outline:2px solid #cfab5f;outline-offset:1px}
-html:has(#main-content.ct-gallery-style):has(.hb-menu-button[aria-expanded="true"]) .onocra-about-lang{display:none}
-@media(max-width:1050px){
- #main-content.ct-gallery-style .ct-clause-grid{grid-template-columns:minmax(0,1fr)}
- #main-content.ct-gallery-style .ct-site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:850px){
- #main-content.ct-gallery-style .ct-navigation{grid-template-columns:repeat(2,minmax(0,1fr))}
- #main-content.ct-gallery-style .ct-hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
- #main-content.ct-gallery-style .ct-feature{grid-template-columns:minmax(0,1fr)}
- #main-content.ct-gallery-style .ct-feature-reverse :is(.ct-feature-art,.ct-feature-copy){grid-column:auto;grid-row:auto}
- #main-content.ct-gallery-style .ct-feature-art{width:min(100%,560px);justify-self:center}
-}
-@media(max-width:660px){
- #main-content.ct-gallery-style{margin:4px auto 1rem!important;padding:6px 36px 14px 6px!important}
- #main-content.ct-gallery-style .ct-hero{grid-template-columns:minmax(0,1fr);gap:9px;padding:9px}
- #main-content.ct-gallery-style .ct-hero-art{min-height:0}
- #main-content.ct-gallery-style .ct-hero-art img{max-width:290px;max-height:235px}
- #main-content.ct-gallery-style .ct-learning-flow{grid-template-columns:minmax(0,1fr)}
- #main-content.ct-gallery-style .ct-overview-heading p{border-left:0;padding:0}
-}
-@media(max-width:480px){
- #main-content.ct-gallery-style :is(.ct-navigation,.ct-site-grid){grid-template-columns:minmax(0,1fr)}
- #main-content.ct-gallery-style .ct-nav-card{min-height:0;gap:5px;padding:12px}
- #main-content.ct-gallery-style .ct-nav-card h2{font-size:17px}
- #main-content.ct-gallery-style .ct-section-intro{padding:13px 11px}
- #main-content.ct-gallery-style .ct-section-body{padding:10px}
- #main-content.ct-gallery-style .ct-hero-copy{padding:16px}
- #main-content.ct-gallery-style .ct-section-head>.ct-kicker{padding:8px 11px}
-}
-@media(prefers-reduced-motion:reduce){#main-content.ct-gallery-style *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  #main-content.ct-page.ct-gallery-style {
+    --ct-ink: #062c22;
+    --ct-muted: #4e6259;
+    --ct-surface: #fffdf5;
+    --ct-sheet: #f2eee2;
+    --ct-edge: #c9c5b2;
+    --ct-teal: #0d5c63;
+    --ct-deep: #063d41;
+    --ct-gold: #a87c2d;
+    --ct-gold-text: #79591c;
+    --ct-button: #fffdf6;
+    --ct-buyink: #48370e;
+    --ct-rise: linear-gradient(180deg, #fffdf6 0%, #f3eee1 47%, #e8e0cc 100%);
+    --ct-teal-rise: linear-gradient(
+      180deg,
+      #218a8c 0%,
+      #0d5c63 48%,
+      #063d41 100%
+    );
+    --ct-gold-rise: linear-gradient(180deg, #fff0c7, #e8c77e 100%);
+    --ct-bevel: inset 0 1px 1px #fffc, 0 1px 0 #b0a58b, 0 2px 4px #062c2214;
+    --ct-note-bg: #fff6e2;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1600px !important;
+    min-width: 0 !important;
+    margin: 8px auto 1rem !important;
+    padding: 8px 36px 20px 10px !important;
+    background: transparent !important;
+    color: var(--ct-ink) !important;
+    font: 14px/1.55 var(--font-manrope, system-ui, sans-serif);
+    overflow-wrap: break-word;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.ct-page.ct-gallery-style {
+    --ct-ink: #f4f3e7;
+    --ct-muted: #d6e1d9;
+    --ct-surface: #1c302a;
+    --ct-sheet: #253a32;
+    --ct-edge: #526b60;
+    --ct-teal: #a2e5d9;
+    --ct-deep: #0c403d;
+    --ct-gold: #e1be76;
+    --ct-gold-text: #f2d28a;
+    --ct-button: #f6f4e8;
+    --ct-buyink: #ffe7ab;
+    --ct-rise: linear-gradient(180deg, #374a40, #263b34 50%, #1c302a);
+    --ct-teal-rise: linear-gradient(180deg, #197b7e, #0d5c63 50%, #073e43);
+    --ct-gold-rise: linear-gradient(180deg, #665132, #45391f);
+    --ct-bevel: inset 0 1px 1px #a4b8a740, 0 1px 0 #111c18, 0 2px 4px #0005;
+    --ct-note-bg: #3c3323;
+  }
+  #main-content.ct-gallery-style * {
+    box-sizing: border-box;
+  }
+  #main-content.ct-gallery-style :is(h1, h2, h3, p, figure) {
+    margin: 0;
+    text-shadow: none !important;
+  }
+  #main-content.ct-gallery-style :is(h1, h2, h3) {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ct-ink) !important;
+    line-height: 1.18;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  #main-content.ct-gallery-style h1 {
+    font-size: clamp(29px, 3.6vw, 46px);
+  }
+  #main-content.ct-gallery-style h2 {
+    font-size: clamp(22px, 2.4vw, 31px);
+  }
+  #main-content.ct-gallery-style h3 {
+    font-size: clamp(16px, 1.45vw, 20px);
+  }
+  #main-content.ct-gallery-style p {
+    color: var(--ct-muted) !important;
+    font-size: clamp(14px, 1.06vw, 15.5px);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+  #main-content.ct-gallery-style strong {
+    color: var(--ct-ink);
+  }
+  #main-content.ct-gallery-style a {
+    color: var(--ct-teal);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  #main-content.ct-gallery-style :is(a, button, summary):focus-visible {
+    outline: 3px solid var(--ct-gold);
+    outline-offset: 3px;
+  }
+  #main-content.ct-gallery-style
+    :is(
+      section[id],
+      #ct-title,
+      #ct-navigation,
+      #editorial,
+      #phone-pricing-policy
+    ) {
+    scroll-margin-top: calc(var(--onocra-header-height, 110px) + 14px);
+  }
+  html:has(.hubbar)
+    #main-content.ct-gallery-style
+    :is(
+      section[id],
+      #ct-title,
+      #ct-navigation,
+      #editorial,
+      #phone-pricing-policy
+    ) {
+    scroll-margin-top: 12px;
+  }
+  #main-content.ct-gallery-style .ct-crumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ct-muted);
+    margin: 0 0 10px;
+  }
+  #main-content.ct-gallery-style .ct-crumb a {
+    text-decoration: none;
+    font-weight: 650;
+  }
+  #main-content.ct-gallery-style .ct-panel {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 13px;
+    padding: 0;
+    border: 1px solid var(--ct-edge);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--ct-surface);
+    box-shadow:
+      0 2px 5px #062c221d,
+      inset 0 0 0 2px #ffffff22;
+  }
+  #main-content.ct-gallery-style .ct-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+    background: var(--ct-sheet);
+  }
+  #main-content.ct-gallery-style .ct-hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--ct-edge);
+    border-radius: 10px;
+    background: var(--ct-surface);
+    padding: clamp(18px, 2.5vw, 32px);
+  }
+  #main-content.ct-gallery-style .ct-hero-copy h1 {
+    padding: 0 0 9px;
+    border-bottom: 1px solid var(--ct-gold);
+  }
+  #main-content.ct-gallery-style .ct-hero-copy .ct-kicker {
+    font: 800 11px/1.4 var(--font-manrope, system-ui, sans-serif);
+    letter-spacing: 0.12em;
+    color: var(--ct-gold-text) !important;
+  }
+  #main-content.ct-gallery-style .ct-deck {
+    font-family: Georgia, serif;
+    color: var(--ct-ink) !important;
+    font-size: clamp(18px, 2vw, 24px);
+    font-style: italic;
+  }
+  #main-content.ct-gallery-style .ct-hero-copy .ct-small {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--ct-gold-text) !important;
+    font-weight: 700;
+    padding-top: 8px;
+    border-top: 1px solid var(--ct-edge);
+  }
+  #main-content.ct-gallery-style .ct-hero-art {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--ct-edge);
+    border-radius: 10px;
+    min-height: 240px;
+    background: radial-gradient(ellipse at 50% 30%, #fdf9e9, #e9dfc9);
+    overflow: hidden;
+    padding: 10px;
+  }
+  #main-content.ct-gallery-style .ct-hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 330px;
+    max-width: 440px;
+    object-fit: contain;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.ct-gallery-style
+    .ct-hero-art {
+    background: radial-gradient(ellipse at 50% 30%, #5d6a5e, #303b35 78%);
+  }
+  #main-content.ct-gallery-style .ct-overview-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--ct-gold);
+    padding: 4px 2px 8px;
+    margin: 0 0 9px;
+  }
+  #main-content.ct-gallery-style .ct-overview-heading h2 {
+    font-size: clamp(21px, 2vw, 27px);
+  }
+  #main-content.ct-gallery-style .ct-overview-heading p {
+    padding-left: 12px;
+    border-left: 1px solid var(--ct-gold);
+    font-size: 13px;
+    font-style: italic;
+  }
+  #main-content.ct-gallery-style .ct-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin: 0 0 16px;
+  }
+  #main-content.ct-gallery-style .ct-nav-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-height: 148px;
+    padding: 13px;
+    border: 1px solid var(--ct-edge);
+    border-top: 3px solid var(--ct-gold);
+    border-radius: 9px;
+    background: var(--ct-rise);
+    box-shadow: var(--ct-bevel);
+    color: var(--ct-ink);
+    text-decoration: none;
+  }
+  #main-content.ct-gallery-style .ct-nav-card:hover {
+    border-color: var(--ct-gold);
+    filter: brightness(1.025);
+  }
+  #main-content.ct-gallery-style .ct-nav-card h2 {
+    font:
+      750 clamp(15px, 1.38vw, 19px)/1.27 Georgia,
+      serif;
+    letter-spacing: 0;
+  }
+  #main-content.ct-gallery-style .ct-nav-card p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  #main-content.ct-gallery-style .ct-icon {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 34px;
+    border-radius: 7px;
+    border: 1px solid #0d5c63;
+    background: var(--ct-teal-rise);
+    color: #fff5d8;
+    font-size: 19px;
+    box-shadow: inset 0 1px 1px #ffffff55;
+  }
+  #main-content.ct-gallery-style .ct-number {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    color: var(--ct-gold-text);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  #main-content.ct-gallery-style .ct-go {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 5px 10px;
+    border: 1px solid #0d5c63;
+    border-radius: 6px;
+    background: var(--ct-teal-rise);
+    color: var(--ct-button);
+    font-size: 12px;
+    font-weight: 750;
+    box-shadow: inset 0 1px 1px #ffffff40;
+  }
+  #main-content.ct-gallery-style .ct-section-head {
+    margin: 0;
+    background: var(--ct-surface);
+  }
+  #main-content.ct-gallery-style .ct-section-head > .ct-kicker {
+    display: block;
+    width: 100%;
+    padding: 9px 16px;
+    margin: 0;
+    background: var(--ct-teal-rise);
+    color: #fffdf6 !important;
+    font: 800 12px/1.4 var(--font-manrope, system-ui, sans-serif);
+    letter-spacing: 0.095em;
+    border-bottom: 1px solid var(--ct-deep);
+    box-shadow: inset 0 1px 1px #ffffff55;
+    overflow-wrap: break-word;
+  }
+  #main-content.ct-gallery-style .ct-section-intro {
+    display: grid;
+    gap: 8px;
+    padding: clamp(14px, 1.7vw, 22px) clamp(12px, 1.75vw, 22px) 13px;
+    border-bottom: 1px solid var(--ct-edge);
+  }
+  #main-content.ct-gallery-style .ct-section-intro p {
+    max-width: 100ch;
+  }
+  #main-content.ct-gallery-style .ct-section-body {
+    padding: clamp(12px, 1.5vw, 20px);
+    display: grid;
+    gap: 12px;
+  }
+  #main-content.ct-gallery-style .ct-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    min-width: 0;
+  }
+  #main-content.ct-gallery-style .ct-feature-copy {
+    display: grid;
+    align-content: start;
+    gap: 9px;
+  }
+  #main-content.ct-gallery-style .ct-feature-reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  }
+  #main-content.ct-gallery-style .ct-feature-reverse .ct-feature-art {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  #main-content.ct-gallery-style .ct-feature-reverse .ct-feature-copy {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #main-content.ct-gallery-style .ct-feature-art {
+    margin: 0;
+    background: var(--ct-sheet);
+    border: 1px solid var(--ct-edge);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    box-shadow: 0 2px 5px #062c2218;
+  }
+  #main-content.ct-gallery-style .ct-feature-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    background: #f0e7d3;
+  }
+  #main-content.ct-gallery-style .ct-feature-art figcaption {
+    display: grid;
+    gap: 3px;
+    padding: 10px 13px;
+    border-top: 1px solid var(--ct-gold);
+    background: var(--ct-rise);
+  }
+  #main-content.ct-gallery-style .ct-feature-art figcaption span {
+    color: var(--ct-gold-text);
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.095em;
+  }
+  #main-content.ct-gallery-style .ct-feature-art figcaption strong {
+    font:
+      750 clamp(15px, 1.55vw, 20px)/1.3 Georgia,
+      serif;
+  }
+  #main-content.ct-gallery-style .ct-clause-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    align-items: start;
+  }
+  #main-content.ct-gallery-style .ct-clause {
+    padding: clamp(13px, 1.35vw, 18px);
+    background: var(--ct-surface);
+    border: 1px solid var(--ct-edge);
+    border-radius: 9px;
+    box-shadow: 0 2px 4px #062c2210;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  #main-content.ct-gallery-style .ct-clause-wide {
+    grid-column: 1/-1;
+  }
+  #main-content.ct-gallery-style .ct-clause h3 {
+    border-bottom: 1px solid var(--ct-gold);
+    padding: 0 0 8px;
+    margin: 0 0 8px;
+    line-height: 1.27;
+  }
+  #main-content.ct-gallery-style .ct-clause p + p {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ct-edge);
+  }
+  #main-content.ct-gallery-style .ct-clause a {
+    font-weight: 650;
+    text-decoration: underline;
+  }
+  #main-content.ct-gallery-style .ct-note {
+    border: 1px solid var(--ct-edge);
+    border-left: 3px solid var(--ct-gold);
+    background: var(--ct-note-bg);
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  #main-content.ct-gallery-style .ct-anchor {
+    display: block;
+    height: 0;
+  }
+  #main-content.ct-gallery-style .ct-section-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 9px;
+    border-top: 1px solid var(--ct-edge);
+  }
+  #main-content.ct-gallery-style :is(.ct-top, .ct-contact) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 9px 13px;
+    border: 1px solid #0d5c63;
+    border-radius: 7px;
+    background: var(--ct-teal-rise);
+    color: var(--ct-button) !important;
+    box-shadow: var(--ct-bevel);
+    font: 750 12px/1.3 var(--font-manrope, system-ui, sans-serif);
+    text-decoration: none;
+    text-align: center;
+  }
+  #main-content.ct-gallery-style :is(.ct-top, .ct-contact):hover {
+    filter: brightness(1.06);
+    border-color: var(--ct-gold);
+  }
+  #main-content.ct-gallery-style .ct-learning-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #main-content.ct-gallery-style .ct-learning-flow > div {
+    display: grid;
+    gap: 7px;
+    padding: 14px;
+    border: 1px solid var(--ct-edge);
+    border-radius: 9px;
+    background: var(--ct-rise);
+    box-shadow: var(--ct-bevel);
+  }
+  #main-content.ct-gallery-style .ct-learning-flow span {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 800;
+    color: var(--ct-gold-text);
+  }
+  #main-content.ct-gallery-style .ct-learning-flow strong {
+    font:
+      750 19px/1.25 Georgia,
+      serif;
+  }
+  #main-content.ct-gallery-style .ct-learning-flow p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  #main-content.ct-gallery-style .ct-site-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #main-content.ct-gallery-style .ct-site-card {
+    padding: 12px;
+    border: 1px solid var(--ct-edge);
+    border-radius: 9px;
+    background: var(--ct-sheet);
+  }
+  #main-content.ct-gallery-style .ct-site-card h3 {
+    border-bottom: 1px solid var(--ct-gold);
+    padding-bottom: 9px;
+  }
+  #main-content.ct-gallery-style .ct-site-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  #main-content.ct-gallery-style .ct-site-card li + li {
+    border-top: 1px solid var(--ct-edge);
+  }
+  #main-content.ct-gallery-style .ct-site-card a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 0;
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  #main-content.ct-gallery-style .ct-site-card a:hover {
+    text-decoration: underline;
+  }
+  #main-content.ct-gallery-style .ct-site-card a span {
+    color: var(--ct-gold-text);
+  }
+  #main-content.ct-gallery-style .ct-end {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 18px;
+    background: var(--ct-rise);
+    border-top: 3px solid var(--ct-gold);
+  }
+  #main-content.ct-gallery-style .ct-end p {
+    margin-top: 6px;
+  }
+  #main-content.ct-gallery-style .ct-contact {
+    min-width: 136px;
+  }
+  /* Preserve the native EN/DE route choice; place it directly beneath the shared header. */
+  html:has(#main-content.ct-gallery-style) .hubbar .hb-language {
+    display: none !important;
+  }
+  html:has(#main-content.ct-gallery-style) .onocra-about-lang {
+    position: fixed;
+    z-index: 160;
+    top: calc(var(--onocra-header-height, 110px) + 10px);
+    right: 4px;
+    display: grid;
+    gap: 3px;
+    box-sizing: border-box;
+    padding: 3px;
+    width: 30px;
+    background: #f2eee2;
+    border: 1px solid #c9c5b2;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px #062c2214;
+    font: 800 10px/1.1 var(--font-manrope, Arial, sans-serif);
+  }
+  html:has(#main-content.ct-gallery-style) .onocra-about-lang a {
+    display: grid;
+    min-height: 28px;
+    place-items: center;
+    color: #062c22;
+    background: linear-gradient(180deg, #fffdf6, #e8e0cc);
+    border: 1px solid #c9c5b2;
+    border-radius: 5px;
+    text-decoration: none;
+    padding: 2px;
+  }
+  html:has(#main-content.ct-gallery-style)
+    .onocra-about-lang
+    a[aria-current="page"] {
+    background: linear-gradient(180deg, #218a8c, #063d41);
+    color: #fffdf6;
+    border-color: #0d5c63;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.ct-gallery-style
+    )
+    .onocra-about-lang {
+    background: #253a32;
+    border-color: #526b60;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.ct-gallery-style
+    )
+    .onocra-about-lang
+    a:not([aria-current="page"]) {
+    background: linear-gradient(180deg, #374a40, #1c302a);
+    color: #f4f3e7;
+    border-color: #526b60;
+  }
+  html:has(#main-content.ct-gallery-style) .onocra-about-lang a:focus-visible {
+    outline: 2px solid #cfab5f;
+    outline-offset: 1px;
+  }
+  html:has(#main-content.ct-gallery-style):has(
+      .hb-menu-button[aria-expanded="true"]
+    )
+    .onocra-about-lang {
+    display: none;
+  }
+  @media (max-width: 1050px) {
+    #main-content.ct-gallery-style .ct-clause-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-gallery-style .ct-site-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 850px) {
+    #main-content.ct-gallery-style .ct-navigation {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #main-content.ct-gallery-style .ct-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    }
+    #main-content.ct-gallery-style .ct-feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-gallery-style
+      .ct-feature-reverse
+      :is(.ct-feature-art, .ct-feature-copy) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    #main-content.ct-gallery-style .ct-feature-art {
+      width: min(100%, 560px);
+      justify-self: center;
+    }
+  }
+  @media (max-width: 660px) {
+    #main-content.ct-gallery-style {
+      margin: 4px auto 1rem !important;
+      padding: 6px 36px 14px 6px !important;
+    }
+    #main-content.ct-gallery-style .ct-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+      padding: 9px;
+    }
+    #main-content.ct-gallery-style .ct-hero-art {
+      min-height: 0;
+    }
+    #main-content.ct-gallery-style .ct-hero-art img {
+      max-width: 290px;
+      max-height: 235px;
+    }
+    #main-content.ct-gallery-style .ct-learning-flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-gallery-style .ct-overview-heading p {
+      border-left: 0;
+      padding: 0;
+    }
+  }
+  @media (max-width: 480px) {
+    #main-content.ct-gallery-style :is(.ct-navigation, .ct-site-grid) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-gallery-style .ct-nav-card {
+      min-height: 0;
+      gap: 5px;
+      padding: 12px;
+    }
+    #main-content.ct-gallery-style .ct-nav-card h2 {
+      font-size: 17px;
+    }
+    #main-content.ct-gallery-style .ct-section-intro {
+      padding: 13px 11px;
+    }
+    #main-content.ct-gallery-style .ct-section-body {
+      padding: 10px;
+    }
+    #main-content.ct-gallery-style .ct-hero-copy {
+      padding: 16px;
+    }
+    #main-content.ct-gallery-style .ct-section-head > .ct-kicker {
+      padding: 8px 11px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #main-content.ct-gallery-style * {
+      scroll-behavior: auto !important;
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 
+  /* V3.1: compact Policies landing and accessible large-font reading windows. */
+  html:has(main.ct-contact-page) .onocra-sidebar-nav {
+    display: none !important;
+  }
+  html:has(main.ct-contact-page) .onocra-sidebar-extra {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html:has(main.ct-contact-page) .ct-contact-sidebar {
+    display: grid;
+    gap: 9px;
+    padding: 8px 5px;
+    align-content: start;
+  }
+  html:has(main.ct-contact-page) .ct-contact-sidebar :is(a, summary) {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 9px;
+    border: 1px solid #c9c5b2;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #fffdf6, #f3eee1 47%, #e8e0cc);
+    color: #062c22;
+    box-shadow:
+      inset 0 1px 1px #fffc,
+      0 1px 0 #b0a58b,
+      0 2px 4px #062c2214;
+    text-decoration: none;
+    font: 750 12px/1.3 var(--font-manrope, Arial, sans-serif);
+    overflow-wrap: anywhere;
+  }
+  html:has(main.ct-contact-page) .ct-contact-sidebar :is(a, summary) span {
+    flex: none;
+    color: #a87c2d;
+    font-size: 17px;
+  }
+  html:has(main.ct-contact-page)
+    .ct-contact-sidebar
+    :is(a, summary).ct-side-primary {
+    background: linear-gradient(180deg, #218a8c, #0d5c63 48%, #063d41);
+    color: #fffdf6;
+    border-color: #0d5c63;
+  }
+  html:has(main.ct-contact-page)
+    .ct-contact-sidebar
+    :is(a, summary).ct-side-primary
+    span {
+    color: #ffe4a0;
+  }
+  html:has(main.ct-contact-page) .ct-contact-sidebar :is(a, summary):hover {
+    border-color: #a87c2d;
+    filter: brightness(1.05);
+  }
+  html:has(main.ct-contact-page)
+    .ct-contact-sidebar
+    :is(a, summary):focus-visible {
+    outline: 3px solid #c9a256;
+    outline-offset: 2px;
+  }
+  @media (min-width: 900px) {
+    html:has(main.ct-contact-page) {
+      --onocra-sidebar-width: 172px !important;
+    }
+    html:has(main.ct-contact-page)
+      .onocra-site-shell:has(.hubbar)
+      > .onocra-sidebar {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: var(--onocra-sidebar-width) !important;
+    }
+    html:has(main.ct-contact-page)
+      .onocra-site-shell:has(.hubbar)
+      > .onocra-site-content {
+      padding-left: var(--onocra-sidebar-width) !important;
+    }
+    html:has(main.ct-contact-page) .onocra-sidebar-inner {
+      overflow-y: auto !important;
+      padding: 7px 5px !important;
+    }
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      main.ct-contact-page
+    )
+    .onocra-sidebar {
+    background: #1c302a !important;
+    border-color: #496158 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      main.ct-contact-page
+    )
+    .ct-contact-sidebar
+    a:not(.ct-side-primary) {
+    background: linear-gradient(180deg, #374a40, #263b34 50%, #1c302a);
+    color: #f4f3e7;
+    border-color: #526b60;
+    box-shadow:
+      inset 0 1px 1px #a4b8a740,
+      0 1px 0 #111c18,
+      0 2px 4px #0005;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      main.ct-contact-page
+    )
+    .ct-contact-sidebar
+    :is(a, summary)
+    span {
+    color: #e1be76;
+  }
+  html:has(main.ct-contact-page) .onocra-about-lang {
+    z-index: 160;
+  }
+  /* Full image fit: its natural aspect ratio sets the companion box height, with no artificial cap. */
+  #main-content.ct-contact-page .ct-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  #main-content.ct-contact-page .ct-hero-art {
+    padding: 0;
+    position: relative;
+    min-height: 0;
+    aspect-ratio: 821/708;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    overflow: hidden;
+  }
+  #main-content.ct-contact-page .ct-hero-art img {
+    width: 100%;
+    height: 100%;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  #main-content.ct-contact-page .ct-nav-card {
+    min-height: 140px;
+  }
+  #main-content.ct-contact-page .ct-wordmark {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    color: var(--ct-ink);
+  }
+  #main-content.ct-contact-page .ct-brand-dot {
+    color: var(--ct-gold);
+  }
+  #main-content.ct-contact-page .ct-wordmark sup {
+    display: inline;
+    font: 800 0.58em/0 var(--font-manrope, Arial, sans-serif);
+    letter-spacing: 0.045em;
+    vertical-align: super;
+    position: static;
+    top: auto;
+    color: inherit;
+  }
 
-/* V3.1: compact Policies landing and accessible large-font reading windows. */
-html:has(main.ct-contact-page) .onocra-sidebar-nav{display:none!important}
-html:has(main.ct-contact-page) .onocra-sidebar-extra{display:block!important;margin:0!important;padding:0!important}
-html:has(main.ct-contact-page) .ct-contact-sidebar{display:grid;gap:9px;padding:8px 5px;align-content:start}
-html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary){display:flex;position:relative;align-items:center;gap:8px;min-width:0;min-height:42px;padding:9px 9px;border:1px solid #c9c5b2;border-radius:7px;background:linear-gradient(180deg,#fffdf6,#f3eee1 47%,#e8e0cc);color:#062c22;box-shadow:inset 0 1px 1px #fffc,0 1px 0 #b0a58b,0 2px 4px #062c2214;text-decoration:none;font:750 12px/1.3 var(--font-manrope,Arial,sans-serif);overflow-wrap:anywhere}
-html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary) span{flex:none;color:#a87c2d;font-size:17px}
-html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary).ct-side-primary{background:linear-gradient(180deg,#218a8c,#0d5c63 48%,#063d41);color:#fffdf6;border-color:#0d5c63}
-html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary).ct-side-primary span{color:#ffe4a0}
-html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary):hover{border-color:#a87c2d;filter:brightness(1.05)}
-html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary):focus-visible{outline:3px solid #c9a256;outline-offset:2px}
-@media(min-width:900px){
-  html:has(main.ct-contact-page){--onocra-sidebar-width:172px!important}
-  html:has(main.ct-contact-page) .onocra-site-shell:has(.hubbar)>.onocra-sidebar{display:block!important;visibility:visible!important;opacity:1!important;width:var(--onocra-sidebar-width)!important}
-  html:has(main.ct-contact-page) .onocra-site-shell:has(.hubbar)>.onocra-site-content{padding-left:var(--onocra-sidebar-width)!important}
-  html:has(main.ct-contact-page) .onocra-sidebar-inner{overflow-y:auto!important;padding:7px 5px!important}
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(main.ct-contact-page) .onocra-sidebar{background:#1c302a!important;border-color:#496158!important}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(main.ct-contact-page) .ct-contact-sidebar a:not(.ct-side-primary){background:linear-gradient(180deg,#374a40,#263b34 50%,#1c302a);color:#f4f3e7;border-color:#526b60;box-shadow:inset 0 1px 1px #a4b8a740,0 1px 0 #111c18,0 2px 4px #0005}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary) span{color:#e1be76}
-html:has(main.ct-contact-page) .onocra-about-lang{z-index:160}
-/* Full image fit: its natural aspect ratio sets the companion box height, with no artificial cap. */
-#main-content.ct-contact-page .ct-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
-#main-content.ct-contact-page .ct-hero-art{padding:0;position:relative;min-height:0;aspect-ratio:821/708;display:grid;place-items:center;align-self:stretch;overflow:hidden}
-#main-content.ct-contact-page .ct-hero-art img{width:100%;height:100%;max-width:none!important;max-height:none!important;object-fit:contain;display:block;margin:0;padding:0}
-#main-content.ct-contact-page .ct-nav-card{min-height:140px}
-#main-content.ct-contact-page .ct-wordmark{display:inline-block;white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-weight:750;letter-spacing:-.025em;color:var(--ct-ink)}
-#main-content.ct-contact-page .ct-brand-dot{color:var(--ct-gold)}
-#main-content.ct-contact-page .ct-wordmark sup{display:inline;font:800 .58em/0 var(--font-manrope,Arial,sans-serif);letter-spacing:.045em;vertical-align:super;position:static;top:auto;color:inherit}
-
-/* V3.7: hide repeated header links only; retain the policy sidebar and its layout. */
-html:has(main.ct-contact-page) header .ct-duplicate-navigation,
-html:has(main.ct-contact-page) .hubbar .ct-duplicate-navigation {
-  display: none !important;
-}
-/* V3.8: keep the shared footer signature clear of the fixed policy sidebar.
+  /* V3.7: hide repeated header links only; retain the policy sidebar and its layout. */
+  html:has(main.ct-contact-page) header .ct-duplicate-navigation,
+  html:has(main.ct-contact-page) .hubbar .ct-duplicate-navigation {
+    display: none !important;
+  }
+  /* V3.8: keep the shared footer signature clear of the fixed policy sidebar.
    Desktop only: the footer follows the visible content column. */
-@media (min-width: 900px) {
-  html:has(main.ct-contact-page) .onocra-site-content > footer.philosophy-footer {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+  @media (min-width: 900px) {
+    html:has(main.ct-contact-page)
+      .onocra-site-content
+      > footer.philosophy-footer {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    html:has(main.ct-contact-page) footer.philosophy-footer .footer-identity {
+      margin-left: 0 !important;
+    }
   }
-  html:has(main.ct-contact-page) footer.philosophy-footer .footer-identity {
-    margin-left: 0 !important;
-  }
-}
-/* V3.11: one horizontal footer row on desktop and wider tablets.
+  /* V3.11: one horizontal footer row on desktop and wider tablets.
    Keep the footer inside the content column; retain the shared mobile layout. */
-@media (min-width: 760px) {
-  html:has(main.ct-contact-page) body footer.philosophy-footer .philosophy-footer-inner {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) !important;
-    align-items: center !important;
-    justify-items: stretch !important;
-    min-height: 76px !important;
-    height: auto !important;
-    column-gap: 10px !important;
-    row-gap: 0 !important;
-    padding: 5px 12px !important;
-    width: 100% !important;
+  @media (min-width: 760px) {
+    html:has(main.ct-contact-page)
+      body
+      footer.philosophy-footer
+      .philosophy-footer-inner {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(
+          0,
+          1fr
+        ) !important;
+      align-items: center !important;
+      justify-items: stretch !important;
+      min-height: 76px !important;
+      height: auto !important;
+      column-gap: 10px !important;
+      row-gap: 0 !important;
+      padding: 5px 12px !important;
+      width: 100% !important;
+    }
+    html:has(main.ct-contact-page)
+      body
+      footer.philosophy-footer
+      .footer-identity {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+      justify-content: flex-start !important;
+      justify-self: stretch !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      gap: 7px !important;
+    }
+    html:has(main.ct-contact-page)
+      body
+      footer.philosophy-footer
+      .footer-values {
+      flex-wrap: wrap !important;
+      white-space: normal !important;
+      justify-content: flex-start !important;
+    }
+    html:has(main.ct-contact-page) body footer.philosophy-footer .footer-links {
+      display: flex !important;
+      grid-column: 2 !important;
+      grid-row: 1 !important;
+      align-items: center !important;
+      justify-content: center !important;
+      justify-self: stretch !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      gap: 5px 10px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html:has(main.ct-contact-page)
+      body
+      footer.philosophy-footer
+      .footer-socials {
+      display: flex !important;
+      grid-column: 3 !important;
+      grid-row: 1 !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      justify-self: stretch !important;
+      flex-wrap: nowrap !important;
+      min-width: 0 !important;
+      gap: clamp(3px, 0.5vw, 9px) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html:has(main.ct-contact-page)
+      body
+      footer.philosophy-footer
+      .footer-socials
+      .social-link {
+      flex: 0 1 27px !important;
+      width: 27px !important;
+      min-width: 18px !important;
+    }
   }
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-identity {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-    justify-content: flex-start !important;
-    justify-self: stretch !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    gap: 7px !important;
+  @media (min-width: 760px) and (max-width: 1150px) {
+    html:has(main.ct-contact-page)
+      body
+      footer.philosophy-footer
+      .footer-signature {
+      width: 48px !important;
+      height: 48px !important;
+    }
+    html:has(main.ct-contact-page)
+      body
+      footer.philosophy-footer
+      .footer-socials
+      .social-link {
+      flex-basis: 21px !important;
+      width: 21px !important;
+    }
+    html:has(main.ct-contact-page) body footer.philosophy-footer .footer-links {
+      gap: 4px 7px !important;
+    }
   }
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-values {
-    flex-wrap: wrap !important;
-    white-space: normal !important;
-    justify-content: flex-start !important;
+  html:has(main.ct-contact-page) footer.philosophy-footer .footer-brand {
+    display: inline-flex !important;
+    flex-shrink: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-links {
-    display: flex !important;
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    align-items: center !important;
-    justify-content: center !important;
-    justify-self: stretch !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    gap: 5px 10px !important;
-    margin: 0 !important;
-    padding: 0 !important;
+  html:has(main.ct-contact-page) footer.philosophy-footer img.footer-signature {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    object-fit: contain;
   }
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-socials {
-    display: flex !important;
-    grid-column: 3 !important;
-    grid-row: 1 !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    justify-self: stretch !important;
-    flex-wrap: nowrap !important;
-    min-width: 0 !important;
-    gap: clamp(3px, 0.5vw, 9px) !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-socials .social-link {
-    flex: 0 1 27px !important;
-    width: 27px !important;
-    min-width: 18px !important;
-  }
-}
-@media (min-width: 760px) and (max-width: 1150px) {
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-signature {
-    width: 48px !important;
-    height: 48px !important;
-  }
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-socials .social-link {
-    flex-basis: 21px !important;
-    width: 21px !important;
-  }
-  html:has(main.ct-contact-page) body footer.philosophy-footer .footer-links {
-    gap: 4px 7px !important;
-  }
-}
-html:has(main.ct-contact-page) footer.philosophy-footer .footer-brand {
-  display: inline-flex !important;
-  flex-shrink: 0 !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-html:has(main.ct-contact-page) footer.philosophy-footer img.footer-signature {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  object-fit: contain;
-}
 
-html:has(.ct-contact-sidebar) body .onocra-sidebar .onocra-sidebar-nav {
-  display: none !important;
-}
-html:has(.ct-contact-sidebar) body .onocra-sidebar .onocra-sidebar-extra {
-  display: block !important;
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
+  html:has(.ct-contact-sidebar) body .onocra-sidebar .onocra-sidebar-nav {
+    display: none !important;
+  }
+  html:has(.ct-contact-sidebar) body .onocra-sidebar .onocra-sidebar-extra {
+    display: block !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
 
+  #main-content.ct-contact-page .ct-hero-art {
+    aspect-ratio: auto;
+    min-height: 220px;
+    max-height: 340px;
+    align-self: stretch;
+    padding: 8px;
+  }
+  #main-content.ct-contact-page .ct-hero-art img {
+    width: 100%;
+    height: 100%;
+    max-height: 320px !important;
+    object-fit: contain;
+  }
+  #main-content.ct-contact-page .ct-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #main-content.ct-contact-page .ct-nav-card {
+    min-height: 156px;
+    padding: 16px;
+    gap: 8px;
+  }
+  #main-content.ct-contact-page .ct-nav-card h2 {
+    font-size: clamp(17px, 1.65vw, 22px);
+  }
+  #main-content.ct-contact-page .ct-address {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ct-teal);
+    overflow-wrap: anywhere;
+  }
+  #main-content.ct-contact-page .ct-go {
+    min-height: 36px;
+    padding: 7px 14px;
+    align-self: flex-start;
+  }
+  #main-content.ct-contact-page .ct-contact-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  #main-content.ct-contact-page .ct-contact-action .ct-go {
+    margin-top: 4px;
+    text-decoration: none;
+    color: #fffdf6;
+  }
+  #main-content.ct-contact-page .ct-clause-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  #main-content.ct-contact-page .ct-clause {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #main-content.ct-contact-page .ct-clause h3 {
+    margin-bottom: 0;
+  }
+  #main-content.ct-contact-page .ct-route-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    min-height: 30px;
+  }
+  #main-content.ct-contact-page .ct-note p {
+    font-size: 13px;
+  }
+  #main-content.ct-contact-page .ct-sidebar-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (max-width: 660px) {
+    #main-content.ct-contact-page .ct-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-contact-page .ct-hero-art {
+      min-height: 0;
+      max-height: 250px;
+      aspect-ratio: 16/10;
+    }
+    #main-content.ct-contact-page .ct-hero-art img {
+      max-height: 235px !important;
+    }
+    #main-content.ct-contact-page .ct-clause-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    #main-content.ct-contact-page .ct-navigation {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-contact-page .ct-nav-card {
+      min-height: 0;
+    }
+  }
 
-#main-content.ct-contact-page .ct-hero-art{aspect-ratio: auto;min-height:220px;max-height:340px;align-self:stretch;padding:8px}
-#main-content.ct-contact-page .ct-hero-art img{width:100%;height:100%;max-height:320px!important;object-fit:contain}
-#main-content.ct-contact-page .ct-navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#main-content.ct-contact-page .ct-nav-card{min-height:156px;padding:16px;gap:8px}
-#main-content.ct-contact-page .ct-nav-card h2{font-size:clamp(17px,1.65vw,22px)}
-#main-content.ct-contact-page .ct-address{font-weight:700;font-size:14px;color:var(--ct-teal);overflow-wrap:anywhere}
-#main-content.ct-contact-page .ct-go{min-height:36px;padding:7px 14px;align-self:flex-start}
-#main-content.ct-contact-page .ct-contact-action{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#main-content.ct-contact-page .ct-contact-action .ct-go{margin-top:4px;text-decoration:none;color:#fffdf6}
-#main-content.ct-contact-page .ct-clause-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-#main-content.ct-contact-page .ct-clause{display:flex;flex-direction:column;gap:8px}
-#main-content.ct-contact-page .ct-clause h3{margin-bottom:0}
-#main-content.ct-contact-page .ct-route-link{display:inline-flex;align-items:center;gap:5px;font-weight:750;text-decoration:underline;text-underline-offset:3px;min-height:30px}
-#main-content.ct-contact-page .ct-note p{font-size:13px}
-#main-content.ct-contact-page .ct-sidebar-icon{display:inline-flex;align-items:center}
-@media(max-width:660px){
- #main-content.ct-contact-page .ct-hero{grid-template-columns:minmax(0,1fr)}
- #main-content.ct-contact-page .ct-hero-art{min-height:0;max-height:250px;aspect-ratio:16/10}
- #main-content.ct-contact-page .ct-hero-art img{max-height:235px!important}
- #main-content.ct-contact-page .ct-clause-grid{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:480px){#main-content.ct-contact-page .ct-navigation{grid-template-columns:minmax(0,1fr)}#main-content.ct-contact-page .ct-nav-card{min-height:0}}
-
-
-/* V2.2 — equal-height editorial rows. Contact page only.
+  /* V2.2 — equal-height editorial rows. Contact page only.
    A shared implicit grid track size of 1fr uses the tallest natural text
    panel as the benchmark. Artwork does not contribute intrinsic height.
    Every desktop row has the same columns, padding and track height. */
-#main-content.ct-contact-page .ct-matched-rows {
-  display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:1fr;
-  gap:13px; min-width:0; align-items:stretch;
-}
-#main-content.ct-contact-page .ct-matched-rows .ct-alternating {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px; padding:12px; margin:0; align-items:stretch;
-  background:var(--ct-sheet); min-width:0;
-}
-#main-content.ct-contact-page .ct-matched-rows .ct-alternating-copy,
-#main-content.ct-contact-page .ct-matched-rows .ct-hero-copy {
-  display:flex; flex-direction:column; min-width:0; align-self:stretch;
-  border:1px solid var(--ct-edge); border-radius:10px;
-  background:var(--ct-surface); overflow:hidden;
-}
-#main-content.ct-contact-page .ct-matched-rows .ct-hero-copy {
-  padding:clamp(14px,1.6vw,24px); justify-content:center; gap:9px;
-}
-#main-content.ct-contact-page .ct-welcome-detail {
-  display:grid; gap:9px; padding-top:10px; border-top:1px solid var(--ct-edge);
-}
-#main-content.ct-contact-page .ct-welcome-detail h3 {color:var(--ct-gold-text)!important}
-#main-content.ct-contact-page .ct-welcome-detail p {font-size:clamp(13px,1vw,15px)}
-#main-content.ct-contact-page .ct-email-copy {padding:14px}
-#main-content.ct-contact-page .ct-matched-rows .ct-alternating-reverse .ct-alternating-copy {grid-column:2;grid-row:1}
-#main-content.ct-contact-page .ct-matched-rows .ct-alternating-reverse .ct-landscape-art {grid-column:1;grid-row:1}
-#main-content.ct-contact-page .ct-matched-rows .ct-landscape-art {
-  position:relative; margin:0; min-width:0; width:100%; align-self:stretch;
-  border:1px solid var(--ct-gold); border-radius:10px;
-  overflow:hidden; background:var(--ct-surface); box-shadow:0 3px 12px #0003;
-}
-/* Keep a landscape baseline while letting the tallest text determine the common row. */
-#main-content.ct-contact-page .ct-matched-rows .ct-landscape-art::before {
-  content:""; display:block; width:100%; aspect-ratio:3/2;
-}
-#main-content.ct-contact-page .ct-matched-rows .ct-landscape-art img {
-  position:absolute; inset:0; display:block; width:100%; height:100%;
-  max-width:none!important; max-height:none!important; margin:0; padding:0;
-  object-fit:contain; object-position:center; aspect-ratio:auto;
-}
-#main-content.ct-contact-page .ct-email-copy .ct-overview-heading {display:grid;gap:5px}
-#main-content.ct-contact-page .ct-email-copy .ct-overview-heading p {border:0;padding:0}
-#main-content.ct-contact-page .ct-email-copy .ct-navigation {grid-template-columns:minmax(0,1fr);gap:8px;margin:0;flex:1;align-content:stretch}
-#main-content.ct-contact-page .ct-email-copy .ct-nav-card {display:grid;grid-template-columns:30px minmax(0,1fr) auto;column-gap:8px;row-gap:3px;min-height:0;padding:9px;align-items:center}
-#main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-icon {grid-column:1;grid-row:1;width:28px;height:28px}
-#main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-number {display:none}
-#main-content.ct-contact-page .ct-email-copy .ct-nav-card h2 {grid-column:2/-1;grid-row:1;font-size:clamp(15px,1.4vw,19px)}
-#main-content.ct-contact-page .ct-email-copy .ct-nav-card p {grid-column:2/-1;grid-row:2;min-width:0;font-size:12.5px;line-height:1.4}
-#main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-address {grid-column:2;grid-row:3;min-width:0;font-size:12px}
-#main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-go {grid-column:3;grid-row:3;min-height:28px;padding:4px 8px;margin:0;white-space:normal;text-align:center;font-size:11px;justify-self:end}
-#main-content.ct-contact-page .ct-matched-rows .ct-alternating-copy .ct-section-body {flex:1;align-content:stretch;grid-auto-rows:auto}
-#main-content.ct-contact-page .ct-matched-rows .ct-clause-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-#main-content.ct-contact-page .ct-matched-rows #ct-direct .ct-clause-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-#main-content.ct-contact-page .ct-matched-rows .ct-clause {padding:12px;gap:7px}
-#main-content.ct-contact-page .ct-matched-rows .ct-clause p {font-size:13px;line-height:1.5}
-#main-content.ct-contact-page .ct-matched-rows .ct-clause .ct-route-link {margin-top:auto}
-#main-content.ct-contact-page .ct-matched-rows .ct-note {align-self:end}
-@media(min-width:1051px){
- #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy h1 {font-size:clamp(26px,2.5vw,38px)}
- #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy p {line-height:1.48;font-size:14px}
- #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy .ct-deck {font-size:20px}
- #main-content.ct-contact-page .ct-matched-rows .ct-section-intro {padding:12px 14px;gap:5px}
- #main-content.ct-contact-page .ct-matched-rows .ct-section-intro h2 {font-size:clamp(21px,1.8vw,28px)}
- #main-content.ct-contact-page .ct-matched-rows .ct-section-intro p {font-size:13px;line-height:1.48}
- #main-content.ct-contact-page .ct-matched-rows .ct-section-body {padding:12px;gap:8px}
- #main-content.ct-contact-page .ct-matched-rows .ct-note {padding:10px 12px}
- #main-content.ct-contact-page .ct-matched-rows .ct-note p {font-size:12.5px;line-height:1.45}
- #main-content.ct-contact-page .ct-matched-rows .ct-clause h3 {font-size:16px;padding-bottom:5px}
- #main-content.ct-contact-page .ct-email-copy .ct-nav-card {padding:7px;row-gap:2px}
- #main-content.ct-contact-page .ct-email-copy .ct-nav-card h2 {font-size:16px}
- #main-content.ct-contact-page .ct-email-copy .ct-nav-card p {font-size:12px;line-height:1.35}
- #main-content.ct-contact-page .ct-email-copy .ct-navigation {gap:6px}
-}
-@media(max-width:1050px){
- #main-content.ct-contact-page .ct-matched-rows {grid-auto-rows:auto;gap:13px}
- #main-content.ct-contact-page .ct-matched-rows .ct-alternating {grid-template-columns:minmax(0,1fr);gap:10px}
- #main-content.ct-contact-page .ct-matched-rows .ct-alternating .ct-alternating-copy,
- #main-content.ct-contact-page .ct-matched-rows .ct-alternating .ct-landscape-art {grid-column:auto;grid-row:auto}
- #main-content.ct-contact-page .ct-matched-rows .ct-landscape-art {aspect-ratio:3/2;align-self:auto}
-}
-@media(max-width:560px){
- #main-content.ct-contact-page .ct-matched-rows .ct-clause-grid,
- #main-content.ct-contact-page .ct-matched-rows #ct-direct .ct-clause-grid {grid-template-columns:minmax(0,1fr)}
- #main-content.ct-contact-page .ct-email-copy .ct-nav-card {grid-template-columns:30px minmax(0,1fr)}
- #main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-go {grid-column:2;grid-row:4;justify-self:start}
-}
+  #main-content.ct-contact-page .ct-matched-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 13px;
+    min-width: 0;
+    align-items: stretch;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-alternating {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 12px;
+    margin: 0;
+    align-items: stretch;
+    background: var(--ct-sheet);
+    min-width: 0;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-alternating-copy,
+  #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    align-self: stretch;
+    border: 1px solid var(--ct-edge);
+    border-radius: 10px;
+    background: var(--ct-surface);
+    overflow: hidden;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy {
+    padding: clamp(14px, 1.6vw, 24px);
+    justify-content: center;
+    gap: 9px;
+  }
+  #main-content.ct-contact-page .ct-welcome-detail {
+    display: grid;
+    gap: 9px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ct-edge);
+  }
+  #main-content.ct-contact-page .ct-welcome-detail h3 {
+    color: var(--ct-gold-text) !important;
+  }
+  #main-content.ct-contact-page .ct-welcome-detail p {
+    font-size: clamp(13px, 1vw, 15px);
+  }
+  #main-content.ct-contact-page .ct-email-copy {
+    padding: 14px;
+  }
+  #main-content.ct-contact-page
+    .ct-matched-rows
+    .ct-alternating-reverse
+    .ct-alternating-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #main-content.ct-contact-page
+    .ct-matched-rows
+    .ct-alternating-reverse
+    .ct-landscape-art {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-landscape-art {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+    align-self: stretch;
+    border: 1px solid var(--ct-gold);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ct-surface);
+    box-shadow: 0 3px 12px #0003;
+  }
+  /* Keep a landscape baseline while letting the tallest text determine the common row. */
+  #main-content.ct-contact-page .ct-matched-rows .ct-landscape-art::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 3/2;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-landscape-art img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    object-position: center;
+    aspect-ratio: auto;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-overview-heading {
+    display: grid;
+    gap: 5px;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-overview-heading p {
+    border: 0;
+    padding: 0;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-navigation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 0;
+    flex: 1;
+    align-content: stretch;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-nav-card {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    column-gap: 8px;
+    row-gap: 3px;
+    min-height: 0;
+    padding: 9px;
+    align-items: center;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-icon {
+    grid-column: 1;
+    grid-row: 1;
+    width: 28px;
+    height: 28px;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-number {
+    display: none;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-nav-card h2 {
+    grid-column: 2/-1;
+    grid-row: 1;
+    font-size: clamp(15px, 1.4vw, 19px);
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-nav-card p {
+    grid-column: 2/-1;
+    grid-row: 2;
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-address {
+    grid-column: 2;
+    grid-row: 3;
+    min-width: 0;
+    font-size: 12px;
+  }
+  #main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-go {
+    grid-column: 3;
+    grid-row: 3;
+    min-height: 28px;
+    padding: 4px 8px;
+    margin: 0;
+    white-space: normal;
+    text-align: center;
+    font-size: 11px;
+    justify-self: end;
+  }
+  #main-content.ct-contact-page
+    .ct-matched-rows
+    .ct-alternating-copy
+    .ct-section-body {
+    flex: 1;
+    align-content: stretch;
+    grid-auto-rows: auto;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-clause-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  #main-content.ct-contact-page .ct-matched-rows #ct-direct .ct-clause-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-clause {
+    padding: 12px;
+    gap: 7px;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-clause p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-clause .ct-route-link {
+    margin-top: auto;
+  }
+  #main-content.ct-contact-page .ct-matched-rows .ct-note {
+    align-self: end;
+  }
+  @media (min-width: 1051px) {
+    #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy h1 {
+      font-size: clamp(26px, 2.5vw, 38px);
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy p {
+      line-height: 1.48;
+      font-size: 14px;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-hero-copy .ct-deck {
+      font-size: 20px;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-section-intro {
+      padding: 12px 14px;
+      gap: 5px;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-section-intro h2 {
+      font-size: clamp(21px, 1.8vw, 28px);
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-section-intro p {
+      font-size: 13px;
+      line-height: 1.48;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-section-body {
+      padding: 12px;
+      gap: 8px;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-note {
+      padding: 10px 12px;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-note p {
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-clause h3 {
+      font-size: 16px;
+      padding-bottom: 5px;
+    }
+    #main-content.ct-contact-page .ct-email-copy .ct-nav-card {
+      padding: 7px;
+      row-gap: 2px;
+    }
+    #main-content.ct-contact-page .ct-email-copy .ct-nav-card h2 {
+      font-size: 16px;
+    }
+    #main-content.ct-contact-page .ct-email-copy .ct-nav-card p {
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    #main-content.ct-contact-page .ct-email-copy .ct-navigation {
+      gap: 6px;
+    }
+  }
+  @media (max-width: 1050px) {
+    #main-content.ct-contact-page .ct-matched-rows {
+      grid-auto-rows: auto;
+      gap: 13px;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-alternating {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    #main-content.ct-contact-page
+      .ct-matched-rows
+      .ct-alternating
+      .ct-alternating-copy,
+    #main-content.ct-contact-page
+      .ct-matched-rows
+      .ct-alternating
+      .ct-landscape-art {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    #main-content.ct-contact-page .ct-matched-rows .ct-landscape-art {
+      aspect-ratio: 3/2;
+      align-self: auto;
+    }
+  }
+  @media (max-width: 560px) {
+    #main-content.ct-contact-page .ct-matched-rows .ct-clause-grid,
+    #main-content.ct-contact-page .ct-matched-rows #ct-direct .ct-clause-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-contact-page .ct-email-copy .ct-nav-card {
+      grid-template-columns: 30px minmax(0, 1fr);
+    }
+    #main-content.ct-contact-page .ct-email-copy .ct-nav-card .ct-go {
+      grid-column: 2;
+      grid-row: 4;
+      justify-self: start;
+    }
+  }
 
+  /* V2.3 — no changes to the common header, layout or footer components. */
+  #main-content.ct-contact-page .ct-matched-rows .ct-landscape-art img {
+    object-fit: cover !important;
+    object-position: center;
+  }
+  #main-content.ct-contact-page
+    .ct-matched-rows
+    .ct-landscape-art
+    .ct-art-night {
+    display: none;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.ct-contact-page
+    .ct-landscape-art
+    .ct-art-day {
+    display: none;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.ct-contact-page
+    .ct-landscape-art
+    .ct-art-night {
+    display: block;
+  }
+  /* IDs are actual correspondence cards and sections; prevent fixed-header overlap. */
+  #main-content.ct-contact-page
+    :is(
+      #ct-navigation,
+      #ct-advertising,
+      #stay-in-the-loop,
+      #ct-guidance,
+      [id^="contact-"]
+    ) {
+    scroll-margin-top: calc(var(--onocra-header-height, 110px) + 18px);
+  }
+  #main-content.ct-contact-page .ct-nav-card:target {
+    outline: 2px solid var(--ct-gold);
+    outline-offset: 2px;
+  }
+  /* V2.4: compact page-only sidebar; native details works with mouse, keyboard and touch. */
+  html:has(main.ct-contact-page) .onocra-sidebar .ct-contact-sidebar {
+    gap: 5px;
+    padding: 4px 4px 6px;
+  }
+  html:has(main.ct-contact-page) .ct-contact-sidebar :is(a, summary) {
+    min-height: 35px;
+    padding: 5px 7px;
+    gap: 6px;
+    line-height: 1.22;
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-menu {
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-menu summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  html:has(main.ct-contact-page)
+    .ct-enquiry-menu
+    summary::-webkit-details-marker {
+    display: none;
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-menu summary::marker {
+    content: "";
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-menu .ct-enquiry-chevron {
+    margin-left: auto;
+    font-size: 15px;
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-menu[open] .ct-enquiry-chevron {
+    transform: rotate(180deg);
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-links {
+    display: grid;
+    gap: 3px;
+    margin: 4px 0 0 7px;
+    padding-left: 5px;
+    border-left: 1px solid #a99158;
+  }
+  html:has(main.ct-contact-page)
+    .ct-enquiry-menu:not([open])
+    .ct-enquiry-links {
+    display: none;
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-links a {
+    min-height: 29px;
+    padding: 4px 5px;
+    font-size: 11px;
+  }
+  html:has(main.ct-contact-page) .ct-enquiry-links a span {
+    font-size: 13px;
+  }
+  @media (min-width: 900px) and (max-height: 760px) {
+    html:has(main.ct-contact-page) .onocra-sidebar-inner {
+      padding: 3px 4px !important;
+    }
+    html:has(main.ct-contact-page) .onocra-sidebar .ct-contact-sidebar {
+      gap: 3px;
+      padding: 2px;
+    }
+    html:has(main.ct-contact-page) .ct-contact-sidebar :is(a, summary) {
+      min-height: 30px;
+      padding: 4px 6px;
+      font-size: 11.5px;
+    }
+    html:has(main.ct-contact-page) .ct-enquiry-links a {
+      min-height: 25px;
+      padding: 3px 5px;
+    }
+  }
+  /* Outside the sidebar, on the content side, immediately above Contact. */
+  html:has(main.ct-contact-page) .ct-whatsapp-float {
+    position: fixed;
+    z-index: 161;
+    top: calc(var(--onocra-header-height, 110px) + 9px);
+    left: 4px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    width: 34px;
+    height: 34px;
+    padding: 6px 3px;
+    background: linear-gradient(180deg, #148b55, #08663b);
+    border: 1px solid #66be8b;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 2px 6px #0003;
+    overflow: hidden;
+    transition:
+      height 0.18s ease,
+      background 0.18s ease;
+  }
+  html:has(main.ct-contact-page) .ct-whatsapp-float svg {
+    flex: none;
+    width: 21px;
+    height: 21px;
+  }
+  html:has(main.ct-contact-page) .ct-whatsapp-float span {
+    display: none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font: 750 12px/1.2 var(--font-manrope, Arial, sans-serif);
+    white-space: nowrap;
+  }
+  html:has(main.ct-contact-page) .ct-whatsapp-float:is(:hover, :focus-visible) {
+    height: 120px;
+    background: #087c43;
+  }
+  html:has(main.ct-contact-page)
+    .ct-whatsapp-float:is(:hover, :focus-visible)
+    span {
+    display: block;
+  }
+  html:has(main.ct-contact-page) .ct-whatsapp-float:focus-visible {
+    outline: 2px solid #d0a95c;
+    outline-offset: 2px;
+  }
+  html:has(main.ct-contact-page):has(.hb-menu-button[aria-expanded="true"])
+    .ct-whatsapp-float {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    html:has(main.ct-contact-page) .ct-whatsapp-float {
+      left: calc(var(--onocra-sidebar-width, 172px) + 10px);
+    }
+    #main-content.ct-contact-page .ct-crumb {
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 899px) {
+    #main-content.ct-contact-page.ct-gallery-style {
+      padding-left: 42px !important;
+      padding-right: 36px !important;
+    }
+  }
+  @media (max-width: 420px) {
+    html:has(main.ct-contact-page) .ct-whatsapp-float {
+      left: 2px;
+      width: 32px;
+    }
+    #main-content.ct-contact-page.ct-gallery-style {
+      padding-left: 38px !important;
+      padding-right: 36px !important;
+    }
+  }
+  #main-content.ct-contact-page .ct-bottom-panel {
+    margin: 16px 0 0;
+  }
+  #main-content.ct-contact-page .ct-advertising-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #main-content.ct-contact-page .ct-advert-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 7px;
+  }
+  #main-content.ct-contact-page .ct-advert-actions .ct-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  #main-content.ct-contact-page .ct-advert-actions .ct-wa-action {
+    background: linear-gradient(180deg, #148b55, #08663b);
+    color: white !important;
+  }
+  #main-content.ct-contact-page .ct-advert-actions svg {
+    width: 18px;
+    height: 18px;
+  }
+  #main-content.ct-contact-page .ct-advert-address {
+    display: inline-block;
+    color: var(--ct-gold-text);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+  }
+  #main-content.ct-contact-page .ct-advert-reserved {
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 16px 0 0;
+    padding: 18px;
+    border: 1px dashed var(--ct-edge);
+    background: var(--ct-sheet);
+    color: var(--ct-muted);
+    box-shadow: none;
+    text-align: center;
+  }
+  #main-content.ct-contact-page .ct-advert-reserved span {
+    font-weight: 750;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  #main-content.ct-contact-page .ct-advert-reserved small {
+    font-size: 12px;
+  }
+  #main-content.ct-contact-page .ct-loop-socials {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px;
+  }
+  #main-content.ct-contact-page .ct-loop-socials a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 144px;
+    padding: 8px 4px;
+    border: 1px solid var(--ct-edge);
+    border-radius: 9px;
+    color: var(--ct-ink);
+    background: var(--ct-rise);
+    box-shadow: var(--ct-bevel);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  #main-content.ct-contact-page .ct-loop-socials img {
+    display: block;
+    width: 64.8px;
+    height: 64.8px;
+    max-width: 100%;
+    object-fit: contain;
+    background: transparent;
+  }
+  #main-content.ct-contact-page .ct-loop-socials .ct-youtube img {
+    width: 103.68px;
+    height: 103.68px;
+    max-width: 100%;
+  }
+  #main-content.ct-contact-page .ct-loop-socials a:is(:hover, :focus-visible) {
+    border-color: var(--ct-gold);
+    outline: 2px solid var(--ct-gold);
+    outline-offset: 1px;
+  }
+  @media (max-width: 700px) {
+    #main-content.ct-contact-page .ct-advertising-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.ct-contact-page .ct-loop-socials {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      padding: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:has(main.ct-contact-page) .ct-whatsapp-float {
+      transition: none;
+    }
+  }
 
-/* V2.3 — no changes to the common header, layout or footer components. */
-#main-content.ct-contact-page .ct-matched-rows .ct-landscape-art img {object-fit:cover!important;object-position:center;}
-#main-content.ct-contact-page .ct-matched-rows .ct-landscape-art .ct-art-night {display:none;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.ct-contact-page .ct-landscape-art .ct-art-day {display:none;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.ct-contact-page .ct-landscape-art .ct-art-night {display:block;}
-/* IDs are actual correspondence cards and sections; prevent fixed-header overlap. */
-#main-content.ct-contact-page :is(#ct-navigation,#ct-advertising,#stay-in-the-loop,#ct-guidance,[id^="contact-"]) {scroll-margin-top:calc(var(--onocra-header-height,110px) + 18px);}
-#main-content.ct-contact-page .ct-nav-card:target {outline:2px solid var(--ct-gold);outline-offset:2px;}
-/* V2.4: compact page-only sidebar; native details works with mouse, keyboard and touch. */
-html:has(main.ct-contact-page) .onocra-sidebar .ct-contact-sidebar {gap:5px;padding:4px 4px 6px;}
-html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary) {min-height:35px;padding:5px 7px;gap:6px;line-height:1.22;}
-html:has(main.ct-contact-page) .ct-enquiry-menu {display:block;min-width:0;margin:0;}
-html:has(main.ct-contact-page) .ct-enquiry-menu summary {cursor:pointer;list-style:none;}
-html:has(main.ct-contact-page) .ct-enquiry-menu summary::-webkit-details-marker {display:none;}
-html:has(main.ct-contact-page) .ct-enquiry-menu summary::marker {content:"";}
-html:has(main.ct-contact-page) .ct-enquiry-menu .ct-enquiry-chevron {margin-left:auto;font-size:15px;}
-html:has(main.ct-contact-page) .ct-enquiry-menu[open] .ct-enquiry-chevron {transform:rotate(180deg);}
-html:has(main.ct-contact-page) .ct-enquiry-links {display:grid;gap:3px;margin:4px 0 0 7px;padding-left:5px;border-left:1px solid #a99158;}
-html:has(main.ct-contact-page) .ct-enquiry-menu:not([open]) .ct-enquiry-links {display:none;}
-html:has(main.ct-contact-page) .ct-enquiry-links a {min-height:29px;padding:4px 5px;font-size:11px;}
-html:has(main.ct-contact-page) .ct-enquiry-links a span {font-size:13px;}
-@media(min-width:900px) and (max-height:760px) {
- html:has(main.ct-contact-page) .onocra-sidebar-inner {padding:3px 4px!important;}
- html:has(main.ct-contact-page) .onocra-sidebar .ct-contact-sidebar {gap:3px;padding:2px;}
- html:has(main.ct-contact-page) .ct-contact-sidebar :is(a,summary) {min-height:30px;padding:4px 6px;font-size:11.5px;}
- html:has(main.ct-contact-page) .ct-enquiry-links a {min-height:25px;padding:3px 5px;}
-}
-/* Outside the sidebar, on the content side, immediately above Contact. */
-html:has(main.ct-contact-page) .ct-whatsapp-float {position:fixed;z-index:161;top:calc(var(--onocra-header-height,110px) + 9px);left:4px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;width:34px;height:34px;padding:6px 3px;background:linear-gradient(180deg,#148b55,#08663b);border:1px solid #66be8b;border-radius:8px;color:#fff;text-decoration:none;box-shadow:0 2px 6px #0003;overflow:hidden;transition:height .18s ease,background .18s ease;}
-html:has(main.ct-contact-page) .ct-whatsapp-float svg {flex:none;width:21px;height:21px;}
-html:has(main.ct-contact-page) .ct-whatsapp-float span {display:none;writing-mode:vertical-rl;transform:rotate(180deg);font:750 12px/1.2 var(--font-manrope,Arial,sans-serif);white-space:nowrap;}
-html:has(main.ct-contact-page) .ct-whatsapp-float:is(:hover,:focus-visible) {height:120px;background:#087c43;}
-html:has(main.ct-contact-page) .ct-whatsapp-float:is(:hover,:focus-visible) span {display:block;}
-html:has(main.ct-contact-page) .ct-whatsapp-float:focus-visible {outline:2px solid #d0a95c;outline-offset:2px;}
-html:has(main.ct-contact-page):has(.hb-menu-button[aria-expanded="true"]) .ct-whatsapp-float {display:none;}
-@media(min-width:900px) {
- html:has(main.ct-contact-page) .ct-whatsapp-float {left:calc(var(--onocra-sidebar-width,172px) + 10px);}
- #main-content.ct-contact-page .ct-crumb {padding-top:0;}
-}
-@media(max-width:899px) {
- #main-content.ct-contact-page.ct-gallery-style {padding-left:42px!important;padding-right:36px!important;}
-}
-@media(max-width:420px) {
- html:has(main.ct-contact-page) .ct-whatsapp-float {left:2px;width:32px;}
- #main-content.ct-contact-page.ct-gallery-style {padding-left:38px!important;padding-right:36px!important;}
-}
-#main-content.ct-contact-page .ct-bottom-panel {margin:16px 0 0;}
-#main-content.ct-contact-page .ct-advertising-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-#main-content.ct-contact-page .ct-advert-actions {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:7px;}
-#main-content.ct-contact-page .ct-advert-actions .ct-go {display:inline-flex;align-items:center;justify-content:center;gap:6px;}
-#main-content.ct-contact-page .ct-advert-actions .ct-wa-action {background:linear-gradient(180deg,#148b55,#08663b);color:white!important;}
-#main-content.ct-contact-page .ct-advert-actions svg {width:18px;height:18px;}
-#main-content.ct-contact-page .ct-advert-address {display:inline-block;color:var(--ct-gold-text);overflow-wrap:anywhere;text-decoration:underline;}
-#main-content.ct-contact-page .ct-advert-reserved {min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:16px 0 0;padding:18px;border:1px dashed var(--ct-edge);background:var(--ct-sheet);color:var(--ct-muted);box-shadow:none;text-align:center;}
-#main-content.ct-contact-page .ct-advert-reserved span {font-weight:750;font-size:12px;letter-spacing:.12em;text-transform:uppercase;}
-#main-content.ct-contact-page .ct-advert-reserved small {font-size:12px;}
-#main-content.ct-contact-page .ct-loop-socials {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:16px;}
-#main-content.ct-contact-page .ct-loop-socials a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:144px;padding:8px 4px;border:1px solid var(--ct-edge);border-radius:9px;color:var(--ct-ink);background:var(--ct-rise);box-shadow:var(--ct-bevel);font-size:15px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;}
-#main-content.ct-contact-page .ct-loop-socials img {display:block;width:64.8px;height:64.8px;max-width:100%;object-fit:contain;background:transparent;}
-#main-content.ct-contact-page .ct-loop-socials .ct-youtube img {width:103.68px;height:103.68px;max-width:100%;}
-#main-content.ct-contact-page .ct-loop-socials a:is(:hover,:focus-visible) {border-color:var(--ct-gold);outline:2px solid var(--ct-gold);outline-offset:1px;}
-@media(max-width:700px) {
-  #main-content.ct-contact-page .ct-advertising-grid {grid-template-columns:minmax(0,1fr);}
-  #main-content.ct-contact-page .ct-loop-socials {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px;}
-}
-@media(prefers-reduced-motion:reduce) {html:has(main.ct-contact-page) .ct-whatsapp-float {transition:none;}}
-
-
-/* V2.5: reserve unused sidebar space and a header banner, without loading advertising. */
-html:has(main.ct-contact-page) .ct-sidebar-ad {display:none;}
-@media(min-width:900px) {
- html:has(main.ct-contact-page) .onocra-sidebar .onocra-sidebar-extra {flex:1 0 auto;display:flex!important;flex-direction:column;min-height:0;width:100%;}
- html:has(main.ct-contact-page) .onocra-sidebar .ct-contact-sidebar {display:flex;flex:1 0 auto;flex-direction:column;min-height:0;}
- html:has(main.ct-contact-page) .ct-contact-sidebar > :not(.ct-sidebar-ad) {flex:0 0 auto;}
- html:has(main.ct-contact-page) .ct-sidebar-ad {display:flex;flex:1 1 0;min-height:0;align-items:center;justify-content:center;overflow:hidden;border:1px dashed #aa9e81;border-radius:7px;margin:4px 0 0;color:#52645a;background:#ede8db;text-align:center;font:700 11px/1.3 var(--font-manrope,Arial,sans-serif);}
- html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(main.ct-contact-page) .ct-sidebar-ad {border-color:#526b60;color:#cbd7ca;background:#253a32;}
- html:has(main.ct-contact-page) .ct-enquiry-menu[open] ~ .ct-sidebar-ad {flex-basis:0;}
- #main-content.ct-contact-page .ct-top-ad {margin-left:44px;}
-}
-#main-content.ct-contact-page .ct-top-ad {display:flex;align-items:center;justify-content:center;min-height:76px;margin-bottom:10px;padding:8px;border:1px dashed var(--ct-edge);border-radius:8px;background:var(--ct-sheet);color:var(--ct-muted);font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;}
-#main-content.ct-contact-page .ct-email-actions {grid-column:3;grid-row:3;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;min-width:0;}
-#main-content.ct-contact-page .ct-email-actions .ct-go {text-decoration:none;}
-#main-content.ct-contact-page .ct-copy-address {border:1px solid var(--ct-edge);border-radius:5px;background:var(--ct-surface);color:var(--ct-teal);padding:4px 6px;font:700 11px/1.3 var(--font-manrope,Arial,sans-serif);cursor:pointer;max-width:100%;white-space:normal;}
-#main-content.ct-contact-page .ct-mail-help {margin:7px 0 0;color:var(--ct-muted);font-size:12px;line-height:1.35;}
-#main-content.ct-contact-page .ct-address {user-select:text;}
-@media(max-width:560px){#main-content.ct-contact-page .ct-email-actions {grid-column:2/-1;grid-row:4;justify-content:flex-start;}}
-
+  /* V2.5: reserve unused sidebar space and a header banner, without loading advertising. */
+  html:has(main.ct-contact-page) .ct-sidebar-ad {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    html:has(main.ct-contact-page) .onocra-sidebar .onocra-sidebar-extra {
+      flex: 1 0 auto;
+      display: flex !important;
+      flex-direction: column;
+      min-height: 0;
+      width: 100%;
+    }
+    html:has(main.ct-contact-page) .onocra-sidebar .ct-contact-sidebar {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+      min-height: 0;
+    }
+    html:has(main.ct-contact-page) .ct-contact-sidebar > :not(.ct-sidebar-ad) {
+      flex: 0 0 auto;
+    }
+    html:has(main.ct-contact-page) .ct-sidebar-ad {
+      display: flex;
+      flex: 1 1 0;
+      min-height: 0;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px dashed #aa9e81;
+      border-radius: 7px;
+      margin: 4px 0 0;
+      color: #52645a;
+      background: #ede8db;
+      text-align: center;
+      font: 700 11px/1.3 var(--font-manrope, Arial, sans-serif);
+    }
+    html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+        main.ct-contact-page
+      )
+      .ct-sidebar-ad {
+      border-color: #526b60;
+      color: #cbd7ca;
+      background: #253a32;
+    }
+    html:has(main.ct-contact-page) .ct-enquiry-menu[open] ~ .ct-sidebar-ad {
+      flex-basis: 0;
+    }
+    #main-content.ct-contact-page .ct-top-ad {
+      margin-left: 44px;
+    }
+  }
+  #main-content.ct-contact-page .ct-top-ad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 76px;
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px dashed var(--ct-edge);
+    border-radius: 8px;
+    background: var(--ct-sheet);
+    color: var(--ct-muted);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  #main-content.ct-contact-page .ct-email-actions {
+    grid-column: 3;
+    grid-row: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  #main-content.ct-contact-page .ct-email-actions .ct-go {
+    text-decoration: none;
+  }
+  #main-content.ct-contact-page .ct-copy-address {
+    border: 1px solid var(--ct-edge);
+    border-radius: 5px;
+    background: var(--ct-surface);
+    color: var(--ct-teal);
+    padding: 4px 6px;
+    font: 700 11px/1.3 var(--font-manrope, Arial, sans-serif);
+    cursor: pointer;
+    max-width: 100%;
+    white-space: normal;
+  }
+  #main-content.ct-contact-page .ct-mail-help {
+    margin: 7px 0 0;
+    color: var(--ct-muted);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  #main-content.ct-contact-page .ct-address {
+    user-select: text;
+  }
+  @media (max-width: 560px) {
+    #main-content.ct-contact-page .ct-email-actions {
+      grid-column: 2/-1;
+      grid-row: 4;
+      justify-content: flex-start;
+    }
+  }
 </style>
 <script is:inline data-astro-rerun>
-(() => {
-  // Contact-only sidebar navigation; restore on leaving the page.
-  const key = "__onocraContactNavigationV24";
-  if (window[key]) { window[key].sync(); return; }
-  const savedDisplay = new Map();
-  function restoreNav() {
-    for (const [nav, saved] of savedDisplay) {
-      if (saved.value) nav.style.setProperty("display", saved.value, saved.priority);
-      else nav.style.removeProperty("display");
-    }
-    savedDisplay.clear();
-  }
-  function sync() {
-    const policy = document.querySelector(".ct-contact-sidebar");
-    if (!policy || !document.querySelector("main.ct-contact-page")) {
-      restoreNav();
+  (() => {
+    // Contact-only sidebar navigation; restore on leaving the page.
+    const key = "__onocraContactNavigationV24";
+    if (window[key]) {
+      window[key].sync();
       return;
     }
-    const menu = policy.querySelector(".ct-enquiry-menu");
-    if (menu && !menu.dataset.ctBound) {
-      menu.dataset.ctBound = "true";
-      menu.addEventListener("pointerenter", event => {
-        if (event.pointerType === "mouse") menu.open = true;
-      });
-      menu.addEventListener("pointerleave", event => {
-        if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) menu.open = false;
-      });
-      menu.addEventListener("focusout", event => {
-        if (!menu.contains(event.relatedTarget) && !menu.matches(":hover")) menu.open = false;
-      });
-      menu.addEventListener("keydown", event => {
-        if (event.key === "Escape" && menu.open) {
-          event.preventDefault(); menu.open = false; menu.querySelector("summary")?.focus();
-        }
-      });
-      menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.open = false; }));
-    }
-    const sidebar = policy.closest(".onocra-sidebar") || document.querySelector(".onocra-sidebar");
-    sidebar?.querySelectorAll(".onocra-sidebar-nav").forEach(nav => {
-      if (nav.contains(policy)) return;
-      if (!savedDisplay.has(nav)) savedDisplay.set(nav, {value: nav.style.getPropertyValue("display"), priority: nav.style.getPropertyPriority("display")});
-      nav.style.setProperty("display", "none", "important");
-    });
-  }
-  document.addEventListener("click", async event => {
-    const button = event.target instanceof Element ? event.target.closest("button[data-ct-copy]") : null;
-    if (!button || !document.querySelector("main.ct-contact-page")?.contains(button)) return;
-    const address = button.dataset.ctCopy;
-    if (!address) return;
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(address);
-      button.textContent = button.dataset.ctDone;
-    } catch {
-      const text = button.closest(".ct-nav-card,.ct-clause")?.querySelector(".ct-address");
-      if (text) {
-        const range = document.createRange(); range.selectNodeContents(text);
-        const selection = window.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
+    const savedDisplay = new Map();
+    function restoreNav() {
+      for (const [nav, saved] of savedDisplay) {
+        if (saved.value)
+          nav.style.setProperty("display", saved.value, saved.priority);
+        else nav.style.removeProperty("display");
       }
-      button.textContent = button.dataset.ctFail;
+      savedDisplay.clear();
     }
-  });
-  window[key] = {sync};
-  document.addEventListener("astro:before-swap", () => {
-    restoreNav();
-  });
-  document.addEventListener("astro:page-load", sync);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync, {once: true});
-  else sync();
-})();
+    function sync() {
+      const policy = document.querySelector(".ct-contact-sidebar");
+      if (!policy || !document.querySelector("main.ct-contact-page")) {
+        restoreNav();
+        return;
+      }
+      const menu = policy.querySelector(".ct-enquiry-menu");
+      if (menu && !menu.dataset.ctBound) {
+        menu.dataset.ctBound = "true";
+        menu.addEventListener("pointerenter", event => {
+          if (event.pointerType === "mouse") menu.open = true;
+        });
+        menu.addEventListener("pointerleave", event => {
+          if (
+            event.pointerType === "mouse" &&
+            !menu.contains(document.activeElement)
+          )
+            menu.open = false;
+        });
+        menu.addEventListener("focusout", event => {
+          if (!menu.contains(event.relatedTarget) && !menu.matches(":hover"))
+            menu.open = false;
+        });
+        menu.addEventListener("keydown", event => {
+          if (event.key === "Escape" && menu.open) {
+            event.preventDefault();
+            menu.open = false;
+            menu.querySelector("summary")?.focus();
+          }
+        });
+        menu.querySelectorAll("a").forEach(a =>
+          a.addEventListener("click", () => {
+            menu.open = false;
+          })
+        );
+      }
+      const sidebar =
+        policy.closest(".onocra-sidebar") ||
+        document.querySelector(".onocra-sidebar");
+      sidebar?.querySelectorAll(".onocra-sidebar-nav").forEach(nav => {
+        if (nav.contains(policy)) return;
+        if (!savedDisplay.has(nav))
+          savedDisplay.set(nav, {
+            value: nav.style.getPropertyValue("display"),
+            priority: nav.style.getPropertyPriority("display"),
+          });
+        nav.style.setProperty("display", "none", "important");
+      });
+    }
+    document.addEventListener("click", async event => {
+      const button =
+        event.target instanceof Element
+          ? event.target.closest("button[data-ct-copy]")
+          : null;
+      if (
+        !button ||
+        !document.querySelector("main.ct-contact-page")?.contains(button)
+      )
+        return;
+      const address = button.dataset.ctCopy;
+      if (!address) return;
+      try {
+        if (!navigator.clipboard?.writeText)
+          throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(address);
+        button.textContent = button.dataset.ctDone;
+      } catch {
+        const text = button
+          .closest(".ct-nav-card,.ct-clause")
+          ?.querySelector(".ct-address");
+        if (text) {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        }
+        button.textContent = button.dataset.ctFail;
+      }
+    });
+    window[key] = { sync };
+    document.addEventListener("astro:before-swap", () => {
+      restoreNav();
+    });
+    document.addEventListener("astro:page-load", sync);
+    if (document.readyState === "loading")
+      document.addEventListener("DOMContentLoaded", sync, { once: true });
+    else sync();
+  })();
 </script>
 
-
 <style is:inline>
-.ct-communication{width:min(540px,94vw);max-height:90dvh;overflow:auto;padding:0;border:1px solid #bba36e;border-radius:15px;background:#fffdf5;color:#17382b;box-shadow:0 16px 60px #0007;margin:auto;font:16px/1.45 system-ui,sans-serif}.ct-communication::backdrop{background:#071c15a8}.ct-communication header,.ct-communication footer{background:#143b2e;color:#f4e6c2;padding:16px;display:flex;justify-content:space-between;align-items:center}.ct-communication header h2{font-size:20px;margin:4px 0 0;color:#fffdf5}.ct-communication header button{background:transparent;color:white;border:1px solid #c4aa77;font-size:24px;border-radius:6px;min-width:44px;min-height:44px}.ct-comm-body{padding:18px}.ct-comm-options{display:grid;gap:9px}.ct-communication .ct-comm-options a,.ct-communication button:not([data-close]){display:block;text-align:left;text-decoration:none;background:#f4efdf;color:#143b2e;border:1px solid #bba36e;border-radius:7px;padding:11px;font:inherit;cursor:pointer;min-height:44px}.ct-communication button[data-direct],.ct-communication button[type=submit]{background:#143b2e;color:white;font-weight:bold}.ct-communication button:disabled{opacity:.5;cursor:not-allowed}.ct-communication :focus-visible{outline:3px solid #96712b;outline-offset:3px}.ct-communication form{margin-top:16px}.ct-communication form[hidden]{display:none}.ct-communication form label{display:block;margin:12px 0}.ct-communication input:not([type=checkbox]),.ct-communication textarea{box-sizing:border-box;width:100%;display:block;padding:10px;background:white;color:#143b2e;border:1px solid #8b9b8e;border-radius:6px;font:inherit}.ct-communication .ct-comm-consent{display:flex;gap:8px;align-items:flex-start}.ct-communication form p,.ct-communication footer{font-size:13px}.ct-communication [data-status]{min-height:1.4em;overflow-wrap:anywhere}.ct-communication #ct-comm-address{font-weight:700;overflow-wrap:anywhere}
-/* V13-DE2: popup contrast. Use the same theme selectors as the Contact page. */
-#main-content #ct-communication {
-  --comm-bg:#fffdf5; --comm-ink:#17382b; --comm-muted:#40594a;
-  --comm-header:#f2ead6; --comm-title:#17382b; --comm-gold:#78520a;
-  --comm-option:#f4efdf; --comm-line:#a68b51;
-  --comm-action:#143b2e; --comm-action-ink:#fffdf5;
-  --comm-field:#ffffff; --comm-field-line:#718779; --comm-focus:#85631c;
-  background:var(--comm-bg)!important; color:var(--comm-ink)!important;
-  border-color:var(--comm-line); color-scheme:light;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content #ct-communication {
-  --comm-bg:#10271f; --comm-ink:#fff7e5; --comm-muted:#e4dfcf;
-  --comm-header:#0e2c22; --comm-title:#fff7e5; --comm-gold:#f4d488;
-  --comm-option:#18382c; --comm-line:#c7ab6a;
-  --comm-action:#f4d488; --comm-action-ink:#10271f;
-  --comm-field:#0f201a; --comm-field-line:#a3b5a5; --comm-focus:#f4d488;
-  color-scheme:dark;
-}
-#main-content #ct-communication > :is(header,footer) {
-  background:var(--comm-header)!important; color:var(--comm-title)!important;
-}
-#main-content #ct-communication > header strong {
-  display:block; color:var(--comm-gold)!important; font-weight:800; letter-spacing:.04em;
-}
-#main-content #ct-communication :is(h1,h2,h3) {
-  color:var(--comm-title)!important; text-shadow:none!important; opacity:1;
-}
-#main-content #ct-communication #ct-comm-title {font-size:22px; margin:4px 0 0; line-height:1.25;}
-#main-content #ct-communication > header button[data-close] {
-  background:transparent!important; color:var(--comm-title)!important; border-color:var(--comm-line);
-}
-#main-content #ct-communication .ct-comm-body {color:var(--comm-ink)!important;}
-#main-content #ct-communication :is(p,label) {color:var(--comm-ink)!important; opacity:1;}
-#main-content #ct-communication #ct-comm-address {
-  font-weight:700; overflow-wrap:anywhere; color:var(--comm-gold)!important; margin:0 0 12px;
-}
-#main-content #ct-communication .ct-comm-options a,
-#main-content #ct-communication button:not([data-close]) {
-  background:var(--comm-option)!important; color:var(--comm-ink)!important;
-  border-color:var(--comm-line); opacity:1;
-}
-#main-content #ct-communication button:is([data-direct],[type=submit]) {
-  background:var(--comm-action)!important; color:var(--comm-action-ink)!important; font-weight:700;
-}
-#main-content #ct-communication button:disabled {opacity:.65; cursor:not-allowed;}
-#main-content #ct-communication :focus-visible {outline:3px solid var(--comm-focus); outline-offset:3px;}
-#main-content #ct-communication form[hidden] {display:none!important;}
-#main-content #ct-communication form label {font-weight:600;}
-#main-content #ct-communication :is(input:not([type=checkbox]),textarea) {
-  background:var(--comm-field)!important; color:var(--comm-ink)!important;
-  border-color:var(--comm-field-line);
-}
-#main-content #ct-communication form p {color:var(--comm-muted)!important;}
-#main-content #ct-communication form p a {color:var(--comm-gold)!important; text-decoration:underline;}
-#main-content #ct-communication > footer {color:var(--comm-gold)!important;}
-#main-content #ct-communication [data-status] {font-weight:600;}
-
+  .ct-communication {
+    width: min(540px, 94vw);
+    max-height: 90dvh;
+    overflow: auto;
+    padding: 0;
+    border: 1px solid #bba36e;
+    border-radius: 15px;
+    background: #fffdf5;
+    color: #17382b;
+    box-shadow: 0 16px 60px #0007;
+    margin: auto;
+    font:
+      16px/1.45 system-ui,
+      sans-serif;
+  }
+  .ct-communication::backdrop {
+    background: #071c15a8;
+  }
+  .ct-communication header,
+  .ct-communication footer {
+    background: #143b2e;
+    color: #f4e6c2;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ct-communication header h2 {
+    font-size: 20px;
+    margin: 4px 0 0;
+    color: #fffdf5;
+  }
+  .ct-communication header button {
+    background: transparent;
+    color: white;
+    border: 1px solid #c4aa77;
+    font-size: 24px;
+    border-radius: 6px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .ct-comm-body {
+    padding: 18px;
+  }
+  .ct-comm-options {
+    display: grid;
+    gap: 9px;
+  }
+  .ct-communication .ct-comm-options a,
+  .ct-communication button:not([data-close]) {
+    display: block;
+    text-align: left;
+    text-decoration: none;
+    background: #f4efdf;
+    color: #143b2e;
+    border: 1px solid #bba36e;
+    border-radius: 7px;
+    padding: 11px;
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .ct-communication button[data-direct],
+  .ct-communication button[type="submit"] {
+    background: #143b2e;
+    color: white;
+    font-weight: bold;
+  }
+  .ct-communication button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .ct-communication :focus-visible {
+    outline: 3px solid #96712b;
+    outline-offset: 3px;
+  }
+  .ct-communication form {
+    margin-top: 16px;
+  }
+  .ct-communication form[hidden] {
+    display: none;
+  }
+  .ct-communication form label {
+    display: block;
+    margin: 12px 0;
+  }
+  .ct-communication input:not([type="checkbox"]),
+  .ct-communication textarea {
+    box-sizing: border-box;
+    width: 100%;
+    display: block;
+    padding: 10px;
+    background: white;
+    color: #143b2e;
+    border: 1px solid #8b9b8e;
+    border-radius: 6px;
+    font: inherit;
+  }
+  .ct-communication .ct-comm-consent {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .ct-communication form p,
+  .ct-communication footer {
+    font-size: 13px;
+  }
+  .ct-communication [data-status] {
+    min-height: 1.4em;
+    overflow-wrap: anywhere;
+  }
+  .ct-communication #ct-comm-address {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  /* V13-DE2: popup contrast. Use the same theme selectors as the Contact page. */
+  #main-content #ct-communication {
+    --comm-bg: #fffdf5;
+    --comm-ink: #17382b;
+    --comm-muted: #40594a;
+    --comm-header: #f2ead6;
+    --comm-title: #17382b;
+    --comm-gold: #78520a;
+    --comm-option: #f4efdf;
+    --comm-line: #a68b51;
+    --comm-action: #143b2e;
+    --comm-action-ink: #fffdf5;
+    --comm-field: #ffffff;
+    --comm-field-line: #718779;
+    --comm-focus: #85631c;
+    background: var(--comm-bg) !important;
+    color: var(--comm-ink) !important;
+    border-color: var(--comm-line);
+    color-scheme: light;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content
+    #ct-communication {
+    --comm-bg: #10271f;
+    --comm-ink: #fff7e5;
+    --comm-muted: #e4dfcf;
+    --comm-header: #0e2c22;
+    --comm-title: #fff7e5;
+    --comm-gold: #f4d488;
+    --comm-option: #18382c;
+    --comm-line: #c7ab6a;
+    --comm-action: #f4d488;
+    --comm-action-ink: #10271f;
+    --comm-field: #0f201a;
+    --comm-field-line: #a3b5a5;
+    --comm-focus: #f4d488;
+    color-scheme: dark;
+  }
+  #main-content #ct-communication > :is(header, footer) {
+    background: var(--comm-header) !important;
+    color: var(--comm-title) !important;
+  }
+  #main-content #ct-communication > header strong {
+    display: block;
+    color: var(--comm-gold) !important;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  #main-content #ct-communication :is(h1, h2, h3) {
+    color: var(--comm-title) !important;
+    text-shadow: none !important;
+    opacity: 1;
+  }
+  #main-content #ct-communication #ct-comm-title {
+    font-size: 22px;
+    margin: 4px 0 0;
+    line-height: 1.25;
+  }
+  #main-content #ct-communication > header button[data-close] {
+    background: transparent !important;
+    color: var(--comm-title) !important;
+    border-color: var(--comm-line);
+  }
+  #main-content #ct-communication .ct-comm-body {
+    color: var(--comm-ink) !important;
+  }
+  #main-content #ct-communication :is(p, label) {
+    color: var(--comm-ink) !important;
+    opacity: 1;
+  }
+  #main-content #ct-communication #ct-comm-address {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    color: var(--comm-gold) !important;
+    margin: 0 0 12px;
+  }
+  #main-content #ct-communication .ct-comm-options a,
+  #main-content #ct-communication button:not([data-close]) {
+    background: var(--comm-option) !important;
+    color: var(--comm-ink) !important;
+    border-color: var(--comm-line);
+    opacity: 1;
+  }
+  #main-content #ct-communication button:is([data-direct], [type="submit"]) {
+    background: var(--comm-action) !important;
+    color: var(--comm-action-ink) !important;
+    font-weight: 700;
+  }
+  #main-content #ct-communication button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  #main-content #ct-communication :focus-visible {
+    outline: 3px solid var(--comm-focus);
+    outline-offset: 3px;
+  }
+  #main-content #ct-communication form[hidden] {
+    display: none !important;
+  }
+  #main-content #ct-communication form label {
+    font-weight: 600;
+  }
+  #main-content #ct-communication :is(input:not([type="checkbox"]), textarea) {
+    background: var(--comm-field) !important;
+    color: var(--comm-ink) !important;
+    border-color: var(--comm-field-line);
+  }
+  #main-content #ct-communication form p {
+    color: var(--comm-muted) !important;
+  }
+  #main-content #ct-communication form p a {
+    color: var(--comm-gold) !important;
+    text-decoration: underline;
+  }
+  #main-content #ct-communication > footer {
+    color: var(--comm-gold) !important;
+  }
+  #main-content #ct-communication [data-status] {
+    font-weight: 600;
+  }
 </style>
 
 <script is:inline data-astro-rerun>
-(() => {
- const dialog=document.querySelector('#ct-communication'); if(!dialog||dialog.dataset.bound)return; dialog.dataset.bound='1';
- const q=s=>dialog.querySelector(s),form=q('[data-contact-form]'),status=q('[data-status]'),submit=form.querySelector('button[type=submit]'),de=dialog.dataset.lang==='de',t=(a,b)=>de?b:a;
- const routes={'enquiries@onocra.com':'general','editorial@onocra.com':'editorial','partnerships@onocra.com':'partnerships','privacy@onocra.com':'privacy'};
- let address='',route='',token='',widget=null,opening=0,busy=false,requestId=null,lastPayload='';
- function resetChallenge(){token='';submit.disabled=true;if(widget!==null&&window.turnstile){window.turnstile.remove(widget);widget=null;}}
- function loadTurnstile(){if(window.turnstile?.render)return Promise.resolve();return new Promise((resolve,reject)=>{let script=document.querySelector('script[src*="challenges.cloudflare.com/turnstile/"]');if(!script){script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;document.head.append(script);}let n=0;const timer=setInterval(()=>{if(window.turnstile?.render){clearInterval(timer);resolve();}else if(++n>100){clearInterval(timer);reject(Error());}},150);});}
- document.querySelectorAll('main.ct-contact-page a[href^="mailto:"]').forEach(a=>{a.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return;const url=new URL(a.href),dest=decodeURIComponent(url.pathname);if(!Object.hasOwn(routes,dest))return;event.preventDefault();if(busy)return;opening++;resetChallenge();form.reset();form.hidden=true;status.textContent='';requestId=null;lastPayload='';address=dest;route=routes[dest];const subject=url.searchParams.get('subject')||'ONOCRA';q('#ct-comm-address').textContent=address;q('[data-native]').href=a.href;q('[data-gmail]').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(address)+'&su='+encodeURIComponent(subject);q('[data-outlook]').href='https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(address)+'&subject='+encodeURIComponent(subject);dialog.showModal();});});
- q('[data-close]').addEventListener('click',()=>{if(!busy)dialog.close();});dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dialog.addEventListener('close',()=>{opening++;resetChallenge();});
- q('[data-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(address);status.textContent=t('Address copied.','Adresse kopiert.');}catch{const range=document.createRange();range.selectNodeContents(q('#ct-comm-address'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent=t('Select and copy the address.','Adresse auswählen und kopieren.');}});
- q('[data-direct]').addEventListener('click',async()=>{if(busy)return;const current=++opening;resetChallenge();status.textContent=t('Checking availability…','Verfügbarkeit wird geprüft…');try{const r=await fetch('/api/contact',{cache:'no-store'}),d=await r.json();if(current!==opening||!dialog.open)return;if(!d.ready)throw Error();await loadTurnstile();if(current!==opening||!dialog.open)return;form.hidden=false;status.textContent='';widget=window.turnstile.render(q('[data-challenge]'),{sitekey:d.siteKey,action:'onocra_contact',language:de?'de':'en',callback:v=>{token=v;submit.disabled=busy;},'expired-callback':()=>{token='';submit.disabled=true;},'error-callback':()=>{token='';submit.disabled=true;status.textContent=t('Security check unavailable. Use an email option above.','Sicherheitsprüfung nicht verfügbar. Nutzen Sie eine E-Mail-Option oben.');}});}catch{if(current===opening){form.hidden=true;status.textContent=t('Direct messaging is not available yet. Please use Gmail, Outlook or your email application.','Direkte Nachrichten sind noch nicht verfügbar. Bitte nutzen Sie Gmail, Outlook oder Ihre E-Mail-App.');}}});
- form.addEventListener('submit',async e=>{e.preventDefault();if(busy||!token||!form.reportValidity())return;const data=new FormData(form),payload={route,locale:de?'de':'en',name:String(data.get('name')||''),email:String(data.get('email')||''),message:String(data.get('message')||''),consent:data.has('consent')};const signature=JSON.stringify(payload);if(signature!==lastPayload){requestId=crypto.randomUUID();lastPayload=signature;}busy=true;submit.disabled=true;status.textContent=t('Sending…','Wird gesendet…');try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,challenge:token,id:requestId})});const d=await r.json();if(r.ok&&d.ok&&d.status==='provider-accepted'){form.reset();form.hidden=true;requestId=null;lastPayload='';status.textContent=t('Your message was accepted for email delivery. Thank you.','Ihre Nachricht wurde zum E-Mail-Versand angenommen. Danke.');}else if(d.code==='rate-limit'){status.textContent=t('Too many requests. Please use an email option or try later.','Zu viele Anfragen. Bitte nutzen Sie eine E-Mail-Option oder versuchen Sie es später.');}else if(d.code==='challenge'){status.textContent=t('Please complete a new security check.','Bitte führen Sie eine neue Sicherheitsprüfung durch.');}else{status.textContent=t('Delivery could not be confirmed. Keep your message and try again only if necessary.','Der Versand konnte nicht bestätigt werden. Behalten Sie Ihre Nachricht und versuchen Sie es nur bei Bedarf erneut.');}}catch{status.textContent=t('Delivery could not be confirmed. Please keep your message.','Der Versand konnte nicht bestätigt werden. Bitte behalten Sie Ihre Nachricht.');}finally{busy=false;token='';submit.disabled=true;if(widget!==null&&window.turnstile){if(form.hidden)resetChallenge();else window.turnstile.reset(widget);}}});
- // V13-E3: open the requested contact route after an explicit chooser action.
- // The user still completes Turnstile, consent and Send manually.
- const handoff=new URL(location.href),requested=handoff.searchParams.get('ocContact');
- if(['general','editorial','partnerships','privacy'].includes(requested)&&handoff.searchParams.get('ocDirect')==='1'){
-   const entry=document.querySelector('#contact-'+requested+' a[href^="mailto:"]');
-   if(entry){entry.click();if(dialog.open){
-     // V13-E4: optional tab-local feedback draft, never submitted automatically.
-     if(requested==='editorial'&&handoff.searchParams.get('ocFeedback')==='1'){
-       try{const key='onocra.feedback.draft.v1';const raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);if(raw){const draft=JSON.parse(raw);if(typeof draft.message==='string'&&draft.message.length<=3000&&Number.isFinite(draft.at)&&Date.now()-draft.at>=0&&Date.now()-draft.at<=600000){form.querySelector('textarea[name="message"]').value=draft.message;}}}catch{}
-     }
-     handoff.searchParams.delete('ocContact');handoff.searchParams.delete('ocDirect');handoff.searchParams.delete('ocFeedback');history.replaceState(history.state,'',handoff.pathname+handoff.search+handoff.hash);q('[data-direct]').click();
-   }}
- }
-})();
-
+  (() => {
+    const dialog = document.querySelector("#ct-communication");
+    if (!dialog || dialog.dataset.bound) return;
+    dialog.dataset.bound = "1";
+    const q = s => dialog.querySelector(s),
+      form = q("[data-contact-form]"),
+      status = q("[data-status]"),
+      submit = form.querySelector("button[type=submit]"),
+      de = dialog.dataset.lang === "de",
+      t = (a, b) => (de ? b : a);
+    const routes = {
+      "enquiries@onocra.com": "general",
+      "editorial@onocra.com": "editorial",
+      "partnerships@onocra.com": "partnerships",
+      "privacy@onocra.com": "privacy",
+    };
+    let address = "",
+      route = "",
+      token = "",
+      widget = null,
+      opening = 0,
+      busy = false,
+      requestId = null,
+      lastPayload = "";
+    function resetChallenge() {
+      token = "";
+      submit.disabled = true;
+      if (widget !== null && window.turnstile) {
+        window.turnstile.remove(widget);
+        widget = null;
+      }
+    }
+    function loadTurnstile() {
+      if (window.turnstile?.render) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        let script = document.querySelector(
+          'script[src*="challenges.cloudflare.com/turnstile/"]'
+        );
+        if (!script) {
+          script = document.createElement("script");
+          script.src =
+            "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+          script.async = true;
+          document.head.append(script);
+        }
+        let n = 0;
+        const timer = setInterval(() => {
+          if (window.turnstile?.render) {
+            clearInterval(timer);
+            resolve();
+          } else if (++n > 100) {
+            clearInterval(timer);
+            reject(Error());
+          }
+        }, 150);
+      });
+    }
+    document
+      .querySelectorAll('main.ct-contact-page a[href^="mailto:"]')
+      .forEach(a => {
+        a.addEventListener("click", event => {
+          if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey ||
+            typeof dialog.showModal !== "function"
+          )
+            return;
+          const url = new URL(a.href),
+            dest = decodeURIComponent(url.pathname);
+          if (!Object.hasOwn(routes, dest)) return;
+          event.preventDefault();
+          if (busy) return;
+          opening++;
+          resetChallenge();
+          form.reset();
+          form.hidden = true;
+          status.textContent = "";
+          requestId = null;
+          lastPayload = "";
+          address = dest;
+          route = routes[dest];
+          const subject = url.searchParams.get("subject") || "ONOCRA";
+          q("#ct-comm-address").textContent = address;
+          q("[data-native]").href = a.href;
+          q("[data-gmail]").href =
+            "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+            encodeURIComponent(address) +
+            "&su=" +
+            encodeURIComponent(subject);
+          q("[data-outlook]").href =
+            "https://outlook.live.com/mail/0/deeplink/compose?to=" +
+            encodeURIComponent(address) +
+            "&subject=" +
+            encodeURIComponent(subject);
+          dialog.showModal();
+        });
+      });
+    q("[data-close]").addEventListener("click", () => {
+      if (!busy) dialog.close();
+    });
+    dialog.addEventListener("cancel", e => {
+      if (busy) e.preventDefault();
+    });
+    dialog.addEventListener("close", () => {
+      opening++;
+      resetChallenge();
+    });
+    q("[data-copy]").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        status.textContent = t("Address copied.", "Adresse kopiert.");
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(q("#ct-comm-address"));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = t(
+          "Select and copy the address.",
+          "Adresse auswählen und kopieren."
+        );
+      }
+    });
+    q("[data-direct]").addEventListener("click", async () => {
+      if (busy) return;
+      const current = ++opening;
+      resetChallenge();
+      status.textContent = t(
+        "Checking availability…",
+        "Verfügbarkeit wird geprüft…"
+      );
+      try {
+        const r = await fetch("/api/contact", { cache: "no-store" }),
+          d = await r.json();
+        if (current !== opening || !dialog.open) return;
+        if (!d.ready) throw Error();
+        await loadTurnstile();
+        if (current !== opening || !dialog.open) return;
+        form.hidden = false;
+        status.textContent = "";
+        widget = window.turnstile.render(q("[data-challenge]"), {
+          sitekey: d.siteKey,
+          action: "onocra_contact",
+          language: de ? "de" : "en",
+          callback: v => {
+            token = v;
+            submit.disabled = busy;
+          },
+          "expired-callback": () => {
+            token = "";
+            submit.disabled = true;
+          },
+          "error-callback": () => {
+            token = "";
+            submit.disabled = true;
+            status.textContent = t(
+              "Security check unavailable. Use an email option above.",
+              "Sicherheitsprüfung nicht verfügbar. Nutzen Sie eine E-Mail-Option oben."
+            );
+          },
+        });
+      } catch {
+        if (current === opening) {
+          form.hidden = true;
+          status.textContent = t(
+            "Direct messaging is not available yet. Please use Gmail, Outlook or your email application.",
+            "Direkte Nachrichten sind noch nicht verfügbar. Bitte nutzen Sie Gmail, Outlook oder Ihre E-Mail-App."
+          );
+        }
+      }
+    });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (busy || !token || !form.reportValidity()) return;
+      const data = new FormData(form),
+        payload = {
+          route,
+          locale: de ? "de" : "en",
+          name: String(data.get("name") || ""),
+          email: String(data.get("email") || ""),
+          message: String(data.get("message") || ""),
+          consent: data.has("consent"),
+        };
+      const signature = JSON.stringify(payload);
+      if (signature !== lastPayload) {
+        requestId = crypto.randomUUID();
+        lastPayload = signature;
+      }
+      busy = true;
+      submit.disabled = true;
+      status.textContent = t("Sending…", "Wird gesendet…");
+      try {
+        const r = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...payload, challenge: token, id: requestId }),
+        });
+        const d = await r.json();
+        if (r.ok && d.ok && d.status === "provider-accepted") {
+          form.reset();
+          form.hidden = true;
+          requestId = null;
+          lastPayload = "";
+          status.textContent = t(
+            "Your message was accepted for email delivery. Thank you.",
+            "Ihre Nachricht wurde zum E-Mail-Versand angenommen. Danke."
+          );
+        } else if (d.code === "rate-limit") {
+          status.textContent = t(
+            "Too many requests. Please use an email option or try later.",
+            "Zu viele Anfragen. Bitte nutzen Sie eine E-Mail-Option oder versuchen Sie es später."
+          );
+        } else if (d.code === "challenge") {
+          status.textContent = t(
+            "Please complete a new security check.",
+            "Bitte führen Sie eine neue Sicherheitsprüfung durch."
+          );
+        } else {
+          status.textContent = t(
+            "Delivery could not be confirmed. Keep your message and try again only if necessary.",
+            "Der Versand konnte nicht bestätigt werden. Behalten Sie Ihre Nachricht und versuchen Sie es nur bei Bedarf erneut."
+          );
+        }
+      } catch {
+        status.textContent = t(
+          "Delivery could not be confirmed. Please keep your message.",
+          "Der Versand konnte nicht bestätigt werden. Bitte behalten Sie Ihre Nachricht."
+        );
+      } finally {
+        busy = false;
+        token = "";
+        submit.disabled = true;
+        if (widget !== null && window.turnstile) {
+          if (form.hidden) resetChallenge();
+          else window.turnstile.reset(widget);
+        }
+      }
+    });
+    // V13-E3: open the requested contact route after an explicit chooser action.
+    // The user still completes Turnstile, consent and Send manually.
+    const handoff = new URL(location.href),
+      requested = handoff.searchParams.get("ocContact");
+    if (
+      ["general", "editorial", "partnerships", "privacy"].includes(requested) &&
+      handoff.searchParams.get("ocDirect") === "1"
+    ) {
+      const entry = document.querySelector(
+        "#contact-" + requested + ' a[href^="mailto:"]'
+      );
+      if (entry) {
+        entry.click();
+        if (dialog.open) {
+          // V13-E4: optional tab-local feedback draft, never submitted automatically.
+          if (
+            requested === "editorial" &&
+            handoff.searchParams.get("ocFeedback") === "1"
+          ) {
+            try {
+              const key = "onocra.feedback.draft.v1";
+              const raw = sessionStorage.getItem(key);
+              sessionStorage.removeItem(key);
+              if (raw) {
+                const draft = JSON.parse(raw);
+                if (
+                  typeof draft.message === "string" &&
+                  draft.message.length <= 3000 &&
+                  Number.isFinite(draft.at) &&
+                  Date.now() - draft.at >= 0 &&
+                  Date.now() - draft.at <= 600000
+                ) {
+                  form.querySelector('textarea[name="message"]').value =
+                    draft.message;
+                }
+              }
+            } catch {}
+          }
+          handoff.searchParams.delete("ocContact");
+          handoff.searchParams.delete("ocDirect");
+          handoff.searchParams.delete("ocFeedback");
+          history.replaceState(
+            history.state,
+            "",
+            handoff.pathname + handoff.search + handoff.hash
+          );
+          q("[data-direct]").click();
+        }
+      }
+    }
+  })();
 </script>

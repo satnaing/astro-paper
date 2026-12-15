@@ -20,7 +20,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Install image encoder
         run: python -m pip install "Pillow>=11,<14"
       - name: Convert audited images and update exact paths
@@ -32,7 +32,7 @@ jobs:
           import os
           import re
           from PIL import Image, ImageOps, features
-          
+
           # Phase 1: audited filenames only. No originals are removed or overwritten.
           # Each tuple: relative public path, max width, max height, lossless, quality.
           targets = [
@@ -51,7 +51,7 @@ jobs:
               raise RuntimeError("Pillow was built without WebP support.")
           if not Path("src").is_dir() or not Path("public").is_dir():
               raise RuntimeError("Run from the Astro repository root.")
-          
+
           # Only local, explicit public URLs in supported source files are replaced.
           # Dynamic URL assembly, remote URLs and the original PNG files remain intact.
           suffixes = {".astro", ".css", ".scss", ".sass", ".less", ".ts", ".tsx",
@@ -66,7 +66,7 @@ jobs:
                       files[p] = p.read_bytes().decode("utf-8")
                   except UnicodeDecodeError:
                       continue
-          
+
           originals = dict(files)
           rows = []
           total_before = total_after = 0
@@ -118,7 +118,7 @@ jobs:
               if after >= before:
                   rows.append((relative, f"{before/1000:.1f}", f"{after/1000:.1f}", "-", "Not smaller; unchanged"))
                   continue
-          
+
               # New path is unique, existing PNG remains as a fallback and in version history.
               with destination.open("xb") as out:
                   out.write(data)
@@ -130,11 +130,11 @@ jobs:
               total_after += after
               reduction = (1 - after / before) * 100
               rows.append((relative, f"{before/1000:.1f}", f"{after/1000:.1f}", f"{reduction:.1f}%", f"{count} references updated"))
-          
+
           for p, content in files.items():
               if content != originals[p]:
                   p.write_bytes(content.encode("utf-8"))
-          
+
           summary = [
               "## ONOCRA image optimisation — phase 1",
               "",

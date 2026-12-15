@@ -19,671 +19,3661 @@ import EthicalAIPhase1 from "./EthicalAIPhase1.astro";
 type Language = "en" | "de";
 type Domain = "phones" | "internet" | "computers" | "security";
 type Market = "GB" | "DE" | "US";
-type Source = { institution: string; title: string; url: string; published?: string; method?: string; sourceType?: string; verifiedOn?: string; jurisdiction?: string };
-interface Props { lang: Language }
+type Source = {
+  institution: string;
+  title: string;
+  url: string;
+  published?: string;
+  method?: string;
+  sourceType?: string;
+  verifiedOn?: string;
+  jurisdiction?: string;
+};
+interface Props {
+  lang: Language;
+}
 const { lang } = Astro.props;
-const t = (en: string, de: string) => lang === "de" ? de : en;
-const href = (path: string) => getRelativeLocaleUrl(lang,path.replace(/^\//,""));
+const t = (en: string, de: string) => (lang === "de" ? de : en);
+const href = (path: string) =>
+  getRelativeLocaleUrl(lang, path.replace(/^\//, ""));
 const page = seo.pages[lang];
-const canonical = new URL(href("digital-parenting/"),Astro.site ?? Astro.url).href;
-const ds = ["phones","internet","computers","security"] as const;
-const markets = ["GB","DE","US"] as const;
+const canonical = new URL(href("digital-parenting/"), Astro.site ?? Astro.url)
+  .href;
+const ds = ["phones", "internet", "computers", "security"] as const;
+const markets = ["GB", "DE", "US"] as const;
 const label = knowledge.display.labels;
 const ages = knowledge.display.ageLabels;
 const qs = knowledge.records;
 const ps = policies.records;
 const stats = statistics.records;
-const ss = statistics.sources as Record<string,Source>;
-const sp = policies.sources as Record<string,Source>;
-const sk = knowledge.sources as Record<string,Source>;
-const pTitles = Object.fromEntries(ps.map(r=>[r.id,r.copy[lang].title]));
-const sTitles = Object.fromEntries(stats.map(r=>[r.id,r.copy[lang]]));
-const sById = Object.fromEntries(stats.map(r=>[r.id,r]));
-const pById = Object.fromEntries(ps.map(r=>[r.id,r]));
-const tpById = Object.fromEntries(seo.topics.map(r=>[r.questionId,r]));
-const fromRefs = (ids:string[], sources:Record<string,Source>) => ids.map(id=>sources[id]).filter(Boolean);
-const publicAsset = (...paths:string[]) => {
+const ss = statistics.sources as Record<string, Source>;
+const sp = policies.sources as Record<string, Source>;
+const sk = knowledge.sources as Record<string, Source>;
+const pTitles = Object.fromEntries(ps.map(r => [r.id, r.copy[lang].title]));
+const sTitles = Object.fromEntries(stats.map(r => [r.id, r.copy[lang]]));
+const sById = Object.fromEntries(stats.map(r => [r.id, r]));
+const pById = Object.fromEntries(ps.map(r => [r.id, r]));
+const tpById = Object.fromEntries(seo.topics.map(r => [r.questionId, r]));
+const fromRefs = (ids: string[], sources: Record<string, Source>) =>
+  ids.map(id => sources[id]).filter(Boolean);
+const publicAsset = (...paths: string[]) => {
   for (const path of paths) {
-    const alternates = [path+".onocra-optimized.webp",path.replace(/\.(png|jpg|jpeg)$/i,".onocra-optimized.webp"),path];
+    const alternates = [
+      path + ".onocra-optimized.webp",
+      path.replace(/\.(png|jpg|jpeg)$/i, ".onocra-optimized.webp"),
+      path,
+    ];
     for (const v of alternates) {
-      try { if(existsSync(resolve(process.cwd(),"public","."+decodeURIComponent(v)))) return v; } catch {}
+      try {
+        if (
+          existsSync(
+            resolve(process.cwd(), "public", "." + decodeURIComponent(v))
+          )
+        )
+          return v;
+      } catch {}
     }
   }
   return undefined;
 };
-const brandLight = publicAsset("/Header/logonamehero.onocra-optimized.webp","/Header/logonamehero.png");
-const brandDark = publicAsset("/Header/logonamehero-dark.onocra-optimized.webp","/Header/logonamehero-dark.png") ?? brandLight;
+const brandLight = publicAsset(
+  "/Header/logonamehero.onocra-optimized.webp",
+  "/Header/logonamehero.png"
+);
+const brandDark =
+  publicAsset(
+    "/Header/logonamehero-dark.onocra-optimized.webp",
+    "/Header/logonamehero-dark.png"
+  ) ?? brandLight;
 const partnerImage = publicAsset("/seed%20and%20sapling.png");
-const hero = publicAsset("/digital-parenting/family-hero.webp","/seedsapling2.png");
+const hero = publicAsset(
+  "/digital-parenting/family-hero.webp",
+  "/seedsapling2.png"
+);
 const heroVideoPath = "/digital-parenting/Digital-Parenting.mp4";
-const heroVideo = existsSync(resolve(process.cwd(),"public","."+heroVideoPath)) ? heroVideoPath : undefined;
+const heroVideo = existsSync(
+  resolve(process.cwd(), "public", "." + heroVideoPath)
+)
+  ? heroVideoPath
+  : undefined;
 const footerSignature = publicAsset("/phones/brand/faviconsignature.png");
-const reviewMap = new Map<string, {policies: number; questions: number}>();
-const addReview = (date: string | null | undefined, kind: "policies" | "questions") => {
-  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date+"T00:00:00Z")) || new Date(date+"T00:00:00Z").toISOString().slice(0,10) !== date) return;
-  const row = reviewMap.get(date) ?? {policies:0, questions:0};
+const reviewMap = new Map<string, { policies: number; questions: number }>();
+const addReview = (
+  date: string | null | undefined,
+  kind: "policies" | "questions"
+) => {
+  if (
+    !date ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    !Number.isFinite(Date.parse(date + "T00:00:00Z")) ||
+    new Date(date + "T00:00:00Z").toISOString().slice(0, 10) !== date
+  )
+    return;
+  const row = reviewMap.get(date) ?? { policies: 0, questions: 0 };
   row[kind]++;
-  reviewMap.set(date,row);
+  reviewMap.set(date, row);
 };
 ps.forEach(record => addReview(record.reviewDueOn, "policies"));
 qs.forEach(record => addReview(record.reviewDueOn, "questions"));
-const reviewSchedule = [...reviewMap.entries()].sort(([a],[b]) => a.localeCompare(b));
-const growing = publicAsset("/digital-parenting/growing-together.webp","/seedsapling2.png");
-const domainImages: Record<Domain,string|undefined> = {
- phones:publicAsset("/phones/phoneparenting.png"),
- internet:publicAsset("/internet/internetdigitalparenting.png"),
- computers:publicAsset("/computers/computers-digitalparenting.png"),
- security:publicAsset("/safety/safetydigitalparenting.png"),
+const reviewSchedule = [...reviewMap.entries()].sort(([a], [b]) =>
+  a.localeCompare(b)
+);
+const growing = publicAsset(
+  "/digital-parenting/growing-together.webp",
+  "/seedsapling2.png"
+);
+const domainImages: Record<Domain, string | undefined> = {
+  phones: publicAsset("/phones/phoneparenting.png"),
+  internet: publicAsset("/internet/internetdigitalparenting.png"),
+  computers: publicAsset("/computers/computers-digitalparenting.png"),
+  security: publicAsset("/safety/safetydigitalparenting.png"),
 };
-const flags:Record<Market,string|undefined> = {GB:publicAsset("/internet/flag-uk.png"),DE:publicAsset("/internet/flag-germany.png"),US:publicAsset("/internet/flag-us.png")};
-const flagText:Record<Market,string> = {GB:"🇬🇧",DE:"🇩🇪",US:"🇺🇸"};
-const flagName = (m:Market) => seo.regions[m].name[lang];
-const icon:Record<Domain,string> = {phones:"▯",internet:"⌁",computers:"▱",security:"◇"};
-const primaryQuestions:Record<Domain,string[]> = {phones:["PH01","PH02","PH03"],internet:["IN01","IN02","IN09"],computers:["CO07","CO05","CO09"],security:["SE03","SE09","SE04"]};
+const flags: Record<Market, string | undefined> = {
+  GB: publicAsset("/internet/flag-uk.png"),
+  DE: publicAsset("/internet/flag-germany.png"),
+  US: publicAsset("/internet/flag-us.png"),
+};
+const flagText: Record<Market, string> = { GB: "🇬🇧", DE: "🇩🇪", US: "🇺🇸" };
+const flagName = (m: Market) => seo.regions[m].name[lang];
+const icon: Record<Domain, string> = {
+  phones: "▯",
+  internet: "⌁",
+  computers: "▱",
+  security: "◇",
+};
+const primaryQuestions: Record<Domain, string[]> = {
+  phones: ["PH01", "PH02", "PH03"],
+  internet: ["IN01", "IN02", "IN09"],
+  computers: ["CO07", "CO05", "CO09"],
+  security: ["SE03", "SE09", "SE04"],
+};
 const quickTopics = [
-  {id:"ai",en:"Children & AI",de:"Kinder & KI",ids:["CO07","CO08","SE07"]},
-  {id:"screen",en:"Screen Time",de:"Bildschirmzeit",ids:["PH02","CO10","IN09","IN06"]},
-  {id:"controls",en:"Parental Controls",de:"Kindersicherung",ids:["PH01","PH03","PH04","IN02","IN04","IN05","IN10","CO02"]},
-  {id:"social",en:"Social Media",de:"Soziale Medien",ids:["PH05","PH06","PH08","SE03","SE04","SE05","SE06","SE09","SE10"]}
+  {
+    id: "ai",
+    en: "Children & AI",
+    de: "Kinder & KI",
+    ids: ["CO07", "CO08", "SE07"],
+  },
+  {
+    id: "screen",
+    en: "Screen Time",
+    de: "Bildschirmzeit",
+    ids: ["PH02", "CO10", "IN09", "IN06"],
+  },
+  {
+    id: "controls",
+    en: "Parental Controls",
+    de: "Kindersicherung",
+    ids: ["PH01", "PH03", "PH04", "IN02", "IN04", "IN05", "IN10", "CO02"],
+  },
+  {
+    id: "social",
+    en: "Social Media",
+    de: "Soziale Medien",
+    ids: [
+      "PH05",
+      "PH06",
+      "PH08",
+      "SE03",
+      "SE04",
+      "SE05",
+      "SE06",
+      "SE09",
+      "SE10",
+    ],
+  },
 ];
 const principles = [
- {name:t("Understanding","Verstehen"),text:t("Start by asking what your child enjoys, learns and experiences online. Listen before deciding on rules.","Fragen Sie zuerst, was Ihr Kind online erlebt, lernt und gerne tut. Hören Sie zu, bevor Sie Regeln festlegen.")},
- {name:t("Protection","Schutz"),text:t("Use age-appropriate device settings, privacy controls and clear reporting routes without relying on filters alone.","Nutzen Sie altersgerechte Geräteeinstellungen, Datenschutz und klare Meldewege. Verlassen Sie sich nicht allein auf Filter.")},
- {name:t("Empowerment","Stärkung"),text:t("Build independent judgement through conversations, practice and gradually increasing responsibility.","Stärken Sie selbstständiges Urteilsvermögen durch Gespräche, Übung und schrittweise wachsende Verantwortung.")},
- {name:t("Balance","Balance"),text:t("Make space for learning, play, sleep, movement and family relationships. Review shared agreements as children grow.","Schaffen Sie Raum für Lernen, Spielen, Schlaf, Bewegung und Beziehungen. Überprüfen Sie Vereinbarungen, wenn Kinder älter werden.")}
+  {
+    name: t("Understanding", "Verstehen"),
+    text: t(
+      "Start by asking what your child enjoys, learns and experiences online. Listen before deciding on rules.",
+      "Fragen Sie zuerst, was Ihr Kind online erlebt, lernt und gerne tut. Hören Sie zu, bevor Sie Regeln festlegen."
+    ),
+  },
+  {
+    name: t("Protection", "Schutz"),
+    text: t(
+      "Use age-appropriate device settings, privacy controls and clear reporting routes without relying on filters alone.",
+      "Nutzen Sie altersgerechte Geräteeinstellungen, Datenschutz und klare Meldewege. Verlassen Sie sich nicht allein auf Filter."
+    ),
+  },
+  {
+    name: t("Empowerment", "Stärkung"),
+    text: t(
+      "Build independent judgement through conversations, practice and gradually increasing responsibility.",
+      "Stärken Sie selbstständiges Urteilsvermögen durch Gespräche, Übung und schrittweise wachsende Verantwortung."
+    ),
+  },
+  {
+    name: t("Balance", "Balance"),
+    text: t(
+      "Make space for learning, play, sleep, movement and family relationships. Review shared agreements as children grow.",
+      "Schaffen Sie Raum für Lernen, Spielen, Schlaf, Bewegung und Beziehungen. Überprüfen Sie Vereinbarungen, wenn Kinder älter werden."
+    ),
+  },
 ];
 const nav = [
- {id:"why-digital-parenting-matters",name:t("Why It Matters","Warum es wichtig ist"),glyph:"▥"},
- {id:"motion-in-action",name:"Motion in Action",glyph:"▷"},
- {id:"ethical-ai",name:t("Ethical AI","Ethische KI"),glyph:"◇"},
- {id:"knowledge-base",name:t("Knowledge Base","Wissensbasis"),glyph:"▣"},
- {id:"age-wise-guidance",name:t("Age-wise Guidance","Nach Altersgruppe"),glyph:"◎"},
- {id:"family-check-in",name:t("Family Digital Plan","Familien-Medienplan"),glyph:"▤"},
- {id:"dg-pathways",name:t("Training & Peer Guidance","Lernen & Austausch"),glyph:"✦"},
- {id:"regional-policies",name:t("Regional Policies","Regionale Regeln"),glyph:"⚑"},
- {id:"sources-editorial",name:t("Trusted Resources","Verlässliche Quellen"),glyph:"▣"},
- {id:"event-calendar",name:t("Calendar & Reminders","Kalender & Erinnerungen"),glyph:"▦"},
- {id:"digital-parenting-products",name:t("Digital Parenting Products","Produkte zur Medienerziehung"),glyph:"▧"},
- {id:"advertising",name:t("Advertising","Werbung"),glyph:"◇"}
+  {
+    id: "why-digital-parenting-matters",
+    name: t("Why It Matters", "Warum es wichtig ist"),
+    glyph: "▥",
+  },
+  { id: "motion-in-action", name: "Motion in Action", glyph: "▷" },
+  { id: "ethical-ai", name: t("Ethical AI", "Ethische KI"), glyph: "◇" },
+  {
+    id: "knowledge-base",
+    name: t("Knowledge Base", "Wissensbasis"),
+    glyph: "▣",
+  },
+  {
+    id: "age-wise-guidance",
+    name: t("Age-wise Guidance", "Nach Altersgruppe"),
+    glyph: "◎",
+  },
+  {
+    id: "family-check-in",
+    name: t("Family Digital Plan", "Familien-Medienplan"),
+    glyph: "▤",
+  },
+  {
+    id: "dg-pathways",
+    name: t("Training & Peer Guidance", "Lernen & Austausch"),
+    glyph: "✦",
+  },
+  {
+    id: "regional-policies",
+    name: t("Regional Policies", "Regionale Regeln"),
+    glyph: "⚑",
+  },
+  {
+    id: "sources-editorial",
+    name: t("Trusted Resources", "Verlässliche Quellen"),
+    glyph: "▣",
+  },
+  {
+    id: "event-calendar",
+    name: t("Calendar & Reminders", "Kalender & Erinnerungen"),
+    glyph: "▦",
+  },
+  {
+    id: "digital-parenting-products",
+    name: t("Digital Parenting Products", "Produkte zur Medienerziehung"),
+    glyph: "▧",
+  },
+  { id: "advertising", name: t("Advertising", "Werbung"), glyph: "◇" },
 ];
-const mainNav = [{name:t("Home","Startseite"),path:"",glyph:"⌂"},...ds.map(d=>({name:knowledge.display.domainLabels[d][lang],path:d==="security"?"safety":d,glyph:icon[d]})),{name:t("Diagnostics & Guides","Diagnose & Ratgeber"),path:"guides",glyph:"✧"}];
+const mainNav = [
+  { name: t("Home", "Startseite"), path: "", glyph: "⌂" },
+  ...ds.map(d => ({
+    name: knowledge.display.domainLabels[d][lang],
+    path: d === "security" ? "safety" : d,
+    glyph: icon[d],
+  })),
+  {
+    name: t("Diagnostics & Guides", "Diagnose & Ratgeber"),
+    path: "guides",
+    glyph: "✧",
+  },
+];
 const heroStats = [
- {id:"UK06",market:"GB" as Market,text:t("Children aged 8–17 had used an AI chatbot","8- bis 17-Jährige hatten einen KI-Chatbot genutzt"),source:t("Ofcom · 2026 · previous six months","Ofcom · 2026 · letzte sechs Monate")},
- {id:"DE04",market:"DE" as Market,text:t("Caregivers of 6–13-year-olds using online services reported no safety settings on any of their child's devices","Haupterziehende von 6- bis 13-Jährigen mit Online-Nutzung hatten keine Sicherheitseinstellungen eingerichtet"),source:"mpfs · KIM 2024"},
- {id:"US01",market:"US" as Market,text:t("Parents of 8–12-year-olds felt they could improve screen-time management","Eltern von 8- bis 12-Jährigen sahen Verbesserungsbedarf bei der Bildschirmzeit"),source:"Pew Research Center · 2025"}
+  {
+    id: "UK06",
+    market: "GB" as Market,
+    text: t(
+      "Children aged 8–17 had used an AI chatbot",
+      "8- bis 17-Jährige hatten einen KI-Chatbot genutzt"
+    ),
+    source: t(
+      "Ofcom · 2026 · previous six months",
+      "Ofcom · 2026 · letzte sechs Monate"
+    ),
+  },
+  {
+    id: "DE04",
+    market: "DE" as Market,
+    text: t(
+      "Caregivers of 6–13-year-olds using online services reported no safety settings on any of their child's devices",
+      "Haupterziehende von 6- bis 13-Jährigen mit Online-Nutzung hatten keine Sicherheitseinstellungen eingerichtet"
+    ),
+    source: "mpfs · KIM 2024",
+  },
+  {
+    id: "US01",
+    market: "US" as Market,
+    text: t(
+      "Parents of 8–12-year-olds felt they could improve screen-time management",
+      "Eltern von 8- bis 12-Jährigen sahen Verbesserungsbedarf bei der Bildschirmzeit"
+    ),
+    source: "Pew Research Center · 2025",
+  },
 ];
-const statValue = (r:typeof stats[number]) => r.unit === "percent-lower-adjusted-prevalence" ? `${r.value}% ${t("lower adjusted prevalence","geringere adjustierte Prävalenz")}` : `${r.value}%`;
+const statValue = (r: (typeof stats)[number]) =>
+  r.unit === "percent-lower-adjusted-prevalence"
+    ? `${r.value}% ${t("lower adjusted prevalence", "geringere adjustierte Prävalenz")}`
+    : `${r.value}%`;
 const policyGroups = [
- {label:t("Current policies","Geltende Regeln"),values:["in_force","statutory_code","statutory_guidance"]},
- {label:t("Upcoming developments — not yet in force","Künftige Entwicklungen – noch nicht in Kraft"),values:["upcoming_regulation","proposal","legislative_watch"]},
- {label:t("Government initiatives & guidance","Staatliche Initiativen & Orientierung"),values:["guidance","initiative"]},
- {label:t("Reporting, support & official resources","Meldewege, Hilfe & offizielle Angebote"),values:["reporting","support"]}
+  {
+    label: t("Current policies", "Geltende Regeln"),
+    values: ["in_force", "statutory_code", "statutory_guidance"],
+  },
+  {
+    label: t(
+      "Upcoming developments — not yet in force",
+      "Künftige Entwicklungen – noch nicht in Kraft"
+    ),
+    values: ["upcoming_regulation", "proposal", "legislative_watch"],
+  },
+  {
+    label: t(
+      "Government initiatives & guidance",
+      "Staatliche Initiativen & Orientierung"
+    ),
+    values: ["guidance", "initiative"],
+  },
+  {
+    label: t(
+      "Reporting, support & official resources",
+      "Meldewege, Hilfe & offizielle Angebote"
+    ),
+    values: ["reporting", "support"],
+  },
 ];
-const schema = {"@context":"https://schema.org","@graph":[
- {"@type":"CollectionPage","@id":canonical+"#page","url":canonical,"name":page.h1,"description":page.description,"inLanguage":lang},
- {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":page.breadcrumbHome,"item":new URL(href(""),Astro.site??Astro.url).href},{"@type":"ListItem","position":2,"name":page.navigationLabel,"item":canonical}]}
-]};
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": canonical + "#page",
+      url: canonical,
+      name: page.h1,
+      description: page.description,
+      inLanguage: lang,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: page.breadcrumbHome,
+          item: new URL(href(""), Astro.site ?? Astro.url).href,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: page.navigationLabel,
+          item: canonical,
+        },
+      ],
+    },
+  ],
+};
 ---
-<Layout title={page.title} description={page.description} canonicalURL={canonical} ogImage={hero ?? undefined}>
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonicalURL={canonical}
+  ogImage={hero ?? undefined}
+>
   <Fragment slot="head">
     <style is:inline id="onocra-dp07-styles">
-/* DP07: isolated editorial layout. Shared theme and Back to Top are retained. */
-html:has([data-digital-parenting]) .onocra-site-shell > .onocra-sidebar{display:none!important}
-html:has([data-digital-parenting]) .onocra-site-shell > .onocra-site-content{width:100%;max-width:none;padding:0!important;min-width:0}
-.dp{--ink:#153c34;--muted:#536b60;--surface:#fffdf7;--panel:#f0f5e9;--edge:#c4d3c2;--teal:#0d5c63;--gold:#a36e22;--button:#fff;--shadow:0 3px 0 #d2ddce,0 5px 12px #1a483719;--header-height:80px;max-width:1720px;margin:auto;padding:0 43px 0 12px;color:var(--ink);font-family:var(--font-manrope,system-ui,sans-serif);font-size:16px;line-height:1.6;overflow-wrap:anywhere}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp{--ink:#e8f2e6;--muted:#bdd1c4;--surface:#1a3028;--panel:#243e32;--edge:#486658;--teal:#8fdcd4;--gold:#f2cb80;--button:#142d26;--shadow:0 3px 0 #10251e,0 5px 12px #0004}
-.dp *{box-sizing:border-box}
-.dp [hidden]{display:none!important}
-.dp h1,.dp h2,.dp h3,.dp h4,.dp h5{color:var(--ink);line-height:1.25;margin:0 0 .55em;font-family:Georgia,"Times New Roman",serif;font-weight:700}
-.dp h1{font-size:clamp(29px,3vw,48px)}
-.dp h2{font-size:clamp(22px,2.3vw,31px)}
-.dp h3{font-size:21px}
-.dp h4,.dp h5{font-size:19px}
-.dp p{margin:.5em 0;color:var(--muted)}
-.dp a{color:var(--teal);text-decoration:none}
-.dp a:hover{text-decoration:underline}
-.dp :is(a,button,summary,select,input,video):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.dp [id]{scroll-margin-top:calc(var(--header-height) + 20px)}
-.dp img{display:block;max-width:100%}
-.dp-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:9px 8px 10px;background:var(--surface);border-bottom:2px solid var(--gold);box-shadow:0 3px 10px #173b2415;min-height:var(--header-height)}
-.dp-brand{flex:0 0 clamp(130px,14vw,224px);display:block}
-.dp-brand img{width:100%;height:auto;object-fit:contain}
-.dp-logo-dark{display:none!important}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp .dp-logo-light{display:none}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp .dp-logo-dark{display:block!important}
-.dp-brand-text{display:grid;line-height:1.3}
-.dp-brand-text strong{font:700 27px Georgia,serif;letter-spacing:.06em;color:var(--ink)}
-.dp-brand-text sup{font:700 10px system-ui;vertical-align:super;color:var(--gold)}
-.dp-brand-text em{font-size:10px;color:var(--muted)}
-.dp-raised{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--edge);border-radius:10px;background:linear-gradient(180deg,var(--surface),var(--panel));color:var(--ink)!important;box-shadow:var(--shadow);font:700 13px/1.3 var(--font-manrope,system-ui,sans-serif);padding:9px 12px;cursor:pointer;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
-.dp-raised:hover{transform:translateY(-1px)}
-.dp-raised:active{transform:translateY(2px);box-shadow:none}
-.dp-green,.dp [aria-pressed="true"]{background:var(--teal);color:var(--button)!important;border-color:var(--teal)}
-.dp-raised:disabled{opacity:.65;cursor:not-allowed;transform:none}
-.dp-top-nav{display:flex;flex:1;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start}
-.dp-top-nav .dp-raised{font-size:12px;padding:8px 10px;min-height:35px}
-.dp-top-nav .dp-raised span{font-size:17px}
-.dp-header-tools{display:flex;gap:6px;align-items:center;margin-left:auto;flex:none}
-.dp-icon-button{font-size:20px;width:38px;height:38px;padding:0}
-.dp-header-search{position:relative}
-.dp-header-search form{position:absolute;top:0;right:calc(100% + 8px);width:min(320px,72vw);border:1px solid var(--edge);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);padding:12px;display:grid;gap:8px;z-index:40}
-.dp-language{display:grid;position:fixed;right:5px;top:calc(var(--header-height) + 15px);z-index:35;gap:7px}
-.dp-language a{width:34px;height:39px;border-radius:10px;padding:0;font-size:12px}
-.dp-layout{display:grid;grid-template-columns:clamp(165px,15vw,235px) minmax(0,1fr);gap:16px;padding-top:14px}
-.dp-sidebar{min-width:0;padding:8px 6px 0 0;border-right:1px solid var(--edge)}
-.dp-sidebar nav{display:grid;gap:9px}
-.dp-sidebar nav a{display:grid;grid-template-columns:20px 1fr 9px;min-height:45px;align-items:center;text-align:left;justify-content:initial;font-size:12px;padding:9px 7px}
-.dp-nav-icon{color:var(--gold);font-size:20px;text-align:center}
-.dp-sidebar nav b{font-size:18px;color:var(--gold)}
-.dp-main{min-width:0;margin:0!important;padding:0!important;width:100%;max-width:none!important}
-.dp-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);padding:3px 0}
-.dp-preview-note{font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding:3px 8px;margin:5px 0}
-.dp-title-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
-.dp-title-line p{font-size:17px;font-style:italic;margin:0}
-.dp-partner{display:flex;align-items:center;gap:7px;padding:7px;border:1px solid var(--edge);background:var(--surface);border-radius:12px;flex:none}
-.dp-partner img{width:85px;max-height:60px;object-fit:contain}
-.dp-partner small,.dp-partner strong{display:block}
-.dp-partner small{font-size:10px;color:var(--muted)}
-.dp-partner strong{font:700 17px Georgia,serif}
-.dp-hero,.dp-growing{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 5px 16px #173b2411;margin:15px 0}
-.dp-hero-image,.dp-growing-photo{min-height:240px;background:var(--panel);display:grid;place-items:center}
-.dp-hero-image img,.dp-growing-photo img{height:100%;width:100%;object-fit:cover}
-.dp-nature-fallback{display:flex;align-items:center;gap:12px;color:var(--teal);font-size:clamp(60px,10vw,140px);background:radial-gradient(ellipse,var(--surface),var(--panel));height:100%;width:100%;justify-content:center}
-.dp-nature-fallback span:nth-child(2){color:var(--gold);font-size:.55em}
-.dp-philosophy,.dp-growing-copy{padding:clamp(16px,2.2vw,28px)}
-.dp-quote{font:italic 700 20px/1.4 Georgia,serif!important;color:var(--teal)!important}
-.dp-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
-.dp-principles summary{width:100%;justify-content:space-between}
-.dp-section{border:1px solid var(--edge);border-radius:15px;padding:clamp(12px,1.8vw,22px);margin:18px 0;background:var(--surface)}
-.dp-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.dp-section-head h2{margin:0}
-.dp-fine,.dp-date{font-size:12px;color:var(--muted)}
-.dp-kicker{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold)!important}
-.dp-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dp-stat-card{display:flex;flex-direction:column;padding:14px;border:1px solid var(--edge);border-radius:11px;background:var(--panel)}
-.dp-stat-card p{font-size:14px;flex:1}
-.dp-stat-card small{color:var(--muted);font-size:11px}
-.dp-country{display:flex;align-items:center;gap:8px;color:var(--ink)}
-.dp-country img{object-fit:contain;width:38px;height:24px}
-.dp-stat-value{font:700 clamp(33px,4vw,55px)/1.25 Georgia,serif;color:var(--teal)}
-.dp-card-link{font-size:12px;font-weight:750;margin-top:8px}
-.dp-reading>summary{list-style:none;cursor:pointer}
-.dp-reading>summary::-webkit-details-marker,.dp-header-search>summary::-webkit-details-marker{display:none}
-.dp-panel>summary{width:100%;justify-content:space-between;margin-top:13px}
-.dp-reading-content{padding:12px 2px;line-height:1.65}
-.dp-reading-content>p+p,.dp-reading-content>section,.dp-reading-content>div.dp-important,.dp-reading-content>ol,.dp-reading-content>h3{border-top:1px solid var(--edge);padding-top:12px;margin-top:14px}
-.dp-reading-content p{margin:0 0 13px}
-.dp-record,.dp-help-item{padding:16px 0;border-bottom:1px solid var(--edge)}
-.dp-record dl{display:grid;grid-template-columns:minmax(110px,28%) 1fr;gap:7px;font-size:15px}
-.dp-record dt{font-weight:700;color:var(--ink)}
-.dp-record dd{margin:0;color:var(--muted)}
-.dp-urgent{padding:10px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--surface);margin:10px 0}
-.dp-urgent>summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
-.dp-urgent>summary span:last-child{margin-left:auto;color:var(--teal);font-weight:700}
-.dp-help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dp-help-grid>section{padding:12px;background:var(--panel);border-radius:10px}
-.dp-duration,.dp-badge,.dp-status{display:inline-block;color:var(--ink);border:1px solid var(--edge);border-radius:99px;padding:4px 10px;background:var(--panel);font-size:12px;font-weight:700}
-.dp label{font-size:13px;font-weight:700;color:var(--ink)}
-.dp select,.dp input{width:100%;min-height:41px;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px}
-.dp-motion select{max-width:440px;margin:5px 0 12px;display:block}
-.dp-motion-placeholder{min-height:270px;aspect-ratio:16/7;display:grid;align-content:center;justify-items:center;text-align:center;border:1px solid var(--edge);border-radius:13px;padding:20px;background:radial-gradient(ellipse at center,var(--surface),var(--panel));}
-.dp-play-circle{width:65px;height:65px;display:grid;place-items:center;background:var(--teal);color:var(--button);border-radius:100%;font-size:36px;margin-bottom:10px}
-.dp-motion-placeholder h3{margin:4px 0}
-.dp-motion-theme{margin-top:10px}
-.dp-film video{width:100%;height:auto;max-height:440px;aspect-ratio:16/9;object-fit:contain;background:#0b2924;border-radius:12px}
-.dp-film details,.dp-motion-social{font-size:13px}
-.dp-social-links{display:flex;gap:12px;flex-wrap:wrap}
-.dp-topic-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.dp-filter-row,.dp-region-select{display:grid;grid-template-columns:auto minmax(110px,1fr) auto minmax(110px,1fr) auto;gap:8px;align-items:center;margin-top:16px}
-.dp-region-select{grid-template-columns:auto 1fr auto 1fr;margin-bottom:18px}
-.dp-match-status{font-size:13px;font-weight:700}
-.dp-domain-grid,.dp-dg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.dp-domain-card,.dp-path-card{border:1px solid var(--edge);border-radius:12px;padding:14px;background:var(--panel);min-width:0}
-.dp-domain-title{display:flex;align-items:center;gap:7px}
-.dp-domain-title>span{color:var(--gold);font-family:system-ui}
-.dp-domain-intro{font-size:14px}
-.dp-domain-body{display:grid;grid-template-columns:minmax(85px,31%) minmax(0,1fr);gap:10px;align-items:start}
-.dp-domain-body img{width:100%;height:auto;border-radius:8px;object-fit:contain}
-.dp-domain-image,.dp-domain-photo{background:var(--surface);border-radius:9px;text-align:center;color:var(--teal);font-size:48px}
-.dp-question{border-bottom:1px solid var(--edge)}
-.dp-question>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;font-size:14px;font-weight:650;color:var(--ink)}
-.dp-chevron{font-size:20px;color:var(--gold);flex:none}
-.dp-question .dp-reading-content{font-size:16px}
-.dp-domain-card .dp-raised{margin-top:8px}
-.dp-domain-card [data-dp-more]>summary{font-size:13px;color:var(--teal);font-weight:700;cursor:pointer;padding:9px 0}
-.dp-path-card strong{font-size:18px;color:var(--ink)}
-.dp-path-card span{font-size:13px;font-weight:700}
-.dp-actions{padding-left:1.5em}
-.dp-actions li{border-bottom:1px solid var(--edge);padding:8px 0}
-.dp-important{background:var(--panel);padding:12px;border-left:3px solid var(--gold);border-radius:5px}
-.dp-age-note{font-size:13px;font-weight:700}
-.dp-source-links,.dp-reading-ref ul{padding-left:1.2em}
-.dp-reading-ref li{margin:8px 0}
-.dp-growing{grid-template-columns:minmax(0,35%) 1fr}
-.dp-growing-photo>span{font-size:90px;color:var(--teal)}
-.dp-family-buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:12px}
-.dp-ad{border:1px dashed var(--edge);background:var(--panel);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);gap:6px;padding:15px;font-size:12px}
-.dp-ad strong{font-size:11px;letter-spacing:.09em}
-.dp-ad a{font-size:12px}
-.dp-ad-side{margin-top:28px;min-height:310px}
-.dp-ad-side>span{font-size:60px;color:var(--gold)}
-.dp-ad-footer{min-height:150px;margin:25px 0 14px}
-.dp-dialog{width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 30px);padding:0;margin:auto;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:17px;box-shadow:0 20px 85px #0008;overflow:hidden}
-.dp-dialog[open]{display:flex;flex-direction:column}
-.dp-dialog::backdrop{background:#092a23b5;backdrop-filter:blur(2px)}
-.dp-dialog>header,.dp-dialog>footer{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 20px;background:var(--panel);border-bottom:1px solid var(--edge);flex:none}
-.dp-dialog>footer{justify-content:flex-end;border-top:1px solid var(--edge);border-bottom:0}
-.dp-dialog header h2{font-size:clamp(20px,2.5vw,27px);margin:0}
-.dp-dialog header button{font-size:25px;flex:none}
-.dp-dialog-scroll{padding:8px clamp(16px,3vw,32px) 20px;overflow-y:auto;overscroll-behavior:contain;min-height:0;font-size:18px}
-.dp-dialog-scroll p,.dp-dialog-scroll li{font-size:18px;line-height:1.65}
-.dp-dialog-scroll h3{font-size:23px}
-.dp-dialog-scroll .dp-date{font-size:13px}
-@media(max-width:1050px){.dp{--header-height:100px}.dp-header{flex-wrap:wrap}.dp-brand{flex-basis:160px}.dp-top-nav{order:3;flex-basis:100%}.dp-header-tools{margin-left:auto}.dp-layout{grid-template-columns:165px minmax(0,1fr);gap:10px}.dp-domain-body{display:block}.dp-domain-body img{max-height:150px;margin:auto;width:auto}.dp-filter-row{grid-template-columns:1fr 1fr}.dp-filter-row label{grid-column:span 2}.dp-filter-row input,.dp-filter-row select{grid-column:span 2}}
-@media(max-width:740px){.dp{--header-height:107px;padding:0 37px 0 6px;font-size:15px}.dp-header{gap:6px;padding:7px 3px}.dp-top-nav{flex-wrap:nowrap;overflow-x:auto;padding:3px 0 6px}.dp-top-nav a{flex:none}.dp-layout{display:block}.dp-sidebar{border:0;padding:0 0 6px}.dp-sidebar nav{display:flex;overflow-x:auto;padding:4px 0 7px}.dp-sidebar nav a{flex:none;min-height:39px;max-width:190px}.dp-ad-side{min-height:80px;margin:6px 0}.dp-ad-side>span{display:none}.dp-title-line{align-items:flex-start;flex-direction:column}.dp-partner{max-width:100%}.dp-hero,.dp-growing,.dp-domain-grid,.dp-dg-grid,.dp-help-grid{grid-template-columns:1fr}.dp-hero-image,.dp-growing-photo{max-height:330px;min-height:175px}.dp-stats-grid{grid-template-columns:1fr}.dp-stat-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px 12px}.dp-stat-card p{grid-column:span 2}.dp-topic-row{grid-template-columns:1fr 1fr}.dp-region-select{grid-template-columns:1fr}.dp-section-head{align-items:flex-start}.dp-motion-placeholder{min-height:210px;aspect-ratio:auto}.dp-language a{width:30px;height:35px}.dp-language{right:3px}.dp-record dl{display:block}.dp-record dd{margin:3px 0 8px}.dp-dialog-scroll{font-size:17px}.dp-dialog-scroll p,.dp-dialog-scroll li{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.dp *,html:has([data-digital-parenting]) #onocra-vertical-scroll-top{scroll-behavior:auto!important;transition:none!important}}
-.dp-policy-link{width:100%;justify-content:space-between;text-align:left}
-.dp-return-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:700}
-@media(min-width:1051px){.dp-layout{grid-template-columns:var(--onocra-sidebar-width,188px) minmax(0,1fr)}}
-@media(max-width:740px){.dp-ad-side{display:none}}
+      /* DP07: isolated editorial layout. Shared theme and Back to Top are retained. */
+      html:has([data-digital-parenting]) .onocra-site-shell > .onocra-sidebar {
+        display: none !important;
+      }
+      html:has([data-digital-parenting])
+        .onocra-site-shell
+        > .onocra-site-content {
+        width: 100%;
+        max-width: none;
+        padding: 0 !important;
+        min-width: 0;
+      }
+      .dp {
+        --ink: #153c34;
+        --muted: #536b60;
+        --surface: #fffdf7;
+        --panel: #f0f5e9;
+        --edge: #c4d3c2;
+        --teal: #0d5c63;
+        --gold: #a36e22;
+        --button: #fff;
+        --shadow: 0 3px 0 #d2ddce, 0 5px 12px #1a483719;
+        --header-height: 80px;
+        max-width: 1720px;
+        margin: auto;
+        padding: 0 43px 0 12px;
+        color: var(--ink);
+        font-family: var(--font-manrope, system-ui, sans-serif);
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp {
+        --ink: #e8f2e6;
+        --muted: #bdd1c4;
+        --surface: #1a3028;
+        --panel: #243e32;
+        --edge: #486658;
+        --teal: #8fdcd4;
+        --gold: #f2cb80;
+        --button: #142d26;
+        --shadow: 0 3px 0 #10251e, 0 5px 12px #0004;
+      }
+      .dp * {
+        box-sizing: border-box;
+      }
+      .dp [hidden] {
+        display: none !important;
+      }
+      .dp h1,
+      .dp h2,
+      .dp h3,
+      .dp h4,
+      .dp h5 {
+        color: var(--ink);
+        line-height: 1.25;
+        margin: 0 0 0.55em;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 700;
+      }
+      .dp h1 {
+        font-size: clamp(29px, 3vw, 48px);
+      }
+      .dp h2 {
+        font-size: clamp(22px, 2.3vw, 31px);
+      }
+      .dp h3 {
+        font-size: 21px;
+      }
+      .dp h4,
+      .dp h5 {
+        font-size: 19px;
+      }
+      .dp p {
+        margin: 0.5em 0;
+        color: var(--muted);
+      }
+      .dp a {
+        color: var(--teal);
+        text-decoration: none;
+      }
+      .dp a:hover {
+        text-decoration: underline;
+      }
+      .dp :is(a, button, summary, select, input, video):focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .dp [id] {
+        scroll-margin-top: calc(var(--header-height) + 20px);
+      }
+      .dp img {
+        display: block;
+        max-width: 100%;
+      }
+      .dp-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 8px 10px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--gold);
+        box-shadow: 0 3px 10px #173b2415;
+        min-height: var(--header-height);
+      }
+      .dp-brand {
+        flex: 0 0 clamp(130px, 14vw, 224px);
+        display: block;
+      }
+      .dp-brand img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+      .dp-logo-dark {
+        display: none !important;
+      }
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp
+        .dp-logo-light {
+        display: none;
+      }
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp
+        .dp-logo-dark {
+        display: block !important;
+      }
+      .dp-brand-text {
+        display: grid;
+        line-height: 1.3;
+      }
+      .dp-brand-text strong {
+        font:
+          700 27px Georgia,
+          serif;
+        letter-spacing: 0.06em;
+        color: var(--ink);
+      }
+      .dp-brand-text sup {
+        font: 700 10px system-ui;
+        vertical-align: super;
+        color: var(--gold);
+      }
+      .dp-brand-text em {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .dp-raised {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 1px solid var(--edge);
+        border-radius: 10px;
+        background: linear-gradient(180deg, var(--surface), var(--panel));
+        color: var(--ink) !important;
+        box-shadow: var(--shadow);
+        font: 700 13px/1.3 var(--font-manrope, system-ui, sans-serif);
+        padding: 9px 12px;
+        cursor: pointer;
+        text-decoration: none !important;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .dp-raised:hover {
+        transform: translateY(-1px);
+      }
+      .dp-raised:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+      .dp-green,
+      .dp [aria-pressed="true"] {
+        background: var(--teal);
+        color: var(--button) !important;
+        border-color: var(--teal);
+      }
+      .dp-raised:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .dp-top-nav {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .dp-top-nav .dp-raised {
+        font-size: 12px;
+        padding: 8px 10px;
+        min-height: 35px;
+      }
+      .dp-top-nav .dp-raised span {
+        font-size: 17px;
+      }
+      .dp-header-tools {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-left: auto;
+        flex: none;
+      }
+      .dp-icon-button {
+        font-size: 20px;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+      }
+      .dp-header-search {
+        position: relative;
+      }
+      .dp-header-search form {
+        position: absolute;
+        top: 0;
+        right: calc(100% + 8px);
+        width: min(320px, 72vw);
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        padding: 12px;
+        display: grid;
+        gap: 8px;
+        z-index: 40;
+      }
+      .dp-language {
+        display: grid;
+        position: fixed;
+        right: 5px;
+        top: calc(var(--header-height) + 15px);
+        z-index: 35;
+        gap: 7px;
+      }
+      .dp-language a {
+        width: 34px;
+        height: 39px;
+        border-radius: 10px;
+        padding: 0;
+        font-size: 12px;
+      }
+      .dp-layout {
+        display: grid;
+        grid-template-columns: clamp(165px, 15vw, 235px) minmax(0, 1fr);
+        gap: 16px;
+        padding-top: 14px;
+      }
+      .dp-sidebar {
+        min-width: 0;
+        padding: 8px 6px 0 0;
+        border-right: 1px solid var(--edge);
+      }
+      .dp-sidebar nav {
+        display: grid;
+        gap: 9px;
+      }
+      .dp-sidebar nav a {
+        display: grid;
+        grid-template-columns: 20px 1fr 9px;
+        min-height: 45px;
+        align-items: center;
+        text-align: left;
+        justify-content: initial;
+        font-size: 12px;
+        padding: 9px 7px;
+      }
+      .dp-nav-icon {
+        color: var(--gold);
+        font-size: 20px;
+        text-align: center;
+      }
+      .dp-sidebar nav b {
+        font-size: 18px;
+        color: var(--gold);
+      }
+      .dp-main {
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        max-width: none !important;
+      }
+      .dp-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+        padding: 3px 0;
+      }
+      .dp-preview-note {
+        font-size: 12px;
+        color: var(--muted);
+        border-left: 3px solid var(--gold);
+        padding: 3px 8px;
+        margin: 5px 0;
+      }
+      .dp-title-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 0;
+      }
+      .dp-title-line p {
+        font-size: 17px;
+        font-style: italic;
+        margin: 0;
+      }
+      .dp-partner {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px;
+        border: 1px solid var(--edge);
+        background: var(--surface);
+        border-radius: 12px;
+        flex: none;
+      }
+      .dp-partner img {
+        width: 85px;
+        max-height: 60px;
+        object-fit: contain;
+      }
+      .dp-partner small,
+      .dp-partner strong {
+        display: block;
+      }
+      .dp-partner small {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .dp-partner strong {
+        font:
+          700 17px Georgia,
+          serif;
+      }
+      .dp-hero,
+      .dp-growing {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        border: 1px solid var(--edge);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: 0 5px 16px #173b2411;
+        margin: 15px 0;
+      }
+      .dp-hero-image,
+      .dp-growing-photo {
+        min-height: 240px;
+        background: var(--panel);
+        display: grid;
+        place-items: center;
+      }
+      .dp-hero-image img,
+      .dp-growing-photo img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+      .dp-nature-fallback {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--teal);
+        font-size: clamp(60px, 10vw, 140px);
+        background: radial-gradient(ellipse, var(--surface), var(--panel));
+        height: 100%;
+        width: 100%;
+        justify-content: center;
+      }
+      .dp-nature-fallback span:nth-child(2) {
+        color: var(--gold);
+        font-size: 0.55em;
+      }
+      .dp-philosophy,
+      .dp-growing-copy {
+        padding: clamp(16px, 2.2vw, 28px);
+      }
+      .dp-quote {
+        font:
+          italic 700 20px/1.4 Georgia,
+          serif !important;
+        color: var(--teal) !important;
+      }
+      .dp-principles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .dp-principles summary {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .dp-section {
+        border: 1px solid var(--edge);
+        border-radius: 15px;
+        padding: clamp(12px, 1.8vw, 22px);
+        margin: 18px 0;
+        background: var(--surface);
+      }
+      .dp-section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .dp-section-head h2 {
+        margin: 0;
+      }
+      .dp-fine,
+      .dp-date {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dp-kicker {
+        font-weight: 800;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--gold) !important;
+      }
+      .dp-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dp-stat-card {
+        display: flex;
+        flex-direction: column;
+        padding: 14px;
+        border: 1px solid var(--edge);
+        border-radius: 11px;
+        background: var(--panel);
+      }
+      .dp-stat-card p {
+        font-size: 14px;
+        flex: 1;
+      }
+      .dp-stat-card small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .dp-country {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ink);
+      }
+      .dp-country img {
+        object-fit: contain;
+        width: 38px;
+        height: 24px;
+      }
+      .dp-stat-value {
+        font:
+          700 clamp(33px, 4vw, 55px)/1.25 Georgia,
+          serif;
+        color: var(--teal);
+      }
+      .dp-card-link {
+        font-size: 12px;
+        font-weight: 750;
+        margin-top: 8px;
+      }
+      .dp-reading > summary {
+        list-style: none;
+        cursor: pointer;
+      }
+      .dp-reading > summary::-webkit-details-marker,
+      .dp-header-search > summary::-webkit-details-marker {
+        display: none;
+      }
+      .dp-panel > summary {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 13px;
+      }
+      .dp-reading-content {
+        padding: 12px 2px;
+        line-height: 1.65;
+      }
+      .dp-reading-content > p + p,
+      .dp-reading-content > section,
+      .dp-reading-content > div.dp-important,
+      .dp-reading-content > ol,
+      .dp-reading-content > h3 {
+        border-top: 1px solid var(--edge);
+        padding-top: 12px;
+        margin-top: 14px;
+      }
+      .dp-reading-content p {
+        margin: 0 0 13px;
+      }
+      .dp-record,
+      .dp-help-item {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      .dp-record dl {
+        display: grid;
+        grid-template-columns: minmax(110px, 28%) 1fr;
+        gap: 7px;
+        font-size: 15px;
+      }
+      .dp-record dt {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .dp-record dd {
+        margin: 0;
+        color: var(--muted);
+      }
+      .dp-urgent {
+        padding: 10px 12px;
+        border: 1px solid var(--gold);
+        border-radius: 10px;
+        background: var(--surface);
+        margin: 10px 0;
+      }
+      .dp-urgent > summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .dp-urgent > summary span:last-child {
+        margin-left: auto;
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .dp-help-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dp-help-grid > section {
+        padding: 12px;
+        background: var(--panel);
+        border-radius: 10px;
+      }
+      .dp-duration,
+      .dp-badge,
+      .dp-status {
+        display: inline-block;
+        color: var(--ink);
+        border: 1px solid var(--edge);
+        border-radius: 99px;
+        padding: 4px 10px;
+        background: var(--panel);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .dp label {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .dp select,
+      .dp input {
+        width: 100%;
+        min-height: 41px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--edge);
+        border-radius: 9px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 14px;
+      }
+      .dp-motion select {
+        max-width: 440px;
+        margin: 5px 0 12px;
+        display: block;
+      }
+      .dp-motion-placeholder {
+        min-height: 270px;
+        aspect-ratio: 16/7;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        text-align: center;
+        border: 1px solid var(--edge);
+        border-radius: 13px;
+        padding: 20px;
+        background: radial-gradient(
+          ellipse at center,
+          var(--surface),
+          var(--panel)
+        );
+      }
+      .dp-play-circle {
+        width: 65px;
+        height: 65px;
+        display: grid;
+        place-items: center;
+        background: var(--teal);
+        color: var(--button);
+        border-radius: 100%;
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+      .dp-motion-placeholder h3 {
+        margin: 4px 0;
+      }
+      .dp-motion-theme {
+        margin-top: 10px;
+      }
+      .dp-film video {
+        width: 100%;
+        height: auto;
+        max-height: 440px;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        background: #0b2924;
+        border-radius: 12px;
+      }
+      .dp-film details,
+      .dp-motion-social {
+        font-size: 13px;
+      }
+      .dp-social-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .dp-topic-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .dp-filter-row,
+      .dp-region-select {
+        display: grid;
+        grid-template-columns:
+          auto minmax(110px, 1fr) auto minmax(110px, 1fr)
+          auto;
+        gap: 8px;
+        align-items: center;
+        margin-top: 16px;
+      }
+      .dp-region-select {
+        grid-template-columns: auto 1fr auto 1fr;
+        margin-bottom: 18px;
+      }
+      .dp-match-status {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .dp-domain-grid,
+      .dp-dg-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .dp-domain-card,
+      .dp-path-card {
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+        padding: 14px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .dp-domain-title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .dp-domain-title > span {
+        color: var(--gold);
+        font-family: system-ui;
+      }
+      .dp-domain-intro {
+        font-size: 14px;
+      }
+      .dp-domain-body {
+        display: grid;
+        grid-template-columns: minmax(85px, 31%) minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+      }
+      .dp-domain-body img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: contain;
+      }
+      .dp-domain-image,
+      .dp-domain-photo {
+        background: var(--surface);
+        border-radius: 9px;
+        text-align: center;
+        color: var(--teal);
+        font-size: 48px;
+      }
+      .dp-question {
+        border-bottom: 1px solid var(--edge);
+      }
+      .dp-question > summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 11px 0;
+        font-size: 14px;
+        font-weight: 650;
+        color: var(--ink);
+      }
+      .dp-chevron {
+        font-size: 20px;
+        color: var(--gold);
+        flex: none;
+      }
+      .dp-question .dp-reading-content {
+        font-size: 16px;
+      }
+      .dp-domain-card .dp-raised {
+        margin-top: 8px;
+      }
+      .dp-domain-card [data-dp-more] > summary {
+        font-size: 13px;
+        color: var(--teal);
+        font-weight: 700;
+        cursor: pointer;
+        padding: 9px 0;
+      }
+      .dp-path-card strong {
+        font-size: 18px;
+        color: var(--ink);
+      }
+      .dp-path-card span {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .dp-actions {
+        padding-left: 1.5em;
+      }
+      .dp-actions li {
+        border-bottom: 1px solid var(--edge);
+        padding: 8px 0;
+      }
+      .dp-important {
+        background: var(--panel);
+        padding: 12px;
+        border-left: 3px solid var(--gold);
+        border-radius: 5px;
+      }
+      .dp-age-note {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .dp-source-links,
+      .dp-reading-ref ul {
+        padding-left: 1.2em;
+      }
+      .dp-reading-ref li {
+        margin: 8px 0;
+      }
+      .dp-growing {
+        grid-template-columns: minmax(0, 35%) 1fr;
+      }
+      .dp-growing-photo > span {
+        font-size: 90px;
+        color: var(--teal);
+      }
+      .dp-family-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 12px;
+      }
+      .dp-ad {
+        border: 1px dashed var(--edge);
+        background: var(--panel);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--muted);
+        gap: 6px;
+        padding: 15px;
+        font-size: 12px;
+      }
+      .dp-ad strong {
+        font-size: 11px;
+        letter-spacing: 0.09em;
+      }
+      .dp-ad a {
+        font-size: 12px;
+      }
+      .dp-ad-side {
+        margin-top: 28px;
+        min-height: 310px;
+      }
+      .dp-ad-side > span {
+        font-size: 60px;
+        color: var(--gold);
+      }
+      .dp-ad-footer {
+        min-height: 150px;
+        margin: 25px 0 14px;
+      }
+      .dp-dialog {
+        width: min(960px, calc(100% - 24px));
+        max-height: calc(100dvh - 30px);
+        padding: 0;
+        margin: auto;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--edge);
+        border-radius: 17px;
+        box-shadow: 0 20px 85px #0008;
+        overflow: hidden;
+      }
+      .dp-dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      .dp-dialog::backdrop {
+        background: #092a23b5;
+        backdrop-filter: blur(2px);
+      }
+      .dp-dialog > header,
+      .dp-dialog > footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+        padding: 15px 20px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--edge);
+        flex: none;
+      }
+      .dp-dialog > footer {
+        justify-content: flex-end;
+        border-top: 1px solid var(--edge);
+        border-bottom: 0;
+      }
+      .dp-dialog header h2 {
+        font-size: clamp(20px, 2.5vw, 27px);
+        margin: 0;
+      }
+      .dp-dialog header button {
+        font-size: 25px;
+        flex: none;
+      }
+      .dp-dialog-scroll {
+        padding: 8px clamp(16px, 3vw, 32px) 20px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        min-height: 0;
+        font-size: 18px;
+      }
+      .dp-dialog-scroll p,
+      .dp-dialog-scroll li {
+        font-size: 18px;
+        line-height: 1.65;
+      }
+      .dp-dialog-scroll h3 {
+        font-size: 23px;
+      }
+      .dp-dialog-scroll .dp-date {
+        font-size: 13px;
+      }
+      @media (max-width: 1050px) {
+        .dp {
+          --header-height: 100px;
+        }
+        .dp-header {
+          flex-wrap: wrap;
+        }
+        .dp-brand {
+          flex-basis: 160px;
+        }
+        .dp-top-nav {
+          order: 3;
+          flex-basis: 100%;
+        }
+        .dp-header-tools {
+          margin-left: auto;
+        }
+        .dp-layout {
+          grid-template-columns: 165px minmax(0, 1fr);
+          gap: 10px;
+        }
+        .dp-domain-body {
+          display: block;
+        }
+        .dp-domain-body img {
+          max-height: 150px;
+          margin: auto;
+          width: auto;
+        }
+        .dp-filter-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .dp-filter-row label {
+          grid-column: span 2;
+        }
+        .dp-filter-row input,
+        .dp-filter-row select {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 740px) {
+        .dp {
+          --header-height: 107px;
+          padding: 0 37px 0 6px;
+          font-size: 15px;
+        }
+        .dp-header {
+          gap: 6px;
+          padding: 7px 3px;
+        }
+        .dp-top-nav {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding: 3px 0 6px;
+        }
+        .dp-top-nav a {
+          flex: none;
+        }
+        .dp-layout {
+          display: block;
+        }
+        .dp-sidebar {
+          border: 0;
+          padding: 0 0 6px;
+        }
+        .dp-sidebar nav {
+          display: flex;
+          overflow-x: auto;
+          padding: 4px 0 7px;
+        }
+        .dp-sidebar nav a {
+          flex: none;
+          min-height: 39px;
+          max-width: 190px;
+        }
+        .dp-ad-side {
+          min-height: 80px;
+          margin: 6px 0;
+        }
+        .dp-ad-side > span {
+          display: none;
+        }
+        .dp-title-line {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .dp-partner {
+          max-width: 100%;
+        }
+        .dp-hero,
+        .dp-growing,
+        .dp-domain-grid,
+        .dp-dg-grid,
+        .dp-help-grid {
+          grid-template-columns: 1fr;
+        }
+        .dp-hero-image,
+        .dp-growing-photo {
+          max-height: 330px;
+          min-height: 175px;
+        }
+        .dp-stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .dp-stat-card {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: 4px 12px;
+        }
+        .dp-stat-card p {
+          grid-column: span 2;
+        }
+        .dp-topic-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .dp-region-select {
+          grid-template-columns: 1fr;
+        }
+        .dp-section-head {
+          align-items: flex-start;
+        }
+        .dp-motion-placeholder {
+          min-height: 210px;
+          aspect-ratio: auto;
+        }
+        .dp-language a {
+          width: 30px;
+          height: 35px;
+        }
+        .dp-language {
+          right: 3px;
+        }
+        .dp-record dl {
+          display: block;
+        }
+        .dp-record dd {
+          margin: 3px 0 8px;
+        }
+        .dp-dialog-scroll {
+          font-size: 17px;
+        }
+        .dp-dialog-scroll p,
+        .dp-dialog-scroll li {
+          font-size: 17px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dp *,
+        html:has([data-digital-parenting]) #onocra-vertical-scroll-top {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+      .dp-policy-link {
+        width: 100%;
+        justify-content: space-between;
+        text-align: left;
+      }
+      .dp-return-link {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      @media (min-width: 1051px) {
+        .dp-layout {
+          grid-template-columns: var(--onocra-sidebar-width, 188px) minmax(
+              0,
+              1fr
+            );
+        }
+      }
+      @media (max-width: 740px) {
+        .dp-ad-side {
+          display: none;
+        }
+      }
 
-/* DP07 V2 — page-local presentation improvements only. */
-/* The shared brand footer has a fixed decorative rail; keep it behind EN/DE. */
-html:has([data-digital-parenting])::after{opacity:.28!important;pointer-events:none!important;z-index:20!important}
-html:has([data-digital-parenting]) .onocra-site-shell,
-html:has([data-digital-parenting]) .onocra-site-shell > .onocra-site-content{overflow:visible!important}
-.dp{--header-height:116px}
-.dp-visually-hidden{position:absolute!important;clip:rect(0,0,0,0);clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
-.dp-header{position:sticky!important;top:0;z-index:80;display:grid;grid-template-columns:minmax(235px,clamp(235px,27vw,440px)) minmax(0,1fr);grid-template-rows:auto auto;gap:8px 16px;padding:8px 9px 12px;align-items:center;min-height:100px}
-.dp-brand{grid-area:1/1/3/2;align-self:center;min-width:0;max-width:100%;width:100%;display:block}
-.dp-brand img{width:100%;height:auto;max-height:120px;object-fit:contain;object-position:left center}
-.dp-brand-text strong{font-size:clamp(30px,3.5vw,47px)}
-.dp-brand-text sup{font-size:.32em}
-.dp-brand-text em{font-size:13px}
-.dp-header-tools{grid-area:1/2;justify-self:end;justify-content:flex-end;align-items:center;gap:8px;min-height:40px;margin:0;position:relative}
-.dp-top-nav{grid-area:2/2;justify-self:end;justify-content:flex-end;align-items:center;align-content:center;gap:8px;width:100%;min-width:0;flex-wrap:wrap;margin:0}
-.dp-top-nav .dp-raised{min-height:38px;padding:8px 10px;white-space:nowrap}
-.dp-header-search form{position:absolute;top:0;right:calc(100% + 7px);width:min(340px,45vw);padding:0;background:var(--surface);border:0;box-shadow:none;display:flex;align-items:center;gap:6px;z-index:90}
-.dp-header-search:not([open]) form{display:none}
-.dp-header-search form input{min-width:0;flex:1;min-height:38px;height:38px}
-.dp-header-search form button{white-space:nowrap;min-height:38px;flex:none}
-.dp-header-search summary{list-style:none}
-.dp-language{z-index:180;right:5px;top:calc(var(--header-height) + 16px);padding:3px 1px;background:var(--surface);border-radius:12px}
-.dp-language a{background:var(--surface);box-shadow:0 2px 5px #163a321f;border:1px solid var(--edge)}
-.dp-language a.dp-green{background:var(--teal);border-color:var(--teal)}
-.dp-sidebar{border-right-color:color-mix(in srgb,var(--edge) 40%,transparent)}
-.dp-contact-nav{margin-top:13px}
-.dp-ad-side{margin-top:18px;min-height:265px}
-.dp-partner{gap:10px;padding:10px 13px}
-.dp-partner img{width:128px;max-height:90px;height:auto;object-fit:contain}
-.dp-partner small{font-size:15px;line-height:1.35}
-.dp-partner strong{font-size:25.5px;line-height:1.2}
-.dp-hero-video{min-height:0;max-height:none!important;padding:10px;align-content:center;align-items:center;background:var(--panel)}
-.dp-promo{margin:0;width:100%;min-width:0}
-.dp-promo video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:11px;background:#071d18;box-shadow:0 3px 14px #0002}
-.dp-promo figcaption{display:grid;gap:3px;padding:10px 4px 0;color:var(--ink);font-size:13px}
-.dp-promo figcaption span{color:var(--muted);font-size:12px}
-.dp-search-input{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
-.dp-search-input input{flex:1;min-width:0}
-.dp-search-input button{flex:none;white-space:nowrap;min-height:41px}
-.dp-filter-row{grid-template-columns:auto minmax(200px,1fr) auto minmax(130px,.65fr) auto}
-.dp-domain-card{display:flex;flex-direction:column;align-items:stretch}
-.dp-domain-overview{display:grid;grid-template-columns:minmax(110px,33%) minmax(0,1fr);align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--edge)}
-.dp-domain-photo{overflow:hidden;display:grid;place-items:center;min-height:80px;aspect-ratio:4/3}
-.dp-domain-photo img{width:100%;height:100%;object-fit:contain;border-radius:8px;display:block}
-.dp-domain-overview .dp-domain-intro{margin:0;line-height:1.55}
-.dp-domain-body{display:block!important;width:100%;padding-top:3px}
-.dp-domain-questions{width:100%;min-width:0}
-.dp-domain-card .dp-policy-link{margin-top:auto;padding-top:10px}
-.dp-domain-card .dp-domain-body{flex:1;padding-bottom:10px}
-.dp-question>summary{font-size:15px;line-height:1.45}
-.dp-dialog{width:min(1020px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto}
-.dp-dialog-scroll{font-size:19px;padding-top:15px;scroll-behavior:auto}
-.dp-dialog-scroll :is(p,li){font-size:19px;line-height:1.65}
-.dp-dialog-scroll [id]{scroll-margin-top:12px}
-.dp-dialog-scroll p:not(.dp-date):not(.dp-fine){padding-bottom:13px;border-bottom:1px solid var(--edge);margin-bottom:15px}
-.dp-dialog-scroll .dp-reading-content>p+p{border-top:0;padding-top:0}
-.dp-dialog-scroll .dp-help-grid{grid-template-columns:1fr;gap:14px}
-.dp-dialog-scroll .dp-help-grid>section{padding:16px}
-.dp-dialog-scroll .dp-help-item strong{font-size:19px}
-.dp-dialog-scroll .dp-source-links li{padding:10px 0;border-bottom:1px solid var(--edge);margin:0}
-.dp-dialog-scroll .dp-source-links{padding-left:0}
-.dp-dialog-scroll .dp-source-links ul{padding-left:1.25em;margin:6px 0}
-.dp-dialog-scroll .dp-source-links a{overflow-wrap:anywhere}
-.dp-dialog-scroll .dp-source-date{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.dp-source-directory .dp-directory-section{padding:18px;border:1px solid var(--edge);border-radius:13px;margin:16px 0;background:var(--surface)}
-.dp-directory-region{margin:14px 0 0;padding:14px 15px;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
-.dp-directory-region-title{display:flex;align-items:center;gap:10px}
-.dp-directory-region-title img{width:44px;height:28px;object-fit:contain}
-.dp-source-institution{padding:11px 0 3px}
-.dp-source-institution h5{font-size:17px;color:var(--teal);margin:0 0 4px}
-.dp-sources-grouped ul{list-style:none;padding-left:0!important}
+      /* DP07 V2 — page-local presentation improvements only. */
+      /* The shared brand footer has a fixed decorative rail; keep it behind EN/DE. */
+      html:has([data-digital-parenting])::after {
+        opacity: 0.28 !important;
+        pointer-events: none !important;
+        z-index: 20 !important;
+      }
+      html:has([data-digital-parenting]) .onocra-site-shell,
+      html:has([data-digital-parenting])
+        .onocra-site-shell
+        > .onocra-site-content {
+        overflow: visible !important;
+      }
+      .dp {
+        --header-height: 116px;
+      }
+      .dp-visually-hidden {
+        position: absolute !important;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        height: 1px;
+        width: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .dp-header {
+        position: sticky !important;
+        top: 0;
+        z-index: 80;
+        display: grid;
+        grid-template-columns: minmax(235px, clamp(235px, 27vw, 440px)) minmax(
+            0,
+            1fr
+          );
+        grid-template-rows: auto auto;
+        gap: 8px 16px;
+        padding: 8px 9px 12px;
+        align-items: center;
+        min-height: 100px;
+      }
+      .dp-brand {
+        grid-area: 1/1/3/2;
+        align-self: center;
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        display: block;
+      }
+      .dp-brand img {
+        width: 100%;
+        height: auto;
+        max-height: 120px;
+        object-fit: contain;
+        object-position: left center;
+      }
+      .dp-brand-text strong {
+        font-size: clamp(30px, 3.5vw, 47px);
+      }
+      .dp-brand-text sup {
+        font-size: 0.32em;
+      }
+      .dp-brand-text em {
+        font-size: 13px;
+      }
+      .dp-header-tools {
+        grid-area: 1/2;
+        justify-self: end;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        margin: 0;
+        position: relative;
+      }
+      .dp-top-nav {
+        grid-area: 2/2;
+        justify-self: end;
+        justify-content: flex-end;
+        align-items: center;
+        align-content: center;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        margin: 0;
+      }
+      .dp-top-nav .dp-raised {
+        min-height: 38px;
+        padding: 8px 10px;
+        white-space: nowrap;
+      }
+      .dp-header-search form {
+        position: absolute;
+        top: 0;
+        right: calc(100% + 7px);
+        width: min(340px, 45vw);
+        padding: 0;
+        background: var(--surface);
+        border: 0;
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        z-index: 90;
+      }
+      .dp-header-search:not([open]) form {
+        display: none;
+      }
+      .dp-header-search form input {
+        min-width: 0;
+        flex: 1;
+        min-height: 38px;
+        height: 38px;
+      }
+      .dp-header-search form button {
+        white-space: nowrap;
+        min-height: 38px;
+        flex: none;
+      }
+      .dp-header-search summary {
+        list-style: none;
+      }
+      .dp-language {
+        z-index: 180;
+        right: 5px;
+        top: calc(var(--header-height) + 16px);
+        padding: 3px 1px;
+        background: var(--surface);
+        border-radius: 12px;
+      }
+      .dp-language a {
+        background: var(--surface);
+        box-shadow: 0 2px 5px #163a321f;
+        border: 1px solid var(--edge);
+      }
+      .dp-language a.dp-green {
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      .dp-sidebar {
+        border-right-color: color-mix(in srgb, var(--edge) 40%, transparent);
+      }
+      .dp-contact-nav {
+        margin-top: 13px;
+      }
+      .dp-ad-side {
+        margin-top: 18px;
+        min-height: 265px;
+      }
+      .dp-partner {
+        gap: 10px;
+        padding: 10px 13px;
+      }
+      .dp-partner img {
+        width: 128px;
+        max-height: 90px;
+        height: auto;
+        object-fit: contain;
+      }
+      .dp-partner small {
+        font-size: 15px;
+        line-height: 1.35;
+      }
+      .dp-partner strong {
+        font-size: 25.5px;
+        line-height: 1.2;
+      }
+      .dp-hero-video {
+        min-height: 0;
+        max-height: none !important;
+        padding: 10px;
+        align-content: center;
+        align-items: center;
+        background: var(--panel);
+      }
+      .dp-promo {
+        margin: 0;
+        width: 100%;
+        min-width: 0;
+      }
+      .dp-promo video {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        border-radius: 11px;
+        background: #071d18;
+        box-shadow: 0 3px 14px #0002;
+      }
+      .dp-promo figcaption {
+        display: grid;
+        gap: 3px;
+        padding: 10px 4px 0;
+        color: var(--ink);
+        font-size: 13px;
+      }
+      .dp-promo figcaption span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .dp-search-input {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        width: 100%;
+      }
+      .dp-search-input input {
+        flex: 1;
+        min-width: 0;
+      }
+      .dp-search-input button {
+        flex: none;
+        white-space: nowrap;
+        min-height: 41px;
+      }
+      .dp-filter-row {
+        grid-template-columns:
+          auto minmax(200px, 1fr) auto minmax(130px, 0.65fr)
+          auto;
+      }
+      .dp-domain-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .dp-domain-overview {
+        display: grid;
+        grid-template-columns: minmax(110px, 33%) minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        padding: 6px 0 12px;
+        border-bottom: 1px solid var(--edge);
+      }
+      .dp-domain-photo {
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        min-height: 80px;
+        aspect-ratio: 4/3;
+      }
+      .dp-domain-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+        display: block;
+      }
+      .dp-domain-overview .dp-domain-intro {
+        margin: 0;
+        line-height: 1.55;
+      }
+      .dp-domain-body {
+        display: block !important;
+        width: 100%;
+        padding-top: 3px;
+      }
+      .dp-domain-questions {
+        width: 100%;
+        min-width: 0;
+      }
+      .dp-domain-card .dp-policy-link {
+        margin-top: auto;
+        padding-top: 10px;
+      }
+      .dp-domain-card .dp-domain-body {
+        flex: 1;
+        padding-bottom: 10px;
+      }
+      .dp-question > summary {
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .dp-dialog {
+        width: min(1020px, calc(100% - 24px));
+        max-height: calc(100dvh - 24px);
+        margin: auto;
+      }
+      .dp-dialog-scroll {
+        font-size: 19px;
+        padding-top: 15px;
+        scroll-behavior: auto;
+      }
+      .dp-dialog-scroll :is(p, li) {
+        font-size: 19px;
+        line-height: 1.65;
+      }
+      .dp-dialog-scroll [id] {
+        scroll-margin-top: 12px;
+      }
+      .dp-dialog-scroll p:not(.dp-date):not(.dp-fine) {
+        padding-bottom: 13px;
+        border-bottom: 1px solid var(--edge);
+        margin-bottom: 15px;
+      }
+      .dp-dialog-scroll .dp-reading-content > p + p {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .dp-dialog-scroll .dp-help-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .dp-dialog-scroll .dp-help-grid > section {
+        padding: 16px;
+      }
+      .dp-dialog-scroll .dp-help-item strong {
+        font-size: 19px;
+      }
+      .dp-dialog-scroll .dp-source-links li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--edge);
+        margin: 0;
+      }
+      .dp-dialog-scroll .dp-source-links {
+        padding-left: 0;
+      }
+      .dp-dialog-scroll .dp-source-links ul {
+        padding-left: 1.25em;
+        margin: 6px 0;
+      }
+      .dp-dialog-scroll .dp-source-links a {
+        overflow-wrap: anywhere;
+      }
+      .dp-dialog-scroll .dp-source-date {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .dp-source-directory .dp-directory-section {
+        padding: 18px;
+        border: 1px solid var(--edge);
+        border-radius: 13px;
+        margin: 16px 0;
+        background: var(--surface);
+      }
+      .dp-directory-region {
+        margin: 14px 0 0;
+        padding: 14px 15px;
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+      }
+      .dp-directory-region-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .dp-directory-region-title img {
+        width: 44px;
+        height: 28px;
+        object-fit: contain;
+      }
+      .dp-source-institution {
+        padding: 11px 0 3px;
+      }
+      .dp-source-institution h5 {
+        font-size: 17px;
+        color: var(--teal);
+        margin: 0 0 4px;
+      }
+      .dp-sources-grouped ul {
+        list-style: none;
+        padding-left: 0 !important;
+      }
 
-.dp-editorial-copy p{line-height:1.75;margin:12px 0 16px}
-.dp-editorial-copy p::after{content:"";display:block;width:50%;height:1px;background:linear-gradient(90deg,var(--edge),transparent);margin-top:13px}
-.dp-products .dp-badge{background:var(--teal);color:var(--button);border-color:var(--teal)}
-.dp-calendar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:18px 0}
-.dp-calendar-month,.dp-calendar-panel,.dp-review-list{padding:16px;border:1px solid var(--edge);border-radius:13px;background:var(--panel);min-width:0}
-.dp-calendar-head{display:grid;grid-template-columns:38px 1fr 38px;gap:8px;align-items:center;margin-bottom:12px}
-.dp-calendar-head h3{font-size:19px;text-align:center;margin:0}
-.dp-calendar-head button{height:34px;padding:0;font-size:22px}
-.dp-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.dp-calendar-days>span{display:grid;place-items:center;min-height:32px;font-size:13px;line-height:1.1;text-align:center;border-radius:6px}
-.dp-calendar-days>.dp-day-name{background:transparent;color:var(--muted);font-weight:700;min-height:23px}
-.dp-cal-day{background:var(--surface);border:1px solid var(--edge);position:relative}
-.dp-cal-day.dp-cal-review{background:var(--teal);color:var(--button);font-weight:750;border-color:var(--teal)}
-.dp-cal-day.dp-cal-family{outline:2px solid var(--gold);outline-offset:-3px;font-weight:800}
-.dp-cal-day.dp-cal-today:not(.dp-cal-review){border-color:var(--teal);font-weight:800}
-.dp-calendar-key{font-size:12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.dp-calendar-key span{display:inline-block;width:11px;height:11px;border-radius:3px}
-.dp-key-review{background:var(--teal)}
-.dp-key-family{border:2px solid var(--gold)}
-.dp-calendar-actions{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
-.dp-calendar-panel label{display:block;margin:8px 0 4px}
-.dp-calendar-panel input{max-width:260px}
-.dp-review-list{background:var(--surface)}
-.dp-review-list ul{list-style:none;padding:0;margin:12px 0}
-.dp-review-list li{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--edge)}
-.dp-review-list li time{font-weight:700;color:var(--ink)}
-.dp-review-list li span{color:var(--muted);font-size:13px}
-/* Restore shared footer signature only on this page; do not modify the shared component. */
-@media(max-width:1100px){
-  .dp-header{grid-template-columns:minmax(190px,30vw) minmax(0,1fr);gap:7px 10px}
-  .dp-brand img{max-height:95px}
-  .dp-top-nav .dp-raised{font-size:11px;padding:7px 8px}
-  .dp-filter-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .dp-filter-row .dp-search-input,.dp-filter-row select{grid-column:span 2}
-  .dp-filter-row label{grid-column:span 2}
-  .dp-domain-overview{grid-template-columns:minmax(95px,36%) minmax(0,1fr)}
-}
-@media(max-width:740px){
-  .dp-header{grid-template-columns:minmax(140px,46vw) minmax(0,1fr);grid-template-rows:auto auto;min-height:95px;gap:5px 6px;padding:7px 4px 9px}
-  .dp-brand{grid-area:1/1;align-self:center}
-  .dp-brand img{max-height:67px}
-  .dp-top-nav{grid-area:2/1/3/3;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 6px;justify-self:stretch}
-  .dp-header-tools{grid-area:1/2;gap:5px}
-  .dp-header-search form{right:0;top:calc(100% + 5px);width:min(320px,calc(100vw - 56px));padding:7px;background:var(--surface);border:1px solid var(--edge);border-radius:9px;box-shadow:var(--shadow)}
-  .dp-language{right:3px;padding:2px 0}
-  .dp-contact-nav{margin-top:0}
-  .dp-partner{padding:7px 10px;max-width:100%;gap:8px}
-  .dp-partner img{width:115px;max-height:90px}
-  .dp-partner strong{font-size:23px}
-  .dp-title-line{gap:12px}
-  .dp-hero-video{padding:8px}
-  .dp-dialog-scroll,.dp-dialog-scroll :is(p,li){font-size:18px}
-  .dp-dialog>header,.dp-dialog>footer{padding:12px 15px}
-  .dp-calendar-grid{grid-template-columns:1fr}
-  .dp-calendar-days>span{min-height:30px}
-  .dp-domain-overview{grid-template-columns:minmax(90px,32%) 1fr}
-}
+      .dp-editorial-copy p {
+        line-height: 1.75;
+        margin: 12px 0 16px;
+      }
+      .dp-editorial-copy p::after {
+        content: "";
+        display: block;
+        width: 50%;
+        height: 1px;
+        background: linear-gradient(90deg, var(--edge), transparent);
+        margin-top: 13px;
+      }
+      .dp-products .dp-badge {
+        background: var(--teal);
+        color: var(--button);
+        border-color: var(--teal);
+      }
+      .dp-calendar-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+        margin: 18px 0;
+      }
+      .dp-calendar-month,
+      .dp-calendar-panel,
+      .dp-review-list {
+        padding: 16px;
+        border: 1px solid var(--edge);
+        border-radius: 13px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .dp-calendar-head {
+        display: grid;
+        grid-template-columns: 38px 1fr 38px;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .dp-calendar-head h3 {
+        font-size: 19px;
+        text-align: center;
+        margin: 0;
+      }
+      .dp-calendar-head button {
+        height: 34px;
+        padding: 0;
+        font-size: 22px;
+      }
+      .dp-calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .dp-calendar-days > span {
+        display: grid;
+        place-items: center;
+        min-height: 32px;
+        font-size: 13px;
+        line-height: 1.1;
+        text-align: center;
+        border-radius: 6px;
+      }
+      .dp-calendar-days > .dp-day-name {
+        background: transparent;
+        color: var(--muted);
+        font-weight: 700;
+        min-height: 23px;
+      }
+      .dp-cal-day {
+        background: var(--surface);
+        border: 1px solid var(--edge);
+        position: relative;
+      }
+      .dp-cal-day.dp-cal-review {
+        background: var(--teal);
+        color: var(--button);
+        font-weight: 750;
+        border-color: var(--teal);
+      }
+      .dp-cal-day.dp-cal-family {
+        outline: 2px solid var(--gold);
+        outline-offset: -3px;
+        font-weight: 800;
+      }
+      .dp-cal-day.dp-cal-today:not(.dp-cal-review) {
+        border-color: var(--teal);
+        font-weight: 800;
+      }
+      .dp-calendar-key {
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .dp-calendar-key span {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+      }
+      .dp-key-review {
+        background: var(--teal);
+      }
+      .dp-key-family {
+        border: 2px solid var(--gold);
+      }
+      .dp-calendar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 10px 0;
+      }
+      .dp-calendar-panel label {
+        display: block;
+        margin: 8px 0 4px;
+      }
+      .dp-calendar-panel input {
+        max-width: 260px;
+      }
+      .dp-review-list {
+        background: var(--surface);
+      }
+      .dp-review-list ul {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0;
+      }
+      .dp-review-list li {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      .dp-review-list li time {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .dp-review-list li span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      /* Restore shared footer signature only on this page; do not modify the shared component. */
+      @media (max-width: 1100px) {
+        .dp-header {
+          grid-template-columns: minmax(190px, 30vw) minmax(0, 1fr);
+          gap: 7px 10px;
+        }
+        .dp-brand img {
+          max-height: 95px;
+        }
+        .dp-top-nav .dp-raised {
+          font-size: 11px;
+          padding: 7px 8px;
+        }
+        .dp-filter-row {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .dp-filter-row .dp-search-input,
+        .dp-filter-row select {
+          grid-column: span 2;
+        }
+        .dp-filter-row label {
+          grid-column: span 2;
+        }
+        .dp-domain-overview {
+          grid-template-columns: minmax(95px, 36%) minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 740px) {
+        .dp-header {
+          grid-template-columns: minmax(140px, 46vw) minmax(0, 1fr);
+          grid-template-rows: auto auto;
+          min-height: 95px;
+          gap: 5px 6px;
+          padding: 7px 4px 9px;
+        }
+        .dp-brand {
+          grid-area: 1/1;
+          align-self: center;
+        }
+        .dp-brand img {
+          max-height: 67px;
+        }
+        .dp-top-nav {
+          grid-area: 2/1/3/3;
+          justify-content: flex-start;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding: 4px 0 6px;
+          justify-self: stretch;
+        }
+        .dp-header-tools {
+          grid-area: 1/2;
+          gap: 5px;
+        }
+        .dp-header-search form {
+          right: 0;
+          top: calc(100% + 5px);
+          width: min(320px, calc(100vw - 56px));
+          padding: 7px;
+          background: var(--surface);
+          border: 1px solid var(--edge);
+          border-radius: 9px;
+          box-shadow: var(--shadow);
+        }
+        .dp-language {
+          right: 3px;
+          padding: 2px 0;
+        }
+        .dp-contact-nav {
+          margin-top: 0;
+        }
+        .dp-partner {
+          padding: 7px 10px;
+          max-width: 100%;
+          gap: 8px;
+        }
+        .dp-partner img {
+          width: 115px;
+          max-height: 90px;
+        }
+        .dp-partner strong {
+          font-size: 23px;
+        }
+        .dp-title-line {
+          gap: 12px;
+        }
+        .dp-hero-video {
+          padding: 8px;
+        }
+        .dp-dialog-scroll,
+        .dp-dialog-scroll :is(p, li) {
+          font-size: 18px;
+        }
+        .dp-dialog > header,
+        .dp-dialog > footer {
+          padding: 12px 15px;
+        }
+        .dp-calendar-grid {
+          grid-template-columns: 1fr;
+        }
+        .dp-calendar-days > span {
+          min-height: 30px;
+        }
+        .dp-domain-overview {
+          grid-template-columns: minmax(90px, 32%) 1fr;
+        }
+      }
 
-@media(min-width:741px) and (max-width:1100px){.dp-header-search form{width:min(340px,calc(100vw - 415px))}}
+      @media (min-width: 741px) and (max-width: 1100px) {
+        .dp-header-search form {
+          width: min(340px, calc(100vw - 415px));
+        }
+      }
 
-/* DP07 V3 — refinements isolated to this page. */
-.dp-header-spacer{display:none}
-.dp[data-dp-fixed="yes"] .dp-header{position:fixed!important;top:0;left:var(--dp-header-left,12px);width:var(--dp-header-width,calc(100% - 55px));z-index:300}
-.dp[data-dp-fixed="yes"] .dp-header-spacer{display:block;height:var(--header-height,116px)}
-.dp[data-dp-fixed="yes"] .dp-language{z-index:310}
-.dp-partner{min-height:148px;padding:14px 17px}
-.dp-partner img{width:160px;max-height:135px;height:auto}
-.dp-partner small{font-size:16px}
-.dp-partner strong{font-size:27px}
-@media(min-width:741px){
- .dp-layout{grid-template-columns:var(--onocra-sidebar-width,172px) minmax(0,1fr);gap:14px}
- .dp-sidebar{padding-right:6px}
- .dp-sidebar nav a{font-size:11px;min-height:43px;padding:8px 5px;gap:4px;grid-template-columns:18px minmax(0,1fr) 7px}
- .dp-sidebar .dp-nav-icon{font-size:17px}
- .dp-ad-side[data-dp-ad="sidebar"]{margin-top:306px}
- .dp-ad-side.dp-ad-extra{margin-top:clamp(280px,26vh,400px);min-height:245px}
-}
-.dp-ad-extra strong,.dp-ad-side strong{overflow-wrap:anywhere;letter-spacing:.045em}
-/* Native, page-local scrollbars; preserve keyboard, wheel and touch scrolling. */
-html:has([data-digital-parenting]){scrollbar-color:#5c7969 #e5ebe2;scrollbar-width:auto}
-html:has([data-digital-parenting]) :is(.dp-dialog-scroll,.dp-top-nav,.dp-sidebar nav){scrollbar-color:#5c7969 #e5ebe2;scrollbar-width:auto}
-html:has([data-digital-parenting])::-webkit-scrollbar,.dp-dialog-scroll::-webkit-scrollbar{width:13px;height:12px}
-html:has([data-digital-parenting])::-webkit-scrollbar-track,.dp-dialog-scroll::-webkit-scrollbar-track{background:#e5ebe2}
-html:has([data-digital-parenting])::-webkit-scrollbar-thumb,.dp-dialog-scroll::-webkit-scrollbar-thumb{background:#5c7969;border:2px solid #e5ebe2;border-radius:10px}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has([data-digital-parenting]),
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has([data-digital-parenting]) :is(.dp-dialog-scroll,.dp-top-nav,.dp-sidebar nav){scrollbar-color:#91b3a1 #20372d}
-.dp-source-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
-.dp-source-controls label{display:grid;gap:5px;font-size:14px;font-weight:700;color:var(--ink)}
-.dp-source-controls label:last-child{grid-column:1/-1}
-.dp-source-controls :is(select,input){width:100%;min-width:0;padding:9px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);font-size:16px}
-.dp-source-category{padding:15px 18px;border:1px solid var(--edge);border-radius:13px;margin:18px 0;background:var(--surface)}
-.dp-source-category>h3{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--teal)}
-.dp-source-category>ul,.dp-video-links>ul{list-style:none;padding:0;margin:0}
-.dp-source-category li,.dp-video-links li{padding:13px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
-.dp-source-category li:last-child,.dp-video-links li:last-child{border-bottom:0}
-.dp-source-category li strong{display:block;color:var(--ink);font-size:15px}
-.dp-source-category li a,.dp-video-links li a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.dp-source-meta,.dp-video-links li small{display:block;font-size:13px;color:var(--muted);margin:5px 0}
-.dp-source-category li .dp-source-note,.dp-video-links li p{font-size:16px!important;margin:6px 0 0!important;border-bottom:0!important;padding-bottom:0!important}
-.dp-source-tag{font-size: inherit;font-weight:700;color:var(--gold)}
-.dp-video-links{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:14px;margin:15px 0}
-@media(max-width:740px){
- .dp-partner{min-height:112px;padding:9px 11px;max-width:100%;gap:9px}
- .dp-partner img{width:128px;max-height:100px}
- .dp-partner small{font-size:13px}.dp-partner strong{font-size:23px}
- .dp-ad-side,.dp-ad-extra{display:none}
- .dp-source-controls{grid-template-columns:1fr}
- .dp-source-category{padding:12px}
-}
+      /* DP07 V3 — refinements isolated to this page. */
+      .dp-header-spacer {
+        display: none;
+      }
+      .dp[data-dp-fixed="yes"] .dp-header {
+        position: fixed !important;
+        top: 0;
+        left: var(--dp-header-left, 12px);
+        width: var(--dp-header-width, calc(100% - 55px));
+        z-index: 300;
+      }
+      .dp[data-dp-fixed="yes"] .dp-header-spacer {
+        display: block;
+        height: var(--header-height, 116px);
+      }
+      .dp[data-dp-fixed="yes"] .dp-language {
+        z-index: 310;
+      }
+      .dp-partner {
+        min-height: 148px;
+        padding: 14px 17px;
+      }
+      .dp-partner img {
+        width: 160px;
+        max-height: 135px;
+        height: auto;
+      }
+      .dp-partner small {
+        font-size: 16px;
+      }
+      .dp-partner strong {
+        font-size: 27px;
+      }
+      @media (min-width: 741px) {
+        .dp-layout {
+          grid-template-columns: var(--onocra-sidebar-width, 172px) minmax(
+              0,
+              1fr
+            );
+          gap: 14px;
+        }
+        .dp-sidebar {
+          padding-right: 6px;
+        }
+        .dp-sidebar nav a {
+          font-size: 11px;
+          min-height: 43px;
+          padding: 8px 5px;
+          gap: 4px;
+          grid-template-columns: 18px minmax(0, 1fr) 7px;
+        }
+        .dp-sidebar .dp-nav-icon {
+          font-size: 17px;
+        }
+        .dp-ad-side[data-dp-ad="sidebar"] {
+          margin-top: 306px;
+        }
+        .dp-ad-side.dp-ad-extra {
+          margin-top: clamp(280px, 26vh, 400px);
+          min-height: 245px;
+        }
+      }
+      .dp-ad-extra strong,
+      .dp-ad-side strong {
+        overflow-wrap: anywhere;
+        letter-spacing: 0.045em;
+      }
+      /* Native, page-local scrollbars; preserve keyboard, wheel and touch scrolling. */
+      html:has([data-digital-parenting]) {
+        scrollbar-color: #5c7969 #e5ebe2;
+        scrollbar-width: auto;
+      }
+      html:has([data-digital-parenting])
+        :is(.dp-dialog-scroll, .dp-top-nav, .dp-sidebar nav) {
+        scrollbar-color: #5c7969 #e5ebe2;
+        scrollbar-width: auto;
+      }
+      html:has([data-digital-parenting])::-webkit-scrollbar,
+      .dp-dialog-scroll::-webkit-scrollbar {
+        width: 13px;
+        height: 12px;
+      }
+      html:has([data-digital-parenting])::-webkit-scrollbar-track,
+      .dp-dialog-scroll::-webkit-scrollbar-track {
+        background: #e5ebe2;
+      }
+      html:has([data-digital-parenting])::-webkit-scrollbar-thumb,
+      .dp-dialog-scroll::-webkit-scrollbar-thumb {
+        background: #5c7969;
+        border: 2px solid #e5ebe2;
+        border-radius: 10px;
+      }
+      html:is(
+          .dark,
+          [data-theme="dark"],
+          [data-onocra-appearance="darker"]
+        ):has([data-digital-parenting]),
+      html:is(
+          .dark,
+          [data-theme="dark"],
+          [data-onocra-appearance="darker"]
+        ):has([data-digital-parenting])
+        :is(.dp-dialog-scroll, .dp-top-nav, .dp-sidebar nav) {
+        scrollbar-color: #91b3a1 #20372d;
+      }
+      .dp-source-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px;
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+      }
+      .dp-source-controls label {
+        display: grid;
+        gap: 5px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .dp-source-controls label:last-child {
+        grid-column: 1/-1;
+      }
+      .dp-source-controls :is(select, input) {
+        width: 100%;
+        min-width: 0;
+        padding: 9px 10px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 16px;
+      }
+      .dp-source-category {
+        padding: 15px 18px;
+        border: 1px solid var(--edge);
+        border-radius: 13px;
+        margin: 18px 0;
+        background: var(--surface);
+      }
+      .dp-source-category > h3 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--teal);
+      }
+      .dp-source-category > ul,
+      .dp-video-links > ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .dp-source-category li,
+      .dp-video-links li {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--edge);
+        overflow-wrap: anywhere;
+      }
+      .dp-source-category li:last-child,
+      .dp-video-links li:last-child {
+        border-bottom: 0;
+      }
+      .dp-source-category li strong {
+        display: block;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .dp-source-category li a,
+      .dp-video-links li a {
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .dp-source-meta,
+      .dp-video-links li small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 5px 0;
+      }
+      .dp-source-category li .dp-source-note,
+      .dp-video-links li p {
+        font-size: 16px !important;
+        margin: 6px 0 0 !important;
+        border-bottom: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      .dp-source-tag {
+        font-size: inherit;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .dp-video-links {
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: 10px;
+        padding: 14px;
+        margin: 15px 0;
+      }
+      @media (max-width: 740px) {
+        .dp-partner {
+          min-height: 112px;
+          padding: 9px 11px;
+          max-width: 100%;
+          gap: 9px;
+        }
+        .dp-partner img {
+          width: 128px;
+          max-height: 100px;
+        }
+        .dp-partner small {
+          font-size: 13px;
+        }
+        .dp-partner strong {
+          font-size: 23px;
+        }
+        .dp-ad-side,
+        .dp-ad-extra {
+          display: none;
+        }
+        .dp-source-controls {
+          grid-template-columns: 1fr;
+        }
+        .dp-source-category {
+          padding: 12px;
+        }
+      }
 
-/* DP08 V1A: the Parenting page removes the shared sidebar, so the native
+      /* DP08 V1A: the Parenting page removes the shared sidebar, so the native
    footer must not retain its normal negative sidebar offset. */
-.dp-footer-shell{display:block;max-width:1720px;margin:0 auto;padding:0 43px 0 12px;min-width:0}
-html:root body .dp-footer-shell :is(footer.phones-footer,footer.onocra-brand-footer){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
-html:root body .dp-footer-shell .footer-identity{margin-left:0!important;min-width:0}
-html:root body .dp-footer-shell .footer-brand{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto;align-items:center;position:relative;z-index:2}
-html:root body .dp-footer-shell .footer-brand :is(img,.dp-native-footer-letter){display:block!important;visibility:visible!important;opacity:1!important;width:69px;height:69px;max-width:none!important;object-fit:contain}
-.dp-native-footer-letter{font:700 italic 45px/69px Georgia,serif;text-align:center;color:inherit}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp-footer-shell .footer-brand img{filter:brightness(1.45)}
-@media(max-width:740px){
-  .dp-footer-shell{padding:0 37px 0 6px}
-  html:root body .dp-footer-shell .footer-brand :is(img,.dp-native-footer-letter){width:48px;height:48px}
-  .dp-native-footer-letter{font-size:35px;line-height:48px}
-}
+      .dp-footer-shell {
+        display: block;
+        max-width: 1720px;
+        margin: 0 auto;
+        padding: 0 43px 0 12px;
+        min-width: 0;
+      }
+      html:root
+        body
+        .dp-footer-shell
+        :is(footer.phones-footer, footer.onocra-brand-footer) {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      html:root body .dp-footer-shell .footer-identity {
+        margin-left: 0 !important;
+        min-width: 0;
+      }
+      html:root body .dp-footer-shell .footer-brand {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        flex: 0 0 auto;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+      html:root
+        body
+        .dp-footer-shell
+        .footer-brand
+        :is(img, .dp-native-footer-letter) {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 69px;
+        height: 69px;
+        max-width: none !important;
+        object-fit: contain;
+      }
+      .dp-native-footer-letter {
+        font:
+          700 italic 45px/69px Georgia,
+          serif;
+        text-align: center;
+        color: inherit;
+      }
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp-footer-shell
+        .footer-brand
+        img {
+        filter: brightness(1.45);
+      }
+      @media (max-width: 740px) {
+        .dp-footer-shell {
+          padding: 0 37px 0 6px;
+        }
+        html:root
+          body
+          .dp-footer-shell
+          .footer-brand
+          :is(img, .dp-native-footer-letter) {
+          width: 48px;
+          height: 48px;
+        }
+        .dp-native-footer-letter {
+          font-size: 35px;
+          line-height: 48px;
+        }
+      }
     </style>
     <meta property="og:locale" content={page.ogLocale} />
-    {page.ogLocaleAlternates.map(locale=><meta property="og:locale:alternate" content={locale}/>)}
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")}></script>
+    {
+      page.ogLocaleAlternates.map(locale => (
+        <meta property="og:locale:alternate" content={locale} />
+      ))
+    }
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+    />
   </Fragment>
-  <div class="dp" data-digital-parenting data-dp-lang={lang} data-dp-release="DP08-V1A">
+  <div
+    class="dp"
+    data-digital-parenting
+    data-dp-lang={lang}
+    data-dp-release="DP08-V1A"
+  >
     <header class="dp-header">
-      <a class="dp-brand" href={href("")} data-astro-reload aria-label="ONOCRA.TECH — TechnoNavigation Made Easy">
-        {brandLight ? <><img class="dp-logo-light" src={brandLight} alt="ONOCRA.TECH — TechnoNavigation Made Easy" width="2048" height="682" decoding="async"/><img class="dp-logo-dark" src={brandDark} alt="" aria-hidden="true" width="2172" height="724" decoding="async"/></> : <span class="dp-brand-text"><strong>ONOCRA.<sup>TECH</sup></strong><em>TechnoNavigation Made Easy</em></span>}
+      <a
+        class="dp-brand"
+        href={href("")}
+        data-astro-reload
+        aria-label="ONOCRA.TECH — TechnoNavigation Made Easy"
+      >
+        {
+          brandLight ? (
+            <>
+              <>
+                <img
+                  class="dp-logo-light"
+                  src={brandLight}
+                  alt="ONOCRA.TECH — TechnoNavigation Made Easy"
+                  width="2048"
+                  height="682"
+                  decoding="async"
+                />
+                <img
+                  class="dp-logo-dark"
+                  src={brandDark}
+                  alt=""
+                  aria-hidden="true"
+                  width="2172"
+                  height="724"
+                  decoding="async"
+                />
+              </>
+            </>
+          ) : (
+            <span class="dp-brand-text">
+              <>
+                <strong>
+                  ONOCRA.<sup>TECH</sup>
+                </strong>
+                <em>TechnoNavigation Made Easy</em>
+              </>
+            </span>
+          )
+        }
       </a>
       <div class="dp-header-tools">
-        <details class="dp-header-search"><summary class="dp-raised dp-icon-button" aria-label={t("Search ONOCRA","ONOCRA durchsuchen")}>⌕</summary>
-          <form action={href("search/")} method="get" data-astro-reload role="search">
-            <label class="dp-visually-hidden" for="dp-site-search">{t("Search ONOCRA","ONOCRA durchsuchen")}</label>
-            <input id="dp-site-search" name="q" type="search" placeholder={t("Search ONOCRA…","ONOCRA durchsuchen…")} required/>
-            <button class="dp-raised dp-green" type="submit">{t("Search","Suchen")} →</button>
+        <details class="dp-header-search">
+          <summary
+            class="dp-raised dp-icon-button"
+            aria-label={t("Search ONOCRA", "ONOCRA durchsuchen")}>⌕</summary
+          >
+          <form
+            action={href("search/")}
+            method="get"
+            data-astro-reload
+            role="search"
+          >
+            <label class="dp-visually-hidden" for="dp-site-search"
+              >{t("Search ONOCRA", "ONOCRA durchsuchen")}</label
+            >
+            <input
+              id="dp-site-search"
+              name="q"
+              type="search"
+              placeholder={t("Search ONOCRA…", "ONOCRA durchsuchen…")}
+              required
+            />
+            <button class="dp-raised dp-green" type="submit"
+              >{t("Search", "Suchen")} →</button
+            >
           </form>
         </details>
-        <button type="button" id="theme-btn" class="dp-raised dp-icon-button" title={t("Change appearance","Darstellung wechseln")} aria-label={t("Switch theme","Farbschema wechseln")}>☼</button>
+        <button
+          type="button"
+          id="theme-btn"
+          class="dp-raised dp-icon-button"
+          title={t("Change appearance", "Darstellung wechseln")}
+          aria-label={t("Switch theme", "Farbschema wechseln")}>☼</button
+        >
       </div>
-      <nav class="dp-top-nav" aria-label={t("Main navigation","Hauptnavigation")}>
-        {mainNav.map((item)=><a class:list={["dp-raised",{"dp-green":item.path===""}]} href={href(item.path)} data-astro-reload><span aria-hidden="true">{item.glyph}</span>{item.name}</a>)}
+      <nav
+        class="dp-top-nav"
+        aria-label={t("Main navigation", "Hauptnavigation")}
+      >
+        {
+          mainNav.map(item => (
+            <a
+              class:list={["dp-raised", { "dp-green": item.path === "" }]}
+              href={href(item.path)}
+              data-astro-reload
+            >
+              <span aria-hidden="true">{item.glyph}</span>
+              {item.name}
+            </a>
+          ))
+        }
       </nav>
     </header>
     <div class="dp-header-spacer" aria-hidden="true"></div>
-    <nav class="dp-language" aria-label={t("Select language","Sprache auswählen")}>
-      {(["en","de"] as const).map(l=><a href={getRelativeLocaleUrl(l,"digital-parenting/")} class:list={["dp-raised",{"dp-green":l===lang}]} data-astro-reload data-dp-locale={l} lang={l} aria-current={l===lang?"page":undefined} title={l==="en"?"English":"Deutsch"}>{l.toUpperCase()}</a>)}
+    <nav
+      class="dp-language"
+      aria-label={t("Select language", "Sprache auswählen")}
+    >
+      {
+        (["en", "de"] as const).map(l => (
+          <a
+            href={getRelativeLocaleUrl(l, "digital-parenting/")}
+            class:list={["dp-raised", { "dp-green": l === lang }]}
+            data-astro-reload
+            data-dp-locale={l}
+            lang={l}
+            aria-current={l === lang ? "page" : undefined}
+            title={l === "en" ? "English" : "Deutsch"}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))
+      }
     </nav>
     <div class="dp-layout">
       <aside class="dp-sidebar">
-        <nav aria-label={t("Digital parenting sections","Bereiche der Medienerziehung")}>
-          <a class="dp-raised" href={href("philosophy/")} data-astro-reload><span class="dp-nav-icon" aria-hidden="true">❧</span><span>{t("About & Our Philosophy","Über uns & Philosophie")}</span><b aria-hidden="true">›</b></a>
-          {nav.map(item=><a class="dp-raised" href={"#"+item.id}><span aria-hidden="true" class="dp-nav-icon">{item.glyph}</span><span>{item.name}</span><b aria-hidden="true">›</b></a>)}
-          <a class="dp-raised" href={href("policies/")} data-astro-reload><span class="dp-nav-icon" aria-hidden="true">▤</span><span>{t("Policies & Site Map","Richtlinien & Sitemap")}</span><b aria-hidden="true">›</b></a>
-          <a class="dp-raised" href={href("contact/")} data-astro-reload><span class="dp-nav-icon" aria-hidden="true">✉</span><span>{t("Contact","Kontakt")}</span><b aria-hidden="true">›</b></a>
+        <nav
+          aria-label={t(
+            "Digital parenting sections",
+            "Bereiche der Medienerziehung"
+          )}
+        >
+          <a class="dp-raised" href={href("philosophy/")} data-astro-reload
+            ><span class="dp-nav-icon" aria-hidden="true">❧</span><span
+              >{t("About & Our Philosophy", "Über uns & Philosophie")}</span
+            ><b aria-hidden="true">›</b></a
+          >
+          {
+            nav.map(item => (
+              <a class="dp-raised" href={"#" + item.id}>
+                <>
+                  <span aria-hidden="true" class="dp-nav-icon">
+                    {item.glyph}
+                  </span>
+                  <span>{item.name}</span>
+                  <b aria-hidden="true">›</b>
+                </>
+              </a>
+            ))
+          }
+          <a class="dp-raised" href={href("policies/")} data-astro-reload
+            ><span class="dp-nav-icon" aria-hidden="true">▤</span><span
+              >{t("Policies & Site Map", "Richtlinien & Sitemap")}</span
+            ><b aria-hidden="true">›</b></a
+          >
+          <a class="dp-raised" href={href("contact/")} data-astro-reload
+            ><span class="dp-nav-icon" aria-hidden="true">✉</span><span
+              >{t("Contact", "Kontakt")}</span
+            ><b aria-hidden="true">›</b></a
+          >
         </nav>
-        <aside class="dp-ad dp-ad-side" aria-label={t("Reserved advertisement","Reservierte Werbefläche")} data-dp-ad="sidebar">
-          <span aria-hidden="true">❧</span><strong>{t("ADVERTISEMENT","WERBUNG")}</strong><small>{t("Reserved space","Reservierte Fläche")}</small><a href={href("contact/")} data-astro-reload>{t("Advertising enquiries","Werbeanfragen")} ↗</a>
+        <aside
+          class="dp-ad dp-ad-side"
+          aria-label={t("Reserved advertisement", "Reservierte Werbefläche")}
+          data-dp-ad="sidebar"
+        >
+          <span aria-hidden="true">❧</span><strong
+            >{t("ADVERTISEMENT", "WERBUNG")}</strong
+          ><small>{t("Reserved space", "Reservierte Fläche")}</small><a
+            href={href("contact/")}
+            data-astro-reload>{t("Advertising enquiries", "Werbeanfragen")} ↗</a
+          >
         </aside>
-        {["secondary","lower"].map(slot=><aside class="dp-ad dp-ad-side dp-ad-extra" data-dp-ad-reservation={slot} aria-label={t("Reserved advertisement","Reservierte Werbefläche")}>
-          <span aria-hidden="true">❧</span><strong>{t("ADVERTISEMENT","WERBUNG")}</strong><small>{t("Reserved space","Reservierte Fläche")}</small><a href={href("contact/")} data-astro-reload>{t("Advertising enquiries","Werbeanfragen")} ↗</a>
-        </aside>)}
+        {
+          ["secondary", "lower"].map(slot => (
+            <aside
+              class="dp-ad dp-ad-side dp-ad-extra"
+              data-dp-ad-reservation={slot}
+              aria-label={t(
+                "Reserved advertisement",
+                "Reservierte Werbefläche"
+              )}
+            >
+              <>
+                <span aria-hidden="true">❧</span>
+                <strong>{t("ADVERTISEMENT", "WERBUNG")}</strong>
+                <small>{t("Reserved space", "Reservierte Fläche")}</small>
+                <a href={href("contact/")} data-astro-reload>
+                  {t("Advertising enquiries", "Werbeanfragen")} ↗
+                </a>
+              </>
+            </aside>
+          ))
+        }
       </aside>
       <main class="dp-main" id="main-content" data-layout="index">
-        <nav class="dp-breadcrumb" aria-label={t("Breadcrumb","Brotkrümelnavigation")}><a href={href("")}>{page.breadcrumbHome}</a><span aria-hidden="true">›</span><span aria-current="page">{page.navigationLabel}</span></nav>
-        {!DP07_REVIEW_APPROVED && <div class="dp-preview-note" role="note">{t("Editorial preview · DP08 and language review pending.","Redaktionelle Vorschau · DP08 und Sprachprüfung ausstehend.")}</div>}
+        <nav
+          class="dp-breadcrumb"
+          aria-label={t("Breadcrumb", "Brotkrümelnavigation")}
+        >
+          <a href={href("")}>{page.breadcrumbHome}</a><span aria-hidden="true"
+            >›</span
+          ><span aria-current="page">{page.navigationLabel}</span>
+        </nav>
+        {
+          !DP07_REVIEW_APPROVED && (
+            <div class="dp-preview-note" role="note">
+              {t(
+                "Editorial preview · DP08 and language review pending.",
+                "Redaktionelle Vorschau · DP08 und Sprachprüfung ausstehend."
+              )}
+            </div>
+          )
+        }
         <div class="dp-title-line" id="digital-parenting">
-          <div><h1>{page.h1}</h1><p>{t("A knowledge base for every family","Eine Wissensbasis für jede Familie")}</p></div>
-          <div class="dp-partner">{partnerImage && <img src={partnerImage} alt="Seed & Sapling" width="176" height="100" decoding="async"/>}<span><small>{t("In collaboration with","In Zusammenarbeit mit")}</small><strong>Seed &amp; Sapling</strong></span></div>
+          <div>
+            <h1>{page.h1}</h1><p>
+              {
+                t(
+                  "A knowledge base for every family",
+                  "Eine Wissensbasis für jede Familie"
+                )
+              }
+            </p>
+          </div>
+          <div class="dp-partner">
+            {
+              partnerImage && (
+                <img
+                  src={partnerImage}
+                  alt="Seed & Sapling"
+                  width="176"
+                  height="100"
+                  decoding="async"
+                />
+              )
+            }<span
+              ><small
+                >{t("In collaboration with", "In Zusammenarbeit mit")}</small
+              ><strong>Seed &amp; Sapling</strong></span
+            >
+          </div>
         </div>
         <details class="dp-urgent dp-reading" id="urgent-help" data-dp-reading>
-          <summary><span aria-hidden="true">◇</span><strong>{label.urgentTitle[lang]}</strong><span>{t("Find urgent help","Dringende Hilfe finden")} →</span></summary>
+          <summary
+            ><span aria-hidden="true">◇</span><strong
+              >{label.urgentTitle[lang]}</strong
+            ><span>{t("Find urgent help", "Dringende Hilfe finden")} →</span
+            ></summary
+          >
           <div class="dp-reading-content">
-            <p>{knowledge.framework.urgentNotice[lang]}</p><ul>{qs.filter(q=>q.priority==="urgent").map(q=><li><a href={"#qa-"+q.slug}>{q.copy[lang].question}</a></li>)}</ul>
-            <div class="dp-help-grid">{markets.map(m=><section><h3>{flagText[m]} {flagName(m)}</h3>{knowledge.framework.helpByRegion[m].map(id=>{const r=pById[id];return <div class="dp-help-item"><strong>{r.copy[lang].title}</strong><p>{r.copy[lang].parentAction}</p><SourceLinks sources={fromRefs(r.sourceIds,sp)} label={label.sources[lang]} lang={lang}/></div>;})}</section>)}</div>
+            <p>{knowledge.framework.urgentNotice[lang]}</p><ul>
+              {
+                qs
+                  .filter(q => q.priority === "urgent")
+                  .map(q => (
+                    <li>
+                      <a href={"#qa-" + q.slug}>{q.copy[lang].question}</a>
+                    </li>
+                  ))
+              }
+            </ul>
+            <div class="dp-help-grid">
+              {
+                markets.map(m => (
+                  <section>
+                    <h3>
+                      {flagText[m]} {flagName(m)}
+                    </h3>
+                    {knowledge.framework.helpByRegion[m].map(id => {
+                      const r = pById[id];
+                      return (
+                        <div class="dp-help-item">
+                          <strong>{r.copy[lang].title}</strong>
+                          <p>{r.copy[lang].parentAction}</p>
+                          <SourceLinks
+                            sources={fromRefs(r.sourceIds, sp)}
+                            label={label.sources[lang]}
+                            lang={lang}
+                          />
+                        </div>
+                      );
+                    })}
+                  </section>
+                ))
+              }
+            </div>
           </div>
         </details>
-        <section id="our-philosophy" class="dp-hero" aria-labelledby="dp-philosophy-title">
-          <div class:list={["dp-hero-image", {"dp-hero-video":Boolean(heroVideo)}]}>
-            {heroVideo ? <figure class="dp-promo">
-              <video data-dp-promo-video controls muted playsinline preload="metadata" poster={hero} aria-label={t("ONOCRA Digital Parenting — our work and philosophy","ONOCRA Digitale Medienerziehung – unsere Arbeit und Philosophie")}>
-                <source src={heroVideo} type="video/mp4"/>
-                {t("Your browser does not support video.","Ihr Browser unterstützt keine Videos.")}
-              </video>
-              <figcaption><strong>{t("ONOCRA.TECH · Digital Parenting","ONOCRA.TECH · Digitale Medienerziehung")}</strong><span>{t("Safeguarding the next digital generation. Enable sound or replay using the video controls.","Die nächste digitale Generation schützen. Ton einschalten oder über die Videosteuerung erneut abspielen.")}</span></figcaption>
-            </figure> : hero ? <img src={hero} alt={page.heroAlt} width="1000" height="650" fetchpriority="high" loading="eager" decoding="async"/> : <div class="dp-nature-fallback" role="img" aria-label={page.heroAlt}><span aria-hidden="true">❧</span><span aria-hidden="true">◎</span><span aria-hidden="true">❧</span></div>}
+        <section
+          id="our-philosophy"
+          class="dp-hero"
+          aria-labelledby="dp-philosophy-title"
+        >
+          <div
+            class:list={[
+              "dp-hero-image",
+              { "dp-hero-video": Boolean(heroVideo) },
+            ]}
+          >
+            {
+              heroVideo ? (
+                <figure class="dp-promo">
+                  <video
+                    data-dp-promo-video
+                    controls
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster={hero}
+                    aria-label={t(
+                      "ONOCRA Digital Parenting — our work and philosophy",
+                      "ONOCRA Digitale Medienerziehung – unsere Arbeit und Philosophie"
+                    )}
+                  >
+                    <source src={heroVideo} type="video/mp4" />
+                    {t(
+                      "Your browser does not support video.",
+                      "Ihr Browser unterstützt keine Videos."
+                    )}
+                  </video>
+                  <figcaption>
+                    <>
+                      <strong>
+                        {t(
+                          "ONOCRA.TECH · Digital Parenting",
+                          "ONOCRA.TECH · Digitale Medienerziehung"
+                        )}
+                      </strong>
+                      <span>
+                        {t(
+                          "Safeguarding the next digital generation. Enable sound or replay using the video controls.",
+                          "Die nächste digitale Generation schützen. Ton einschalten oder über die Videosteuerung erneut abspielen."
+                        )}
+                      </span>
+                    </>
+                  </figcaption>
+                </figure>
+              ) : hero ? (
+                <img
+                  src={hero}
+                  alt={page.heroAlt}
+                  width="1000"
+                  height="650"
+                  fetchpriority="high"
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                <div
+                  class="dp-nature-fallback"
+                  role="img"
+                  aria-label={page.heroAlt}
+                >
+                  <>
+                    <span aria-hidden="true">❧</span>
+                    <span aria-hidden="true">◎</span>
+                    <span aria-hidden="true">❧</span>
+                  </>
+                </div>
+              )
+            }
           </div>
           <div class="dp-philosophy">
-            <h2 id="dp-philosophy-title">{t("Our Strategy & Philosophy","Unsere Strategie & Philosophie")}</h2>
-            <p class="dp-quote">{t("Technology is a tool to enrich childhood, not replace it.","Technik soll die Kindheit bereichern, nicht ersetzen.")}</p>
+            <h2 id="dp-philosophy-title">
+              {t("Our Strategy & Philosophy", "Unsere Strategie & Philosophie")}
+            </h2>
+            <p class="dp-quote">
+              {
+                t(
+                  "Technology is a tool to enrich childhood, not replace it.",
+                  "Technik soll die Kindheit bereichern, nicht ersetzen."
+                )
+              }
+            </p>
             <p>{knowledge.framework.philosophy[lang]}</p>
-            <div class="dp-principles">{principles.map((p,i)=><details class="dp-reading" data-dp-reading id={"principle-"+i}><summary class="dp-raised">{p.name}<b aria-hidden="true">›</b></summary><div class="dp-reading-content"><p>{p.text}</p></div></details>)}</div>
+            <div class="dp-principles">
+              {
+                principles.map((p, i) => (
+                  <details
+                    class="dp-reading"
+                    data-dp-reading
+                    id={"principle-" + i}
+                  >
+                    <>
+                      <summary class="dp-raised">
+                        {p.name}
+                        <b aria-hidden="true">›</b>
+                      </summary>
+                      <div class="dp-reading-content">
+                        <p>{p.text}</p>
+                      </div>
+                    </>
+                  </details>
+                ))
+              }
+            </div>
           </div>
         </section>
-        <section class="dp-section" id="why-digital-parenting-matters" aria-labelledby="dp-stat-title">
-          <div class="dp-section-head"><h2 id="dp-stat-title">{statistics.display.sectionTitle[lang]}</h2><span class="dp-fine">{t("Different studies and populations — not a country ranking","Unterschiedliche Studien und Gruppen – kein Länderranking")}</span></div>
-          <div class="dp-stats-grid">
-            {heroStats.map(h=><a class="dp-stat-card" href={"#stat-"+h.id.toLowerCase()}><div class="dp-country">{flags[h.market]?<img src={flags[h.market]} width="38" height="24" alt="" loading="lazy"/>:<span aria-hidden="true">{flagText[h.market]}</span>}<strong>{flagName(h.market)}</strong></div><span class="dp-stat-value">{statValue(sById[h.id])}</span><p>{h.text}</p><small>{h.source}</small><span class="dp-card-link">{t("Evidence & source","Studie & Quelle")} →</span></a>)}
+        <section
+          class="dp-section"
+          id="why-digital-parenting-matters"
+          aria-labelledby="dp-stat-title"
+        >
+          <div class="dp-section-head">
+            <h2 id="dp-stat-title">
+              {statistics.display.sectionTitle[lang]}
+            </h2><span class="dp-fine"
+              >{
+                t(
+                  "Different studies and populations — not a country ranking",
+                  "Unterschiedliche Studien und Gruppen – kein Länderranking"
+                )
+              }</span
+            >
           </div>
-          <details class="dp-reading dp-panel" id="all-evidence" data-dp-reading>
-            <summary class="dp-raised dp-green">{t("Explore all 21 statistics, evidence & sources","Alle 21 Statistiken, Belege & Quellen ansehen")} <span aria-hidden="true">›</span></summary>
+          <div class="dp-stats-grid">
+            {
+              heroStats.map(h => (
+                <a class="dp-stat-card" href={"#stat-" + h.id.toLowerCase()}>
+                  <>
+                    <div class="dp-country">
+                      {flags[h.market] ? (
+                        <img
+                          src={flags[h.market]}
+                          width="38"
+                          height="24"
+                          alt=""
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span aria-hidden="true">{flagText[h.market]}</span>
+                      )}
+                      <strong>{flagName(h.market)}</strong>
+                    </div>
+                    <span class="dp-stat-value">{statValue(sById[h.id])}</span>
+                    <p>{h.text}</p>
+                    <small>{h.source}</small>
+                    <span class="dp-card-link">
+                      {t("Evidence & source", "Studie & Quelle")} →
+                    </span>
+                  </>
+                </a>
+              ))
+            }
+          </div>
+          <details
+            class="dp-reading dp-panel"
+            id="all-evidence"
+            data-dp-reading
+          >
+            <summary class="dp-raised dp-green"
+              >{
+                t(
+                  "Explore all 21 statistics, evidence & sources",
+                  "Alle 21 Statistiken, Belege & Quellen ansehen"
+                )
+              }
+              <span aria-hidden="true">›</span></summary
+            >
             <div class="dp-reading-content">
-              <p>{t("The figures describe different populations, studies and periods. They are not proof that parenting alone causes or prevents harm.","Die Zahlen beschreiben unterschiedliche Gruppen, Studien und Zeiträume. Sie beweisen nicht, dass Medienerziehung allein Schäden verursacht oder verhindert.")}</p>
-              {markets.map(m=><section class="dp-evidence-group"><h3>{flagText[m]} {flagName(m)}</h3>{seo.regions[m].statisticsIds.map(id=>{const r=sById[id];const source=ss[r.sourceId];return <article class="dp-record" id={"stat-"+r.id.toLowerCase()} data-stat-id={r.id}><h4>{statValue(r)} · {r.copy[lang]}</h4><dl><dt>{t("Geographic scope","Geografischer Umfang")}</dt><dd>{r.region==="England and Wales"?t("England and Wales","England und Wales"):flagName(m)}</dd><dt>{t("Population / period (source context)","Gruppe / Zeitraum (Originalangaben auf Englisch)")}</dt><dd lang="en">{r.population} · {r.referencePeriod}</dd><dt>{t("Limitation","Einschränkung · Englisch")}</dt><dd lang="en">{r.limitation}</dd><dt>{t("Method","Methode · Englisch")}</dt><dd lang="en">{source.method}</dd></dl><SourceLinks sources={[source]} label={label.sources[lang]} lang={lang}/><small class="dp-date">{t("Last checked","Zuletzt geprüft")}: {r.verifiedOn}</small></article>;})}</section>)}
+              <p>
+                {
+                  t(
+                    "The figures describe different populations, studies and periods. They are not proof that parenting alone causes or prevents harm.",
+                    "Die Zahlen beschreiben unterschiedliche Gruppen, Studien und Zeiträume. Sie beweisen nicht, dass Medienerziehung allein Schäden verursacht oder verhindert."
+                  )
+                }
+              </p>
+              {
+                markets.map(m => (
+                  <section class="dp-evidence-group">
+                    <h3>
+                      {flagText[m]} {flagName(m)}
+                    </h3>
+                    {seo.regions[m].statisticsIds.map(id => {
+                      const r = sById[id];
+                      const source = ss[r.sourceId];
+                      return (
+                        <article
+                          class="dp-record"
+                          id={"stat-" + r.id.toLowerCase()}
+                          data-stat-id={r.id}
+                        >
+                          <h4>
+                            {statValue(r)} · {r.copy[lang]}
+                          </h4>
+                          <dl>
+                            <dt>
+                              {t("Geographic scope", "Geografischer Umfang")}
+                            </dt>
+                            <dd>
+                              {r.region === "England and Wales"
+                                ? t("England and Wales", "England und Wales")
+                                : flagName(m)}
+                            </dd>
+                            <dt>
+                              {t(
+                                "Population / period (source context)",
+                                "Gruppe / Zeitraum (Originalangaben auf Englisch)"
+                              )}
+                            </dt>
+                            <dd lang="en">
+                              {r.population} · {r.referencePeriod}
+                            </dd>
+                            <dt>
+                              {t("Limitation", "Einschränkung · Englisch")}
+                            </dt>
+                            <dd lang="en">{r.limitation}</dd>
+                            <dt>{t("Method", "Methode · Englisch")}</dt>
+                            <dd lang="en">{source.method}</dd>
+                          </dl>
+                          <SourceLinks
+                            sources={[source]}
+                            label={label.sources[lang]}
+                            lang={lang}
+                          />
+                          <small class="dp-date">
+                            {t("Last checked", "Zuletzt geprüft")}:{" "}
+                            {r.verifiedOn}
+                          </small>
+                        </article>
+                      );
+                    })}
+                  </section>
+                ))
+              }
             </div>
           </details>
         </section>
-        <ParentingMotion lang={lang}/>
-        <EthicalAIPhase1 lang={lang} mode="hub"/>
-        <section id="knowledge-base" class="dp-section dp-knowledge" aria-labelledby="dp-find-title">
-          <div class="dp-section-head"><h2 id="dp-find-title">{t("What Matters to Parents Today","Was Eltern heute bewegt")}</h2></div>
-          <div class="dp-topic-row">{quickTopics.map(topic=><button class="dp-raised" type="button" data-dp-topic={topic.id} data-question-ids={topic.ids.join(" ")} aria-pressed="false" disabled>{topic[lang]}</button>)}</div>
-          <form class="dp-filter-row" id="age-wise-guidance" data-dp-knowledge-form role="search">
+        <ParentingMotion lang={lang} />
+        <EthicalAIPhase1 lang={lang} mode="hub" />
+        <section
+          id="knowledge-base"
+          class="dp-section dp-knowledge"
+          aria-labelledby="dp-find-title"
+        >
+          <div class="dp-section-head">
+            <h2 id="dp-find-title">
+              {t("What Matters to Parents Today", "Was Eltern heute bewegt")}
+            </h2>
+          </div>
+          <div class="dp-topic-row">
+            {
+              quickTopics.map(topic => (
+                <button
+                  class="dp-raised"
+                  type="button"
+                  data-dp-topic={topic.id}
+                  data-question-ids={topic.ids.join(" ")}
+                  aria-pressed="false"
+                  disabled
+                >
+                  {topic[lang]}
+                </button>
+              ))
+            }
+          </div>
+          <form
+            class="dp-filter-row"
+            id="age-wise-guidance"
+            data-dp-knowledge-form
+            role="search"
+          >
             <label for="dp-knowledge-search">{label.search[lang]}</label>
-            <div class="dp-search-input"><input id="dp-knowledge-search" type="search" placeholder={t("Search the knowledge base","Wissensbasis durchsuchen")} autocomplete="off" data-dp-query disabled/>
-            <button type="submit" class="dp-raised dp-green" data-dp-search-submit disabled>{t("Search","Suchen")} →</button></div>
-            <label for="dp-age-filter">{t("Age group","Altersgruppe")}</label><select id="dp-age-filter" data-dp-age disabled><option value="">{label.allAges[lang]}</option>{Object.entries(ages).map(([id,v])=><option value={id}>{v[lang]}</option>)}</select>
-            <button type="button" class="dp-raised" data-dp-reset disabled>{t("Reset","Zurücksetzen")}</button>
+            <div class="dp-search-input">
+              <input
+                id="dp-knowledge-search"
+                type="search"
+                placeholder={t(
+                  "Search the knowledge base",
+                  "Wissensbasis durchsuchen"
+                )}
+                autocomplete="off"
+                data-dp-query
+                disabled
+              />
+              <button
+                type="submit"
+                class="dp-raised dp-green"
+                data-dp-search-submit
+                disabled>{t("Search", "Suchen")} →</button
+              >
+            </div>
+            <label for="dp-age-filter">{t("Age group", "Altersgruppe")}</label
+            ><select id="dp-age-filter" data-dp-age disabled
+              ><option value="">{label.allAges[lang]}</option>{
+                Object.entries(ages).map(([id, v]) => (
+                  <option value={id}>{v[lang]}</option>
+                ))
+              }</select
+            >
+            <button type="button" class="dp-raised" data-dp-reset disabled
+              >{t("Reset", "Zurücksetzen")}</button
+            >
           </form>
           <p class="dp-fine">{knowledge.scope.ageNote[lang]}</p>
-          <noscript><p>{t("Search filters require JavaScript; all questions are available below.","Suchfilter benötigen JavaScript; alle Fragen sind unten verfügbar.")}</p></noscript>
-          <p class="dp-match-status" data-dp-matches aria-live="polite" data-label={t("questions available","Fragen verfügbar")}>40 {t("questions available","Fragen verfügbar")}</p>
-          <div class="dp-section-head"><h2>{t("Explore Our Four Domains","Unsere vier Themenbereiche")}</h2></div>
+          <noscript
+            ><p>
+              {
+                t(
+                  "Search filters require JavaScript; all questions are available below.",
+                  "Suchfilter benötigen JavaScript; alle Fragen sind unten verfügbar."
+                )
+              }
+            </p></noscript
+          >
+          <p
+            class="dp-match-status"
+            data-dp-matches
+            aria-live="polite"
+            data-label={t("questions available", "Fragen verfügbar")}
+          >
+            40 {t("questions available", "Fragen verfügbar")}
+          </p>
+          <div class="dp-section-head">
+            <h2>
+              {t("Explore Our Four Domains", "Unsere vier Themenbereiche")}
+            </h2>
+          </div>
           <div class="dp-domain-grid">
-            {ds.map(d=>{
-              const rows=qs.filter(q=>q.domain===d);
-              const featured=primaryQuestions[d].map(id=>rows.find(q=>q.id===id)).filter((q):q is typeof qs[number]=>Boolean(q));
-              const rest=rows.filter(q=>!featured.some(f=>f.id===q.id));
-              const aliases=(id:string)=>lang==="de"?tpById[id]?.searchIntent.DE??[]:[...(tpById[id]?.searchIntent.GB??[]),...(tpById[id]?.searchIntent.US??[])];
-              return <article class="dp-domain-card" id={seo.domains[d].anchor} data-dp-domain-card={d}>
-                <h3 class="dp-domain-title"><span aria-hidden="true">{icon[d]}</span>{knowledge.display.domainLabels[d][lang]}</h3>
-                <div class="dp-domain-overview">
-                  <div class="dp-domain-photo">{domainImages[d]?<img src={domainImages[d]} alt="" loading="lazy" decoding="async" width="320" height="240"/>:<span aria-hidden="true">{icon[d]}</span>}</div>
-                  <p class="dp-domain-intro">{seo.domains[d].intro[lang]}</p>
-                </div>
-                <div class="dp-domain-body">
-                  <div class="dp-domain-questions">
-                    {featured.map(q=><ParentingQuestion q={q} lang={lang} aliases={aliases(q.id)} labels={label} ageLabels={ages} sources={sk} policyTitles={pTitles} statisticTitles={sTitles}/>)}
-                    <details class="dp-all-questions" data-dp-more><summary>{t("View all","Alle")} {rows.length} {t("guides","Ratgeber")} <span aria-hidden="true">›</span></summary>
-                      {rest.map(q=><ParentingQuestion q={q} lang={lang} aliases={aliases(q.id)} labels={label} ageLabels={ages} sources={sk} policyTitles={pTitles} statisticTitles={sTitles}/>)}
-                    </details>
-                  </div>
-                </div>
-                <a class="dp-raised dp-policy-link" href="#regional-policies" data-dp-policy-domain={d}><span>{t("Government Policies & Initiatives","Staatliche Regeln & Initiativen")}</span><span aria-hidden="true">{flagText.GB} {flagText.DE} {flagText.US} ›</span></a>
-                <a class="dp-return-link" href={href(d==="security"?"safety/":d+"/")} data-astro-reload>↶ {t("Return to hub","Zurück zum Themenbereich")}</a>
-              </article>;
-            })}
+            {
+              ds.map(d => {
+                const rows = qs.filter(q => q.domain === d);
+                const featured = primaryQuestions[d]
+                  .map(id => rows.find(q => q.id === id))
+                  .filter((q): q is (typeof qs)[number] => Boolean(q));
+                const rest = rows.filter(
+                  q => !featured.some(f => f.id === q.id)
+                );
+                const aliases = (id: string) =>
+                  lang === "de"
+                    ? (tpById[id]?.searchIntent.DE ?? [])
+                    : [
+                        ...(tpById[id]?.searchIntent.GB ?? []),
+                        ...(tpById[id]?.searchIntent.US ?? []),
+                      ];
+                return (
+                  <article
+                    class="dp-domain-card"
+                    id={seo.domains[d].anchor}
+                    data-dp-domain-card={d}
+                  >
+                    <h3 class="dp-domain-title">
+                      <span aria-hidden="true">{icon[d]}</span>
+                      {knowledge.display.domainLabels[d][lang]}
+                    </h3>
+                    <div class="dp-domain-overview">
+                      <div class="dp-domain-photo">
+                        {domainImages[d] ? (
+                          <img
+                            src={domainImages[d]}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            width="320"
+                            height="240"
+                          />
+                        ) : (
+                          <span aria-hidden="true">{icon[d]}</span>
+                        )}
+                      </div>
+                      <p class="dp-domain-intro">
+                        {seo.domains[d].intro[lang]}
+                      </p>
+                    </div>
+                    <div class="dp-domain-body">
+                      <div class="dp-domain-questions">
+                        {featured.map(q => (
+                          <ParentingQuestion
+                            q={q}
+                            lang={lang}
+                            aliases={aliases(q.id)}
+                            labels={label}
+                            ageLabels={ages}
+                            sources={sk}
+                            policyTitles={pTitles}
+                            statisticTitles={sTitles}
+                          />
+                        ))}
+                        <details class="dp-all-questions" data-dp-more>
+                          <summary>
+                            {t("View all", "Alle")} {rows.length}{" "}
+                            {t("guides", "Ratgeber")}{" "}
+                            <span aria-hidden="true">›</span>
+                          </summary>
+                          {rest.map(q => (
+                            <ParentingQuestion
+                              q={q}
+                              lang={lang}
+                              aliases={aliases(q.id)}
+                              labels={label}
+                              ageLabels={ages}
+                              sources={sk}
+                              policyTitles={pTitles}
+                              statisticTitles={sTitles}
+                            />
+                          ))}
+                        </details>
+                      </div>
+                    </div>
+                    <a
+                      class="dp-raised dp-policy-link"
+                      href="#regional-policies"
+                      data-dp-policy-domain={d}
+                    >
+                      <>
+                        <span>
+                          {t(
+                            "Government Policies & Initiatives",
+                            "Staatliche Regeln & Initiativen"
+                          )}
+                        </span>
+                        <span aria-hidden="true">
+                          {flagText.GB} {flagText.DE} {flagText.US} ›
+                        </span>
+                      </>
+                    </a>
+                    <a
+                      class="dp-return-link"
+                      href={href(d === "security" ? "safety/" : d + "/")}
+                      data-astro-reload
+                    >
+                      ↶ {t("Return to hub", "Zurück zum Themenbereich")}
+                    </a>
+                  </article>
+                );
+              })
+            }
           </div>
         </section>
         <section class="dp-section" aria-labelledby="dp-regional-title">
-          <div class="dp-section-head"><h2 id="dp-regional-title">{t("Regional Knowledge Base","Regionale Wissensbasis")}</h2></div>
-          <details id="regional-policies" class="dp-reading dp-panel" data-dp-reading>
-            <summary class="dp-raised dp-green">{policies.display.sectionTitle[lang]} · {flagText.GB} {flagText.DE} {flagText.US} <span aria-hidden="true">›</span></summary>
+          <div class="dp-section-head">
+            <h2 id="dp-regional-title">
+              {t("Regional Knowledge Base", "Regionale Wissensbasis")}
+            </h2>
+          </div>
+          <details
+            id="regional-policies"
+            class="dp-reading dp-panel"
+            data-dp-reading
+          >
+            <summary class="dp-raised dp-green"
+              >{policies.display.sectionTitle[lang]} · {flagText.GB}
+              {flagText.DE}
+              {flagText.US}
+              <span aria-hidden="true">›</span></summary
+            >
             <div class="dp-reading-content">
-              <p>{policies.scope.jurisdictionRule[lang]}</p><p>{policies.scope.limitations[lang]}</p>
-              <div class="dp-region-select"><label for="dp-region-filter">{t("Country","Land")}</label><select id="dp-region-filter" data-dp-region><option value="">{t("All three regions","Alle drei Regionen")}</option>{markets.map(m=><option value={m}>{flagName(m)}</option>)}</select>
-              <label for="dp-policy-domain">{t("Topic","Themenbereich")}</label><select id="dp-policy-domain" data-dp-policy-filter><option value="">{t("All domains","Alle Themenbereiche")}</option>{ds.map(d=><option value={d}>{knowledge.display.domainLabels[d][lang]}</option>)}</select></div>
-              {markets.map(m=><section id={"region-"+m.toLowerCase()} data-dp-region-panel={m} class="dp-region-panel"><h3>{flagText[m]} {flagName(m)}</h3><p>{seo.regions[m].intro[lang]}</p>{policyGroups.map(group=><section class="dp-policy-group"><h4>{group.label}</h4>{ps.filter(r=>r.region===m&&group.values.includes(r.status)).map(r=><article id={"policy-"+r.id.toLowerCase()} class="dp-record" data-policy-id={r.id} data-policy-domain={r.domain}><span class="dp-status">{policies.display.statusLabels[r.status as keyof typeof policies.display.statusLabels][lang]}</span><h5>{r.copy[lang].title}</h5><p>{r.copy[lang].summary}</p><div class="dp-important"><strong>{label.actions[lang]}</strong><p>{r.copy[lang].parentAction}</p></div><p>{r.copy[lang].scopeNote}</p><p class="dp-date">{t("Jurisdiction","Geltungsbereich")}: {r.jurisdiction} {r.announcedOrPublishedOn&&<span> · {t("Published/announced","Veröffentlicht/angekündigt")}: {r.announcedOrPublishedOn}</span>}{r.effectiveOn&&<span> · {t("Effective date (see status)","Wirksamkeitsdatum (siehe Status)")}: {r.effectiveOn}</span>}</p><SourceLinks sources={fromRefs(r.sourceIds,sp)} label={label.sources[lang]} lang={lang}/><p class="dp-date">{t("Last checked","Zuletzt geprüft")}: {r.verifiedOn} · {t("Review due","Nächste Prüfung")}: {r.reviewDueOn}</p></article>)}</section>)}</section>)}
+              <p>{policies.scope.jurisdictionRule[lang]}</p><p>
+                {policies.scope.limitations[lang]}
+              </p>
+              <div class="dp-region-select">
+                <label for="dp-region-filter">{t("Country", "Land")}</label
+                ><select id="dp-region-filter" data-dp-region
+                  ><option value=""
+                    >{t("All three regions", "Alle drei Regionen")}</option
+                  >{
+                    markets.map(m => <option value={m}>{flagName(m)}</option>)
+                  }</select
+                >
+                <label for="dp-policy-domain"
+                  >{t("Topic", "Themenbereich")}</label
+                ><select id="dp-policy-domain" data-dp-policy-filter
+                  ><option value=""
+                    >{t("All domains", "Alle Themenbereiche")}</option
+                  >{
+                    ds.map(d => (
+                      <option value={d}>
+                        {knowledge.display.domainLabels[d][lang]}
+                      </option>
+                    ))
+                  }</select
+                >
+              </div>
+              {
+                markets.map(m => (
+                  <section
+                    id={"region-" + m.toLowerCase()}
+                    data-dp-region-panel={m}
+                    class="dp-region-panel"
+                  >
+                    <p>{seo.regions[m].intro[lang]}</p>
+                    {policyGroups.map(group => (
+                      <section class="dp-policy-group">
+                        <h4>{group.label}</h4>
+                        {ps
+                          .filter(
+                            r =>
+                              r.region === m && group.values.includes(r.status)
+                          )
+                          .map(r => (
+                            <article
+                              id={"policy-" + r.id.toLowerCase()}
+                              class="dp-record"
+                              data-policy-id={r.id}
+                              data-policy-domain={r.domain}
+                            >
+                              <span class="dp-status">
+                                {
+                                  policies.display.statusLabels[
+                                    r.status as keyof typeof policies.display.statusLabels
+                                  ][lang]
+                                }
+                              </span>
+                              <h5>{r.copy[lang].title}</h5>
+                              <p>{r.copy[lang].summary}</p>
+                              <div class="dp-important">
+                                <strong>{label.actions[lang]}</strong>
+                                <p>{r.copy[lang].parentAction}</p>
+                              </div>
+                              <p>{r.copy[lang].scopeNote}</p>
+                              <p class="dp-date">
+                                {t("Jurisdiction", "Geltungsbereich")}:{" "}
+                                {r.jurisdiction}{" "}
+                                {r.announcedOrPublishedOn && (
+                                  <span>
+                                    {" "}
+                                    ·{" "}
+                                    {t(
+                                      "Published/announced",
+                                      "Veröffentlicht/angekündigt"
+                                    )}
+                                    : {r.announcedOrPublishedOn}
+                                  </span>
+                                )}
+                                {r.effectiveOn && (
+                                  <span>
+                                    {" "}
+                                    ·{" "}
+                                    {t(
+                                      "Effective date (see status)",
+                                      "Wirksamkeitsdatum (siehe Status)"
+                                    )}
+                                    : {r.effectiveOn}
+                                  </span>
+                                )}
+                              </p>
+                              <SourceLinks
+                                sources={fromRefs(r.sourceIds, sp)}
+                                label={label.sources[lang]}
+                                lang={lang}
+                              />
+                              <p class="dp-date">
+                                {t("Last checked", "Zuletzt geprüft")}:{" "}
+                                {r.verifiedOn} ·{" "}
+                                {t("Review due", "Nächste Prüfung")}:{" "}
+                                {r.reviewDueOn}
+                              </p>
+                            </article>
+                          ))}
+                      </section>
+                    ))}
+                  </section>
+                ))
+              }
             </div>
           </details>
         </section>
-        <section class="dp-growing" id="family-check-in" aria-labelledby="dp-growing-title">
-          <div class="dp-growing-photo">{growing?<img src={growing} width="600" height="420" alt={t("Family learning together","Familie lernt gemeinsam")} loading="lazy" decoding="async"/>:<span aria-hidden="true">❧</span>}</div>
-          <div class="dp-growing-copy"><h2 id="dp-growing-title">{t("Growing Together","Gemeinsam wachsen")} — Seed &amp; Sapling</h2><p>{t("Practical guidance and family conversations to help children grow with confidence, trust and balance.","Praktische Orientierung und Familiengespräche für Vertrauen, Selbstständigkeit und Balance.")}</p><div class="dp-family-buttons"><details class="dp-reading" id="family-plan" data-dp-reading><summary class="dp-raised dp-green">{t("Family Digital Plan","Familien-Medienplan")} ›</summary><div class="dp-reading-content"><h3>{knowledge.framework.familyCheckIn.title[lang]}</h3><ol class="dp-actions">{knowledge.framework.familyCheckIn.items.map(q=><li>{q[lang]}</li>)}</ol><p>{knowledge.framework.familyCheckIn.useNote[lang]}</p><SourceLinks sources={fromRefs(knowledge.framework.familyCheckIn.sourceIds,sk)} label={label.sources[lang]} lang={lang}/><section class="dp-video-links"><h3>{t("Conversation starters · educational videos","Gesprächsimpulse · Lernvideos")}</h3><ul>{learningArchive.records.filter(v=>v.id==="V01"||v.id==="V05").map(v=><li><a href={v.url} target="_blank" rel="noopener noreferrer">{v.title} ↗</a><small>{v.institution} · {v.originalLanguage.toUpperCase()} · {v.publicationDate}</small><p>{v.note[lang]}</p></li>)}</ul></section><a class="dp-raised dp-green" href={href("guides/")+"?zone=read-learn"} data-astro-reload>{t("Explore D&G family resources","D&G-Familienressourcen entdecken")} →</a></div></details><a href="#age-wise-guidance" class="dp-raised">{t("Age-wise Guide","Nach Altersgruppe")} ›</a></div></div>
+        <section
+          class="dp-growing"
+          id="family-check-in"
+          aria-labelledby="dp-growing-title"
+        >
+          <div class="dp-growing-photo">
+            {
+              growing ? (
+                <img
+                  src={growing}
+                  width="600"
+                  height="420"
+                  alt={t("Family learning together", "Familie lernt gemeinsam")}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span aria-hidden="true">❧</span>
+              )
+            }
+          </div>
+          <div class="dp-growing-copy">
+            <h2 id="dp-growing-title">
+              {t("Growing Together", "Gemeinsam wachsen")} — Seed &amp; Sapling
+            </h2><p>
+              {
+                t(
+                  "Practical guidance and family conversations to help children grow with confidence, trust and balance.",
+                  "Praktische Orientierung und Familiengespräche für Vertrauen, Selbstständigkeit und Balance."
+                )
+              }
+            </p><div class="dp-family-buttons">
+              <details class="dp-reading" id="family-plan" data-dp-reading>
+                <summary class="dp-raised dp-green"
+                  >{t("Family Digital Plan", "Familien-Medienplan")} ›</summary
+                ><div class="dp-reading-content">
+                  <h3>{knowledge.framework.familyCheckIn.title[lang]}</h3><ol
+                    class="dp-actions"
+                  >
+                    {
+                      knowledge.framework.familyCheckIn.items.map(q => (
+                        <li>{q[lang]}</li>
+                      ))
+                    }
+                  </ol><p>
+                    {knowledge.framework.familyCheckIn.useNote[lang]}
+                  </p><SourceLinks
+                    sources={fromRefs(
+                      knowledge.framework.familyCheckIn.sourceIds,
+                      sk
+                    )}
+                    label={label.sources[lang]}
+                    lang={lang}
+                  /><section class="dp-video-links">
+                    <h3>
+                      {
+                        t(
+                          "Conversation starters · educational videos",
+                          "Gesprächsimpulse · Lernvideos"
+                        )
+                      }
+                    </h3><ul>
+                      {
+                        learningArchive.records
+                          .filter(v => v.id === "V01" || v.id === "V05")
+                          .map(v => (
+                            <li>
+                              <>
+                                <a
+                                  href={v.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {v.title} ↗
+                                </a>
+                                <small>
+                                  {v.institution} ·{" "}
+                                  {v.originalLanguage.toUpperCase()} ·{" "}
+                                  {v.publicationDate}
+                                </small>
+                                <p>{v.note[lang]}</p>
+                              </>
+                            </li>
+                          ))
+                      }
+                    </ul>
+                  </section><a
+                    class="dp-raised dp-green"
+                    href={href("guides/") + "?zone=read-learn"}
+                    data-astro-reload
+                    >{
+                      t(
+                        "Explore D&G family resources",
+                        "D&G-Familienressourcen entdecken"
+                      )
+                    } →</a
+                  >
+                </div>
+              </details><a href="#age-wise-guidance" class="dp-raised"
+                >{t("Age-wise Guide", "Nach Altersgruppe")} ›</a
+              >
+            </div>
+          </div>
         </section>
-        <section class="dp-section dp-dg" id="dg-pathways"><div class="dp-section-head"><h2>{t("Go further with Diagnostics & Guides","Weiter mit Diagnose & Ratgeber")}</h2></div><div class="dp-dg-grid">
-          <a class="dp-path-card" href={href("guides/")+"?zone=read-learn"} data-astro-reload><strong>{t("Family Digital Plan","Familien-Medienplan")}</strong><p>{t("Family agreements, practical learning and future digital resources.","Familienvereinbarungen, praktisches Lernen und künftige digitale Ressourcen.")}</p><span>{t("Read & Learn","Lesen & Lernen")} →</span></a>
-          <a class="dp-path-card" href={href("guides/")+"?zone=build-skills"} data-astro-reload><strong>{t("Training","Training")}</strong><p>{t("Build practical skills and explore available learning pathways.","Praktische Fähigkeiten aufbauen und Lernangebote entdecken.")}</p><span>{t("Build My Skills","Kompetenzen aufbauen")} →</span></a>
-          <a class="dp-path-card" href={href("guides/")+"?zone=peer-guidance"} data-astro-reload><strong>{t("Peer Guidance","Beratung & Austausch")}</strong><p>{t("Connect with the D&G guidance pathway. Future parent initiatives will be listed there when ready.","Zum D&G-Beratungsbereich. Künftige Elterninitiativen werden dort nach Veröffentlichung angeboten.")}</p><span>{t("Explore Peer Guidance","Beratung & Austausch")} →</span></a>
-          <a class="dp-path-card" href="#digital-parenting-products"><strong>{t("Digital Parenting Products","Produkte für digitale Medienerziehung")}</strong><p>{t("Explore the first ethical AI family resource previews.","Entdecken Sie die ersten Vorschauen der Familienmaterialien zur ethischen KI-Nutzung.")}</p><span>{t("Preview resources","Materialvorschau")} →</span></a>
-        </div></section>
-        <section class="dp-section dp-trust" id="sources-editorial" aria-labelledby="dp-editorial-title">
-          <div class="dp-section-head"><h2 id="dp-editorial-title">{page.editorialLabel}</h2><span class="dp-fine">DP02 · DP03 · DP04 · DP05</span></div>
-          <div class="dp-editorial-copy"><p>{page.editorialSummary}</p><p>{knowledge.scope.disclaimer[lang]}</p><p>{page.methodDisclosure}</p></div>
+        <section class="dp-section dp-dg" id="dg-pathways">
+          <div class="dp-section-head">
+            <h2>
+              {
+                t(
+                  "Go further with Diagnostics & Guides",
+                  "Weiter mit Diagnose & Ratgeber"
+                )
+              }
+            </h2>
+          </div><div class="dp-dg-grid">
+            <a
+              class="dp-path-card"
+              href={href("guides/") + "?zone=read-learn"}
+              data-astro-reload
+              ><strong>{t("Family Digital Plan", "Familien-Medienplan")}</strong
+              ><p>
+                {
+                  t(
+                    "Family agreements, practical learning and future digital resources.",
+                    "Familienvereinbarungen, praktisches Lernen und künftige digitale Ressourcen."
+                  )
+                }
+              </p><span>{t("Read & Learn", "Lesen & Lernen")} →</span></a
+            >
+            <a
+              class="dp-path-card"
+              href={href("guides/") + "?zone=build-skills"}
+              data-astro-reload
+              ><strong>{t("Training", "Training")}</strong><p>
+                {
+                  t(
+                    "Build practical skills and explore available learning pathways.",
+                    "Praktische Fähigkeiten aufbauen und Lernangebote entdecken."
+                  )
+                }
+              </p><span>{t("Build My Skills", "Kompetenzen aufbauen")} →</span
+              ></a
+            >
+            <a
+              class="dp-path-card"
+              href={href("guides/") + "?zone=peer-guidance"}
+              data-astro-reload
+              ><strong>{t("Peer Guidance", "Beratung & Austausch")}</strong><p>
+                {
+                  t(
+                    "Connect with the D&G guidance pathway. Future parent initiatives will be listed there when ready.",
+                    "Zum D&G-Beratungsbereich. Künftige Elterninitiativen werden dort nach Veröffentlichung angeboten."
+                  )
+                }
+              </p><span
+                >{t("Explore Peer Guidance", "Beratung & Austausch")} →</span
+              ></a
+            >
+            <a class="dp-path-card" href="#digital-parenting-products">
+              <strong>{t("Digital Parenting Products", "Produkte für digitale Medienerziehung")}</strong>
+              <p>{t("Explore the first ethical AI family resource previews.", "Entdecken Sie die ersten Vorschauen der Familienmaterialien zur ethischen KI-Nutzung.")}</p>
+              <span>{t("Preview resources", "Materialvorschau")} →</span>
+            </a>
+          </div>
+        </section>
+        <section
+          class="dp-section dp-trust"
+          id="sources-editorial"
+          aria-labelledby="dp-editorial-title"
+        >
+          <div class="dp-section-head">
+            <h2 id="dp-editorial-title">{page.editorialLabel}</h2><span
+              class="dp-fine">DP02 · DP03 · DP04 · DP05</span
+            >
+          </div>
+          <div class="dp-editorial-copy">
+            <p>{page.editorialSummary}</p><p>
+              {knowledge.scope.disclaimer[lang]}
+            </p><p>{page.methodDisclosure}</p>
+          </div>
           <details class="dp-reading" data-dp-reading id="source-directory">
-            <summary class="dp-raised dp-green">{t("View trusted sources and review dates","Quellen und Prüfdaten ansehen")} ›</summary>
+            <summary class="dp-raised dp-green"
+              >{
+                t(
+                  "View trusted sources and review dates",
+                  "Quellen und Prüfdaten ansehen"
+                )
+              } ›</summary
+            >
             <div class="dp-reading-content dp-source-directory">
-              <ResearchArchive sources={[...Object.values(ss),...Object.values(sp),...Object.values(sk)]} lang={lang}/>
-              <p class="dp-date">{t("Dataset verification","Datenprüfung")}: {knowledge.verifiedOn}</p><a class="dp-raised dp-green" href="#event-calendar">{t("Open review & family calendar","Prüf- und Familienkalender öffnen")} →</a>
+              <ResearchArchive
+                sources={[
+                  ...Object.values(ss),
+                  ...Object.values(sp),
+                  ...Object.values(sk),
+                ]}
+                lang={lang}
+              />
+              <p class="dp-date">
+                {t("Dataset verification", "Datenprüfung")}: {
+                  knowledge.verifiedOn
+                }
+              </p><a class="dp-raised dp-green" href="#event-calendar"
+                >{
+                  t(
+                    "Open review & family calendar",
+                    "Prüf- und Familienkalender öffnen"
+                  )
+                } →</a
+              >
             </div>
           </details>
         </section>
-        <section class="dp-section dp-calendar" id="event-calendar" aria-labelledby="dp-calendar-title" data-dp-calendar>
-          <div class="dp-section-head"><div><p class="dp-kicker">ONOCRA.TECH × Seed &amp; Sapling</p><h2 id="dp-calendar-title">{t("Calendar & Reminders","Kalender & Erinnerungen")}</h2></div><span class="dp-badge">{t("Plan together","Gemeinsam planen")}</span></div>
-          <p>{t("See planned editorial review dates and schedule a family digital check-in. These review dates are our maintenance schedule, not public events or confirmed policy changes.","Sehen Sie geplante redaktionelle Prüftermine und planen Sie ein Familiengespräch. Die Prüftermine sind interne Wartungstermine, keine öffentlichen Veranstaltungen oder bestätigten Rechtsänderungen.")}</p>
+        <section
+          class="dp-section dp-calendar"
+          id="event-calendar"
+          aria-labelledby="dp-calendar-title"
+          data-dp-calendar
+        >
+          <div class="dp-section-head">
+            <div>
+              <p class="dp-kicker">ONOCRA.TECH × Seed &amp; Sapling</p><h2
+                id="dp-calendar-title"
+              >
+                {t("Calendar & Reminders", "Kalender & Erinnerungen")}
+              </h2>
+            </div><span class="dp-badge"
+              >{t("Plan together", "Gemeinsam planen")}</span
+            >
+          </div>
+          <p>
+            {
+              t(
+                "See planned editorial review dates and schedule a family digital check-in. These review dates are our maintenance schedule, not public events or confirmed policy changes.",
+                "Sehen Sie geplante redaktionelle Prüftermine und planen Sie ein Familiengespräch. Die Prüftermine sind interne Wartungstermine, keine öffentlichen Veranstaltungen oder bestätigten Rechtsänderungen."
+              )
+            }
+          </p>
           <div class="dp-calendar-grid">
             <div class="dp-calendar-month" hidden data-dp-calendar-month>
-              <div class="dp-calendar-head"><button type="button" class="dp-raised" data-dp-cal-prev aria-label={t("Previous month","Vorheriger Monat")}>‹</button><h3 data-dp-cal-title aria-live="polite"></h3><button type="button" class="dp-raised" data-dp-cal-next aria-label={t("Next month","Nächster Monat")}>›</button></div>
+              <div class="dp-calendar-head">
+                <button
+                  type="button"
+                  class="dp-raised"
+                  data-dp-cal-prev
+                  aria-label={t("Previous month", "Vorheriger Monat")}>‹</button
+                ><h3 data-dp-cal-title aria-live="polite"></h3><button
+                  type="button"
+                  class="dp-raised"
+                  data-dp-cal-next
+                  aria-label={t("Next month", "Nächster Monat")}>›</button
+                >
+              </div>
               <div class="dp-calendar-days" data-dp-cal-days></div>
-              <p class="dp-calendar-key"><span class="dp-key-review"></span>{t("Editorial review","Redaktionelle Prüfung")} · <span class="dp-key-family"></span>{t("Saved family check-in","Gespeichertes Familiengespräch")}</p>
+              <p class="dp-calendar-key">
+                <span class="dp-key-review"></span>{
+                  t("Editorial review", "Redaktionelle Prüfung")
+                } · <span class="dp-key-family"></span>{
+                  t("Saved family check-in", "Gespeichertes Familiengespräch")
+                }
+              </p>
             </div>
             <div class="dp-calendar-panel">
-              <h3>{t("Family digital check-in","Digitales Familiengespräch")}</h3>
-              <p>{t("Choose a date to talk about online experiences, freedom, safety and your family agreement.","Wählen Sie einen Termin für ein Gespräch über Online-Erfahrungen, Freiheiten, Sicherheit und Ihre Familienvereinbarung.")}</p>
-              <label for="dp-family-date">{t("Choose a date","Datum auswählen")}</label><input type="date" id="dp-family-date" data-dp-family-date disabled/>
+              <h3>
+                {t("Family digital check-in", "Digitales Familiengespräch")}
+              </h3>
+              <p>
+                {
+                  t(
+                    "Choose a date to talk about online experiences, freedom, safety and your family agreement.",
+                    "Wählen Sie einen Termin für ein Gespräch über Online-Erfahrungen, Freiheiten, Sicherheit und Ihre Familienvereinbarung."
+                  )
+                }
+              </p>
+              <label for="dp-family-date"
+                >{t("Choose a date", "Datum auswählen")}</label
+              ><input
+                type="date"
+                id="dp-family-date"
+                data-dp-family-date
+                disabled
+              />
               <div class="dp-calendar-actions">
-                <button type="button" class="dp-raised dp-green" data-dp-family-save disabled>{t("Save on this device","Auf diesem Gerät speichern")}</button>
-                <button type="button" class="dp-raised" data-dp-family-download disabled>{t("Download calendar (.ics)","Kalender herunterladen (.ics)")}</button>
-                <button type="button" class="dp-raised" data-dp-family-clear disabled>{t("Clear saved date","Gespeicherten Termin löschen")}</button>
+                <button
+                  type="button"
+                  class="dp-raised dp-green"
+                  data-dp-family-save
+                  disabled
+                  >{
+                    t("Save on this device", "Auf diesem Gerät speichern")
+                  }</button
+                >
+                <button
+                  type="button"
+                  class="dp-raised"
+                  data-dp-family-download
+                  disabled
+                  >{
+                    t(
+                      "Download calendar (.ics)",
+                      "Kalender herunterladen (.ics)"
+                    )
+                  }</button
+                >
+                <button
+                  type="button"
+                  class="dp-raised"
+                  data-dp-family-clear
+                  disabled
+                  >{
+                    t("Clear saved date", "Gespeicherten Termin löschen")
+                  }</button
+                >
               </div>
               <p data-dp-calendar-status class="dp-fine" role="status"></p>
-              <p class="dp-fine">{t("No account, child details or server storage. Your chosen date is saved only after you select Save. Import the downloaded .ics file into your own calendar.","Kein Konto, keine Kinderdaten und keine Serverspeicherung. Ihr Termin wird erst durch Speichern auf diesem Gerät gesichert. Importieren Sie die heruntergeladene .ics-Datei in Ihren eigenen Kalender.")}</p>
-              <a href="#family-plan">{t("Open the family digital plan","Familien-Medienplan öffnen")} →</a>
+              <p class="dp-fine">
+                {
+                  t(
+                    "No account, child details or server storage. Your chosen date is saved only after you select Save. Import the downloaded .ics file into your own calendar.",
+                    "Kein Konto, keine Kinderdaten und keine Serverspeicherung. Ihr Termin wird erst durch Speichern auf diesem Gerät gesichert. Importieren Sie die heruntergeladene .ics-Datei in Ihren eigenen Kalender."
+                  )
+                }
+              </p>
+              <a href="#family-plan"
+                >{
+                  t(
+                    "Open the family digital plan",
+                    "Familien-Medienplan öffnen"
+                  )
+                } →</a
+              >
             </div>
           </div>
-          <div class="dp-review-list"><h3>{t("Editorial review calendar","Redaktioneller Prüfkalender")}</h3><p class="dp-fine">{t("Scheduled review dates are derived from the existing DP03 & DP04 records; elapsed dates remain visible until the source records are refreshed.","Geplante Prüftermine stammen aus den DP03- und DP04-Datensätzen; vergangene Termine bleiben bis zur Aktualisierung der Datensätze sichtbar.")}</p>
-            <ul>{reviewSchedule.map(([date,row])=><li data-dp-review-date={date} data-policy-count={row.policies} data-question-count={row.questions}><time datetime={date}>{new Intl.DateTimeFormat(lang==="de"?"de-DE":"en-GB",{dateStyle:"long",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"))}</time><span>{row.policies} {t("policy records","Regeleinträge")} · {row.questions} {t("guides","Ratgeber")}</span></li>)}</ul>
-            <button type="button" class="dp-raised" data-dp-reviews-download disabled>{t("Download editorial review dates (.ics)","Prüftermine herunterladen (.ics)")}</button>
+          <div class="dp-review-list">
+            <h3>
+              {t("Editorial review calendar", "Redaktioneller Prüfkalender")}
+            </h3><p class="dp-fine">
+              {
+                t(
+                  "Scheduled review dates are derived from the existing DP03 & DP04 records; elapsed dates remain visible until the source records are refreshed.",
+                  "Geplante Prüftermine stammen aus den DP03- und DP04-Datensätzen; vergangene Termine bleiben bis zur Aktualisierung der Datensätze sichtbar."
+                )
+              }
+            </p>
+            <ul>
+              {
+                reviewSchedule.map(([date, row]) => (
+                  <li
+                    data-dp-review-date={date}
+                    data-policy-count={row.policies}
+                    data-question-count={row.questions}
+                  >
+                    <>
+                      <time datetime={date}>
+                        {new Intl.DateTimeFormat(
+                          lang === "de" ? "de-DE" : "en-GB",
+                          { dateStyle: "long", timeZone: "UTC" }
+                        ).format(new Date(date + "T00:00:00Z"))}
+                      </time>
+                      <span>
+                        {row.policies} {t("policy records", "Regeleinträge")} ·{" "}
+                        {row.questions} {t("guides", "Ratgeber")}
+                      </span>
+                    </>
+                  </li>
+                ))
+              }
+            </ul>
+            <button
+              type="button"
+              class="dp-raised"
+              data-dp-reviews-download
+              disabled
+              >{
+                t(
+                  "Download editorial review dates (.ics)",
+                  "Prüftermine herunterladen (.ics)"
+                )
+              }</button
+            >
           </div>
-          <noscript><p>{t("Calendar saving and downloads require JavaScript. The review dates are listed above.","Zum Speichern und Herunterladen ist JavaScript erforderlich. Die Prüftermine stehen oben.")}</p></noscript>
+          <noscript
+            ><p>
+              {
+                t(
+                  "Calendar saving and downloads require JavaScript. The review dates are listed above.",
+                  "Zum Speichern und Herunterladen ist JavaScript erforderlich. Die Prüftermine stehen oben."
+                )
+              }
+            </p></noscript
+          >
         </section>
-        <aside class="dp-ad dp-ad-footer" id="advertising" data-dp-ad="footer" aria-label={t("Reserved advertisement","Reservierte Werbefläche")}><strong>{t("ADVERTISEMENT · RESERVED SPACE","WERBUNG · RESERVIERTE FLÄCHE")}</strong><a href={href("contact/")} data-astro-reload>{t("Advertising enquiries","Werbeanfragen")} ↗</a></aside>
+        <aside
+          class="dp-ad dp-ad-footer"
+          id="advertising"
+          data-dp-ad="footer"
+          aria-label={t("Reserved advertisement", "Reservierte Werbefläche")}
+        >
+          <strong
+            >{
+              t(
+                "ADVERTISEMENT · RESERVED SPACE",
+                "WERBUNG · RESERVIERTE FLÄCHE"
+              )
+            }</strong
+          ><a href={href("contact/")} data-astro-reload
+            >{t("Advertising enquiries", "Werbeanfragen")} ↗</a
+          >
+        </aside>
       </main>
     </div>
     <dialog class="dp-dialog" data-dp-dialog aria-labelledby="dp-dialog-title">
-      <header><h2 id="dp-dialog-title" data-dp-dialog-title></h2><button type="button" class="dp-raised" data-dp-close aria-label={label.close[lang]}>×</button></header>
+      <header>
+        <h2 id="dp-dialog-title" data-dp-dialog-title></h2><button
+          type="button"
+          class="dp-raised"
+          data-dp-close
+          aria-label={label.close[lang]}>×</button
+        >
+      </header>
       <div class="dp-dialog-scroll" data-dp-dialog-content></div>
-      <footer><button type="button" class="dp-raised dp-green" data-dp-close>{label.close[lang]}</button></footer>
+      <footer>
+        <button type="button" class="dp-raised dp-green" data-dp-close
+          >{label.close[lang]}</button
+        >
+      </footer>
     </dialog>
   </div>
-  <div class="dp-footer-shell" data-dp-native-footer data-dp-signature-src={footerSignature} data-dp-home={href("")}>
+  <div
+    class="dp-footer-shell"
+    data-dp-native-footer
+    data-dp-signature-src={footerSignature}
+    data-dp-home={href("")}
+  >
     <PhonesFooter compactSiteLinks />
   </div>
   <script is:inline data-astro-rerun>
@@ -697,9 +3687,15 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp-footer-
         brand.className = "footer-brand";
         brand.href = shell.dataset.dpHome || "/";
         brand.setAttribute("aria-label", "ONOCRA");
-        (shell.querySelector(".footer-identity") || shell.querySelector(".phones-footer-inner") || shell).prepend(brand);
+        (
+          shell.querySelector(".footer-identity") ||
+          shell.querySelector(".phones-footer-inner") ||
+          shell
+        ).prepend(brand);
       }
-      let image = brand.querySelector("img.footer-signature") || brand.querySelector("img");
+      let image =
+        brand.querySelector("img.footer-signature") ||
+        brand.querySelector("img");
       const fallback = () => {
         const letter = document.createElement("span");
         letter.className = "dp-native-footer-letter";
@@ -709,7 +3705,10 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp-footer-
       };
       const alternative = shell.dataset.dpSignatureSrc;
       if (!image) {
-        if (!alternative) { fallback(); return; }
+        if (!alternative) {
+          fallback();
+          return;
+        }
         image = document.createElement("img");
         image.className = "footer-signature";
         image.alt = "ONOCRA O. signature";
@@ -722,15 +3721,23 @@ html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) .dp-footer-
       }
       let triedAlternative = false;
       const recover = () => {
-        if (!triedAlternative && alternative && image.getAttribute("src") !== alternative) {
+        if (
+          !triedAlternative &&
+          alternative &&
+          image.getAttribute("src") !== alternative
+        ) {
           triedAlternative = true;
           image.removeAttribute("srcset");
           image.src = alternative;
-        } else { image.removeEventListener("error", recover); fallback(); }
+        } else {
+          image.removeEventListener("error", recover);
+          fallback();
+        }
       };
       image.addEventListener("error", recover);
       if (image.complete && image.naturalWidth === 0) recover();
     })();
   </script>
-  <script is:inline data-astro-rerun src="/digital-parenting/dp07.js?v=3"></script>
+  <script is:inline data-astro-rerun src="/digital-parenting/dp07.js?v=3"
+  ></script>
 </Layout>

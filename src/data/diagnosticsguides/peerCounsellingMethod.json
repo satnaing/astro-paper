@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "release": "DG-OR02B-02",
+  "asOf": "2026-12-15",
+  "status": "draft-not-published",
+  "purpose": {
+    "en": "Explore possible learning pathways, not measure aptitude or predict employment.",
+    "de": "Mögliche Lernwege erkunden, keine Eignung messen oder Beschäftigung vorhersagen."
+  },
+  "inputPolicy": {
+    "adultSelfServiceOnly": true,
+    "under18": "Offer general, non-personalised learning information; involve a trusted adult or qualified adviser.",
+    "storage": "No persistence, analytics or external transmission of answers by the draft evaluator.",
+    "exclude": [
+      "name",
+      "date of birth",
+      "address",
+      "school",
+      "employer",
+      "income",
+      "medical details",
+      "protected characteristics",
+      "free text"
+    ]
+  },
+  "questions": {
+    "market": {
+      "options": ["US", "UK", "DE", "other", "unsure"]
+    },
+    "adult": {
+      "options": [true, false, "unsure"]
+    },
+    "goal": {
+      "options": [
+        "explore",
+        "first-job",
+        "career-change",
+        "workplace-skills",
+        "qualification",
+        "unsure"
+      ]
+    },
+    "education": {
+      "options": [
+        "school",
+        "vocational",
+        "higher-education",
+        "other",
+        "unsure",
+        "prefer-not-to-say"
+      ],
+      "use": "context only; never used for interest ranking"
+    },
+    "interests": {
+      "options": [
+        {
+          "id": "ai",
+          "label": {
+            "en": "Using AI and evaluating its answers",
+            "de": "KI nutzen und Antworten überprüfen"
+          }
+        },
+        {
+          "id": "productivity",
+          "label": {
+            "en": "Organising information and improving everyday work",
+            "de": "Informationen organisieren und Alltagsarbeit verbessern"
+          }
+        },
+        {
+          "id": "support",
+          "label": {
+            "en": "Solving device problems and helping people",
+            "de": "Geräteprobleme lösen und Menschen helfen"
+          }
+        },
+        {
+          "id": "network",
+          "label": {
+            "en": "Understanding connectivity and networks",
+            "de": "Verbindungen und Netzwerke verstehen"
+          }
+        },
+        {
+          "id": "security",
+          "label": {
+            "en": "Protecting accounts, privacy and systems",
+            "de": "Konten, Datenschutz und Systeme schützen"
+          }
+        },
+        {
+          "id": "data",
+          "label": {
+            "en": "Working with data and cloud systems",
+            "de": "Mit Daten und Cloud-Systemen arbeiten"
+          }
+        }
+      ],
+      "scale": [
+        {
+          "value": 0,
+          "label": {
+            "en": "Not interested",
+            "de": "Kein Interesse"
+          }
+        },
+        {
+          "value": 1,
+          "label": {
+            "en": "A little interested",
+            "de": "Etwas Interesse"
+          }
+        },
+        {
+          "value": 2,
+          "label": {
+            "en": "Interested",
+            "de": "Interessiert"
+          }
+        },
+        {
+          "value": 3,
+          "label": {
+            "en": "Very interested",
+            "de": "Sehr interessiert"
+          }
+        }
+      ],
+      "missing": "unknown; never treated as zero"
+    },
+    "skills": {
+      "options": [
+        {
+          "id": "digital",
+          "label": {
+            "en": "Everyday digital skills",
+            "de": "Digitale Alltagskompetenzen"
+          }
+        },
+        {
+          "id": "ai",
+          "label": {
+            "en": "AI use and verification",
+            "de": "KI-Nutzung und Überprüfung"
+          }
+        },
+        {
+          "id": "files",
+          "label": {
+            "en": "Files and productivity tools",
+            "de": "Dateien und Produktivitätswerkzeuge"
+          }
+        },
+        {
+          "id": "support",
+          "label": {
+            "en": "Device and software troubleshooting",
+            "de": "Geräte- und Softwarediagnose"
+          }
+        },
+        {
+          "id": "network",
+          "label": {
+            "en": "Networking fundamentals",
+            "de": "Netzwerkgrundlagen"
+          }
+        },
+        {
+          "id": "security",
+          "label": {
+            "en": "Digital safety basics",
+            "de": "Digitale Sicherheitsgrundlagen"
+          }
+        },
+        {
+          "id": "data",
+          "label": {
+            "en": "Data literacy",
+            "de": "Datenkompetenz"
+          }
+        }
+      ],
+      "scale": [
+        {
+          "value": 0,
+          "label": {
+            "en": "New to this",
+            "de": "Neu für mich"
+          }
+        },
+        {
+          "value": 1,
+          "label": {
+            "en": "Can do with help",
+            "de": "Mit Hilfe möglich"
+          }
+        },
+        {
+          "value": 2,
+          "label": {
+            "en": "Can do independently",
+            "de": "Selbstständig möglich"
+          }
+        }
+      ],
+      "missing": "unknown"
+    },
+    "weeklyHours": {
+      "options": ["under-2", "2-5", "6-plus", "unsure"]
+    },
+    "budget": {
+      "options": ["free-only", "low-cost", "flexible", "unsure"]
+    },
+    "language": {
+      "options": ["en", "de"]
+    }
+  },
+  "profiles": [
+    {
+      "id": "PG-AI",
+      "primary": "ai",
+      "related": ["productivity", "data"],
+      "foundations": ["digital", "ai"],
+      "topicKeys": [
+        "digital-skills-ai/digital-foundations/devices-basics",
+        "digital-skills-ai/ai-foundations/ai-verification"
+      ]
+    },
+    {
+      "id": "PG-DIGITAL",
+      "primary": "productivity",
+      "related": ["support", "data"],
+      "foundations": ["digital", "files"],
+      "topicKeys": [
+        "digital-skills-ai/digital-foundations/files-cloud",
+        "digital-skills-ai/digital-productivity/productivity-tools"
+      ]
+    },
+    {
+      "id": "PG-IT",
+      "primary": "support",
+      "related": ["network", "productivity"],
+      "foundations": ["digital", "support"],
+      "topicKeys": [
+        "it-support/customer-support-skills/troubleshooting-basics",
+        "it-support/computer-support-skills/os-support"
+      ]
+    },
+    {
+      "id": "PG-NET",
+      "primary": "network",
+      "related": ["support", "security"],
+      "foundations": ["digital", "network"],
+      "topicKeys": [
+        "networking-wifi/networking-foundations/network-basics",
+        "networking-wifi/networking-foundations/ip-dns"
+      ]
+    },
+    {
+      "id": "PG-SEC",
+      "primary": "security",
+      "related": ["network", "support"],
+      "foundations": ["digital", "network", "security"],
+      "topicKeys": [
+        "cybersecurity/cybersecurity-foundations/security-basics",
+        "cybersecurity/account-security-skills/password-security"
+      ]
+    },
+    {
+      "id": "PG-CLOUD-DATA",
+      "primary": "data",
+      "related": ["network", "ai"],
+      "foundations": ["digital", "files", "network", "data"],
+      "topicKeys": [
+        "digital-skills-ai/digital-productivity/files-cloud",
+        "networking-wifi/networking-foundations/ip-dns"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "Primary interest counts twice each related interest. Normalise by maximum available points; require answers to all three interests for each profile. Equal scores remain tied; show all qualifying profiles. No psychometric interpretation.",
+    "minimumAnsweredInterests": 4,
+    "weights": {
+      "primary": 2,
+      "related": 1
+    },
+    "readiness": "Self-reported foundation skills below independent level are learning needs; unanswered skills are unknown. Do not use readiness, education, market, budget, or time to lower interest rank.",
+    "constraints": "Time and budget set exploration suggestions only. Do not promise eligibility, pricing or completion."
+  },
+  "regionalEvidence": [
+    {
+      "market": "US",
+      "sourceId": "US-BLS-SUPPORT",
+      "pathwayId": "PG-IT",
+      "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm",
+      "note": {
+        "en": "Support roles have varied entry requirements and can lead to other IT occupations.",
+        "de": "Supportberufe haben unterschiedliche Einstiegsvoraussetzungen und können zu weiteren IT-Berufen führen."
+      },
+      "checkedOn": "2026-12-15",
+      "status": "source-checked-editorial-review-required"
+    },
+    {
+      "market": "US",
+      "sourceId": "US-BLS-SEC",
+      "pathwayId": "PG-SEC",
+      "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+      "note": {
+        "en": "Security analysts typically need degree-level education and related work experience; a foundation course is not sufficient by itself.",
+        "de": "Sicherheitsanalysten benötigen typischerweise ein Studium und einschlägige Berufserfahrung; ein Grundlagenkurs allein genügt nicht."
+      },
+      "checkedOn": "2026-12-15",
+      "status": "source-checked-editorial-review-required"
+    },
+    {
+      "market": "UK",
+      "sourceId": "UK-NCS-DIG",
+      "pathwayId": "PG-IT",
+      "url": "https://nationalcareers.service.gov.uk/explore-careers/job-sector/digital/job-sub-sector/digital-support-services-sub-sector",
+      "note": {
+        "en": "England's careers service provides separate support, networking and security profiles. Verify routes in the other UK nations.",
+        "de": "Der Berufsberatungsdienst in England bietet separate Profile für Support, Netzwerke und Sicherheit. Prüfen Sie die Wege in den übrigen Landesteilen."
+      },
+      "checkedOn": "2026-12-15",
+      "status": "source-checked-editorial-review-required"
+    },
+    {
+      "market": "DE",
+      "sourceId": "DE-BA-SYS",
+      "pathwayId": "PG-IT",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/7817",
+      "note": {
+        "en": "System integration is a formal vocational route involving installation and administration of IT systems.",
+        "de": "Systemintegration ist ein formaler Ausbildungsweg mit Installation und Verwaltung von IT-Systemen."
+      },
+      "checkedOn": "2026-12-15",
+      "status": "source-checked-editorial-review-required"
+    },
+    {
+      "market": "DE",
+      "sourceId": "DE-BA-NET",
+      "pathwayId": "PG-NET",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/133560",
+      "note": {
+        "en": "Digital networking is a vocational specialisation connecting technical components and processes.",
+        "de": "Digitale Vernetzung ist eine Ausbildungsfachrichtung zur Verbindung technischer Komponenten und Prozesse."
+      },
+      "checkedOn": "2026-12-15",
+      "status": "source-checked-editorial-review-required"
+    },
+    {
+      "market": "DE",
+      "sourceId": "DE-BA-DATA",
+      "pathwayId": "PG-CLOUD-DATA",
+      "url": "https://web.arbeitsagentur.de/berufenet/?dkz=133554&path=null%2Fkurzbeschreibung",
+      "note": {
+        "en": "Data and process analysis is a vocational specialisation that includes security and privacy considerations.",
+        "de": "Daten- und Prozessanalyse ist eine Ausbildungsfachrichtung mit Aspekten der IT-Sicherheit und des Datenschutzes."
+      },
+      "checkedOn": "2026-12-15",
+      "status": "source-checked-editorial-review-required"
+    }
+  ],
+  "releaseGates": [
+    "Independent career-guidance review",
+    "EN/DE copy review",
+    "Complete regional entry requirements and provider terms",
+    "Browser accessibility and data-flow validation",
+    "BMS modules published before presenting them as available",
+    "No advertising influence or ads in personalised results"
+  ]
+}

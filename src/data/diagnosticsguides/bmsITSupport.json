@@ -1,0 +1,1295 @@
+{
+  "schemaVersion": 1,
+  "release": "DG-OR02C-02",
+  "asOf": "2026-12-15",
+  "status": "draft-not-published",
+  "registry": "src/data/diagnosticsguides/library.json",
+  "family": "it-support",
+  "audience": "beginner adult and general learners; supervised age-appropriate offline guidance only for minors",
+  "scope": {
+    "markets": ["US", "UK", "DE"],
+    "languages": ["en", "de"],
+    "noAccreditation": true
+  },
+  "policy": {
+    "access": "proposed free foundational learning; no checkout or pricing activated",
+    "method": "Learn, practise, self-check, review. Formative questions are not a validated competency examination.",
+    "privacy": "Fictional data and simulated tickets only. No credential sharing, customer records, uploads or external account requirement.",
+    "safety": "No live production changes, unauthorised access, internal electrical repair, battery disassembly or destructive resets. Stop and escalate hazards or access concerns.",
+    "video": "External learning references are not vetted video records. Direct individually reviewed videos pending DG-OR02D.",
+    "archive": "Existing smartphone and tablet documents are candidate references pending content verification.",
+    "ethicalAI": "No duplication of EAI specialist courses."
+  },
+  "sources": [
+    {
+      "id": "APPLE-MOVE",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/119967",
+      "title": "Device migration",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "ANDROID-BACKUP",
+      "publisher": "Google Android Help",
+      "url": "https://support.google.com/android/answer/2819582/back-up-or-restore-data-on-your-android-device",
+      "title": "Android backup and restore",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "ANDROID-TRANSFER",
+      "publisher": "Google Android Help",
+      "url": "https://support.google.com/android/answer/13761358?hl=en_US_US",
+      "title": "Android device migration",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "MS-CLIENT",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/",
+      "title": "Windows troubleshooting reference",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "MS-RECOVERY",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows",
+      "title": "Windows backup and recovery",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "MS-SYNC",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-gb/onedrive/fix-onedrive-sync-problems",
+      "title": "OneDrive sync troubleshooting",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "MS-ERRORS",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/onedrive/what-do-the-onedrive-error-codes-mean",
+      "title": "OneDrive error codes and account issues",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    },
+    {
+      "id": "APPLE-SYNC",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-afri/guide/mac-help/mchl923c1147/mac",
+      "title": "Mac and device syncing",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "page-identified-content-review-pending",
+      "languageAvailability": "verify-before-publishing",
+      "notVideo": true
+    }
+  ],
+  "lessons": [
+    {
+      "id": "BMS-IT-SETUP",
+      "topicKeys": ["it-support/mobile-support-skills/mobile-setup-skills"],
+      "title": {
+        "en": "Device setup and transfer",
+        "de": "Geräteeinrichtung und Datenübertragung"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["APPLE-MOVE", "ANDROID-TRANSFER", "ANDROID-BACKUP"],
+      "resourceCandidates": [
+        "smartphone-troubleshooting-master-matrix",
+        "tablet-troubleshooting-archive",
+        "tablet-troubleshooting-matrix"
+      ],
+      "learn": {
+        "en": "Before migrating, check the source and destination device versions, available storage, account recovery methods and backup status. Use the manufacturer's supported transfer process. Some app data, authentication tokens and managed accounts may require separate setup. Keep the old device intact until contacts, photos, messages and important apps are verified.",
+        "de": "Prüfen Sie vor der Übertragung Geräteversionen, freien Speicher, Möglichkeiten zur Kontowiederherstellung und Sicherungsstatus. Nutzen Sie das unterstützte Verfahren des Herstellers. Manche App-Daten, Authentifizierungstoken und verwaltete Konten benötigen eine separate Einrichtung. Löschen Sie das alte Gerät erst nach Prüfung von Kontakten, Fotos, Nachrichten und wichtigen Apps."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a migration checklist for two fictional devices. Include backup, transfer, verification and a separate approval step before erasure.",
+          "de": "Erstellen Sie eine Übertragungscheckliste für zwei fiktive Geräte mit Sicherung, Übertragung, Prüfung und separater Freigabe vor dem Löschen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-SETUP",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "When is it appropriate to erase the old device?",
+          "de": "Wann darf das alte Gerät gelöscht werden?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "After verifying required data and access on the new device",
+              "de": "Nach Prüfung benötigter Daten und Zugriffe auf dem neuen Gerät"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Immediately after starting transfer",
+              "de": "Sofort nach Beginn der Übertragung"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "When the new device first boots",
+              "de": "Beim ersten Start des neuen Geräts"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A successful setup screen alone does not establish that all required data was transferred.",
+          "de": "Ein erfolgreicher Einrichtungsbildschirm beweist nicht die vollständige Übertragung."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-MOBILE-DIAG",
+      "topicKeys": ["it-support/mobile-support-skills/mobile-diagnostics"],
+      "title": {
+        "en": "Mobile diagnostics",
+        "de": "Mobilgerätediagnose"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["ANDROID-TRANSFER", "APPLE-SYNC"],
+      "resourceCandidates": [
+        "smartphone-troubleshooting-master-matrix",
+        "tablet-troubleshooting-archive",
+        "tablet-troubleshooting-matrix"
+      ],
+      "learn": {
+        "en": "Identify the symptom, affected function, device version and recent changes. Compare one app with another, or one network with another, to isolate the fault. Start with reversible checks. Stop using and charging a device with swelling, smoke or abnormal heat; refer physical hazards to qualified service. Do not open a sealed battery.",
+        "de": "Ermitteln Sie Symptom, betroffene Funktion, Geräteversion und letzte Änderungen. Vergleichen Sie Apps oder Netze, um Fehler einzugrenzen. Beginnen Sie mit reversiblen Prüfungen. Stellen Sie Nutzung und Laden bei Aufblähung, Rauch oder ungewöhnlicher Hitze ein; überlassen Sie Gefahren dem Fachservice. Öffnen Sie keine versiegelten Akkus."
+      },
+      "practice": {
+        "instructions": {
+          "en": "For a simulated Wi-Fi failure, list checks that distinguish a phone-specific fault from a router or provider issue. Include a stopping rule for safety hazards.",
+          "de": "Nennen Sie bei einer simulierten WLAN-Störung Prüfungen zur Unterscheidung von Handy-, Router- und Anbieterfehlern. Ergänzen Sie eine Abbruchregel bei Gefahren."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-MOBILE-DIAG",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should you do with a visibly swollen phone battery?",
+          "de": "Was tun bei einem sichtbar aufgeblähten Handyakku?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Continue charging to test it",
+              "de": "Zum Test weiterladen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Press the battery flat",
+              "de": "Akku flachdrücken"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Stop use and charging and seek qualified service",
+              "de": "Nutzung und Laden einstellen und Fachservice aufsuchen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Battery damage can create a fire risk; ordinary troubleshooting must stop.",
+          "de": "Akkuschäden können Brandgefahr verursachen; normale Fehlersuche muss enden."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-MOBILE-APPS",
+      "topicKeys": ["it-support/mobile-support-skills/mobile-app-support"],
+      "title": {
+        "en": "Apps and updates",
+        "de": "Apps und Updates"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["ANDROID-BACKUP", "APPLE-SYNC"],
+      "resourceCandidates": [
+        "smartphone-troubleshooting-master-matrix",
+        "tablet-troubleshooting-archive",
+        "tablet-troubleshooting-matrix"
+      ],
+      "learn": {
+        "en": "Check whether the issue affects one app or the whole device. Note the app and operating system versions, confirm storage and connectivity, and use official update channels. Clearing app data, uninstalling or resetting can remove local information; verify recovery options first. Never bypass managed-device rules.",
+        "de": "Prüfen Sie, ob eine App oder das ganze Gerät betroffen ist. Notieren Sie App- und Betriebssystemversion, prüfen Sie Speicher und Verbindung und nutzen Sie offizielle Update-Kanäle. Löschen von App-Daten, Deinstallation oder Zurücksetzen kann lokale Informationen entfernen; prüfen Sie zuerst Wiederherstellungsoptionen. Umgehen Sie keine Verwaltungsregeln."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Write a safe troubleshooting sequence for a fictional calendar app that fails to open after an update. Mark any step that might delete data.",
+          "de": "Schreiben Sie eine sichere Prüfreihenfolge für eine fiktive Kalender-App, die nach einem Update nicht startet. Markieren Sie mögliche Datenlöschungen."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-MOBILE-APPS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Before removing an app with unsynchronised records, what is essential?",
+          "de": "Was ist vor dem Entfernen einer App mit nicht synchronisierten Daten wesentlich?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Install an unofficial copy",
+              "de": "Eine inoffizielle Kopie installieren"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Confirm a usable backup or recovery route",
+              "de": "Nutzbare Sicherung oder Wiederherstellung bestätigen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Disable all security settings",
+              "de": "Alle Sicherheitseinstellungen deaktivieren"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Reinstallation may not restore local app data.",
+          "de": "Eine Neuinstallation stellt lokale App-Daten möglicherweise nicht wieder her."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-MOBILE-BACKUP",
+      "topicKeys": ["it-support/mobile-support-skills/mobile-backup-skills"],
+      "title": {
+        "en": "Accounts and backup",
+        "de": "Konten und Datensicherung"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["ANDROID-BACKUP", "APPLE-MOVE"],
+      "resourceCandidates": [
+        "smartphone-troubleshooting-master-matrix",
+        "tablet-troubleshooting-archive",
+        "tablet-troubleshooting-matrix"
+      ],
+      "learn": {
+        "en": "Separate account access from file backup. Know which data is included, when the last backup completed, and how recovery works. Some items need independent copies or service-specific recovery. Use official account recovery; never ask for passwords or verification codes. Test restoration on non-critical material where feasible.",
+        "de": "Trennen Sie Kontozugriff von Dateisicherung. Wissen Sie, welche Daten enthalten sind, wann zuletzt gesichert wurde und wie die Wiederherstellung funktioniert. Manche Inhalte benötigen separate Kopien oder dienstspezifische Wiederherstellung. Nutzen Sie offizielle Kontowiederherstellung; verlangen Sie nie Passwörter oder Bestätigungscodes. Testen Sie nach Möglichkeit unkritische Wiederherstellungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Design a fictional backup inventory with data type, storage location, last successful backup and recovery method. Mark unknown entries for follow-up.",
+          "de": "Entwerfen Sie ein fiktives Sicherungsverzeichnis mit Datentyp, Speicherort, letzter erfolgreicher Sicherung und Wiederherstellungsmethode. Markieren Sie unbekannte Einträge."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-MOBILE-BACKUP",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should a support agent ask for to help with account recovery?",
+          "de": "Was sollte ein Supportmitarbeiter zur Kontowiederherstellung erfragen?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Non-sensitive context and use the official recovery process",
+              "de": "Nicht vertraulichen Kontext und den offiziellen Wiederherstellungsweg nutzen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "The user's password",
+              "de": "Das Passwort der Person"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "A one-time verification code",
+              "de": "Einen einmaligen Bestätigungscode"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Secrets belong only in the authorised authentication interface.",
+          "de": "Geheimnisse gehören nur in die autorisierte Anmeldeoberfläche."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-OS",
+      "topicKeys": ["it-support/computer-support-skills/os-support"],
+      "title": {
+        "en": "Windows and macOS support",
+        "de": "Windows- und macOS-Support"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-CLIENT", "MS-RECOVERY", "APPLE-SYNC"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Record the operating system version, error text, affected user or application and recent changes. Use built-in settings and supported diagnostic tools. Compare behaviour in another authorised context when appropriate. Preserve backups and check official model-specific guidance before recovery actions. Do not disable security or reinstall an OS merely to test a hypothesis.",
+        "de": "Notieren Sie Betriebssystemversion, Fehlermeldung, betroffene Person oder Anwendung und letzte Änderungen. Nutzen Sie integrierte Einstellungen und unterstützte Diagnosewerkzeuge. Vergleichen Sie das Verhalten gegebenenfalls in einem autorisierten anderen Kontext. Bewahren Sie Sicherungen und prüfen Sie offizielle modellspezifische Hinweise vor Wiederherstellung. Deaktivieren Sie Sicherheit oder installieren Sie das Betriebssystem nicht nur zum Test einer Vermutung neu."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Prepare a support note for a fictional laptop where one application freezes. Record version, symptom, recent change and two low-risk checks without changing system settings.",
+          "de": "Erstellen Sie eine Supportnotiz für einen fiktiven Laptop mit eingefrorener Anwendung. Erfassen Sie Version, Symptom, letzte Änderung und zwei risikoarme Prüfungen ohne Einstellungsänderung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-OS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which action is best before considering system recovery?",
+          "de": "Welche Maßnahme ist vor einer Systemwiederherstellung sinnvoll?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Erase the disk to test",
+              "de": "Datenträger zum Test löschen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Disable security permanently",
+              "de": "Sicherheit dauerhaft deaktivieren"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Record symptoms and verify backup and supported options",
+              "de": "Symptome erfassen und Sicherung sowie unterstützte Optionen prüfen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Recovery may be disruptive, so preserve data and isolate the issue first.",
+          "de": "Wiederherstellung kann einschneidend sein; zuerst Daten schützen und Fehler eingrenzen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-HARDWARE",
+      "topicKeys": ["it-support/computer-support-skills/hardware-support"],
+      "title": {
+        "en": "Hardware and peripherals",
+        "de": "Hardware und Peripheriegeräte"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-CLIENT"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Distinguish a peripheral fault from a port, cable, driver or application issue. Inspect accessible connectors without force. Test compatible known-good accessories one at a time, using safe power-off procedures where needed. Obtain drivers from authorised sources. Leave mains equipment, damaged batteries and internal repairs outside beginner scope.",
+        "de": "Unterscheiden Sie Peripherie-, Anschluss-, Kabel-, Treiber- und Anwendungsfehler. Prüfen Sie zugängliche Anschlüsse ohne Gewalt. Testen Sie kompatibles funktionsfähiges Zubehör einzeln und schalten Sie bei Bedarf sicher aus. Beziehen Sie Treiber aus autorisierten Quellen. Netzspannungsgeräte, beschädigte Akkus und interne Reparaturen gehören nicht zum Einstiegsbereich."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Make a fault tree for a fictional USB keyboard that stops responding. Identify two reversible checks and when to escalate.",
+          "de": "Erstellen Sie einen Fehlerbaum für eine fiktive USB-Tastatur ohne Reaktion. Nennen Sie zwei reversible Prüfungen und den Zeitpunkt der Eskalation."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-HARDWARE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Why test one compatible replacement cable at a time?",
+          "de": "Warum sollte jeweils nur ein kompatibles Ersatzkabel getestet werden?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "It makes driver checks unnecessary",
+              "de": "Es macht Treiberprüfungen überflüssig"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "It helps isolate the variable responsible for the fault",
+              "de": "Es hilft, die fehlerverursachende Variable einzugrenzen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "It guarantees every fault is fixed",
+              "de": "Es garantiert die Behebung jedes Fehlers"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Controlled changes give interpretable evidence.",
+          "de": "Kontrollierte Änderungen liefern auswertbare Hinweise."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-DIAG",
+      "topicKeys": [
+        "it-support/computer-support-skills/troubleshooting-basics",
+        "it-support/customer-support-skills/troubleshooting-basics"
+      ],
+      "title": {
+        "en": "Troubleshooting basics",
+        "de": "Grundlagen der Fehlersuche"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-CLIENT"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Use a structured cycle: define the symptom, collect evidence, identify plausible causes, test the safest reversible hypothesis, verify the outcome and document it. Change only one variable at a time. Avoid destructive or unauthorised actions. If evidence is insufficient, report uncertainty and escalate rather than guessing.",
+        "de": "Nutzen Sie einen strukturierten Ablauf: Symptom definieren, Hinweise sammeln, plausible Ursachen bestimmen, sicherste reversible Hypothese prüfen, Ergebnis verifizieren und dokumentieren. Ändern Sie jeweils nur eine Variable. Vermeiden Sie destruktive oder unbefugte Maßnahmen. Bei unzureichenden Hinweisen Unsicherheit benennen und eskalieren statt raten."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Given a fictional printer fault, write one symptom, three possible causes, a safe test for each and a verification step.",
+          "de": "Notieren Sie bei einem fiktiven Druckerfehler ein Symptom, drei mögliche Ursachen, je einen sicheren Test und eine Abschlussprüfung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-DIAG",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should happen after a proposed fix?",
+          "de": "Was folgt nach einer vermuteten Lösung?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Verify the original task works and document the result",
+              "de": "Ursprüngliche Aufgabe prüfen und Ergebnis dokumentieren"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Close the ticket without checking",
+              "de": "Ticket ohne Prüfung schließen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Change more unrelated settings",
+              "de": "Weitere unabhängige Einstellungen ändern"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A change is not a confirmed fix until the relevant result is verified.",
+          "de": "Eine Änderung ist erst nach Ergebnisprüfung eine bestätigte Lösung."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-STORAGE",
+      "topicKeys": ["it-support/computer-support-skills/storage-support"],
+      "title": {
+        "en": "Storage and backup",
+        "de": "Speicher und Datensicherung"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-RECOVERY", "MS-SYNC"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Check storage capacity and identify which files or applications consume space. Do not delete unknown system files or overwrite the only copy of important data. Synchronisation may propagate changes; keep an independent backup. Distinguish restoring a file from system recovery and verify that restored material opens correctly.",
+        "de": "Prüfen Sie Speicherkapazität und ermitteln Sie große Dateien oder Anwendungen. Löschen Sie keine unbekannten Systemdateien und überschreiben Sie nicht die einzige Kopie wichtiger Daten. Synchronisierung kann Änderungen übertragen; halten Sie eine unabhängige Sicherung vor. Unterscheiden Sie Dateiwiederherstellung und Systemwiederherstellung und prüfen Sie wiederhergestellte Inhalte."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Use fictional file sizes to plan a safe storage clean-up. Create two sample files, back them up separately and reopen a recovered copy.",
+          "de": "Planen Sie mit fiktiven Dateigrößen eine sichere Speicherbereinigung. Erstellen Sie zwei Beispieldateien, sichern Sie sie separat und öffnen Sie eine wiederhergestellte Kopie."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-STORAGE",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which is the safest approach when storage is almost full?",
+          "de": "Was ist bei fast vollem Speicher am sichersten?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Delete unknown operating system folders",
+              "de": "Unbekannte Systemordner löschen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Delete the only backup",
+              "de": "Einzige Sicherung löschen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Identify files and verify backups before removing known unneeded items",
+              "de": "Dateien ermitteln und Sicherungen prüfen, bevor bekannte unnötige Elemente entfernt werden"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "A clean-up must preserve recoverability and system integrity.",
+          "de": "Eine Bereinigung muss Wiederherstellbarkeit und Systemintegrität erhalten."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-INSTALL",
+      "topicKeys": ["it-support/software-support-skills/software-support"],
+      "title": {
+        "en": "Software installation and support",
+        "de": "Softwareinstallation und Support"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-CLIENT"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Confirm publisher, operating system compatibility, permissions, licensing and storage before installing software. Use an official or organisation-approved distribution channel. Record changes and preserve important data. If installation fails, capture the error and check requirements before retrying. Do not use unofficial activation tools or bypass administrator controls.",
+        "de": "Prüfen Sie Anbieter, Betriebssystemkompatibilität, Berechtigungen, Lizenz und Speicher vor der Installation. Nutzen Sie offizielle oder organisatorisch freigegebene Kanäle. Dokumentieren Sie Änderungen und sichern Sie wichtige Daten. Erfassen Sie bei Fehlern die Meldung und prüfen Sie Voraussetzungen vor erneutem Versuch. Verwenden Sie keine inoffiziellen Aktivierungstools und umgehen Sie keine Administratorregeln."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draft an installation checklist for a fictional approved application, including a compatibility check, source verification and rollback plan.",
+          "de": "Entwerfen Sie eine Installationscheckliste für eine fiktive freigegebene Anwendung mit Kompatibilitätsprüfung, Quellenprüfung und Rücknahmeplan."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-INSTALL",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Which installer should you prefer?",
+          "de": "Welches Installationsprogramm ist vorzuziehen?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "A modified installer promising free activation",
+              "de": "Ein veränderter Installer mit kostenloser Aktivierung"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "An official or organisation-approved source",
+              "de": "Eine offizielle oder organisatorisch freigegebene Quelle"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "An anonymous download mirror",
+              "de": "Ein anonymer Download-Spiegel"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Approved sources reduce security and licensing risks.",
+          "de": "Freigegebene Quellen verringern Sicherheits- und Lizenzrisiken."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-APP-DIAG",
+      "topicKeys": ["it-support/software-support-skills/software-diagnostics"],
+      "title": {
+        "en": "Application diagnostics",
+        "de": "Anwendungsdiagnose"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-CLIENT", "MS-ERRORS"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Reproduce the reported problem safely and note its exact message and conditions. Determine whether the fault is local, account-specific or service-wide. Compare documented requirements, check official service status and test a simple reversible alternative. Remove private data from logs before sharing them.",
+        "de": "Reproduzieren Sie das Problem sicher und notieren Sie Meldung und Bedingungen. Ermitteln Sie, ob der Fehler lokal, kontospezifisch oder dienstweit ist. Vergleichen Sie dokumentierte Voraussetzungen, prüfen Sie offiziellen Dienststatus und testen Sie eine einfache reversible Alternative. Entfernen Sie private Daten aus Protokollen vor der Weitergabe."
+      },
+      "practice": {
+        "instructions": {
+          "en": "A fictional app works offline but fails during sign-in. Propose two competing explanations and how to distinguish them without exposing credentials.",
+          "de": "Eine fiktive App funktioniert offline, scheitert aber bei der Anmeldung. Nennen Sie zwei mögliche Erklärungen und sichere Unterscheidungstests ohne Offenlegung von Zugangsdaten."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-APP-DIAG",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What does an error code provide?",
+          "de": "Was liefert ein Fehlercode?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "A clue to investigate with context and documentation",
+              "de": "Einen Hinweis zur Untersuchung mit Kontext und Dokumentation"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Proof of a specific hardware fault in every case",
+              "de": "Immer einen Beweis für einen bestimmten Hardwarefehler"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Permission to reset the user's account",
+              "de": "Erlaubnis zum Zurücksetzen des Kontos"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "An error code must be interpreted in its relevant context.",
+          "de": "Ein Fehlercode muss im passenden Kontext interpretiert werden."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-SIGNIN",
+      "topicKeys": ["it-support/software-support-skills/signin-license"],
+      "title": {
+        "en": "Sign-in and licensing",
+        "de": "Anmeldung und Lizenzierung"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-ERRORS"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Distinguish identity verification, account authorisation and licence entitlement. Check whether the correct personal or organisational account is being used and whether a subscription or assigned licence is required. Refer account recovery and billing to official channels. Do not collect credentials or bypass restrictions; verify authority before changing access.",
+        "de": "Unterscheiden Sie Identitätsprüfung, Kontoberechtigung und Lizenzanspruch. Prüfen Sie das richtige private oder organisatorische Konto sowie erforderliches Abonnement oder zugewiesene Lizenz. Verweisen Sie Wiederherstellung und Abrechnung an offizielle Stellen. Sammeln Sie keine Zugangsdaten und umgehen Sie keine Beschränkungen; prüfen Sie Befugnisse vor Zugriffsänderungen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Create a decision tree for a fictional user who can sign in but cannot access a paid feature. Include correct account, licence status and official escalation.",
+          "de": "Erstellen Sie einen Entscheidungsbaum für eine fiktive Person mit erfolgreicher Anmeldung, aber ohne Zugriff auf eine kostenpflichtige Funktion. Berücksichtigen Sie Konto, Lizenzstatus und offizielle Eskalation."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-SIGNIN",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Does a successful sign-in prove a licence is assigned?",
+          "de": "Beweist eine erfolgreiche Anmeldung eine zugewiesene Lizenz?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes, always",
+              "de": "Ja, immer"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Only on a laptop",
+              "de": "Nur auf einem Laptop"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "No; account access and entitlement are separate",
+              "de": "Nein; Kontozugriff und Lizenzanspruch sind getrennt"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Authentication and product entitlement serve different purposes.",
+          "de": "Authentifizierung und Produktberechtigung dienen unterschiedlichen Zwecken."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-SYNC",
+      "topicKeys": ["it-support/software-support-skills/files-sync"],
+      "title": {
+        "en": "Files, cloud and sync diagnostics",
+        "de": "Dateien, Cloud und Synchronisationsdiagnose"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-SYNC", "MS-ERRORS", "APPLE-SYNC"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Check the correct account, connectivity, available local and cloud space, file permissions and sync status. Separate an unsynchronised file from a missing or deleted file. Preserve the newest local copy before unlinking or resetting a sync client. Use supported conflict-resolution and recovery options.",
+        "de": "Prüfen Sie Konto, Verbindung, lokalen und Cloud-Speicherplatz, Dateirechte und Synchronisationsstatus. Unterscheiden Sie eine nicht synchronisierte Datei von einer fehlenden oder gelöschten Datei. Bewahren Sie die neueste lokale Kopie vor Trennung oder Zurücksetzen des Clients. Nutzen Sie unterstützte Konflikt- und Wiederherstellungsoptionen."
+      },
+      "practice": {
+        "instructions": {
+          "en": "For a fictional document conflict, record local and remote versions, plan an independent copy and decide how to verify the correct version with its owner.",
+          "de": "Erfassen Sie bei einem fiktiven Dokumentkonflikt lokale und entfernte Version, planen Sie eine unabhängige Kopie und die Prüfung der richtigen Version mit der zuständigen Person."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-SYNC",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Before resetting a sync client, what must you protect?",
+          "de": "Was muss vor dem Zurücksetzen eines Synchronisationsclients geschützt werden?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "Nothing, because all services recover every file",
+              "de": "Nichts, da alle Dienste jede Datei wiederherstellen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Unsynchronised local work and important versions",
+              "de": "Nicht synchronisierte lokale Arbeit und wichtige Versionen"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Only the app icon",
+              "de": "Nur das App-Symbol"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Unverified sync status does not guarantee recoverability.",
+          "de": "Ungeprüfter Synchronisationsstatus garantiert keine Wiederherstellbarkeit."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-WORKFLOW",
+      "topicKeys": ["it-support/customer-support-skills/support-workflow"],
+      "title": {
+        "en": "IT support workflow",
+        "de": "IT-Support-Ablauf"
+      },
+      "estimatedMinutes": 25,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-CLIENT"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Receive the request, confirm scope and permission, classify urgency by impact and safety, gather evidence, choose a reversible action, confirm results and close or escalate. Keep a clear record of ownership and next steps. Security incidents and dangerous equipment require the appropriate specialist route rather than ordinary repair.",
+        "de": "Nehmen Sie die Anfrage an, bestätigen Sie Umfang und Befugnis, bewerten Sie Dringlichkeit nach Auswirkungen und Sicherheit, sammeln Sie Hinweise, wählen Sie eine reversible Maßnahme, prüfen Sie das Ergebnis und schließen oder eskalieren Sie. Dokumentieren Sie Zuständigkeit und nächste Schritte. Sicherheitsvorfälle und gefährliche Geräte erfordern geeignete Fachstellen statt normaler Reparatur."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Write a fictional help-desk ticket with symptom, impact, authorised scope, checks, result and next owner. Do not use personal data.",
+          "de": "Schreiben Sie ein fiktives Helpdesk-Ticket mit Symptom, Auswirkungen, freigegebenem Umfang, Prüfungen, Ergebnis und nächster Zuständigkeit. Nutzen Sie keine personenbezogenen Daten."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-WORKFLOW",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should determine escalation priority?",
+          "de": "Was sollte die Eskalationspriorität bestimmen?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Safety, impact, urgency and authorised procedures",
+              "de": "Sicherheit, Auswirkungen, Dringlichkeit und freigegebene Verfahren"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Which user complains loudest",
+              "de": "Wer am lautesten klagt"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "How quickly the agent can close the ticket",
+              "de": "Wie schnell das Ticket geschlossen werden kann"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Escalation must reflect risk and service impact, not convenience.",
+          "de": "Eskalation muss Risiko und Dienstauswirkungen berücksichtigen, nicht Bequemlichkeit."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-COMM",
+      "topicKeys": [
+        "it-support/customer-support-skills/customer-communication"
+      ],
+      "title": {
+        "en": "Customer communication",
+        "de": "Kundenkommunikation"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": [],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "Listen without blame, restate the issue in plain language and ask only necessary questions. Explain why a step is needed and request consent before making changes. Avoid promises you cannot substantiate. Offer accessibility-friendly instructions, confirm understanding and give a clear next step. Never ask someone to reveal authentication secrets.",
+        "de": "Hören Sie ohne Schuldzuweisung zu, fassen Sie das Problem verständlich zusammen und stellen Sie nur notwendige Fragen. Erklären Sie den Zweck eines Schritts und holen Sie Zustimmung vor Änderungen ein. Vermeiden Sie unbelegte Versprechen. Bieten Sie barrierearme Anleitungen, prüfen Sie Verständnis und nennen Sie den nächsten Schritt. Verlangen Sie niemals Authentifizierungsgeheimnisse."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Role-play a fictional call with a worried first-time computer user. Write a reassuring but factual opening, three non-sensitive questions and a clear closing summary.",
+          "de": "Spielen Sie ein fiktives Gespräch mit einer besorgten Person ohne Computererfahrung nach. Formulieren Sie einen beruhigenden sachlichen Einstieg, drei nicht sensible Fragen und eine klare Abschlusszusammenfassung."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-COMM",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "A user does not understand a technical instruction. What is the best response?",
+          "de": "Eine Person versteht eine technische Anweisung nicht. Was ist am besten?"
+        },
+        "options": [
+          {
+            "id": "d1",
+            "label": {
+              "en": "Repeat the same jargon louder",
+              "de": "Fachbegriffe lauter wiederholen"
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Make changes without consent",
+              "de": "Ohne Zustimmung Änderungen vornehmen"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Rephrase simply and confirm understanding",
+              "de": "Einfach umformulieren und Verständnis prüfen"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Communication should support informed and safe participation.",
+          "de": "Kommunikation soll informierte und sichere Beteiligung ermöglichen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-IT-DOC",
+      "topicKeys": ["it-support/customer-support-skills/support-documentation"],
+      "title": {
+        "en": "Documentation and escalation",
+        "de": "Dokumentation und Eskalation"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["MS-CLIENT"],
+      "resourceCandidates": [],
+      "learn": {
+        "en": "A good support record separates observed facts from hypotheses. Include the symptom, relevant environment, authorised actions, results, unresolved questions and next responsible person. Minimise and redact sensitive information. Escalate when risk, permissions, skill or time exceed your scope; preserve evidence for the next authorised specialist.",
+        "de": "Ein guter Supporteintrag trennt beobachtete Tatsachen von Hypothesen. Erfassen Sie Symptom, relevante Umgebung, freigegebene Maßnahmen, Ergebnisse, offene Fragen und nächste Zuständigkeit. Minimieren und schwärzen Sie sensible Informationen. Eskalieren Sie bei Risiken, Befugnissen, Kenntnissen oder Zeit außerhalb Ihres Umfangs; erhalten Sie Hinweise für die nächste autorisierte Fachkraft."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Turn a fictional troubleshooting narrative into a concise escalation note. Mark facts, assumptions, tests already performed and an unresolved issue.",
+          "de": "Wandeln Sie eine fiktive Fehlerbeschreibung in eine kurze Eskalationsnotiz um. Kennzeichnen Sie Fakten, Annahmen, bereits erfolgte Tests und eine offene Frage."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain the evidence, choose a safe reversible step and verify the result; document when to stop or escalate.",
+          "de": "Erklären Sie die Hinweise, wählen Sie einen sicheren reversiblen Schritt und prüfen Sie das Ergebnis; dokumentieren Sie Abbruch oder Eskalation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-IT-Q-DOC",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What should be included in an escalation note?",
+          "de": "Was gehört in eine Eskalationsnotiz?"
+        },
+        "options": [
+          {
+            "id": "d2",
+            "label": {
+              "en": "An unverified diagnosis stated as certain",
+              "de": "Eine ungeprüfte Diagnose als Gewissheit"
+            }
+          },
+          {
+            "id": "correct",
+            "label": {
+              "en": "Verified observations, attempted actions and remaining uncertainty",
+              "de": "Geprüfte Beobachtungen, versuchte Maßnahmen und verbleibende Unsicherheit"
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "The user's password and unrelated personal history",
+              "de": "Passwort und irrelevante persönliche Vorgeschichte"
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Clear, minimal documentation allows the next specialist to continue safely.",
+          "de": "Klare sparsame Dokumentation ermöglicht sichere Weiterarbeit."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    }
+  ],
+  "mappings": [
+    {
+      "topicKey": "it-support/mobile-support-skills/mobile-setup-skills",
+      "courseId": "BMS:it-support/mobile-support-skills/mobile-setup-skills",
+      "lessonId": "BMS-IT-SETUP",
+      "assessmentId": "BMS-IT-Q-SETUP",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/mobile-support-skills/mobile-diagnostics",
+      "courseId": "BMS:it-support/mobile-support-skills/mobile-diagnostics",
+      "lessonId": "BMS-IT-MOBILE-DIAG",
+      "assessmentId": "BMS-IT-Q-MOBILE-DIAG",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/mobile-support-skills/mobile-app-support",
+      "courseId": "BMS:it-support/mobile-support-skills/mobile-app-support",
+      "lessonId": "BMS-IT-MOBILE-APPS",
+      "assessmentId": "BMS-IT-Q-MOBILE-APPS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/mobile-support-skills/mobile-backup-skills",
+      "courseId": "BMS:it-support/mobile-support-skills/mobile-backup-skills",
+      "lessonId": "BMS-IT-MOBILE-BACKUP",
+      "assessmentId": "BMS-IT-Q-MOBILE-BACKUP",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/computer-support-skills/os-support",
+      "courseId": "BMS:it-support/computer-support-skills/os-support",
+      "lessonId": "BMS-IT-OS",
+      "assessmentId": "BMS-IT-Q-OS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/computer-support-skills/hardware-support",
+      "courseId": "BMS:it-support/computer-support-skills/hardware-support",
+      "lessonId": "BMS-IT-HARDWARE",
+      "assessmentId": "BMS-IT-Q-HARDWARE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/computer-support-skills/troubleshooting-basics",
+      "courseId": "BMS:it-support/computer-support-skills/troubleshooting-basics",
+      "lessonId": "BMS-IT-DIAG",
+      "assessmentId": "BMS-IT-Q-DIAG",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/customer-support-skills/troubleshooting-basics",
+      "courseId": "BMS:it-support/customer-support-skills/troubleshooting-basics",
+      "lessonId": "BMS-IT-DIAG",
+      "assessmentId": "BMS-IT-Q-DIAG",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/computer-support-skills/storage-support",
+      "courseId": "BMS:it-support/computer-support-skills/storage-support",
+      "lessonId": "BMS-IT-STORAGE",
+      "assessmentId": "BMS-IT-Q-STORAGE",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/software-support-skills/software-support",
+      "courseId": "BMS:it-support/software-support-skills/software-support",
+      "lessonId": "BMS-IT-INSTALL",
+      "assessmentId": "BMS-IT-Q-INSTALL",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/software-support-skills/software-diagnostics",
+      "courseId": "BMS:it-support/software-support-skills/software-diagnostics",
+      "lessonId": "BMS-IT-APP-DIAG",
+      "assessmentId": "BMS-IT-Q-APP-DIAG",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/software-support-skills/signin-license",
+      "courseId": "BMS:it-support/software-support-skills/signin-license",
+      "lessonId": "BMS-IT-SIGNIN",
+      "assessmentId": "BMS-IT-Q-SIGNIN",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/software-support-skills/files-sync",
+      "courseId": "BMS:it-support/software-support-skills/files-sync",
+      "lessonId": "BMS-IT-SYNC",
+      "assessmentId": "BMS-IT-Q-SYNC",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/customer-support-skills/support-workflow",
+      "courseId": "BMS:it-support/customer-support-skills/support-workflow",
+      "lessonId": "BMS-IT-WORKFLOW",
+      "assessmentId": "BMS-IT-Q-WORKFLOW",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/customer-support-skills/customer-communication",
+      "courseId": "BMS:it-support/customer-support-skills/customer-communication",
+      "lessonId": "BMS-IT-COMM",
+      "assessmentId": "BMS-IT-Q-COMM",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "it-support/customer-support-skills/support-documentation",
+      "courseId": "BMS:it-support/customer-support-skills/support-documentation",
+      "lessonId": "BMS-IT-DOC",
+      "assessmentId": "BMS-IT-Q-DOC",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    }
+  ],
+  "releaseGates": [
+    "Independent IT support and German-language review",
+    "Verify source applicability, localised links and existing archive content",
+    "Review customer communication and escalation practices",
+    "Curate direct videos",
+    "Integrate public lesson and assessment interfaces",
+    "Validate accessibility, mobile, dark mode and EN/DE",
+    "No publication before explicit approval"
+  ]
+}
