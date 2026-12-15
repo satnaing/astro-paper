@@ -18,6 +18,11 @@ on:
       - "scripts/test-dg-editorial-release.mjs"
       - "scripts/sql/dg-editorial-release-v1.sql"
       - "src/data/diagnosticsguides/**"
+      - "src/pages/guides/**"
+      - "src/components/DiagnosticsGuides/**"
+      - "src/lib/diagnosticsguides/**"
+      - "scripts/test-dg-knowledge-engine.mjs"
+      - "scripts/test-dg-bms-preview.mjs"
       - ".github/workflows/onocra-dg-editorial.yml"
   workflow_dispatch:
 
@@ -36,3 +41,5 @@ jobs:
       - run: node scripts/test-dg-editorial-audit.mjs
       - run: node scripts/test-dg-editorial-quality.mjs
       - run: node scripts/test-dg-editorial-release.mjs
+      - run: node scripts/test-dg-knowledge-engine.mjs
+      - run: node scripts/test-dg-bms-preview.mjs
