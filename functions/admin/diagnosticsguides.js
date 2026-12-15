@@ -1,3 +1,4 @@
+import eaiHandoff from "../_lib/dg-eai-handoff.json" with { type: "json" };
 import peerCounsellingMethod from "../../src/data/diagnosticsguides/peerCounsellingMethod.json" with { type: "json" };
 import { reservationInventory } from "../../src/lib/diagnosticsguides/institutionalReservations.mjs";
 import householdKnowledgeMappings from "../../src/data/diagnosticsguides/householdKnowledgeMappings.json" with { type: "json" };
@@ -105,6 +106,22 @@ export function buildOperationalControls() {
   return { reservations, services, handoffs };
 }
 
+export function buildEaiHandoff() {
+  const expected = library.externalProgramme.courseIds;
+  const actual = eaiHandoff.courses.map(c => c.id);
+  if (actual.length !== expected.length || new Set(actual).size !== expected.length || expected.some(id => !actual.includes(id))) {
+    throw new Error("EAI programme IDs do not match central registry");
+  }
+  if (eaiHandoff.products.length !== 6 || new Set(eaiHandoff.products.map(p => p.id)).size !== 6) throw new Error("Invalid EAI product handoff");
+  const project = r => {
+    if (r.publicationAllowed !== false || !r.sourceRefs.length || r.sourceRefs.some(ref => !Object.hasOwn(eaiHandoff.sources,ref))) throw new Error("Invalid EAI source handoff");
+    return {...r, owner:eaiHandoff.owner, snapshotDate:eaiHandoff.snapshotDate, targetDate:eaiHandoff.targetDate,
+      targetConditional:true, sourceSnapshot:r.sourceRefs.map(ref => eaiHandoff.sources[ref]),
+      releaseBoundary:"Reference-only; no public delivery or commercial activation via D&G. Review the owning workstream and refresh source pins before relying on this snapshot."};
+  };
+  return { courses:eaiHandoff.courses.map(project), products:eaiHandoff.products.map(project) };
+}
+
 export function buildEditorialInventory(includeRecords = false) {
   const rows = [];
   const seen = new Set();
@@ -144,6 +161,9 @@ export function buildEditorialInventory(includeRecords = false) {
   add("institutional", "Institutional reservation", controls.reservations);
   add("institutional", "Service control", controls.services);
   add("programmeHandoffs", "Programme handoff", controls.handoffs);
+  const eai = buildEaiHandoff();
+  add("eaiHandoff", "External training reference", eai.courses);
+  add("eaiHandoff", "Digital product reference", eai.products);
   return rows;
 }
 
@@ -163,7 +183,7 @@ export async function sessionFor(request, env) {
 
 export async function editorialRevision() {
   // Conservative dependency policy: any change in the covered registry invalidates all prior reviews.
-  const material = JSON.stringify([library, householdGapPacks, householdKnowledgeMappings, curricula, peerCareerPaths, archives, peerCounsellingMethod, buildOperationalControls()]);
+  const material = JSON.stringify([library, householdGapPacks, householdKnowledgeMappings, curricula, peerCareerPaths, archives, peerCounsellingMethod, buildOperationalControls(), eaiHandoff]);
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(material));
   return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -192,9 +212,9 @@ function dashboard(url) {
   const table = filtered.slice((current - 1) * size, current * size).map((r) =>
     `<tr><td>${esc(r.kind)}<br><small>${esc(r.dataset)}</small></td><td>${esc(r.en)}<br>${esc(r.de)}<br><small>${esc(r.id)}</small><br><a href="${esc("/admin/diagnosticsguides-review?" + new URLSearchParams({ key: r.key }))}">Review &amp; history</a><br><a href="${esc("/admin/diagnosticsguides-release?" + new URLSearchParams({ key: r.key }))}">Release controls</a></td><td>${esc(r.sourceStatus)}</td><td>${esc(r.titleCoverage)}</td><td class="hold">Held</td></tr>`).join("");
   return page(`<nav><a href="/admin/reviews">Reviews administration</a><a href="/admin/notifications">Subscriber notifications</a></nav>
-<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03E-05 · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
+<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03F · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
 <section><h2>Inventory overview</h2><div class="grid">${tiles.map(([name,n]) => `<div class="tile"><small>${esc(name)}</small><strong>${n}</strong></div>`).join("")}</div></section>
-<section><h2>Commercial and institutional readiness</h2><p>Six inactive advertising reservations; Peer Guidance and BMS service controls; two parallel programme handoffs. All ten operational records use the existing private review, quality and audit routes. Internal acceptance is never commercial authorization.</p><nav><a href="${ROUTE}?kind=Institutional+reservation">Advertising reservations</a><a href="${ROUTE}?kind=Service+control">Peer and BMS readiness</a><a href="${ROUTE}?kind=Programme+handoff">Digital Parenting and EAI handoffs</a></nav><p>Target launch 5 January 2027 is conditional. Individual product records, reviewed training assets and commercial release authorization remain with the owning workstream until handoff. Free training only if paid readiness is incomplete.</p></section><section><h2>Editorial queue</h2><p>Source status is not an approval. Title coverage is not translation certification. All records remain held for public delivery by this console.</p>
+<section><h2>Commercial and institutional readiness</h2><p>Six inactive advertising reservations; Peer Guidance and BMS service controls; two parallel programme handoffs. All ten operational records use the existing private review, quality and audit routes. Internal acceptance is never commercial authorization.</p><nav><a href="${ROUTE}?kind=Institutional+reservation">Advertising reservations</a><a href="${ROUTE}?kind=Service+control">Peer and BMS readiness</a><a href="${ROUTE}?kind=Programme+handoff">Digital Parenting and EAI handoffs</a></nav><p>Target launch 5 January 2027 is conditional. Individual product records, reviewed training assets and commercial release authorization remain with the owning workstream until handoff. Free training only if paid readiness is incomplete.</p></section><section><h2>Ethical AI and Digital Parenting handoff</h2><p>Six course references (four free and two proposed paid), six product references. Two course previews and three product drafts/previews identified in the 15 December source snapshot; other materials remain planned. Working titles and source pins are not editorial approval. Existing D&amp;G training and Digital Parenting product routes remain owned by the parallel workstream. No commercial activation.</p><nav><a href="${ROUTE}?kind=External+training+reference">Training references</a><a href="${ROUTE}?kind=Digital+product+reference">Product references</a></nav></section><section><h2>Editorial queue</h2><p>Source status is not an approval. Title coverage is not translation certification. All records remain held for public delivery by this console.</p>
 <form action="${ROUTE}" method="get"><label>Content category<select name="kind"><option value="">All categories</option>${kinds.map((k) => `<option value="${esc(k)}"${k === selected ? " selected" : ""}>${esc(k)}</option>`).join("")}</select></label><label>Search<input name="q" maxlength="120" value="${esc(search)}"></label><button>Filter</button><a href="${ROUTE}">Reset</a></form>
 <p>${filtered.length} matches · Page ${current} of ${maxPage}</p><div class="scroll"><table><thead><tr><th>Category</th><th>Title / ID</th><th>Source status</th><th>Title language coverage</th><th>Console gate</th></tr></thead><tbody>${table || '<tr><td colspan="5">No matching records.</td></tr>'}</tbody></table></div><nav>${current > 1 ? `<a href="${link(current-1)}">Previous</a>` : ""}${current < maxPage ? `<a href="${link(current+1)}">Next</a>` : ""}</nav></section>
 <section><h2>Next editorial controls</h2><p>Review decisions and D1 audit history are handled by the private review route. Quality checks and separate release decisions are available through each record. Public delivery remains disconnected. The legacy local library prototype is not a production publishing authority. Institutional reservations, service readiness and parallel programme handoffs are connected as internal review records. These are not live campaigns, product listings, or service authorizations.</p></section>`);
