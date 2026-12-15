@@ -5,6 +5,7 @@ import digital from "@/data/diagnosticsguides/bmsDigitalSkillsAI.json";
 import support from "@/data/diagnosticsguides/bmsITSupport.json";
 import networking from "@/data/diagnosticsguides/bmsNetworkingWiFi.json";
 import security from "@/data/diagnosticsguides/bmsCybersecurity.json";
+import robotics from "@/data/diagnosticsguides/bmsRobotics.json";
 
 interface Props {
   isGerman: boolean;
@@ -14,7 +15,7 @@ const { isGerman, previewEnabled } = Astro.props;
 const lang = isGerman ? "de" : "en";
 const t = (en: string, de: string) => (isGerman ? de : en);
 const payload = makeBmsPreview(
-  [digital, support, networking, security],
+  [digital, support, networking, security, robotics],
   library.courses,
   lang,
   previewEnabled
