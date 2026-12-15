@@ -23,6 +23,7 @@ on:
       - "src/lib/diagnosticsguides/**"
       - "scripts/test-dg-knowledge-engine.mjs"
       - "scripts/test-dg-bms-preview.mjs"
+      - "scripts/test-dg-peer-counselling.mjs"
       - ".github/workflows/onocra-dg-editorial.yml"
   workflow_dispatch:
 
@@ -43,3 +44,4 @@ jobs:
       - run: node scripts/test-dg-editorial-release.mjs
       - run: node scripts/test-dg-knowledge-engine.mjs
       - run: node scripts/test-dg-bms-preview.mjs
+      - run: node scripts/test-dg-peer-counselling.mjs
