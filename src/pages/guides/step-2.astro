@@ -4,6 +4,19 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+import { env } from "node:process";
+import InstitutionalReserve from "@/components/DiagnosticsGuides/InstitutionalReserve.astro";
+import institutionalLibrary from "@/data/diagnosticsguides/library.json";
+import { reservationInventory, reservationPreviewEnabled } from "@/lib/diagnosticsguides/institutionalReservations.mjs";
+
+const institutionalInventory = reservationInventory(institutionalLibrary.institutionalReservationPlan);
+const institutionalPreview = reservationPreviewEnabled({
+  dev: import.meta.env.DEV,
+  flag: env.ONOCRA_INSTITUTIONAL_PREVIEW,
+  cloudflarePages: env.CF_PAGES,
+  branch: env.CF_PAGES_BRANCH,
+  url: env.CF_PAGES_URL,
+});
 
 const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname)
   ? "de"
@@ -177,6 +190,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     id="main-content"
     class="dg-step-page"
     data-dg-step="2"
+    data-institutional-preview={institutionalPreview ? JSON.stringify(institutionalInventory) : undefined}
     lang={locale}
     data-step1-path={step1Path}
     data-step3-path={step3Path}
@@ -311,10 +325,27 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
           </p>
         </section>
 
-        <fieldset>
-          <legend class="sr-only">{dgT("Choose a technology area")}</legend>
-          <div class="dg-area-grid" id="dg-area-grid"></div>
-        </fieldset>
+        {institutionalPreview && institutionalInventory.filter(p => p.anchor === "intro").map(p => (
+          <InstitutionalReserve id={p.id} zone={p.zone} anchor={p.anchor} format={p.format === "vertical" ? "vertical" : "horizontal"} isGerman={isGerman} />
+        ))}
+
+        <div class="dg-institutional-pathway-layout">
+          <fieldset>
+            <legend class="sr-only">{dgT("Choose a technology area")}</legend>
+            <div class="dg-area-grid" id="dg-area-grid"></div>
+          </fieldset>
+          {institutionalPreview && (
+            <div class="dg-institutional-rail" hidden>
+              {institutionalPreview && institutionalInventory.filter(p => p.anchor === "rail").map(p => (
+          <InstitutionalReserve id={p.id} zone={p.zone} anchor={p.anchor} format={p.format === "vertical" ? "vertical" : "horizontal"} isGerman={isGerman} />
+        ))}
+            </div>
+          )}
+        </div>
+
+        {institutionalPreview && institutionalInventory.filter(p => p.anchor === "below-pathways").map(p => (
+          <InstitutionalReserve id={p.id} zone={p.zone} anchor={p.anchor} format={p.format === "vertical" ? "vertical" : "horizontal"} isGerman={isGerman} />
+        ))}
 
         <div class="dg-footer-row dg-step2-footer">
           <a
@@ -342,6 +373,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 </Layout>
 
 <script>
+  import { eligibleReservationIds } from "@/lib/diagnosticsguides/institutionalReservations.mjs";
   type AreaOption = {
     id: string;
     title: string;
@@ -626,6 +658,27 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     if (!Object.prototype.hasOwnProperty.call(ZONE_CONFIG, zone))
       zone = "quick-help";
     const config = ZONE_CONFIG[zone];
+    // Reservations are only neutral layout previews on explicit Step 2 landing routes.
+    // Never infer an advertising context from persisted answers or a later selection.
+    if (page.dataset.institutionalPreview) {
+      let ids: string[] = [];
+      try {
+        ids = eligibleReservationIds(JSON.parse(page.dataset.institutionalPreview), {
+          step: 2, zone,
+          explicitZone: params.get("zone") ?? params.get("dg-zone") ?? "",
+          previewEnabled: true,
+          context: "general-pathway-landing",
+        });
+      } catch { /* fail closed */ }
+      page.querySelectorAll<HTMLElement>("[data-dg-institutional-reserve]").forEach(el => {
+        el.hidden = !ids.includes(el.dataset.dgInstitutionalReserve || "");
+      });
+      const rail = page.querySelector<HTMLElement>(".dg-institutional-rail");
+      const layout = page.querySelector<HTMLElement>(".dg-institutional-pathway-layout");
+      const railPresent = Boolean(rail?.querySelector("[data-dg-institutional-reserve]:not([hidden])"));
+      if (rail) rail.hidden = !railPresent;
+      layout?.classList.toggle("has-institutional-rail", railPresent);
+    }
     const candidate =
       (params.get("area") ?? params.get("dg-area")) ||
       (storedZone === zone ? storedArea : "");
@@ -744,6 +797,24 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   initStep2();
   document.addEventListener("astro:page-load", initStep2);
 </script>
+
+<style>
+  .dg-institutional-pathway-layout { min-width: 0; display: contents; }
+  .dg-institutional-pathway-layout > fieldset { min-width: 0; }
+  .dg-institutional-rail[hidden] { display: none !important; }
+  @media (min-width: 1100px) {
+    .dg-institutional-pathway-layout.has-institutional-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem;
+      align-items: start;
+    }
+    .dg-institutional-rail { min-width: 0; }
+  }
+  @media (max-width: 1099px) {
+    .dg-institutional-rail { display: none !important; }
+  }
+</style>
 
 <style>
   .dg-step-page {
