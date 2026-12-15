@@ -42,7 +42,7 @@ export function qualityState(events, review, revision) {
   return {latest,head,statuses,passed,eligible,accepted};
 }
 
-async function snapshot(db,key,revision) {
+export async function snapshot(db,key,revision) {
   const review=await q(db,"SELECT event_id,source_revision,decision FROM dg_editorial_events WHERE record_key=? ORDER BY event_id DESC LIMIT 1",key).first();
   const result=await q(db,`SELECT e.* FROM dg_editorial_quality_events e WHERE e.record_key=? AND e.event_id=(
     SELECT MAX(x.event_id) FROM dg_editorial_quality_events x WHERE x.record_key=e.record_key AND x.gate=e.gate)`,key).all();
@@ -85,7 +85,7 @@ async function show(db,row,url,session,revision,enabled,state) {
   return respond(page(`<h1>${esc(row.en)}</h1><p>${esc(row.de)}</p><p><code>${esc(row.key)}</code></p><p><a href="${esc(reviewLink)}">Editorial review and history</a></p>
 <section><h2>Quality checklist — ${state.passed}/8 passed</h2><p><strong>${state.accepted?"Internally accepted — publication held":state.eligible?"Eligible for internal acceptance — publication held":"Quality clearance pending — publication held"}</strong></p><p>Each check is a shared administrator attestation, not automated validation or independent certification. Verify applicability and document any justified language, market or media limitation; do not pass if a required condition remains unmet. External materials must be opened and reviewed separately. Do not include personal information or secrets.</p><table><thead><tr><th>Criterion</th><th>Status</th><th>Latest note</th></tr></thead><tbody>${rows}</tbody></table></section>
 <section><h2>Record a quality check</h2>${form}</section><section><h2>Internal acceptance</h2><p>Requires eight current passes and a current completed editorial review. Any later quality check, editorial event, registry revision or policy change invalidates acceptance. No public content changes.</p>${acceptance}</section>
-<section><h2>Private registry source record</h2><p>Registry evidence only; this may not contain the full underlying material. Do not treat assessment keys as public content.</p><details><summary>Inspect source JSON</summary><pre>${esc(JSON.stringify(row.record,null,2))}</pre></details></section>
+<section><h2>Controlled release</h2><p><a href="${esc("/admin/diagnosticsguides-release?"+new URLSearchParams({key:row.key}))}">Release eligibility and suspension register</a></p></section><section><h2>Private registry source record</h2><p>Registry evidence only; this may not contain the full underlying material. Do not treat assessment keys as public content.</p><details><summary>Inspect source JSON</summary><pre>${esc(JSON.stringify(row.record,null,2))}</pre></details></section>
 <section><h2>Audit history</h2><ol>${items||"<li>No quality events on this page.</li>"}</ol>${history.length>50?`<a href="${esc(link(row.key,history[49].event_id))}">Older events</a>`:""} ${beforeRaw!==null?`<a href="${esc(link(row.key))}">Latest events</a>`:""}</section>`));
 }
 export async function onRequest({request,env}) {

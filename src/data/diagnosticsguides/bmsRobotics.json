@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "release": "DG-OR03F-03",
+  "asOf": "2026-12-15",
+  "status": "draft-review-required",
+  "family": "robotics",
+  "audience": "worldwide",
+  "scope": {
+    "languages": ["en", "de"],
+    "priorityEvidenceMarkets": ["US", "UK", "DE"],
+    "access": "planned-free",
+    "taxonomyStatus": "connected-draft-review-required"
+  },
+  "policy": {
+    "safety": "Paper-based conceptual activities only; no physical equipment operation or bypassing safeguards.",
+    "regional": "US OSHA is US-specific evidence; local requirements must be verified separately.",
+    "privacy": "No accounts, submissions or personal data.",
+    "assessment": "Formative only, no certification.",
+    "institutional": "No affiliation; further training subject to official eligibility."
+  },
+  "sources": [
+    {
+      "id": "RB-OU-SYSTEMS",
+      "publisher": "Open University",
+      "title": "Autonomous systems",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/an-introduction-electronics/content-section-1.1",
+      "market": "UK",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en-verified-listing-only",
+      "notVideo": true
+    },
+    {
+      "id": "RB-UR-ACADEMY",
+      "publisher": "Universal Robots",
+      "title": "Free e-learning",
+      "url": "https://academy.universal-robots.com/free-e-learning/",
+      "market": "international-conditional",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en-verified-listing-only",
+      "notVideo": true
+    },
+    {
+      "id": "RB-ABB-ONLINE",
+      "publisher": "ABB",
+      "title": "Robotics Academy online learning",
+      "url": "https://www.abb.com/global/en/areas/robotics/services/training/online-learning",
+      "market": "international-conditional",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en-verified-listing-only",
+      "notVideo": true
+    },
+    {
+      "id": "RB-OSHA-OVERVIEW",
+      "publisher": "OSHA",
+      "title": "Robotics overview",
+      "url": "https://www.osha.gov/robotics",
+      "market": "US",
+      "type": "external-learning-reference",
+      "checkedOn": "2026-12-15",
+      "status": "source-discovered-editorial-review-pending",
+      "languageAvailability": "en-verified-listing-only",
+      "notVideo": true
+    }
+  ],
+  "lessons": [
+    {
+      "id": "BMS-RB-INTRO",
+      "foundationModuleId": "RB-F01",
+      "proposedTopicKey": "robotics/robotics-foundations/robotics-basics",
+      "topicKeys": ["robotics/robotics-foundations/robotics-basics"],
+      "title": {
+        "en": "Robots, automation and physical AI",
+        "de": "Roboter, Automatisierung und physische KI"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["RB-OU-SYSTEMS", "RB-UR-ACADEMY"],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "A robot is a programmable machine that interacts with the physical world. Automation can also occur without a robot, for example a timer that controls a light. A robot may follow fixed instructions or use sensor information to adapt. Some systems use AI to recognise patterns or select actions, but AI is not essential to robotics. Humans remain responsible for appropriate design, supervision and safe use.",
+        "de": "Ein Roboter ist eine programmierbare Maschine, die mit der physischen Welt interagiert. Automatisierung ist auch ohne Roboter möglich, etwa durch eine Zeitschaltuhr für Licht. Roboter können festen Anweisungen folgen oder Sensordaten zur Anpassung nutzen. Manche Systeme verwenden KI zur Mustererkennung oder Auswahl von Aktionen; KI ist jedoch keine Voraussetzung für Robotik. Menschen bleiben für geeignete Gestaltung, Aufsicht und sichere Nutzung verantwortlich."
+      },
+      "practice": {
+        "instructions": {
+          "en": "On paper, compare a timed light, a robot vacuum and an imaginary factory robot. Identify what each system does and where human oversight is needed.",
+          "de": "Vergleichen Sie auf Papier eine Zeitschaltuhr, einen Saugroboter und einen fiktiven Industrieroboter. Beschreiben Sie die Funktion und den Bedarf an menschlicher Aufsicht."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain why not all automation is robotics and not all robots need AI.",
+          "de": "Erklären Sie, warum nicht jede Automatisierung Robotik ist und nicht jeder Roboter KI benötigt."
+        }
+      },
+      "assessment": {
+        "id": "BMS-RB-Q-INTRO",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Must every robot use AI?",
+          "de": "Muss jeder Roboter KI verwenden?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "No; robots can follow programmed logic.",
+              "de": "Nein; Roboter können programmierter Logik folgen."
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes, every robot learns autonomously.",
+              "de": "Ja, jeder Roboter lernt selbstständig."
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Yes, AI makes all robots safe.",
+              "de": "Ja, KI macht alle Roboter sicher."
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Robots can use fixed instructions, sensor feedback or AI, depending on the design.",
+          "de": "Je nach Gestaltung können Roboter feste Anweisungen, Sensorrückmeldungen oder KI nutzen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-RB-SENSORS",
+      "foundationModuleId": "RB-F02",
+      "proposedTopicKey": "robotics/robotics-foundations/sensing-feedback",
+      "topicKeys": ["robotics/robotics-foundations/sensing-feedback"],
+      "title": {
+        "en": "Sensors, actuators and feedback",
+        "de": "Sensoren, Aktoren und Rückkopplung"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["RB-OU-SYSTEMS"],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Sensors measure aspects of the environment or system, such as distance or position. A controller interprets information and chooses an action; an actuator produces movement or another physical effect. Feedback compares measured results with a desired condition. Measurement errors, delays and unexpected conditions matter. A conceptual diagram is useful for learning but is not a design for a safe machine.",
+        "de": "Sensoren erfassen Aspekte der Umgebung oder des Systems, etwa Abstand oder Position. Eine Steuerung verarbeitet Informationen und wählt eine Aktion; ein Aktor erzeugt eine Bewegung oder eine andere physische Wirkung. Rückkopplung vergleicht gemessene Ergebnisse mit einem Sollzustand. Messfehler, Verzögerungen und unerwartete Bedingungen sind wichtig. Ein vereinfachtes Diagramm dient dem Lernen, nicht dem Entwurf einer sicheren Maschine."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draw a fictional temperature controller: sensor, comparison, action, new measurement. Label the information and action arrows. Do not connect equipment.",
+          "de": "Zeichnen Sie eine fiktive Temperaturregelung: Sensor, Vergleich, Aktion, neue Messung. Beschriften Sie Informations- und Aktionspfeile. Schließen Sie keine Geräte an."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Describe what a sensor measures and what an actuator does.",
+          "de": "Beschreiben Sie, was ein Sensor misst und was ein Aktor bewirkt."
+        }
+      },
+      "assessment": {
+        "id": "BMS-RB-Q-SENSORS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is the purpose of feedback?",
+          "de": "Wozu dient Rückkopplung?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Use measured results to inform the next action.",
+              "de": "Messergebnisse für die nächste Aktion verwenden."
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Guarantee there can be no error.",
+              "de": "Garantieren, dass kein Fehler auftreten kann."
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Replace all supervision.",
+              "de": "Jede Aufsicht ersetzen."
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Feedback informs control; it does not guarantee safety or correctness.",
+          "de": "Rückkopplung unterstützt die Regelung, garantiert aber weder Sicherheit noch Fehlerfreiheit."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-RB-LOGIC",
+      "foundationModuleId": "RB-F03",
+      "proposedTopicKey": "robotics/robotics-foundations/simulation-logic",
+      "topicKeys": ["robotics/robotics-foundations/simulation-logic"],
+      "title": {
+        "en": "Programming logic and simulated movement",
+        "de": "Programmierlogik und simulierte Bewegung"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["RB-OU-SYSTEMS", "RB-UR-ACADEMY", "RB-ABB-ONLINE"],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Programs organise instructions into sequences and use conditions to decide what happens next. Simulation represents a system in software or on paper, so learners can inspect expected behaviour without moving machinery. A simulation is simplified: it cannot establish real-world safety. Physical operation requires suitable training, validated procedures and supervision.",
+        "de": "Programme ordnen Anweisungen in Folgen und verwenden Bedingungen für Entscheidungen. Simulation bildet ein System in Software oder auf Papier ab, damit Lernende erwartetes Verhalten ohne Maschinenbewegung untersuchen können. Eine Simulation ist vereinfacht und kann reale Sicherheit nicht nachweisen. Der physische Betrieb erfordert geeignete Schulung, geprüfte Verfahren und Aufsicht."
+      },
+      "practice": {
+        "instructions": {
+          "en": "Draw a three-by-three paper grid. Move an imaginary token one square at a time towards a marked goal. Stop when an obstacle is reached; explain a different route. No robot code, equipment or software installation is required.",
+          "de": "Zeichnen Sie ein Papiergitter mit drei mal drei Feldern. Bewegen Sie eine gedachte Spielfigur jeweils ein Feld in Richtung Ziel. Halten Sie vor einem Hindernis an und erklären Sie einen anderen Weg. Kein Robotercode, Gerät oder Softwareinstallation erforderlich."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain a sequence, a condition and one limitation of simulation.",
+          "de": "Erklären Sie eine Anweisungsfolge, eine Bedingung und eine Grenze der Simulation."
+        }
+      },
+      "assessment": {
+        "id": "BMS-RB-Q-LOGIC",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "Does success in a paper simulation establish safe operation of machinery?",
+          "de": "Weist Erfolg in einer Papiersimulation den sicheren Maschinenbetrieb nach?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "No; real equipment needs separate professional validation.",
+              "de": "Nein; reale Geräte benötigen eine gesonderte fachliche Prüfung."
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Yes, if the token reaches the goal.",
+              "de": "Ja, wenn die Spielfigur das Ziel erreicht."
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Yes, if the instructions are short.",
+              "de": "Ja, wenn die Anweisungen kurz sind."
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Models omit physical hazards and are not operating authorization.",
+          "de": "Modelle lassen physische Gefahren außer Acht und sind keine Betriebsfreigabe."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    },
+    {
+      "id": "BMS-RB-CAREERS",
+      "foundationModuleId": "RB-F04",
+      "proposedTopicKey": "robotics/robotics-foundations/safety-careers",
+      "topicKeys": ["robotics/robotics-foundations/safety-careers"],
+      "title": {
+        "en": "Industrial safety and further learning",
+        "de": "Industrielle Sicherheit und weiteres Lernen"
+      },
+      "estimatedMinutes": 20,
+      "level": "beginner",
+      "status": "draft-review-required",
+      "publicationAllowed": false,
+      "sourceIds": ["RB-OSHA-OVERVIEW", "RB-UR-ACADEMY", "RB-ABB-ONLINE"],
+      "knowledgeCandidates": [],
+      "learn": {
+        "en": "Robotics careers may involve design, software, integration, maintenance or production support. Industrial equipment can create serious hazards through movement, force, stored energy or unexpected operation. Collaborative robots are not automatically safe in every application. Do not enter work zones, operate machinery or bypass protective measures without appropriate professional authorization and training. Compare official provider courses by prerequisites, language, cost, equipment needs and local recognition; availability varies.",
+        "de": "Berufe in der Robotik können Entwicklung, Software, Integration, Wartung oder Produktionsunterstützung umfassen. Industrieanlagen können durch Bewegung, Kraft, gespeicherte Energie oder unerwarteten Betrieb erhebliche Gefahren verursachen. Kollaborative Roboter sind nicht automatisch in jeder Anwendung sicher. Betreten Sie keine Arbeitsbereiche, bedienen Sie keine Maschinen und umgehen Sie keine Schutzmaßnahmen ohne geeignete fachliche Berechtigung und Schulung. Vergleichen Sie offizielle Kurse nach Voraussetzungen, Sprache, Kosten, Gerätebedarf und örtlicher Anerkennung; die Verfügbarkeit variiert."
+      },
+      "practice": {
+        "instructions": {
+          "en": "For a fictional workplace, list three possible hazards and who should be consulted. Compare the published course descriptions from two official academies without enrolling.",
+          "de": "Nennen Sie für einen fiktiven Arbeitsplatz drei mögliche Gefahren und geeignete Ansprechpersonen. Vergleichen Sie die veröffentlichten Kursbeschreibungen zweier offizieller Akademien, ohne sich anzumelden."
+        },
+        "submission": "none",
+        "selfCheck": {
+          "en": "Explain why beginner learning does not qualify someone to operate an industrial robot.",
+          "de": "Erklären Sie, warum Grundlagentraining nicht zur Bedienung eines Industrieroboters qualifiziert."
+        }
+      },
+      "assessment": {
+        "id": "BMS-RB-Q-CAREERS",
+        "kind": "single-choice-formative",
+        "question": {
+          "en": "What is a sensible next step after a foundation module?",
+          "de": "Was ist nach einem Grundlagenmodul ein sinnvoller nächster Schritt?"
+        },
+        "options": [
+          {
+            "id": "correct",
+            "label": {
+              "en": "Check official training prerequisites and seek supervised professional learning.",
+              "de": "Offizielle Schulungsvoraussetzungen prüfen und fachlich betreutes Lernen suchen."
+            }
+          },
+          {
+            "id": "d1",
+            "label": {
+              "en": "Operate unfamiliar equipment independently.",
+              "de": "Unbekannte Geräte selbstständig bedienen."
+            }
+          },
+          {
+            "id": "d2",
+            "label": {
+              "en": "Assume a short course guarantees a job.",
+              "de": "Annehmen, dass ein kurzer Kurs einen Arbeitsplatz garantiert."
+            }
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": {
+          "en": "Further training and local requirements must be checked separately. No employment or accreditation is promised.",
+          "de": "Weitere Schulungen und örtliche Anforderungen sind gesondert zu prüfen. Beschäftigung oder Akkreditierung werden nicht versprochen."
+        }
+      },
+      "videoIds": [],
+      "credit": "none",
+      "requiresAccount": false
+    }
+  ],
+  "mappings": [
+    {
+      "topicKey": "robotics/robotics-foundations/robotics-basics",
+      "courseId": "BMS:robotics/robotics-foundations/robotics-basics",
+      "lessonId": "BMS-RB-INTRO",
+      "assessmentId": "BMS-RB-Q-INTRO",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "robotics/robotics-foundations/sensing-feedback",
+      "courseId": "BMS:robotics/robotics-foundations/sensing-feedback",
+      "lessonId": "BMS-RB-SENSORS",
+      "assessmentId": "BMS-RB-Q-SENSORS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "robotics/robotics-foundations/simulation-logic",
+      "courseId": "BMS:robotics/robotics-foundations/simulation-logic",
+      "lessonId": "BMS-RB-LOGIC",
+      "assessmentId": "BMS-RB-Q-LOGIC",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "robotics/robotics-foundations/safety-careers",
+      "courseId": "BMS:robotics/robotics-foundations/safety-careers",
+      "lessonId": "BMS-RB-CAREERS",
+      "assessmentId": "BMS-RB-Q-CAREERS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    }
+  ],
+  "releaseGates": {
+    "publicationAllowed": false,
+    "independentReviewRequired": true,
+    "translationReviewRequired": true,
+    "taxonomyIntegrationRequired": false,
+    "videoReviewRequired": true
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "programmeId": "EAI",
+  "snapshotDate": "2026-12-15",
+  "targetDate": "2027-01-05",
+  "targetConditional": true,
+  "owner": "Parallel Ethical AI / Digital Parenting workstream",
+  "policy": "References only. Phase 2/3 titles are working labels derived from the manuscript; German working labels are not reviewed translations. No prices, course bodies, product files or commercial authorizations duplicated. Source blob identifiers pin the inspected snapshot, not a claim about later revisions.",
+  "sources": {
+    "phase1": {
+      "path": "src/components/DigitalParenting/EthicalAIPhase1.astro",
+      "blob": "9576927bd9baf3baa1a7120e481a41fb66f8b31d"
+    },
+    "practice": {
+      "path": "src/components/DigitalParenting/EthicalAITrainingPractice.astro",
+      "blob": "d5ab75931c17d6adc8c4d660d1acbe24581a6179"
+    },
+    "manuscript": {
+      "path": "docs/ethical-ai/EAI_Phase1_Working_Manuscript.md",
+      "blob": "11d5c42045b5e643b50bdadf9d858c719b84b5c6"
+    },
+    "trainingRoute": {
+      "path": "src/pages/guides/index.astro",
+      "blob": "5f1c35c6b07ec692d507be13f446a5c117733a3a"
+    },
+    "hubRoute": {
+      "path": "src/components/DigitalParenting/DigitalParenting.astro",
+      "blob": "adc4fdfba03be0ffe834ed3795ed47adf05d7221"
+    }
+  },
+  "courses": [
+    {
+      "id": "EAI-T01",
+      "title": {
+        "en": "Understanding AI — a foundation for parents",
+        "de": "KI verstehen – Grundlagen für Eltern"
+      },
+      "plannedAccess": "free",
+      "phase": 1,
+      "status": "existing-preview-review-required",
+      "previewMaterialIdentified": true,
+      "sourceRefs": [
+        "phase1",
+        "practice",
+        "manuscript",
+        "trainingRoute"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-T02",
+      "title": {
+        "en": "Raising ethical and responsible AI users",
+        "de": "Kinder zu ethischer und verantwortungsvoller KI-Nutzung erziehen"
+      },
+      "plannedAccess": "free",
+      "phase": 1,
+      "status": "existing-preview-review-required",
+      "previewMaterialIdentified": true,
+      "sourceRefs": [
+        "phase1",
+        "practice",
+        "manuscript",
+        "trainingRoute"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-T03",
+      "title": {
+        "en": "AI and homework (working title)",
+        "de": "KI und Hausaufgaben (Arbeitstitel)"
+      },
+      "plannedAccess": "free",
+      "phase": 2,
+      "status": "planned-material-not-handed-over",
+      "previewMaterialIdentified": false,
+      "sourceRefs": [
+        "manuscript"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-T04",
+      "title": {
+        "en": "AI companions and wellbeing (working title)",
+        "de": "KI-Begleiter und Wohlbefinden (Arbeitstitel)"
+      },
+      "plannedAccess": "free",
+      "phase": 2,
+      "status": "planned-material-not-handed-over",
+      "previewMaterialIdentified": false,
+      "sourceRefs": [
+        "manuscript"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-T05",
+      "title": {
+        "en": "Ethical parenting in practice (working title)",
+        "de": "Ethische Medienerziehung in der Praxis (Arbeitstitel)"
+      },
+      "plannedAccess": "paid",
+      "phase": 2,
+      "status": "planned-material-not-handed-over",
+      "previewMaterialIdentified": false,
+      "sourceRefs": [
+        "manuscript"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-T06",
+      "title": {
+        "en": "Preparing for an AI future (working title)",
+        "de": "Vorbereitung auf eine Zukunft mit KI (Arbeitstitel)"
+      },
+      "plannedAccess": "paid",
+      "phase": 3,
+      "status": "planned-material-not-handed-over",
+      "previewMaterialIdentified": false,
+      "sourceRefs": [
+        "manuscript"
+      ],
+      "publicationAllowed": false
+    }
+  ],
+  "products": [
+    {
+      "id": "EAI-P01",
+      "title": {
+        "en": "Raising Ethical AI Users",
+        "de": "Kinder zu verantwortungsvoller KI-Nutzung erziehen"
+      },
+      "plannedAccess": "paid-download",
+      "phase": 1,
+      "status": "existing-preview-and-draft-review-required",
+      "previewMaterialIdentified": true,
+      "sourceRefs": [
+        "phase1",
+        "manuscript",
+        "hubRoute"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-P02",
+      "title": {
+        "en": "The Ethical Red Line",
+        "de": "Die ethische rote Linie"
+      },
+      "plannedAccess": "paid-download",
+      "phase": 1,
+      "status": "existing-preview-and-draft-review-required",
+      "previewMaterialIdentified": true,
+      "sourceRefs": [
+        "phase1",
+        "manuscript",
+        "hubRoute"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-P03",
+      "title": {
+        "en": "Our Family Ethical AI Agreement",
+        "de": "Unsere Familienvereinbarung zur ethischen KI-Nutzung"
+      },
+      "plannedAccess": "paid-download",
+      "phase": 1,
+      "status": "existing-preview-and-draft-review-required",
+      "previewMaterialIdentified": true,
+      "sourceRefs": [
+        "phase1",
+        "manuscript",
+        "hubRoute"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-P04",
+      "title": {
+        "en": "30 dilemma cards (working title)",
+        "de": "30 Dilemma-Karten (Arbeitstitel)"
+      },
+      "plannedAccess": "paid-download",
+      "phase": 2,
+      "status": "planned-material-not-handed-over",
+      "previewMaterialIdentified": false,
+      "sourceRefs": [
+        "manuscript"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-P05",
+      "title": {
+        "en": "Response workbook (working title)",
+        "de": "Arbeitsheft für angemessene Reaktionen (Arbeitstitel)"
+      },
+      "plannedAccess": "paid-download",
+      "phase": 2,
+      "status": "planned-material-not-handed-over",
+      "previewMaterialIdentified": false,
+      "sourceRefs": [
+        "manuscript"
+      ],
+      "publicationAllowed": false
+    },
+    {
+      "id": "EAI-P06",
+      "title": {
+        "en": "30-day journal (working title)",
+        "de": "30-Tage-Tagebuch (Arbeitstitel)"
+      },
+      "plannedAccess": "paid-download",
+      "phase": 2,
+      "status": "planned-material-not-handed-over",
+      "previewMaterialIdentified": false,
+      "sourceRefs": [
+        "manuscript"
+      ],
+      "publicationAllowed": false
+    }
+  ],
+  "audienceScope": "worldwide",
+  "priorityEvidenceMarkets": [
+    "US",
+    "UK",
+    "DE"
+  ],
+  "languageScope": [
+    "en",
+    "de"
+  ],
+  "commercialEligibility": "country-specific readiness, legal terms and delivery validation required"
+}

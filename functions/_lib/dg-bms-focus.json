@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "policyId": "DG-BMS-FOCUS-V2",
+  "asOf": "2026-12-15",
+  "languages": [
+    "en",
+    "de"
+  ],
+  "strategy": "Free foundational orientation and informed external progression. Preserve existing BMS supporting skills and EAI programme scope; no competing advanced technical courses or accredited qualifications.",
+  "maximumProspectiveInstitutions": 4,
+  "affiliationPolicy": "No partnership, endorsement, accreditation, commission or referral relationship may be represented without documented agreement. Recommendations remain independent of commercial consideration.",
+  "pathways": [
+    {
+      "id": "BMS-FOCUS-CYBER",
+      "title": {
+        "en": "Cybersecurity foundations",
+        "de": "Grundlagen der Cybersicherheit"
+      },
+      "status": "priority-foundation-planning-review-required",
+      "access": "free",
+      "level": "introductory-only",
+      "modules": [
+        {
+          "id": "CS-F01",
+          "title": {
+            "en": "Cybersecurity, threats and defensive ethics",
+            "de": "Cybersicherheit, Bedrohungen und defensive Ethik"
+          },
+          "reuseLessonIds": [
+            "BMS-CS-BASICS",
+            "BMS-CS-PHISH"
+          ],
+          "practice": "Recognise fictional threats; no live targets."
+        },
+        {
+          "id": "CS-F02",
+          "title": {
+            "en": "Accounts, devices and privacy",
+            "de": "Konten, Geräte und Datenschutz"
+          },
+          "reuseLessonIds": [
+            "BMS-CS-PASSWORD",
+            "BMS-CS-MFA",
+            "BMS-CS-DEVICE",
+            "BMS-CS-PRIVACY"
+          ],
+          "practice": "Use a fictional account-security checklist."
+        },
+        {
+          "id": "CS-F03",
+          "title": {
+            "en": "Networking and safe incident response",
+            "de": "Netzwerke und sichere Reaktion auf Vorfälle"
+          },
+          "reuseLessonIds": [
+            "BMS-NW-BASICS",
+            "BMS-CS-RESPONSE"
+          ],
+          "practice": "Identify a safe response to a fictional security incident."
+        },
+        {
+          "id": "CS-F04",
+          "title": {
+            "en": "Career roles and next learning steps",
+            "de": "Berufsbilder und nächste Lernschritte"
+          },
+          "reuseLessonIds": [],
+          "practice": "Compare official course prerequisites and choose a suitable progression."
+        }
+      ],
+      "providerIds": [
+        "CISCO",
+        "GOOGLE"
+      ],
+      "publicationAllowed": false,
+      "existingPeerPathwayId": "PG-SEC",
+      "curriculumApproach": "Reuse reviewed existing lessons; no duplication. New career orientation remains to be authored.",
+      "audienceScope": "worldwide"
+    },
+    {
+      "id": "BMS-FOCUS-ROBOTICS",
+      "title": {
+        "en": "Robotics and automation foundations",
+        "de": "Grundlagen der Robotik und Automatisierung"
+      },
+      "status": "priority-foundation-planning-review-required",
+      "access": "free",
+      "level": "introductory-only",
+      "modules": [
+        {
+          "id": "RB-F01",
+          "title": {
+            "en": "Robots, automation and physical AI",
+            "de": "Roboter, Automatisierung und physische KI"
+          },
+          "practice": "Classify fictional robot applications and human oversight.",
+          "reuseLessonIds": [
+            "BMS-RB-INTRO"
+          ]
+        },
+        {
+          "id": "RB-F02",
+          "title": {
+            "en": "Sensors, actuators and feedback",
+            "de": "Sensoren, Aktoren und Rückkopplung"
+          },
+          "practice": "Draw a conceptual sensing and control loop.",
+          "reuseLessonIds": [
+            "BMS-RB-SENSORS"
+          ]
+        },
+        {
+          "id": "RB-F03",
+          "title": {
+            "en": "Programming logic and simulated movement",
+            "de": "Programmierlogik und simulierte Bewegung"
+          },
+          "practice": "Write a simple paper-based sequence or use a safe virtual simulation; no physical robot control.",
+          "reuseLessonIds": [
+            "BMS-RB-LOGIC"
+          ]
+        },
+        {
+          "id": "RB-F04",
+          "title": {
+            "en": "Industrial safety, careers and next learning steps",
+            "de": "Industrielle Sicherheit, Berufsbilder und nächste Lernschritte"
+          },
+          "practice": "Identify hazards in a fictional scenario and compare provider prerequisites.",
+          "reuseLessonIds": [
+            "BMS-RB-CAREERS"
+          ]
+        }
+      ],
+      "providerIds": [
+        "UR",
+        "ABB"
+      ],
+      "publicationAllowed": false,
+      "existingPeerPathwayId": "PG-ROBOTICS",
+      "curriculumApproach": "Four draft foundation lessons and peer profile linked; independent review and publication required.",
+      "safety": "Simulation and conceptual activities only; no industrial equipment operation, bypassing safeguards or unsupervised physical exercises.",
+      "audienceScope": "worldwide"
+    }
+  ],
+  "providers": [
+    {
+      "id": "CISCO",
+      "title": {
+        "en": "Cisco Networking Academy",
+        "de": "Cisco Networking Academy"
+      },
+      "officialUrl": "https://www.netacad.com/",
+      "focus": "cybersecurity",
+      "identifiedOffering": "Introductory cybersecurity and networking education",
+      "sourceCheckedOn": "2026-12-15",
+      "status": "prospective-institution-review-required",
+      "relationship": "none-established",
+      "referralEnabled": false,
+      "affiliateTracking": false,
+      "publicationAllowed": false,
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
+        "US",
+        "UK",
+        "DE"
+      ],
+      "globalEvidenceUrl": "https://www.cisco.com/c/m/en_us/about/purpose/reporting-hub/community-resilience/digital-skills.html",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
+    },
+    {
+      "id": "GOOGLE",
+      "title": {
+        "en": "Grow with Google",
+        "de": "Grow with Google"
+      },
+      "officialUrl": "https://grow.google/intl/europe/google-career-certificates/cybersecurity/",
+      "focus": "cybersecurity",
+      "identifiedOffering": "Google Cybersecurity Certificate",
+      "sourceCheckedOn": "2026-12-15",
+      "status": "prospective-institution-review-required",
+      "relationship": "none-established",
+      "referralEnabled": false,
+      "affiliateTracking": false,
+      "publicationAllowed": false,
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
+        "US",
+        "UK",
+        "DE"
+      ],
+      "globalEvidenceUrl": "https://grow.google/intl/en_in/cybersecurity-course",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
+    },
+    {
+      "id": "UR",
+      "title": {
+        "en": "Universal Robots Academy",
+        "de": "Universal Robots Academy"
+      },
+      "officialUrl": "https://academy.universal-robots.com/",
+      "focus": "robotics",
+      "identifiedOffering": "Free e-learning and further collaborative robot training",
+      "sourceCheckedOn": "2026-12-15",
+      "status": "prospective-institution-review-required",
+      "relationship": "none-established",
+      "referralEnabled": false,
+      "affiliateTracking": false,
+      "publicationAllowed": false,
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
+        "US",
+        "UK",
+        "DE"
+      ],
+      "globalEvidenceUrl": "https://academy.universal-robots.com/",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
+    },
+    {
+      "id": "ABB",
+      "title": {
+        "en": "ABB Robotics Academy",
+        "de": "ABB Robotics Academy"
+      },
+      "officialUrl": "https://www.abb.com/global/en/areas/robotics/services/training",
+      "focus": "robotics",
+      "identifiedOffering": "Robotics and industrial automation education",
+      "sourceCheckedOn": "2026-12-15",
+      "status": "prospective-institution-review-required",
+      "relationship": "none-established",
+      "referralEnabled": false,
+      "affiliateTracking": false,
+      "publicationAllowed": false,
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
+        "US",
+        "UK",
+        "DE"
+      ],
+      "globalEvidenceUrl": "https://www.abb.com/global/en/areas/robotics/services/training/online-learning",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
+    }
+  ],
+  "audienceScope": "worldwide",
+  "priorityEvidenceMarkets": [
+    "US",
+    "UK",
+    "DE"
+  ],
+  "accessPolicy": {
+    "countryRestriction": "none-by-ONOCRA-subject-to-applicable-law",
+    "countrySelection": "optional-context-only",
+    "outsidePriorityMarkets": "general career guidance; no unsupported local salary, licensing, employment or credential-recognition claims",
+    "institutionalProgression": "official provider links only after review; actual enrolment subject to provider country, age, language, fee, availability and practical prerequisites",
+    "languageScope": "English and German initially",
+    "personalDataTransfer": false,
+    "geoBlocking": false,
+    "scopeBoundary": "Part of global D&G and Digital Parenting audience policy DG-GLOBAL-V3; device pricing and buying comparisons remain US, UK and DE focused."
+  }
+}

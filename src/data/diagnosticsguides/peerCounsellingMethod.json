@@ -25,10 +25,21 @@
   },
   "questions": {
     "market": {
-      "options": ["US", "UK", "DE", "other", "unsure"]
+      "options": [
+        "US",
+        "UK",
+        "DE",
+        "other",
+        "unsure"
+      ],
+      "use": "Optional context only; worldwide access; no influence on interest ranking."
     },
     "adult": {
-      "options": [true, false, "unsure"]
+      "options": [
+        true,
+        false,
+        "unsure"
+      ]
     },
     "goal": {
       "options": [
@@ -93,6 +104,13 @@
           "label": {
             "en": "Working with data and cloud systems",
             "de": "Mit Daten und Cloud-Systemen arbeiten"
+          }
+        },
+        {
+          "id": "robotics",
+          "label": {
+            "en": "Understanding robots, sensors and automated systems",
+            "de": "Roboter, Sensoren und automatisierte Systeme verstehen"
           }
         }
       ],
@@ -178,6 +196,13 @@
             "en": "Data literacy",
             "de": "Datenkompetenz"
           }
+        },
+        {
+          "id": "robotics-logic",
+          "label": {
+            "en": "Basic programming logic and control concepts",
+            "de": "Grundlegende Programmierlogik und Steuerungskonzepte"
+          }
         }
       ],
       "scale": [
@@ -206,21 +231,40 @@
       "missing": "unknown"
     },
     "weeklyHours": {
-      "options": ["under-2", "2-5", "6-plus", "unsure"]
+      "options": [
+        "under-2",
+        "2-5",
+        "6-plus",
+        "unsure"
+      ]
     },
     "budget": {
-      "options": ["free-only", "low-cost", "flexible", "unsure"]
+      "options": [
+        "free-only",
+        "low-cost",
+        "flexible",
+        "unsure"
+      ]
     },
     "language": {
-      "options": ["en", "de"]
+      "options": [
+        "en",
+        "de"
+      ]
     }
   },
   "profiles": [
     {
       "id": "PG-AI",
       "primary": "ai",
-      "related": ["productivity", "data"],
-      "foundations": ["digital", "ai"],
+      "related": [
+        "productivity",
+        "data"
+      ],
+      "foundations": [
+        "digital",
+        "ai"
+      ],
       "topicKeys": [
         "digital-skills-ai/digital-foundations/devices-basics",
         "digital-skills-ai/ai-foundations/ai-verification"
@@ -229,8 +273,14 @@
     {
       "id": "PG-DIGITAL",
       "primary": "productivity",
-      "related": ["support", "data"],
-      "foundations": ["digital", "files"],
+      "related": [
+        "support",
+        "data"
+      ],
+      "foundations": [
+        "digital",
+        "files"
+      ],
       "topicKeys": [
         "digital-skills-ai/digital-foundations/files-cloud",
         "digital-skills-ai/digital-productivity/productivity-tools"
@@ -239,8 +289,14 @@
     {
       "id": "PG-IT",
       "primary": "support",
-      "related": ["network", "productivity"],
-      "foundations": ["digital", "support"],
+      "related": [
+        "network",
+        "productivity"
+      ],
+      "foundations": [
+        "digital",
+        "support"
+      ],
       "topicKeys": [
         "it-support/customer-support-skills/troubleshooting-basics",
         "it-support/computer-support-skills/os-support"
@@ -249,8 +305,14 @@
     {
       "id": "PG-NET",
       "primary": "network",
-      "related": ["support", "security"],
-      "foundations": ["digital", "network"],
+      "related": [
+        "support",
+        "security"
+      ],
+      "foundations": [
+        "digital",
+        "network"
+      ],
       "topicKeys": [
         "networking-wifi/networking-foundations/network-basics",
         "networking-wifi/networking-foundations/ip-dns"
@@ -259,8 +321,15 @@
     {
       "id": "PG-SEC",
       "primary": "security",
-      "related": ["network", "support"],
-      "foundations": ["digital", "network", "security"],
+      "related": [
+        "network",
+        "support"
+      ],
+      "foundations": [
+        "digital",
+        "network",
+        "security"
+      ],
       "topicKeys": [
         "cybersecurity/cybersecurity-foundations/security-basics",
         "cybersecurity/account-security-skills/password-security"
@@ -269,11 +338,37 @@
     {
       "id": "PG-CLOUD-DATA",
       "primary": "data",
-      "related": ["network", "ai"],
-      "foundations": ["digital", "files", "network", "data"],
+      "related": [
+        "network",
+        "ai"
+      ],
+      "foundations": [
+        "digital",
+        "files",
+        "network",
+        "data"
+      ],
       "topicKeys": [
         "digital-skills-ai/digital-productivity/files-cloud",
         "networking-wifi/networking-foundations/ip-dns"
+      ]
+    },
+    {
+      "id": "PG-ROBOTICS",
+      "primary": "robotics",
+      "related": [
+        "ai",
+        "support"
+      ],
+      "foundations": [
+        "digital",
+        "robotics-logic"
+      ],
+      "topicKeys": [
+        "robotics/robotics-foundations/robotics-basics",
+        "robotics/robotics-foundations/sensing-feedback",
+        "robotics/robotics-foundations/simulation-logic",
+        "robotics/robotics-foundations/safety-careers"
       ]
     }
   ],
@@ -367,6 +462,7 @@
     "Complete regional entry requirements and provider terms",
     "Browser accessibility and data-flow validation",
     "BMS modules published before presenting them as available",
-    "No advertising influence or ads in personalised results"
+    "No advertising influence or ads in personalised results",
+    "Worldwide guidance must distinguish regional evidence from general education; verify external provider eligibility before links are enabled."
   ]
 }

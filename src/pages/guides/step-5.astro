@@ -31,6 +31,7 @@ import dgData3 from "@/data/diagnosticsguides/bmsDigitalSkillsAI.json";
 import dgData4 from "@/data/diagnosticsguides/bmsITSupport.json";
 import dgData5 from "@/data/diagnosticsguides/bmsNetworkingWiFi.json";
 import dgData6 from "@/data/diagnosticsguides/bmsCybersecurity.json";
+import roboticsData from "@/data/diagnosticsguides/bmsRobotics.json";
 import dgData7 from "@/data/diagnosticsguides/peerCareerPaths.json";
 import dgData8 from "@/data/diagnosticsguides/videoDigitalSkillsAI.json";
 import dgData9 from "@/data/diagnosticsguides/videoITSupport.json";
@@ -44,7 +45,7 @@ const dgKnowledgeStatus = publicAvailability(
     dgData0,
     dgData1,
     dgData2,
-    [dgData3, dgData4, dgData5, dgData6],
+    [dgData3, dgData4, dgData5, dgData6, roboticsData],
     dgData7,
     [dgData8, dgData9, dgData10, dgData11, dgData12, dgData13]
   )
@@ -750,6 +751,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     "it-support": "IT Support & Troubleshooting",
     "networking-wifi": "Networking & Wi-Fi",
     cybersecurity: "Digital Safety & Cybersecurity",
+    robotics: "Robotics & Automation",
     "learning-certification": "Career & Certification Guidance",
     "general-tech": "General Technology",
   };
@@ -820,6 +822,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     "network-troubleshooting-skills": "Network Troubleshooting",
     "network-security-skills": "Network Security",
     "cybersecurity-foundations": "Cybersecurity Foundations",
+    "robotics-foundations": "Robotics Foundations",
     "account-security-skills": "Account & Password Security",
     "scam-awareness-skills": "Scam & Phishing Awareness",
     "privacy-safety-skills": "Privacy & Device Safety",
@@ -877,6 +880,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       "it-support",
       "networking-wifi",
       "cybersecurity",
+      "robotics",
     ],
   };
 
@@ -953,6 +957,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       "network-troubleshooting-skills",
       "network-security-skills",
     ],
+    robotics: ["robotics-foundations"],
     cybersecurity: [
       "cybersecurity-foundations",
       "account-security-skills",
@@ -977,6 +982,12 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
   };
 
   const CATEGORY_TOPICS: Record<string, Record<string, string>> = {
+    "robotics-foundations": {
+      "robotics-basics": "Robots, automation and physical AI",
+      "sensing-feedback": "Sensors, actuators and feedback",
+      "simulation-logic": "Programming logic and simulated movement",
+      "safety-careers": "Industrial safety and further learning",
+    },
     ios: {
       "setup-transfer": "Setup & Transfer",
       "battery-charging": "Battery & Charging",
@@ -2105,6 +2116,12 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       "IT Support & Troubleshooting": "IT-Support & Fehlersuche",
       "Networking & Wi‑Fi": "Netzwerke & WLAN",
       "Digital Safety & Cybersecurity": "Digitale Sicherheit & Cybersicherheit",
+      "Robotics & Automation": "Robotik & Automatisierung",
+      "Robotics Foundations": "Grundlagen der Robotik",
+      "Robots, automation and physical AI": "Roboter, Automatisierung und physische KI",
+      "Sensors, actuators and feedback": "Sensoren, Aktoren und Rückkopplung",
+      "Programming logic and simulated movement": "Programmierlogik und simulierte Bewegung",
+      "Industrial safety and further learning": "Industrielle Sicherheit und weiteres Lernen",
       "Career & Certification Guidance": "Berufs- & Zertifizierungsberatung",
       "Phones & Tablets": "Smartphones & Tablets",
       "Internet & Wi‑Fi": "Internet & WLAN",
