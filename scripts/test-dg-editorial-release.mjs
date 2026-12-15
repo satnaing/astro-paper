@@ -7,7 +7,7 @@ import { RELEASE_POLICY, sourceEligible, releaseState, onRequest } from "../func
 
 const revision=await editorialRevision();
 const records=buildEditorialInventory(true);
-assert.equal(records.length,400);
+assert.equal(records.length,406);
 assert.ok(records.every(row=>!sourceEligible(row)));
 const row={kind:"Diagnostic pack",record:{status:"approved-for-publication",publicationAllowed:true,releaseAccess:"free",releaseAudience:"general-guidance",releaseMarkets:["US","UK","DE"],releaseLanguages:["en","de"]}};
 const quality={accepted:true,review:{event_id:12},head:34};
