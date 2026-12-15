@@ -1,0 +1,345 @@
+name: ONOCRA - B66.03 Apple GL Scoring Readiness
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish missing independent observations only; scoring report remains draft
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: onocra-b66-03-apple-gl-readiness
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - name: Recover three independent observations without changing scores
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b6603-evidence-review"
+          python - <<'PY_B6602'
+          import copy,json,os
+          from pathlib import Path
+          p=Path('src/data/phones/phoneBenchmarkEvidenceB53.json')
+          old=json.loads(p.read_text(encoding='utf-8'))
+          assert old['schema']=='ONOCRA-B53-MEASUREMENTS' and old['sourcePublisher']=='Notebookcheck'
+          d=copy.deepcopy(old)
+          rows=json.loads("[[\"iphone16-promax\",\"wifi\",{\"value\":20.8,\"sourceUrl\":\"https://www.notebookcheck.net/Setting-new-battery-life-records-Apple-iPhone-17-Pro-Max-smartphone-review.1148795.0.html\",\"testedConfiguration\":\"4685 mAh test-unit battery; WiFi v1.3 table rounded hours; browser / OS may differ\"}],[\"iphone17-promax\",\"wifi\",{\"value\":28.6,\"sourceUrl\":\"https://www.notebookcheck.net/Setting-new-battery-life-records-Apple-iPhone-17-Pro-Max-smartphone-review.1148795.0.html\",\"testedConfiguration\":\"4823 mAh test-unit battery; WiFi v1.3 table rounded hours; browser / OS may differ\"}],[\"iphone17-promax\",\"gpu\",{\"value\":5959,\"sourceUrl\":\"https://www.notebookcheck.net/Setting-new-battery-life-records-Apple-iPhone-17-Pro-Max-smartphone-review.1148795.0.html\",\"testedConfiguration\":\"A19 Pro 6-Core GPU, A19 Pro, 256 GB NVMe\"}]]")
+          count=0
+          for mid,key,obs in rows:
+              matches=[m for m in d['models'] if m['modelId']==mid]
+              assert len(matches)==1 and matches[0]['brand']=='Apple'
+              m=matches[0]['measurements']
+              assert key!='wifi' or 'wifi_unspecified' not in m
+              if key in m:
+                  assert m[key]==obs,('Existing evidence differs; review rather than overwrite',mid,key)
+              else:
+                  m[key]=obs
+                  count+=1
+          a,b=[next(m['measurements'] for m in d['models'] if m['modelId']==mid) for mid in ['iphone16-promax','iphone17-promax']]
+          assert a['gpu']['value']==4739 and b['gpu']['value']==5959
+          assert a['wifi']['value']==20.8 and b['wifi']['value']==28.6
+          for m in old['models']:
+              new=next(n for n in d['models'] if n['modelId']==m['modelId'])
+              for k,v in m['measurements'].items():
+                  assert new['measurements'][k]==v,('Existing observation changed',m['modelId'],k)
+          assert len(old['models'])==len(d['models'])
+          assert all(d[k]==v for k,v in old.items() if k!='models')
+          assert sum(len(m['measurements']) for m in d['models'])-sum(len(m['measurements']) for m in old['models'])==count
+          if count:
+              p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          report={'batch':'B66.02','checkedOn':'2026-12-15','added':count,'source':rows[0][2]['sourceUrl'],'observations':rows,'existingRecordsPreserved':True,'scoreApproval':False,'ledgerDatePreserved':True,'limitations':'Same named published test families; separate review dates, exact builds and local variants not confirmed.'}
+          Path(os.environ['RUNNER_TEMP'],'b6603-evidence-review','recovery.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('PASS B66.02 added',count,'observations; existing ledger metadata and scoring gates unchanged')
+          PY_B6602
+          git diff --check
+      - name: Compile and build
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Validate actual Apple comparison in browsers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b6603-pw" "$RUNNER_TEMP/b6603-evidence-review"
+          npm install --prefix "$RUNNER_TEMP/b6603-pw" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/b6603-pw/node_modules/.bin/playwright" install --with-deps chromium
+          cat > "$RUNNER_TEMP/b6603-pw/test.cjs" <<'JS_B6602'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+          const out=path.join(process.env.RUNNER_TEMP,'b6603-evidence-review');fs.mkdirSync(out,{recursive:true});
+          const results=[];
+          (async()=>{const browser=await chromium.launch({headless:true});try{
+          for(const width of [1440,390])for(const lang of ['en','de'])for(const region of ['US','UK','DE'])for(const mode of ['generations','match']){
+          const tag=[width,lang,region,mode].join('-'),page=await browser.newPage({viewport:{width,height:width===390?844:1000}}),errors=[];
+          page.on('pageerror',e=>errors.push(e.message));
+          try{
+          await page.addInitScript(lang=>localStorage.setItem('onocra.site.language.v1',lang),lang);
+          const q=new URLSearchParams({mode,cat:'phones',region,model:'iphone17-promax',compare:'iphone16-promax',prio:'battery,camera,storage',who:'adult',lang});
+          const response=await page.goto('http://127.0.0.1:4173'+(lang==='de'?'/de':'')+'/phones/reviews/verdict/?'+q,{waitUntil:'domcontentloaded'});assert.ok(response?.ok());
+          const verdict=page.locator('#s5-verdict'),board=verdict.locator('[data-b65-verdict]').first();
+          await board.waitFor({state:'attached'});assert.equal(await board.getAttribute('data-b65-primary'),'iphone17-promax');assert.equal(await board.getAttribute('data-b65-alternative'),'iphone16-promax');
+          assert.equal(await page.locator('#s5-gl .gl7-card').first().getAttribute('data-b63-schema'),'24');assert.equal(await page.locator('#s5-vm .b64-card').first().getAttribute('data-b64-schema'),'15');
+          if(await verdict.getAttribute('open')===null)await verdict.locator(':scope > summary').click();
+          await board.waitFor({state:'visible'});
+          assert.equal(await board.getAttribute('data-b65-scored'),'no');assert.equal(await board.locator('[data-b65-score]').count(),0);
+          assert.equal(await board.locator('[data-b65-priority]').count(),3);
+          assert.deepEqual(await board.locator('[data-b65-priority]').evaluateAll(xs=>xs.map(x=>x.getAttribute('data-b65-priority'))),['battery','camera','storage']);
+          assert.ok(await board.locator('[data-b63-chart]').count()>0);
+          const pics=board.locator('.b65-phones .gl7-photo');assert.equal(await pics.count(),2);const a=await pics.nth(0).boundingBox(),b=await pics.nth(1).boundingBox();assert.ok(a&&b&&Math.abs(a.y-b.y)<15&&a.x+a.width<=b.x+1);
+          for(let i=0;i<2;i++){const name=await board.locator('.b65-phones .gl7-phone-info strong').nth(i).boundingBox(),pic=await pics.nth(i).boundingBox();assert.ok(name&&pic&&name.y>=pic.y+pic.height-2);}
+          const price=board.locator('[data-b65-price]');assert.ok(await price.count()===1);if(await price.getAttribute('data-b65-price')==='unmatched')assert.equal(await price.locator('.b65-track').count(),0);
+          assert.equal(await board.locator('.b65-links a').count(),2);
+          const glRoot=page.locator('#s5-gl');
+          if(await glRoot.getAttribute('open')===null)await glRoot.locator(':scope > summary').click();
+          const recovered=glRoot.locator('.gl7-card').first(),battery=recovered.locator('[data-b63-highlight="battery"]'),brightness=recovered.locator('[data-b63-highlight="brightness"]');
+          await battery.waitFor({state:'visible'});await brightness.waitFor({state:'visible'});
+          assert.ok((await battery.innerText()).includes(region==='US'?'39':'37'));assert.ok((await battery.innerText()).includes('33'));
+          assert.ok((await brightness.innerText()).replace(/[,\.]/g,'').includes('3000'));
+          await recovered.locator('[data-b63-summary]').screenshot({path:path.join(out,tag+'-gl-recovered.png')});
+          const lab=recovered.locator('[data-b63-lab]');
+          if(await lab.getAttribute('open')===null)await lab.locator(':scope > summary').click();
+          await lab.waitFor({state:'visible'});
+          assert.equal(await lab.locator('[data-b63-chart]').count(),4);
+          const labText=(await lab.innerText()).replace(/[,\.]/g,'');
+          for(const v of ['4739','5959','208','286','257','375'])assert.ok(labText.includes(v),'Missing independent comparison '+v);
+          await lab.screenshot({path:path.join(out,tag+'-independent-measurements.png')});
+          const vmRoot=page.locator('#s5-vm');
+          if(await vmRoot.getAttribute('open')===null)await vmRoot.locator(':scope > summary').click();
+          const vm=vmRoot.locator('.b64-card').first();
+          for(const [area,topic] of [['performance','gpu'],['battery','endurance']]){
+            const button=vm.locator('[data-vm16-go="1:'+area+'"]');
+            if(await button.getAttribute('aria-expanded')!=='true')await button.click();
+            const item=vm.locator('[data-b64-topic="'+topic+'"]');
+            await item.waitFor({state:'visible'});
+            assert.ok(await item.locator('[data-b63-chart]').count()>=1);
+            await item.screenshot({path:path.join(out,tag+'-vm-'+topic+'.png')});
+          }
+
+          
+          assert.equal(errors.length,0,errors.join('\n'));
+          await board.locator('.b65-hero').screenshot({path:path.join(out,tag+'-hero.png')});
+          if(region==='US')await board.screenshot({path:path.join(out,tag+'-verdict.png')});
+          results.push({tag,text:await board.innerText(),price:await price.getAttribute('data-b65-price')});console.log('PASS',tag);
+          }catch(e){await page.screenshot({path:path.join(out,tag+'-failure.png')}).catch(()=>{});throw e;}finally{await page.close();}
+          }
+          }finally{fs.writeFileSync(path.join(out,'verdict-review.json'),JSON.stringify(results,null,2));await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});
+          JS_B6602
+          python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b6603-evidence-review/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/phones/reviews/verdict/ -o /dev/null 2>/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then cat "$RUNNER_TEMP/b6603-evidence-review/server.log"; exit 1; fi
+          node "$RUNNER_TEMP/b6603-pw/test.cjs"
+      - name: Prepare GL editorial readiness and proposed incremental rubric
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS_B6603'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {appleRegionalData} from './src/data/appleRegionalData.ts';
+          import {B52_GL_SCHEMA,b52CategoryScore,b52Total} from './src/lib/scoreAssessmentB52.ts';
+          const ledger=JSON.parse(fs.readFileSync('src/data/phones/phoneBenchmarkEvidenceB53.json','utf8'));
+          const out=path.join(process.env.RUNNER_TEMP,'b6603-evidence-review');
+          fs.mkdirSync(out,{recursive:true});
+          const primary='iphone17-promax',alternative='iphone16-promax';
+          const models=[alternative,primary];
+          const observations=Object.fromEntries(models.map(id=>[id,ledger.models.find(m=>m.modelId===id)?.measurements]));
+          for(const id of models)assert.ok(observations[id]);
+          const schema=B52_GL_SCHEMA;
+          assert.equal(schema.reduce((n,c)=>n+c.weight,0),100);
+          assert.equal(schema.reduce((n,c)=>n+c.keys.length,0),24);
+          // Draft allocation, NOT approved B52 rubric or scores. No production score ledger is written.
+          const proposal={
+            performance:{chipset:3,ram:4,storage:3,cpuTest:8,gpuTest:7},
+            camera:{cameras:6,zoom:4,cameraTest:6,videoTest:4},
+            battery:{battery:3,charging:3,enduranceTest:6,fullChargeTest:3},
+            display:{display:4,refresh:4,brightness:7},
+            software:{software:3,support:5,security:2},
+            design:{dimensions:4,connectivity:3,ipRating:3,sim:2,network:3}
+          };
+          const method={
+            chipset:'Architecture and distinct capabilities only; do not re-award CPU/GPU improvements.',
+            ram:'Same configuration; measured hardware is not proof of every regional retail SKU.',
+            storage:'Compare maximum internal storage options, not the capacity bought at a given price.',
+            cpuTest:'Single and multi-core results assessed together; no double counting.',
+            gpuTest:'Same named graphics workload; exact build, test and variant validation required.',
+            cameras:'Actual camera hardware or new capture capability; megapixels are not image-quality scores.',
+            zoom:'Distinguish optical lens magnification, sensor crop and digital zoom; mixed trade-offs possible.',
+            cameraTest:'Matched practical image quality under documented conditions.',
+            videoTest:'Matched practical video quality; recording-mode specifications are not measured quality.',
+            battery:'Rated playback is a specification claim; do not duplicate measured endurance points.',
+            charging:'Compare stated charge-to-50% conditions; include adapter requirement.',
+            enduranceTest:'Comparable browser/brightness/protocol and tested regional hardware.',
+            fullChargeTest:'Matched full-charge time, not estimated time to 50%.',
+            display:'Size, resolution and panel changes; brightness and refresh scored elsewhere.',
+            refresh:'Like-for-like supported refresh; unchanged upper rating is not proof all behaviour is unchanged.',
+            brightness:'Compare the same brightness mode; rated peak is not measured sustained brightness.',
+            software:'Compare actual capabilities for both models on a documented software version.',
+            support:'Compare documented remaining support commitments; do not infer dates from model age.',
+            security:'Document meaningful differences in security capabilities; same biometric listing alone is limited.',
+            dimensions:'Weight, thickness and handling; show gains or drawbacks rather than assuming bigger is better.',
+            connectivity:'Useful distinct connection capabilities; no duplication of mobile-network or SIM rows.',
+            ipRating:'Same laboratory rating is no documented rating leap; not permanent waterproofing.',
+            sim:'Local physical/eSIM capability and practical compatibility.',
+            network:'Exact regional network capabilities and carrier limitations; no unsupported coverage claims.'
+          };
+          const labKeys={cpuTest:['single','multi'],gpuTest:['gpu'],enduranceTest:['wifi'],ram:['single','multi']};
+          const record=(id,market,key)=>{
+            const model=appleRegionalData[id],region=model?.regions?.[market];
+            const row=key==='sim'||key==='network'?region?.[key]:region?.specifications?.[key]??model?.common?.[key];
+            if(row?.publicationApproved!==true||typeof row.value!=='string'||!row.source)return null;
+            return {value:row.value,source:row.source,scope:row.scope,checkedAt:row.checkedAt,note:row.note};
+          };
+          const lab=(id,key)=>{
+            const ks=labKeys[key];if(!ks||ks.some(k=>!observations[id][k]))return null;
+            if(key==='ram'){
+              const rs=ks.map(k=>observations[id][k].testedConfiguration.match(/\b(\d+(?:\.\d+)?)\s*GB RAM\b/i)?.[1]);
+              if(!rs[0]||rs.some(x=>x!==rs[0]))return null;
+              return {value:rs[0]+' GB RAM in tested units',observations:ks.map(k=>({metric:k,...observations[id][k]}))};
+            }
+            return {value:ks.map(k=>k+' '+observations[id][k].value).join('; '),observations:ks.map(k=>({metric:k,...observations[id][k]}))};
+          };
+          const regions=[];
+          for(const market of ['US','UK','DE']){
+            const ctx={primaryId:primary,alternativeId:alternative,region:market,today:new Date().toISOString().slice(0,10)};
+            const categories=schema.map(c=>{
+              assert.deepEqual(Object.keys(proposal[c.key]).sort(),[...c.keys].sort());
+              assert.equal(Object.values(proposal[c.key]).reduce((n,x)=>n+x,0),c.weight);
+              const rows=c.keys.map(key=>{
+                let a=record(alternative,market,key),b=record(primary,market,key),basis='published-spec';
+                if((!a||!b)&&labKeys[key]){a=lab(alternative,key);b=lab(primary,key);basis=key==='ram'?'tested-hardware':'published-lab';}
+                const paired=!!a&&!!b;
+                return {key,proposedMaximum:proposal[c.key][key],basis:paired?basis:null,
+                  status:paired?'paired-evidence-review-required':'missing-paired-evidence',
+                  alternative:a,primary:b,rubricGuidance:method[key],earned:null,scoringApproved:false};
+              });
+              assert.equal(b52CategoryScore(null,ctx,'gl',c.key),null);
+              return {category:c.key,weight:c.weight,paired:rows.filter(r=>r.status==='paired-evidence-review-required').length,total:rows.length,approvedScore:null,rows};
+            });
+            assert.equal(b52Total(null,ctx,'gl'),null);
+            regions.push({market,categories,paired:categories.reduce((n,c)=>n+c.paired,0),total:24,approvedScore:null});
+          }
+          const report={batch:'B66.03',status:'editorial-draft-not-approved',primary,alternative,regions,
+            rubricProposal:{bands:[
+              {fraction:0,label:'No documented incremental benefit (not a missing value)'},
+              {fraction:0.25,label:'Small practical benefit'},
+              {fraction:0.5,label:'Meaningful benefit for relevant users'},
+              {fraction:0.75,label:'Substantial benefit'},
+              {fraction:1,label:'Exceptional, demonstrable improvement'}
+            ],requirements:'Calibrate criterion-specific thresholds and demonstrate practical significance before assigning points; do not use raw percentages as points. Record drawbacks separately; the current B52 engine permits nonnegative points only. Never equate missing evidence with zero. No band assignments are made in this batch.'},
+            prices:'Existing price database and VM scoring gate unchanged.',scoreApproval:false};
+          fs.writeFileSync(path.join(out,'GL-scoring-readiness.json'),JSON.stringify(report,null,2)+'\n');
+          const md=['# B66.03 — GL scoring readiness','Editorial draft only. No awarded points; no scoring gate changes.','',
+          '| Market | Paired evidence | Required fields | Approved score |','|---|---:|---:|---|',
+          ...regions.map(r=>'| '+r.market+' | '+r.paired+' | '+r.total+' | Pending |'),'',
+          'Proposed maximum points by row (not awarded points).',''];
+          for(const c of regions[0].categories){
+            md.push('## '+c.category+' — '+c.weight+' points maximum','| Criterion | Proposed max | US evidence | Assessment rule |','|---|---:|---|---|');
+            for(const r of c.rows)md.push('| '+r.key+' | '+r.proposedMaximum+' | '+r.status+' | '+r.rubricGuidance+' |');
+            md.push('');
+          }
+          md.push('Missing observations by market:');
+          for(const r of regions)md.push('- '+r.market+': '+r.categories.flatMap(c=>c.rows.filter(x=>x.status==='missing-paired-evidence').map(x=>x.key)).join(', '));
+          md.push('','No numeric result is authorised. Draft bands require editorial calibration and evidence/variant validation.');
+          fs.writeFileSync(path.join(out,'GL-scoring-readiness.md'),md.join('\n')+'\n');
+          console.log('PASS B66.03:',regions.map(r=>r.market+' '+r.paired+'/24 paired').join('; '),'no scoring approvals');
+          JS_B6603
+      - name: Publish Apple evidence safely
+        if: inputs.publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=src/data/phones/phoneBenchmarkEvidenceB53.json
+          git add -- "$target"
+          if git diff --cached --quiet; then echo 'B66.02 already applied'; exit 0; fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base=$(git rev-parse HEAD)
+          git commit -m 'B66.03: preserve verified Apple benchmark observations'
+          candidate=$(git rev-parse HEAD)
+          # Never overwrite another workstream. If main advances, carry only
+          # the reviewed evidence change onto the new base and validate it again.
+          revalidate() (
+            set -euo pipefail
+            pnpm install --frozen-lockfile
+            pnpm run build
+            python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b6603-evidence-review/revalidation-server.log" 2>&1 &
+            server=$!
+            trap 'kill "$server" 2>/dev/null || true' EXIT
+            ready=0
+            for i in {1..30}; do
+              if curl -fsS http://127.0.0.1:4173/phones/reviews/verdict/ -o /dev/null 2>/dev/null; then ready=1; break; fi
+              sleep 1
+            done
+            test "$ready" = 1
+            node "$RUNNER_TEMP/b6603-pw/test.cjs"
+          )
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin refs/heads/main
+            remote=$(git rev-parse FETCH_HEAD)
+            if [ "$remote" != "$base" ]; then
+              if ! git diff --quiet "$base" "$remote" -- "$target"; then
+                if git diff --quiet "$candidate" "$remote" -- "$target"; then
+                  echo 'B66.02 identical evidence is already on main.'
+                  exit 0
+                fi
+                echo '::error::The Apple evidence source itself changed on main. Start a fresh workflow dispatch; no remote changes overwritten.'
+                exit 1
+              fi
+              git diff --quiet
+              git diff --cached --quiet
+              git checkout --detach "$remote"
+              git cherry-pick "$candidate"
+              git diff --check "$remote" HEAD
+              test "$(git diff --name-only "$remote" HEAD)" = "$target"
+              base="$remote"
+              candidate=$(git rev-parse HEAD)
+              revalidate
+            fi
+            if git push origin HEAD:main; then
+              echo 'B66.02 published with all concurrent updates preserved.'
+              git rev-parse HEAD
+              exit 0
+            fi
+            git fetch --no-tags origin refs/heads/main
+            if [ "$(git rev-parse FETCH_HEAD)" = "$base" ]; then
+              echo '::error::Push failed without main advancing. Check repository permissions or branch protection.'
+              exit 1
+            fi
+            echo "Main advanced during publication attempt $attempt; checking latest base."
+          done
+          echo '::error::Main is still changing. Start a fresh workflow dispatch when parallel merges finish. No force push attempted.'
+          exit 1
+      - name: Save browser review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: B66-03-Apple-GL-readiness
+          path: ${{ runner.temp }}/b6603-evidence-review/
+          if-no-files-found: warn
+          retention-days: 14

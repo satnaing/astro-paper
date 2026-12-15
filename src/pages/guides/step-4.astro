@@ -250,6 +250,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     "it-support": "IT Support & Troubleshooting",
     "networking-wifi": "Networking & Wi-Fi",
     cybersecurity: "Digital Safety & Cybersecurity",
+    robotics: "Robotics & Automation",
     "learning-certification": "Career & Certification Guidance",
     "general-tech": "General Technology",
   };
@@ -328,6 +329,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     "network-troubleshooting-skills": "Network Troubleshooting",
     "network-security-skills": "Network Security",
     "cybersecurity-foundations": "Cybersecurity Foundations",
+    "robotics-foundations": "Robotics Foundations",
     "account-security-skills": "Account & Password Security",
     "scam-awareness-skills": "Scam & Phishing Awareness",
     "privacy-safety-skills": "Privacy & Device Safety",
@@ -572,6 +574,28 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 
   // Provisional Build My Skills topics, aligned with Step 3 category IDs.
   const BMS_TOPICS: Record<string, IssueCard[]> = {
+    "robotics-foundations": [
+      {
+        id: "robotics-basics",
+        title: "Robots, automation and physical AI",
+        icon: "settings",
+      },
+      {
+        id: "sensing-feedback",
+        title: "Sensors, actuators and feedback",
+        icon: "settings",
+      },
+      {
+        id: "simulation-logic",
+        title: "Programming logic and simulated movement",
+        icon: "settings",
+      },
+      {
+        id: "safety-careers",
+        title: "Industrial safety and further learning",
+        icon: "settings",
+      },
+    ],
     "digital-foundations": [
       { id: "devices-basics", title: "Understanding Devices", icon: "devices" },
       { id: "os-basics", title: "Operating Systems", icon: "software" },
@@ -1263,6 +1287,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       "it-support",
       "networking-wifi",
       "cybersecurity",
+      "robotics",
     ],
   };
 
@@ -1340,6 +1365,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       "network-troubleshooting-skills",
       "network-security-skills",
     ],
+    robotics: ["robotics-foundations"],
     cybersecurity: [
       "cybersecurity-foundations",
       "account-security-skills",
@@ -1389,6 +1415,13 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       "IT Support & Troubleshooting": "IT-Support & Fehlersuche",
       "Networking & Wi‑Fi": "Netzwerke & WLAN",
       "Digital Safety & Cybersecurity": "Digitale Sicherheit & Cybersicherheit",
+      "Robotics & Automation": "Robotik & Automatisierung",
+      "Robotics Foundations": "Grundlagen der Robotik",
+      "Robots, automation and physical AI": "Roboter, Automatisierung und physische KI",
+      "Sensors, actuators and feedback": "Sensoren, Aktoren und Rückkopplung",
+      "Programming logic and simulated movement": "Programmierlogik und simulierte Bewegung",
+      "Industrial safety and further learning": "Industrielle Sicherheit und weiteres Lernen",
+      "Which issue do you need help with for Robotics Foundations?": "Welches Thema der Robotikgrundlagen möchten Sie bearbeiten?",
       "Career & Certification Guidance": "Berufs- & Zertifizierungsberatung",
       "Phones & Tablets": "Smartphones & Tablets",
       "Internet & Wi‑Fi": "Internet & WLAN",

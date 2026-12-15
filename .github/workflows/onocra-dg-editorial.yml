@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "functions/admin/diagnosticsguides.js"
+      - "functions/_lib/dg-eai-handoff.json"
+      - "functions/_lib/dg-bms-focus.json"
+      - "functions/_lib/dg-platform-scope.json"
       - "scripts/test-dg-editorial-inventory.mjs"
       - "functions/admin/diagnosticsguides-review.js"
       - "scripts/test-dg-editorial-audit.mjs"
@@ -11,7 +14,16 @@ on:
       - "functions/admin/diagnosticsguides-quality.js"
       - "scripts/test-dg-editorial-quality.mjs"
       - "scripts/sql/dg-editorial-quality-v1.sql"
+      - "functions/admin/diagnosticsguides-release.js"
+      - "scripts/test-dg-editorial-release.mjs"
+      - "scripts/sql/dg-editorial-release-v1.sql"
       - "src/data/diagnosticsguides/**"
+      - "src/pages/guides/**"
+      - "src/components/DiagnosticsGuides/**"
+      - "src/lib/diagnosticsguides/**"
+      - "scripts/test-dg-knowledge-engine.mjs"
+      - "scripts/test-dg-bms-preview.mjs"
+      - "scripts/test-dg-peer-counselling.mjs"
       - ".github/workflows/onocra-dg-editorial.yml"
   workflow_dispatch:
 
@@ -29,3 +41,7 @@ jobs:
       - run: node scripts/test-dg-editorial-inventory.mjs
       - run: node scripts/test-dg-editorial-audit.mjs
       - run: node scripts/test-dg-editorial-quality.mjs
+      - run: node scripts/test-dg-editorial-release.mjs
+      - run: node scripts/test-dg-knowledge-engine.mjs
+      - run: node scripts/test-dg-bms-preview.mjs
+      - run: node scripts/test-dg-peer-counselling.mjs

@@ -5,6 +5,8 @@ import digital from "@/data/diagnosticsguides/bmsDigitalSkillsAI.json";
 import support from "@/data/diagnosticsguides/bmsITSupport.json";
 import networking from "@/data/diagnosticsguides/bmsNetworkingWiFi.json";
 import security from "@/data/diagnosticsguides/bmsCybersecurity.json";
+import robotics from "@/data/diagnosticsguides/bmsRobotics.json";
+import focus from "../../../functions/_lib/dg-bms-focus.json";
 
 interface Props {
   isGerman: boolean;
@@ -14,10 +16,16 @@ const { isGerman, step5Path } = Astro.props;
 const lang = isGerman ? "de" : "en";
 const t = (en: string, de: string) => (isGerman ? de : en);
 const titles = Object.fromEntries(
-  [digital, support, networking, security].flatMap(c =>
+  [digital, support, networking, security, robotics].flatMap(c =>
     c.lessons.flatMap(l => l.topicKeys.map(key => [key, l.title[lang]]))
   )
 );
+const gatewayOptions = focus.pathways.map(p => ({
+  title: p.title[lang],
+  institutions: p.providerIds.flatMap(id =>
+    focus.providers.filter(provider => provider.id === id).map(provider => provider.title[lang])
+  ),
+}));
 const profileData = careers.pathways.map(p => ({
   id: p.id,
   title: p.title[lang],
@@ -125,6 +133,15 @@ const context = [
     </p>
   </header>
 
+  <section class="peer-fieldset" aria-labelledby="peer-gateway-title">
+    <h4 id="peer-gateway-title">{t("Global education gateway — planned", "Globaler Bildungsweg – geplant")}</h4>
+    <p>{t("Priority foundation areas are open in principle to learners worldwide. These prospective institutions are general information, not personalised recommendations or established partnerships. External access, age requirements, language, costs and recognition require verification. No referral links or learner data are sent.", "Die geplanten Grundlagenangebote richten sich weltweit an Lernende. Diese möglichen Institutionen dienen der allgemeinen Information und sind keine persönlichen Empfehlungen oder bestehenden Partnerschaften. Zugang, Altersanforderungen, Sprache, Kosten und Anerkennung müssen geprüft werden. Es werden keine Vermittlungslinks oder Lernerdaten übermittelt.")}</p>
+    <ul>
+      {gatewayOptions.map(option => (
+        <li><strong>{option.title}</strong>: {option.institutions.join(" · ")}</li>
+      ))}
+    </ul>
+  </section>
   <fieldset class="peer-fieldset">
     <legend>{t("1 · Before you begin", "1 · Vor dem Beginn")}</legend>
     <label for="peer-adult"
@@ -185,8 +202,8 @@ const context = [
       <p>
         {
           t(
-            "Answer at least four of the six items. A pathway needs all three relevant interest answers to be compared. Blank answers are unknown, not zero.",
-            "Beantworten Sie mindestens vier der sechs Fragen. Für einen Vergleich müssen alle drei relevanten Interessen eines Lernwegs beantwortet sein. Leere Antworten gelten als unbekannt, nicht als null."
+            "Answer at least four of the seven items. A pathway needs all three relevant interest answers to be compared. Blank answers are unknown, not zero.",
+            "Beantworten Sie mindestens vier der sieben Fragen. Für einen Vergleich müssen alle drei relevanten Interessen eines Lernwegs beantwortet sein. Leere Antworten gelten als unbekannt, nicht als null."
           )
         }
       </p>
