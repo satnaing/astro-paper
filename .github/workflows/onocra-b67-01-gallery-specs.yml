@@ -45,9 +45,11 @@ jobs:
           assert.equal(samsung.length,12);
           const samsungC=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704C.json','utf8'));
           assert.equal(samsungC.length,19);
-          const supplemental=[...apple,...samsung,...samsungC];
+          const samsungD=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704D.json','utf8'));
+          assert.equal(samsungD.length,40);
+          const supplemental=[...apple,...samsung,...samsungC,...samsungD];
           const supplementalModels=new Map(supplemental.map(e=>[e.modelId,e]));
-          assert.equal(supplementalModels.size,47);
+          assert.equal(supplementalModels.size,87);
           for(const e of supplemental){
             assert.equal(e.field,'videoCapability');
             assert.equal(e.publicationApproved,false);
@@ -83,6 +85,10 @@ jobs:
                     assert.equal(new Set(fields.map(f=>f.key)).size,26);
                     assert.equal(fields.filter(f=>f.gl).length,24);
                     assert.equal(new Set(fields.flatMap(f=>f.vm)).size,11);
+                    if(card.brand==='Samsung'){
+                      const video=fields.find(f=>f.key==='videoCapability');
+                      assert.ok(video&&(video.primary||video.references.length||video.measurements.length),'Samsung recording coverage gap '+card.id+' '+market);
+                    }
                     const supplementalSpec=supplementalModels.get(card.id);
                     if(supplementalSpec){
                       const video=fields.find(f=>f.key==='videoCapability');
