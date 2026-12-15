@@ -39,7 +39,21 @@ assert.match(ok.headers.get("Cache-Control"), /no-store/);
 assert.match(ok.headers.get("X-Robots-Tag"), /noindex/);
 const html = await ok.text();
 assert.match(html, /101 matches/);
-assert.match(html, /Page 1 of 2/);
+const videoCount = rows.filter(r => r.kind === "Video").length;
+const pageSize = 50;
+const videoPages = Math.ceil(videoCount / pageSize);
+assert.ok(html.includes(`Page 1 of ${videoPages}`));
+assert.equal((html.match(/<td>Video<br>/g) || []).length, Math.min(pageSize, videoCount));
+for (let page = 2; page <= videoPages; page++) {
+  const response = await call(origin + "?kind=Video&page=" + page, { headers });
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  assert.ok(body.includes(`Page ${page} of ${videoPages}`));
+  assert.equal((body.match(/<td>Video<br>/g) || []).length, Math.min(pageSize, videoCount - (page - 1) * pageSize));
+}
+const beyondLast = await call(origin + "?kind=Video&page=" + (videoPages + 1), { headers });
+assert.equal(beyondLast.status, 200);
+assert.ok((await beyondLast.text()).includes(`Page ${videoPages} of ${videoPages}`));
 assert.doesNotMatch(html, /correctOptionId|https:\/\/www\.professormesser/);
 const empty = await call(origin + "?q=%3Cscript%3E", { headers });
 const emptyHtml = await empty.text();
