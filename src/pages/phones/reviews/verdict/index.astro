@@ -400,84 +400,61 @@ const ctsComparison = buildCTSComparisonIndex(devices.filter(d=>d.category==='ph
       <div><strong>${safeText(d.name,70)}</strong><small><span class="s5-v18-spec-line">${safeText(meta,85)}</span>${storage?'<span class="s5-v18-starting-label">(starting storage)</span>':''}</small></div>
     </div>`;
   };
+  // ONOCRA_B65_VERDICT_VISUAL — decision presentation; original B44/B52 gates retained.
+  const b65PriorityTitle:Record<string,B63Text>={price:['Price & value','Preis & Nutzen'],battery:['Battery','Akku'],camera:['Camera','Kamera'],ecosystem:['Brand & ecosystem','Marke & Ökosystem'],display:['Display','Bildschirm'],longevity:['Longevity & updates','Langlebigkeit & Updates'],storage:['Storage','Speicher'],gaming:['Gaming','Spiele']};
+  const b65UserFocus=():B63Text=>{
+    if(state.who==='under13')return ['For a child, check parental controls, safety, durability and affordability.','Für ein Kind: Kindersicherung, Sicherheit, Haltbarkeit und Preis prüfen.'];
+    if(state.who==='teen')return ['For a teenager, balance learning, safety, battery life and cost.','Für Jugendliche: Lernen, Sicherheit, Akkulaufzeit und Kosten abwägen.'];
+    if(state.who==='young')return ['For a young adult, balance study, work, entertainment and budget.','Für junge Erwachsene: Studium, Arbeit, Unterhaltung und Budget abwägen.'];
+    if(state.who==='adult')return ['Consider everyday ease of use, readability, accessibility and long-term cost.','Alltagstauglichkeit, Lesbarkeit, Barrierefreiheit und langfristige Kosten beachten.'];
+    return ['Choose the improvements you would actually use.','Wählen Sie die Verbesserungen, die Sie tatsächlich nutzen würden.'];
+  };
+  const b65Fact=(r:B63Pair,primary:any,other:any)=>`<article class="b65-fact"><h4>${b63T(r.title)}</h4><strong class="b65-stat">${b63T(r.change)}</strong>${r.bars?b63Bars(r,primary,other):''}<p>${b63T(r.benefit)}</p>${r.note?`<small class="b65-note">${b63T(r.note)}</small>`:''}${b63Source(r)}</article>`;
+  const b65Price=(primary:any,other:any):string=>{
+    const p=b44Pair(primary,other);
+    if(!p)return `<div class="b65-price" data-b65-price="unmatched"><h4>${b30Text('Price difference','Preisunterschied')}</h4><p>${b30Text('No matching current price pair. Compare actual offers before paying extra.','Kein aktuelles vergleichbares Preispaar. Vor Mehrkosten tatsächliche Angebote vergleichen.')}</p></div>`;
+    if(!(Number.isFinite(p.a.amount)&&Number.isFinite(p.b.amount)&&p.a.amount>0&&p.b.amount>0))return '';
+    const max=Math.max(p.a.amount,p.b.amount),bar=(d:any,n:number,side:string)=>`<div class="b65-price-row"><span>${safeText(d.name,70)}</span><b>${b64Money(n)}</b><span class="b65-track" aria-hidden="true"><i class="${side}" style="width:${(n/max*100).toFixed(2)}%"></i></span></div>`;
+    return `<div class="b65-price" data-b65-price="matched"><h4>${b30Text('Price difference','Preisunterschied')}</h4><strong class="b65-stat">${b64SignedMoney(p.diff)} · ${esc(b63Signed(b63Pct(p.b.amount,p.a.amount)))}%</strong>${bar(other,p.b.amount,'alternative')}${bar(primary,p.a.amount,'primary')}<p class="b65-note">${esc(b44StorageLabel(p.a.storageGB))} · ${p.a.track==='new'?b30Text('New','Neu'):b30Text('Refurbished','Generalüberholt')}${p.a.grade?' · '+esc(p.a.grade):''} · ${esc(p.a.observedOn)} / ${esc(p.b.observedOn)}</p><small class="b65-note">${p.overseas?b30Text('Includes an overseas estimate, not a local offer.','Enthält einen Auslandsschätzwert, kein lokales Angebot.'):b30Text('Dated indicative references, not confirmed checkout prices.','Datierte Richtpreise, keine bestätigten Kaufpreise.')}</small></div>`;
+  };
+  const b65Priorities=(primary:any,other:any,all:B63Pair[])=>{
+    const pair=b44Pair(primary,other);
+    const items=vmPriorityOrder.map((id,index)=>{
+      const title=b65PriorityTitle[id]||[id,id] as B63Text;
+      const matches=all.filter(r=>(b64PriorityFields[id]||[]).includes(r.key));
+      const change=matches.find(r=>r.highlight&&r.direction!=='same')||matches.find(r=>r.kind==='lab'&&r.direction!=='same')||matches.find(r=>r.direction!=='same');
+      const unchanged=matches.find(r=>r.direction==='same');
+      const content=id==='price'&&pair?`<strong>${b64SignedMoney(pair.diff)}</strong><small>${b30Text('Indicative difference; see price basis above.','Richtpreisdifferenz; siehe Preisbasis oben.')}</small>`:change?`<strong>${b63T(change.title)}: ${b63T(change.change)}</strong><small>${b63T(change.benefit)}</small>`:unchanged?`<small>${b63T(unchanged.title)}: ${b30Text('same listed feature; other benefits not established.','Gleiche Angabe; weitere Vorteile nicht belegt.')}</small>`:`<small>${b30Text('Not enough comparable evidence to favour either phone.','Nicht genügend Vergleichsbelege, um ein Gerät zu bevorzugen.')}</small>`;
+      return `<div class="b65-priority" data-b65-priority="${esc(id)}"><span class="b65-rank">${index+1}</span><div><h5>${b63T(title)}</h5>${content}</div></div>`;
+    });
+    return items.length?`<section class="b65-priorities"><h4>${b30Text('Your priorities, in order','Ihre Prioritäten in Reihenfolge')}</h4>${items.join('')}</section>`:'';
+  };
   const pairDashboard = (primary:any, alternatives:any[], automatic=false):string => {
-    if (!alternatives.length) return `<div class="s5-v16-no-pair"><p>Select an alternative to see ONOCRA's comparison and recommendation.</p><a href="${esc(stepUrl('models',state))}">Choose phones to compare →</a></div>`;
-    const partDefs = [
-      {key:'technical', label:'What has changed (GL)', color:'#329581'},
-      {key:'value', label:'Worth the price (VM)', color:'#e3a044'},
-      {key:'fit', label:'Your priorities & fit', color:'#6b94d9'},
-      {key:'ownership', label:'Long-term usefulness', color:'#999cbb'},
-    ] as const;
+    if(!alternatives.length)return `<div class="s5-v16-no-pair"><a href="${esc(stepUrl('models',state))}">${b30Text('Choose phones to compare','Geräte zum Vergleich auswählen')} ↗</a></div>`;
     return `<div class="s5-v16-boards">${alternatives.slice(0,2).map((other:any,index:number)=>{
-      const scores=pairScores(primary,other);
-      const reason=pairReason(primary,other);
-      const price=vmPricePair(primary,other);
-      const validatedValue=vmVerifiedVerdict(primary,other,price,vmTotal(primary,other),glIndexScore(primary,other));
-      const ready=scores.total!==null && !!validatedValue;
-      const circle=ready?Math.max(0,Math.min(100,scores.total as number)):0;
-      const editorial=qualitativePhoneVerdictB51({primary,alternative:other,region:state.region,referencePair:b44Pair(primary,other),
-        priorities:vmPriorityOrder,buying,budget:state.budget,field:glField,today:b44Today(),
-        reviewFor:b50ReviewFor,legacyFor:reviewsForModel});
-      const buyerResult=ready
-        ? buying ? safeText(validatedValue.verdict,190) : 'Reviewed comparison ready for your technical assessment'
-        : b30Text(editorial.headline.en,editorial.headline.de);
-      const buyerMeaning=ready
-        ? buying ? safeText(validatedValue.takeaway,560)
-          : `The reviewed evidence provides a technical and value comparison for ${safeText(primary.name,55)} and ${safeText(other.name,55)}. The detailed GL and VM reports explain the differences and price context.`
-        : b30Text(editorial.advice.en,editorial.advice.de);
-      const evidenceSummary=`<div class="b32-verdict-evidence" data-b51-verdict data-no-translate>
-        <p class="b32-verdict-scope">${b30Text(editorial.scope.en,editorial.scope.de)}</p>
-        <p data-b52-score-status data-no-translate>${b30Text(
-          "Numerical evidence readiness: GL "+GL6.filter(c=>!!glCheckedScore(primary,other,c)).length+"/6 · VM "+VM4.filter(c=>!!vmCategory(primary,other,c)).length+"/4 approved areas. These are evidence counts, not scores. Conditional prices cannot unlock a numerical buying verdict.",
-          "Freigabestand der Zahlenbelege: GL "+GL6.filter(c=>!!glCheckedScore(primary,other,c)).length+"/6 · VM "+VM4.filter(c=>!!vmCategory(primary,other,c)).length+"/4 freigegebene Bereiche. Dies sind Belegzahlen, keine Wertungen. Bedingte Preise erlauben kein numerisches Kaufurteil.")}</p>
-        <section><h4>${b30Text('GL · documented differences','GL · dokumentierte Unterschiede')}</h4>
-          ${editorial.facts.length?editorial.facts.map(f=>`<div class="b32-gl-fact"><strong>${b30Text(f.label.en,f.label.de)}</strong>
-            <span>${safeText(primary.name,75)}: ${esc(f.a.value)}</span><span>${safeText(other.name,75)}: ${esc(f.b.value)}</span>
-            <small>${f.referenceOnly?b30Text('Manufacturer source-market reference; local SKU not confirmed.','Herstellerangabe zum Quellmarkt; lokale Variante nicht bestätigt.'):b30Text('Published specification; real-world advantage not inferred.','Veröffentlichte Spezifikation; kein abgeleiteter Praxisvorteil.')}</small>
-            <a href="${esc(f.a.source)}" target="_blank" rel="noopener noreferrer">${b30Text('Primary source','Quelle Hauptmodell')} ↗</a> · <a href="${esc(f.b.source)}" target="_blank" rel="noopener noreferrer">${b30Text('Alternative source','Quelle Alternative')} ↗</a></div>`).join(''):`<p>${b30Text('No distinct like-for-like specification is established in the available fields.','Keine eindeutigen Unterschiede in den verfügbaren vergleichbaren Angaben belegt.')}</p>`}
-        </section>
-        <section><h4>${b30Text('VM · price and value','VM · Preis und Nutzen')}</h4><p>${b30Text(editorial.priceText.en,editorial.priceText.de)}</p></section>
-        <section><h4>${b30Text('Attributed review context · '+editorial.coverage+'/2 models','Zugeordneter Testkontext · '+editorial.coverage+'/2 Modelle')}</h4>
-          ${renderB51ReviewContext(editorial,b30Text)}
-          <small>${b30Text('Separate review findings are not a head-to-head benchmark. Full source details in Independent reviews below.','Einzeltests sind kein direkter Vergleichstest. Vollständige Quellenangaben unten bei Unabhängige Tests.')}</small>
-        </section>
-        ${renderB51PriorityContext(editorial,b30Text)}
-      </div>`;
-      const leading=vmLeadPriorities.length?vmPriorityStrip(true):`<a href="${esc(stepUrl('priorities',state))}">Choose your priorities →</a>`;
-      return `<article class="s5-v16-board" aria-label="ONOCRA Verdict comparison with ${safeText(other.name,60)}">
-        <div class="s5-v16-board-head"><span class="s5-v16-board-tag">${automatic?"AUTOMATIC PREVIOUS-GENERATION REFERENCE":`SELECTED ALTERNATIVE ${index+1}`}</span></div>
-        <div class="s5-v16-main-grid">
-          <section class="s5-v16-visual" aria-label="Side by side phone comparison">
-            <h3>AT A GLANCE · SIDE-BY-SIDE</h3>
-            <div class="s5-v16-phones">${verdictPhoneCard(primary,'primary')}<span class="s5-v16-vs" aria-label="versus">VS</span>${verdictPhoneCard(other,'alternative')}</div>
-          </section>
-          <section class="s5-v16-summary" aria-label="Overall comparison score and weighted breakdown">
-            <div class="s5-v16-summary-top"><div class="s5-v16-orbit ${!ready?'is-unscored':''}" style="--s5-v16-angle:${circle*3.6}deg" role="img" aria-label="${ready?`${circle} out of 100`:'Comparison score not yet validated'}"><div><strong>${ready?circle:'—'}</strong><small>/100</small></div></div>
-              <div><span>ONOCRA comparison score</span><b ${ready?'':'data-no-translate'}>${ready?'Validated result':b30Text('Qualitative verdict · numerical score pending','Qualitatives Urteil · Zahlenwertung offen')}</b><small>${buying?'For your needs and budget':'For technical exploration'}</small></div></div>
-            <div class="s5-v16-factor-list">${partDefs.map(part=>{
-              const earned=ready?scores.earned[part.key]:null,weight=mix[part.key];
-              return `<div class="s5-v16-factor"><div><span>${part.label}</span><b>${earned===null?'—':earned}<small>/${weight}</small></b></div><div class="s5-v16-track" role="img" aria-label="${earned===null?'Awaiting validated points':`${earned} of ${weight} points`}">${earned!==null?`<i style="width:${weight?Math.min(100,earned/weight*100):0}%;background:${part.color}"></i>`:''}</div></div>`;
-            }).join('')}</div>
-          </section>
-        </div>
-        <div class="s5-v16-recommendation">
-          <span class="s5-v16-recommendation-symbol" aria-hidden="true">⚖</span>
-          <div class="s5-v16-recommendation-text">
-            <span class="s5-v16-overline">ONOCRA'S RECOMMENDATION FOR YOU</span>
-            <h3 ${ready?'':'data-no-translate'}>${buyerResult}</h3>
-            <p ${ready?'':'data-no-translate'}>${buyerMeaning}</p>
-          </div>
-          <aside class="s5-v16-priority-aside"><strong>${vmLeadPriorities.length?`Your top ${vmLeadPriorities.length} ${vmLeadPriorities.length===1?'priority':'priorities'}`:'Your priorities'}</strong>
-            ${leading}<p>${buying?'These preferences guide what counts as a worthwhile improvement. We consider them together, not just your first choice.':'Your preferences still matter, even when your journey focuses on technical differences.'}</p></aside>
-          ${evidenceSummary}
-          <details class="s5-v16-why"><summary>Why we say this <span aria-hidden="true">⌄</span></summary>
-            <div class="s5-v16-why-body">
-              <section><h4>What has changed · Generational Leap</h4><p>${reason.tech}</p></section>
-              <section><h4>Is it worth the price? · Value Matrix</h4><p>${reason.value}</p></section>
-            </div>
-          </details>
-        </div>
-        <p class="s5-v17-evidence-pointer">You'll find the full technical comparison in <strong>Generational Leap (GL)</strong> and the price-and-benefit assessment in <strong>Value Matrix (VM)</strong> below.</p>
+      const scores=pairScores(primary,other),price=vmPricePair(primary,other),gl=glIndexScore(primary,other),vm=vmTotal(primary,other);
+      const validated=vmVerifiedVerdict(primary,other,price,vm,gl);
+      const ready=scores.total!==null&&Number.isFinite(scores.total)&&!!validated&&Object.values(scores.earned).every(n=>typeof n==='number'&&Number.isFinite(n));
+      const editorial=qualitativePhoneVerdictB51({primary,alternative:other,region:state.region,referencePair:b44Pair(primary,other),priorities:vmPriorityOrder,buying,budget:state.budget,field:glField,today:b44Today(),reviewFor:b50ReviewFor,legacyFor:reviewsForModel});
+      const all=GL6.flatMap(cat=>b63Rows(primary,other,cat));
+      const highlights=b63Highlights(primary,other);
+      const laboratory=all.filter(r=>r.kind==='lab'&&r.direction!=='same');
+      const priorityOrder=vmPriorityOrder.flatMap(id=>b64PriorityFields[id]||[]);
+      const rank=(r:B63Pair)=>{const k=priorityOrder.indexOf(r.key);return k<0?100:k;};
+      const facts=[...highlights,...laboratory].sort((a,b)=>rank(a)-rank(b));
+      const distinct=facts.filter((r,i)=>facts.findIndex(x=>x.key===r.key&&x.title[0]===r.title[0])===i).slice(0,3);
+      const pair=b44Pair(primary,other);
+      const guidance=ready&&validated?`<h3>${safeText(validated.verdict,190)}</h3><p>${safeText(validated.takeaway,470)}</p>`:`<h3>${b30Text(editorial.headline.en,editorial.headline.de)}</h3><p>${buying?b30Text(editorial.advice.en,editorial.advice.de):b30Text('Keep your current phone unless a documented change would solve a real need. Compare the differences below before deciding.','Behalten Sie Ihr Gerät, wenn keine belegte Änderung einen tatsächlichen Bedarf erfüllt. Vergleichen Sie die Unterschiede unten.')}</p>`;
+      const scoreParts=[{key:'technical',title:['Technical progress','Technischer Fortschritt']},{key:'value',title:['Value','Preis & Nutzen']},{key:'fit',title:['Personal fit','Persönliche Eignung']},{key:'ownership',title:['Long-term use','Langfristige Nutzung']}] as const;
+      return `<article class="b65-board" data-b65-verdict data-b65-primary="${esc(primary.id)}" data-b65-alternative="${esc(other.id)}" data-b65-scored="${ready?'yes':'no'}" data-no-translate>
+        <header class="b65-header"><small>${automatic?b30Text('Previous generation','Vorgängergeneration'):b30Text('Selected alternative','Gewählte Alternative')} ${index+1} · ${safeText(region.label,50)}</small><h3>${b30Text('Your ONOCRA Verdict','Ihr ONOCRA Urteil')}</h3></header>
+        <div class="b65-hero"><div class="b65-phones">${gl7Phone(primary,'primary')}<span class="b65-vs">VS</span>${gl7Phone(other,'alternative')}</div><div class="b65-guidance" data-b65-guidance>${guidance}<p>${b63T(b65UserFocus())}</p>${!ready?`<small class="b65-note">${b30Text('Conditional guidance, not a reviewed overall winner.','Bedingte Orientierung, kein geprüfter Gesamtsieger.')}</small>`:''}</div></div>
+        ${b65Price(primary,other)}
+        ${distinct.length?`<section class="b65-reasons"><h4>${b30Text('Key differences that can matter','Wichtige Unterschiede für den Alltag')}</h4><div class="b65-grid">${distinct.map(r=>b65Fact(r,primary,other)).join('')}</div></section>`:''}
+        ${b65Priorities(primary,other,all)}
+        ${ready?`<section class="b65-scores" data-b65-score><h4>${b30Text('Reviewed ONOCRA score','Geprüfte ONOCRA Wertung')}</h4><strong class="b65-stat">${scores.total}/100</strong>${scoreParts.map(part=>{const n=scores.earned[part.key],weight=mix[part.key];if(n===null||!Number.isFinite(n))return '';return `<div class="b65-price-row"><span>${b63T([...part.title] as B63Text)}</span><b>${n}/${weight}</b><span class="b65-track"><i class="primary" style="width:${weight?Math.min(100,n/weight*100):0}%"></i></span></div>`;}).join('')}</section>`:`<p class="b65-note" data-b52-score-status>${b30Text('No overall numerical score yet. See the GL and VM reports for supported differences and costs.','Noch keine numerische Gesamtwertung. Belegte Unterschiede und Kosten finden Sie in GL und VM.')}</p>`}
+        <details class="b65-review"><summary>${b30Text('Independent review context','Einordnung unabhängiger Tests')}</summary><div data-b51-verdict>${renderB51ReviewContext(editorial,b30Text)}<small class="b65-note">${b30Text('Separate reviews are not a head-to-head test.','Einzeltests sind kein direkter Vergleichstest.')}</small></div></details>
+        <div class="b65-links"><a href="#s5-gl">${b30Text('Explore technical differences (GL)','Technische Unterschiede (GL)')} ↘</a><a href="#s5-vm">${b30Text('Explore price and benefits (VM)','Preis und Vorteile (VM)')} ↘</a></div>
       </article>`;
     }).join('')}</div>`;
   };
@@ -3115,4 +3092,35 @@ html[data-theme="dark"] #verdict #s5-gl .b63-delta,html.dark #verdict #s5-gl .b6
 #verdict .b64-card .b63-bars{min-width:0}
 @media(max-width:900px){#verdict .b64-hero{grid-template-columns:1fr}}
 @media(max-width:600px){#verdict .b64-detail-grid,#verdict .b64-priority-grid{grid-template-columns:1fr;padding:.6rem}#verdict .b64-phones{padding:.6rem}#verdict .b64-card .b64-prices,#verdict .b64-card .b64-topic{padding:.7rem}#verdict .b64-card .vm16-area-grid{grid-template-columns:1fr 1fr}#verdict .b64-card .vm16-area-info small{font-size:.86rem}}
+</style>
+<style is:global>
+/* B65: consumer verdict, scoped to this panel */
+#verdict .b65-board{min-width:0;border:1px solid #859a8f66;border-radius:14px;padding:1rem;display:grid;gap:1rem;font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+#verdict .b65-header h3,#verdict .b65-guidance h3{font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.25;margin:.25rem 0}
+#verdict .b65-header small,#verdict .b65-note{font-size:.86rem;line-height:1.45;opacity:.9}
+#verdict .b65-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+#verdict .b65-phones{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:.5rem}
+#verdict .b65-phones .gl7-phone{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;min-width:0;min-height:0;padding:0}
+#verdict .b65-phones .gl7-photo{height:clamp(120px,15vw,215px)!important;width:100%;max-width:100%}
+#verdict .b65-phones .gl7-phone-info{align-items:center!important;text-align:center!important;width:100%}
+#verdict .b65-phones .gl7-phone-info strong{font-size:clamp(16px,1.6vw,23px)!important;color:inherit!important}
+#verdict .b65-vs{align-self:center;font-weight:750}
+#verdict .b65-guidance,#verdict .b65-price,#verdict .b65-fact,#verdict .b65-priorities,#verdict .b65-scores,#verdict .b65-review{border:1px solid #859a8f66;border-radius:10px;padding:1rem;min-width:0}
+#verdict .b65-guidance p,#verdict .b65-fact p{margin:.55rem 0;line-height:1.5}
+#verdict .b65-board h4{font-size:1.15rem;margin:0 0 .5rem}
+#verdict .b65-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+#verdict .b65-stat{display:block;font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:750;font-variant-numeric:tabular-nums;line-height:1.3;margin:.4rem 0}
+#verdict .b65-price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .6rem;margin:.65rem 0}
+#verdict .b65-track{grid-column:1/-1;height:12px;background:#9aa8af33;border-radius:4px;overflow:hidden}
+#verdict .b65-track i{height:100%;display:block;background:#889ba4;border-radius:4px}
+#verdict .b65-track .primary{background:#347960}
+#verdict .b65-priority{display:flex;align-items:flex-start;gap:.7rem;padding:.6rem 0;border-top:1px solid #859a8f55}
+#verdict .b65-rank{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#397761;color:white;font-size:.9rem;font-weight:700}
+#verdict .b65-priority h5{font-size:1rem;margin:0}
+#verdict .b65-priority strong,#verdict .b65-priority small{display:block;font-size:.92rem}
+#verdict .b65-review summary{cursor:pointer;font-weight:700}
+#verdict .b65-links{display:flex;gap:.75rem;flex-wrap:wrap}
+#verdict .b65-links a{padding:.65rem .8rem;border:1px solid #859a8f88;border-radius:8px;text-decoration:underline;font-weight:650;color:inherit}
+@media(max-width:900px){#verdict .b65-hero{grid-template-columns:1fr}#verdict .b65-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#verdict .b65-board{padding:.7rem}#verdict .b65-grid{grid-template-columns:1fr}#verdict .b65-phones .gl7-photo{height:140px!important}#verdict .b65-guidance,#verdict .b65-price,#verdict .b65-fact,#verdict .b65-priorities,#verdict .b65-review{padding:.75rem}}
 </style>
