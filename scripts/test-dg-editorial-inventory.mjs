@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, buildBmsFocus, buildPlatformScope, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
-assert.equal(rows.length, 380);
+assert.equal(rows.length, 383);
 assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
 assert.ok(rows.every((r) => r.gate === "Held"));
 assert.equal(rows.filter((r) => r.kind === "Video").length, 81);
@@ -29,7 +29,7 @@ const call = (url, options, e = env) => onRequest({ request: new Request(url, op
 const anon = await call(origin);
 assert.equal(anon.status, 401);
 assert.equal(dbReads, 0);
-assert.doesNotMatch(await anon.text(), /380|Editorial queue/);
+assert.doesNotMatch(await anon.text(), /383|Editorial queue/);
 assert.equal((await call(origin, { method: "POST", headers })).status, 405);
 assert.equal((await call("https://preview.pages.dev/admin/diagnosticsguides", { headers })).status, 404);
 assert.equal((await call(origin, { headers }, {})).status, 401);
@@ -92,7 +92,7 @@ assert.equal(focus.providers.length,4);
 assert.ok(focus.pathways.every(p=>p.access==="free" && p.level==="introductory-only" && p.publicationAllowed===false && p.modules.length===4));
 assert.ok(focus.providers.every(p=>p.relationship==="none-established" && p.referralEnabled===false && p.affiliateTracking===false));
 assert.equal(focus.pathways.find(p=>p.id==="BMS-FOCUS-CYBER").existingPeerPathwayId,"PG-SEC");
-assert.equal(focus.pathways.find(p=>p.id==="BMS-FOCUS-ROBOTICS").existingPeerPathwayId,null);
+assert.equal(focus.pathways.find(p=>p.id==="BMS-FOCUS-ROBOTICS").existingPeerPathwayId,"PG-ROBOTICS");
 assert.equal(rows.filter(r=>r.kind==="Priority training pathway").length,2);
 assert.equal(rows.filter(r=>r.kind==="Prospective institution").length,4);
 const focusPage=await call(origin+"?kind=Prospective+institution",{headers});
@@ -138,3 +138,5 @@ for(const r of robotics.filter(r=>r.kind==="Lesson")){
   for(const field of [l.title,l.learn,l.practice.instructions,l.practice.selfCheck,l.assessment.question,l.assessment.explanation])assert.ok(field.en.trim()&&field.de.trim());
   assert.ok(l.sourceIds.every(id=>robotics.some(r=>r.kind==="Source"&&r.id===id)));
 }
+
+assert.equal(rows.filter(r=>r.kind==="Career pathway").length,7);
