@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+import EthicalAIPhase1 from "@/components/DigitalParenting/EthicalAIPhase1.astro";
 
 const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) ? "de" : (Astro.currentLocale ?? config.site.lang);
 const isGerman = locale === "de";
@@ -349,6 +350,7 @@ const applicantTrainingUrl: string = "";
 
         <p class="dg-selection-status" id="dg-selection-status" aria-live="polite"></p>
       </form>
+      <EthicalAIPhase1 lang={isGerman ? "de" : "en"} mode="training"/>
     </section>
   </main>
 
