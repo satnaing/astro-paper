@@ -4,6 +4,12 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+import { env } from "node:process";
+import PeerCounselling from "@/components/DiagnosticsGuides/PeerCounselling.astro";
+
+// Opt-in only for local development or an explicitly enabled non-production Pages branch.
+// A Pages preview is not an access-control boundary; do not enable on public production.
+const peerPreview = import.meta.env.DEV || (env.ONOCRA_PEER_PREVIEW === "true" && Boolean(env.CF_PAGES_BRANCH) && !["main", "master"].includes(env.CF_PAGES_BRANCH ?? ""));
 import { buildKnowledgeIndex, publicAvailability } from "@/lib/diagnosticsguides/knowledgeEngine.mjs";
 import dgData0 from "@/data/diagnosticsguides/library.json";
 import dgData1 from "@/data/diagnosticsguides/householdKnowledgeMappings.json";
@@ -231,6 +237,7 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
           <strong>{isGerman ? "Sicherheit geht vor" : "Safety comes first"}</strong>
           <p id="dg-safety-copy"></p>
         </aside>
+        {peerPreview && <PeerCounselling isGerman={isGerman} step5Path={step5Path} />}
         <section class="bms-training" id="bms-training" aria-labelledby="bms-training-title" hidden>
           <div class="bms-training-intro">
             <p class="bms-training-kicker">{dgT("LEARN & CERTIFY · BUILD MY SKILLS")}</p>
@@ -1587,6 +1594,15 @@ const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
         ["#qh-command-strip", "#qh-matrix", "#qh-media-panel"].forEach(selector => setHidden(selector, true));
         return;
       }
+    }
+    // Interactive career exploration is available only in the explicitly enabled preview.
+    if (zone === "peer-guidance" && area === "learning-certification" && page.querySelector("#dg-peer-counselling")) {
+      setText("#qh-title", german ? "Berufsorientierung erkunden" : "Explore career pathways");
+      setText("#qh-status-label", german ? "VORSCHAU" : "PREVIEW");
+      setText("#qh-message", german ? "Redaktionelle Vorschau: keine veröffentlichte Berufsberatung oder Kurseinschreibung." : "Editorial preview: not published career counselling or course enrolment.");
+      ["#qh-ready", "#qh-route", "#dg-peer-counselling"].forEach(selector => setHidden(selector, false));
+      ["#qh-command-strip", "#qh-matrix", "#qh-media-panel", "#bms-training"].forEach(selector => setHidden(selector, true));
+      return;
     }
     // Build My Skills has its own training destination. Keep the selected IDs for
     // a future course registry; do not redirect to unrelated courses or searches.
