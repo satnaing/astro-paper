@@ -100,3 +100,5 @@ for(const kind of ["Priority training pathway","Prospective institution"]){
   assert.ok(records.filter(r=>r.kind===kind).every(r=>!sourceEligible(r)));
   assert.equal(sourceEligible({...row,kind}),false);
 }
+
+assert.equal(sourceEligible({...row,record:{...row.record,purpose:"provider-progression-only"}}),false);
