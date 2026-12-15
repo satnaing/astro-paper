@@ -1,0 +1,145 @@
+---
+interface Props {
+  lang: "en" | "de";
+  courseId: string;
+}
+const { lang, courseId } = Astro.props;
+const t = (en: string, de: string) => lang === "de" ? de : en;
+const foundation = courseId === "EAI-T01";
+const objectives = foundation ? [
+  t("Explain what generative AI can and cannot do.", "Erklären, was generative KI kann und was nicht."),
+  t("Distinguish help with learning from outsourcing thinking.", "Lernhilfe vom Abgeben eigener Denkarbeit unterscheiden."),
+  t("Check age rules, privacy and family supervision.", "Altersregeln, Datenschutz und familiäre Begleitung prüfen."),
+  t("Agree one practical family action.", "Eine konkrete Maßnahme für die Familie vereinbaren."),
+] : [
+  t("Recognise AI-assisted humiliation, deception and abuse.", "KI-gestützte Demütigung, Täuschung und Missbrauch erkennen."),
+  t("Apply dignity, consent, fairness, harm and accountability.", "Würde, Einwilligung, Fairness, Schaden und Verantwortung berücksichtigen."),
+  t("Respond safely as a witness, parent or affected child.", "Als beobachtende, betreuende oder betroffene Person sicher reagieren."),
+  t("Build shared ethical boundaries without blaming children who seek help.", "Gemeinsame ethische Grenzen setzen, ohne hilfesuchenden Kindern Vorwürfe zu machen."),
+];
+const timing = foundation ? [
+  ["4",t("Read lesson 1","Lektion 1 lesen")],
+  ["6",t("Lesson 2 and learning exercise","Lektion 2 und Lernübung")],
+  ["5",t("Lesson 3 and privacy exercise","Lektion 3 und Datenschutzübung")],
+  ["4",t("Lesson 4 and family plan","Lektion 4 und Familienplan")],
+  ["6",t("Knowledge check and reflection","Wissensfragen und Reflexion")],
+] : [
+  ["6",t("Lesson 1 and empathy exercise","Lektion 1 und Empathieübung")],
+  ["7",t("Lesson 2 and ethical test","Lektion 2 und Ethiktest")],
+  ["7",t("Lesson 3 and bystander rehearsal","Lektion 3 und Übung zum Eingreifen")],
+  ["7",t("Lesson 4 and response plan","Lektion 4 und Reaktionsplan")],
+  ["8",t("Knowledge check and reflection","Wissensfragen und Reflexion")],
+];
+type Question = {q:string; choices:string[]; correct:number; why:string};
+const questions: Question[] = foundation ? [
+  {q:t("A chatbot confidently states an unfamiliar fact. What should you do?","Ein Chatbot nennt selbstsicher eine unbekannte Tatsache. Was tun?"),choices:[t("Accept it if it sounds professional.","Akzeptieren, wenn es professionell klingt."),t("Verify it using an independent reliable source.","Mit einer unabhängigen, verlässlichen Quelle prüfen."),t("Share it first and check later.","Erst teilen, später prüfen.")],correct:1,why:t("Fluent output can be inaccurate. Check evidence before relying on it.","Flüssig formulierte Ausgaben können falsch sein. Prüfe die Belege vor der Nutzung.")},
+  {q:t("Your child cannot solve a maths problem. Which approach supports learning?","Dein Kind kann eine Matheaufgabe nicht lösen. Was fördert das Lernen?"),choices:[t("Try first, request a hint if allowed, then explain the solution independently.","Zuerst selbst versuchen, falls erlaubt einen Hinweis erfragen und die Lösung selbst erklären."),t("Copy the answer and move on.","Die Antwort abschreiben und weitermachen."),t("Let AI complete every exercise.","KI alle Übungen lösen lassen.")],correct:0,why:t("Reasoning and practice matter more than obtaining a finished answer.","Denken und Üben sind wichtiger als eine fertige Antwort.")},
+  {q:t("A service does not permit your child's age group. What is appropriate?","Ein Dienst erlaubt die Altersgruppe deines Kindes nicht. Was ist angemessen?"),choices:[t("Enter a false birth date.","Ein falsches Geburtsdatum eingeben."),t("Give the child an unsupervised adult account.","Dem Kind unbeaufsichtigt ein Erwachsenenkonto geben."),t("Use offline learning or a permitted adult-led example.","Offline lernen oder ein erlaubtes, von Erwachsenen begleitetes Beispiel nutzen.")],correct:2,why:t("Respect minimum-age and consent requirements. These lessons do not require a chatbot account.","Mindestalter und Einwilligungsregeln beachten. Für diese Lektionen ist kein Chatbot-Konto erforderlich.")},
+  {q:t("Which information should stay out of an AI prompt?","Welche Informationen gehören nicht in eine KI-Eingabe?"),choices:[t("A made-up arithmetic problem.","Eine erfundene Rechenaufgabe."),t("A child's password, address or private photo.","Passwort, Adresse oder privates Foto eines Kindes."),t("A fictional story about a dragon.","Eine erfundene Drachengeschichte.")],correct:1,why:t("Use fictional or non-identifying information. Private data can be exposed or misused.","Erfundene oder nicht identifizierende Informationen nutzen. Private Daten können offengelegt oder missbraucht werden.")},
+  {q:t("School rules prohibit AI assistance on an assignment. What should a child do?","Die Schulregeln verbieten KI-Hilfe bei einer Aufgabe. Was sollte ein Kind tun?"),choices:[t("Follow the school rules and ask a teacher for clarification if needed.","Die Schulregeln befolgen und bei Unklarheit die Lehrkraft fragen."),t("Use AI secretly if it is helpful.","KI heimlich nutzen, wenn sie hilft."),t("Change a few generated words to hide the use.","Einige erzeugte Wörter ändern, um die Nutzung zu verbergen.")],correct:0,why:t("Honesty and the school's rules come before convenience.","Ehrlichkeit und Schulregeln gehen vor Bequemlichkeit.")},
+  {q:t("Your child tells you an AI answer frightened them. What is a constructive first response?","Dein Kind erzählt, dass eine KI-Antwort Angst gemacht hat. Was ist eine gute erste Reaktion?"),choices:[t("Blame the child for asking.","Dem Kind Vorwürfe machen."),t("Ignore the concern because AI is not human.","Die Sorge ignorieren, weil KI kein Mensch ist."),t("Listen, reassure them and decide together how to get appropriate help.","Zuhören, beruhigen und gemeinsam geeignete Hilfe suchen.")],correct:2,why:t("A calm response helps children seek support early. Seek appropriate adult or professional help when needed.","Eine ruhige Reaktion erleichtert es Kindern, früh Hilfe zu suchen. Bei Bedarf geeignete erwachsene oder fachliche Hilfe hinzuziehen.")},
+] : [
+  {q:t("A group chat shares a fake picture to embarrass a classmate. Does calling it a joke make it acceptable?","Ein Gruppenchat teilt ein gefälschtes Bild, um jemanden bloßzustellen. Macht ein angeblicher Scherz es akzeptabel?"),choices:[t("Yes, if everyone laughs.","Ja, wenn alle lachen."),t("No. The harm can be real even if the image is fake.","Nein. Der Schaden kann echt sein, auch wenn das Bild gefälscht ist."),t("Yes, if it is only shared privately.","Ja, wenn es nur privat geteilt wird.")],correct:1,why:t("Human dignity applies online and offline. A private audience does not remove harm.","Menschenwürde gilt online und offline. Ein kleiner Empfängerkreis verhindert keinen Schaden.")},
+  {q:t("Someone agrees to a picture edit that would demean another person. What should you do?","Jemand stimmt einer Bildbearbeitung zu, die eine andere Person erniedrigt. Was tun?"),choices:[t("Stop. Permission from one person does not justify harm to others.","Stoppen. Die Erlaubnis einer Person rechtfertigt keinen Schaden für andere."),t("Create it because someone agreed.","Erstellen, weil jemand zugestimmt hat."),t("Post it anonymously.","Anonym veröffentlichen.")],correct:0,why:t("Consent is important but never a licence to abuse, exploit or humiliate.","Einwilligung ist wichtig, aber kein Freibrief für Missbrauch, Ausbeutung oder Demütigung.")},
+  {q:t("You receive an abusive AI-generated meme. What is a helpful bystander action?","Du erhältst ein beleidigendes KI-Meme. Wie kannst du helfen?"),choices:[t("Forward it to show others what happened.","Weiterleiten, um anderen zu zeigen, was passiert ist."),t("Add a laughing reaction without forwarding it.","Mit einem lachenden Emoji reagieren, ohne es weiterzuleiten."),t("Do not spread it; support the affected person and tell a trusted adult.","Nicht verbreiten; die betroffene Person unterstützen und eine Vertrauensperson informieren.")],correct:2,why:t("Do not amplify abuse. Use appropriate school or platform reporting routes.","Missbrauch nicht verstärken. Geeignete Meldewege der Schule oder Plattform nutzen.")},
+  {q:t("A child receives a sexualised image of a minor. What should they do?","Ein Kind erhält ein sexualisiertes Bild einer minderjährigen Person. Was sollte es tun?"),choices:[t("Save a copy and send it to friends for advice.","Eine Kopie speichern und Freunde um Rat fragen."),t("Do not download or forward it; tell a trusted adult and seek specialist reporting help.","Nicht herunterladen oder weiterleiten; einer Vertrauensperson Bescheid sagen und fachkundige Meldehilfe suchen."),t("Investigate by creating another image.","Durch Erstellen eines weiteren Bildes nachforschen.")],correct:1,why:t("Avoid copying or redistributing such material. A trusted adult or specialist service can guide safe reporting.","Solches Material nicht kopieren oder verbreiten. Vertrauenspersonen oder Fachstellen können bei der sicheren Meldung helfen.")},
+  {q:t("Your own child has used AI to hurt someone. What should you prioritise?","Dein eigenes Kind hat KI genutzt, um jemanden zu verletzen. Was hat Vorrang?"),choices:[t("Stop the behaviour, involve appropriate adults, protect those affected and plan safe repair.","Verhalten stoppen, geeignete Erwachsene einbeziehen, Betroffene schützen und sichere Wiedergutmachung planen."),t("Force the affected person to accept an apology.","Die betroffene Person zur Annahme einer Entschuldigung zwingen."),t("Ignore it if nobody complains.","Ignorieren, wenn sich niemand beschwert.")],correct:0,why:t("Accountability includes stopping harm and appropriate repair; no one owes forgiveness or contact.","Verantwortung umfasst das Beenden des Schadens und angemessene Wiedergutmachung; niemand schuldet Vergebung oder Kontakt.")},
+  {q:t("Before sharing an AI-generated claim about someone, which check matters?","Welche Prüfung ist wichtig, bevor du eine KI-generierte Behauptung über jemanden teilst?"),choices:[t("Only whether it will attract attention.","Nur, ob sie Aufmerksamkeit bringt."),t("Only whether the AI seems confident.","Nur, ob die KI selbstsicher wirkt."),t("Truth, dignity, permission, fairness, harm and responsibility.","Wahrheit, Würde, Erlaubnis, Fairness, Schaden und Verantwortung.")],correct:2,why:t("Ethical decisions consider the person affected and the possible consequences. If unsure, stop and seek guidance.","Ethische Entscheidungen berücksichtigen Betroffene und mögliche Folgen. Bei Unsicherheit stoppen und Rat suchen.")},
+];
+const scenarios = foundation ? [
+  {title:t("Hint, not answer","Hinweis statt Antwort"),body:t("Use a paper exercise: a child needs to find 15% of 60. First estimate, then work independently. A parent can offer the hint “10% plus 5%”. Ask the child to explain the result. Discuss how an AI hint might help only if school and service rules permit it.","Papierübung: Ein Kind soll 15 % von 60 berechnen. Zuerst schätzen, dann selbst rechnen. Eltern können den Hinweis „10 % plus 5 %“ geben. Das Kind erklärt das Ergebnis. Besprecht, wie ein KI-Hinweis helfen könnte, sofern Schul- und Dienstregeln es erlauben.")},
+  {title:t("Fictional fact check","Erfundener Faktencheck"),body:t("Read this invented chatbot claim: “The moon makes its own visible light.” Ask what evidence could confirm it. A trusted science reference explains that visible moonlight is reflected sunlight. Discuss why confidence is not evidence.","Lest diese erfundene Chatbot-Aussage: „Der Mond erzeugt sein sichtbares Licht selbst.“ Welche Belege könnten das bestätigen? Eine verlässliche naturwissenschaftliche Quelle erklärt, dass Mondlicht reflektiertes Sonnenlicht ist. Besprecht, warum Selbstsicherheit kein Beleg ist.")},
+] : [
+  {title:t("The group chat dilemma","Das Gruppenchat-Dilemma"),body:t("Imagine an edited image mocking a fictional pupil. Discuss how the pupil might feel, why others may feel pressured to join in and how a witness can refuse to share it. Practise saying: “I won't pass this on. Let's get help.” Do not create or display a harmful image.","Stellt euch ein bearbeitetes Bild vor, das eine erfundene Schülerin verspottet. Besprecht ihre möglichen Gefühle, den Gruppendruck und wie Beobachtende die Weiterleitung ablehnen können. Übt: „Ich leite das nicht weiter. Lass uns Hilfe holen.“ Erstellt oder zeigt kein schädliches Bild.")},
+  {title:t("Repair without blame","Wiedergutmachung ohne Vorwürfe"),body:t("A fictional teenager generated a hurtful message and regrets sharing it. Identify who was affected, what must stop, which adults should help and what repair could be safe. An apology should never force the harmed person to respond. Agree a better choice next time.","Ein erfundener Jugendlicher hat eine verletzende Nachricht erstellt und bereut das Teilen. Wer ist betroffen, was muss aufhören, welche Erwachsenen helfen, welche Wiedergutmachung wäre sicher? Eine Entschuldigung darf Betroffene nicht zu einer Antwort zwingen. Vereinbart eine bessere Entscheidung für das nächste Mal.")},
+];
+---
+<section class="eai-practice" aria-label={t("Course learning plan and practice","Lernplan und Übungen")}>
+  <h4>{t("Learning objectives","Lernziele")}</h4>
+  <ul>{objectives.map(o => <li>{o}</li>)}</ul>
+  <h4>{t("Suggested study plan","Empfohlener Lernplan")}</h4>
+  <ol class="eai-time">{timing.map(([mins, title]) => <li><strong>{mins} min</strong> {title}</li>)}</ol>
+  <h4>{t("Practise together — no AI account needed","Gemeinsam üben – kein KI-Konto nötig")}</h4>
+  <div class="eai-scenarios">{scenarios.map(s => <article><h5>{s.title}</h5><p>{s.body}</p></article>)}</div>
+  <h4>{t("Remember the process","Merke dir den Ablauf")}</h4>
+  <ol class="eai-process" aria-label={t("Learning sequence","Lernablauf")}>
+    {(foundation ? [t("Try first","Selbst versuchen"),t("Ask for a hint","Hinweis erfragen"),t("Verify","Prüfen"),t("Explain yourself","Selbst erklären")] : [t("Stop sharing","Nicht weiterteilen"),t("Support","Unterstützen"),t("Tell an adult","Vertrauensperson informieren"),t("Report safely","Sicher melden")]).map(step => <li>{step}</li>)}
+  </ol>
+  <h4>{t("Six-question knowledge check","Sechs Wissensfragen")}</h4>
+  <p>{t("Choose an answer for every question, then check your results. This is practice, not a test of character or a qualification.","Wähle für jede Frage eine Antwort und prüfe danach das Ergebnis. Dies ist eine Übung, keine Bewertung des Charakters oder Qualifikation.")}</p>
+  <form data-eai-quiz data-summary={t("Correct answers:","Richtige Antworten:")} data-incomplete={t("Please answer all six questions first.","Bitte beantworte zuerst alle sechs Fragen.")}>
+    {questions.map((q,i) => <fieldset data-question data-correct={q.correct}>
+      <legend>{i+1}. {q.q}</legend>
+      {q.choices.map((choice,j) => <label><input type="radio" name={courseId+"-q"+i} value={j}/><span>{choice}</span></label>)}
+      <details><summary>{t("Reveal explanation","Erklärung anzeigen")}</summary><p><strong>{t("Answer:","Antwort:")} {q.choices[q.correct]}</strong></p><p>{q.why}</p></details>
+    </fieldset>)}
+    <div class="eai-actions">
+      <button type="submit" hidden data-eai-check>{t("Check my answers","Antworten prüfen")}</button>
+      <button type="reset">{t("Try again","Erneut versuchen")}</button>
+      <p role="status" aria-live="polite" data-eai-result></p>
+    </div>
+    <noscript><p>{t("Open each explanation to check your answers without JavaScript.","Öffne die Erklärungen, um deine Antworten ohne JavaScript zu prüfen.")}</p></noscript>
+  </form>
+  <h4>{t("Family completion checklist","Familien-Abschlusscheckliste")}</h4>
+  <div class="eai-completion">
+    {[t("We discussed the lessons.","Wir haben die Lektionen besprochen."),t("We practised both fictional scenarios.","Wir haben beide erfundenen Situationen geübt."),t("We discussed the answers and any mistakes.","Wir haben Antworten und Fehler besprochen."),t("We agreed one action for our family.","Wir haben eine Maßnahme für unsere Familie vereinbart.")].map(item => <label><input type="checkbox"/><span>{item}</span></label>)}
+  </div>
+  <p class="eai-note">{t("Answers and checkmarks are not submitted or stored by this course. No registration, personal information or certificate is required.","Antworten und Häkchen werden von diesem Kurs nicht übermittelt oder gespeichert. Keine Anmeldung, persönlichen Angaben oder Zertifikate erforderlich.")}</p>
+</section>
+<script>
+  function initEthicalAIQuizzes() {
+    document.querySelectorAll<HTMLFormElement>("form[data-eai-quiz]").forEach(form => {
+      if (form.dataset.eaiReady === "true") return;
+      const check = form.querySelector<HTMLButtonElement>("[data-eai-check]");
+      const result = form.querySelector<HTMLElement>("[data-eai-result]");
+      if (!check || !result) return;
+      form.dataset.eaiReady = "true";
+      check.hidden = false;
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const fields = Array.from(form.querySelectorAll<HTMLFieldSetElement>("fieldset[data-question]"));
+        const selected = fields.map(field => field.querySelector<HTMLInputElement>("input:checked"));
+        if (selected.some(answer => !answer)) {
+          result.textContent = form.dataset.incomplete ?? "";
+          fields[selected.findIndex(answer => !answer)]?.querySelector<HTMLInputElement>("input")?.focus();
+          return;
+        }
+        const score = fields.filter((field, i) => selected[i]?.value === field.dataset.correct).length;
+        fields.forEach(field => {
+          const explanation = field.querySelector<HTMLDetailsElement>("details");
+          if (explanation) explanation.open = true;
+        });
+        result.textContent = (form.dataset.summary ?? "") + " " + score + "/" + fields.length;
+      });
+      form.addEventListener("reset", () => {
+        result.textContent = "";
+        form.querySelectorAll<HTMLDetailsElement>("details").forEach(details => { details.open = false; });
+      });
+      form.addEventListener("change", () => { result.textContent = ""; });
+    });
+  }
+  initEthicalAIQuizzes();
+  document.addEventListener("astro:page-load", initEthicalAIQuizzes);
+</script>
+<style>
+.eai-practice{margin:1rem 0;color:var(--eai-ink);line-height:1.6}
+.eai-practice h4,.eai-practice h5{color:var(--eai-ink);font:700 1.1rem/1.4 Georgia,serif;margin:1rem 0 .5rem}
+.eai-practice p,.eai-practice li{color:var(--eai-muted);font-size:1rem}
+.eai-practice ul,.eai-practice ol{padding-left:1.5rem;list-style:revert}
+.eai-time strong{display:inline-block;min-width:4rem}
+.eai-scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.eai-scenarios article,.eai-practice fieldset{padding:14px;border:1px solid var(--eai-edge);border-radius:10px;background:var(--eai-surface);min-width:0;margin:8px 0}
+.eai-practice legend{font-weight:700;color:var(--eai-ink);padding:0 5px;max-width:100%}
+.eai-practice label{display:flex;gap:10px;align-items:flex-start;min-height:40px;padding:7px 0;color:var(--eai-ink);cursor:pointer}
+.eai-practice label input{flex:none;width:19px;height:19px;margin-top:3px;accent-color:#377754}
+.eai-practice details{border-top:1px solid var(--eai-edge);padding-top:8px;margin-top:8px}
+.eai-practice summary{cursor:pointer;font-weight:700}
+.eai-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none!important;padding:0!important}
+.eai-process li{border:1px solid var(--eai-edge);border-radius:10px;background:var(--eai-surface);text-align:center;padding:12px;font-weight:700}
+.eai-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.eai-actions button{border:1px solid var(--eai-edge);border-radius:8px;padding:9px 14px;background:var(--eai-surface);color:var(--eai-ink);font-weight:700;cursor:pointer}
+.eai-actions button[hidden]{display:none}
+.eai-practice :is(button,input,summary):focus-visible{outline:3px solid #be9853;outline-offset:3px}
+.eai-practice .eai-note{font-size:.85rem}
+@media(max-width:650px){.eai-scenarios,.eai-process{grid-template-columns:1fr}}
+</style>
