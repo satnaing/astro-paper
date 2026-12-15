@@ -809,16 +809,36 @@ const sources = [
           )}
         </p>
         <ol>
-          {[
-            t("Build your family AI policy", "Eine familiäre KI-Vereinbarung entwickeln"),
-            t("Coach learning without replacing thinking", "Lernen begleiten, ohne Denken zu ersetzen"),
-            t("Apply the five ethical questions", "Die fünf ethischen Fragen anwenden"),
-            t("Manage privacy, age boundaries and wellbeing", "Datenschutz, Altersgrenzen und Wohlbefinden berücksichtigen"),
-            t("Practise supportive conversations and safe reporting", "Unterstützende Gespräche und sicheres Melden üben"),
-            t("Review habits and agree a 30-day family plan", "Gewohnheiten prüfen und einen 30-Tage-Plan vereinbaren"),
-          ].map(module => (
-            <li>{module}</li>
-          ))}
+          {
+            [
+              t(
+                "Build your family AI policy",
+                "Eine familiäre KI-Vereinbarung entwickeln"
+              ),
+              t(
+                "Coach learning without replacing thinking",
+                "Lernen begleiten, ohne Denken zu ersetzen"
+              ),
+              t(
+                "Apply the five ethical questions",
+                "Die fünf ethischen Fragen anwenden"
+              ),
+              t(
+                "Manage privacy, age boundaries and wellbeing",
+                "Datenschutz, Altersgrenzen und Wohlbefinden berücksichtigen"
+              ),
+              t(
+                "Practise supportive conversations and safe reporting",
+                "Unterstützende Gespräche und sicheres Melden üben"
+              ),
+              t(
+                "Review habits and agree a 30-day family plan",
+                "Gewohnheiten prüfen und einen 30-Tage-Plan vereinbaren"
+              ),
+            ].map(module => (
+              <li>{module}</li>
+            ))
+          }
         </ol>
         <p>
           <strong>
@@ -826,8 +846,7 @@ const sources = [
               "Proposed UK price: £4.99 · not yet available to purchase.",
               "Vorgeschlagener UK-Preis: £4.99 · noch nicht käuflich erhältlich."
             )}
-          </strong>
-          {" "}
+          </strong>{" "}
           {t(
             "US and German prices will be confirmed before release. Checkout and full-course access are disabled.",
             "US- und Deutschlandpreise werden vor der Freigabe bestätigt. Kauf und Zugriff auf den vollständigen Kurs sind deaktiviert."
@@ -837,8 +856,7 @@ const sources = [
           {t(
             "Editorial preview only. No certification claimed. Essential safety guidance and the four foundation courses remain free.",
             "Nur redaktionelle Vorschau. Keine Zertifizierung. Wichtige Sicherheitshinweise und die vier Grundkurse bleiben kostenlos."
-          )}
-          {" "}
+          )}{" "}
           <a href={hub + "#ethical-ai-free-resources"}>
             {t("Free family resources", "Kostenlose Familienmaterialien")}
           </a>
