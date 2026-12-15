@@ -429,7 +429,28 @@ html:root:has([data-tablet-gallery], [data-tablet-journey])
   width: 22px !important;
   height: 22px !important;
 }
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  > #onocra-vertical-scroll-top {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 2px !important;
+}
 @media (max-width: 899px) {
+  html:root:has([data-tablet-gallery], [data-tablet-journey])
+    body
+    > #onocra-vertical-scroll-top {
+    width: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+  }
   html:root:has([data-tablet-gallery], [data-tablet-journey])
     body
     #oc-site-rail:not([hidden]) {
