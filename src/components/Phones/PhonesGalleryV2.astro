@@ -652,6 +652,61 @@ function ctsReadingData(d: Device) {
                     status: "lab",
                   });
               }
+              // B67.03: retain explicitly scoped independent test-unit references
+              // for missing non-variant specifications, never as local specifications.
+              if (
+                !primary &&
+                !references.length &&
+                !measurements.length &&
+                !ctsVariant.has(key) &&
+                !ctsMeasured.has(key)
+              ) {
+                const recovered = new Set<string>();
+                for (const e of f.candidates || []) {
+                  const raw = e.raw || {};
+                  const value = ctsFieldText(key, e.value);
+                  const url = safeURL(raw.source || raw["Source URL"]);
+                  const scope = String(
+                    raw.sourceScope ||
+                      raw["Source scope"] ||
+                      raw.Scope ||
+                      raw.evidenceKind ||
+                      ""
+                  );
+                  const limit = String(raw.limit || raw.Limit || "");
+                  const status = String(raw.status || raw.originalStatus || "");
+                  if (
+                    !url ||
+                    !ctsPresent(value) ||
+                    !/test|tested|reviewed/i.test(scope + " " + limit) ||
+                    !/independent|notebookcheck/i.test(scope) ||
+                    !/unit|variant|configuration/i.test(scope + " " + limit) ||
+                    /conflict|exception|not located|not verified|undisclosed/i.test(
+                      status
+                    ) ||
+                    !limit
+                  )
+                    continue;
+                  const host = new URL(url).hostname;
+                  if (
+                    !["notebookcheck.net", "phonearena.com"].some(
+                      domain => host === domain || host.endsWith("." + domain)
+                    )
+                  )
+                    continue;
+                  const identity = value + "|" + url + "|" + scope;
+                  if (recovered.has(identity)) continue;
+                  recovered.add(identity);
+                  measurements.push({
+                    value,
+                    source: url,
+                    scope,
+                    limit,
+                    status: "lab",
+                    recoveredB6703: true,
+                  });
+                }
+              }
               return {
                 key,
                 gl: ctsGLKeys.has(key),
