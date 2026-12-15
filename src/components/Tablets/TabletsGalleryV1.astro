@@ -419,7 +419,7 @@ const money=(v:number,currency:string)=>new Intl.NumberFormat("en",{style:"curre
 const kindLabel=(r:Row)=>r.kind==="manufacturer-new"?"Preview · manufacturer reference":r.kind==="local-single-source"?"Preview · refurbished reference":"Estimated overseas equivalent · conditional";
 const country=(id:Market)=>markets.find(m=>m.id===id)?.label??id;
 const comparisonLink="/tablets/reviews/";
-const appleSpecimenIds=new Set(["tablet-ipad-pro-13-m4","tablet-ipad-pro-13-m5"]);
+
 const official:Record<string,Record<Market,string>>={
  Apple:{US:"https://www.apple.com/ipad/",UK:"https://www.apple.com/uk/ipad/",DE:"https://www.apple.com/de/ipad/"},
  Samsung:{US:"https://www.samsung.com/us/tablets/",UK:"https://www.samsung.com/uk/tablets/",DE:"https://www.samsung.com/de/tablets/"},
@@ -760,7 +760,7 @@ const pgSideItems: {label:string;icon:string;href?:string;primary?:boolean;brand
                     <div class="pg-decision-grid">
                       <div class="pg-decision-half">
                         <details class="pg-fold pg-decision-copy"><summary>Still unsure? <span>⌄</span></summary><p>Compare tablet features, value, independent evidence and personal preferences when the tablet assessment is available.</p><button type="button" class="pg-method-link" data-tablet-method>▶ Our methodology</button></details>
-                        <a class="pg-action pg-comparison" data-compare data-tablet-comparison-entry data-apple-specimen={appleSpecimenIds.has(d.id)?d.id:undefined} href={`${appleSpecimenIds.has(d.id)?"/tablets/specimen/":comparisonLink}?model=${encodeURIComponent(d.id)}`} data-astro-reload>{appleSpecimenIds.has(d.id)?"Comparison & Reviews · Apple preview":"Go to Comparison & Reviews"}</a>
+                        <a class="pg-action pg-comparison" data-compare data-tablet-comparison-entry href={`${comparisonLink}?model=${encodeURIComponent(d.id)}`} data-astro-reload>Go to Comparison &amp; Reviews</a>
                       </div>
                       <div class="pg-decision-half">
                         <details class="pg-fold pg-decision-copy"><summary>Ready to buy? <span>⌄</span></summary><p>Check offers from our selected selling platforms. Commercial arrangements, if any, are disclosed. Seller terms apply.</p><a class="pg-method-link" href="#gallery-policy">Our disclosure ↓</a></details>
