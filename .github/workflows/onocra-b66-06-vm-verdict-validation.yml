@@ -1,0 +1,110 @@
+name: ONOCRA - B66.06 VM and Verdict validation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/onocra-b66-06-vm-verdict-validation.yml"
+      - "src/pages/phones/reviews/verdict/index.astro"
+      - "src/lib/b44*"
+      - "src/data/B44_GALLERY_PRICE_FEED.json"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - name: Verify actual bilingual VM and Verdict in browsers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b6606-pw" "$RUNNER_TEMP/b6606-report"
+          npm install --prefix "$RUNNER_TEMP/b6606-pw" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/b6606-pw/node_modules/.bin/playwright" install --with-deps chromium
+          cat > "$RUNNER_TEMP/b6606-pw/test.cjs" <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+          const {chromium}=require('playwright');
+          const out=path.join(process.env.RUNNER_TEMP,'b6606-report'),results=[];
+          const feed=JSON.parse(fs.readFileSync('src/data/B44_GALLERY_PRICE_FEED.json','utf8'));
+          const audit=feed.filter(x=>['iphone17-promax','iphone16-promax'].includes(x.modelId));
+          assert.equal(audit.length,6);
+          fs.writeFileSync(path.join(out,'price-audit.json'),JSON.stringify(audit,null,2));
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              for(const width of [1440,390])for(const lang of ['en','de'])for(const region of ['US','UK','DE'])for(const mode of ['generations','match']){
+                const tag=[width,lang,region,mode].join('-'),page=await browser.newPage({viewport:{width,height:1000}}),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                try{
+                  await page.addInitScript(l=>localStorage.setItem('onocra.site.language.v1',l),lang);
+                  const q=new URLSearchParams({mode,cat:'phones',region,model:'iphone17-promax',compare:'iphone16-promax',prio:'battery,camera,storage',who:'adult',lang});
+                  const response=await page.goto('http://127.0.0.1:4173'+(lang==='de'?'/de':'')+'/phones/reviews/verdict/?'+q,{waitUntil:'domcontentloaded'});
+                  assert.ok(response?.ok());
+                  const vmRoot=page.locator('#s5-vm'),verdict=page.locator('#s5-verdict');
+                  const vm=vmRoot.locator('.b64-card').first(),board=verdict.locator('[data-b65-verdict]').first();
+                  await board.waitFor({state:'attached'});
+                  assert.equal(await board.getAttribute('data-b65-primary'),'iphone17-promax');
+                  assert.equal(await board.getAttribute('data-b65-alternative'),'iphone16-promax');
+                  assert.equal(await vm.getAttribute('data-b64-schema'),'15');
+                  assert.equal(await page.locator('#s5-gl .gl7-card').first().getAttribute('data-b63-schema'),'24');
+                  if(await vmRoot.getAttribute('open')===null)await vmRoot.locator(':scope > summary').click();
+                  const panel=vm.locator('[data-b64-price-panel]').first();
+                  await panel.waitFor({state:'visible'});
+                  assert.equal(await panel.getAttribute('data-b64-comparable'),'no');
+                  assert.equal(await panel.locator('.b64-price-record').count(),2);
+                  assert.equal(await panel.locator('[data-b64-price-chart],[data-b64-premium]').count(),0);
+                  await panel.screenshot({path:path.join(out,tag+'-vm-price.png')});
+                  if(await verdict.getAttribute('open')===null)await verdict.locator(':scope > summary').click();
+                  await board.waitFor({state:'visible'});
+                  assert.equal(await board.getAttribute('data-b65-scored'),'no');
+                  assert.equal(await board.locator('[data-b65-score]').count(),0);
+                  const price=board.locator('[data-b65-price]').first();
+                  assert.equal(await price.getAttribute('data-b65-price'),'unmatched');
+                  assert.equal(await price.locator('.b65-track').count(),0);
+                  for(const side of ['primary','alternative']){
+                    const item=price.locator('[data-b6604-price="'+side+'"]');
+                    await item.waitFor({state:'visible'});
+                    assert.equal(await item.locator('.b30-price-line').count(),1);
+                    assert.ok((await item.innerText()).trim().length>0);
+                  }
+                  assert.deepEqual(await board.locator('[data-b65-priority]').evaluateAll(xs=>xs.map(x=>x.getAttribute('data-b65-priority'))),['battery','camera','storage']);
+                  assert.equal(await board.locator('.b65-links a').count(),2);
+                  assert.equal(errors.length,0,errors.join('\n'));
+                  await price.screenshot({path:path.join(out,tag+'-verdict-price.png')});
+                  results.push({tag,vm:await panel.innerText(),verdict:await price.innerText(),scored:false});
+                  console.log('PASS',tag);
+                }catch(e){await page.screenshot({path:path.join(out,tag+'-failure.png')}).catch(()=>{});throw e;}
+                finally{await page.close();}
+              }
+              assert.equal(results.length,24);
+            }finally{
+              fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
+              await browser.close();
+            }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          python -m http.server 4173 --directory dist > "$RUNNER_TEMP/b6606-report/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/phones/reviews/verdict/ -o /dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          node "$RUNNER_TEMP/b6606-pw/test.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: B66-06-VM-Verdict-validation
+          path: ${{ runner.temp }}/b6606-report
