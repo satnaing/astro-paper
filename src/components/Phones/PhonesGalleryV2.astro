@@ -18,6 +18,7 @@ import {
 } from "@/lib/criticalSpecsCTS";
 // ONOCRA_B58_CTS_GROUPED — descriptive reading panel only; no score or price changes.
 import { resolvePhoneId } from "@/data/phoneSelectionV19";
+import { B52_GL_SCHEMA, B52_VM_SCHEMA } from "@/lib/scoreAssessmentB52";
 import { samsungReference, samsungField } from "@/lib/samsungEvidenceBridge";
 import { applePhones } from "@/data/applePhones";
 import { appleRegionalData } from "@/data/appleRegionalData";
@@ -457,6 +458,34 @@ const ctsLabels: Record<string, [string, string]> = {
   sim: ["SIM / eSIM", "SIM / eSIM"],
   network: ["Network / 5G", "Mobilfunk / 5G"],
 };
+// B67.01: reading relevance only. These links do not establish scoring eligibility.
+const ctsVMFields: Record<string, string[]> = {
+  chipset: ["processor"],
+  cpuTest: ["cpu"],
+  gpuTest: ["gpu"],
+  sustained: ["sustained"],
+  cameras: ["camera"],
+  zoom: ["camera"],
+  videoCapability: ["camera"],
+  cameraTest: ["camera"],
+  videoTest: ["camera"],
+  display: ["screen"],
+  refresh: ["screen"],
+  brightness: ["screen"],
+  software: ["software"],
+  support: ["software"],
+  security: ["software"],
+  dimensions: ["design"],
+  ipRating: ["design"],
+  connectivity: ["design"],
+  sim: ["design"],
+  network: ["design"],
+  enduranceTest: ["endurance"],
+  fullChargeTest: ["fullCharge"],
+  charging: ["charging"],
+};
+const ctsGLKeys = new Set<string>(B52_GL_SCHEMA.flatMap(c => [...c.keys]));
+const ctsVMKeys = new Set<string>(B52_VM_SCHEMA.flatMap(c => [...c.keys]));
 const ctsVariant = new Set(["chipset", "ram", "storage", "sim", "network"]);
 const ctsMeasured = new Set([
   "cpuTest",
@@ -625,6 +654,8 @@ function ctsReadingData(d: Device) {
               }
               return {
                 key,
+                gl: ctsGLKeys.has(key),
+                vm: (ctsVMFields[key] || []).filter(k => ctsVMKeys.has(k)),
                 en: label[0],
                 de: label[1],
                 primary,
@@ -636,6 +667,16 @@ function ctsReadingData(d: Device) {
           };
         }),
       }));
+      const fields = groups.flatMap(s => s.groups.flatMap(g => g.fields));
+      const gl = fields.filter(f => f.gl);
+      const vm = new Set(fields.flatMap(f => f.vm));
+      if (
+        fields.length !== 26 ||
+        new Set(fields.map(f => f.key)).size !== 26 ||
+        gl.length !== 24 ||
+        vm.size !== 11
+      )
+        throw new Error("B67 assessment mapping mismatch for " + d.id);
       return [
         m.id,
         {
@@ -7803,6 +7844,13 @@ const pgSideItems: {
         manufacturer: "Manufacturer / further specifications ↗",
         intro:
           "Six sections · 14 critical groups. Research references and independent observations are not verified local specifications or scores.",
+        coverage: "Fields with a displayed reference or observation",
+        gl: "GL criteria represented",
+        vm: "VM non-price criteria linked",
+        priceMethod:
+          "VM price criteria use the separate price evidence and comparison engine; indicative references are not approved price scores.",
+        evidenceOnly: "Reference coverage, not verified completeness or a rating.",
+        noPrimary: "Verified local specification not established",
       },
       de: {
         missing: "Nicht verifiziert",
@@ -7818,6 +7866,13 @@ const pgSideItems: {
         manufacturer: "Hersteller / weitere technische Daten ↗",
         intro:
           "Sechs Bereiche · 14 Kerngruppen. Recherchereferenzen und unabhängige Tests sind keine geprüften lokalen Spezifikationen oder Bewertungen.",
+        coverage: "Felder mit angezeigter Referenz oder Beobachtung",
+        gl: "Abgebildete GL-Kriterien",
+        vm: "Verknüpfte VM-Kriterien ohne Preis",
+        priceMethod:
+          "VM-Preiskriterien nutzen separate Preisnachweise und die Vergleichslogik; Richtpreise sind keine genehmigten Preiswertungen.",
+        evidenceOnly: "Referenzabdeckung, keine bestätigte Vollständigkeit oder Wertung.",
+        noPrimary: "Geprüfte lokale Spezifikation nicht nachgewiesen",
       },
     };
     function renderSpec(card) {
@@ -7843,7 +7898,41 @@ const pgSideItems: {
         return a;
       };
       const note = make("p", "pg-cts-intro", ui.intro);
-      const blocks = [note];
+      const fields = payload.sections.flatMap(section =>
+        section.groups.flatMap(group => group.fields)
+      );
+      const present = f =>
+        !!f.primary || f.references.length > 0 || f.measurements.length > 0;
+      const coverage = make("div", "pg-cts-intro");
+      coverage.dataset.b67Coverage = "";
+      coverage.append(
+        make(
+          "strong",
+          "",
+          region.value +
+            " · " +
+            ui.coverage +
+            ": " +
+            fields.filter(present).length +
+            "/" +
+            fields.length
+        ),
+        make(
+          "p",
+          "",
+          ui.gl +
+            ": " +
+            fields.filter(f => f.gl).length +
+            "/24 · " +
+            ui.vm +
+            ": " +
+            new Set(fields.flatMap(f => f.vm)).size +
+            "/11"
+        ),
+        make("small", "", ui.evidenceOnly),
+        make("p", "", ui.priceMethod)
+      );
+      const blocks = [note, coverage];
       function showEvidence(parent, e) {
         const item = make("div", "pg-cts-evidence");
         item.append(make("span", "pg-cts-value", e.value));
@@ -7875,10 +7964,18 @@ const pgSideItems: {
           const dl = make("dl", "pg-cts-fields");
           for (const f of group.fields) {
             const row = make("div", "pg-cts-field");
+            row.dataset.b67Field = f.key;
             const dt = make("dt", "", f[lang]),
               dd = make("dd", "");
+            const methods = [f.gl ? "GL" : "", f.vm.length ? "VM" : ""]
+              .filter(Boolean)
+              .join(" · ");
+            if (methods) dt.append(make("small", "pg-cts-status", methods));
             if (f.primary) showEvidence(dd, f.primary);
-            else dd.append(make("span", "pg-cts-missing", ui.missing));
+            else if (!present(f))
+              dd.append(make("span", "pg-cts-missing", ui.missing));
+            else
+              dd.append(make("small", "pg-cts-status", ui.noPrimary));
             for (const ref of f.references) showEvidence(dd, ref);
             for (const lab of f.measurements) showEvidence(dd, lab);
             if (f.additional)
