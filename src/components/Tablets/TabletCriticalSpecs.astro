@@ -1,0 +1,57 @@
+---
+import db from "@/data/tablets/cts-v2-preview.json";
+
+interface Props { modelId: string }
+interface Field {
+  key: string;
+  label: { en: string; de: string };
+  display: { en: string; de: string };
+  sourceUrl: string;
+  scope: string;
+  previewApproved: boolean;
+  scoringApproved: boolean;
+}
+const { modelId } = Astro.props;
+const model = db.models.find(m => m.id === modelId);
+const groups = (model?.groups ?? {}) as unknown as Record<string, Field[]>;
+const accessoryKeys = new Set(["additional:stylus_compatibility", "additional:keyboard_trackpad", "additional:external_display"]);
+const sections = [
+  { en: "Performance", de: "Leistung", groups: ["Processor", "Memory and storage", "Actual performance"] },
+  { en: "Camera & Video", de: "Kamera und Video", groups: ["Camera hardware", "Photo and video"] },
+  { en: "Battery & Charging", de: "Akku und Laden", groups: ["Battery", "Charging"] },
+  { en: "Display", de: "Bildschirm", groups: ["Screen", "Brightness"] },
+  { en: "Software & Security", de: "Software und Sicherheit", groups: ["Software and longevity", "Security"] },
+  { en: "Design & Connectivity", de: "Design und Konnektivität", groups: ["Design and durability", "Connectivity and accessories", "Network and configurations"] },
+  { en: "Productivity & Accessories", de: "Produktivität und Zubehör", groups: ["Connectivity and accessories", "Productivity and accessories"] },
+].map((s, i) => ({ ...s, rows: s.groups.flatMap(g => groups[g] ?? []).filter(r => r.previewApproved === true && r.scoringApproved === false && !!r.display?.en && !!r.display?.de && (i === 6 ? accessoryKeys.has(r.key) || (groups["Productivity and accessories"] ?? []).includes(r) : !accessoryKeys.has(r.key))) })).filter(s => s.rows.length);
+const domain = model?.brand === "Apple" ? "apple.com" : model?.brand === "Samsung" ? "samsung.com" : model?.brand === "Lenovo" ? "lenovo.com" : "amazon.com";
+function safeSource(s: string) {
+  try {
+    const u = new URL(s);
+    return u.protocol === "https:" && !u.username && !u.password && (u.hostname === domain || u.hostname.endsWith("." + domain) || (model?.brand === "Amazon" && (/^(www\\.)?amazon\\.(co\\.uk|de)$/.test(u.hostname) || u.hostname === "aboutamazon.com" || u.hostname.endsWith(".aboutamazon.com")))) ? u.href : undefined;
+  } catch { return undefined; }
+}
+const technical = sections.flatMap(s => s.rows).map(r => safeSource(r.sourceUrl)).find(Boolean);
+---
+{model && sections.length > 0 && <section class="cts-preview" data-no-translate aria-label="CTS V2.0">
+  <p class="cts-preview-note"><span class="cts-en">Source-checked manufacturer references · research preview. Local configurations may differ; no scoring approval.</span><span class="cts-de">Quellengeprüfte Herstellerangaben · Forschungsvorschau. Lokale Konfigurationen können abweichen; keine Bewertungsfreigabe.</span></p>
+  {sections.map(s => <details class="cts-preview-section"><summary><span class="cts-en">{s.en}</span><span class="cts-de">{s.de}</span></summary><dl>
+    {s.rows.filter(r => safeSource(r.sourceUrl)).map(r => <div data-cts-field={r.key}>
+      <dt><span class="cts-en">{r.label.en}</span><span class="cts-de">{r.label.de}</span></dt>
+      <dd><span class="cts-en">{r.display.en}</span><span class="cts-de">{r.display.de}</span> <a href={safeSource(r.sourceUrl)} title={r.scope} target="_blank" rel="noopener noreferrer"><span class="cts-en">Source ↗</span><span class="cts-de">Quelle ↗</span></a></dd>
+    </div>)}
+  </dl></details>)}
+  {technical && <p><a href={technical} target="_blank" rel="noopener noreferrer"><span class="cts-en">Manufacturer reference and further details ↗</span><span class="cts-de">Herstellerangaben und weitere Details ↗</span></a></p>}
+</section>}
+<style is:global>
+  [data-tablet-gallery] .cts-preview { margin:12px 0; overflow-wrap:anywhere; }
+  [data-tablet-gallery] .cts-preview .cts-de { display:none; }
+  [data-tablet-gallery][lang="de"] .cts-preview .cts-en { display:none; }
+  [data-tablet-gallery][lang="de"] .cts-preview .cts-de { display:inline; }
+  [data-tablet-gallery] .cts-preview-note { border:1px solid var(--edge,#c9c5b2); padding:10px; border-radius:8px; }
+  [data-tablet-gallery] .cts-preview-section { border:1px solid var(--edge,#c9c5b2); border-radius:8px; margin:8px 0; padding:8px; }
+  [data-tablet-gallery] .cts-preview-section summary { cursor:pointer; font-weight:700; padding:8px; }
+  [data-tablet-gallery] .cts-preview-section dl > div { padding:8px; border-bottom:1px solid var(--edge,#c9c5b2); }
+  [data-tablet-gallery] .cts-preview-section dt { font-weight:600; }
+  [data-tablet-gallery] .cts-preview-section dd { margin:0; }
+</style>

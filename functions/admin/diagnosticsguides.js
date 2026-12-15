@@ -1,0 +1,136 @@
+import householdKnowledgeMappings from "../../src/data/diagnosticsguides/householdKnowledgeMappings.json" with { type: "json" };
+import library from "../../src/data/diagnosticsguides/library.json" with { type: "json" };
+import householdGapPacks from "../../src/data/diagnosticsguides/householdGapPacks.json" with { type: "json" };
+import bmsDigitalSkillsAI from "../../src/data/diagnosticsguides/bmsDigitalSkillsAI.json" with { type: "json" };
+import bmsITSupport from "../../src/data/diagnosticsguides/bmsITSupport.json" with { type: "json" };
+import bmsNetworkingWiFi from "../../src/data/diagnosticsguides/bmsNetworkingWiFi.json" with { type: "json" };
+import bmsCybersecurity from "../../src/data/diagnosticsguides/bmsCybersecurity.json" with { type: "json" };
+import peerCareerPaths from "../../src/data/diagnosticsguides/peerCareerPaths.json" with { type: "json" };
+import videoDigitalSkillsAI from "../../src/data/diagnosticsguides/videoDigitalSkillsAI.json" with { type: "json" };
+import videoITSupport from "../../src/data/diagnosticsguides/videoITSupport.json" with { type: "json" };
+import videoNetworkingWiFi from "../../src/data/diagnosticsguides/videoNetworkingWiFi.json" with { type: "json" };
+import videoCybersecurity from "../../src/data/diagnosticsguides/videoCybersecurity.json" with { type: "json" };
+import videoPeerCareers from "../../src/data/diagnosticsguides/videoPeerCareers.json" with { type: "json" };
+import videoHouseholdSupplement from "../../src/data/diagnosticsguides/videoHouseholdSupplement.json" with { type: "json" };
+
+// DG-OR03E-01: private, read-only inventory. Never publish from this route.
+const ORIGIN = "https://onocra.com";
+const ROUTE = "/admin/diagnosticsguides";
+const COOKIE = "__Host-onocra-review-admin";
+const HEADERS = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Cache-Control": "no-store, private, max-age=0",
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "X-Robots-Tag": "noindex, nofollow, noarchive",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[c]);
+const response = (body, status = 200, extra = {}) => new Response(body, { status, headers: { ...HEADERS, ...extra } });
+const curricula = { bmsDigitalSkillsAI, bmsITSupport, bmsNetworkingWiFi, bmsCybersecurity };
+const archives = { videoDigitalSkillsAI, videoITSupport, videoNetworkingWiFi, videoCybersecurity, videoPeerCareers, videoHouseholdSupplement };
+
+export function buildEditorialInventory() {
+  const rows = [];
+  const seen = new Set();
+  function add(dataset, kind, records) {
+    for (const record of records) {
+      const id = record.id ?? record.resourceId ?? record.issueId;
+      const key = dataset + ":" + kind + ":" + id;
+      if (typeof id !== "string" || !id.trim() || seen.has(key)) throw new Error("Invalid editorial record identity");
+      seen.add(key);
+      const title = record.title;
+      const bilingual = typeof title === "object" && title !== null;
+      rows.push({
+        key, dataset, kind, id,
+        en: bilingual ? title.en ?? "" : typeof title === "string" ? title : record.topicKey ?? record.publisher ?? id,
+        de: bilingual ? title.de ?? "" : "",
+        sourceStatus: String(record.status ?? record.reviewStatus ?? "unverified"),
+        titleCoverage: bilingual && typeof title.en === "string" && title.en.trim() && typeof title.de === "string" && title.de.trim() ? "EN + DE titles" : "Language review needed",
+        gate: "Held",
+      });
+    }
+  }
+  add("library", "Resource", library.resources);
+  add("library", "Course", library.courses);
+  add("library", "Diagnostic pack", library.packs);
+  add("householdGapPacks", "Diagnostic pack", householdGapPacks.packs);
+  add("householdGapPacks", "Source", householdGapPacks.sources);
+  for (const [name, data] of Object.entries(curricula)) {
+    add(name, "Lesson", data.lessons);
+    add(name, "Source", data.sources);
+  }
+  add("peerCareerPaths", "Career pathway", peerCareerPaths.pathways);
+  add("peerCareerPaths", "Credential", peerCareerPaths.credentials);
+  add("peerCareerPaths", "Source", peerCareerPaths.sources);
+  for (const [name, data] of Object.entries(archives)) add(name, "Video", data.videos);
+  return rows;
+}
+
+export async function sessionFor(request, env) {
+  const token = (request.headers.get("Cookie") || "").split(";").map((s) => s.trim())
+    .find((s) => s.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1) || "";
+  const password = env.REVIEW_ADMIN_PASSWORD;
+  if (!/^[a-f0-9]{64}$/.test(token) || typeof password !== "string" ||
+      password.length < 24 || password.length > 256 || !env.REVIEW_DB) return null;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const hash = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode("session:" + token))),
+    (b) => b.toString(16).padStart(2, "0")).join("");
+  return env.REVIEW_DB.prepare("SELECT csrf, expires_at FROM review_admin_sessions WHERE token_hash=? AND expires_at>?")
+    .bind(hash, Math.floor(Date.now() / 1000)).first();
+}
+
+export async function editorialRevision() {
+  // Conservative dependency policy: any change in the covered registry invalidates all prior reviews.
+  const material = JSON.stringify([library, householdGapPacks, householdKnowledgeMappings, curricula, peerCareerPaths, archives]);
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(material));
+  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function page(body) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>D&amp;G Editorial Administration | ONOCRA</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#20362c;font:15px/1.5 system-ui,sans-serif}header{background:#123529;color:white;border-bottom:3px solid #b38c43;padding:20px 5%;font:700 23px Georgia,serif}main{max-width:1360px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}a{color:#194c3a}section{background:white;border:1px solid #d9e4dc;border-radius:12px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{border:1px solid #d9e4dc;padding:12px;border-radius:8px}.tile strong{display:block;font-size:24px}form{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:grid;gap:4px}input,select,button{font:inherit;padding:8px;max-width:100%;border:1px solid #899b90;border-radius:6px}button{background:#194c3a;color:white;cursor:pointer}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:820px}th,td{text-align:left;padding:10px;border-bottom:1px solid #d9e4dc;vertical-align:top;overflow-wrap:anywhere}small{color:#53685d}.hold{font-weight:600;color:#815b24}nav{display:flex;gap:18px;flex-wrap:wrap}
+</style></head><body><header>ONOCRA.TECH · Private Editorial Administration</header><main>${body}</main></body></html>`;
+}
+
+function dashboard(url) {
+  const rows = buildEditorialInventory();
+  const kinds = [...new Set(rows.map((r) => r.kind))].sort();
+  const selected = kinds.includes(url.searchParams.get("kind")) ? url.searchParams.get("kind") : "";
+  const search = (url.searchParams.get("q") || "").slice(0, 120).trim();
+  const term = search.toLowerCase();
+  const filtered = rows.filter((r) => (!selected || r.kind === selected) &&
+    (!term || [r.id, r.dataset, r.en, r.de, r.sourceStatus].some((v) => v.toLowerCase().includes(term))));
+  const size = 50;
+  const maxPage = Math.max(1, Math.ceil(filtered.length / size));
+  const p = Number(url.searchParams.get("page"));
+  const current = Number.isSafeInteger(p) ? Math.min(maxPage, Math.max(1, p)) : 1;
+  const link = (n) => esc(ROUTE + "?" + new URLSearchParams({ kind: selected, q: search, page: String(n) }));
+  const tiles = [["Registered topics", library.topicRecords.length], ["Inventory records", rows.length], ["Publication actions enabled", 0],
+    ...kinds.map((k) => [k, rows.filter((r) => r.kind === k).length])];
+  const table = filtered.slice((current - 1) * size, current * size).map((r) =>
+    `<tr><td>${esc(r.kind)}<br><small>${esc(r.dataset)}</small></td><td>${esc(r.en)}<br>${esc(r.de)}<br><small>${esc(r.id)}</small><br><a href="${esc("/admin/diagnosticsguides-review?" + new URLSearchParams({ key: r.key }))}">Review &amp; history</a></td><td>${esc(r.sourceStatus)}</td><td>${esc(r.titleCoverage)}</td><td class="hold">Held</td></tr>`).join("");
+  return page(`<nav><a href="/admin/reviews">Reviews administration</a><a href="/admin/notifications">Subscriber notifications</a></nav>
+<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03E-02 · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
+<section><h2>Inventory overview</h2><div class="grid">${tiles.map(([name,n]) => `<div class="tile"><small>${esc(name)}</small><strong>${n}</strong></div>`).join("")}</div></section>
+<section><h2>Editorial queue</h2><p>Source status is not an approval. Title coverage is not translation certification. All records are held by this console.</p>
+<form action="${ROUTE}" method="get"><label>Content category<select name="kind"><option value="">All categories</option>${kinds.map((k) => `<option value="${esc(k)}"${k === selected ? " selected" : ""}>${esc(k)}</option>`).join("")}</select></label><label>Search<input name="q" maxlength="120" value="${esc(search)}"></label><button>Filter</button><a href="${ROUTE}">Reset</a></form>
+<p>${filtered.length} matches · Page ${current} of ${maxPage}</p><div class="scroll"><table><thead><tr><th>Category</th><th>Title / ID</th><th>Source status</th><th>Title language coverage</th><th>Console gate</th></tr></thead><tbody>${table || '<tr><td colspan="5">No matching records.</td></tr>'}</tbody></table></div><nav>${current > 1 ? `<a href="${link(current-1)}">Previous</a>` : ""}${current < maxPage ? `<a href="${link(current+1)}">Next</a>` : ""}</nav></section>
+<section><h2>Next editorial controls</h2><p>Review decisions and D1 audit history are handled by the private review route. Independent translation, safeguarding and explicit release approval remain separate controls. The legacy local library prototype is not a production publishing authority. Digital product and advertising registers are not connected in this phase.</p></section>`);
+}
+
+export async function onRequest({ request, env }) {
+  const url = new URL(request.url);
+  if (url.origin !== ORIGIN || url.pathname !== ROUTE) return response("Not found", 404);
+  if (request.method !== "GET") return response("Method not allowed", 405, { Allow: "GET" });
+  try {
+    if (!await sessionFor(request, env)) return response(page('<h1>Private administration</h1><p><a href="/admin/reviews">Sign in to ONOCRA administrator access.</a></p>'), 401);
+    return response(dashboard(url));
+  } catch {
+    return response(page("<h1>Administration unavailable</h1><p>Private inventory could not be loaded.</p>"), 503);
+  }
+}
