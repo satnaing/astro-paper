@@ -8,13 +8,19 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import { SITE_NAV } from "@/data/siteNav";
-import { isSeoIndexable, isGermanSeoFallback, hasSeoLanguageAlternates } from "@/data/seoRoutes";
+import {
+  isSeoIndexable,
+  isGermanSeoFallback,
+  hasSeoLanguageAlternates,
+} from "@/data/seoRoutes";
 import config from "@/config";
 import "@/styles/global.css";
 
 // Phone review pages require full document navigation to rerun step scripts.
 const phoneReviewPath = Astro.url.pathname.replace(/^\/de(?=\/|$)/, "");
-const enableClientRouter = phoneReviewPath !== "/phones/reviews" && !phoneReviewPath.startsWith("/phones/reviews/");
+const enableClientRouter =
+  phoneReviewPath !== "/phones/reviews" &&
+  !phoneReviewPath.startsWith("/phones/reviews/");
 
 type Props = {
   title?: string;
@@ -68,7 +74,8 @@ const directNavPaths: Record<string, string> = {
   policy: "policies/",
 };
 const siteNavHref = (item: (typeof SITE_NAV)[number]) => {
-  if (item.id === "reviews") return getRelativeLocaleUrl(locale, "phones/") + "#reviews";
+  if (item.id === "reviews")
+    return getRelativeLocaleUrl(locale, "phones/") + "#reviews";
   const directPath = directNavPaths[item.id];
   return directPath
     ? getRelativeLocaleUrl(locale, directPath)
@@ -79,7 +86,9 @@ const siteNavLabel = (item: (typeof SITE_NAV)[number]) => {
     return locale === "de" ? "Über ONOCRA & Philosophie" : "About & Philosophy";
   }
   if (item.id === "policy") {
-    return locale === "de" ? "Richtlinien & Website-Infos" : "Policies & Site Information";
+    return locale === "de"
+      ? "Richtlinien & Website-Infos"
+      : "Policies & Site Information";
   }
   if (item.id === "reviews") {
     return locale === "de" ? "Tests & Vergleiche" : "Reviews & Comparisons";
@@ -89,26 +98,76 @@ const siteNavLabel = (item: (typeof SITE_NAV)[number]) => {
 
 // Required editorial destinations: use the dedicated bilingual pages even
 // when an older SITE_NAV still has only home anchors, or lacks these entries.
-const editorialId = (item: (typeof SITE_NAV)[number]): "philosophy" | "policy" | null => {
-  const normalize = (value: unknown) => String(value ?? "").toLowerCase().replace(/[^a-z]/g, "");
-  const keys = [normalize(item.id), normalize(item.hash), normalize(item.label)];
-  if (keys.some(k => ["about","philosophy","aboutphilosophy","aboutandphilosophy","ourcorephilosophy","aboutonocra","aboutonocraphilosophy"].includes(k))) return "philosophy";
-  if (keys.some(k => ["policy","policies","sitemap","policiesandsitemap","policiessitemap","policiesandsiteinformation","policiessiteinformation","policyandsitemap"].includes(k))) return "policy";
+const editorialId = (
+  item: (typeof SITE_NAV)[number]
+): "philosophy" | "policy" | null => {
+  const normalize = (value: unknown) =>
+    String(value ?? "")
+      .toLowerCase()
+      .replace(/[^a-z]/g, "");
+  const keys = [
+    normalize(item.id),
+    normalize(item.hash),
+    normalize(item.label),
+  ];
+  if (
+    keys.some(k =>
+      [
+        "about",
+        "philosophy",
+        "aboutphilosophy",
+        "aboutandphilosophy",
+        "ourcorephilosophy",
+        "aboutonocra",
+        "aboutonocraphilosophy",
+      ].includes(k)
+    )
+  )
+    return "philosophy";
+  if (
+    keys.some(k =>
+      [
+        "policy",
+        "policies",
+        "sitemap",
+        "policiesandsitemap",
+        "policiessitemap",
+        "policiesandsiteinformation",
+        "policiessiteinformation",
+        "policyandsitemap",
+      ].includes(k)
+    )
+  )
+    return "policy";
   return null;
 };
 const editorialIcons = {
-  philosophy: '<path d="M12 7c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1Z"/><path d="M12 7v13"/>',
-  policy: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  philosophy:
+    '<path d="M12 7c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1Z"/><path d="M12 7v13"/>',
+  policy:
+    '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
 };
 const editorialNav = (id: "philosophy" | "policy", icon?: string) => ({
   id,
-  href: ((path: string) => getRelativeLocaleUrl(locale,path))(id === "philosophy" ? "philosophy/" : "policies/"),
-  label: id === "philosophy"
-    ? (locale === "de" ? "Über ONOCRA & Philosophie" : "About & Philosophy")
-    : (locale === "de" ? "Richtlinien & Sitemap" : "Policies & Sitemap"),
+  href: ((path: string) => getRelativeLocaleUrl(locale, path))(
+    id === "philosophy" ? "philosophy/" : "policies/"
+  ),
+  label:
+    id === "philosophy"
+      ? locale === "de"
+        ? "Über ONOCRA & Philosophie"
+        : "About & Philosophy"
+      : locale === "de"
+        ? "Richtlinien & Sitemap"
+        : "Policies & Sitemap",
   icon: icon ?? editorialIcons[id],
 });
-const navigationItems: Array<{id:string;href:string;label:string;icon:string}> = [];
+const navigationItems: Array<{
+  id: string;
+  href: string;
+  label: string;
+  icon: string;
+}> = [];
 const editorialSeen = new Set<"philosophy" | "policy">();
 for (const item of SITE_NAV) {
   // Editorial Reviews and Comparisons are reached through the Phones hub.
@@ -121,10 +180,15 @@ for (const item of SITE_NAV) {
       editorialSeen.add(canonical);
     }
   } else {
-    navigationItems.push({id:item.id,href:siteNavHref(item),label:siteNavLabel(item),icon:item.icon});
+    navigationItems.push({
+      id: item.id,
+      href: siteNavHref(item),
+      label: siteNavLabel(item),
+      icon: item.icon,
+    });
   }
 }
-for (const id of ["philosophy","policy"] as const) {
+for (const id of ["philosophy", "policy"] as const) {
   if (!editorialSeen.has(id)) navigationItems.push(editorialNav(id));
 }
 
@@ -137,12 +201,19 @@ const seoCanonicalURL = isGermanFallback
 const showLanguageAlternates = hasSeoLanguageAlternates(Astro.url.pathname);
 
 const currentPath = Astro.url.pathname;
-const sectionPath = currentPath.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+const sectionPath =
+  currentPath.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
 const currentDomain = sectionPath.split("/")[1] || "";
-const currentHub = currentDomain === "tablets" ? "phones" :
-  ["phones","internet","computers","safety"].includes(currentDomain) ? currentDomain : undefined;
+const currentHub =
+  currentDomain === "tablets"
+    ? "phones"
+    : ["phones", "internet", "computers", "safety"].includes(currentDomain)
+      ? currentDomain
+      : undefined;
 const isHome = currentPath === "/" || currentPath === homeURL;
-const isReviews = ["/phones/reviews", "/phones/flagship-reviews"].some(path => sectionPath === path || sectionPath.startsWith(path + "/"));
+const isReviews = ["/phones/reviews", "/phones/flagship-reviews"].some(
+  path => sectionPath === path || sectionPath.startsWith(path + "/")
+);
 
 const isActive = (id: string) => {
   if (id === "home") return isHome;
@@ -156,7 +227,6 @@ const isActive = (id: string) => {
 ---
 
 <!doctype html>
-
 <html
   dir={site.dir ?? "ltr"}
   lang={locale}
@@ -168,28 +238,52 @@ const isActive = (id: string) => {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    {/* ADS-07A: Google's publisher tag also loads the published privacy messages.
+    {
+      /* ADS-07A: Google's publisher tag also loads the published privacy messages.
          Explicit opt-in at build time. Keep Auto Ads OFF in AdSense; no ad units here.
-         Admin/API routes must not receive the tag on direct document loads. */}
-    {import.meta.env.PUBLIC_ONOCRA_ADSENSE_CMP === "true" &&
-      !/^\/(?:admin|api)(?:\/|$)/.test(sectionPath) && (
-        <script is:inline async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7559507412843063"
-          crossorigin="anonymous"></script>
-      )}
+         Admin/API routes must not receive the tag on direct document loads. */
+    }
+    {
+      import.meta.env.PUBLIC_ONOCRA_ADSENSE_CMP === "true" &&
+        !/^\/(?:admin|api)(?:\/|$)/.test(sectionPath) && (
+          <script
+            is:inline
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7559507412843063"
+            crossorigin="anonymous"
+          />
+        )
+    }
 
     <link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")} />
     <link rel="icon" href={getAssetPath("favicon.ico")} />
     <link rel="canonical" href={seoCanonicalURL} />
-    {showLanguageAlternates && (
-      <>
-        <link rel="alternate" hreflang="en" href={new URL(englishURL, Astro.site ?? Astro.url)} />
-        <link rel="alternate" hreflang="de" href={new URL(germanURL, Astro.site ?? Astro.url)} />
-        <link rel="alternate" hreflang="x-default" href={new URL(englishURL, Astro.site ?? Astro.url)} />
-      </>
-    )}
+    {
+      showLanguageAlternates && (
+        <>
+          <link
+            rel="alternate"
+            hreflang="en"
+            href={new URL(englishURL, Astro.site ?? Astro.url)}
+          />
+          <link
+            rel="alternate"
+            hreflang="de"
+            href={new URL(germanURL, Astro.site ?? Astro.url)}
+          />
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={new URL(englishURL, Astro.site ?? Astro.url)}
+          />
+        </>
+      )
+    }
     <meta name="generator" content={Astro.generator} />
-    <meta name="robots" content={shouldNoindex ? "noindex, follow" : "index, follow"} />
+    <meta
+      name="robots"
+      content={shouldNoindex ? "noindex, follow" : "index, follow"}
+    />
 
     <Font
       cssVariable="--font-manrope"
@@ -235,7 +329,10 @@ const isActive = (id: string) => {
 
     {
       site.googleVerification && (
-        <meta name="google-site-verification" content={site.googleVerification} />
+        <meta
+          name="google-site-verification"
+          content={site.googleVerification}
+        />
       )
     }
 
@@ -264,11 +361,15 @@ const isActive = (id: string) => {
         // theme.ts remains the sole owner of the theme button's click action.
         if (!window.__onocraThemeSwapBound) {
           window.__onocraThemeSwapBound = true;
-          document.addEventListener("astro:before-swap", (event) => {
+          document.addEventListener("astro:before-swap", event => {
             const nextRoot = event.newDocument?.documentElement;
             if (!nextRoot) return;
             const activeRoot = document.documentElement;
-            const activeTheme = activeRoot.getAttribute("data-theme") === "dark" || activeRoot.classList.contains("dark") ? "dark" : "light";
+            const activeTheme =
+              activeRoot.getAttribute("data-theme") === "dark" ||
+              activeRoot.classList.contains("dark")
+                ? "dark"
+                : "light";
             nextRoot.setAttribute("data-theme", activeTheme);
             nextRoot.classList.toggle("dark", activeTheme === "dark");
           });
@@ -301,12 +402,20 @@ const isActive = (id: string) => {
 
         --on-ring: rgba(29, 86, 70, 0.42);
         --on-shadow-sm: 0 1px 2px rgba(20, 35, 43, 0.06);
-        --on-shadow-md: 0 1px 2px rgba(20, 35, 43, 0.05), 0 14px 34px -12px rgba(20, 35, 43, 0.16);
-        --on-shadow-pop: 0 2px 6px rgba(20, 35, 43, 0.08), 0 22px 48px -14px rgba(20, 35, 43, 0.28);
+        --on-shadow-md:
+          0 1px 2px rgba(20, 35, 43, 0.05),
+          0 14px 34px -12px rgba(20, 35, 43, 0.16);
+        --on-shadow-pop:
+          0 2px 6px rgba(20, 35, 43, 0.08),
+          0 22px 48px -14px rgba(20, 35, 43, 0.28);
 
         /* type. Add "Source Serif 4" to your Astro fonts for the best result; the stack falls back cleanly. */
-        --on-display: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-        --on-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        --on-display:
+          "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style",
+          "Palatino Linotype", Georgia, serif;
+        --on-sans:
+          var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+          "Segoe UI", Roboto, Arial, sans-serif;
       }
       html[data-theme="dark"] {
         --on-ink: #e9f0f2;
@@ -324,11 +433,17 @@ const isActive = (id: string) => {
         --on-accent-tint: #3a2a22;
         --on-ring: rgba(127, 207, 174, 0.5);
         --on-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-        --on-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 34px -12px rgba(0, 0, 0, 0.55);
-        --on-shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.4), 0 22px 48px -14px rgba(0, 0, 0, 0.7);
+        --on-shadow-md:
+          0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+        --on-shadow-pop:
+          0 2px 6px rgba(0, 0, 0, 0.4), 0 22px 48px -14px rgba(0, 0, 0, 0.7);
       }
-      html { color-scheme: light; }
-      html:is([data-theme="dark"],.dark) { color-scheme: dark; }
+      html {
+        color-scheme: light;
+      }
+      html:is([data-theme="dark"], .dark) {
+        color-scheme: dark;
+      }
       html {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -372,7 +487,9 @@ const isActive = (id: string) => {
         display: none;
       }
       /* Old headers used by locked review screens keep their own scroll offset. */
-      html { scroll-padding-top: 84px; }
+      html {
+        scroll-padding-top: 84px;
+      }
       /* Reserve space only when this page actually includes the shared Header. */
       .onocra-site-content:has(> .hubbar) {
         padding-top: var(--onocra-header-height, 150px);
@@ -417,15 +534,25 @@ const isActive = (id: string) => {
         /* Subtle botanical engraving, purposefully behind navigation. */
         .onocra-sidebar::after {
           content: "";
-          position: absolute; left: -18px; bottom: -32px;
-          width: 175px; height: 215px; pointer-events: none;
-          z-index: 0; opacity: .22;
+          position: absolute;
+          left: -18px;
+          bottom: -32px;
+          width: 175px;
+          height: 215px;
+          pointer-events: none;
+          z-index: 0;
+          opacity: 0.22;
           background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20220%22%3E%0A%20%3Cg%20stroke%3D%22%239aaa8b%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M4%20224C27%20178%2043%20127%2075%2090S132%2031%20157%208%22%20fill%3D%22none%22%20stroke-width%3D%221.75%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M37%20146Q17%20116%208%20103M64%20106Q48%2079%2050%2056M97%2059Q112%2050%20140%2049%22%20fill%3D%22none%22%20stroke-width%3D%221.55%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M28%20160C10%20157-1%20139%204%20123c19%208%2028%2018%2024%2037Z%22%20fill%3D%22%23a4b598%22%20stroke-width%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M42%20138C33%20111%2040%2093%2053%2085c7%2019%202%2038-11%2053Z%22%20fill%3D%22%23c0c8ad%22%20stroke-width%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M61%20112C45%20105%2040%2089%2048%2075c16%209%2022%2025%2013%2037Z%22%20fill%3D%22%23a4b598%22%20stroke-width%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M84%2078C73%2061%2079%2042%2095%2031c9%2020%202%2037-11%2047Z%22%20fill%3D%22%23b5c19c%22%20stroke-width%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M101%2061C119%2054%20135%2061%20143%2075c-18%207-34%202-42-14Z%22%20fill%3D%22%23c0c8ad%22%20stroke-width%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M118%2041C119%2023%20133%2012%20152%2010c-5%2019-17%2030-34%2031Z%22%20fill%3D%22%23a4b598%22%20stroke-width%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M40%20144C54%20137%2071%20141%2081%20151c-16%2011-32%209-41-7Z%22%20fill%3D%22%23b5c19c%22%20stroke-width%3D%22.6%22%2F%3E%0A%20%3C%2Fg%3E%0A%3C%2Fsvg%3E");
           background-repeat: no-repeat;
           background-size: contain;
         }
-        .onocra-sidebar-inner { position: relative; z-index: 1; }
-        html[data-theme="dark"] .onocra-sidebar::after { opacity: .09; }
+        .onocra-sidebar-inner {
+          position: relative;
+          z-index: 1;
+        }
+        html[data-theme="dark"] .onocra-sidebar::after {
+          opacity: 0.09;
+        }
 
         /* The inner column scrolls (scrollbar hidden) so nothing is ever cut off
            on short screens, which matters once a flow panel is added below the nav. */
@@ -443,7 +570,6 @@ const isActive = (id: string) => {
         .onocra-sidebar-inner::-webkit-scrollbar {
           display: none;
         }
-
 
         .onocra-sidebar-nav {
           flex: 0 0 auto;
@@ -464,17 +590,25 @@ const isActive = (id: string) => {
           gap: 8px;
           color: #34544b;
           text-decoration: none;
-          transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+          transition:
+            background-color 160ms ease,
+            color 160ms ease,
+            transform 160ms ease,
+            box-shadow 160ms ease;
         }
 
         .onocra-sidebar-nav a:hover {
-          background: rgba(241, 234, 220, .42);
+          background: rgba(241, 234, 220, 0.42);
           box-shadow: none;
           transform: none;
         }
 
         .onocra-sidebar-nav a.active {
-          background: linear-gradient(90deg, rgba(245, 236, 219, .72), rgba(255, 249, 239, .42));
+          background: linear-gradient(
+            90deg,
+            rgba(245, 236, 219, 0.72),
+            rgba(255, 249, 239, 0.42)
+          );
           box-shadow: inset 4px 0 0 #ed801c;
         }
 
@@ -534,11 +668,10 @@ const isActive = (id: string) => {
 
         /* DARK THEME: keep approved dark treatment */
         html[data-theme="dark"] .onocra-sidebar {
-          background: linear-gradient(180deg,#212d31,#1b262a);
+          background: linear-gradient(180deg, #212d31, #1b262a);
           border-right: 1px solid #3c4849;
           box-shadow: none;
         }
-
 
         html[data-theme="dark"] .onocra-sidebar-nav a {
           color: #e6ebef;
@@ -549,11 +682,14 @@ const isActive = (id: string) => {
         }
 
         html[data-theme="dark"] .onocra-sidebar-nav a.active {
-          background: rgba(240, 159, 65, 0.10);
+          background: rgba(240, 159, 65, 0.1);
           box-shadow: inset 4px 0 0 #ef9a43;
         }
 
-        html[data-theme="dark"] .onocra-sidebar-nav a.active .onocra-sidebar-nav-label {
+        html[data-theme="dark"]
+          .onocra-sidebar-nav
+          a.active
+          .onocra-sidebar-nav-label {
           color: #f5f7f8;
         }
 
@@ -575,14 +711,18 @@ const isActive = (id: string) => {
 
           <nav class="onocra-sidebar-nav" aria-label="ONOCRA navigation">
             {
-              navigationItems.map((item) => (
+              navigationItems.map(item => (
                 <a
                   href={item.href}
                   data-astro-reload={item.id === "reviews" ? true : undefined}
                   class:list={{ active: isActive(item.id) }}
                   aria-current={isActive(item.id) ? "page" : undefined}
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    set:html={item.icon}
+                  />
                   <span class="onocra-sidebar-nav-label">{item.label}</span>
                 </a>
               ))
@@ -613,14 +753,18 @@ const isActive = (id: string) => {
       hidden
     >
       <span class="onocra-rail-top-arrow" aria-hidden="true">↑</span>
-      <span class="onocra-rail-top-label" aria-hidden="true">{locale === "de" ? "OBEN" : "TOP"}</span>
+      <span class="onocra-rail-top-label" aria-hidden="true"
+        >{locale === "de" ? "OBEN" : "TOP"}</span
+      >
     </button>
 
     <style is:global>
       /* Retire the old horizontal footer control even if an older component
          still renders it. The new control deliberately has a different ID. */
       html body button.onocra-back-to-top:not(#onocra-vertical-scroll-top),
-      html body button[data-onocra-back-to-top]:not(#onocra-vertical-scroll-top) {
+      html
+        body
+        button[data-onocra-back-to-top]:not(#onocra-vertical-scroll-top) {
         display: none !important;
         visibility: hidden !important;
         pointer-events: none !important;
@@ -628,7 +772,13 @@ const isActive = (id: string) => {
 
       html body > #onocra-vertical-scroll-top {
         position: fixed !important;
-        inset: auto 5px max(var(--onocra-rail-clearance, 0px), calc(clamp(120px, 38vh, 262px) - 240px), calc(env(safe-area-inset-bottom, 0px) + 12px)) auto !important;
+        inset: auto 5px
+          max(
+            var(--onocra-rail-clearance, 0px),
+            calc(clamp(120px, 38vh, 262px) - 240px),
+            calc(env(safe-area-inset-bottom, 0px) + 12px)
+          )
+          auto !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center;
@@ -643,14 +793,17 @@ const isActive = (id: string) => {
         max-height: 59px !important;
         margin: 0 !important;
         padding: 3px !important;
-        border: 1px solid rgba(91,146,119,.42) !important;
+        border: 1px solid rgba(91, 146, 119, 0.42) !important;
         border-radius: 10px !important;
-        background: rgba(231,238,231,.76) !important;
+        background: rgba(231, 238, 231, 0.76) !important;
         color: #20543e !important;
         backdrop-filter: blur(5px);
         -webkit-backdrop-filter: blur(5px);
-        font: 800 9px/1.1 var(--font-manrope), Arial, sans-serif !important;
-        box-shadow: 0 2px 5px rgba(12,37,30,.12) !important;
+        font:
+          800 9px/1.1 var(--font-manrope),
+          Arial,
+          sans-serif !important;
+        box-shadow: 0 2px 5px rgba(12, 37, 30, 0.12) !important;
         transform: none !important;
         opacity: 1 !important;
         cursor: pointer;
@@ -665,26 +818,34 @@ const isActive = (id: string) => {
         width: 22px !important;
         height: 27px !important;
         border-radius: 6px;
-        background: rgba(29,86,70,.30);
+        background: rgba(29, 86, 70, 0.3);
         color: inherit !important;
-        font: 700 18px/1 Arial, sans-serif !important;
+        font:
+          700 18px/1 Arial,
+          sans-serif !important;
       }
       html body > #onocra-vertical-scroll-top .onocra-rail-top-label {
         display: block !important;
         padding: 1px 0;
         color: inherit !important;
-        font: 800 8.5px/1 var(--font-manrope), Arial, sans-serif !important;
+        font:
+          800 8.5px/1 var(--font-manrope),
+          Arial,
+          sans-serif !important;
       }
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])
-        body > #onocra-vertical-scroll-top {
-        background: rgba(28,48,51,.67) !important;
-        border-color: rgba(125,160,141,.48) !important;
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        body
+        > #onocra-vertical-scroll-top {
+        background: rgba(28, 48, 51, 0.67) !important;
+        border-color: rgba(125, 160, 141, 0.48) !important;
         color: #eef5eb !important;
-        box-shadow: 0 2px 6px rgba(0,0,0,.18) !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
       }
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])
-        body > #onocra-vertical-scroll-top .onocra-rail-top-arrow {
-        background: rgba(61,142,103,.60);
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        body
+        > #onocra-vertical-scroll-top
+        .onocra-rail-top-arrow {
+        background: rgba(61, 142, 103, 0.6);
       }
       html body > #onocra-vertical-scroll-top:hover .onocra-rail-top-arrow {
         background: #287454;
@@ -696,10 +857,18 @@ const isActive = (id: string) => {
       }
       @media (max-width: 899px) {
         html body > #onocra-vertical-scroll-top {
-          inset: auto 4px max(var(--onocra-rail-clearance, 0px), clamp(120px, 26vh, 210px), calc(env(safe-area-inset-bottom, 0px) + 12px)) auto !important;
+          inset: auto 4px
+            max(
+              var(--onocra-rail-clearance, 0px),
+              clamp(120px, 26vh, 210px),
+              calc(env(safe-area-inset-bottom, 0px) + 12px)
+            )
+            auto !important;
         }
         /* Avoid overlapping the expanded mobile navigation panel. */
-        html:has(.hb-menu-button[aria-expanded="true"]) body > #onocra-vertical-scroll-top {
+        html:has(.hb-menu-button[aria-expanded="true"])
+          body
+          > #onocra-vertical-scroll-top {
           display: none !important;
         }
       }
@@ -707,30 +876,45 @@ const isActive = (id: string) => {
 
     <script>
       // Delegation also works when Astro ClientRouter swaps the current page.
-      const railWindow = window as Window & { __onocraScrollRailTopBound?: boolean };
+      const railWindow = window as Window & {
+        __onocraScrollRailTopBound?: boolean;
+      };
       if (!railWindow.__onocraScrollRailTopBound) {
         railWindow.__onocraScrollRailTopBound = true;
 
         const updateRailTop = () => {
-          const button = document.getElementById("onocra-vertical-scroll-top") as HTMLButtonElement | null;
+          const button = document.getElementById(
+            "onocra-vertical-scroll-top"
+          ) as HTMLButtonElement | null;
           if (!button) return;
           button.hidden = window.scrollY < 400;
           if (button.hidden) return;
 
           // If the footer enters view, lift the button above its top rule.
           // Cap the adjustment below the fixed header on very short screens.
-          const footer = document.querySelector<HTMLElement>("footer.onocra-brand-footer")
-            ?? document.querySelector<HTMLElement>(".onocra-site-content footer");
+          const footer =
+            document.querySelector<HTMLElement>("footer.onocra-brand-footer") ??
+            document.querySelector<HTMLElement>(".onocra-site-content footer");
           const header = document.querySelector<HTMLElement>(".hubbar");
           const viewportHeight = window.innerHeight;
-          const headerBottom = header && getComputedStyle(header).position === "fixed"
-            ? Math.max(0, header.getBoundingClientRect().bottom)
-            : 0;
-          const maxClearance = Math.max(0, viewportHeight - headerBottom - 59 - 8);
+          const headerBottom =
+            header && getComputedStyle(header).position === "fixed"
+              ? Math.max(0, header.getBoundingClientRect().bottom)
+              : 0;
+          const maxClearance = Math.max(
+            0,
+            viewportHeight - headerBottom - 59 - 8
+          );
           const footerClearance = footer
-            ? Math.max(0, viewportHeight - footer.getBoundingClientRect().top + 8)
+            ? Math.max(
+                0,
+                viewportHeight - footer.getBoundingClientRect().top + 8
+              )
             : 0;
-          button.style.setProperty("--onocra-rail-clearance", `${Math.min(footerClearance, maxClearance)}px`);
+          button.style.setProperty(
+            "--onocra-rail-clearance",
+            `${Math.min(footerClearance, maxClearance)}px`
+          );
         };
 
         let railFrame = 0;
@@ -742,40 +926,76 @@ const isActive = (id: string) => {
           });
         };
 
-        document.addEventListener("click", (event) => {
+        document.addEventListener("click", event => {
           if (!(event.target instanceof Element)) return;
           if (!event.target.closest("#onocra-vertical-scroll-top")) return;
           window.scrollTo({
             top: 0,
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
           });
         });
-        window.addEventListener("scroll", scheduleRailUpdate, { passive: true });
-        window.addEventListener("resize", scheduleRailUpdate, { passive: true });
+        window.addEventListener("scroll", scheduleRailUpdate, {
+          passive: true,
+        });
+        window.addEventListener("resize", scheduleRailUpdate, {
+          passive: true,
+        });
         document.addEventListener("astro:page-load", scheduleRailUpdate);
         scheduleRailUpdate();
       }
     </script>
 
-
     <style is:global>
       /* V4: definitive shared footer typography. Apply to real text nodes,
          since hub/global styles may override the component's inherited font. */
-      html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) {
+      html:root
+        body
+        footer:is(.onocra-brand-footer, .phones-footer):has(.footer-values):has(
+          .footer-links
+        ) {
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
       }
-      html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-values,
-      html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-values > span {
-        font-family: "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive !important;
+      html:root
+        body
+        footer:is(.onocra-brand-footer, .phones-footer):has(.footer-values):has(
+          .footer-links
+        )
+        .footer-values,
+      html:root
+        body
+        footer:is(.onocra-brand-footer, .phones-footer):has(.footer-values):has(
+          .footer-links
+        )
+        .footer-values
+        > span {
+        font-family:
+          "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive !important;
         font-size: 16.8px !important;
         font-style: italic !important;
         font-weight: 700 !important;
         line-height: 1.25 !important;
       }
-      html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-links a,
-      html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-links a span {
-        font-family: "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive !important;
+      html:root
+        body
+        footer:is(.onocra-brand-footer, .phones-footer):has(.footer-values):has(
+          .footer-links
+        )
+        .footer-links
+        a,
+      html:root
+        body
+        footer:is(.onocra-brand-footer, .phones-footer):has(.footer-values):has(
+          .footer-links
+        )
+        .footer-links
+        a
+        span {
+        font-family:
+          "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive !important;
         font-size: 11.7px !important;
         font-style: italic !important;
         font-weight: 700 !important;
@@ -783,13 +1003,26 @@ const isActive = (id: string) => {
       }
       @media (min-width: 1251px) {
         /* Give the enlarged values the room freed by the smaller links. */
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .phones-footer-inner {
-          grid-template-columns: minmax(385px, 400px) minmax(360px, 1fr) minmax(260px, 264px) !important;
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .phones-footer-inner {
+          grid-template-columns: minmax(385px, 400px) minmax(360px, 1fr) minmax(
+              260px,
+              264px
+            ) !important;
         }
       }
       @media (max-width: 680px) {
         /* Slim footer: retain all three sections and all seven social icons. */
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .phones-footer-inner {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .phones-footer-inner {
           min-height: 0 !important;
           height: auto !important;
           padding: 5px 10px 6px !important;
@@ -797,43 +1030,98 @@ const isActive = (id: string) => {
           grid-template-columns: minmax(0, 1fr) !important;
           justify-items: center !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-identity {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-identity {
           max-width: 100% !important;
           min-width: 0 !important;
           margin: 0 !important;
           gap: 7px !important;
           justify-content: center !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-signature {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-signature {
           width: 38px !important;
           height: 38px !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-values,
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-values > span {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-values,
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-values
+          > span {
           font-size: 12.5px !important;
           line-height: 1.2 !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-values {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-values {
           flex-wrap: wrap !important;
           white-space: normal !important;
           justify-content: center !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-values span:not(:last-child)::after {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-values
+          span:not(:last-child)::after {
           margin: 0 3px !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-links {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-links {
           min-width: 0 !important;
           max-width: 100% !important;
           justify-content: center !important;
           gap: 3px 10px !important;
           padding: 0 !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-links a,
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-links a span {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-links
+          a,
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-links
+          a
+          span {
           font-size: 11.7px !important;
           line-height: 1.2 !important;
         }
-        html:root body footer:is(.onocra-brand-footer,.phones-footer):has(.footer-values):has(.footer-links) .footer-socials {
+        html:root
+          body
+          footer:is(.onocra-brand-footer, .phones-footer):has(
+            .footer-values
+          ):has(.footer-links)
+          .footer-socials {
           justify-content: center !important;
           gap: 6px !important;
           padding: 0 !important;
@@ -847,43 +1135,138 @@ const isActive = (id: string) => {
     <style is:global>
       /* ONOCRA V3: active hub remains visible even on a deep-linked section or subpage.
          Server route marker prevents a flash before the shared navigation script runs. */
-      html[data-onocra-current-hub="phones"] .ph-flat-sidebar > a:is([href="/phones/"],[href="/phones"],[href="/de/phones/"],[href="/de/phones"]),
-      html[data-onocra-current-hub="internet"] .ph-flat-sidebar > a:is([href="/internet/"],[href="/internet"],[href="/de/internet/"],[href="/de/internet"]),
-      html[data-onocra-current-hub="computers"] .ph-flat-sidebar > a:is([href="/computers/"],[href="/computers"],[href="/de/computers/"],[href="/de/computers"]),
-      html[data-onocra-current-hub="safety"] .ph-flat-sidebar > a:is([href="#main-content"],[href="/safety/"],[href="/safety"],[href="/de/safety/"],[href="/de/safety"]),
+      html[data-onocra-current-hub="phones"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="/phones/"],
+          [href="/phones"],
+          [href="/de/phones/"],
+          [href="/de/phones"]
+        ),
+      html[data-onocra-current-hub="internet"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="/internet/"],
+          [href="/internet"],
+          [href="/de/internet/"],
+          [href="/de/internet"]
+        ),
+      html[data-onocra-current-hub="computers"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="/computers/"],
+          [href="/computers"],
+          [href="/de/computers/"],
+          [href="/de/computers"]
+        ),
+      html[data-onocra-current-hub="safety"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="#main-content"],
+          [href="/safety/"],
+          [href="/safety"],
+          [href="/de/safety/"],
+          [href="/de/safety"]
+        ),
       html body .onocra-sidebar-nav > a[data-onocra-hub-active] {
-        background:linear-gradient(100deg,#e2f0e7,#f5eddb)!important;
-        color:#174b39!important;
-        box-shadow:inset 4px 0 #3c9068,inset 0 0 0 1px #a9c7b2!important;
-        font-weight:800!important;
+        background: linear-gradient(100deg, #e2f0e7, #f5eddb) !important;
+        color: #174b39 !important;
+        box-shadow:
+          inset 4px 0 #3c9068,
+          inset 0 0 0 1px #a9c7b2 !important;
+        font-weight: 800 !important;
       }
       html body .onocra-sidebar-nav > a[data-onocra-hub-active] > span,
       html body .onocra-sidebar-nav > a[data-onocra-hub-active] svg {
-        color:inherit!important;
+        color: inherit !important;
       }
-      html body .onocra-sidebar-nav > a[data-onocra-nav-active]:not([data-onocra-hub-active]) {
-        background:#f5e9d3!important;
-        color:#533c23!important;
-        box-shadow:inset 4px 0 #b98235!important;
-        font-weight:800!important;
+      html
+        body
+        .onocra-sidebar-nav
+        > a[data-onocra-nav-active]:not([data-onocra-hub-active]) {
+        background: #f5e9d3 !important;
+        color: #533c23 !important;
+        box-shadow: inset 4px 0 #b98235 !important;
+        font-weight: 800 !important;
       }
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body .onocra-sidebar-nav > a[data-onocra-hub-active],
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])[data-onocra-current-hub="phones"] .ph-flat-sidebar > a:is([href="/phones/"],[href="/phones"],[href="/de/phones/"],[href="/de/phones"]),
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])[data-onocra-current-hub="internet"] .ph-flat-sidebar > a:is([href="/internet/"],[href="/internet"],[href="/de/internet/"],[href="/de/internet"]),
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])[data-onocra-current-hub="computers"] .ph-flat-sidebar > a:is([href="/computers/"],[href="/computers"],[href="/de/computers/"],[href="/de/computers"]),
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])[data-onocra-current-hub="safety"] .ph-flat-sidebar > a:is([href="#main-content"],[href="/safety/"],[href="/safety"],[href="/de/safety/"],[href="/de/safety"]) {
-        background:#345447!important;
-        color:#eaf8ee!important;
-        box-shadow:inset 4px 0 #8bc6a6,inset 0 0 0 1px #617e69!important;
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        body
+        .onocra-sidebar-nav
+        > a[data-onocra-hub-active],
+      html:is(
+          .dark,
+          [data-theme="dark"],
+          [data-onocra-appearance="darker"]
+        )[data-onocra-current-hub="phones"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="/phones/"],
+          [href="/phones"],
+          [href="/de/phones/"],
+          [href="/de/phones"]
+        ),
+      html:is(
+          .dark,
+          [data-theme="dark"],
+          [data-onocra-appearance="darker"]
+        )[data-onocra-current-hub="internet"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="/internet/"],
+          [href="/internet"],
+          [href="/de/internet/"],
+          [href="/de/internet"]
+        ),
+      html:is(
+          .dark,
+          [data-theme="dark"],
+          [data-onocra-appearance="darker"]
+        )[data-onocra-current-hub="computers"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="/computers/"],
+          [href="/computers"],
+          [href="/de/computers/"],
+          [href="/de/computers"]
+        ),
+      html:is(
+          .dark,
+          [data-theme="dark"],
+          [data-onocra-appearance="darker"]
+        )[data-onocra-current-hub="safety"]
+        .ph-flat-sidebar
+        > a:is(
+          [href="#main-content"],
+          [href="/safety/"],
+          [href="/safety"],
+          [href="/de/safety/"],
+          [href="/de/safety"]
+        ) {
+        background: #345447 !important;
+        color: #eaf8ee !important;
+        box-shadow:
+          inset 4px 0 #8bc6a6,
+          inset 0 0 0 1px #617e69 !important;
       }
-      html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body .onocra-sidebar-nav > a[data-onocra-nav-active]:not([data-onocra-hub-active]) {
-        background:#50442d!important;
-        color:#ffdf9c!important;
-        box-shadow:inset 4px 0 #e6b75b!important;
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        body
+        .onocra-sidebar-nav
+        > a[data-onocra-nav-active]:not([data-onocra-hub-active]) {
+        background: #50442d !important;
+        color: #ffdf9c !important;
+        box-shadow: inset 4px 0 #e6b75b !important;
       }
-      html body .onocra-sidebar-nav > a[data-onocra-nav-active]:not([data-onocra-hub-active]) > span,
-      html body .onocra-sidebar-nav > a[data-onocra-nav-active]:not([data-onocra-hub-active]) svg {
-        color:inherit!important;
+      html
+        body
+        .onocra-sidebar-nav
+        > a[data-onocra-nav-active]:not([data-onocra-hub-active])
+        > span,
+      html
+        body
+        .onocra-sidebar-nav
+        > a[data-onocra-nav-active]:not([data-onocra-hub-active])
+        svg {
+        color: inherit !important;
       }
     </style>
     <script>
@@ -896,8 +1279,11 @@ const isActive = (id: string) => {
           path.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
         const hubFor = (path: string) => {
           const first = cleanPath(path).split("/")[1] || "";
-          return first === "tablets" ? "phones" :
-            ["phones","internet","computers","safety"].includes(first) ? first : "";
+          return first === "tablets"
+            ? "phones"
+            : ["phones", "internet", "computers", "safety"].includes(first)
+              ? first
+              : "";
         };
         const refreshNav = () => {
           const current = cleanPath(location.pathname);
@@ -906,40 +1292,84 @@ const isActive = (id: string) => {
           if (hub) document.documentElement.dataset.onocraCurrentHub = hub;
           else delete document.documentElement.dataset.onocraCurrentHub;
 
-          for (const nav of document.querySelectorAll<HTMLElement>(".onocra-sidebar-nav")) {
+          for (const nav of document.querySelectorAll<HTMLElement>(
+            ".onocra-sidebar-nav"
+          )) {
             const local = nav.classList.contains("ph-flat-sidebar");
-            const matches: Array<{ anchor: HTMLAnchorElement; priority: number; root: boolean; section: boolean }> = [];
-            for (const a of nav.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+            const matches: Array<{
+              anchor: HTMLAnchorElement;
+              priority: number;
+              root: boolean;
+              section: boolean;
+            }> = [];
+            for (const a of nav.querySelectorAll<HTMLAnchorElement>(
+              "a[href]"
+            )) {
               a.removeAttribute("data-onocra-hub-active");
               a.removeAttribute("data-onocra-nav-active");
               let target: URL;
-              try { target = new URL(a.getAttribute("href") || "", location.href); }
-              catch { continue; }
+              try {
+                target = new URL(a.getAttribute("href") || "", location.href);
+              } catch {
+                continue;
+              }
               if (target.origin !== location.origin) continue;
               const path = cleanPath(target.pathname);
               // Safety's hub overview uses a relative #main-content anchor.
-              const isHubRoot = !!hub && (
-                (path === "/" + hub && !target.hash) ||
-                (local && hub === "safety" && path === "/safety" && target.hash === "#main-content")
-              );
+              const isHubRoot =
+                !!hub &&
+                ((path === "/" + hub && !target.hash) ||
+                  (local &&
+                    hub === "safety" &&
+                    path === "/safety" &&
+                    target.hash === "#main-content"));
               if (isHubRoot) a.setAttribute("data-onocra-hub-active", "");
-              const exactSection = path === current && !!target.hash && target.hash === hash;
+              const exactSection =
+                path === current && !!target.hash && target.hash === hash;
               const exactPage = path === current && !target.hash;
-              const descendant = !target.hash && path !== "/" && current.startsWith(path + "/");
-              const reviewsRoute = !local && path === "/phones" && target.hash === "#reviews" &&
-                ["/phones/reviews", "/phones/flagship-reviews"].some(section => current === section || current.startsWith(section + "/"));
-              const priority = exactSection ? 3000 : exactPage ? 2000 : reviewsRoute ? 1800 : descendant ? 1000 + path.length : isHubRoot ? 100 : 0;
-              if (priority) matches.push({ anchor:a, priority, root:isHubRoot, section:exactSection });
+              const descendant =
+                !target.hash && path !== "/" && current.startsWith(path + "/");
+              const reviewsRoute =
+                !local &&
+                path === "/phones" &&
+                target.hash === "#reviews" &&
+                ["/phones/reviews", "/phones/flagship-reviews"].some(
+                  section =>
+                    current === section || current.startsWith(section + "/")
+                );
+              const priority = exactSection
+                ? 3000
+                : exactPage
+                  ? 2000
+                  : reviewsRoute
+                    ? 1800
+                    : descendant
+                      ? 1000 + path.length
+                      : isHubRoot
+                        ? 100
+                        : 0;
+              if (priority)
+                matches.push({
+                  anchor: a,
+                  priority,
+                  root: isHubRoot,
+                  section: exactSection,
+                });
             }
-            matches.sort((a,b) => b.priority - a.priority);
+            matches.sort((a, b) => b.priority - a.priority);
             const winner = matches[0];
             if (winner) {
-              for (const a of nav.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+              for (const a of nav.querySelectorAll<HTMLAnchorElement>(
+                "a[href]"
+              )) {
                 const chosen = a === winner.anchor;
                 a.classList.toggle("active", chosen);
                 if (chosen) {
                   a.setAttribute("data-onocra-nav-active", "");
-                  a.setAttribute("aria-current", winner.section ? "location" : "page");
+                  a.setAttribute(
+                    "aria-current",
+                    winner.section ? "location" : "page"
+                  );
                 } else {
                   a.removeAttribute("aria-current");
                 }
@@ -960,19 +1390,45 @@ const isActive = (id: string) => {
         const warmDestination = (event: Event) => {
           if (cleanPath(location.pathname) !== "/") return;
           const el = event.target instanceof Element ? event.target : null;
-          const candidate = el?.closest<HTMLElement>("[data-onocra-prefetch], a[href]");
+          const candidate = el?.closest<HTMLElement>(
+            "[data-onocra-prefetch], a[href]"
+          );
           if (!candidate) return;
-          const raw = candidate.dataset.onocraPrefetch ||
-            (candidate instanceof HTMLAnchorElement ? candidate.getAttribute("href") : null);
+          const raw =
+            candidate.dataset.onocraPrefetch ||
+            (candidate instanceof HTMLAnchorElement
+              ? candidate.getAttribute("href")
+              : null);
           if (!raw) return;
           let target: URL;
-          try { target = new URL(raw, location.href); } catch { return; }
+          try {
+            target = new URL(raw, location.href);
+          } catch {
+            return;
+          }
           if (target.origin !== location.origin) return;
           const path = cleanPath(target.pathname);
-          const domainRoots = ["/phones","/internet","/computers","/safety","/guides","/philosophy","/contact","/policies"];
+          const domainRoots = [
+            "/phones",
+            "/internet",
+            "/computers",
+            "/safety",
+            "/guides",
+            "/philosophy",
+            "/contact",
+            "/policies",
+          ];
           if (!domainRoots.includes(path)) return;
-          const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-          if (connection?.saveData || /(^|-)2g$|^3g$/.test(connection?.effectiveType || "")) return;
+          const connection = (
+            navigator as Navigator & {
+              connection?: { saveData?: boolean; effectiveType?: string };
+            }
+          ).connection;
+          if (
+            connection?.saveData ||
+            /(^|-)2g$|^3g$/.test(connection?.effectiveType || "")
+          )
+            return;
           target.hash = "";
           if (target.href === location.href || warmed.has(target.href)) return;
           warmed.add(target.href);
@@ -980,13 +1436,24 @@ const isActive = (id: string) => {
           hint.rel = "prefetch";
           hint.as = "document";
           hint.href = target.href;
-          hint.setAttribute("fetchpriority","low");
-          hint.addEventListener("error", () => { warmed.delete(target.href); hint.remove(); }, {once:true});
+          hint.setAttribute("fetchpriority", "low");
+          hint.addEventListener(
+            "error",
+            () => {
+              warmed.delete(target.href);
+              hint.remove();
+            },
+            { once: true }
+          );
           document.head.append(hint);
         };
-        document.addEventListener("pointerover", warmDestination, {passive:true});
+        document.addEventListener("pointerover", warmDestination, {
+          passive: true,
+        });
         document.addEventListener("focusin", warmDestination);
-        document.addEventListener("pointerdown", warmDestination, {passive:true});
+        document.addEventListener("pointerdown", warmDestination, {
+          passive: true,
+        });
       }
     </script>
     <SiteCommunicationRail locale={locale} />

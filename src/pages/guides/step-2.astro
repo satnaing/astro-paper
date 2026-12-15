@@ -5,19 +5,25 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
-const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname) ? "de" : (Astro.currentLocale ?? config.site.lang);
+const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname)
+  ? "de"
+  : (Astro.currentLocale ?? config.site.lang);
 const isGerman = locale === "de";
-const dgWords: Record<string,string> = {
-  "Interactive Diagnostics & Guidance | ONOCRA": "Interaktive Diagnose & Ratgeber | ONOCRA",
-  "Start with what you need today: quick help, reading, video learning, peer guidance, or skills and certification. ONOCRA guides you step by step.": "Beginnen Sie mit Ihrem Anliegen: Soforthilfe, Lesen, Videolernen, Beratung oder Kompetenzaufbau und Zertifizierung. ONOCRA führt Sie Schritt für Schritt.",
+const dgWords: Record<string, string> = {
+  "Interactive Diagnostics & Guidance | ONOCRA":
+    "Interaktive Diagnose & Ratgeber | ONOCRA",
+  "Start with what you need today: quick help, reading, video learning, peer guidance, or skills and certification. ONOCRA guides you step by step.":
+    "Beginnen Sie mit Ihrem Anliegen: Soforthilfe, Lesen, Videolernen, Beratung oder Kompetenzaufbau und Zertifizierung. ONOCRA führt Sie Schritt für Schritt.",
   "Interactive D&G Platform": "Interaktive Diagnose & Ratgeber",
   "What do you want to do today?": "Was möchten Sie heute tun?",
-  "Choose your main purpose. We’ll narrow it down step by step and take you to the most relevant ONOCRA help, knowledge, learning or guidance.": "Wählen Sie Ihr Hauptanliegen. Schritt für Schritt gelangen Sie zur passenden Hilfe, zu Wissen, Lernangeboten oder Beratung von ONOCRA.",
-  "Simple": "Einfach",
-  "Personalised": "Individuell",
+  "Choose your main purpose. We’ll narrow it down step by step and take you to the most relevant ONOCRA help, knowledge, learning or guidance.":
+    "Wählen Sie Ihr Hauptanliegen. Schritt für Schritt gelangen Sie zur passenden Hilfe, zu Wissen, Lernangeboten oder Beratung von ONOCRA.",
+  Simple: "Einfach",
+  Personalised: "Individuell",
   "Step by Step": "Schritt für Schritt",
   "For Ordinary Householders": "Für den Alltag zu Hause",
-  "I’ll guide you to the right section based on your needs. You can change your choice at any time.": "Ich führe Sie zum passenden Bereich. Sie können Ihre Auswahl jederzeit ändern.",
+  "I’ll guide you to the right section based on your needs. You can change your choice at any time.":
+    "Ich führe Sie zum passenden Bereich. Sie können Ihre Auswahl jederzeit ändern.",
   "Main purpose": "Hauptanliegen",
   "Choose what you want to do": "Wählen Sie Ihr Ziel",
   "Choose your area": "Bereich wählen",
@@ -31,31 +37,37 @@ const dgWords: Record<string,string> = {
   "Choose what you want to do today": "Wählen Sie, was Sie heute tun möchten",
   "Fix a Problem": "Problem beheben",
   "(FIX · Quick Help)": "(FIX · Soforthilfe)",
-  "Get quick, step-by-step help to solve an issue with your device, internet, account or app.": "Erhalten Sie schnelle Hilfe in einzelnen Schritten bei Problemen mit Geräten, Internet, Konten oder Apps.",
+  "Get quick, step-by-step help to solve an issue with your device, internet, account or app.":
+    "Erhalten Sie schnelle Hilfe in einzelnen Schritten bei Problemen mit Geräten, Internet, Konten oder Apps.",
   "Common problems and fixes": "Häufige Probleme und Lösungen",
   "Troubleshooting guidance": "Anleitung zur Fehlersuche",
   "Quick and practical steps": "Schnelle, praktische Schritte",
   "Read and Learn": "Lesen und lernen",
   "(DECODE · Read & Learn)": "(DECODE · Lesen & Lernen)",
-  "Learn through easy guides, articles and explainers that make everyday technology clearer.": "Verständliche Ratgeber, Artikel und Erklärungen machen Alltagstechnik übersichtlicher.",
+  "Learn through easy guides, articles and explainers that make everyday technology clearer.":
+    "Verständliche Ratgeber, Artikel und Erklärungen machen Alltagstechnik übersichtlicher.",
   "Easy-to-follow articles": "Leicht verständliche Artikel",
   "Step-by-step guides": "Schritt-für-Schritt-Anleitungen",
   "Plain-language explanations": "Erklärungen in einfacher Sprache",
   "Watch and Learn": "Ansehen und lernen",
   "(DECODE · Watch & Learn)": "(DECODE · Ansehen & Lernen)",
-  "Watch short explainers, demonstrations and expert-led visual guidance.": "Sehen Sie kurze Erklärvideos, Vorführungen und anschauliche fachliche Anleitungen.",
+  "Watch short explainers, demonstrations and expert-led visual guidance.":
+    "Sehen Sie kurze Erklärvideos, Vorführungen und anschauliche fachliche Anleitungen.",
   "Short explainer videos": "Kurze Erklärvideos",
   "Demos and tutorials": "Demos und Anleitungen",
   "Topic and skill playlists": "Wiedergabelisten zu Themen und Fähigkeiten",
   "Peer Guidance": "Beratung & Austausch",
   "(COMPARE · Career Guidance)": "(COMPARE · Berufsberatung)",
-  "Explore career options, compare learning pathways and prepare for professional qualifications. AI-assisted counselling is planned.": "Erkunden Sie Berufswege, vergleichen Sie Lernangebote und bereiten Sie sich auf berufliche Qualifikationen vor. KI-gestützte Beratung ist geplant.",
+  "Explore career options, compare learning pathways and prepare for professional qualifications. AI-assisted counselling is planned.":
+    "Erkunden Sie Berufswege, vergleichen Sie Lernangebote und bereiten Sie sich auf berufliche Qualifikationen vor. KI-gestützte Beratung ist geplant.",
   "Explore career options": "Berufswege erkunden",
-  "Compare skills and qualifications": "Fähigkeiten und Qualifikationen vergleichen",
+  "Compare skills and qualifications":
+    "Fähigkeiten und Qualifikationen vergleichen",
   "Plan your next learning step": "Den nächsten Lernschritt planen",
   "Build My Skills": "Kompetenzen aufbauen",
   "(CHOOSE · Certification)": "(CHOOSE · Zertifizierung)",
-  "Take structured learning from basics to advanced skills, with professional certification pathways where relevant.": "Lernen Sie strukturiert von den Grundlagen bis zu fortgeschrittenen Fähigkeiten, gegebenenfalls mit Zertifizierungswegen.",
+  "Take structured learning from basics to advanced skills, with professional certification pathways where relevant.":
+    "Lernen Sie strukturiert von den Grundlagen bis zu fortgeschrittenen Fähigkeiten, gegebenenfalls mit Zertifizierungswegen.",
   "Basic to advanced learning": "Grundlagen bis Fortgeschrittene",
   "Practical skills development": "Praktische Fähigkeiten entwickeln",
   "Certification pathways": "Zertifizierungswege",
@@ -64,34 +76,44 @@ const dgWords: Record<string,string> = {
   "Enter applicant training": "Zur Bewerberschulung",
   "Training portal opening soon": "Schulungsportal startet in Kürze",
   "Not sure yet?": "Noch unsicher?",
-  "Choose the option that feels closest to what you want to do. Step 2 will narrow it down.": "Wählen Sie die Option, die Ihrem Anliegen am nächsten kommt. Schritt 2 grenzt es weiter ein.",
+  "Choose the option that feels closest to what you want to do. Step 2 will narrow it down.":
+    "Wählen Sie die Option, die Ihrem Anliegen am nächsten kommt. Schritt 2 grenzt es weiter ein.",
   "Continue to Step 2": "Weiter zu Schritt 2",
   "ONOCRA guide note": "Hinweis von ONOCRA",
   "Diagnostics and Guidance progress": "Fortschritt bei Diagnose und Beratung",
   "ONOCRA guidance principles": "Grundsätze der ONOCRA-Beratung",
-  "Begin with simple checks before making unnecessary changes.": "Beginnen Sie mit einfachen Prüfungen, bevor Sie unnötige Änderungen vornehmen.",
-  "Understand what matters before choosing your next step.": "Verstehen Sie, worauf es ankommt, bevor Sie den nächsten Schritt wählen.",
-  "Watch first, then follow the steps at your own pace.": "Sehen Sie zunächst zu und folgen Sie den Schritten in Ihrem Tempo.",
-  "Compare your options before investing time in a new pathway.": "Vergleichen Sie Ihre Möglichkeiten, bevor Sie Zeit in einen neuen Weg investieren.",
-  "Interactive D&G — Step 2 | ONOCRA": "Interaktive Diagnose & Ratgeber – Schritt 2 | ONOCRA",
-  "Choose the technology area most relevant to your selected ONOCRA route.": "Wählen Sie den Technologiebereich, der am besten zu Ihrem gewählten ONOCRA-Weg passt.",
+  "Begin with simple checks before making unnecessary changes.":
+    "Beginnen Sie mit einfachen Prüfungen, bevor Sie unnötige Änderungen vornehmen.",
+  "Understand what matters before choosing your next step.":
+    "Verstehen Sie, worauf es ankommt, bevor Sie den nächsten Schritt wählen.",
+  "Watch first, then follow the steps at your own pace.":
+    "Sehen Sie zunächst zu und folgen Sie den Schritten in Ihrem Tempo.",
+  "Compare your options before investing time in a new pathway.":
+    "Vergleichen Sie Ihre Möglichkeiten, bevor Sie Zeit in einen neuen Weg investieren.",
+  "Interactive D&G — Step 2 | ONOCRA":
+    "Interaktive Diagnose & Ratgeber – Schritt 2 | ONOCRA",
+  "Choose the technology area most relevant to your selected ONOCRA route.":
+    "Wählen Sie den Technologiebereich, der am besten zu Ihrem gewählten ONOCRA-Weg passt.",
   "YOUR ONOCRA GUIDE": "IHR ONOCRA-RATGEBER",
   "Choose your technology area": "Technologiebereich wählen",
-  "Choose one area to continue. You can return to Step 1 to change your main purpose.": "Wählen Sie einen Bereich aus, um fortzufahren. In Schritt 1 können Sie Ihr Hauptanliegen ändern.",
+  "Choose one area to continue. You can return to Step 1 to change your main purpose.":
+    "Wählen Sie einen Bereich aus, um fortzufahren. In Schritt 1 können Sie Ihr Hauptanliegen ändern.",
   "1 · Main purpose": "1 · Hauptanliegen",
   "Selected purpose": "Gewähltes Anliegen",
   "Technology area": "Technologiebereich",
-  "What would you like to watch and learn about?": "Worüber möchten Sie Videos ansehen und lernen?",
-  "Choose the technology area for demonstrations, explainers and visual guidance.": "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen.",
+  "What would you like to watch and learn about?":
+    "Worüber möchten Sie Videos ansehen und lernen?",
+  "Choose the technology area for demonstrations, explainers and visual guidance.":
+    "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen.",
   "Choose a technology area": "Technologiebereich wählen",
   "Back to Step 1": "Zurück zu Schritt 1",
   "Continue to Step 3": "Weiter zu Schritt 3",
-  "Phones": "Smartphones",
-  "Tablets": "Tablets",
+  Phones: "Smartphones",
+  Tablets: "Tablets",
   "Home Internet": "Internet zu Hause",
   "Home Wi‑Fi": "WLAN zu Hause",
-  "Computers": "Computer",
-  "Laptops": "Laptops",
+  Computers: "Computer",
+  Laptops: "Laptops",
   "Digital Security": "Digitale Sicherheit",
   "Digital Parenting": "Digitale Erziehung",
   "Digital Skills & AI": "Digitale Kompetenzen & KI",
@@ -104,33 +126,50 @@ const dgWords: Record<string,string> = {
   "Computers & Laptops": "Computer & Laptops",
   "General Technology": "Allgemeine Technologie",
   "What do you need help with?": "Wobei benötigen Sie Hilfe?",
-  "Choose the technology area closest to your problem.": "Wählen Sie den Technologiebereich, der Ihrem Problem am nächsten kommt.",
-  "Choose the technology area closest to your need. I’ll guide you through the next step.": "Wählen Sie den Bereich, der zu Ihrem Anliegen passt. Ich begleite Sie beim nächsten Schritt.",
-  "What would you like to read and learn about?": "Worüber möchten Sie lesen und lernen?",
-  "Choose the technology area you want to understand better.": "Wählen Sie den Technologiebereich, den Sie besser verstehen möchten.",
-  "Choose the area you want to understand. I’ll guide you to the most relevant reading and learning route.": "Wählen Sie den Bereich, den Sie besser verstehen möchten. Ich führe Sie zu passenden Ratgebern und Lernangeboten.",
-  "Choose the area you want to see explained or demonstrated. I’ll guide you to the right visual learning route.": "Wählen Sie den Bereich, den Sie erklärt oder vorgeführt sehen möchten. Ich führe Sie zu passenden Videos.",
-  "Which career, learning or technology pathway would you like to explore?": "Welchen Berufs-, Lern- oder Technologieweg möchten Sie erkunden?",
-  "Start with Career & Certification Guidance to compare professional pathways, or choose another technology area.": "Wählen Sie die Berufs- und Zertifizierungsberatung, um berufliche Wege zu vergleichen, oder einen anderen Technologiebereich.",
-  "Explore your options before choosing training. Personalised AI-assisted career counselling is planned, not yet live.": "Erkunden Sie Ihre Möglichkeiten, bevor Sie eine Weiterbildung wählen. Eine individuelle KI-gestützte Berufsberatung ist geplant, aber noch nicht verfügbar.",
-  "Which skill area do you want to develop?": "Welche Kompetenzen möchten Sie entwickeln?",
-  "Choose the learning family that best matches the skills you want to build.": "Wählen Sie den Lernbereich, der am besten zu den gewünschten Fähigkeiten passt.",
-  "Choose the skill area closest to your goal. I’ll guide you toward the right structured learning route.": "Wählen Sie den Kompetenzbereich, der Ihrem Ziel am nächsten kommt. Ich führe Sie zu einem passenden strukturierten Lernweg.",
-  "Technology area selected. Continue to Step 3.": "Technologiebereich ausgewählt. Weiter zu Schritt 3.",
-  "Please choose a valid option before continuing.": "Bitte wählen Sie eine gültige Option aus, bevor Sie fortfahren.",
-  "Start with the technology area that most closely matches your need. The following step narrows the choices to a relevant category.": "Beginnen Sie mit dem Technologiebereich, der am besten zu Ihrem Anliegen passt. Im nächsten Schritt grenzen Sie die Auswahl auf die passende Kategorie ein.",
+  "Choose the technology area closest to your problem.":
+    "Wählen Sie den Technologiebereich, der Ihrem Problem am nächsten kommt.",
+  "Choose the technology area closest to your need. I’ll guide you through the next step.":
+    "Wählen Sie den Bereich, der zu Ihrem Anliegen passt. Ich begleite Sie beim nächsten Schritt.",
+  "What would you like to read and learn about?":
+    "Worüber möchten Sie lesen und lernen?",
+  "Choose the technology area you want to understand better.":
+    "Wählen Sie den Technologiebereich, den Sie besser verstehen möchten.",
+  "Choose the area you want to understand. I’ll guide you to the most relevant reading and learning route.":
+    "Wählen Sie den Bereich, den Sie besser verstehen möchten. Ich führe Sie zu passenden Ratgebern und Lernangeboten.",
+  "Choose the area you want to see explained or demonstrated. I’ll guide you to the right visual learning route.":
+    "Wählen Sie den Bereich, den Sie erklärt oder vorgeführt sehen möchten. Ich führe Sie zu passenden Videos.",
+  "Which career, learning or technology pathway would you like to explore?":
+    "Welchen Berufs-, Lern- oder Technologieweg möchten Sie erkunden?",
+  "Start with Career & Certification Guidance to compare professional pathways, or choose another technology area.":
+    "Wählen Sie die Berufs- und Zertifizierungsberatung, um berufliche Wege zu vergleichen, oder einen anderen Technologiebereich.",
+  "Explore your options before choosing training. Personalised AI-assisted career counselling is planned, not yet live.":
+    "Erkunden Sie Ihre Möglichkeiten, bevor Sie eine Weiterbildung wählen. Eine individuelle KI-gestützte Berufsberatung ist geplant, aber noch nicht verfügbar.",
+  "Which skill area do you want to develop?":
+    "Welche Kompetenzen möchten Sie entwickeln?",
+  "Choose the learning family that best matches the skills you want to build.":
+    "Wählen Sie den Lernbereich, der am besten zu den gewünschten Fähigkeiten passt.",
+  "Choose the skill area closest to your goal. I’ll guide you toward the right structured learning route.":
+    "Wählen Sie den Kompetenzbereich, der Ihrem Ziel am nächsten kommt. Ich führe Sie zu einem passenden strukturierten Lernweg.",
+  "Technology area selected. Continue to Step 3.":
+    "Technologiebereich ausgewählt. Weiter zu Schritt 3.",
+  "Please choose a valid option before continuing.":
+    "Bitte wählen Sie eine gültige Option aus, bevor Sie fortfahren.",
+  "Start with the technology area that most closely matches your need. The following step narrows the choices to a relevant category.":
+    "Beginnen Sie mit dem Technologiebereich, der am besten zu Ihrem Anliegen passt. Im nächsten Schritt grenzen Sie die Auswahl auf die passende Kategorie ein.",
   "Find your direction": "Die passende Richtung finden",
   "Choose an area": "Bereich wählen",
-  "Narrow your options": "Auswahl eingrenzen"
+  "Narrow your options": "Auswahl eingrenzen",
 };
-const dgT = (text:string) => isGerman ? (dgWords[text] ?? text) : text;
+const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 const step1Path = getRelativeLocaleUrl(locale, "guides");
 const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 ---
 
 <Layout
   title={dgT("Interactive D&G — Step 2 | ONOCRA")}
-  description={dgT("Choose the technology area most relevant to your selected ONOCRA route.")}
+  description={dgT(
+    "Choose the technology area most relevant to your selected ONOCRA route."
+  )}
 >
   <Header />
 
@@ -146,8 +185,17 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
       <header class="dg-hero">
         <div class="dg-hero-heading">
           <p class="dg-eyebrow">{dgT("Interactive D&G Platform")}</p>
-          <h1 id="dg-step2-title"><span class="dg-title-number">2.</span> {dgT("Choose your technology area")}</h1>
-          <p class="dg-orientation">{dgT("Start with the technology area that most closely matches your need. The following step narrows the choices to a relevant category.")}</p>
+          <h1 id="dg-step2-title">
+            <span class="dg-title-number">2.</span>
+            {dgT("Choose your technology area")}
+          </h1>
+          <p class="dg-orientation">
+            {
+              dgT(
+                "Start with the technology area that most closely matches your need. The following step narrows the choices to a relevant category."
+              )
+            }
+          </p>
           <ul class="dg-hero-tags">
             <li>{dgT("Find your direction")}</li>
             <li>{dgT("Choose an area")}</li>
@@ -170,51 +218,96 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
           <div class="dg-guide-copy">
             <strong class="dg-guide-kicker">{dgT("YOUR ONOCRA GUIDE")}</strong>
             <p id="dg-guide-copy">
-              {dgT("Choose the technology area closest to your need. I’ll guide you through the next step.")}
+              {
+                dgT(
+                  "Choose the technology area closest to your need. I’ll guide you through the next step."
+                )
+              }
             </p>
-            <p>{dgT("Choose one area to continue. You can return to Step 1 to change your main purpose.")}</p>
+            <p>
+              {
+                dgT(
+                  "Choose one area to continue. You can return to Step 1 to change your main purpose."
+                )
+              }
+            </p>
           </div>
         </aside>
       </header>
 
-      <nav class="dg-progress" aria-label={dgT("Diagnostics and Guidance progress")}>
+      <nav
+        class="dg-progress"
+        aria-label={dgT("Diagnostics and Guidance progress")}
+      >
         <div class="dg-step is-complete">
           <span class="dg-step-number">✓</span>
-          <span><strong>{dgT("1 · Main purpose")}</strong><small id="dg-purpose-label">{dgT("Selected purpose")}</small></span>
+          <span
+            ><strong>{dgT("1 · Main purpose")}</strong><small
+              id="dg-purpose-label">{dgT("Selected purpose")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step is-active" aria-current="step">
           <span class="dg-step-number">2</span>
-          <span><strong>{dgT("Choose your area")}</strong><small>{dgT("Technology area")}</small></span>
+          <span
+            ><strong>{dgT("Choose your area")}</strong><small
+              >{dgT("Technology area")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step">
           <span class="dg-step-number">3</span>
-          <span><strong>{dgT("Choose a category")}</strong><small>{dgT("More specific")}</small></span>
+          <span
+            ><strong>{dgT("Choose a category")}</strong><small
+              >{dgT("More specific")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step">
           <span class="dg-step-number">4</span>
-          <span><strong>{dgT("Refine your need")}</strong><small>{dgT("Exact topic or issue")}</small></span>
+          <span
+            ><strong>{dgT("Refine your need")}</strong><small
+              >{dgT("Exact topic or issue")}</small
+            ></span
+          >
         </div>
         <span class="dg-connector" aria-hidden="true"></span>
 
         <div class="dg-step">
           <span class="dg-step-number">5</span>
-          <span><strong>{dgT("Your ONOCRA platform")}</strong><small>{dgT("Exact interaction you need")}</small></span>
+          <span
+            ><strong>{dgT("Your ONOCRA platform")}</strong><small
+              >{dgT("Exact interaction you need")}</small
+            ></span
+          >
         </div>
       </nav>
 
       <!-- Keep Step 1 form styling hook intentionally. -->
-      <form class="dg-form" id="dg-step-one-form" method="get" action={step3Path} data-astro-reload>
+      <form
+        class="dg-form"
+        id="dg-step-one-form"
+        method="get"
+        action={step3Path}
+        data-astro-reload
+      >
         <input type="hidden" name="zone" value="" />
         <section class="dg-question-box" aria-labelledby="dg-area-heading">
-          <h2 id="dg-area-heading">{dgT("What would you like to watch and learn about?")}</h2>
+          <h2 id="dg-area-heading">
+            {dgT("What would you like to watch and learn about?")}
+          </h2>
           <p id="dg-area-intro">
-            {dgT("Choose the technology area for demonstrations, explainers and visual guidance.")}
+            {
+              dgT(
+                "Choose the technology area for demonstrations, explainers and visual guidance."
+              )
+            }
           </p>
         </section>
 
@@ -224,7 +317,12 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
         </fieldset>
 
         <div class="dg-footer-row dg-step2-footer">
-          <a class="dg-back" id="dg-back-link" data-astro-reload href={step1Path}>
+          <a
+            class="dg-back"
+            id="dg-back-link"
+            data-astro-reload
+            href={step1Path}
+          >
             <span aria-hidden="true">←</span>
             {dgT("Back to Step 1")}
           </a>
@@ -262,28 +360,88 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   const EIGHT_TECH_AREAS: AreaOption[] = [
     { id: "phones", title: "Phones", tone: "blue", scene: "phone" },
     { id: "tablets", title: "Tablets", tone: "green", scene: "tablet" },
-    { id: "home-internet", title: "Home Internet", tone: "gold", scene: "internet" },
+    {
+      id: "home-internet",
+      title: "Home Internet",
+      tone: "gold",
+      scene: "internet",
+    },
     { id: "home-wifi", title: "Home Wi‑Fi", tone: "purple", scene: "wifi" },
     { id: "computers", title: "Computers", tone: "red", scene: "computer" },
     { id: "laptops", title: "Laptops", tone: "blue", scene: "laptop" },
-    { id: "digital-security", title: "Digital Security", tone: "green", scene: "security" },
-    { id: "digital-parenting", title: "Digital Parenting", tone: "gold", scene: "parenting" },
+    {
+      id: "digital-security",
+      title: "Digital Security",
+      tone: "green",
+      scene: "security",
+    },
+    {
+      id: "digital-parenting",
+      title: "Digital Parenting",
+      tone: "gold",
+      scene: "parenting",
+    },
   ];
 
   const SKILL_AREAS: AreaOption[] = [
-    { id: "digital-skills-ai", title: "Digital Skills & AI", tone: "blue", scene: "skills" },
-    { id: "it-support", title: "IT Support & Troubleshooting", tone: "green", scene: "computer" },
-    { id: "networking-wifi", title: "Networking & Wi‑Fi", tone: "gold", scene: "wifi" },
-    { id: "cybersecurity", title: "Digital Safety & Cybersecurity", tone: "purple", scene: "security" },
+    {
+      id: "digital-skills-ai",
+      title: "Digital Skills & AI",
+      tone: "blue",
+      scene: "skills",
+    },
+    {
+      id: "it-support",
+      title: "IT Support & Troubleshooting",
+      tone: "green",
+      scene: "computer",
+    },
+    {
+      id: "networking-wifi",
+      title: "Networking & Wi‑Fi",
+      tone: "gold",
+      scene: "wifi",
+    },
+    {
+      id: "cybersecurity",
+      title: "Digital Safety & Cybersecurity",
+      tone: "purple",
+      scene: "security",
+    },
   ];
 
   const PEER_AREAS: AreaOption[] = [
-    { id: "learning-certification", title: "Career & Certification Guidance", tone: "purple", scene: "skills" },
+    {
+      id: "learning-certification",
+      title: "Career & Certification Guidance",
+      tone: "purple",
+      scene: "skills",
+    },
     { id: "phones", title: "Phones & Tablets", tone: "blue", scene: "phone" },
-    { id: "home-internet", title: "Internet & Wi‑Fi", tone: "green", scene: "wifi" },
-    { id: "computers", title: "Computers & Laptops", tone: "gold", scene: "computer" },
-    { id: "digital-security", title: "Digital Security", tone: "red", scene: "security" },
-    { id: "general-tech", title: "General Technology", tone: "green", scene: "parenting" },
+    {
+      id: "home-internet",
+      title: "Internet & Wi‑Fi",
+      tone: "green",
+      scene: "wifi",
+    },
+    {
+      id: "computers",
+      title: "Computers & Laptops",
+      tone: "gold",
+      scene: "computer",
+    },
+    {
+      id: "digital-security",
+      title: "Digital Security",
+      tone: "red",
+      scene: "security",
+    },
+    {
+      id: "general-tech",
+      title: "General Technology",
+      tone: "green",
+      scene: "parenting",
+    },
   ];
 
   const ZONE_CONFIG: Record<string, ZoneConfig> = {
@@ -291,50 +449,66 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
       label: "Fix a Problem",
       heading: "What do you need help with?",
       intro: "Choose the technology area closest to your problem.",
-      guide: "Choose the technology area closest to your need. I’ll guide you through the next step.",
+      guide:
+        "Choose the technology area closest to your need. I’ll guide you through the next step.",
       areas: EIGHT_TECH_AREAS,
     },
     "read-learn": {
       label: "Read and Learn",
       heading: "What would you like to read and learn about?",
       intro: "Choose the technology area you want to understand better.",
-      guide: "Choose the area you want to understand. I’ll guide you to the most relevant reading and learning route.",
+      guide:
+        "Choose the area you want to understand. I’ll guide you to the most relevant reading and learning route.",
       areas: EIGHT_TECH_AREAS,
     },
     "watch-learn": {
       label: "Watch and Learn",
       heading: "What would you like to watch and learn about?",
-      intro: "Choose the technology area for demonstrations, explainers and visual guidance.",
-      guide: "Choose the area you want to see explained or demonstrated. I’ll guide you to the right visual learning route.",
+      intro:
+        "Choose the technology area for demonstrations, explainers and visual guidance.",
+      guide:
+        "Choose the area you want to see explained or demonstrated. I’ll guide you to the right visual learning route.",
       areas: EIGHT_TECH_AREAS,
     },
     "peer-guidance": {
       label: "Peer Guidance",
-      heading: "Which career, learning or technology pathway would you like to explore?",
-      intro: "Start with Career & Certification Guidance to compare professional pathways, or choose another technology area.",
-      guide: "Explore your options before choosing training. Personalised AI-assisted career counselling is planned, not yet live.",
+      heading:
+        "Which career, learning or technology pathway would you like to explore?",
+      intro:
+        "Start with Career & Certification Guidance to compare professional pathways, or choose another technology area.",
+      guide:
+        "Explore your options before choosing training. Personalised AI-assisted career counselling is planned, not yet live.",
       areas: PEER_AREAS,
     },
     "build-skills": {
       label: "Build My Skills",
       heading: "Which skill area do you want to develop?",
-      intro: "Choose the learning family that best matches the skills you want to build.",
-      guide: "Choose the skill area closest to your goal. I’ll guide you toward the right structured learning route.",
+      intro:
+        "Choose the learning family that best matches the skills you want to build.",
+      guide:
+        "Choose the skill area closest to your goal. I’ll guide you toward the right structured learning route.",
       areas: SKILL_AREAS,
     },
   };
 
   const badgeIcon = (scene: string): string => {
     const icons: Record<string, string> = {
-      phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10 18h4"/>',
-      tablet: '<rect x="4" y="2.5" width="16" height="19" rx="2.2"/><circle cx="12" cy="18.5" r=".7" fill="currentColor" stroke="none"/>',
-      internet: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.8 2.8 4.2 5.7 4.2 8.5S14.8 17.7 12 20.5c-2.8-2.8-4.2-5.7-4.2-8.5S9.2 6.3 12 3.5Z"/>',
+      phone:
+        '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10 18h4"/>',
+      tablet:
+        '<rect x="4" y="2.5" width="16" height="19" rx="2.2"/><circle cx="12" cy="18.5" r=".7" fill="currentColor" stroke="none"/>',
+      internet:
+        '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.8 2.8 4.2 5.7 4.2 8.5S14.8 17.7 12 20.5c-2.8-2.8-4.2-5.7-4.2-8.5S9.2 6.3 12 3.5Z"/>',
       wifi: '<path d="M3 9c5-4 13-4 18 0M6 12.2c3.5-3 8.5-3 12 0M9 15.3c2-1.5 4-1.5 6 0"/><circle cx="12" cy="18.4" r="1.2" fill="currentColor" stroke="none"/>',
-      computer: '<rect x="3" y="4" width="18" height="12" rx="1.7"/><path d="M8.5 20h7M12 16v4"/>',
+      computer:
+        '<rect x="3" y="4" width="18" height="12" rx="1.7"/><path d="M8.5 20h7M12 16v4"/>',
       laptop: '<path d="M5 5h14v10H5z"/><path d="M3 18h18l-1.2 2H4.2L3 18Z"/>',
-      security: '<path d="M12 3 4.5 6v5.8c0 4.7 3.2 7.7 7.5 9.2 4.3-1.5 7.5-4.5 7.5-9.2V6L12 3Z"/><path d="m9 12 2 2 4-4"/>',
-      parenting: '<circle cx="8" cy="8" r="2.8"/><circle cx="17" cy="9" r="2.4"/><path d="M2.8 20c.8-3.8 2.9-5.8 5.2-5.8s4.5 2 5.2 5.8M13.5 19c.6-2.9 2-4.4 4-4.4 1.9 0 3.5 1.6 4 4.4"/>',
-      skills: '<path d="m2.5 8 9.5-4.8L21.5 8 12 12.8 2.5 8Z"/><path d="M6 10.5V16c3.5 2.6 8.5 2.6 12 0v-5.5M21.5 8v6"/>',
+      security:
+        '<path d="M12 3 4.5 6v5.8c0 4.7 3.2 7.7 7.5 9.2 4.3-1.5 7.5-4.5 7.5-9.2V6L12 3Z"/><path d="m9 12 2 2 4-4"/>',
+      parenting:
+        '<circle cx="8" cy="8" r="2.8"/><circle cx="17" cy="9" r="2.4"/><path d="M2.8 20c.8-3.8 2.9-5.8 5.2-5.8s4.5 2 5.2 5.8M13.5 19c.6-2.9 2-4.4 4-4.4 1.9 0 3.5 1.6 4 4.4"/>',
+      skills:
+        '<path d="m2.5 8 9.5-4.8L21.5 8 12 12.8 2.5 8Z"/><path d="M6 10.5V16c3.5 2.6 8.5 2.6 12 0v-5.5M21.5 8v6"/>',
     };
 
     const path = icons[scene] ?? icons.phone;
@@ -357,58 +531,79 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   };
 
   const initStep2 = (): void => {
-    const page = document.querySelector<HTMLElement>('.dg-step-page[data-dg-step="2"]');
+    const page = document.querySelector<HTMLElement>(
+      '.dg-step-page[data-dg-step="2"]'
+    );
     if (!page || page.dataset.dgStep2Ready === "true") return;
     page.dataset.dgStep2Ready = "true";
-    const german = page.lang === "de" || /^\/de(?:\/|$)/.test(window.location.pathname);
-    const dgWords: Record<string,string> = {
-  "Personalised": "Individuell",
-  "Fix a Problem": "Problem beheben",
-  "Read and Learn": "Lesen und lernen",
-  "Watch and Learn": "Ansehen und lernen",
-  "Peer Guidance": "Beratung & Austausch",
-  "Build My Skills": "Kompetenzen aufbauen",
-  "Technology area": "Technologiebereich",
-  "What would you like to watch and learn about?": "Worüber möchten Sie Videos ansehen und lernen?",
-  "Choose the technology area for demonstrations, explainers and visual guidance.": "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen.",
-  "Continue to Step 3": "Weiter zu Schritt 3",
-  "Phones": "Smartphones",
-  "Tablets": "Tablets",
-  "Home Internet": "Internet zu Hause",
-  "Home Wi‑Fi": "WLAN zu Hause",
-  "Computers": "Computer",
-  "Laptops": "Laptops",
-  "Digital Security": "Digitale Sicherheit",
-  "Digital Parenting": "Digitale Erziehung",
-  "Digital Skills & AI": "Digitale Kompetenzen & KI",
-  "IT Support & Troubleshooting": "IT-Support & Fehlersuche",
-  "Networking & Wi‑Fi": "Netzwerke & WLAN",
-  "Digital Safety & Cybersecurity": "Digitale Sicherheit & Cybersicherheit",
-  "Career & Certification Guidance": "Berufs- & Zertifizierungsberatung",
-  "Phones & Tablets": "Smartphones & Tablets",
-  "Internet & Wi‑Fi": "Internet & WLAN",
-  "Computers & Laptops": "Computer & Laptops",
-  "General Technology": "Allgemeine Technologie",
-  "What do you need help with?": "Wobei benötigen Sie Hilfe?",
-  "Choose the technology area closest to your problem.": "Wählen Sie den Technologiebereich, der Ihrem Problem am nächsten kommt.",
-  "Choose the technology area closest to your need. I’ll guide you through the next step.": "Wählen Sie den Bereich, der zu Ihrem Anliegen passt. Ich begleite Sie beim nächsten Schritt.",
-  "What would you like to read and learn about?": "Worüber möchten Sie lesen und lernen?",
-  "Choose the technology area you want to understand better.": "Wählen Sie den Technologiebereich, den Sie besser verstehen möchten.",
-  "Choose the area you want to understand. I’ll guide you to the most relevant reading and learning route.": "Wählen Sie den Bereich, den Sie besser verstehen möchten. Ich führe Sie zu passenden Ratgebern und Lernangeboten.",
-  "Choose the area you want to see explained or demonstrated. I’ll guide you to the right visual learning route.": "Wählen Sie den Bereich, den Sie erklärt oder vorgeführt sehen möchten. Ich führe Sie zu passenden Videos.",
-  "Which career, learning or technology pathway would you like to explore?": "Welchen Berufs-, Lern- oder Technologieweg möchten Sie erkunden?",
-  "Start with Career & Certification Guidance to compare professional pathways, or choose another technology area.": "Wählen Sie die Berufs- und Zertifizierungsberatung, um berufliche Wege zu vergleichen, oder einen anderen Technologiebereich.",
-  "Explore your options before choosing training. Personalised AI-assisted career counselling is planned, not yet live.": "Erkunden Sie Ihre Möglichkeiten, bevor Sie eine Weiterbildung wählen. Eine individuelle KI-gestützte Berufsberatung ist geplant, aber noch nicht verfügbar.",
-  "Which skill area do you want to develop?": "Welche Kompetenzen möchten Sie entwickeln?",
-  "Choose the learning family that best matches the skills you want to build.": "Wählen Sie den Lernbereich, der am besten zu den gewünschten Fähigkeiten passt.",
-  "Choose the skill area closest to your goal. I’ll guide you toward the right structured learning route.": "Wählen Sie den Kompetenzbereich, der Ihrem Ziel am nächsten kommt. Ich führe Sie zu einem passenden strukturierten Lernweg.",
-  "Technology area selected. Continue to Step 3.": "Technologiebereich ausgewählt. Weiter zu Schritt 3.",
-  "Please choose a valid option before continuing.": "Bitte wählen Sie eine gültige Option aus, bevor Sie fortfahren."
-};
-    const dgT = (text: string): string => german ? (dgWords[text] ?? text) : text;
+    const german =
+      page.lang === "de" || /^\/de(?:\/|$)/.test(window.location.pathname);
+    const dgWords: Record<string, string> = {
+      Personalised: "Individuell",
+      "Fix a Problem": "Problem beheben",
+      "Read and Learn": "Lesen und lernen",
+      "Watch and Learn": "Ansehen und lernen",
+      "Peer Guidance": "Beratung & Austausch",
+      "Build My Skills": "Kompetenzen aufbauen",
+      "Technology area": "Technologiebereich",
+      "What would you like to watch and learn about?":
+        "Worüber möchten Sie Videos ansehen und lernen?",
+      "Choose the technology area for demonstrations, explainers and visual guidance.":
+        "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen.",
+      "Continue to Step 3": "Weiter zu Schritt 3",
+      Phones: "Smartphones",
+      Tablets: "Tablets",
+      "Home Internet": "Internet zu Hause",
+      "Home Wi‑Fi": "WLAN zu Hause",
+      Computers: "Computer",
+      Laptops: "Laptops",
+      "Digital Security": "Digitale Sicherheit",
+      "Digital Parenting": "Digitale Erziehung",
+      "Digital Skills & AI": "Digitale Kompetenzen & KI",
+      "IT Support & Troubleshooting": "IT-Support & Fehlersuche",
+      "Networking & Wi‑Fi": "Netzwerke & WLAN",
+      "Digital Safety & Cybersecurity": "Digitale Sicherheit & Cybersicherheit",
+      "Career & Certification Guidance": "Berufs- & Zertifizierungsberatung",
+      "Phones & Tablets": "Smartphones & Tablets",
+      "Internet & Wi‑Fi": "Internet & WLAN",
+      "Computers & Laptops": "Computer & Laptops",
+      "General Technology": "Allgemeine Technologie",
+      "What do you need help with?": "Wobei benötigen Sie Hilfe?",
+      "Choose the technology area closest to your problem.":
+        "Wählen Sie den Technologiebereich, der Ihrem Problem am nächsten kommt.",
+      "Choose the technology area closest to your need. I’ll guide you through the next step.":
+        "Wählen Sie den Bereich, der zu Ihrem Anliegen passt. Ich begleite Sie beim nächsten Schritt.",
+      "What would you like to read and learn about?":
+        "Worüber möchten Sie lesen und lernen?",
+      "Choose the technology area you want to understand better.":
+        "Wählen Sie den Technologiebereich, den Sie besser verstehen möchten.",
+      "Choose the area you want to understand. I’ll guide you to the most relevant reading and learning route.":
+        "Wählen Sie den Bereich, den Sie besser verstehen möchten. Ich führe Sie zu passenden Ratgebern und Lernangeboten.",
+      "Choose the area you want to see explained or demonstrated. I’ll guide you to the right visual learning route.":
+        "Wählen Sie den Bereich, den Sie erklärt oder vorgeführt sehen möchten. Ich führe Sie zu passenden Videos.",
+      "Which career, learning or technology pathway would you like to explore?":
+        "Welchen Berufs-, Lern- oder Technologieweg möchten Sie erkunden?",
+      "Start with Career & Certification Guidance to compare professional pathways, or choose another technology area.":
+        "Wählen Sie die Berufs- und Zertifizierungsberatung, um berufliche Wege zu vergleichen, oder einen anderen Technologiebereich.",
+      "Explore your options before choosing training. Personalised AI-assisted career counselling is planned, not yet live.":
+        "Erkunden Sie Ihre Möglichkeiten, bevor Sie eine Weiterbildung wählen. Eine individuelle KI-gestützte Berufsberatung ist geplant, aber noch nicht verfügbar.",
+      "Which skill area do you want to develop?":
+        "Welche Kompetenzen möchten Sie entwickeln?",
+      "Choose the learning family that best matches the skills you want to build.":
+        "Wählen Sie den Lernbereich, der am besten zu den gewünschten Fähigkeiten passt.",
+      "Choose the skill area closest to your goal. I’ll guide you toward the right structured learning route.":
+        "Wählen Sie den Kompetenzbereich, der Ihrem Ziel am nächsten kommt. Ich führe Sie zu einem passenden strukturierten Lernweg.",
+      "Technology area selected. Continue to Step 3.":
+        "Technologiebereich ausgewählt. Weiter zu Schritt 3.",
+      "Please choose a valid option before continuing.":
+        "Bitte wählen Sie eine gültige Option aus, bevor Sie fortfahren.",
+    };
+    const dgT = (text: string): string =>
+      german ? (dgWords[text] ?? text) : text;
     const form = page.querySelector<HTMLFormElement>("#dg-step-one-form")!;
     const grid = page.querySelector<HTMLElement>("#dg-area-grid")!;
-    const continueButton = form.querySelector<HTMLButtonElement>(".dg-continue")!;
+    const continueButton =
+      form.querySelector<HTMLButtonElement>(".dg-continue")!;
     const status = page.querySelector<HTMLElement>("#dg-status")!;
     const purposeLabel = page.querySelector<HTMLElement>("#dg-purpose-label")!;
     const heading = page.querySelector<HTMLElement>("#dg-area-heading")!;
@@ -423,17 +618,25 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     try {
       storedZone = sessionStorage.getItem("onocra-dg-zone") || "";
       storedArea = sessionStorage.getItem("onocra-dg-area") || "";
-    } catch { /* URL navigation still works when storage is unavailable. */ }
+    } catch {
+      /* URL navigation still works when storage is unavailable. */
+    }
 
     zone = zone || storedZone || "quick-help";
-    if (!Object.prototype.hasOwnProperty.call(ZONE_CONFIG, zone)) zone = "quick-help";
+    if (!Object.prototype.hasOwnProperty.call(ZONE_CONFIG, zone))
+      zone = "quick-help";
     const config = ZONE_CONFIG[zone];
-    const candidate = (params.get("area") ?? params.get("dg-area")) || (storedZone === zone ? storedArea : "");
-    const savedArea = config.areas.some((item) => item.id === candidate) ? candidate : "";
+    const candidate =
+      (params.get("area") ?? params.get("dg-area")) ||
+      (storedZone === zone ? storedArea : "");
+    const savedArea = config.areas.some(item => item.id === candidate)
+      ? candidate
+      : "";
 
     const persistSelection = (area: string): void => {
       try {
-        const changed = sessionStorage.getItem("onocra-dg-zone") !== zone ||
+        const changed =
+          sessionStorage.getItem("onocra-dg-zone") !== zone ||
           sessionStorage.getItem("onocra-dg-area") !== area;
         sessionStorage.setItem("onocra-dg-zone", zone);
         sessionStorage.setItem("onocra-dg-area", area);
@@ -441,7 +644,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
           sessionStorage.removeItem("onocra-dg-category");
           sessionStorage.removeItem("onocra-dg-issue");
         }
-      } catch { /* The destination URL carries the selection independently. */ }
+      } catch {
+        /* The destination URL carries the selection independently. */
+      }
     };
 
     purposeLabel.textContent = dgT(config.label);
@@ -449,7 +654,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     intro.textContent = dgT(config.intro);
     guideCopy.textContent = dgT(config.guide);
 
-    grid.innerHTML = config.areas.map((area, index) => `
+    grid.innerHTML = config.areas
+      .map(
+        (area, index) => `
       <article class="dg-area-card dg-card--${area.tone} dg-area-card--${area.id}" data-area-card>
         <div class="dg-area-image" aria-hidden="true">
           <span class="dg-area-large-symbol dg-icon--${area.scene}">
@@ -463,43 +670,69 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
           <span class="dg-area-title-text">${dgT(area.title)}</span>
         </label>
       </article>
-    `).join("");
+    `
+      )
+      .join("");
 
-    const radios = grid.querySelectorAll<HTMLInputElement>('input[name="area"]');
+    const radios =
+      grid.querySelectorAll<HTMLInputElement>('input[name="area"]');
 
-    radios.forEach((radio) => {
-      if (savedArea && radio.value === savedArea && config.areas.some((item) => item.id === savedArea)) {
+    radios.forEach(radio => {
+      if (
+        savedArea &&
+        radio.value === savedArea &&
+        config.areas.some(item => item.id === savedArea)
+      ) {
         radio.checked = true;
-        radio.closest<HTMLElement>("[data-area-card]")?.classList.add("is-selected");
+        radio
+          .closest<HTMLElement>("[data-area-card]")
+          ?.classList.add("is-selected");
         continueButton.disabled = false;
       }
 
       radio.addEventListener("change", () => {
-        grid.querySelectorAll<HTMLElement>("[data-area-card]").forEach((card) => card.classList.remove("is-selected"));
-        radio.closest<HTMLElement>("[data-area-card]")?.classList.add("is-selected");
+        grid
+          .querySelectorAll<HTMLElement>("[data-area-card]")
+          .forEach(card => card.classList.remove("is-selected"));
+        radio
+          .closest<HTMLElement>("[data-area-card]")
+          ?.classList.add("is-selected");
         continueButton.disabled = false;
-        status.textContent = dgT("Technology area selected. Continue to Step 3.");
+        status.textContent = dgT(
+          "Technology area selected. Continue to Step 3."
+        );
 
         persistSelection(radio.value);
       });
     });
 
-    grid.addEventListener("click", (event) => {
+    grid.addEventListener("click", event => {
       const target = event.target;
-      if (!(target instanceof Element) || target.closest("label, input")) return;
-      target.closest("[data-area-card]")?.querySelector<HTMLInputElement>('input[name="area"]')?.click();
+      if (!(target instanceof Element) || target.closest("label, input"))
+        return;
+      target
+        .closest("[data-area-card]")
+        ?.querySelector<HTMLInputElement>('input[name="area"]')
+        ?.click();
     });
 
-    const backUrl = new URL(page.getAttribute("data-step1-path") || "/guides/", window.location.origin);
+    const backUrl = new URL(
+      page.getAttribute("data-step1-path") || "/guides/",
+      window.location.origin
+    );
     backUrl.searchParams.set("zone", zone);
     backLink.href = backUrl.pathname + backUrl.search;
 
     form.querySelector<HTMLInputElement>('input[name="zone"]')!.value = zone;
-    form.addEventListener("submit", (event) => {
-      const selected = form.querySelector<HTMLInputElement>('input[name="area"]:checked');
-      if (!selected || !(config.areas.some((item) => item.id === selected.value))) {
+    form.addEventListener("submit", event => {
+      const selected = form.querySelector<HTMLInputElement>(
+        'input[name="area"]:checked'
+      );
+      if (!selected || !config.areas.some(item => item.id === selected.value)) {
         event.preventDefault();
-        status.textContent = dgT("Please choose a valid option before continuing.");
+        status.textContent = dgT(
+          "Please choose a valid option before continuing."
+        );
         return;
       }
       persistSelection(selected.value);
@@ -513,7 +746,6 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 </script>
 
 <style>
-
   .dg-step-page {
     --dg-forest: #0d584b;
     --dg-forest-2: #164d43;
@@ -539,11 +771,11 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   }
 
   .dg-eyebrow {
-    margin: 0 0 .3rem;
+    margin: 0 0 0.3rem;
     color: var(--dg-orange);
-    font-size: .78rem;
+    font-size: 0.78rem;
     font-weight: 900;
-    letter-spacing: .15em;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
   }
 
@@ -552,49 +784,49 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     color: var(--dg-forest-2);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(2.25rem, 4.4vw, 4.5rem);
-    line-height: .98;
-    letter-spacing: -.035em;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
 
   .dg-subtitle {
     max-width: 950px;
-    margin: .8rem 0 0;
+    margin: 0.8rem 0 0;
     color: #556b79;
-    font-size: clamp(.85rem, 1.15vw, 1.02rem);
+    font-size: clamp(0.85rem, 1.15vw, 1.02rem);
     line-height: 1.58;
   }
 
   .dg-values {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: .55rem .8rem;
+    gap: 0.55rem 0.8rem;
     align-items: center;
     margin-top: 1rem;
-    padding: .55rem 1rem;
+    padding: 0.55rem 1rem;
     border: 1px solid #d5e5d7;
     border-radius: 999px;
     background: #f2f8ef;
     color: #244f47;
-    font-size: .83rem;
+    font-size: 0.83rem;
     font-weight: 700;
   }
 
   .dg-values i {
-    width: .3rem;
-    height: .3rem;
+    width: 0.3rem;
+    height: 0.3rem;
     border-radius: 50%;
     background: #3c7e6d;
   }
 
   .dg-guide {
     display: flex;
-    gap: .75rem;
+    gap: 0.75rem;
     align-items: center;
-    padding: .9rem 1rem;
+    padding: 0.9rem 1rem;
     border: 1px solid #cadccf;
     border-radius: 1.15rem;
     background: linear-gradient(135deg, #f9fcf7, #eef7ef);
-    box-shadow: 0 12px 30px rgba(30, 73, 63, .07);
+    box-shadow: 0 12px 30px rgba(30, 73, 63, 0.07);
   }
 
   .dg-guide-mark {
@@ -604,7 +836,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-guide p {
     margin: 0;
     color: #274f4a;
-    font-size: .72rem;
+    font-size: 0.72rem;
     line-height: 1.45;
   }
 
@@ -618,12 +850,12 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-step {
     min-height: 68px;
     display: flex;
-    gap: .7rem;
+    gap: 0.7rem;
     align-items: center;
-    padding: .56rem .68rem;
+    padding: 0.56rem 0.68rem;
     border: 1px solid #e2e7e3;
     border-radius: 1.05rem;
-    background: rgba(255,255,255,.74);
+    background: rgba(255, 255, 255, 0.74);
     color: #8a959c;
   }
 
@@ -658,12 +890,12 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-step strong {
     font-family: Georgia, serif;
-    font-size: .84rem;
+    font-size: 0.84rem;
   }
 
   .dg-step small {
-    margin-top: .12rem;
-    font-size: .6rem;
+    margin-top: 0.12rem;
+    font-size: 0.6rem;
     line-height: 1.25;
   }
 
@@ -676,8 +908,8 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     padding: clamp(1rem, 1.5vw, 1.45rem);
     border: 1px solid #e1dfd4;
     border-radius: 1.4rem;
-    background: rgba(255,253,247,.9);
-    box-shadow: 0 16px 38px rgba(45, 73, 65, .06);
+    background: rgba(255, 253, 247, 0.9);
+    box-shadow: 0 16px 38px rgba(45, 73, 65, 0.06);
   }
 
   .dg-form fieldset {
@@ -690,7 +922,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-card-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: .75rem;
+    gap: 0.75rem;
   }
 
   .dg-card {
@@ -703,31 +935,50 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     overflow: hidden;
     border: 2px solid transparent;
     border-radius: 1.15rem;
-    background: linear-gradient(180deg, rgba(255,255,255,.96), var(--card-tint));
-    box-shadow: 0 10px 26px rgba(21, 66, 75, .07);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96),
+      var(--card-tint)
+    );
+    box-shadow: 0 10px 26px rgba(21, 66, 75, 0.07);
     cursor: pointer;
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
   }
 
   .dg-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 18px 34px rgba(21, 66, 75, .11);
+    box-shadow: 0 18px 34px rgba(21, 66, 75, 0.11);
   }
 
   .dg-card:focus-within {
-    outline: 3px solid rgba(14, 88, 75, .2);
+    outline: 3px solid rgba(14, 88, 75, 0.2);
     outline-offset: 3px;
   }
 
   .dg-card.is-selected {
     border-color: var(--card-accent);
-    box-shadow: 0 18px 38px rgba(21, 66, 75, .14);
+    box-shadow: 0 18px 38px rgba(21, 66, 75, 0.14);
   }
 
-  .dg-card--green { --card-accent: #159150; --card-tint: #eef8ef; }
-  .dg-card--red { --card-accent: #e93232; --card-tint: #fdf1ef; }
-  .dg-card--gold { --card-accent: #d99a13; --card-tint: #fff8e7; }
-  .dg-card--purple { --card-accent: #6944bd; --card-tint: #f5f0fd; }
+  .dg-card--green {
+    --card-accent: #159150;
+    --card-tint: #eef8ef;
+  }
+  .dg-card--red {
+    --card-accent: #e93232;
+    --card-tint: #fdf1ef;
+  }
+  .dg-card--gold {
+    --card-accent: #d99a13;
+    --card-tint: #fff8e7;
+  }
+  .dg-card--purple {
+    --card-accent: #6944bd;
+    --card-tint: #f5f0fd;
+  }
 
   .dg-card input {
     position: absolute;
@@ -740,8 +991,8 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-card-radio {
     position: absolute;
     z-index: 4;
-    top: .85rem;
-    right: .85rem;
+    top: 0.85rem;
+    right: 0.85rem;
     width: 1.55rem;
     height: 1.55rem;
     border: 2px solid #8fa7b3;
@@ -761,15 +1012,19 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     height: 112px;
     overflow: hidden;
     background:
-      radial-gradient(circle at 70% 30%, rgba(255,255,255,.8), transparent 38%),
+      radial-gradient(
+        circle at 70% 30%,
+        rgba(255, 255, 255, 0.8),
+        transparent 38%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff);
   }
 
   .dg-icon-badge {
     position: absolute;
     z-index: 3;
-    left: .8rem;
-    bottom: -.02rem;
+    left: 0.8rem;
+    bottom: -0.02rem;
     display: grid;
     width: 3.35rem;
     height: 3.35rem;
@@ -778,7 +1033,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     border-radius: 50%;
     background: var(--card-accent);
     color: #fff;
-    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
   }
 
   .dg-icon-badge svg {
@@ -811,18 +1066,33 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     border: 5px solid #163f53;
     border-radius: 15px;
     background: linear-gradient(145deg, #55bdea, #2d5aaf 45%, #8fcf9e);
-    box-shadow: 0 10px 22px rgba(26, 70, 91, .18);
+    box-shadow: 0 10px 22px rgba(26, 70, 91, 0.18);
   }
 
   .scene-device.phone i,
   .scene-device.phone b {
     position: absolute;
     border-radius: 50%;
-    background: rgba(255,255,255,.9);
+    background: rgba(255, 255, 255, 0.9);
   }
 
-  .scene-device.phone i { width: 14px; height: 14px; left: 12px; top: 26px; box-shadow: 22px 0 0 rgba(255,255,255,.88), 0 24px 0 rgba(255,255,255,.75), 22px 24px 0 rgba(255,255,255,.8); }
-  .scene-device.phone b { width: 18px; height: 4px; left: 20px; top: 7px; border-radius: 999px; }
+  .scene-device.phone i {
+    width: 14px;
+    height: 14px;
+    left: 12px;
+    top: 26px;
+    box-shadow:
+      22px 0 0 rgba(255, 255, 255, 0.88),
+      0 24px 0 rgba(255, 255, 255, 0.75),
+      22px 24px 0 rgba(255, 255, 255, 0.8);
+  }
+  .scene-device.phone b {
+    width: 18px;
+    height: 4px;
+    left: 20px;
+    top: 7px;
+    border-radius: 999px;
+  }
 
   .scene-book {
     position: absolute;
@@ -833,7 +1103,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     transform: translateX(-50%);
     border-radius: 8px 8px 14px 14px;
     background: #fff;
-    box-shadow: 0 12px 24px rgba(27, 80, 58, .15);
+    box-shadow: 0 12px 24px rgba(27, 80, 58, 0.15);
   }
 
   .scene-book i {
@@ -845,8 +1115,14 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     background: repeating-linear-gradient(180deg, #fff 0 8px, #d9eedf 8px 10px);
   }
 
-  .scene-book i:first-child { left: 5px; transform: skewY(3deg); }
-  .scene-book i:last-child { right: 5px; transform: skewY(-3deg); }
+  .scene-book i:first-child {
+    left: 5px;
+    transform: skewY(3deg);
+  }
+  .scene-book i:last-child {
+    right: 5px;
+    transform: skewY(-3deg);
+  }
 
   .scene-screen {
     position: absolute;
@@ -858,7 +1134,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     border: 6px solid #243e55;
     border-radius: 9px;
     background: linear-gradient(145deg, #f35a5a, #d73863 47%, #6e4aba);
-    box-shadow: 0 12px 24px rgba(61, 42, 76, .18);
+    box-shadow: 0 12px 24px rgba(61, 42, 76, 0.18);
   }
 
   .scene-screen i {
@@ -902,7 +1178,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     transform: rotate(-2deg) skewX(-18deg);
     background: var(--card-accent);
     clip-path: polygon(50% 0, 100% 40%, 50% 80%, 0 40%);
-    box-shadow: 0 12px 24px rgba(121, 85, 16, .15);
+    box-shadow: 0 12px 24px rgba(121, 85, 16, 0.15);
   }
 
   .scene-cap i {
@@ -955,15 +1231,26 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     background: #ffd4b4;
   }
 
-  .scene-people i:nth-child(1) { left: 4px; transform: scale(.85); opacity: .85; }
-  .scene-people i:nth-child(2) { left: 43px; z-index: 2; }
-  .scene-people i:nth-child(3) { right: 4px; transform: scale(.85); opacity: .85; }
+  .scene-people i:nth-child(1) {
+    left: 4px;
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  .scene-people i:nth-child(2) {
+    left: 43px;
+    z-index: 2;
+  }
+  .scene-people i:nth-child(3) {
+    right: 4px;
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
 
   .dg-card-copy {
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: .82rem .82rem .82rem;
+    padding: 0.82rem 0.82rem 0.82rem;
   }
 
   .dg-card-title {
@@ -975,27 +1262,27 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   }
 
   .dg-card-tag {
-    margin-top: .12rem;
+    margin-top: 0.12rem;
     color: #2f5060;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: .72rem;
+    font-size: 0.72rem;
     font-weight: 700;
   }
 
   .dg-card-desc {
-    margin-top: .42rem;
+    margin-top: 0.42rem;
     color: #526977;
-    font-size: .72rem;
+    font-size: 0.72rem;
     line-height: 1.48;
   }
 
   .dg-card-points {
     display: grid;
-    gap: .38rem;
+    gap: 0.38rem;
     margin-top: auto;
-    padding-top: .7rem;
+    padding-top: 0.7rem;
     color: #274b56;
-    font-size: .66rem;
+    font-size: 0.66rem;
     font-weight: 700;
   }
 
@@ -1022,9 +1309,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-unsure {
     display: flex;
-    gap: .8rem;
+    gap: 0.8rem;
     align-items: center;
-    padding: .85rem 1rem;
+    padding: 0.85rem 1rem;
     border: 1px solid #ead9ba;
     border-radius: 1rem;
     background: #fff9eb;
@@ -1045,13 +1332,13 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-unsure p {
     margin: 0;
     color: #52636a;
-    font-size: .86rem;
+    font-size: 0.86rem;
     line-height: 1.4;
   }
 
   .dg-unsure strong {
     color: #224c45;
-    margin-right: .35rem;
+    margin-right: 0.35rem;
   }
 
   .dg-continue {
@@ -1060,21 +1347,21 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     align-items: center;
     justify-content: center;
     gap: 1rem;
-    padding: .9rem 1.35rem;
+    padding: 0.9rem 1.35rem;
     border: 0;
-    border-radius: .95rem;
+    border-radius: 0.95rem;
     background: linear-gradient(135deg, #0c5d4f, #064d43);
     color: #fff;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.15rem;
     font-weight: 800;
-    box-shadow: 0 10px 24px rgba(11, 84, 71, .2);
+    box-shadow: 0 10px 24px rgba(11, 84, 71, 0.2);
     cursor: pointer;
   }
 
   .dg-continue:disabled {
     cursor: not-allowed;
-    opacity: .42;
+    opacity: 0.42;
     box-shadow: none;
   }
 
@@ -1084,9 +1371,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-selection-status {
     min-height: 1.2em;
-    margin: .55rem 0 0;
+    margin: 0.55rem 0 0;
     color: #4c6d64;
-    font-size: .78rem;
+    font-size: 0.78rem;
     text-align: right;
   }
 
@@ -1097,7 +1384,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     padding: 0 !important;
     margin: -1px !important;
     overflow: hidden !important;
-    clip: rect(0,0,0,0) !important;
+    clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
   }
@@ -1114,7 +1401,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
     .dg-progress {
       grid-template-columns: repeat(5, 1fr);
-      gap: .55rem;
+      gap: 0.55rem;
     }
 
     .dg-connector {
@@ -1142,13 +1429,13 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     .dg-progress {
       overflow-x: auto;
       grid-template-columns: repeat(5, minmax(190px, 1fr));
-      padding-bottom: .35rem;
+      padding-bottom: 0.35rem;
     }
   }
 
   @media (max-width: 620px) {
     .dg-step-page {
-      padding: .75rem;
+      padding: 0.75rem;
     }
 
     .dg-card-grid {
@@ -1184,7 +1471,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
      =============================================================== */
 
   .dg-step-page {
-    padding-top: .8rem !important;
+    padding-top: 0.8rem !important;
   }
 
   .dg-shell {
@@ -1198,14 +1485,14 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     grid-template-columns: minmax(0, 1fr) 396px !important;
     gap: 1rem !important;
     align-items: start !important;
-    margin-bottom: .42rem !important;
+    margin-bottom: 0.42rem !important;
   }
 
   .dg-eyebrow {
-    margin: 0 0 .24rem !important;
-    font-size: .76rem !important;
+    margin: 0 0 0.24rem !important;
+    font-size: 0.76rem !important;
     font-weight: 900 !important;
-    letter-spacing: .14em !important;
+    letter-spacing: 0.14em !important;
     line-height: 1.1 !important;
     text-transform: uppercase !important;
   }
@@ -1215,17 +1502,17 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     font-family: Georgia, "Times New Roman", serif !important;
     font-size: clamp(2.05rem, 3.8vw, 4rem) !important;
     line-height: 1 !important;
-    letter-spacing: -.03em !important;
+    letter-spacing: -0.03em !important;
   }
 
   .dg-title-number {
-    margin-right: .16em !important;
+    margin-right: 0.16em !important;
   }
 
   .dg-subtitle {
     max-width: 950px !important;
-    margin: .48rem 0 0 !important;
-    font-size: clamp(.82rem, 1.05vw, .96rem) !important;
+    margin: 0.48rem 0 0 !important;
+    font-size: clamp(0.82rem, 1.05vw, 0.96rem) !important;
     line-height: 1.45 !important;
   }
 
@@ -1235,16 +1522,16 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     width: 396px !important;
     min-height: 78px !important;
     max-height: 78px !important;
-    gap: .7rem !important;
+    gap: 0.7rem !important;
     align-items: center !important;
     align-self: start !important;
     margin: 0 !important;
-    padding: .46rem .88rem !important;
+    padding: 0.46rem 0.88rem !important;
     border: 1px solid #cadece !important;
     border-radius: 1.08rem !important;
     background: linear-gradient(135deg, #f8fcf6, #eef7ef) !important;
     color: #294f49 !important;
-    box-shadow: 0 8px 22px rgba(30, 73, 63, .055) !important;
+    box-shadow: 0 8px 22px rgba(30, 73, 63, 0.055) !important;
     overflow: hidden !important;
   }
 
@@ -1264,7 +1551,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-guide-copy {
     display: grid !important;
-    gap: .12rem !important;
+    gap: 0.12rem !important;
     align-content: center !important;
     min-width: 0 !important;
   }
@@ -1273,7 +1560,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-guide-title {
     color: #214f47 !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .94rem !important;
+    font-size: 0.94rem !important;
     font-weight: 800 !important;
     line-height: 1.05 !important;
   }
@@ -1281,7 +1568,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-guide p {
     margin: 0 !important;
     color: #294f49 !important;
-    font-size: .72rem !important;
+    font-size: 0.72rem !important;
     line-height: 1.3 !important;
   }
 
@@ -1290,17 +1577,17 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     display: grid !important;
     grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr !important;
     align-items: center !important;
-    margin: .32rem 0 .64rem !important;
+    margin: 0.32rem 0 0.64rem !important;
   }
 
   .dg-step {
     box-sizing: border-box !important;
     min-height: 66px !important;
     display: flex !important;
-    gap: .5rem !important;
+    gap: 0.5rem !important;
     align-items: center !important;
-    padding: .48rem .58rem !important;
-    border-radius: .96rem !important;
+    padding: 0.48rem 0.58rem !important;
+    border-radius: 0.96rem !important;
   }
 
   .dg-step-number {
@@ -1322,26 +1609,26 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-step strong {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .78rem !important;
+    font-size: 0.78rem !important;
     line-height: 1.05 !important;
   }
 
   .dg-step small {
-    margin-top: .12rem !important;
-    font-size: .6rem !important;
+    margin-top: 0.12rem !important;
+    font-size: 0.6rem !important;
     line-height: 1.15 !important;
   }
 
   /* ---------- Lower content panel ---------- */
   .dg-form {
     box-sizing: border-box !important;
-    padding: .86rem !important;
+    padding: 0.86rem !important;
     border-radius: 1.18rem !important;
   }
 
   .dg-section-heading {
     display: block !important;
-    margin-bottom: .42rem !important;
+    margin-bottom: 0.42rem !important;
     text-align: center !important;
   }
 
@@ -1355,8 +1642,8 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-section-heading p:not(.dg-section-kicker) {
     max-width: 900px !important;
-    margin: .22rem auto 0 !important;
-    font-size: .75rem !important;
+    margin: 0.22rem auto 0 !important;
+    font-size: 0.75rem !important;
     line-height: 1.32 !important;
     text-align: center !important;
   }
@@ -1371,8 +1658,8 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     box-sizing: border-box !important;
     position: absolute !important;
     z-index: 5 !important;
-    top: .62rem !important;
-    right: .62rem !important;
+    top: 0.62rem !important;
+    right: 0.62rem !important;
     width: 1.55rem !important;
     height: 1.55rem !important;
     border: 2px solid #97aab2 !important;
@@ -1393,9 +1680,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     min-height: 104px !important;
     display: grid !important;
     grid-template-columns: 40px minmax(0, 1fr) 40px !important;
-    gap: .45rem !important;
+    gap: 0.45rem !important;
     align-items: center !important;
-    padding: .66rem !important;
+    padding: 0.66rem !important;
     border-radius: 1rem !important;
   }
 
@@ -1441,7 +1728,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     padding: 0 !important;
     color: #183f4b !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .96rem !important;
+    font-size: 0.96rem !important;
     font-weight: 800 !important;
     line-height: 1.12 !important;
     text-align: center !important;
@@ -1469,40 +1756,40 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   #dg-step-one-form .dg-card-copy {
     align-items: center !important;
-    padding: .62rem .68rem .7rem !important;
+    padding: 0.62rem 0.68rem 0.7rem !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-title {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .96rem !important;
+    font-size: 0.96rem !important;
     line-height: 1.08 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-tag {
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .68rem !important;
+    font-size: 0.68rem !important;
     line-height: 1.12 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-desc {
-    font-size: .68rem !important;
+    font-size: 0.68rem !important;
     line-height: 1.34 !important;
     text-align: center !important;
   }
 
   #dg-step-one-form .dg-card-points {
     width: 100% !important;
-    font-size: .62rem !important;
+    font-size: 0.62rem !important;
     line-height: 1.22 !important;
   }
 
   /* ---------- Footer controls ---------- */
   .dg-footer-row {
     align-items: center !important;
-    gap: .7rem !important;
+    gap: 0.7rem !important;
   }
 
   .dg-back,
@@ -1510,9 +1797,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     box-sizing: border-box !important;
     width: auto !important;
     min-height: 48px !important;
-    border-radius: .88rem !important;
+    border-radius: 0.88rem !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .85rem !important;
+    font-size: 0.85rem !important;
     font-weight: 800 !important;
   }
 
@@ -1527,7 +1814,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-status,
   .dg-selection-status {
-    font-size: .7rem !important;
+    font-size: 0.7rem !important;
   }
 
   /* ---------- Responsive consistency ---------- */
@@ -1559,7 +1846,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
         minmax(170px, 1fr) 20px
         minmax(170px, 1fr) 20px
         minmax(170px, 1fr) !important;
-      padding-bottom: .18rem !important;
+      padding-bottom: 0.18rem !important;
     }
   }
 
@@ -1598,7 +1885,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-title-number {
     color: var(--dg-orange);
-    margin-right: .16em;
+    margin-right: 0.16em;
   }
 
   .dg-step.is-complete {
@@ -1613,12 +1900,12 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   /* Separate heading box */
   .dg-question-box {
-    margin-bottom: .8rem;
-    padding: .85rem 1rem;
+    margin-bottom: 0.8rem;
+    padding: 0.85rem 1rem;
     border: 1px solid #d8e2da;
     border-radius: 1.05rem;
     background: linear-gradient(135deg, #fffef9, #f5faf4);
-    box-shadow: 0 8px 20px rgba(45,73,65,.05);
+    box-shadow: 0 8px 20px rgba(45, 73, 65, 0.05);
     text-align: center;
   }
 
@@ -1631,9 +1918,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   }
 
   .dg-question-box p {
-    margin: .3rem 0 0;
+    margin: 0.3rem 0 0;
     color: #60737f;
-    font-size: .8rem;
+    font-size: 0.8rem;
     line-height: 1.4;
   }
 
@@ -1641,7 +1928,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-area-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .78rem;
+    gap: 0.78rem;
   }
 
   .dg-area-card {
@@ -1652,25 +1939,47 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     overflow: hidden;
     border: 2px solid transparent;
     border-radius: 1.15rem;
-    background: linear-gradient(180deg, rgba(255,255,255,.98), var(--card-tint));
-    box-shadow: 0 10px 26px rgba(21,66,75,.07);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.98),
+      var(--card-tint)
+    );
+    box-shadow: 0 10px 26px rgba(21, 66, 75, 0.07);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
   }
 
   .dg-area-card.is-selected {
     border-color: var(--card-accent);
-    box-shadow: 0 16px 34px rgba(21,66,75,.13);
+    box-shadow: 0 16px 34px rgba(21, 66, 75, 0.13);
   }
 
   .dg-area-card:hover {
     transform: translateY(-2px);
   }
 
-  .dg-card--blue   { --card-accent: #168de2; --card-tint: #eef7fd; }
-  .dg-card--green  { --card-accent: #159150; --card-tint: #eef8ef; }
-  .dg-card--red    { --card-accent: #e93232; --card-tint: #fdf1ef; }
-  .dg-card--gold   { --card-accent: #d99a13; --card-tint: #fff8e7; }
-  .dg-card--purple { --card-accent: #6944bd; --card-tint: #f5f0fd; }
+  .dg-card--blue {
+    --card-accent: #168de2;
+    --card-tint: #eef7fd;
+  }
+  .dg-card--green {
+    --card-accent: #159150;
+    --card-tint: #eef8ef;
+  }
+  .dg-card--red {
+    --card-accent: #e93232;
+    --card-tint: #fdf1ef;
+  }
+  .dg-card--gold {
+    --card-accent: #d99a13;
+    --card-tint: #fff8e7;
+  }
+  .dg-card--purple {
+    --card-accent: #6944bd;
+    --card-tint: #f5f0fd;
+  }
 
   /* Upper 60% — image, intentionally NOT clickable */
   .dg-area-image {
@@ -1680,7 +1989,11 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     pointer-events: none;
     overflow: hidden;
     background:
-      radial-gradient(circle at 76% 24%, rgba(255,255,255,.86), transparent 34%),
+      radial-gradient(
+        circle at 76% 24%,
+        rgba(255, 255, 255, 0.86),
+        transparent 34%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff);
   }
 
@@ -1698,8 +2011,8 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-area-badge {
     position: absolute;
     z-index: 3;
-    left: .8rem;
-    bottom: .45rem;
+    left: 0.8rem;
+    bottom: 0.45rem;
     display: grid;
     width: 38px;
     height: 38px;
@@ -1708,7 +2021,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     border-radius: 50%;
     background: var(--card-accent);
     color: #fff;
-    box-shadow: 0 5px 12px rgba(0,0,0,.1);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
   }
 
   .dg-area-badge svg {
@@ -1730,9 +2043,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     min-height: 88px;
     align-items: center;
     justify-content: center;
-    padding: .75rem 3.2rem .75rem .75rem;
+    padding: 0.75rem 3.2rem 0.75rem 0.75rem;
     border-top: 1px solid color-mix(in srgb, var(--card-accent) 20%, #dce5df);
-    background: rgba(255,255,255,.9);
+    background: rgba(255, 255, 255, 0.9);
     cursor: pointer;
     text-align: center;
   }
@@ -1751,7 +2064,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-area-title .dg-card-radio {
     top: 50% !important;
-    right: .8rem !important;
+    right: 0.8rem !important;
     width: 1.55rem !important;
     height: 1.55rem !important;
     transform: translateY(-50%);
@@ -1840,11 +2153,15 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     position: absolute;
     border: 2px solid currentColor;
     border-radius: 50%;
-    opacity: .7;
+    opacity: 0.7;
   }
 
-  .art-globe::before { inset: 7px 28px; }
-  .art-globe::after { inset: 30px 5px; }
+  .art-globe::before {
+    inset: 7px 28px;
+  }
+  .art-globe::after {
+    inset: 30px 5px;
+  }
 
   .art-wifi {
     width: 96px;
@@ -1865,9 +2182,21 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     border-radius: 90px 90px 0 0;
   }
 
-  .art-wifi::before { top: 0; width: 92px; height: 35px; }
-  .art-wifi::after { top: 23px; width: 62px; height: 26px; }
-  .art-wifi i { top: 47px; width: 31px; height: 15px; }
+  .art-wifi::before {
+    top: 0;
+    width: 92px;
+    height: 35px;
+  }
+  .art-wifi::after {
+    top: 23px;
+    width: 62px;
+    height: 26px;
+  }
+  .art-wifi i {
+    top: 47px;
+    width: 31px;
+    height: 15px;
+  }
   .art-wifi strong {
     position: absolute;
     left: 50%;
@@ -1922,14 +2251,18 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     width: 78px;
     height: 90px;
     clip-path: polygon(50% 0, 91% 15%, 85% 66%, 50% 100%, 15% 66%, 9% 15%);
-    background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 68%, white), var(--card-accent));
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--card-accent) 68%, white),
+      var(--card-accent)
+    );
   }
 
   .art-shield i {
     position: absolute;
     left: 50%;
     top: 48%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
     color: #fff;
     font-family: Georgia, serif;
     font-size: 2rem;
@@ -1963,9 +2296,20 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     background: color-mix(in srgb, var(--card-accent) 46%, white);
   }
 
-  .art-family i:nth-child(1) { left: 3px; transform: scale(.85); opacity: .9; }
-  .art-family i:nth-child(2) { left: 39px; z-index: 2; }
-  .art-family i:nth-child(3) { right: 3px; transform: scale(.85); opacity: .9; }
+  .art-family i:nth-child(1) {
+    left: 3px;
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  .art-family i:nth-child(2) {
+    left: 39px;
+    z-index: 2;
+  }
+  .art-family i:nth-child(3) {
+    right: 3px;
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
 
   .dg-step2-footer {
     grid-template-columns: auto 1fr auto;
@@ -1976,17 +2320,17 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     min-width: 170px;
     align-items: center;
     justify-content: center;
-    gap: .8rem;
-    padding: .9rem 1.15rem;
+    gap: 0.8rem;
+    padding: 0.9rem 1.15rem;
     border: 1px solid #cad9d0;
-    border-radius: .95rem;
+    border-radius: 0.95rem;
     background: #fff;
     color: #28534a;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1rem;
     font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 8px 20px rgba(45,73,65,.06);
+    box-shadow: 0 8px 20px rgba(45, 73, 65, 0.06);
   }
 
   @media (max-width: 1100px) {
@@ -2047,7 +2391,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-guide-copy p,
   #dg-guide-copy {
     margin: 0 !important;
-    font-size: .62rem !important;
+    font-size: 0.62rem !important;
     line-height: 1.18 !important;
     overflow-wrap: anywhere !important;
   }
@@ -2055,7 +2399,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-area-card--phones .dg-area-art,
   .dg-area-card--tablets .dg-area-art,
   .dg-area-card--home-internet .dg-area-art {
-    transform: scale(.60) !important;
+    transform: scale(0.6) !important;
     transform-origin: center center !important;
   }
 
@@ -2075,7 +2419,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-area-title .dg-card-radio {
     top: 50% !important;
-    right: .55rem !important;
+    right: 0.55rem !important;
     width: 4.65rem !important;
     height: 4.65rem !important;
     transform: translateY(-50%) !important;
@@ -2098,7 +2442,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
     .dg-guide-copy p,
     #dg-guide-copy {
-      font-size: .60rem !important;
+      font-size: 0.6rem !important;
       line-height: 1.16 !important;
     }
 
@@ -2141,15 +2485,19 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     height: 104px !important;
     place-items: center !important;
     transform: translate(-50%, -50%) !important;
-    border: 2px solid rgba(255,255,255,.92) !important;
+    border: 2px solid rgba(255, 255, 255, 0.92) !important;
     border-radius: 28px !important;
     background:
-      radial-gradient(circle at 28% 20%, rgba(255,255,255,.44), transparent 30%),
+      radial-gradient(
+        circle at 28% 20%,
+        rgba(255, 255, 255, 0.44),
+        transparent 30%
+      ),
       linear-gradient(145deg, var(--icon-a), var(--icon-b)) !important;
     color: #fff !important;
     box-shadow:
       0 12px 26px color-mix(in srgb, var(--icon-a) 24%, transparent),
-      inset 0 1px 0 rgba(255,255,255,.52) !important;
+      inset 0 1px 0 rgba(255, 255, 255, 0.52) !important;
   }
 
   .dg-area-large-symbol svg {
@@ -2224,8 +2572,16 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   .dg-area-image {
     background:
-      radial-gradient(circle at 72% 22%, rgba(255,255,255,.95), transparent 34%),
-      radial-gradient(circle at 24% 80%, color-mix(in srgb, var(--card-accent) 11%, transparent), transparent 38%),
+      radial-gradient(
+        circle at 72% 22%,
+        rgba(255, 255, 255, 0.95),
+        transparent 34%
+      ),
+      radial-gradient(
+        circle at 24% 80%,
+        color-mix(in srgb, var(--card-accent) 11%, transparent),
+        transparent 38%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff) !important;
   }
 
@@ -2268,7 +2624,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   .dg-area-title .dg-card-radio {
     position: absolute !important;
     top: 50% !important;
-    right: .75rem !important;
+    right: 0.75rem !important;
     width: 3rem !important;
     height: 3rem !important;
     box-sizing: border-box !important;
@@ -2293,7 +2649,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   @media (max-width: 620px) {
     .dg-area-title .dg-card-radio {
-      right: .6rem !important;
+      right: 0.6rem !important;
       width: 2.65rem !important;
       height: 2.65rem !important;
     }
@@ -2318,7 +2674,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   #dg-area-grid.dg-area-grid {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: .8rem !important;
+    gap: 0.8rem !important;
     align-items: stretch !important;
   }
 
@@ -2335,13 +2691,17 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
     border: 2px solid transparent !important;
     border-radius: 1.15rem !important;
-    background: linear-gradient(180deg, rgba(255,255,255,.98), var(--card-tint)) !important;
-    box-shadow: 0 10px 26px rgba(21,66,75,.07) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.98),
+      var(--card-tint)
+    ) !important;
+    box-shadow: 0 10px 26px rgba(21, 66, 75, 0.07) !important;
   }
 
   #dg-area-grid .dg-area-card.is-selected {
     border-color: var(--card-accent) !important;
-    box-shadow: 0 16px 34px rgba(21,66,75,.13) !important;
+    box-shadow: 0 16px 34px rgba(21, 66, 75, 0.13) !important;
   }
 
   #dg-area-grid .dg-card--blue {
@@ -2380,8 +2740,16 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     pointer-events: none !important;
 
     background:
-      radial-gradient(circle at 72% 22%, rgba(255,255,255,.95), transparent 34%),
-      radial-gradient(circle at 24% 80%, color-mix(in srgb, var(--card-accent) 11%, transparent), transparent 38%),
+      radial-gradient(
+        circle at 72% 22%,
+        rgba(255, 255, 255, 0.95),
+        transparent 34%
+      ),
+      radial-gradient(
+        circle at 24% 80%,
+        color-mix(in srgb, var(--card-accent) 11%, transparent),
+        transparent 38%
+      ),
       linear-gradient(135deg, var(--card-tint), #fff) !important;
   }
 
@@ -2394,7 +2762,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     height: 96px !important;
     place-items: center !important;
     transform: translate(-50%, -50%) !important;
-    border: 2px solid rgba(255,255,255,.92) !important;
+    border: 2px solid rgba(255, 255, 255, 0.92) !important;
     border-radius: 26px !important;
   }
 
@@ -2412,10 +2780,10 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     min-height: 82px !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: .65rem 3.2rem !important;
+    padding: 0.65rem 3.2rem !important;
 
     border-top: 1px solid color-mix(in srgb, var(--card-accent) 20%, #dce5df) !important;
-    background: rgba(255,255,255,.92) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
     cursor: pointer !important;
     text-align: center !important;
   }
@@ -2426,7 +2794,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     margin: 0 auto !important;
     color: #173e4c !important;
     font-family: Georgia, "Times New Roman", serif !important;
-    font-size: .98rem !important;
+    font-size: 0.98rem !important;
     font-weight: 800 !important;
     line-height: 1.12 !important;
     text-align: center !important;
@@ -2451,7 +2819,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   #dg-area-grid .dg-area-title .dg-card-radio {
     position: absolute !important;
     top: 50% !important;
-    right: .72rem !important;
+    right: 0.72rem !important;
     width: 1.8rem !important;
     height: 1.8rem !important;
     box-sizing: border-box !important;
@@ -2478,7 +2846,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   @media (max-width: 620px) {
     #dg-area-grid.dg-area-grid {
       grid-template-columns: 1fr !important;
-      gap: .7rem !important;
+      gap: 0.7rem !important;
     }
 
     #dg-area-grid .dg-area-card {
@@ -2510,7 +2878,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     #dg-area-grid .dg-area-title .dg-card-radio {
       width: 1.7rem !important;
       height: 1.7rem !important;
-      right: .62rem !important;
+      right: 0.62rem !important;
     }
 
     #dg-area-grid .dg-area-card.is-selected .dg-card-radio {
@@ -2522,12 +2890,12 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 <style is:global>
   /* STEP 2 — title text 7% smaller */
   #dg-area-grid .dg-area-title-text {
-    font-size: .9114rem !important;
+    font-size: 0.9114rem !important;
   }
 
   @media (max-width: 620px) {
     #dg-area-grid .dg-area-title-text {
-      font-size: .8742rem !important;
+      font-size: 0.8742rem !important;
     }
   }
 </style>
@@ -2560,7 +2928,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   }
 
   #dg-area-grid .dg-area-title .dg-card-radio {
-    right: .8rem !important;
+    right: 0.8rem !important;
     width: 1.8rem !important;
     height: 1.8rem !important;
     flex: 0 0 1.8rem !important;
@@ -2580,7 +2948,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     }
 
     #dg-area-grid .dg-area-title .dg-card-radio {
-      right: .65rem !important;
+      right: 0.65rem !important;
       width: 1.7rem !important;
       height: 1.7rem !important;
     }
@@ -2608,8 +2976,8 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     /* Safe selector zone while giving text more usable width. */
     padding-left: 3.4rem !important;
     padding-right: 3.4rem !important;
-    padding-top: .85rem !important;
-    padding-bottom: .85rem !important;
+    padding-top: 0.85rem !important;
+    padding-bottom: 0.85rem !important;
 
     text-align: center !important;
   }
@@ -2626,7 +2994,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
   }
 
   #dg-area-grid .dg-area-title .dg-card-radio {
-    right: .75rem !important;
+    right: 0.75rem !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
   }
@@ -2655,12 +3023,12 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
       height: auto !important;
       padding-left: 3rem !important;
       padding-right: 3rem !important;
-      padding-top: .8rem !important;
-      padding-bottom: .8rem !important;
+      padding-top: 0.8rem !important;
+      padding-bottom: 0.8rem !important;
     }
 
     #dg-area-grid .dg-area-title .dg-card-radio {
-      right: .6rem !important;
+      right: 0.6rem !important;
     }
   }
 </style>
@@ -2703,14 +3071,14 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
   @media (max-width: 620px) {
     #dg-area-grid .dg-area-title {
-      padding-left: .9rem !important;
-      padding-right: .9rem !important;
+      padding-left: 0.9rem !important;
+      padding-right: 0.9rem !important;
       padding-top: 3rem !important;
-      padding-bottom: .9rem !important;
+      padding-bottom: 0.9rem !important;
     }
 
     #dg-area-grid .dg-area-title .dg-card-radio {
-      top: .9rem !important;
+      top: 0.9rem !important;
       left: 50% !important;
       right: auto !important;
       width: 1.7rem !important;
@@ -2751,368 +3119,975 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
 <style is:global>
   /* STEP 2 — visible selection state, driven by the native checked radio. */
-  #dg-area-grid .dg-area-card .dg-area-title input[type="radio"]:checked + .dg-card-radio {
+  #dg-area-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:checked
+    + .dg-card-radio {
     background: #0d584b !important;
     border-color: #0d584b !important;
     box-shadow: none !important;
     display: grid !important;
     place-items: center !important;
   }
-  #dg-area-grid .dg-area-card .dg-area-title input[type="radio"]:checked + .dg-card-radio::after {
+  #dg-area-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:checked
+    + .dg-card-radio::after {
     content: "✓";
     color: #fff !important;
     font-size: 1rem !important;
     font-weight: 900 !important;
     line-height: 1 !important;
   }
-  #dg-area-grid .dg-area-card .dg-area-title input[type="radio"]:not(:checked) + .dg-card-radio {
+  #dg-area-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:not(:checked)
+    + .dg-card-radio {
     background: #fff !important;
     border-color: #97aab2 !important;
     box-shadow: none !important;
   }
-  #dg-area-grid .dg-area-card .dg-area-title input[type="radio"]:focus-visible + .dg-card-radio {
+  #dg-area-grid
+    .dg-area-card
+    .dg-area-title
+    input[type="radio"]:focus-visible
+    + .dg-card-radio {
     outline: 2px solid #0d584b !important;
     outline-offset: 3px !important;
   }
 </style>
 
 <style is:global>
-/* ONOCRA D&G V1 — Wi-Fi / Homepage benchmark, scoped to D&G only.
+  /* ONOCRA D&G V1 — Wi-Fi / Homepage benchmark, scoped to D&G only.
    Preserve all original controls, identifiers, link targets and scripts. */
-#main-content.dg-step-page {
-  --dg-canvas:#fffdf7; --dg-panel:#fffdf7; --dg-surface:#f8faf4; --dg-raised:#cee9de;
-  --dg-heading:#414443; --dg-ink:#263b35; --dg-muted:#4b6059; --dg-line:#c7d0cc;
-  --dg-gold:#825819; --dg-action:#0d584b; --dg-action-ink:#fffdf7;
-  --dg-shadow:rgba(32,57,48,.15); --dg-glint:rgba(255,255,255,.8);
-  --dg-gap:8px; --dg-pad:clamp(12px,1.45vw,21px); --dg-radius:16px;
-  box-sizing:border-box!important; width:100%!important; max-width:1540px!important; min-width:0!important;
-  margin:0 auto!important; padding:8px 10px 12px!important;
-  color:var(--dg-ink)!important; background:transparent!important;
-  font-size:14px!important; line-height:1.55!important;
-  container-type:inline-size;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page {
-  --dg-canvas:#192f29; --dg-panel:#192f29; --dg-surface:#243b33; --dg-raised:#2c473c;
-  --dg-heading:#ffda80; --dg-ink:#fffdf5; --dg-muted:#e5ede8; --dg-line:#6c8372;
-  --dg-gold:#ffda80; --dg-action:#ffda80; --dg-action-ink:#192f29;
-  --dg-shadow:rgba(3,15,12,.48); --dg-glint:rgba(255,255,255,.14);
-  color-scheme:dark;
-}
-#main-content.dg-step-page *,#main-content.dg-step-page *::before,#main-content.dg-step-page *::after {box-sizing:border-box;}
-#main-content.dg-step-page [hidden] {display:none!important;}
-#main-content.dg-step-page .dg-shell {
-  width:100%!important; max-width:none!important; min-width:0!important;
-  margin:0!important; display:grid!important; gap:var(--dg-gap)!important;
-}
-#main-content.dg-step-page .dg-hero {
-  min-width:0!important; display:grid!important; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;
-  gap:var(--dg-gap)!important; align-items:stretch!important; margin:0!important; padding:var(--dg-pad)!important;
-  background:var(--dg-panel)!important; border:1px solid var(--dg-line)!important; border-radius:var(--dg-radius)!important;
-}
-#main-content.dg-step-page .dg-hero > div {min-width:0!important; align-self:center;}
-#main-content.dg-step-page .dg-eyebrow {
-  margin:0 0 6px!important; color:var(--dg-gold)!important; font-size:12px!important; font-weight:800!important;
-  letter-spacing:.09em!important; line-height:1.4!important;
-}
-#main-content.dg-step-page .dg-hero h1 {
-  margin:0!important; color:var(--dg-heading)!important;
-  font-family:Georgia,"Times New Roman",serif!important; font-size:clamp(29px,3.1vw,47px)!important;
-  line-height:1.12!important; letter-spacing:-.025em!important; overflow-wrap:anywhere!important;
-}
-#main-content.dg-step-page .dg-title-number {color:var(--dg-gold)!important;}
-#main-content.dg-step-page .dg-subtitle {font-size:14px!important; line-height:1.55!important; color:var(--dg-ink)!important; margin:8px 0 0!important;}
-#main-content.dg-step-page .dg-values {gap:6px 9px!important; padding:6px 10px!important; margin:10px 0 0!important; color:var(--dg-ink)!important; background:var(--dg-surface)!important; border:1px solid var(--dg-line)!important; border-radius:10px!important; font-size:12px!important;}
-#main-content.dg-step-page .dg-guide {
-  display:flex!important; align-items:center!important; align-self:stretch!important; width:100%!important; max-width:none!important;
-  height:auto!important; min-height:100px!important; max-height:none!important; margin:0!important; padding:10px!important; gap:10px!important;
-  border:1px solid var(--dg-line)!important; border-radius:12px!important; background:var(--dg-surface)!important;
-  box-shadow:none!important; overflow:visible!important; color:var(--dg-ink)!important;
-}
-#main-content.dg-step-page .dg-guide-mark {display:grid!important; place-items:center!important; flex:0 0 94px!important; width:94px!important; height:84px!important; overflow:visible!important;}
-#main-content.dg-step-page .dg-guide-pelican {display:block!important; width:100%!important; height:100%!important; max-width:100%!important; object-fit:contain!important; object-position:center!important; filter:none!important;}
-#main-content.dg-step-page .dg-guide-copy {min-width:0!important;}
-#main-content.dg-step-page .dg-guide p {color:var(--dg-ink)!important; font-size:13px!important; line-height:1.45!important; margin:0!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-progress {
-  display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important; gap:var(--dg-gap)!important;
-  align-items:stretch!important; margin:0!important; padding:0!important; min-width:0!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-connector {display:none!important;}
-#main-content.dg-step-page .dg-step {
-  display:flex!important; min-width:0!important; min-height:74px!important; height:auto!important; align-items:center!important;
-  gap:8px!important; padding:10px 9px!important; border:1px solid var(--dg-line)!important; border-radius:10px!important;
-  background:var(--dg-surface)!important; color:var(--dg-ink)!important; box-shadow:none!important;
-}
-#main-content.dg-step-page .dg-step > span:last-child {min-width:0!important; flex:1!important;}
-#main-content.dg-step-page .dg-step strong {display:block!important; color:var(--dg-heading)!important; font-family:Georgia,"Times New Roman",serif!important; font-size:13px!important; line-height:1.25!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-step small {display:block!important; color:var(--dg-muted)!important; font-size:11px!important; line-height:1.35!important; margin:3px 0 0!important; overflow-wrap:anywhere!important;}
-#main-content.dg-step-page .dg-step-number {display:grid!important; place-items:center!important; flex:0 0 30px!important; width:30px!important; height:30px!important; border-radius:50%!important; font:700 15px Georgia,serif!important; background:var(--dg-raised)!important; color:var(--dg-ink)!important;}
-#main-content.dg-step-page .dg-step.is-active {border-color:var(--dg-action)!important; background:var(--dg-raised)!important; box-shadow:inset 0 -3px 0 var(--dg-action)!important;}
-#main-content.dg-step-page .dg-step.is-active .dg-step-number,#main-content.dg-step-page .dg-step.is-complete .dg-step-number {background:var(--dg-action)!important; color:var(--dg-action-ink)!important;}
-#main-content.dg-step-page .dg-step.is-complete {border-color:var(--dg-line)!important;}
-#main-content.dg-step-page .dg-form,#main-content.dg-step-page .qh-platform {
-  box-sizing:border-box!important; min-width:0!important; margin:0!important; padding:var(--dg-pad)!important; background:var(--dg-panel)!important;
-  color:var(--dg-ink)!important; border:1px solid var(--dg-line)!important; border-radius:var(--dg-radius)!important; box-shadow:none!important;
-}
-#main-content.dg-step-page .dg-form fieldset {border:0!important; padding:0!important; margin:0!important; min-width:0!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) {margin:0 0 14px!important; padding:0!important; text-align:left!important; background:none!important; border:0!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) h2 {font:700 clamp(22px,2.3vw,30px)/1.16 Georgia,serif!important; color:var(--dg-heading)!important; margin:0 0 5px!important; text-align:left!important;}
-#main-content.dg-step-page :is(.dg-question-box,.dg-section-heading) p {font-size:14px!important; color:var(--dg-ink)!important; line-height:1.5!important; text-align:left!important; margin:0!important;}
-#main-content.dg-step-page .dg-footer-row,#main-content.dg-step-page .qh-footer {display:flex!important; flex-wrap:wrap!important; justify-content:space-between!important; align-items:center!important; gap:10px!important; margin:14px 0 0!important; padding:0!important;}
-#main-content.dg-step-page :is(.dg-back,.dg-continue,.qh-back,.qh-restart) {
-  display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:10px!important;
-  min-width:0!important; min-height:46px!important; height:auto!important; width:auto!important; max-width:100%!important;
-  border:1px solid var(--dg-line)!important; border-bottom-width:3px!important; border-radius:10px!important; padding:10px 16px!important;
-  font-size:14px!important; font-weight:750!important; font-family:inherit!important;
-  background:var(--dg-surface)!important; color:var(--dg-ink)!important; text-decoration:none!important; box-shadow:0 3px 6px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page :is(.dg-continue,.qh-restart) {background:var(--dg-action)!important;color:var(--dg-action-ink)!important; border-color:var(--dg-action)!important; margin-left:auto!important;}
-#main-content.dg-step-page :is(.dg-continue:disabled,.dg-continue[aria-disabled="true"],.dg-continue.is-disabled) {background:var(--dg-surface)!important; color:var(--dg-muted)!important; opacity:.8!important; box-shadow:none!important; cursor:not-allowed!important; border-color:var(--dg-line)!important;}
-#main-content.dg-step-page :is(.dg-selection-status,.dg-status) {font-size:13px!important; color:var(--dg-ink)!important; line-height:1.45!important; margin:8px 0 0!important;}
-#main-content.dg-step-page :is(.dg-unsure,.dg-area-empty) {background:var(--dg-surface)!important; color:var(--dg-ink)!important; border:1px solid var(--dg-line)!important; border-radius:10px!important; padding:10px!important; min-width:0!important;}
-#main-content.dg-step-page .dg-unsure {flex:1 1 340px!important;}
-#main-content.dg-step-page :is(.dg-unsure p,.dg-unsure strong,.dg-area-empty strong,.dg-area-empty span) {font-size:13px!important; color:var(--dg-ink)!important; line-height:1.45!important;}
-#main-content.dg-step-page :is(.dg-back,.dg-continue,.qh-back,.qh-restart):focus-visible {outline:2px solid var(--dg-action)!important; outline-offset:3px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-inner {padding:8px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-nav {gap:3px!important;}
-html:has(#main-content.dg-step-page) .onocra-sidebar-nav a {font-size:12px!important; line-height:1.25!important;}
-@container (max-width:860px) {
- #main-content.dg-step-page .dg-hero {grid-template-columns:1fr!important;}
- #main-content.dg-step-page .dg-progress {grid-template-columns:repeat(5,minmax(145px,1fr))!important; overflow-x:auto!important; padding-bottom:4px!important;}
-}
-@media (max-width:620px) {
- #main-content.dg-step-page {padding:8px!important;}
- #main-content.dg-step-page .dg-guide-mark {flex-basis:76px!important; width:76px!important; height:68px!important;}
- #main-content.dg-step-page .dg-footer-row > :is(.dg-back,.dg-continue) {flex:1 1 100%!important;}
-}
-/* Same raised material and semantic colours on all selection cards. */
-#main-content.dg-step-page :is(.dg-card,.dg-area-card) {
- --dg-card-top:#f2f8fd; --dg-card-bottom:#e3edf5; --dg-card-edge:#91adbf; --dg-card-accent:#215777;
- --dg-card-ink:#263b35; --dg-card-text:#384e47;
- min-width:0!important; border:1px solid var(--dg-card-edge)!important; border-bottom-width:3px!important;
- border-radius:12px!important; color:var(--dg-card-ink)!important;
- background:linear-gradient(160deg,var(--dg-card-top),var(--dg-card-bottom))!important;
- box-shadow:0 4px 7px -2px var(--dg-shadow),inset 0 1px 0 var(--dg-glint)!important;
- cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-}
-#main-content.dg-step-page .dg-card--green {--dg-card-top:#f4faf3;--dg-card-bottom:#dcebdd;--dg-card-edge:#98b49a;--dg-card-accent:#286544;}
-#main-content.dg-step-page .dg-card--red {--dg-card-top:#fff5f1;--dg-card-bottom:#f2e1dc;--dg-card-edge:#c5a39a;--dg-card-accent:#933f37;}
-#main-content.dg-step-page .dg-card--purple {--dg-card-top:#faf6ff;--dg-card-bottom:#e7dff2;--dg-card-edge:#a99abe;--dg-card-accent:#634784;}
-#main-content.dg-step-page .dg-card--gold {--dg-card-top:#fffaf0;--dg-card-bottom:#f0e3c5;--dg-card-edge:#c5aa73;--dg-card-accent:#78501d;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page :is(.dg-card,.dg-area-card) {
- --dg-card-top:#31505d;--dg-card-bottom:#203640;--dg-card-edge:#7796a6;--dg-card-accent:#bde6ff;
- --dg-card-ink:#fffdf5;--dg-card-text:#f2f5f0;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--green {--dg-card-top:#3b554b;--dg-card-bottom:#253c33;--dg-card-edge:#789182;--dg-card-accent:#c2f0bf;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--red {--dg-card-top:#59403e;--dg-card-bottom:#372d30;--dg-card-edge:#ac837c;--dg-card-accent:#ffcec4;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--purple {--dg-card-top:#4a405b;--dg-card-bottom:#332d40;--dg-card-edge:#9e91b4;--dg-card-accent:#e4ccff;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) #main-content.dg-step-page .dg-card--gold {--dg-card-top:#534a36;--dg-card-bottom:#36382c;--dg-card-edge:#b59e65;--dg-card-accent:#ffe1a0;}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card).is-selected {
- border-color:var(--dg-action)!important; box-shadow:0 0 0 2px var(--dg-action),0 5px 10px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card):focus-within {outline:2px solid var(--dg-action)!important;outline-offset:3px!important;}
-@media (hover:hover) and (pointer:fine) {
- #main-content.dg-step-page :is(.dg-card,.dg-area-card):hover {transform:translateY(-2px)!important;box-shadow:0 8px 12px -3px var(--dg-shadow)!important;}
-}
-#main-content.dg-step-page :is(.dg-card,.dg-area-card):active {transform:translateY(1px)!important;}
-#main-content.dg-step-page .dg-card-radio {width:25px!important; height:25px!important; border:2px solid #839e97!important; background:#fff!important; border-radius:50%!important; box-shadow:none!important;}
-#main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio {display:grid!important;place-items:center!important;background:#0d584b!important;border-color:#0d584b!important;box-shadow:none!important;}
-#main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio::after {content:"✓"!important;color:#fff!important;font-size:15px!important;font-weight:900!important;line-height:1!important;}
-#main-content.dg-step-page input[type="radio"]:focus-visible + .dg-card-radio {outline:2px solid var(--dg-action)!important;outline-offset:3px!important;}
-@media (prefers-reduced-motion:reduce) {
- #main-content.dg-step-page :is(.dg-card,.dg-area-card,.dg-continue) {transition:none!important;transform:none!important;}
-}
+  #main-content.dg-step-page {
+    --dg-canvas: #fffdf7;
+    --dg-panel: #fffdf7;
+    --dg-surface: #f8faf4;
+    --dg-raised: #cee9de;
+    --dg-heading: #414443;
+    --dg-ink: #263b35;
+    --dg-muted: #4b6059;
+    --dg-line: #c7d0cc;
+    --dg-gold: #825819;
+    --dg-action: #0d584b;
+    --dg-action-ink: #fffdf7;
+    --dg-shadow: rgba(32, 57, 48, 0.15);
+    --dg-glint: rgba(255, 255, 255, 0.8);
+    --dg-gap: 8px;
+    --dg-pad: clamp(12px, 1.45vw, 21px);
+    --dg-radius: 16px;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1540px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 8px 10px 12px !important;
+    color: var(--dg-ink) !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    container-type: inline-size;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page {
+    --dg-canvas: #192f29;
+    --dg-panel: #192f29;
+    --dg-surface: #243b33;
+    --dg-raised: #2c473c;
+    --dg-heading: #ffda80;
+    --dg-ink: #fffdf5;
+    --dg-muted: #e5ede8;
+    --dg-line: #6c8372;
+    --dg-gold: #ffda80;
+    --dg-action: #ffda80;
+    --dg-action-ink: #192f29;
+    --dg-shadow: rgba(3, 15, 12, 0.48);
+    --dg-glint: rgba(255, 255, 255, 0.14);
+    color-scheme: dark;
+  }
+  #main-content.dg-step-page *,
+  #main-content.dg-step-page *::before,
+  #main-content.dg-step-page *::after {
+    box-sizing: border-box;
+  }
+  #main-content.dg-step-page [hidden] {
+    display: none !important;
+  }
+  #main-content.dg-step-page .dg-shell {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    display: grid !important;
+    gap: var(--dg-gap) !important;
+  }
+  #main-content.dg-step-page .dg-hero {
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+    gap: var(--dg-gap) !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+    padding: var(--dg-pad) !important;
+    background: var(--dg-panel) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: var(--dg-radius) !important;
+  }
+  #main-content.dg-step-page .dg-hero > div {
+    min-width: 0 !important;
+    align-self: center;
+  }
+  #main-content.dg-step-page .dg-eyebrow {
+    margin: 0 0 6px !important;
+    color: var(--dg-gold) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.09em !important;
+    line-height: 1.4 !important;
+  }
+  #main-content.dg-step-page .dg-hero h1 {
+    margin: 0 !important;
+    color: var(--dg-heading) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(29px, 3.1vw, 47px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.025em !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-title-number {
+    color: var(--dg-gold) !important;
+  }
+  #main-content.dg-step-page .dg-subtitle {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    color: var(--dg-ink) !important;
+    margin: 8px 0 0 !important;
+  }
+  #main-content.dg-step-page .dg-values {
+    gap: 6px 9px !important;
+    padding: 6px 10px !important;
+    margin: 10px 0 0 !important;
+    color: var(--dg-ink) !important;
+    background: var(--dg-surface) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+  }
+  #main-content.dg-step-page .dg-guide {
+    display: flex !important;
+    align-items: center !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 100px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    gap: 10px !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 12px !important;
+    background: var(--dg-surface) !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    color: var(--dg-ink) !important;
+  }
+  #main-content.dg-step-page .dg-guide-mark {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 94px !important;
+    width: 94px !important;
+    height: 84px !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-guide-pelican {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    filter: none !important;
+  }
+  #main-content.dg-step-page .dg-guide-copy {
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-guide p {
+    color: var(--dg-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-progress {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: var(--dg-gap) !important;
+    align-items: stretch !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-connector {
+    display: none !important;
+  }
+  #main-content.dg-step-page .dg-step {
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 74px !important;
+    height: auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 9px !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page .dg-step > span:last-child {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+  #main-content.dg-step-page .dg-step strong {
+    display: block !important;
+    color: var(--dg-heading) !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-step small {
+    display: block !important;
+    color: var(--dg-muted) !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    margin: 3px 0 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #main-content.dg-step-page .dg-step-number {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    font:
+      700 15px Georgia,
+      serif !important;
+    background: var(--dg-raised) !important;
+    color: var(--dg-ink) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-active {
+    border-color: var(--dg-action) !important;
+    background: var(--dg-raised) !important;
+    box-shadow: inset 0 -3px 0 var(--dg-action) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-active .dg-step-number,
+  #main-content.dg-step-page .dg-step.is-complete .dg-step-number {
+    background: var(--dg-action) !important;
+    color: var(--dg-action-ink) !important;
+  }
+  #main-content.dg-step-page .dg-step.is-complete {
+    border-color: var(--dg-line) !important;
+  }
+  #main-content.dg-step-page .dg-form,
+  #main-content.dg-step-page .qh-platform {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--dg-pad) !important;
+    background: var(--dg-panel) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: var(--dg-radius) !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page .dg-form fieldset {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    text-align: left !important;
+    background: none !important;
+    border: 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) h2 {
+    font:
+      700 clamp(22px, 2.3vw, 30px)/1.16 Georgia,
+      serif !important;
+    color: var(--dg-heading) !important;
+    margin: 0 0 5px !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page :is(.dg-question-box, .dg-section-heading) p {
+    font-size: 14px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-footer-row,
+  #main-content.dg-step-page .qh-footer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+  }
+  #main-content.dg-step-page
+    :is(.dg-back, .dg-continue, .qh-back, .qh-restart) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    border: 1px solid var(--dg-line) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 10px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    font-family: inherit !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    text-decoration: none !important;
+    box-shadow: 0 3px 6px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page :is(.dg-continue, .qh-restart) {
+    background: var(--dg-action) !important;
+    color: var(--dg-action-ink) !important;
+    border-color: var(--dg-action) !important;
+    margin-left: auto !important;
+  }
+  #main-content.dg-step-page
+    :is(
+      .dg-continue:disabled,
+      .dg-continue[aria-disabled="true"],
+      .dg-continue.is-disabled
+    ) {
+    background: var(--dg-surface) !important;
+    color: var(--dg-muted) !important;
+    opacity: 0.8 !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    border-color: var(--dg-line) !important;
+  }
+  #main-content.dg-step-page :is(.dg-selection-status, .dg-status) {
+    font-size: 13px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.45 !important;
+    margin: 8px 0 0 !important;
+  }
+  #main-content.dg-step-page :is(.dg-unsure, .dg-area-empty) {
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-unsure {
+    flex: 1 1 340px !important;
+  }
+  #main-content.dg-step-page
+    :is(
+      .dg-unsure p,
+      .dg-unsure strong,
+      .dg-area-empty strong,
+      .dg-area-empty span
+    ) {
+    font-size: 13px !important;
+    color: var(--dg-ink) !important;
+    line-height: 1.45 !important;
+  }
+  #main-content.dg-step-page
+    :is(.dg-back, .dg-continue, .qh-back, .qh-restart):focus-visible {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-inner {
+    padding: 8px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-nav {
+    gap: 3px !important;
+  }
+  html:has(#main-content.dg-step-page) .onocra-sidebar-nav a {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+  @container (max-width:860px) {
+    #main-content.dg-step-page .dg-hero {
+      grid-template-columns: 1fr !important;
+    }
+    #main-content.dg-step-page .dg-progress {
+      grid-template-columns: repeat(5, minmax(145px, 1fr)) !important;
+      overflow-x: auto !important;
+      padding-bottom: 4px !important;
+    }
+  }
+  @media (max-width: 620px) {
+    #main-content.dg-step-page {
+      padding: 8px !important;
+    }
+    #main-content.dg-step-page .dg-guide-mark {
+      flex-basis: 76px !important;
+      width: 76px !important;
+      height: 68px !important;
+    }
+    #main-content.dg-step-page .dg-footer-row > :is(.dg-back, .dg-continue) {
+      flex: 1 1 100% !important;
+    }
+  }
+  /* Same raised material and semantic colours on all selection cards. */
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card) {
+    --dg-card-top: #f2f8fd;
+    --dg-card-bottom: #e3edf5;
+    --dg-card-edge: #91adbf;
+    --dg-card-accent: #215777;
+    --dg-card-ink: #263b35;
+    --dg-card-text: #384e47;
+    min-width: 0 !important;
+    border: 1px solid var(--dg-card-edge) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 12px !important;
+    color: var(--dg-card-ink) !important;
+    background: linear-gradient(
+      160deg,
+      var(--dg-card-top),
+      var(--dg-card-bottom)
+    ) !important;
+    box-shadow:
+      0 4px 7px -2px var(--dg-shadow),
+      inset 0 1px 0 var(--dg-glint) !important;
+    cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+  #main-content.dg-step-page .dg-card--green {
+    --dg-card-top: #f4faf3;
+    --dg-card-bottom: #dcebdd;
+    --dg-card-edge: #98b49a;
+    --dg-card-accent: #286544;
+  }
+  #main-content.dg-step-page .dg-card--red {
+    --dg-card-top: #fff5f1;
+    --dg-card-bottom: #f2e1dc;
+    --dg-card-edge: #c5a39a;
+    --dg-card-accent: #933f37;
+  }
+  #main-content.dg-step-page .dg-card--purple {
+    --dg-card-top: #faf6ff;
+    --dg-card-bottom: #e7dff2;
+    --dg-card-edge: #a99abe;
+    --dg-card-accent: #634784;
+  }
+  #main-content.dg-step-page .dg-card--gold {
+    --dg-card-top: #fffaf0;
+    --dg-card-bottom: #f0e3c5;
+    --dg-card-edge: #c5aa73;
+    --dg-card-accent: #78501d;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    :is(.dg-card, .dg-area-card) {
+    --dg-card-top: #31505d;
+    --dg-card-bottom: #203640;
+    --dg-card-edge: #7796a6;
+    --dg-card-accent: #bde6ff;
+    --dg-card-ink: #fffdf5;
+    --dg-card-text: #f2f5f0;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--green {
+    --dg-card-top: #3b554b;
+    --dg-card-bottom: #253c33;
+    --dg-card-edge: #789182;
+    --dg-card-accent: #c2f0bf;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--red {
+    --dg-card-top: #59403e;
+    --dg-card-bottom: #372d30;
+    --dg-card-edge: #ac837c;
+    --dg-card-accent: #ffcec4;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--purple {
+    --dg-card-top: #4a405b;
+    --dg-card-bottom: #332d40;
+    --dg-card-edge: #9e91b4;
+    --dg-card-accent: #e4ccff;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #main-content.dg-step-page
+    .dg-card--gold {
+    --dg-card-top: #534a36;
+    --dg-card-bottom: #36382c;
+    --dg-card-edge: #b59e65;
+    --dg-card-accent: #ffe1a0;
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card).is-selected {
+    border-color: var(--dg-action) !important;
+    box-shadow:
+      0 0 0 2px var(--dg-action),
+      0 5px 10px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card):focus-within {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #main-content.dg-step-page :is(.dg-card, .dg-area-card):hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 12px -3px var(--dg-shadow) !important;
+    }
+  }
+  #main-content.dg-step-page :is(.dg-card, .dg-area-card):active {
+    transform: translateY(1px) !important;
+  }
+  #main-content.dg-step-page .dg-card-radio {
+    width: 25px !important;
+    height: 25px !important;
+    border: 2px solid #839e97 !important;
+    background: #fff !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page input[type="radio"]:checked + .dg-card-radio {
+    display: grid !important;
+    place-items: center !important;
+    background: #0d584b !important;
+    border-color: #0d584b !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page
+    input[type="radio"]:checked
+    + .dg-card-radio::after {
+    content: "✓" !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+  }
+  #main-content.dg-step-page
+    input[type="radio"]:focus-visible
+    + .dg-card-radio {
+    outline: 2px solid var(--dg-action) !important;
+    outline-offset: 3px !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #main-content.dg-step-page :is(.dg-card, .dg-area-card, .dg-continue) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
 
-/* ONOCRA D&G locked guide-panel standard: 40% pelican on the existing left,
+  /* ONOCRA D&G locked guide-panel standard: 40% pelican on the existing left,
    60% guidance text on the right (the ratio applies to the usable inner width). */
-#main-content.dg-step-page .dg-hero .dg-guide {
- display:grid!important;
- grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;
- align-items:center!important; align-content:center!important; align-self:stretch!important;
- width:100%!important; max-width:none!important; min-width:0!important;
- height:auto!important; min-height:0!important; max-height:none!important;
- padding:10px!important; gap:10px!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-mark {
- display:grid!important; place-items:center!important;
- width:100%!important; height:auto!important; min-width:0!important; max-width:100%!important;
- flex:none!important; aspect-ratio:auto!important; margin:0!important; overflow:visible!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-pelican {
- display:block!important; width:100%!important; height:auto!important;
- max-width:100%!important; max-height:none!important; aspect-ratio:auto!important;
- object-fit:contain!important; object-position:center!important; margin:0!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-copy {
- display:grid!important; align-self:center!important; align-content:center!important;
- align-items:start!important; justify-items:start!important;
- width:100%!important; min-width:0!important; height:auto!important; gap:5px!important; margin:0!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy .dg-guide-kicker {
- display:block!important; font-family:inherit!important; font-size:12px!important;
- line-height:1.4!important; font-weight:800!important; letter-spacing:.065em!important;
- color:var(--dg-gold)!important; margin:0!important; text-align:left!important;
-}
-#main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy p {
- color:var(--dg-ink)!important; font-size:13px!important; line-height:1.45!important;
- margin:0!important; text-align:left!important; overflow-wrap:anywhere!important;
-}
-/* Scope the dark sidebar fix to the Diagnostics & Guides journey only. */
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar {
- background:#192f29!important; color:#fffdf5!important; border-right-color:#6c8372!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a {
- color:#fffdf5!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a .onocra-sidebar-nav-label {
- color:#fffdf5!important; -webkit-text-fill-color:currentColor!important; opacity:1!important; text-shadow:none!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a svg {
- color:#fffdf5!important; stroke:currentColor!important; opacity:1!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:hover {
- background:#2c473c!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:is(.active,[aria-current="page"]) {
- background:#2c473c!important; color:#ffda80!important; box-shadow:inset 4px 0 0 #ffda80!important;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]):has(#main-content.dg-step-page) .onocra-sidebar .onocra-sidebar-nav a:is(.active,[aria-current="page"]) :is(.onocra-sidebar-nav-label,svg) {
- color:#ffda80!important; -webkit-text-fill-color:currentColor!important;
-}
-/* A language is chosen in Step 1 only; the locale-specific route carries it. */
-html:has(#main-content.dg-step-page:is([data-dg-step="2"],[data-dg-step="3"],[data-dg-step="4"],[data-dg-step="5"])) :is(.hubbar .hb-language,.hubbar .hb-language-choice,.hubbar .hb-language-divider,.home-sticky-language,.onocra-sticky-language,.onocra-language-rail) {
- display:none!important;
-}
+  #main-content.dg-step-page .dg-hero .dg-guide {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+    align-items: center !important;
+    align-content: center !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 10px !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-mark {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide .dg-guide-pelican {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide > .dg-guide-copy {
+    display: grid !important;
+    align-self: center !important;
+    align-content: center !important;
+    align-items: start !important;
+    justify-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    gap: 5px !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page
+    .dg-hero
+    .dg-guide
+    .dg-guide-copy
+    .dg-guide-kicker {
+    display: block !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.065em !important;
+    color: var(--dg-gold) !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page .dg-hero .dg-guide .dg-guide-copy p {
+    color: var(--dg-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+  }
+  /* Scope the dark sidebar fix to the Diagnostics & Guides journey only. */
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar {
+    background: #192f29 !important;
+    color: #fffdf5 !important;
+    border-right-color: #6c8372 !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a {
+    color: #fffdf5 !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a
+    .onocra-sidebar-nav-label {
+    color: #fffdf5 !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a
+    svg {
+    color: #fffdf5 !important;
+    stroke: currentColor !important;
+    opacity: 1 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:hover {
+    background: #2c473c !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:is(.active, [aria-current="page"]) {
+    background: #2c473c !important;
+    color: #ffda80 !important;
+    box-shadow: inset 4px 0 0 #ffda80 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+      #main-content.dg-step-page
+    )
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:is(.active, [aria-current="page"])
+    :is(.onocra-sidebar-nav-label, svg) {
+    color: #ffda80 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  /* A language is chosen in Step 1 only; the locale-specific route carries it. */
+  html:has(
+      #main-content.dg-step-page:is(
+          [data-dg-step="2"],
+          [data-dg-step="3"],
+          [data-dg-step="4"],
+          [data-dg-step="5"]
+        )
+    )
+    :is(
+      .hubbar .hb-language,
+      .hubbar .hb-language-choice,
+      .hubbar .hb-language-divider,
+      .home-sticky-language,
+      .onocra-sticky-language,
+      .onocra-language-rail
+    ) {
+    display: none !important;
+  }
 
-/* Step 2: same Step 1 19px Georgia card titles, 156px visual panels,
+  /* Step 2: same Step 1 19px Georgia card titles, 156px visual panels,
    colour treatment, raised material and selection marker. Preserve 4 x 2 grid. */
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid {
- display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
- gap:10px!important; align-items:stretch!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-card {
- position:relative!important; display:grid!important; grid-template-rows:156px minmax(76px,auto)!important;
- min-width:0!important; min-height:0!important; height:auto!important; overflow:hidden!important;
- border:1px solid var(--dg-card-edge)!important; border-bottom-width:3px!important;
- border-radius:12px!important; background:linear-gradient(160deg,var(--dg-card-top),var(--dg-card-bottom))!important;
- box-shadow:0 4px 7px -2px var(--dg-shadow),inset 0 1px 0 var(--dg-glint)!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-card.is-selected {
- border-color:var(--dg-action)!important; box-shadow:0 0 0 2px var(--dg-action),0 5px 10px var(--dg-shadow)!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-image {
- position:relative!important; display:grid!important; place-items:center!important;
- width:100%!important; height:156px!important; min-height:156px!important; max-height:none!important;
- background:radial-gradient(circle at 68% 25%,rgba(255,255,255,.85),transparent 64%),linear-gradient(140deg,var(--card-tint),#fdfefb)!important;
- border-bottom:1px solid var(--dg-card-edge)!important; overflow:hidden!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-large-symbol {
- position:relative!important; inset:auto!important; transform:none!important; width:100px!important; height:100px!important;
- max-width:100%!important; border-radius:26px!important; display:grid!important; place-items:center!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-large-symbol svg {
- width:60px!important; height:60px!important; max-width:100%!important; max-height:100%!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-title {
- position:static!important; display:flex!important; align-items:center!important; justify-content:center!important;
- min-width:0!important; width:100%!important; min-height:76px!important; height:auto!important;
- padding:12px 10px!important; background:transparent!important; border:0!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-title-text {
- color:var(--dg-card-ink)!important; -webkit-text-fill-color:currentColor!important;
- font:700 19px/1.16 Georgia,"Times New Roman",serif!important;
- overflow-wrap:break-word!important; word-break:normal!important; text-align:center!important;
- width:100%!important; margin:0!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-card-radio {
- position:absolute!important; inset:7px 7px auto auto!important; transform:none!important;
- width:25px!important; height:25px!important; z-index:6!important;
- box-shadow:none!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid input[type="radio"]:checked + .dg-card-radio {
- display:grid!important;place-items:center!important;background:#0d584b!important;border-color:#0d584b!important;box-shadow:none!important;
-}
-#main-content.dg-step-page[data-dg-step="2"] #dg-area-grid input[type="radio"]:checked + .dg-card-radio::after {
- content:"✓"!important;color:#fff!important;font-size:15px!important;font-weight:900!important;line-height:1!important;
-}
-@container (max-width:780px) {
- #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
-}
-@container (max-width:350px) {
- #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid {grid-template-columns:1fr!important;}
-}
+  #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-card {
+    position: relative !important;
+    display: grid !important;
+    grid-template-rows: 156px minmax(76px, auto) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+    border: 1px solid var(--dg-card-edge) !important;
+    border-bottom-width: 3px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(
+      160deg,
+      var(--dg-card-top),
+      var(--dg-card-bottom)
+    ) !important;
+    box-shadow:
+      0 4px 7px -2px var(--dg-shadow),
+      inset 0 1px 0 var(--dg-glint) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"]
+    #dg-area-grid
+    .dg-area-card.is-selected {
+    border-color: var(--dg-action) !important;
+    box-shadow:
+      0 0 0 2px var(--dg-action),
+      0 5px 10px var(--dg-shadow) !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-image {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: 156px !important;
+    min-height: 156px !important;
+    max-height: none !important;
+    background:
+      radial-gradient(
+        circle at 68% 25%,
+        rgba(255, 255, 255, 0.85),
+        transparent 64%
+      ),
+      linear-gradient(140deg, var(--card-tint), #fdfefb) !important;
+    border-bottom: 1px solid var(--dg-card-edge) !important;
+    overflow: hidden !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"]
+    #dg-area-grid
+    .dg-area-large-symbol {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100px !important;
+    height: 100px !important;
+    max-width: 100% !important;
+    border-radius: 26px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"]
+    #dg-area-grid
+    .dg-area-large-symbol
+    svg {
+    width: 60px !important;
+    height: 60px !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-area-title {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 12px 10px !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"]
+    #dg-area-grid
+    .dg-area-title-text {
+    color: var(--dg-card-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font:
+      700 19px/1.16 Georgia,
+      "Times New Roman",
+      serif !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid .dg-card-radio {
+    position: absolute !important;
+    inset: 7px 7px auto auto !important;
+    transform: none !important;
+    width: 25px !important;
+    height: 25px !important;
+    z-index: 6 !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"]
+    #dg-area-grid
+    input[type="radio"]:checked
+    + .dg-card-radio {
+    display: grid !important;
+    place-items: center !important;
+    background: #0d584b !important;
+    border-color: #0d584b !important;
+    box-shadow: none !important;
+  }
+  #main-content.dg-step-page[data-dg-step="2"]
+    #dg-area-grid
+    input[type="radio"]:checked
+    + .dg-card-radio::after {
+    content: "✓" !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+  }
+  @container (max-width:780px) {
+    #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  @container (max-width:350px) {
+    #main-content.dg-step-page[data-dg-step="2"] #dg-area-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
 </style>
 
-
 <style is:global>
-/* D&G Steps 2–5: one consistent, top-aligned heading and orientation treatment.
+  /* D&G Steps 2–5: one consistent, top-aligned heading and orientation treatment.
    Retain the approved Step 1 type scale and the 60:40 guide copy/image ratio. */
-#main-content.dg-step-page .dg-hero > .dg-hero-heading {
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  justify-content:flex-start!important;
-  align-self:stretch!important;
-  min-width:0!important;
-  padding:2px 4px!important;
-  gap:0!important;
-  text-align:left!important;
-}
-#main-content.dg-step-page .dg-hero-heading > .dg-eyebrow {
-  margin:0 0 6px!important;
-}
-#main-content.dg-step-page .dg-hero-heading > h1 {
-  margin:0!important;
-}
-#main-content.dg-step-page .dg-hero-heading > .dg-orientation {
-  margin:9px 0 0!important;
-  color:var(--dg-ink)!important;
-  font-family:inherit!important;
-  font-size:14px!important;
-  font-weight:400!important;
-  line-height:1.55!important;
-  max-width:66ch!important;
-  overflow-wrap:break-word;
-}
-#main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  gap:6px!important;
-  list-style:none!important;
-  padding:0!important;
-  margin:12px 0 0!important;
-  width:100%!important;
-  min-width:0!important;
-}
-#main-content.dg-step-page .dg-hero-tags > li {
-  display:flex!important;
-  align-items:center!important;
-  gap:6px!important;
-  min-width:0!important;
-  max-width:100%!important;
-  margin:0!important;
-  padding:5px 9px!important;
-  background:var(--dg-surface)!important;
-  color:var(--dg-ink)!important;
-  border:1px solid var(--dg-line)!important;
-  border-radius:10px!important;
-  font-family:inherit!important;
-  font-size:12px!important;
-  font-weight:600!important;
-  line-height:1.4!important;
-  overflow-wrap:break-word;
-}
-#main-content.dg-step-page .dg-hero-tags > li::before {
-  content:"";
-  display:block;
-  flex:0 0 5px;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--dg-gold);
-}
-@media (max-width:600px) {
-  #main-content.dg-step-page .dg-hero > .dg-hero-heading {padding:0!important;}
-  #main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {margin-top:10px!important;}
-}
+  #main-content.dg-step-page .dg-hero > .dg-hero-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    align-self: stretch !important;
+    min-width: 0 !important;
+    padding: 2px 4px !important;
+    gap: 0 !important;
+    text-align: left !important;
+  }
+  #main-content.dg-step-page .dg-hero-heading > .dg-eyebrow {
+    margin: 0 0 6px !important;
+  }
+  #main-content.dg-step-page .dg-hero-heading > h1 {
+    margin: 0 !important;
+  }
+  #main-content.dg-step-page .dg-hero-heading > .dg-orientation {
+    margin: 9px 0 0 !important;
+    color: var(--dg-ink) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    max-width: 66ch !important;
+    overflow-wrap: break-word;
+  }
+  #main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 12px 0 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #main-content.dg-step-page .dg-hero-tags > li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 5px 9px !important;
+    background: var(--dg-surface) !important;
+    color: var(--dg-ink) !important;
+    border: 1px solid var(--dg-line) !important;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    overflow-wrap: break-word;
+  }
+  #main-content.dg-step-page .dg-hero-tags > li::before {
+    content: "";
+    display: block;
+    flex: 0 0 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--dg-gold);
+  }
+  @media (max-width: 600px) {
+    #main-content.dg-step-page .dg-hero > .dg-hero-heading {
+      padding: 0 !important;
+    }
+    #main-content.dg-step-page .dg-hero-heading > .dg-hero-tags {
+      margin-top: 10px !important;
+    }
+  }
 </style>

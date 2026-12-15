@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Stage new feed only (GAL and comparison UI remain untouched)
         shell: bash
         run: |

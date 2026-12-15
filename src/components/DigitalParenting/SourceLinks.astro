@@ -14,8 +14,11 @@ interface Props {
   lang?: "en" | "de";
 }
 const { sources, label, grouped = false, lang = "en" } = Astro.props;
-const dateFor = (url:string)=>archive.existingSourceDates.find(r=>r.url.replace(/\/$/,"")===url.replace(/\/$/,""));
-const valid = sources.filter((s) => {
+const dateFor = (url: string) =>
+  archive.existingSourceDates.find(
+    r => r.url.replace(/\/$/, "") === url.replace(/\/$/, "")
+  );
+const valid = sources.filter(s => {
   try {
     const u = new URL(s.url);
     return u.protocol === "https:" && !u.username && !u.password;
@@ -25,38 +28,74 @@ const valid = sources.filter((s) => {
 });
 // The editorial directory groups by institution; inline citations preserve original order.
 const unique = [...new Map(valid.map(source => [source.url, source])).values()];
-const institutions = [...new Set(unique.map(source => source.institution))]
-  .sort((a,b) => a.localeCompare(b,lang));
+const institutions = [
+  ...new Set(unique.map(source => source.institution)),
+].sort((a, b) => a.localeCompare(b, lang));
 ---
-{valid.length > 0 && (
-  <div class:list={["dp-source-links",{"dp-sources-grouped":grouped}]}>
-    {grouped ? institutions.map(institution => (
-      <div class="dp-source-institution">
-        <h5>{institution}</h5>
-        <ul>
-          {unique.filter(source=>source.institution===institution).sort((a,b)=>a.title.localeCompare(b.title,lang)).map(source=>(
-            <li>
-              <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<span aria-hidden="true"> ↗</span></a>
-              <small class="dp-source-date">{lang==="de"?"Veröffentlichung: ":"Publication: "}{source.published ?? dateFor(source.url)?.publicationDate ?? (lang==="de"?"Datum nicht ermittelt":"Date not established")}{source.verifiedOn && (lang==="de"?" · Geprüft: ":" · Checked: ")+source.verifiedOn}</small>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )) : (
-      <>
-        <strong>{label}</strong>
-        <ul>
-          {valid.map((source) => (
-            <li>
-              <a href={source.url} target="_blank" rel="noopener noreferrer">
-                {source.institution} — <span>{source.title}</span>
-                <span aria-hidden="true"> ↗</span>
-              </a>
-              <small class="dp-source-date">{lang==="de"?"Veröffentlichung: ":"Publication: "}{source.published ?? dateFor(source.url)?.publicationDate ?? (lang==="de"?"Datum nicht ermittelt":"Date not established")}{source.verifiedOn && (lang==="de"?" · Geprüft: ":" · Checked: ")+source.verifiedOn}</small>
-            </li>
-          ))}
-        </ul>
-      </>
-    )}
-  </div>
-)}
+
+{
+  valid.length > 0 && (
+    <div class:list={["dp-source-links", { "dp-sources-grouped": grouped }]}>
+      {grouped ? (
+        institutions.map(institution => (
+          <div class="dp-source-institution">
+            <h5>{institution}</h5>
+            <ul>
+              {unique
+                .filter(source => source.institution === institution)
+                .sort((a, b) => a.title.localeCompare(b.title, lang))
+                .map(source => (
+                  <li>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {source.title}
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
+                    <small class="dp-source-date">
+                      {lang === "de" ? "Veröffentlichung: " : "Publication: "}
+                      {source.published ??
+                        dateFor(source.url)?.publicationDate ??
+                        (lang === "de"
+                          ? "Datum nicht ermittelt"
+                          : "Date not established")}
+                      {source.verifiedOn &&
+                        (lang === "de" ? " · Geprüft: " : " · Checked: ") +
+                          source.verifiedOn}
+                    </small>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))
+      ) : (
+        <>
+          <strong>{label}</strong>
+          <ul>
+            {valid.map(source => (
+              <li>
+                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.institution} — <span>{source.title}</span>
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+                <small class="dp-source-date">
+                  {lang === "de" ? "Veröffentlichung: " : "Publication: "}
+                  {source.published ??
+                    dateFor(source.url)?.publicationDate ??
+                    (lang === "de"
+                      ? "Datum nicht ermittelt"
+                      : "Date not established")}
+                  {source.verifiedOn &&
+                    (lang === "de" ? " · Geprüft: " : " · Checked: ") +
+                      source.verifiedOn}
+                </small>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  )
+}

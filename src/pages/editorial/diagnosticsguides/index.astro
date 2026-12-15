@@ -17,9 +17,9 @@ import Footer from "@/components/Footer.astro";
           <p class="lib-eyebrow">ONOCRA EDITORIAL · DIAGNOSTICS &amp; GUIDES</p>
           <h1 id="library-title">Diagnostics &amp; Guides Library</h1>
           <p>
-            One clean archive for every Step 5 output. Select an Issue Content Pack,
-            maintain its Quick Help Matrix, then attach documents, articles, videos,
-            tutorials, checklists and trusted links.
+            One clean archive for every Step 5 output. Select an Issue Content
+            Pack, maintain its Quick Help Matrix, then attach documents,
+            articles, videos, tutorials, checklists and trusted links.
           </p>
         </div>
 
@@ -35,8 +35,9 @@ import Footer from "@/components/Footer.astro";
           <div>
             <strong>Library principle</strong>
             <span>
-              The archive stores content. The Interactive D&amp;G Platform decides how
-              that content is filtered, divided and displayed to the visitor.
+              The archive stores content. The Interactive D&amp;G Platform
+              decides how that content is filtered, divided and displayed to the
+              visitor.
             </span>
           </div>
         </aside>
@@ -45,7 +46,8 @@ import Footer from "@/components/Footer.astro";
       <section class="lib-commandbar" aria-label="Library controls">
         <label class="lib-field lib-field--issue">
           <span>Issue Content Pack</span>
-          <select id="pack-select" aria-label="Select Issue Content Pack"></select>
+          <select id="pack-select" aria-label="Select Issue Content Pack"
+          ></select>
         </label>
 
         <label class="lib-search">
@@ -54,17 +56,34 @@ import Footer from "@/components/Footer.astro";
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-4-4"></path>
           </svg>
-          <input id="library-search" type="search" placeholder="Search resources in this pack…" />
+          <input
+            id="library-search"
+            type="search"
+            placeholder="Search resources in this pack…"
+          />
         </label>
 
-        <button class="lib-btn lib-btn--primary" id="new-pack-btn" type="button">
+        <button
+          class="lib-btn lib-btn--primary"
+          id="new-pack-btn"
+          type="button"
+        >
           <span aria-hidden="true">＋</span>
           New Content Pack
         </button>
 
-        <button class="lib-btn" id="import-btn" type="button">Import JSON</button>
-        <button class="lib-btn" id="export-btn" type="button">Export JSON</button>
-        <input id="import-file" type="file" accept="application/json,.json" hidden />
+        <button class="lib-btn" id="import-btn" type="button"
+          >Import JSON</button
+        >
+        <button class="lib-btn" id="export-btn" type="button"
+          >Export JSON</button
+        >
+        <input
+          id="import-file"
+          type="file"
+          accept="application/json,.json"
+          hidden
+        />
       </section>
 
       <section class="lib-pack-head">
@@ -92,8 +111,14 @@ import Footer from "@/components/Footer.astro";
             </select>
           </label>
 
-          <button class="lib-btn" id="edit-pack-btn" type="button">Edit pack</button>
-          <button class="lib-btn lib-btn--publish" id="publish-btn" type="button">Publish</button>
+          <button class="lib-btn" id="edit-pack-btn" type="button"
+            >Edit pack</button
+          >
+          <button
+            class="lib-btn lib-btn--publish"
+            id="publish-btn"
+            type="button">Publish</button
+          >
         </div>
       </section>
 
@@ -103,7 +128,10 @@ import Footer from "@/components/Footer.astro";
             <p class="lib-section-number">01</p>
             <div>
               <h2 id="matrix-title">Quick Help Matrix</h2>
-              <p>These four lanes are fetched directly by the Step 5 output platform.</p>
+              <p>
+                These four lanes are fetched directly by the Step 5 output
+                platform.
+              </p>
             </div>
           </div>
           <span class="lib-count" id="matrix-count">0 actions</span>
@@ -119,7 +147,8 @@ import Footer from "@/components/Footer.astro";
             <div>
               <h2 id="resources-title">Supporting Resources</h2>
               <p>
-                Attach each resource once. Step 5 can place it under one or more output lanes.
+                Attach each resource once. Step 5 can place it under one or more
+                output lanes.
               </p>
             </div>
           </div>
@@ -139,7 +168,11 @@ import Footer from "@/components/Footer.astro";
               </select>
             </label>
 
-            <button class="lib-btn lib-btn--primary" id="add-resource-btn" type="button">
+            <button
+              class="lib-btn lib-btn--primary"
+              id="add-resource-btn"
+              type="button"
+            >
               <span aria-hidden="true">＋</span>
               Add Resource
             </button>
@@ -172,14 +205,17 @@ import Footer from "@/components/Footer.astro";
         <div>
           <strong>Local prototype storage</strong>
           <span>
-            Changes save in this browser and can be exported as JSON. The same data shape is
-            ready for Cloudflare D1/R2 when the backend API is connected.
+            Changes save in this browser and can be exported as JSON. The same
+            data shape is ready for Cloudflare D1/R2 when the backend API is
+            connected.
           </span>
         </div>
 
         <div class="lib-save-actions">
           <span id="save-state" class="lib-save-state">Saved</span>
-          <button id="save-btn" class="lib-btn lib-btn--save" type="button">Save changes</button>
+          <button id="save-btn" class="lib-btn lib-btn--save" type="button"
+            >Save changes</button
+          >
         </div>
       </section>
     </section>
@@ -192,19 +228,34 @@ import Footer from "@/components/Footer.astro";
             <p>ISSUE CONTENT PACK</p>
             <h2 id="pack-dialog-title">Create Content Pack</h2>
           </div>
-          <button class="dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+          <button
+            class="dialog-close"
+            value="cancel"
+            aria-label="Close"
+            type="submit">×</button
+          >
         </div>
 
         <div class="dialog-grid">
           <label>
             <span>Issue ID</span>
-            <input id="pack-form-id" name="issueId" required placeholder="wifi-slow" />
+            <input
+              id="pack-form-id"
+              name="issueId"
+              required
+              placeholder="wifi-slow"
+            />
             <small>Permanent machine-readable key used by Step 5.</small>
           </label>
 
           <label>
             <span>Display title</span>
-            <input id="pack-form-title" name="title" required placeholder="Wi-Fi is very slow" />
+            <input
+              id="pack-form-title"
+              name="title"
+              required
+              placeholder="Wi-Fi is very slow"
+            />
           </label>
 
           <label>
@@ -228,7 +279,12 @@ import Footer from "@/components/Footer.astro";
 
         <div class="dialog-actions">
           <button class="lib-btn" value="cancel" type="submit">Cancel</button>
-          <button class="lib-btn lib-btn--primary" id="pack-submit" value="default" type="button">
+          <button
+            class="lib-btn lib-btn--primary"
+            id="pack-submit"
+            value="default"
+            type="button"
+          >
             Save Content Pack
           </button>
         </div>
@@ -243,7 +299,12 @@ import Footer from "@/components/Footer.astro";
             <p>QUICK HELP MATRIX</p>
             <h2 id="action-dialog-title">Add action</h2>
           </div>
-          <button class="dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+          <button
+            class="dialog-close"
+            value="cancel"
+            aria-label="Close"
+            type="submit">×</button
+          >
         </div>
 
         <input id="action-id" type="hidden" />
@@ -256,8 +317,7 @@ import Footer from "@/components/Footer.astro";
               id="action-text"
               rows="4"
               required
-              placeholder="Restart your router and device."
-            ></textarea>
+              placeholder="Restart your router and device."></textarea>
           </label>
 
           <label>
@@ -265,8 +325,7 @@ import Footer from "@/components/Footer.astro";
             <textarea
               id="action-note"
               rows="2"
-              placeholder="Short safety or context note."
-            ></textarea>
+              placeholder="Short safety or context note."></textarea>
           </label>
 
           <div class="dialog-grid dialog-grid--two">
@@ -282,14 +341,23 @@ import Footer from "@/components/Footer.astro";
 
             <label>
               <span>Optional link</span>
-              <input id="action-link" type="text" placeholder="/guides/... or https://..." />
+              <input
+                id="action-link"
+                type="text"
+                placeholder="/guides/... or https://..."
+              />
             </label>
           </div>
         </div>
 
         <div class="dialog-actions">
           <button class="lib-btn" value="cancel" type="submit">Cancel</button>
-          <button class="lib-btn lib-btn--primary" id="action-submit" value="default" type="button">
+          <button
+            class="lib-btn lib-btn--primary"
+            id="action-submit"
+            value="default"
+            type="button"
+          >
             Save action
           </button>
         </div>
@@ -304,7 +372,12 @@ import Footer from "@/components/Footer.astro";
             <p>SUPPORTING RESOURCE</p>
             <h2 id="resource-dialog-title">Add Resource</h2>
           </div>
-          <button class="dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+          <button
+            class="dialog-close"
+            value="cancel"
+            aria-label="Close"
+            type="submit">×</button
+          >
         </div>
 
         <input id="resource-id" type="hidden" />
@@ -325,7 +398,11 @@ import Footer from "@/components/Footer.astro";
 
           <label>
             <span>Title</span>
-            <input id="resource-title" required placeholder="How to diagnose slow Wi-Fi" />
+            <input
+              id="resource-title"
+              required
+              placeholder="How to diagnose slow Wi-Fi"
+            />
           </label>
 
           <label class="dialog-span-2">
@@ -336,18 +413,30 @@ import Footer from "@/components/Footer.astro";
               placeholder="https://youtube.com/... or /guides/library/file.pdf"
             />
             <small>
-              For now, files can be placed in your site library and their path stored here.
-              R2 direct upload will plug into this same field later.
+              For now, files can be placed in your site library and their path
+              stored here. R2 direct upload will plug into this same field
+              later.
             </small>
           </label>
 
           <fieldset class="lane-picker dialog-span-2">
             <legend>Use this resource with</legend>
-            <label><input type="checkbox" name="resource-lane" value="start" /> Start Now</label>
-            <label><input type="checkbox" name="resource-lane" value="check" /> Check</label>
-            <label><input type="checkbox" name="resource-lane" value="next" /> Next Move</label>
-            <label><input type="checkbox" name="resource-lane" value="escalate" /> Escalate</label>
-            <label><input type="checkbox" name="resource-lane" value="general" /> General</label>
+            <label
+              ><input type="checkbox" name="resource-lane" value="start" /> Start
+              Now</label
+            >
+            <label
+              ><input type="checkbox" name="resource-lane" value="check" /> Check</label
+            >
+            <label
+              ><input type="checkbox" name="resource-lane" value="next" /> Next Move</label
+            >
+            <label
+              ><input type="checkbox" name="resource-lane" value="escalate" /> Escalate</label
+            >
+            <label
+              ><input type="checkbox" name="resource-lane" value="general" /> General</label
+            >
           </fieldset>
 
           <label>
@@ -371,13 +460,20 @@ import Footer from "@/components/Footer.astro";
           <label class="dialog-span-2">
             <span>Tags</span>
             <input id="resource-tags" placeholder="router, signal, speed" />
-            <small>Comma-separated. Used for search and future recommendations.</small>
+            <small
+              >Comma-separated. Used for search and future recommendations.</small
+            >
           </label>
         </div>
 
         <div class="dialog-actions">
           <button class="lib-btn" value="cancel" type="submit">Cancel</button>
-          <button class="lib-btn lib-btn--primary" id="resource-submit" value="default" type="button">
+          <button
+            class="lib-btn lib-btn--primary"
+            id="resource-submit"
+            value="default"
+            type="button"
+          >
             Save Resource
           </button>
         </div>
@@ -408,22 +504,22 @@ import Footer from "@/components/Footer.astro";
               text: "Restart your router and the affected device.",
               note: "Use the normal restart option before changing advanced settings.",
               region: "GLOBAL",
-              link: ""
+              link: "",
             },
             {
               id: "a-start-2",
               text: "Move closer to the router and test the connection again.",
               note: "",
               region: "GLOBAL",
-              link: ""
+              link: "",
             },
             {
               id: "a-start-3",
               text: "Pause large downloads or streaming on other devices.",
               note: "",
               region: "GLOBAL",
-              link: ""
-            }
+              link: "",
+            },
           ],
           check: [
             {
@@ -431,15 +527,15 @@ import Footer from "@/components/Footer.astro";
               text: "Check whether another device is also slow on the same Wi-Fi.",
               note: "",
               region: "GLOBAL",
-              link: ""
+              link: "",
             },
             {
               id: "a-check-2",
               text: "Confirm that you are connected to the intended Wi-Fi network.",
               note: "",
               region: "GLOBAL",
-              link: ""
-            }
+              link: "",
+            },
           ],
           next: [
             {
@@ -447,15 +543,15 @@ import Footer from "@/components/Footer.astro";
               text: "Review router placement and Wi-Fi channel settings.",
               note: "",
               region: "GLOBAL",
-              link: ""
+              link: "",
             },
             {
               id: "a-next-2",
               text: "Test speed close to the router before adding extenders or mesh equipment.",
               note: "",
               region: "GLOBAL",
-              link: ""
-            }
+              link: "",
+            },
           ],
           escalate: [
             {
@@ -463,16 +559,16 @@ import Footer from "@/components/Footer.astro";
               text: "Check your provider service status before replacing equipment.",
               note: "",
               region: "GLOBAL",
-              link: ""
+              link: "",
             },
             {
               id: "a-escalate-2",
               text: "Contact your ISP if the connection remains slow on multiple devices after basic checks.",
               note: "",
               region: "GLOBAL",
-              link: ""
-            }
-          ]
+              link: "",
+            },
+          ],
         },
         resources: [
           {
@@ -483,7 +579,7 @@ import Footer from "@/components/Footer.astro";
             lanes: ["start"],
             region: "GLOBAL",
             tags: ["router", "restart", "wifi"],
-            status: "published"
+            status: "published",
           },
           {
             id: "r-2",
@@ -493,7 +589,7 @@ import Footer from "@/components/Footer.astro";
             lanes: ["check", "next"],
             region: "GLOBAL",
             tags: ["wifi", "troubleshooting"],
-            status: "draft"
+            status: "draft",
           },
           {
             id: "r-3",
@@ -503,11 +599,11 @@ import Footer from "@/components/Footer.astro";
             lanes: ["check"],
             region: "GLOBAL",
             tags: ["wifi", "speed", "causes"],
-            status: "published"
-          }
-        ]
-      }
-    ]
+            status: "published",
+          },
+        ],
+      },
+    ],
   };
 
   const laneMeta = {
@@ -515,26 +611,26 @@ import Footer from "@/components/Footer.astro";
       label: "START NOW",
       subtitle: "Fastest safe actions",
       icon: "bolt",
-      className: "start"
+      className: "start",
     },
     check: {
       label: "CHECK",
       subtitle: "Verify the basics",
       icon: "check",
-      className: "check"
+      className: "check",
     },
     next: {
       label: "NEXT MOVE",
       subtitle: "If it still persists",
       icon: "next",
-      className: "next"
+      className: "next",
     },
     escalate: {
       label: "ESCALATE",
       subtitle: "Know when to stop",
       icon: "alert",
-      className: "escalate"
-    }
+      className: "escalate",
+    },
   };
 
   const typeMeta = {
@@ -544,10 +640,10 @@ import Footer from "@/components/Footer.astro";
     tutorial: { label: "Tutorial", icon: "tutorial" },
     checklist: { label: "Checklist", icon: "checklist" },
     download: { label: "Download / tool", icon: "download" },
-    link: { label: "Trusted link", icon: "link" }
+    link: { label: "Trusted link", icon: "link" },
   };
 
-  const $ = (selector) => document.querySelector(selector);
+  const $ = selector => document.querySelector(selector);
 
   const packSelect = $("#pack-select");
   const librarySearch = $("#library-search");
@@ -617,22 +713,28 @@ import Footer from "@/components/Footer.astro";
   }
 
   function getCurrentPack() {
-    return store.packs.find((pack) => pack.issueId === currentIssueId) || null;
+    return store.packs.find(pack => pack.issueId === currentIssueId) || null;
   }
 
   function iconSvg(name) {
     const icons = {
       bolt: '<path d="M13.4 2.5 5.5 13h5.7l-.3 8.5 7.6-10.3h-5.6l.5-8.7Z"/>',
-      check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.1 2.5 2.5 5.2-5.4"/>',
+      check:
+        '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.1 2.5 2.5 5.2-5.4"/>',
       next: '<path d="M4 12h14M13 7l5 5-5 5"/>',
-      alert: '<path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.2v.2"/>',
+      alert:
+        '<path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.2v.2"/>',
       doc: '<path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>',
-      article: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-      video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>',
-      tutorial: '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><path d="m17 15 2 2 3-4" transform="translate(-2 -1)"/>',
-      checklist: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 1.2 1.2L11 8M13 9h3M8 14l1.2 1.2L11 13M13 14h3"/>',
+      article:
+        '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+      video:
+        '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>',
+      tutorial:
+        '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><path d="m17 15 2 2 3-4" transform="translate(-2 -1)"/>',
+      checklist:
+        '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 1.2 1.2L11 8M13 9h3M8 14l1.2 1.2L11 13M13 14h3"/>',
       download: '<path d="M12 3v11M8 10l4 4 4-4M5 20h14"/>',
-      link: '<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7 7.1l1.1-1.1"/>'
+      link: '<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7 7.1l1.1-1.1"/>',
     };
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.doc}</svg>`;
   }
@@ -642,7 +744,7 @@ import Footer from "@/components/Footer.astro";
       .slice()
       .sort((a, b) => a.title.localeCompare(b.title))
       .map(
-        (pack) =>
+        pack =>
           `<option value="${escapeHtml(pack.issueId)}"${pack.issueId === currentIssueId ? " selected" : ""}>${escapeHtml(pack.title)} · ${escapeHtml(pack.issueId)}</option>`
       )
       .join("");
@@ -664,10 +766,12 @@ import Footer from "@/components/Footer.astro";
     packTitle.textContent = pack.title;
     packId.textContent = pack.issueId;
 
-    packStatus.textContent = pack.status === "published" ? "Published" : "Draft";
+    packStatus.textContent =
+      pack.status === "published" ? "Published" : "Draft";
     packStatus.className = `lib-status ${pack.status === "published" ? "is-published" : "is-draft"}`;
 
-    $("#publish-btn").textContent = pack.status === "published" ? "Return to Draft" : "Publish";
+    $("#publish-btn").textContent =
+      pack.status === "published" ? "Return to Draft" : "Publish";
 
     renderMatrix(pack);
     renderResources(pack);
@@ -679,9 +783,11 @@ import Footer from "@/components/Footer.astro";
 
     matrixGrid.innerHTML = Object.entries(laneMeta)
       .map(([laneKey, meta]) => {
-        const allActions = Array.isArray(pack.matrix?.[laneKey]) ? pack.matrix[laneKey] : [];
+        const allActions = Array.isArray(pack.matrix?.[laneKey])
+          ? pack.matrix[laneKey]
+          : [];
         const actions = allActions.filter(
-          (action) =>
+          action =>
             previewRegion === "ALL" ||
             action.region === "GLOBAL" ||
             action.region === previewRegion
@@ -737,17 +843,19 @@ import Footer from "@/components/Footer.astro";
 
     matrixCount.textContent = `${total} ${total === 1 ? "action" : "actions"}`;
 
-    matrixGrid.querySelectorAll("[data-lane-add]").forEach((button) => {
-      button.addEventListener("click", () => openActionDialog(button.dataset.laneAdd));
+    matrixGrid.querySelectorAll("[data-lane-add]").forEach(button => {
+      button.addEventListener("click", () =>
+        openActionDialog(button.dataset.laneAdd)
+      );
     });
 
-    matrixGrid.querySelectorAll("[data-action-edit]").forEach((button) => {
+    matrixGrid.querySelectorAll("[data-action-edit]").forEach(button => {
       button.addEventListener("click", () =>
         openActionDialog(button.dataset.lane, button.dataset.actionEdit)
       );
     });
 
-    matrixGrid.querySelectorAll("[data-action-delete]").forEach((button) => {
+    matrixGrid.querySelectorAll("[data-action-delete]").forEach(button => {
       button.addEventListener("click", () =>
         deleteAction(button.dataset.lane, button.dataset.actionDelete)
       );
@@ -759,14 +867,14 @@ import Footer from "@/components/Footer.astro";
     const type = typeFilter.value;
     const previewRegion = regionFilter.value;
 
-    const resources = (pack.resources || []).filter((resource) => {
+    const resources = (pack.resources || []).filter(resource => {
       const haystack = [
         resource.title,
         resource.url,
         resource.type,
         resource.region,
         ...(resource.tags || []),
-        ...(resource.lanes || [])
+        ...(resource.lanes || []),
       ]
         .join(" ")
         .toLowerCase();
@@ -784,10 +892,10 @@ import Footer from "@/components/Footer.astro";
     resourceEmpty.hidden = resources.length > 0;
 
     resourceBody.innerHTML = resources
-      .map((resource) => {
+      .map(resource => {
         const meta = typeMeta[resource.type] || typeMeta.link;
         const laneNames = (resource.lanes || [])
-          .map((lane) => (laneMeta[lane] ? laneMeta[lane].label : "GENERAL"))
+          .map(lane => (laneMeta[lane] ? laneMeta[lane].label : "GENERAL"))
           .join(", ");
 
         return `
@@ -802,7 +910,7 @@ import Footer from "@/components/Footer.astro";
               <strong>${escapeHtml(resource.title)}</strong>
               ${
                 resource.tags?.length
-                  ? `<small>${resource.tags.map((tag) => `#${escapeHtml(tag)}`).join(" ")}</small>`
+                  ? `<small>${resource.tags.map(tag => `#${escapeHtml(tag)}`).join(" ")}</small>`
                   : ""
               }
             </td>
@@ -829,12 +937,16 @@ import Footer from "@/components/Footer.astro";
       })
       .join("");
 
-    resourceBody.querySelectorAll("[data-resource-edit]").forEach((button) => {
-      button.addEventListener("click", () => openResourceDialog(button.dataset.resourceEdit));
+    resourceBody.querySelectorAll("[data-resource-edit]").forEach(button => {
+      button.addEventListener("click", () =>
+        openResourceDialog(button.dataset.resourceEdit)
+      );
     });
 
-    resourceBody.querySelectorAll("[data-resource-delete]").forEach((button) => {
-      button.addEventListener("click", () => deleteResource(button.dataset.resourceDelete));
+    resourceBody.querySelectorAll("[data-resource-delete]").forEach(button => {
+      button.addEventListener("click", () =>
+        deleteResource(button.dataset.resourceDelete)
+      );
     });
   }
 
@@ -857,7 +969,8 @@ import Footer from "@/components/Footer.astro";
     const pack = getCurrentPack();
     packDialogMode = mode;
 
-    $("#pack-dialog-title").textContent = mode === "edit" ? "Edit Content Pack" : "Create Content Pack";
+    $("#pack-dialog-title").textContent =
+      mode === "edit" ? "Edit Content Pack" : "Create Content Pack";
 
     if (mode === "edit" && pack) {
       $("#pack-form-id").value = pack.issueId;
@@ -889,7 +1002,7 @@ import Footer from "@/components/Footer.astro";
     }
 
     if (packDialogMode === "new") {
-      if (store.packs.some((pack) => pack.issueId === issueId)) {
+      if (store.packs.some(pack => pack.issueId === issueId)) {
         alert("That Issue ID already exists.");
         return;
       }
@@ -901,7 +1014,7 @@ import Footer from "@/components/Footer.astro";
         status,
         updatedAt: new Date().toISOString(),
         matrix: { start: [], check: [], next: [], escalate: [] },
-        resources: []
+        resources: [],
       });
 
       currentIssueId = issueId;
@@ -930,12 +1043,13 @@ import Footer from "@/components/Footer.astro";
       : `Add ${laneMeta[lane].label} action`;
 
     const action = actionId
-      ? (pack.matrix?.[lane] || []).find((item) => item.id === actionId)
+      ? (pack.matrix?.[lane] || []).find(item => item.id === actionId)
       : null;
 
     $("#action-text").value = action?.text || "";
     $("#action-note").value = action?.note || "";
-    $("#action-region").value = action?.region || pack.defaultRegion || "GLOBAL";
+    $("#action-region").value =
+      action?.region || pack.defaultRegion || "GLOBAL";
     $("#action-link").value = action?.link || "";
 
     actionDialog.showModal();
@@ -961,11 +1075,11 @@ import Footer from "@/components/Footer.astro";
       text,
       note: $("#action-note").value.trim(),
       region: $("#action-region").value,
-      link: $("#action-link").value.trim()
+      link: $("#action-link").value.trim(),
     };
 
     if (actionId) {
-      const index = pack.matrix[lane].findIndex((item) => item.id === actionId);
+      const index = pack.matrix[lane].findIndex(item => item.id === actionId);
       if (index >= 0) pack.matrix[lane][index] = payload;
     } else {
       pack.matrix[lane].push(payload);
@@ -982,7 +1096,9 @@ import Footer from "@/components/Footer.astro";
     if (!pack) return;
     if (!confirm("Delete this matrix action?")) return;
 
-    pack.matrix[lane] = (pack.matrix[lane] || []).filter((item) => item.id !== actionId);
+    pack.matrix[lane] = (pack.matrix[lane] || []).filter(
+      item => item.id !== actionId
+    );
     markDirty();
     persistStore();
     render();
@@ -992,21 +1108,24 @@ import Footer from "@/components/Footer.astro";
     const pack = getCurrentPack();
     if (!pack) return;
 
-    $("#resource-dialog-title").textContent = resourceId ? "Edit Resource" : "Add Resource";
+    $("#resource-dialog-title").textContent = resourceId
+      ? "Edit Resource"
+      : "Add Resource";
     $("#resource-id").value = resourceId;
 
     const resource = resourceId
-      ? (pack.resources || []).find((item) => item.id === resourceId)
+      ? (pack.resources || []).find(item => item.id === resourceId)
       : null;
 
     $("#resource-type").value = resource?.type || "document";
     $("#resource-title").value = resource?.title || "";
     $("#resource-url").value = resource?.url || "";
-    $("#resource-region").value = resource?.region || pack.defaultRegion || "GLOBAL";
+    $("#resource-region").value =
+      resource?.region || pack.defaultRegion || "GLOBAL";
     $("#resource-status").value = resource?.status || "draft";
     $("#resource-tags").value = (resource?.tags || []).join(", ");
 
-    document.querySelectorAll('input[name="resource-lane"]').forEach((input) => {
+    document.querySelectorAll('input[name="resource-lane"]').forEach(input => {
       input.checked = !!resource?.lanes?.includes(input.value);
     });
 
@@ -1026,9 +1145,9 @@ import Footer from "@/components/Footer.astro";
       return;
     }
 
-    const lanes = Array.from(document.querySelectorAll('input[name="resource-lane"]:checked')).map(
-      (input) => input.value
-    );
+    const lanes = Array.from(
+      document.querySelectorAll('input[name="resource-lane"]:checked')
+    ).map(input => input.value);
 
     const payload = {
       id: resourceId || uid("resource"),
@@ -1039,15 +1158,15 @@ import Footer from "@/components/Footer.astro";
       region: $("#resource-region").value,
       tags: $("#resource-tags")
         .value.split(",")
-        .map((tag) => tag.trim().toLowerCase())
+        .map(tag => tag.trim().toLowerCase())
         .filter(Boolean),
-      status: $("#resource-status").value
+      status: $("#resource-status").value,
     };
 
     if (!pack.resources) pack.resources = [];
 
     if (resourceId) {
-      const index = pack.resources.findIndex((item) => item.id === resourceId);
+      const index = pack.resources.findIndex(item => item.id === resourceId);
       if (index >= 0) pack.resources[index] = payload;
     } else {
       pack.resources.push(payload);
@@ -1064,7 +1183,9 @@ import Footer from "@/components/Footer.astro";
     if (!pack) return;
     if (!confirm("Delete this resource from the Content Pack?")) return;
 
-    pack.resources = (pack.resources || []).filter((item) => item.id !== resourceId);
+    pack.resources = (pack.resources || []).filter(
+      item => item.id !== resourceId
+    );
     markDirty();
     persistStore();
     render();
@@ -1074,7 +1195,7 @@ import Footer from "@/components/Footer.astro";
     persistStore();
 
     const blob = new Blob([JSON.stringify(store, null, 2)], {
-      type: "application/json"
+      type: "application/json",
     });
 
     const link = document.createElement("a");
@@ -1151,13 +1272,13 @@ import Footer from "@/components/Footer.astro";
 
   $("#import-btn").addEventListener("click", () => $("#import-file").click());
 
-  $("#import-file").addEventListener("change", (event) => {
+  $("#import-file").addEventListener("change", event => {
     const file = event.target.files?.[0];
     if (file) importJson(file);
     event.target.value = "";
   });
 
-  window.addEventListener("beforeunload", (event) => {
+  window.addEventListener("beforeunload", event => {
     if (!dirty) return;
     event.preventDefault();
     event.returnValue = "";
@@ -1196,7 +1317,11 @@ import Footer from "@/components/Footer.astro";
   .lib-page {
     min-height: 100vh;
     background:
-      radial-gradient(circle at 88% 2%, rgba(84, 166, 103, 0.08), transparent 24rem),
+      radial-gradient(
+        circle at 88% 2%,
+        rgba(84, 166, 103, 0.08),
+        transparent 24rem
+      ),
       linear-gradient(180deg, #fbfcf7 0%, #f7faf5 100%);
     color: #27433d;
   }
@@ -1209,7 +1334,7 @@ import Footer from "@/components/Footer.astro";
 
   .lib-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(320px, .7fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
     gap: 1rem;
     align-items: stretch;
     margin-bottom: 1rem;
@@ -1219,8 +1344,8 @@ import Footer from "@/components/Footer.astro";
   .lib-hero-guide {
     border: 1px solid var(--lib-line);
     border-radius: 1.35rem;
-    background: rgba(255, 255, 255, .88);
-    box-shadow: 0 10px 32px rgba(31, 78, 65, .05);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 10px 32px rgba(31, 78, 65, 0.05);
   }
 
   .lib-hero-copy {
@@ -1229,11 +1354,11 @@ import Footer from "@/components/Footer.astro";
 
   .lib-eyebrow,
   .lib-pack-kicker {
-    margin: 0 0 .25rem;
+    margin: 0 0 0.25rem;
     color: var(--lib-orange);
-    font-size: .62rem;
+    font-size: 0.62rem;
     font-weight: 900;
-    letter-spacing: .14em;
+    letter-spacing: 0.14em;
   }
 
   .lib-hero h1 {
@@ -1246,19 +1371,23 @@ import Footer from "@/components/Footer.astro";
 
   .lib-hero-copy > p:last-child {
     max-width: 72ch;
-    margin: .7rem 0 0;
+    margin: 0.7rem 0 0;
     color: #657771;
-    font-size: .83rem;
+    font-size: 0.83rem;
     line-height: 1.55;
   }
 
   .lib-hero-guide {
     display: flex;
     align-items: center;
-    gap: .85rem;
-    padding: .85rem 1rem;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
     background:
-      radial-gradient(circle at 86% 20%, rgba(47, 159, 95, .1), transparent 12rem),
+      radial-gradient(
+        circle at 86% 20%,
+        rgba(47, 159, 95, 0.1),
+        transparent 12rem
+      ),
       #f2f8f1;
   }
 
@@ -1272,38 +1401,40 @@ import Footer from "@/components/Footer.astro";
     display: block;
     color: var(--lib-forest);
     font-family: Georgia, serif;
-    font-size: .95rem;
+    font-size: 0.95rem;
   }
 
   .lib-hero-guide span {
     display: block;
-    margin-top: .18rem;
+    margin-top: 0.18rem;
     color: #6c7a75;
-    font-size: .67rem;
+    font-size: 0.67rem;
     line-height: 1.45;
   }
 
   .lib-commandbar {
     display: grid;
-    grid-template-columns: minmax(260px, 1.2fr) minmax(260px, 1fr) auto auto auto;
-    gap: .6rem;
+    grid-template-columns:
+      minmax(260px, 1.2fr) minmax(260px, 1fr)
+      auto auto auto;
+    gap: 0.6rem;
     align-items: end;
-    padding: .75rem;
+    padding: 0.75rem;
     border: 1px solid var(--lib-line);
     border-radius: 1.15rem;
     background: #fff;
-    box-shadow: 0 7px 25px rgba(31, 78, 65, .04);
+    box-shadow: 0 7px 25px rgba(31, 78, 65, 0.04);
   }
 
   .lib-field {
     display: grid;
-    gap: .25rem;
+    gap: 0.25rem;
   }
 
   .lib-field > span,
   .lib-region-filter > span {
     color: #64746f;
-    font-size: .58rem;
+    font-size: 0.58rem;
     font-weight: 800;
   }
 
@@ -1315,7 +1446,7 @@ import Footer from "@/components/Footer.astro";
   .dialog-grid textarea {
     width: 100%;
     border: 1px solid #d8e2dc;
-    border-radius: .7rem;
+    border-radius: 0.7rem;
     background: #fff;
     color: #29463f;
     font: inherit;
@@ -1324,8 +1455,8 @@ import Footer from "@/components/Footer.astro";
   .lib-field select,
   .lib-region-filter select {
     min-height: 42px;
-    padding: 0 .72rem;
-    font-size: .7rem;
+    padding: 0 0.72rem;
+    font-size: 0.7rem;
   }
 
   .lib-search {
@@ -1334,13 +1465,13 @@ import Footer from "@/components/Footer.astro";
     align-items: center;
     min-height: 42px;
     border: 1px solid #d8e2dc;
-    border-radius: .7rem;
+    border-radius: 0.7rem;
     background: #fff;
   }
 
   .lib-search svg {
     position: absolute;
-    left: .72rem;
+    left: 0.72rem;
     width: 16px;
     height: 16px;
     fill: none;
@@ -1351,19 +1482,19 @@ import Footer from "@/components/Footer.astro";
   .lib-search input {
     min-height: 40px;
     border: 0;
-    padding: 0 .7rem 0 2.2rem;
+    padding: 0 0.7rem 0 2.2rem;
     outline: none;
-    font-size: .7rem;
+    font-size: 0.7rem;
   }
 
   .lib-btn {
     min-height: 42px;
-    padding: 0 .88rem;
+    padding: 0 0.88rem;
     border: 1px solid #cfdcd4;
-    border-radius: .72rem;
+    border-radius: 0.72rem;
     background: #fff;
     color: #31534b;
-    font-size: .67rem;
+    font-size: 0.67rem;
     font-weight: 800;
     cursor: pointer;
   }
@@ -1390,17 +1521,16 @@ import Footer from "@/components/Footer.astro";
     justify-content: space-between;
     gap: 1rem;
     align-items: center;
-    margin-top: .85rem;
-    padding: .9rem 1rem;
+    margin-top: 0.85rem;
+    padding: 0.9rem 1rem;
     border: 1px solid var(--lib-line);
     border-radius: 1.05rem;
-    background:
-      linear-gradient(100deg, #f2f8ef, #fff 65%);
+    background: linear-gradient(100deg, #f2f8ef, #fff 65%);
   }
 
   .lib-pack-title-row {
     display: flex;
-    gap: .55rem;
+    gap: 0.55rem;
     align-items: center;
   }
 
@@ -1412,14 +1542,14 @@ import Footer from "@/components/Footer.astro";
   }
 
   .lib-pack-id {
-    margin: .22rem 0 0;
+    margin: 0.22rem 0 0;
     color: #74827d;
-    font-size: .64rem;
+    font-size: 0.64rem;
   }
 
   .lib-pack-id code {
-    padding: .12rem .35rem;
-    border-radius: .35rem;
+    padding: 0.12rem 0.35rem;
+    border-radius: 0.35rem;
     background: #eaf1ec;
     color: #37584f;
   }
@@ -1434,10 +1564,10 @@ import Footer from "@/components/Footer.astro";
   }
 
   .lib-status {
-    padding: .27rem .52rem;
-    font-size: .55rem;
+    padding: 0.27rem 0.52rem;
+    font-size: 0.55rem;
     text-transform: uppercase;
-    letter-spacing: .06em;
+    letter-spacing: 0.06em;
   }
 
   .lib-status.is-draft,
@@ -1454,36 +1584,36 @@ import Footer from "@/components/Footer.astro";
 
   .lib-pack-actions {
     display: flex;
-    gap: .55rem;
+    gap: 0.55rem;
     align-items: end;
   }
 
   .lib-region-filter {
     display: grid;
-    gap: .22rem;
+    gap: 0.22rem;
     min-width: 140px;
   }
 
   .lib-section {
-    margin-top: .9rem;
-    padding: .85rem;
+    margin-top: 0.9rem;
+    padding: 0.85rem;
     border: 1px solid var(--lib-line);
     border-radius: 1.2rem;
-    background: rgba(255, 255, 255, .94);
-    box-shadow: 0 8px 25px rgba(31, 78, 65, .04);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 25px rgba(31, 78, 65, 0.04);
   }
 
   .lib-section-head {
     display: flex;
     justify-content: space-between;
-    gap: .8rem;
+    gap: 0.8rem;
     align-items: center;
-    margin-bottom: .75rem;
+    margin-bottom: 0.75rem;
   }
 
   .lib-section-head > div:first-child {
     display: flex;
-    gap: .65rem;
+    gap: 0.65rem;
     align-items: center;
   }
 
@@ -1496,7 +1626,7 @@ import Footer from "@/components/Footer.astro";
     border-radius: 10px;
     background: var(--lib-sage);
     color: var(--lib-forest);
-    font-size: .62rem;
+    font-size: 0.62rem;
     font-weight: 900;
   }
 
@@ -1508,24 +1638,24 @@ import Footer from "@/components/Footer.astro";
   }
 
   .lib-section-head p:not(.lib-section-number) {
-    margin: .15rem 0 0;
+    margin: 0.15rem 0 0;
     color: #7a8783;
-    font-size: .61rem;
+    font-size: 0.61rem;
   }
 
   .lib-count {
-    padding: .3rem .55rem;
+    padding: 0.3rem 0.55rem;
     border-radius: 999px;
     background: #f0f5f1;
     color: #65756e;
-    font-size: .58rem;
+    font-size: 0.58rem;
     font-weight: 800;
   }
 
   .matrix-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .75rem;
+    gap: 0.75rem;
   }
 
   .matrix-lane {
@@ -1561,10 +1691,10 @@ import Footer from "@/components/Footer.astro";
 
   .matrix-lane > header {
     display: flex;
-    gap: .55rem;
+    gap: 0.55rem;
     align-items: center;
-    padding: .65rem;
-    border-bottom: 1px solid rgba(45, 84, 72, .09);
+    padding: 0.65rem;
+    border-bottom: 1px solid rgba(45, 84, 72, 0.09);
   }
 
   .matrix-icon {
@@ -1586,32 +1716,32 @@ import Footer from "@/components/Footer.astro";
   .matrix-lane header p {
     margin: 0;
     color: var(--lane);
-    font-size: .57rem;
+    font-size: 0.57rem;
     font-weight: 900;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
   }
 
   .matrix-lane header h3 {
-    margin: .1rem 0 0;
+    margin: 0.1rem 0 0;
     color: var(--lane);
     font-family: Georgia, serif;
-    font-size: .78rem;
+    font-size: 0.78rem;
   }
 
   .matrix-lane ol {
     display: grid;
     gap: 0;
     margin: 0;
-    padding: .25rem .55rem .45rem;
+    padding: 0.25rem 0.55rem 0.45rem;
     list-style: none;
   }
 
   .matrix-action {
     display: grid;
     grid-template-columns: 27px minmax(0, 1fr) auto;
-    gap: .45rem;
+    gap: 0.45rem;
     align-items: start;
-    padding: .52rem .1rem;
+    padding: 0.52rem 0.1rem;
     border-bottom: 1px solid #edf1ee;
   }
 
@@ -1627,37 +1757,37 @@ import Footer from "@/components/Footer.astro";
     border-radius: 8px;
     background: color-mix(in srgb, var(--lane) 12%, white);
     color: var(--lane);
-    font-size: .52rem;
+    font-size: 0.52rem;
     font-weight: 900;
   }
 
   .matrix-action-copy strong {
     display: block;
     color: #405952;
-    font-size: .58rem;
+    font-size: 0.58rem;
     line-height: 1.35;
   }
 
   .matrix-action-copy small {
     display: block;
-    margin-top: .16rem;
+    margin-top: 0.16rem;
     color: #87918e;
-    font-size: .49rem;
+    font-size: 0.49rem;
     line-height: 1.3;
   }
 
   .matrix-action-meta {
     display: inline-block;
-    margin-top: .25rem;
+    margin-top: 0.25rem;
     color: #8d9a95;
-    font-size: .45rem;
+    font-size: 0.45rem;
     font-weight: 800;
   }
 
   .matrix-action-controls,
   .row-actions {
     display: flex;
-    gap: .18rem;
+    gap: 0.18rem;
   }
 
   .icon-btn {
@@ -1670,7 +1800,7 @@ import Footer from "@/components/Footer.astro";
     background: #fff;
     color: #577069;
     cursor: pointer;
-    font-size: .68rem;
+    font-size: 0.68rem;
   }
 
   .icon-btn--danger {
@@ -1678,9 +1808,9 @@ import Footer from "@/components/Footer.astro";
   }
 
   .matrix-empty {
-    padding: 1rem .35rem;
+    padding: 1rem 0.35rem;
     color: #95a19d;
-    font-size: .55rem;
+    font-size: 0.55rem;
     text-align: center;
   }
 
@@ -1688,15 +1818,15 @@ import Footer from "@/components/Footer.astro";
     display: flex;
     width: calc(100% - 1rem);
     min-height: 34px;
-    margin: 0 .5rem .55rem;
+    margin: 0 0.5rem 0.55rem;
     align-items: center;
     justify-content: center;
-    gap: .28rem;
+    gap: 0.28rem;
     border: 1px dashed color-mix(in srgb, var(--lane) 45%, #d7e0db);
-    border-radius: .65rem;
+    border-radius: 0.65rem;
     background: color-mix(in srgb, var(--lane) 5%, white);
     color: var(--lane);
-    font-size: .57rem;
+    font-size: 0.57rem;
     font-weight: 900;
     cursor: pointer;
   }
@@ -1707,7 +1837,7 @@ import Footer from "@/components/Footer.astro";
 
   .lib-resource-head-actions {
     display: flex;
-    gap: .55rem;
+    gap: 0.55rem;
     align-items: end;
   }
 
@@ -1718,7 +1848,7 @@ import Footer from "@/components/Footer.astro";
   .resource-table-wrap {
     overflow-x: auto;
     border: 1px solid #e1e8e3;
-    border-radius: .9rem;
+    border-radius: 0.9rem;
   }
 
   .resource-table {
@@ -1729,40 +1859,40 @@ import Footer from "@/components/Footer.astro";
   }
 
   .resource-table th {
-    padding: .52rem .6rem;
+    padding: 0.52rem 0.6rem;
     background: #eef5f0;
     color: #567068;
-    font-size: .52rem;
+    font-size: 0.52rem;
     font-weight: 900;
     text-align: left;
     text-transform: uppercase;
-    letter-spacing: .05em;
+    letter-spacing: 0.05em;
   }
 
   .resource-table td {
-    padding: .56rem .6rem;
+    padding: 0.56rem 0.6rem;
     border-top: 1px solid #edf1ee;
     color: #546962;
-    font-size: .57rem;
+    font-size: 0.57rem;
     vertical-align: middle;
   }
 
   .resource-table td > strong {
     display: block;
     color: #3a544d;
-    font-size: .6rem;
+    font-size: 0.6rem;
   }
 
   .resource-table td > small {
     display: block;
-    margin-top: .18rem;
+    margin-top: 0.18rem;
     color: #91a09a;
-    font-size: .47rem;
+    font-size: 0.47rem;
   }
 
   .resource-type {
     display: inline-flex;
-    gap: .35rem;
+    gap: 0.35rem;
     align-items: center;
     font-weight: 800;
   }
@@ -1772,25 +1902,39 @@ import Footer from "@/components/Footer.astro";
     height: 18px;
   }
 
-  .resource-type--video { color: #d94c4c; }
-  .resource-type--article { color: #7655ca; }
-  .resource-type--tutorial { color: #e27e25; }
-  .resource-type--document { color: #2b79c7; }
-  .resource-type--checklist { color: #2b9760; }
-  .resource-type--download { color: #7b5aab; }
-  .resource-type--link { color: #267e78; }
+  .resource-type--video {
+    color: #d94c4c;
+  }
+  .resource-type--article {
+    color: #7655ca;
+  }
+  .resource-type--tutorial {
+    color: #e27e25;
+  }
+  .resource-type--document {
+    color: #2b79c7;
+  }
+  .resource-type--checklist {
+    color: #2b9760;
+  }
+  .resource-type--download {
+    color: #7b5aab;
+  }
+  .resource-type--link {
+    color: #267e78;
+  }
 
   .region-pill {
-    padding: .22rem .4rem;
+    padding: 0.22rem 0.4rem;
     border-radius: 999px;
     background: #f0f4f1;
-    font-size: .48rem;
+    font-size: 0.48rem;
     font-weight: 900;
   }
 
   .table-status {
-    padding: .22rem .42rem;
-    font-size: .48rem;
+    padding: 0.22rem 0.42rem;
+    font-size: 0.48rem;
   }
 
   .source-link {
@@ -1802,7 +1946,7 @@ import Footer from "@/components/Footer.astro";
   .resource-empty {
     padding: 1rem;
     color: #8a9893;
-    font-size: .65rem;
+    font-size: 0.65rem;
     text-align: center;
   }
 
@@ -1811,8 +1955,8 @@ import Footer from "@/components/Footer.astro";
     justify-content: space-between;
     gap: 1rem;
     align-items: center;
-    margin-top: .9rem;
-    padding: .8rem 1rem;
+    margin-top: 0.9rem;
+    padding: 0.8rem 1rem;
     border: 1px solid #d6e1d9;
     border-radius: 1rem;
     background: #eff6ef;
@@ -1822,24 +1966,24 @@ import Footer from "@/components/Footer.astro";
     display: block;
     color: var(--lib-forest);
     font-family: Georgia, serif;
-    font-size: .75rem;
+    font-size: 0.75rem;
   }
 
   .lib-savebar span {
     display: block;
-    margin-top: .12rem;
+    margin-top: 0.12rem;
     color: #73817c;
-    font-size: .54rem;
+    font-size: 0.54rem;
   }
 
   .lib-save-actions {
     display: flex;
-    gap: .6rem;
+    gap: 0.6rem;
     align-items: center;
   }
 
   .lib-save-state {
-    font-size: .56rem !important;
+    font-size: 0.56rem !important;
     font-weight: 900;
     color: #2c8652 !important;
   }
@@ -1857,7 +2001,7 @@ import Footer from "@/components/Footer.astro";
     border-radius: 1.2rem;
     background: #fff;
     color: #29453e;
-    box-shadow: 0 30px 90px rgba(16, 55, 44, .25);
+    box-shadow: 0 30px 90px rgba(16, 55, 44, 0.25);
   }
 
   .lib-dialog--wide {
@@ -1865,7 +2009,7 @@ import Footer from "@/components/Footer.astro";
   }
 
   .lib-dialog::backdrop {
-    background: rgba(23, 57, 48, .38);
+    background: rgba(23, 57, 48, 0.38);
     backdrop-filter: blur(3px);
   }
 
@@ -1878,15 +2022,15 @@ import Footer from "@/components/Footer.astro";
     justify-content: space-between;
     gap: 1rem;
     align-items: start;
-    margin-bottom: .85rem;
+    margin-bottom: 0.85rem;
   }
 
   .dialog-head p {
-    margin: 0 0 .2rem;
+    margin: 0 0 0.2rem;
     color: var(--lib-orange);
-    font-size: .53rem;
+    font-size: 0.53rem;
     font-weight: 900;
-    letter-spacing: .13em;
+    letter-spacing: 0.13em;
   }
 
   .dialog-head h2 {
@@ -1912,7 +2056,7 @@ import Footer from "@/components/Footer.astro";
   .dialog-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .7rem;
+    gap: 0.7rem;
   }
 
   .dialog-grid--single {
@@ -1925,21 +2069,21 @@ import Footer from "@/components/Footer.astro";
 
   .dialog-grid label {
     display: grid;
-    gap: .25rem;
+    gap: 0.25rem;
   }
 
   .dialog-grid label > span,
   .lane-picker legend {
     color: #506961;
-    font-size: .59rem;
+    font-size: 0.59rem;
     font-weight: 900;
   }
 
   .dialog-grid input,
   .dialog-grid select,
   .dialog-grid textarea {
-    padding: .62rem .7rem;
-    font-size: .68rem;
+    padding: 0.62rem 0.7rem;
+    font-size: 0.68rem;
     outline: none;
   }
 
@@ -1949,7 +2093,7 @@ import Footer from "@/components/Footer.astro";
 
   .dialog-grid small {
     color: #8d9995;
-    font-size: .49rem;
+    font-size: 0.49rem;
     line-height: 1.35;
   }
 
@@ -1960,37 +2104,37 @@ import Footer from "@/components/Footer.astro";
   .lane-picker {
     display: flex;
     flex-wrap: wrap;
-    gap: .55rem;
+    gap: 0.55rem;
     margin: 0;
-    padding: .65rem;
+    padding: 0.65rem;
     border: 1px solid #dce5df;
-    border-radius: .8rem;
+    border-radius: 0.8rem;
   }
 
   .lane-picker legend {
-    padding: 0 .25rem;
+    padding: 0 0.25rem;
   }
 
   .lane-picker label {
     display: inline-flex;
     grid-auto-flow: column;
     grid-template-columns: auto auto;
-    gap: .3rem;
+    gap: 0.3rem;
     align-items: center;
-    padding: .35rem .5rem;
-    border-radius: .55rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.55rem;
     background: #f4f7f5;
     color: #526a62;
-    font-size: .56rem;
+    font-size: 0.56rem;
     font-weight: 800;
   }
 
   .dialog-actions {
     display: flex;
     justify-content: flex-end;
-    gap: .55rem;
-    margin-top: .9rem;
-    padding-top: .75rem;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
     border-top: 1px solid #e5ebe7;
   }
 

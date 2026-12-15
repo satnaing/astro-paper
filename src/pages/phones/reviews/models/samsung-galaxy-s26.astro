@@ -1,14 +1,11 @@
-
 ---
 import Layout from "@/layouts/Layout.astro";
 import PhonesHeader from "@/components/Phones/Header.astro";
 import PhonesFooter from "@/components/Phones/Footer.astro";
 
-const generationUrl =
-  "/phones/reviews/generations/samsung-s26/";
+const generationUrl = "/phones/reviews/generations/samsung-s26/";
 
-const methodologyUrl =
-  "/phones/reviews/methodology/";
+const methodologyUrl = "/phones/reviews/methodology/";
 
 const specifications = [
   {
@@ -17,7 +14,10 @@ const specifications = [
       ["Display size", "6.3 inches"],
       ["Display technology", "Dynamic AMOLED 2X"],
       ["Maximum refresh rate", "120 Hz"],
-      ["Construction and protection", "Regional specification verification pending"],
+      [
+        "Construction and protection",
+        "Regional specification verification pending",
+      ],
       ["Dimensions and weight", "Verification pending"],
       ["Water and dust resistance", "Verification pending"],
     ],
@@ -25,7 +25,10 @@ const specifications = [
   {
     group: "Performance & Memory",
     items: [
-      ["Processor", "Region-dependent configuration; verify exact market variant"],
+      [
+        "Processor",
+        "Region-dependent configuration; verify exact market variant",
+      ],
       ["RAM", "12 GB reference configuration"],
       ["Storage", "256 GB base US configuration"],
       ["Graphics and gaming", "Independent performance evidence pending"],
@@ -153,9 +156,7 @@ const evidence = [
     </nav>
 
     <section class="bp03-panel bp03-hero">
-      <p class="eyebrow">
-        ONOCRA · BP-03 · MODEL INTELLIGENCE
-      </p>
+      <p class="eyebrow">ONOCRA · BP-03 · MODEL INTELLIGENCE</p>
 
       <h1>
         Samsung Galaxy S26
@@ -163,17 +164,16 @@ const evidence = [
       </h1>
 
       <p class="lead">
-        Understand the Samsung Galaxy S26 beyond its specification
-        sheet: its capabilities, practical suitability, limitations,
-        technical evidence and potential long-term value.
+        Understand the Samsung Galaxy S26 beyond its specification sheet: its
+        capabilities, practical suitability, limitations, technical evidence and
+        potential long-term value.
       </p>
 
       <div class="notice" role="note">
         <strong>Research specimen — not a published buying verdict.</strong>
-        This working profile contains reference specifications and
-        explicitly identified research gaps. Independent evidence,
-        regional configurations and purchasing information must be
-        verified before publication. No product scores or prices
+        This working profile contains reference specifications and explicitly identified
+        research gaps. Independent evidence, regional configurations and purchasing
+        information must be verified before publication. No product scores or prices
         are invented.
       </div>
 
@@ -212,26 +212,26 @@ const evidence = [
       <h2>What should you know about this phone?</h2>
 
       <p>
-        The Galaxy S26 is a successor to Samsung's standard Galaxy
-        S25. Its working specification comparison indicates a
-        larger display, increased battery capacity and a higher
-        base US storage configuration. The headline rear-camera
-        arrangement and rated wired charging remain similar.
+        The Galaxy S26 is a successor to Samsung's standard Galaxy S25. Its
+        working specification comparison indicates a larger display, increased
+        battery capacity and a higher base US storage configuration. The
+        headline rear-camera arrangement and rated wired charging remain
+        similar.
       </p>
 
       <p>
-        These specification changes do not, by themselves,
-        establish how much better the phone performs in daily use.
-        Processor variants, camera output, battery endurance and
-        regional pricing require appropriately sourced evaluation.
+        These specification changes do not, by themselves, establish how much
+        better the phone performs in daily use. Processor variants, camera
+        output, battery endurance and regional pricing require appropriately
+        sourced evaluation.
       </p>
 
       <div class="three-grid">
         <article class="soft-card">
           <h3>Everyday Use</h3>
           <p>
-            Practical comfort, photography, battery life,
-            reliability and suitability for ordinary tasks.
+            Practical comfort, photography, battery life, reliability and
+            suitability for ordinary tasks.
           </p>
           <span class="status">Assessment in progress</span>
         </article>
@@ -239,8 +239,8 @@ const evidence = [
         <article class="soft-card">
           <h3>Technical Performance</h3>
           <p>
-            Hardware capabilities, software features and
-            independently measured performance.
+            Hardware capabilities, software features and independently measured
+            performance.
           </p>
           <span class="status">Evidence incomplete</span>
         </article>
@@ -248,8 +248,8 @@ const evidence = [
         <article class="soft-card">
           <h3>Value for Money</h3>
           <p>
-            Useful benefits compared with verified regional
-            pricing, alternatives and ownership costs.
+            Useful benefits compared with verified regional pricing,
+            alternatives and ownership costs.
           </p>
           <span class="status">Regional pricing pending</span>
         </article>
@@ -260,25 +260,27 @@ const evidence = [
       <p class="eyebrow">02 · DETAILED PRODUCT INTELLIGENCE</p>
       <h2>Explore the complete feature profile</h2>
       <p>
-        Open any category to examine its specifications.
-        Unverified information is explicitly identified.
+        Open any category to examine its specifications. Unverified information
+        is explicitly identified.
       </p>
 
       <div class="accordion-list">
-        {specifications.map((section, index) => (
-          <details class="accordion" open={index === 0}>
-            <summary>{section.group}</summary>
+        {
+          specifications.map((section, index) => (
+            <details class="accordion" open={index === 0}>
+              <summary>{section.group}</summary>
 
-            <div class="spec-list">
-              {section.items.map(([label, value]) => (
-                <div class="spec-row">
-                  <strong>{label}</strong>
-                  <span>{value}</span>
-                </div>
-              ))}
-            </div>
-          </details>
-        ))}
+              <div class="spec-list">
+                {section.items.map(([label, value]) => (
+                  <div class="spec-row">
+                    <strong>{label}</strong>
+                    <span>{value}</span>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))
+        }
       </div>
     </section>
 
@@ -287,34 +289,34 @@ const evidence = [
       <h2>Eight things that may matter to you</h2>
 
       <p>
-        ONOCRA's Your Match framework allows visitors to rank
-        up to five of these eight criteria. The profile explains
-        what each criterion means without manufacturing a
-        personal match score.
+        ONOCRA's Your Match framework allows visitors to rank up to five of
+        these eight criteria. The profile explains what each criterion means
+        without manufacturing a personal match score.
       </p>
 
       <div class="criteria-grid">
-        {criteria.map((item, index) => (
-          <details class="criterion">
-            <summary>
-              <span class="criterion-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <strong>{item.name}</strong>
-            </summary>
-            <p>{item.detail}</p>
-          </details>
-        ))}
+        {
+          criteria.map((item, index) => (
+            <details class="criterion">
+              <summary>
+                <span class="criterion-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <strong>{item.name}</strong>
+              </summary>
+              <p>{item.detail}</p>
+            </details>
+          ))
+        }
       </div>
 
       <div class="notice neutral">
         <strong>Age-related suitability</strong>
         <p>
-          Under 13, 13–17, 18–25 and 26+ are considered within
-          the broader decision framework. Parental controls,
-          digital safety, durability and accessibility can be
-          evaluated as contextual requirements without replacing
-          the eight core preferences.
+          Under 13, 13–17, 18–25 and 26+ are considered within the broader
+          decision framework. Parental controls, digital safety, durability and
+          accessibility can be evaluated as contextual requirements without
+          replacing the eight core preferences.
         </p>
       </div>
     </section>
@@ -324,28 +326,28 @@ const evidence = [
       <h2>Country-specific device information</h2>
 
       <p>
-        ONOCRA's initial regional coverage includes six
-        countries. Chipsets, network compatibility, warranty
-        conditions, configurations and retail offers must be
-        verified for the selected country.
+        ONOCRA's initial regional coverage includes six countries. Chipsets,
+        network compatibility, warranty conditions, configurations and retail
+        offers must be verified for the selected country.
       </p>
 
       <div class="region-grid">
-        {regions.map(([name, code]) => (
-          <div class="region-card">
-            <strong>{name}</strong>
-            <span>{code}</span>
-            <small>Regional verification pending</small>
-          </div>
-        ))}
+        {
+          regions.map(([name, code]) => (
+            <div class="region-card">
+              <strong>{name}</strong>
+              <span>{code}</span>
+              <small>Regional verification pending</small>
+            </div>
+          ))
+        }
       </div>
 
       <div class="notice neutral">
         <strong>Buying options</strong>
         <p>
-          New, refurbished, trade-in and carrier-plan offers
-          will be connected through BP-07 Choose once verified
-          country-specific data is available.
+          New, refurbished, trade-in and carrier-plan offers will be connected
+          through BP-07 Choose once verified country-specific data is available.
         </p>
       </div>
     </section>
@@ -355,19 +357,21 @@ const evidence = [
       <h2>What supports this assessment?</h2>
 
       <div class="evidence-list">
-        {evidence.map((item) => (
-          <article class="soft-card">
-            <h3>{item.title}</h3>
-            <span class="status">{item.status}</span>
-            <p>{item.detail}</p>
-          </article>
-        ))}
+        {
+          evidence.map(item => (
+            <article class="soft-card">
+              <h3>{item.title}</h3>
+              <span class="status">{item.status}</span>
+              <p>{item.detail}</p>
+            </article>
+          ))
+        }
       </div>
 
       <p>
-        ONOCRA distinguishes manufacturer claims, independent
-        published testing and its own editorial interpretation.
-        We do not claim to conduct laboratory testing ourselves.
+        ONOCRA distinguishes manufacturer claims, independent published testing
+        and its own editorial interpretation. We do not claim to conduct
+        laboratory testing ourselves.
       </p>
 
       <a class="text-link" href={methodologyUrl}>
@@ -383,20 +387,17 @@ const evidence = [
         <article class="soft-card">
           <h3>Generational Leap</h3>
           <p>
-            Compare Galaxy S24, S25 and S26 to identify verified
-            improvements, unchanged features and regressions,
-            independently of price.
+            Compare Galaxy S24, S25 and S26 to identify verified improvements,
+            unchanged features and regressions, independently of price.
           </p>
-          <a class="primary-link" href={generationUrl}>
-            Open BP-04 →
-          </a>
+          <a class="primary-link" href={generationUrl}> Open BP-04 → </a>
         </article>
 
         <article class="soft-card">
           <h3>Value Matrix</h3>
           <p>
-            Examine technical gains alongside the verified
-            additional cost of upgrading.
+            Examine technical gains alongside the verified additional cost of
+            upgrading.
           </p>
           <span class="status">BP-05 integration pending</span>
         </article>
@@ -404,8 +405,8 @@ const evidence = [
         <article class="soft-card">
           <h3>Your Match & Choose</h3>
           <p>
-            Consider ranked personal priorities, regional
-            availability and suitable buying options.
+            Consider ranked personal priorities, regional availability and
+            suitable buying options.
           </p>
           <span class="status">BP-06 / BP-07 integration pending</span>
         </article>
@@ -417,19 +418,17 @@ const evidence = [
       <h2>What is our current conclusion?</h2>
 
       <p>
-        The Galaxy S26's listed specifications suggest
-        incremental development of the standard Galaxy S
-        product line. A reliable buying recommendation requires
-        independent real-world evidence, the visitor's needs
-        and the actual cost of the available regional variant.
+        The Galaxy S26's listed specifications suggest incremental development
+        of the standard Galaxy S product line. A reliable buying recommendation
+        requires independent real-world evidence, the visitor's needs and the
+        actual cost of the available regional variant.
       </p>
 
       <p>
-        Visitors considering an upgrade from the Galaxy S24
-        or S25 can explore the generational analysis now.
-        A final recommendation to buy, keep, wait or choose
-        another device will follow once the necessary evidence
-        and regional pricing are available.
+        Visitors considering an upgrade from the Galaxy S24 or S25 can explore
+        the generational analysis now. A final recommendation to buy, keep, wait
+        or choose another device will follow once the necessary evidence and
+        regional pricing are available.
       </p>
 
       <a class="primary-link" href={generationUrl}>

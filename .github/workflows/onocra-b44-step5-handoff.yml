@@ -173,7 +173,7 @@ jobs:
             const b44StorageGB=model?b44VerdictStorage(model,b44Alternatives,state.region,b44RequestedStorage,b44AsOf):null;
             const b44Assessment=(d:any)=>b44VerdictAssessment(d,state.region,b44StorageGB,b44Today());
             const b44Pair=(a:any,b:any)=>b44VerdictPair(a,b,state.region,b44StorageGB,b44Today());
-          
+
             const b30Text=(en:string,de:string)=>''')
           s=between(s,'  const b30PriceLines=','  const modelCard =', '''  const b44KindText=(r:NonNullable<ReturnType<typeof b44Assessment>["reference"]>,lang:"en"|"de")=>
               r.kind==="manufacturer-new" ? (lang==="en"?"Manufacturer · dated reference":"Hersteller · datierter Richtpreis")
@@ -256,7 +256,7 @@ jobs:
                 ${links.length?`<div class="s5-buy-links">${links.join("")}</div>`:"<p>No current qualifying local buying link for these exact models and storage. Overseas references are comparison only.</p>"}
                 <p class="s5-disclosure">ONOCRA does not sell devices or receive commissions from these links. Our guidance is independent and unbiased. Confirm actual model, storage, price, availability, condition, warranty, delivery and return terms directly with the seller.</p></div>`;
             }
-          
+
           ''')
           # Keep reviewed technical VM areas independent; a conditional dataset can
           # never qualify the price score or the overall numeric verdict.
@@ -308,7 +308,7 @@ jobs:
             const b44DayTimer=window.setInterval(()=>{if(!root.isConnected){window.clearInterval(b44DayTimer);return;}b44CheckDay();},60000);
             window.addEventListener("pageshow",b44CheckDay);
             document.addEventListener("visibilitychange",b44CheckDay);
-          
+
             // Folding the GL heading closes every nested comparison and detail row.''')
           # B32 receives a B44 pair explicitly from Step 5; old price feed not used by
           # Step 5. Other existing callers without referencePair retain their old path.

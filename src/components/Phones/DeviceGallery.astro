@@ -12,7 +12,9 @@ import { verifiedRetailPrice } from "@/lib/priceComparability";
 import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 
-interface Props { category: "phones" | "tablets" }
+interface Props {
+  category: "phones" | "tablets";
+}
 const { category } = Astro.props;
 const isPhone = category === "phones";
 const title = isPhone ? "Phones Gallery" : "Tablets Gallery";
@@ -28,62 +30,121 @@ type Market = (typeof markets)[number]["id"];
 const brands = ["Apple", "Samsung"];
 const isKnownBrand = (brand: string) => brands.includes(brand);
 const seen = new Set<string>();
-const catalogue = devices.filter((d) => {
-  if (d.category !== category || !isKnownBrand(d.brand) || !d.id ||
-      !d.name || !Number.isInteger(d.year) || d.year > year ||
-      d.year < 2000 || /forecast|rumou?r|unreleased/i.test(d.catalogueRole ?? "") ||
-      seen.has(d.id)) return false;
-  seen.add(d.id);
-  return true;
-}).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name));
-const selectable = new Set(brands.flatMap((brand) =>
-  primaryGallery(brand, devices).filter((d) => d.year <= year).map((d) => d.id)
-));
-const brandOptions = brands.filter((brand) => catalogue.some((d) => d.brand === brand));
+const catalogue = devices
+  .filter(d => {
+    if (
+      d.category !== category ||
+      !isKnownBrand(d.brand) ||
+      !d.id ||
+      !d.name ||
+      !Number.isInteger(d.year) ||
+      d.year > year ||
+      d.year < 2000 ||
+      /forecast|rumou?r|unreleased/i.test(d.catalogueRole ?? "") ||
+      seen.has(d.id)
+    )
+      return false;
+    seen.add(d.id);
+    return true;
+  })
+  .sort(
+    (a, b) =>
+      b.year - a.year ||
+      a.brand.localeCompare(b.brand) ||
+      a.name.localeCompare(b.name)
+  );
+const selectable = new Set(
+  brands.flatMap(brand =>
+    primaryGallery(brand, devices)
+      .filter(d => d.year <= year)
+      .map(d => d.id)
+  )
+);
+const brandOptions = brands.filter(brand =>
+  catalogue.some(d => d.brand === brand)
+);
 
 const publicRoot = resolve(process.cwd(), "public");
 function publicAsset(value: unknown): string | undefined {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return;
+  if (
+    typeof value !== "string" ||
+    !value.startsWith("/") ||
+    value.startsWith("//")
+  )
+    return;
   try {
     const path = decodeURIComponent(value);
     // Allow actual local image assets only. Do not hotlink external photos or
     // accidentally substitute a different model's picture.
-    if (!/\.(png|jpe?g|webp|avif|svg)$/i.test(path) || /[\\?#\u0000]/.test(path)) return;
+    if (
+      !/\.(png|jpe?g|webp|avif|svg)$/i.test(path) ||
+      /[\\?#\u0000]/.test(path)
+    )
+      return;
     const absolute = resolve(publicRoot, "." + path);
     if (!absolute.startsWith(publicRoot + sep)) return;
     return existsSync(absolute) ? value : undefined;
-  } catch { return; }
+  } catch {
+    return;
+  }
 }
-function photoPair(value: unknown): { src: string; fallback?: string } | undefined {
+function photoPair(
+  value: unknown
+): { src: string; fallback?: string } | undefined {
   if (typeof value !== "string") return;
   const optimizedRef = /\.onocra-optimized\.webp$/i.test(value);
   if (optimizedRef) {
     const base = value.replace(/\.onocra-optimized\.webp$/i, "");
-    const fallback = /\.(png|jpe?g)$/i.test(base) ? publicAsset(base)
-      : [".png", ".jpg", ".jpeg"].map((ext) => publicAsset(base + ext)).find(Boolean);
+    const fallback = /\.(png|jpe?g)$/i.test(base)
+      ? publicAsset(base)
+      : [".png", ".jpg", ".jpeg"]
+          .map(ext => publicAsset(base + ext))
+          .find(Boolean);
     const opt = publicAsset(value);
-    return opt ? { src: opt, fallback } : fallback ? { src: fallback } : undefined;
+    return opt
+      ? { src: opt, fallback }
+      : fallback
+        ? { src: fallback }
+        : undefined;
   }
   const original = publicAsset(value);
-  const opt = publicAsset(value + ".onocra-optimized.webp") ??
-      publicAsset(value.replace(/\.(png|jpe?g)$/i, ".onocra-optimized.webp"));
+  const opt =
+    publicAsset(value + ".onocra-optimized.webp") ??
+    publicAsset(value.replace(/\.(png|jpe?g)$/i, ".onocra-optimized.webp"));
   if (opt && opt !== original) return { src: opt, fallback: original };
   return original ? { src: original } : undefined;
 }
 function imageFor(d: Device) {
   const extra = (d as Device & { images?: unknown[] }).images;
-  return [d.image, ...(Array.isArray(extra) ? extra : [])].map(photoPair).find(Boolean);
+  return [d.image, ...(Array.isArray(extra) ? extra : [])]
+    .map(photoPair)
+    .find(Boolean);
 }
-const heroPhoto = photoPair(isPhone ? "/phones/phones.png" : "/phones/tablets.png");
+const heroPhoto = photoPair(
+  isPhone ? "/phones/phones.png" : "/phones/tablets.png"
+);
 
 function manufacturerURL(value: unknown, brand: string): string | undefined {
   if (typeof value !== "string") return;
   try {
     const u = new URL(value);
-    const host = brand === "Apple" ? "apple.com" : brand === "Samsung" ? "samsung.com" : "";
-    if (host && u.protocol === "https:" && !u.username && !u.password &&
-        (u.hostname === host || u.hostname.endsWith("." + host))) return u.href;
-  } catch { /* invalid or unapproved source */ }
+    const host =
+      brand === "Apple"
+        ? "apple.com"
+        : brand === "Samsung"
+          ? "samsung.com"
+          : "";
+    if (
+      host &&
+      u.protocol === "https:" &&
+      !u.username &&
+      !u.password &&
+      (u.hostname === host || u.hostname.endsWith("." + host))
+    )
+      return u.href;
+  } catch {
+    /* invalid or unapproved source */
+  }
 }
 const specFields: { key: keyof Device["specs"]; label: string }[] = [
   { key: "display", label: "Display" },
@@ -95,10 +156,19 @@ const specFields: { key: keyof Device["specs"]; label: string }[] = [
 ];
 function checkedSpec(d: Device, market: Market, key: keyof Device["specs"]) {
   // An unapproved local field is not overridden with a different market's data.
-  const e: Spec | undefined = d.regionalSpecs?.[market]?.[key] ?? d.specs?.[key];
+  const e: Spec | undefined =
+    d.regionalSpecs?.[market]?.[key] ?? d.specs?.[key];
   const source = manufacturerURL(e?.source, d.brand);
-  if (!e || e.kind !== "manufacturer" || e.publicationApproved !== true ||
-      e.researchOnly || !source || !e.value || /^(?:not verified|unknown|n\/a)$/i.test(e.value.trim())) return;
+  if (
+    !e ||
+    e.kind !== "manufacturer" ||
+    e.publicationApproved !== true ||
+    e.researchOnly ||
+    !source ||
+    !e.value ||
+    /^(?:not verified|unknown|n\/a)$/i.test(e.value.trim())
+  )
+    return;
   return { value: e.value, source };
 }
 function priceFor(d: Device, market: Market) {
@@ -109,12 +179,25 @@ function priceFor(d: Device, market: Market) {
   const p = verifiedRetailPrice(d, market);
   const source = manufacturerURL(p?.source, d.brand);
   if (!p || !source) return;
-  const currency = markets.find((m) => m.id === market)!.currency;
-  return { value: new Intl.NumberFormat("en", { style: "currency", currency }).format(p.amount),
-    configuration: p.config || p.storage, checked: p.asOf, source };
+  const currency = markets.find(m => m.id === market)!.currency;
+  return {
+    value: new Intl.NumberFormat("en", { style: "currency", currency }).format(
+      p.amount
+    ),
+    configuration: p.config || p.storage,
+    checked: p.asOf,
+    source,
+  };
 }
 function compareURL(d: Device, market: Market) {
-  const p = new URLSearchParams({ mode: "brands", journey: "explore", intent: "researching", cat: "phones", brand: d.brand, region: market });
+  const p = new URLSearchParams({
+    mode: "brands",
+    journey: "explore",
+    intent: "researching",
+    cat: "phones",
+    brand: d.brand,
+    region: market,
+  });
   // Historical/specialty references are not silently passed as primary phones.
   if (selectable.has(d.id)) p.set("model", d.id);
   return "/phones/reviews/models/?" + p.toString();
@@ -123,163 +206,388 @@ function compareURL(d: Device, market: Market) {
 // about a particular SKU, price, availability, ranking or ONOCRA review.
 const tabletFamilies = [
   {
-    brand: "Apple", subtitle: "iPad family",
+    brand: "Apple",
+    subtitle: "iPad family",
     models: [
       { name: "iPad", use: "Everyday browsing, study and entertainment" },
       { name: "iPad mini", use: "Compact reading and travel" },
       { name: "iPad Air", use: "General productivity and creative work" },
       { name: "iPad Pro", use: "Advanced creative and productivity workflows" },
     ],
-    urls: { US: "https://www.apple.com/ipad/", UK: "https://www.apple.com/uk/shop/buy-ipad", DE: "https://www.apple.com/de/shop/buy-ipad" },
+    urls: {
+      US: "https://www.apple.com/ipad/",
+      UK: "https://www.apple.com/uk/shop/buy-ipad",
+      DE: "https://www.apple.com/de/shop/buy-ipad",
+    },
   },
   {
-    brand: "Samsung", subtitle: "Galaxy Tab family",
+    brand: "Samsung",
+    subtitle: "Galaxy Tab family",
     models: [
       { name: "Galaxy Tab A", use: "Everyday media and family use" },
       { name: "Galaxy Tab S FE", use: "Study, notes and general productivity" },
-      { name: "Galaxy Tab S", use: "Creative work, multitasking and productivity" },
+      {
+        name: "Galaxy Tab S",
+        use: "Creative work, multitasking and productivity",
+      },
     ],
-    urls: { US: "https://www.samsung.com/us/tablets/", UK: "https://www.samsung.com/uk/tablets/", DE: "https://www.samsung.com/de/tablets/" },
+    urls: {
+      US: "https://www.samsung.com/us/tablets/",
+      UK: "https://www.samsung.com/uk/tablets/",
+      DE: "https://www.samsung.com/de/tablets/",
+    },
   },
 ];
 ---
+
 <Layout title={title + " | ONOCRA"}>
   <PhonesHeader />
   <main id="main-content" class="oc-gallery" data-device-gallery>
     <nav class="ocg-crumb" aria-label="Breadcrumb">
       <a href="/" data-astro-reload>Home</a><span aria-hidden="true">›</span>
-      <a href="/phones/" data-astro-reload>Phones &amp; Tablets</a><span aria-hidden="true">›</span>
-      <a href="/phones/#choose" data-astro-reload>Choose</a><span aria-hidden="true">›</span>
+      <a href="/phones/" data-astro-reload>Phones &amp; Tablets</a><span
+        aria-hidden="true">›</span
+      >
+      <a href="/phones/#choose" data-astro-reload>Choose</a><span
+        aria-hidden="true">›</span
+      >
       <span aria-current="page">{title}</span>
     </nav>
     <section class="ocg-hero" aria-labelledby="ocg-title">
       <div>
         <p class="ocg-kicker">ONOCRA · CHOOSE WITH CONFIDENCE</p>
         <h1 id="ocg-title">{title}</h1>
-        <p class="ocg-lead">{isPhone
-          ? "Explore models, examine the available manufacturer evidence and choose the phone that fits your needs."
-          : "Explore tablet families, find the right form factor and check what is available in your market."}</p>
+        <p class="ocg-lead">
+          {
+            isPhone
+              ? "Explore models, examine the available manufacturer evidence and choose the phone that fits your needs."
+              : "Explore tablet families, find the right form factor and check what is available in your market."
+          }
+        </p>
         <div class="ocg-nav">
-          <a class="ocg-btn" href="/phones/#choose" data-astro-reload>← Back to Choose</a>
-          <a class="ocg-btn ocg-secondary" href={otherURL} data-astro-reload>{otherName} →</a>
-          {isPhone && <a class="ocg-btn ocg-secondary" href="/phones/reviews/" data-astro-reload>Start guided comparison →</a>}
+          <a class="ocg-btn" href="/phones/#choose" data-astro-reload
+            >← Back to Choose</a
+          >
+          <a class="ocg-btn ocg-secondary" href={otherURL} data-astro-reload
+            >{otherName} →</a
+          >
+          {
+            isPhone && (
+              <a
+                class="ocg-btn ocg-secondary"
+                href="/phones/reviews/"
+                data-astro-reload
+              >
+                Start guided comparison →
+              </a>
+            )
+          }
         </div>
       </div>
-      {heroPhoto && <div class="ocg-hero-art"><img src={heroPhoto.src} data-fallback={heroPhoto.fallback} alt="" width="480" height="240" decoding="async" /></div>}
+      {
+        heroPhoto && (
+          <div class="ocg-hero-art">
+            <img
+              src={heroPhoto.src}
+              data-fallback={heroPhoto.fallback}
+              alt=""
+              width="480"
+              height="240"
+              decoding="async"
+            />
+          </div>
+        )
+      }
     </section>
     <section class="ocg-filter" aria-label="Gallery filters">
-      <label>Market
+      <label
+        >Market
         <select data-ocg-region>
-          {markets.map((m) => <option value={m.id}>{m.label} ({m.currency})</option>)}
+          {
+            markets.map(m => (
+              <option value={m.id}>
+                {m.label} ({m.currency})
+              </option>
+            ))
+          }
         </select>
       </label>
-      {catalogue.length > 0 && <>
-        <label>Brand
-          <select data-ocg-brand>
-            <option value="">All researched brands</option>
-            {brandOptions.map((b) => <option value={b}>{b}</option>)}
-          </select>
-        </label>
-        <label>Release year
-          <select data-ocg-age>
-            <option value="">All catalogue years</option>
-            <option value="recent">Current &amp; previous year</option>
-            <option value="older">Older releases</option>
-          </select>
-        </label>
-        <label>Find a model
-          <input type="search" data-ocg-search placeholder="Brand or model name" />
-        </label>
-        <button type="button" class="ocg-reset" data-ocg-reset>Reset filters</button>
-      </>}
-    </section>
-    <p class="ocg-evidence">Check the manufacturer’s regional product listing for the exact model,
-      local availability and configuration. A catalogue entry is not a stock or price guarantee.
-      Unverified specifications and prices are not estimated or presented as facts.</p>
-
-    {catalogue.length > 0 && (
-      <section aria-labelledby="ocg-models">
-        <div class="ocg-section-head">
-          <div><p class="ocg-kicker">BROWSE · EXPLORE · COMPARE</p><h2 id="ocg-models">Explore the models</h2></div>
-          <p data-ocg-count role="status" aria-live="polite">{catalogue.length} models in the catalogue</p>
-        </div>
-        <div class="ocg-grid">
-          {catalogue.map((d) => {
-            const photo = imageFor(d);
-            const recent = d.year >= year - 1;
-            const primary = isPhone && selectable.has(d.id);
-            return (
-              <article class="ocg-card" data-ocg-card data-brand={d.brand} data-age={recent ? "recent" : "older"} data-search={`${d.brand} ${d.name} ${d.year}`.toLowerCase()}>
-                <div class="ocg-photo">
-                  {photo && <img src={photo.src} data-fallback={photo.fallback} alt={d.name} width="300" height="200" loading="lazy" decoding="async" />}
-                  <div class="ocg-no-photo" hidden={!!photo}>
-                    <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                      {isPhone ? <><rect x="22" y="7" width="36" height="66" rx="7"/><path d="M32 14h16M35 66h10"/></> : <><rect x="9" y="15" width="62" height="50" rx="6"/><path d="M16 21h48v38H16z"/></>}
-                    </svg>
-                    <span>Model photograph pending</span>
-                  </div>
-                </div>
-                <div class="ocg-card-content">
-                  <p class="ocg-brand">{d.brand}</p>
-                  <h3>{d.name}</h3>
-                  <div class="ocg-meta"><span>{d.year}</span><span>{recent ? "Recent release" : "Older release"}</span></div>
-                  <details class="ocg-details">
-                    <summary>Specifications &amp; evidence</summary>
-                    {markets.map((m) => (
-                      <dl data-ocg-market={m.id} hidden={m.id !== "US"}>
-                        {specFields.map(({key,label}) => {
-                          const e = checkedSpec(d,m.id,key);
-                          return <div class="ocg-spec"><dt>{label}</dt><dd>{e ? <>{e.value} <a href={e.source} target="_blank" rel="noopener noreferrer">Source</a></> : <span class="ocg-muted">Not verified</span>}</dd></div>;
-                        })}
-                      </dl>
-                    ))}
-                  </details>
-                  {markets.map((m) => {
-                    const price = priceFor(d,m.id);
-                    return (
-                      <div class="ocg-price" data-ocg-market={m.id} hidden={m.id !== "US"}>
-                        <span class="ocg-price-label">{recent ? "Manufacturer new price" : "Refurbished reference price"}</span>
-                        {price ? <><strong>{price.value}</strong><small>{price.configuration} · {price.checked} · <a href={price.source} target="_blank" rel="noopener noreferrer">Source</a></small></> :
-                          <strong class="ocg-muted">Not yet verified · {m.currency}</strong>}
-                      </div>
-                    );
-                  })}
-                  {isPhone && <a class="ocg-btn ocg-compare" href={compareURL(d,"US")} data-ocg-compare={d.id} data-primary={primary ? "yes" : "no"} data-brand={d.brand} data-astro-reload>
-                    {primary ? "Select model for comparison →" : "Find a comparison →"}
-                  </a>}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        <p class="ocg-empty" data-ocg-empty hidden>No models match your filters. Try a different brand, release year or search term.</p>
-        <div class="ocg-more"><button type="button" class="ocg-btn" data-ocg-more hidden>Show 12 more models ↓</button></div>
-      </section>
-    )}
-    {!isPhone && (
-      <section class="ocg-families" aria-labelledby="ocg-family-title">
-        <p class="ocg-kicker">EXPLORE OFFICIAL MANUFACTURER CATALOGUES</p>
-        <h2 id="ocg-family-title">Choose a tablet family</h2>
-        <p>{catalogue.length === 0 && "ONOCRA’s tablet model database is still being researched. "}For the tablet families, use these manufacturer directories to explore official models, configurations and local listings. Family cards do not claim model-level ratings or prices.</p>
-        <div class="ocg-family-grid">
-          {tabletFamilies.map((f) => (
-            <article class="ocg-family">
-              <p class="ocg-brand">{f.brand}</p><h3>{f.subtitle}</h3>
-              <div class="ocg-family-models">
-                {f.models.map((m) => (
-                  <div class="ocg-family-item"><strong>{m.name}</strong><span>{m.use}</span></div>
+      {
+        catalogue.length > 0 && (
+          <>
+            <label>
+              Brand
+              <select data-ocg-brand>
+                <option value="">All researched brands</option>
+                {brandOptions.map(b => (
+                  <option value={b}>{b}</option>
                 ))}
-              </div>
-              <a class="ocg-btn" href={f.urls.US} data-ocg-official data-us={f.urls.US} data-uk={f.urls.UK} data-de={f.urls.DE} target="_blank" rel="noopener noreferrer">Browse official {f.brand} tablets ↗</a>
-            </article>
-          ))}
-        </div>
-      </section>
-    )}
-    {isPhone && catalogue.length === 0 && <p class="ocg-empty">No researched phone models are currently available in the catalogue. <a href="/phones/reviews/" data-astro-reload>Return to ONOCRA comparisons</a>.</p>}
+              </select>
+            </label>
+            <label>
+              Release year
+              <select data-ocg-age>
+                <option value="">All catalogue years</option>
+                <option value="recent">Current &amp; previous year</option>
+                <option value="older">Older releases</option>
+              </select>
+            </label>
+            <label>
+              Find a model
+              <input
+                type="search"
+                data-ocg-search
+                placeholder="Brand or model name"
+              />
+            </label>
+            <button type="button" class="ocg-reset" data-ocg-reset>
+              Reset filters
+            </button>
+          </>
+        )
+      }
+    </section>
+    <p class="ocg-evidence">
+      Check the manufacturer’s regional product listing for the exact model,
+      local availability and configuration. A catalogue entry is not a stock or
+      price guarantee. Unverified specifications and prices are not estimated or
+      presented as facts.
+    </p>
+
+    {
+      catalogue.length > 0 && (
+        <section aria-labelledby="ocg-models">
+          <div class="ocg-section-head">
+            <div>
+              <>
+                <p class="ocg-kicker">BROWSE · EXPLORE · COMPARE</p>
+                <h2 id="ocg-models">Explore the models</h2>
+              </>
+            </div>
+            <p data-ocg-count role="status" aria-live="polite">
+              {catalogue.length} models in the catalogue
+            </p>
+          </div>
+          <div class="ocg-grid">
+            {catalogue.map(d => {
+              const photo = imageFor(d);
+              const recent = d.year >= year - 1;
+              const primary = isPhone && selectable.has(d.id);
+              return (
+                <article
+                  class="ocg-card"
+                  data-ocg-card
+                  data-brand={d.brand}
+                  data-age={recent ? "recent" : "older"}
+                  data-search={`${d.brand} ${d.name} ${d.year}`.toLowerCase()}
+                >
+                  <div class="ocg-photo">
+                    {photo && (
+                      <img
+                        src={photo.src}
+                        data-fallback={photo.fallback}
+                        alt={d.name}
+                        width="300"
+                        height="200"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    <div class="ocg-no-photo" hidden={!!photo}>
+                      <svg
+                        viewBox="0 0 80 80"
+                        width="56"
+                        height="56"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        aria-hidden="true"
+                      >
+                        {isPhone ? (
+                          <>
+                            <rect x="22" y="7" width="36" height="66" rx="7" />
+                            <path d="M32 14h16M35 66h10" />
+                          </>
+                        ) : (
+                          <>
+                            <rect x="9" y="15" width="62" height="50" rx="6" />
+                            <path d="M16 21h48v38H16z" />
+                          </>
+                        )}
+                      </svg>
+                      <span>Model photograph pending</span>
+                    </div>
+                  </div>
+                  <div class="ocg-card-content">
+                    <p class="ocg-brand">{d.brand}</p>
+                    <h3>{d.name}</h3>
+                    <div class="ocg-meta">
+                      <span>{d.year}</span>
+                      <span>{recent ? "Recent release" : "Older release"}</span>
+                    </div>
+                    <details class="ocg-details">
+                      <summary>Specifications &amp; evidence</summary>
+                      {markets.map(m => (
+                        <dl data-ocg-market={m.id} hidden={m.id !== "US"}>
+                          {specFields.map(({ key, label }) => {
+                            const e = checkedSpec(d, m.id, key);
+                            return (
+                              <div class="ocg-spec">
+                                <dt>{label}</dt>
+                                <dd>
+                                  {e ? (
+                                    <>
+                                      {e.value}{" "}
+                                      <a
+                                        href={e.source}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                      >
+                                        Source
+                                      </a>
+                                    </>
+                                  ) : (
+                                    <span class="ocg-muted">Not verified</span>
+                                  )}
+                                </dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
+                      ))}
+                    </details>
+                    {markets.map(m => {
+                      const price = priceFor(d, m.id);
+                      return (
+                        <div
+                          class="ocg-price"
+                          data-ocg-market={m.id}
+                          hidden={m.id !== "US"}
+                        >
+                          <span class="ocg-price-label">
+                            {recent
+                              ? "Manufacturer new price"
+                              : "Refurbished reference price"}
+                          </span>
+                          {price ? (
+                            <>
+                              <strong>{price.value}</strong>
+                              <small>
+                                {price.configuration} · {price.checked} ·{" "}
+                                <a
+                                  href={price.source}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  Source
+                                </a>
+                              </small>
+                            </>
+                          ) : (
+                            <strong class="ocg-muted">
+                              Not yet verified · {m.currency}
+                            </strong>
+                          )}
+                        </div>
+                      );
+                    })}
+                    {isPhone && (
+                      <a
+                        class="ocg-btn ocg-compare"
+                        href={compareURL(d, "US")}
+                        data-ocg-compare={d.id}
+                        data-primary={primary ? "yes" : "no"}
+                        data-brand={d.brand}
+                        data-astro-reload
+                      >
+                        {primary
+                          ? "Select model for comparison →"
+                          : "Find a comparison →"}
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <p class="ocg-empty" data-ocg-empty hidden>
+            No models match your filters. Try a different brand, release year or
+            search term.
+          </p>
+          <div class="ocg-more">
+            <button type="button" class="ocg-btn" data-ocg-more hidden>
+              Show 12 more models ↓
+            </button>
+          </div>
+        </section>
+      )
+    }
+    {
+      !isPhone && (
+        <section class="ocg-families" aria-labelledby="ocg-family-title">
+          <p class="ocg-kicker">EXPLORE OFFICIAL MANUFACTURER CATALOGUES</p>
+          <h2 id="ocg-family-title">Choose a tablet family</h2>
+          <p>
+            {catalogue.length === 0 &&
+              "ONOCRA’s tablet model database is still being researched. "}
+            For the tablet families, use these manufacturer directories to
+            explore official models, configurations and local listings. Family
+            cards do not claim model-level ratings or prices.
+          </p>
+          <div class="ocg-family-grid">
+            {tabletFamilies.map(f => (
+              <article class="ocg-family">
+                <p class="ocg-brand">{f.brand}</p>
+                <h3>{f.subtitle}</h3>
+                <div class="ocg-family-models">
+                  {f.models.map(m => (
+                    <div class="ocg-family-item">
+                      <strong>{m.name}</strong>
+                      <span>{m.use}</span>
+                    </div>
+                  ))}
+                </div>
+                <a
+                  class="ocg-btn"
+                  href={f.urls.US}
+                  data-ocg-official
+                  data-us={f.urls.US}
+                  data-uk={f.urls.UK}
+                  data-de={f.urls.DE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Browse official {f.brand} tablets ↗
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+    {
+      isPhone && catalogue.length === 0 && (
+        <p class="ocg-empty">
+          No researched phone models are currently available in the catalogue.{" "}
+          <a href="/phones/reviews/" data-astro-reload>
+            Return to ONOCRA comparisons
+          </a>
+          .
+        </p>
+      )
+    }
     <aside class="ocg-end">
-      <div><h2>Make the decision yours.</h2><p>Compare the device with your priorities, regional availability, warranty and total cost before buying.</p></div>
-      <a class="ocg-btn ocg-secondary" href="/phones/#choose-stores" data-astro-reload>Stores &amp; buying platforms →</a>
+      <div>
+        <h2>Make the decision yours.</h2><p>
+          Compare the device with your priorities, regional availability,
+          warranty and total cost before buying.
+        </p>
+      </div>
+      <a
+        class="ocg-btn ocg-secondary"
+        href="/phones/#choose-stores"
+        data-astro-reload>Stores &amp; buying platforms →</a
+      >
     </aside>
   </main>
   <PhonesFooter />
@@ -287,75 +595,469 @@ const tabletFamilies = [
 
 <style>
   .oc-gallery {
-    --g-ink:#123c35;--g-muted:#4e6962;--g-bg:#fffdf7;--g-panel:#f2f7ee;--g-line:#cbdcd0;
-    --g-accent:#0d5c63;--g-gold:#917023;--g-btn-text:#fff;--g-hover:#09464c;
-    color:var(--g-ink); width:min(100% - 2rem, 1340px);margin:1rem auto 3rem;padding:0 0 1rem;box-sizing:border-box;
+    --g-ink: #123c35;
+    --g-muted: #4e6962;
+    --g-bg: #fffdf7;
+    --g-panel: #f2f7ee;
+    --g-line: #cbdcd0;
+    --g-accent: #0d5c63;
+    --g-gold: #917023;
+    --g-btn-text: #fff;
+    --g-hover: #09464c;
+    color: var(--g-ink);
+    width: min(100% - 2rem, 1340px);
+    margin: 1rem auto 3rem;
+    padding: 0 0 1rem;
+    box-sizing: border-box;
   }
-  :global(html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])) .oc-gallery {
-    --g-ink:#f1f4e9;--g-muted:#b7ccc1;--g-bg:#1a2e2a;--g-panel:#223c34;--g-line:#48665d;
-    --g-accent:#86d8d0;--g-gold:#f1cd79;--g-btn-text:#102c26;--g-hover:#b0e8df;
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .oc-gallery {
+    --g-ink: #f1f4e9;
+    --g-muted: #b7ccc1;
+    --g-bg: #1a2e2a;
+    --g-panel: #223c34;
+    --g-line: #48665d;
+    --g-accent: #86d8d0;
+    --g-gold: #f1cd79;
+    --g-btn-text: #102c26;
+    --g-hover: #b0e8df;
   }
-  .oc-gallery *, .oc-gallery *::before, .oc-gallery *::after {box-sizing:border-box}
-  .oc-gallery [hidden]{display:none!important}
-  .oc-gallery a:focus-visible,.oc-gallery button:focus-visible,.oc-gallery input:focus-visible,.oc-gallery select:focus-visible,.oc-gallery summary:focus-visible{outline:3px solid var(--g-gold);outline-offset:3px}
-  .ocg-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.8rem;color:var(--g-muted);margin:0 0 .85rem}
-  .ocg-crumb a,.ocg-spec a,.ocg-price a,.ocg-empty a{color:var(--g-accent);text-decoration:underline;text-underline-offset:2px}
-  .ocg-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(180px,1fr);gap:1.2rem;align-items:center;background:var(--g-panel);border:1px solid var(--g-line);border-radius:18px;padding:clamp(1rem,2.5vw,2rem);margin-bottom:1rem}
-  .ocg-hero:has(>div:only-child){grid-template-columns:1fr}
-  .ocg-kicker{font-size:.72rem;font-weight:800;letter-spacing:.11em;color:var(--g-gold);margin:0 0 .32rem}
-  .ocg-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.025em;margin:0;color:var(--g-ink)}
-  .ocg-lead{font-size:clamp(.95rem,1.4vw,1.12rem);color:var(--g-muted);max-width:60ch;margin:.75rem 0 1.1rem;line-height:1.6}
-  .ocg-nav{display:flex;flex-wrap:wrap;gap:.5rem}
-  .ocg-btn{display:inline-flex;justify-content:center;align-items:center;gap:.35rem;border:none;border-radius:999px;background:var(--g-accent);color:var(--g-btn-text);text-decoration:none;font:inherit;font-weight:750;font-size:.82rem;padding:.64rem .95rem;cursor:pointer;line-height:1.3;text-align:center}
-  .ocg-btn:hover{background:var(--g-hover);color:var(--g-btn-text)}
-  .ocg-secondary{border:1px solid var(--g-line);background:var(--g-bg);color:var(--g-ink)}
-  .ocg-secondary:hover{background:var(--g-panel);color:var(--g-accent);border-color:var(--g-accent)}
-  .ocg-hero-art{min-width:0;overflow:hidden;border-radius:12px;background:var(--g-bg)}
-  .ocg-hero-art img{display:block;width:100%;height:auto;max-height:235px;object-fit:contain}
-  .ocg-filter{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.7rem;padding:1rem;background:var(--g-bg);border:1px solid var(--g-line);border-radius:14px}
-  .ocg-filter label{display:grid;gap:.35rem;flex:1 1 165px;min-width:0;font-size:.8rem;font-weight:750;color:var(--g-ink)}
-  .ocg-filter select,.ocg-filter input{min-width:0;width:100%;min-height:42px;border:1px solid var(--g-line);border-radius:9px;background:var(--g-panel);color:var(--g-ink);padding:.55rem .6rem;font:inherit;font-weight:500}
-  .ocg-reset{border:1px solid var(--g-line);border-radius:9px;background:var(--g-bg);color:var(--g-ink);padding:.65rem .8rem;font:inherit;font-size:.8rem;cursor:pointer;min-height:42px}
-  .ocg-evidence{font-size:.83rem;color:var(--g-muted);line-height:1.55;margin:.7rem .2rem 1.3rem}
-  .ocg-section-head{display:flex;align-items:end;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.7rem}
-  .oc-gallery h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.2;margin:0;color:var(--g-ink)}
-  .ocg-section-head>p{font-size:.8rem;color:var(--g-muted);margin:0}
-  .ocg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;align-items:start}
-  .ocg-card{min-width:0;border-radius:14px;background:var(--g-bg);border:1px solid var(--g-line);overflow:hidden;box-shadow:0 2px 9px #133b3410}
-  .ocg-photo{height:clamp(134px,14vw,200px);padding:.6rem;background:var(--g-panel);border-bottom:1px solid var(--g-line);display:grid;place-items:center}
-  .ocg-photo img{display:block;max-height:100%;height:100%;width:100%;object-fit:contain}
-  .ocg-no-photo{display:grid;place-items:center;gap:.35rem;color:var(--g-muted);font-size:.72rem;text-align:center}
-  .ocg-card-content{padding:.85rem;display:grid;gap:.55rem}
-  .ocg-brand{margin:0;color:var(--g-gold);font-size:.72rem;letter-spacing:.09em;font-weight:800;text-transform:uppercase}
-  .ocg-card h3,.ocg-family h3{font-size:1.08rem;line-height:1.25;margin:0;color:var(--g-ink);overflow-wrap:anywhere}
-  .ocg-meta{display:flex;flex-wrap:wrap;gap:.35rem}
-  .ocg-meta span{font-size:.72rem;border:1px solid var(--g-line);border-radius:99px;padding:.18rem .44rem;color:var(--g-muted);background:var(--g-panel)}
-  .ocg-details{border-top:1px solid var(--g-line);font-size:.8rem}
-  .ocg-details summary{cursor:pointer;padding:.6rem 0;color:var(--g-accent);font-weight:750;line-height:1.35}
-  .ocg-details dl{margin:0}
-  .ocg-spec{border-top:1px solid var(--g-line);padding:.42rem 0;display:grid;grid-template-columns:minmax(58px,.7fr) minmax(0,1.3fr);gap:.4rem}
-  .ocg-spec dt{font-weight:700}.ocg-spec dd{margin:0;overflow-wrap:anywhere}.ocg-spec a{display:inline-block;font-size:.7rem}
-  .ocg-price{display:grid;gap:.22rem;padding:.55rem;border:1px solid var(--g-line);border-radius:8px;background:var(--g-panel);font-size:.8rem}
-  .ocg-price-label{font-size:.7rem;color:var(--g-muted)}
-  .ocg-price small{font-size:.7rem;overflow-wrap:anywhere}
-  .ocg-muted{color:var(--g-muted);font-size:.78rem;font-weight:500}
-  .ocg-compare{font-size:.76rem;min-height:38px;width:100%}
-  .ocg-empty{padding:1rem;color:var(--g-muted);background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px}
-  .ocg-more{text-align:center;margin:1rem 0}
-  .ocg-families{margin:1.25rem 0}
-  .ocg-families>p:not(.ocg-kicker){color:var(--g-muted);line-height:1.6;font-size:.9rem}
-  .ocg-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-  .ocg-family{display:grid;gap:.6rem;align-content:start;border:1px solid var(--g-line);border-radius:14px;background:var(--g-bg);padding:1rem}
-  .ocg-family-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.25rem 0}
-  .ocg-family-item{background:var(--g-panel);border:1px solid var(--g-line);border-radius:9px;padding:.75rem;display:grid;gap:.3rem}
-  .ocg-family-item strong{color:var(--g-ink);font-size:.9rem}
-  .ocg-family-item span{color:var(--g-muted);font-size:.78rem;line-height:1.4}
-  .ocg-family>.ocg-btn{justify-self:start}
-  .ocg-end{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem;border:1px solid var(--g-line);border-radius:14px;background:var(--g-panel);padding:1rem}
-  .ocg-end p{font-size:.85rem;color:var(--g-muted);margin:.4rem 0 0}
-  @media (max-width:1100px){.ocg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media (max-width:760px){.oc-gallery{width:calc(100% - 1.4rem)}.ocg-hero{grid-template-columns:1fr}.ocg-hero-art{max-height:145px}.ocg-hero-art img{max-height:145px}.ocg-grid,.ocg-family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ocg-family-grid{grid-template-columns:1fr}}
-  @media (max-width:420px){.ocg-grid{grid-template-columns:1fr}.ocg-photo{height:180px}.ocg-filter label{flex-basis:100%}.ocg-family-models{grid-template-columns:1fr}}
+  .oc-gallery *,
+  .oc-gallery *::before,
+  .oc-gallery *::after {
+    box-sizing: border-box;
+  }
+  .oc-gallery [hidden] {
+    display: none !important;
+  }
+  .oc-gallery a:focus-visible,
+  .oc-gallery button:focus-visible,
+  .oc-gallery input:focus-visible,
+  .oc-gallery select:focus-visible,
+  .oc-gallery summary:focus-visible {
+    outline: 3px solid var(--g-gold);
+    outline-offset: 3px;
+  }
+  .ocg-crumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--g-muted);
+    margin: 0 0 0.85rem;
+  }
+  .ocg-crumb a,
+  .ocg-spec a,
+  .ocg-price a,
+  .ocg-empty a {
+    color: var(--g-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ocg-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(180px, 1fr);
+    gap: 1.2rem;
+    align-items: center;
+    background: var(--g-panel);
+    border: 1px solid var(--g-line);
+    border-radius: 18px;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    margin-bottom: 1rem;
+  }
+  .ocg-hero:has(> div:only-child) {
+    grid-template-columns: 1fr;
+  }
+  .ocg-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    color: var(--g-gold);
+    margin: 0 0 0.32rem;
+  }
+  .ocg-hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--g-ink);
+  }
+  .ocg-lead {
+    font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+    color: var(--g-muted);
+    max-width: 60ch;
+    margin: 0.75rem 0 1.1rem;
+    line-height: 1.6;
+  }
+  .ocg-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ocg-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--g-accent);
+    color: var(--g-btn-text);
+    text-decoration: none;
+    font: inherit;
+    font-weight: 750;
+    font-size: 0.82rem;
+    padding: 0.64rem 0.95rem;
+    cursor: pointer;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .ocg-btn:hover {
+    background: var(--g-hover);
+    color: var(--g-btn-text);
+  }
+  .ocg-secondary {
+    border: 1px solid var(--g-line);
+    background: var(--g-bg);
+    color: var(--g-ink);
+  }
+  .ocg-secondary:hover {
+    background: var(--g-panel);
+    color: var(--g-accent);
+    border-color: var(--g-accent);
+  }
+  .ocg-hero-art {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--g-bg);
+  }
+  .ocg-hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 235px;
+    object-fit: contain;
+  }
+  .ocg-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.7rem;
+    padding: 1rem;
+    background: var(--g-bg);
+    border: 1px solid var(--g-line);
+    border-radius: 14px;
+  }
+  .ocg-filter label {
+    display: grid;
+    gap: 0.35rem;
+    flex: 1 1 165px;
+    min-width: 0;
+    font-size: 0.8rem;
+    font-weight: 750;
+    color: var(--g-ink);
+  }
+  .ocg-filter select,
+  .ocg-filter input {
+    min-width: 0;
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--g-line);
+    border-radius: 9px;
+    background: var(--g-panel);
+    color: var(--g-ink);
+    padding: 0.55rem 0.6rem;
+    font: inherit;
+    font-weight: 500;
+  }
+  .ocg-reset {
+    border: 1px solid var(--g-line);
+    border-radius: 9px;
+    background: var(--g-bg);
+    color: var(--g-ink);
+    padding: 0.65rem 0.8rem;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    min-height: 42px;
+  }
+  .ocg-evidence {
+    font-size: 0.83rem;
+    color: var(--g-muted);
+    line-height: 1.55;
+    margin: 0.7rem 0.2rem 1.3rem;
+  }
+  .ocg-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+  }
+  .oc-gallery h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    line-height: 1.2;
+    margin: 0;
+    color: var(--g-ink);
+  }
+  .ocg-section-head > p {
+    font-size: 0.8rem;
+    color: var(--g-muted);
+    margin: 0;
+  }
+  .ocg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .ocg-card {
+    min-width: 0;
+    border-radius: 14px;
+    background: var(--g-bg);
+    border: 1px solid var(--g-line);
+    overflow: hidden;
+    box-shadow: 0 2px 9px #133b3410;
+  }
+  .ocg-photo {
+    height: clamp(134px, 14vw, 200px);
+    padding: 0.6rem;
+    background: var(--g-panel);
+    border-bottom: 1px solid var(--g-line);
+    display: grid;
+    place-items: center;
+  }
+  .ocg-photo img {
+    display: block;
+    max-height: 100%;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+  .ocg-no-photo {
+    display: grid;
+    place-items: center;
+    gap: 0.35rem;
+    color: var(--g-muted);
+    font-size: 0.72rem;
+    text-align: center;
+  }
+  .ocg-card-content {
+    padding: 0.85rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .ocg-brand {
+    margin: 0;
+    color: var(--g-gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .ocg-card h3,
+  .ocg-family h3 {
+    font-size: 1.08rem;
+    line-height: 1.25;
+    margin: 0;
+    color: var(--g-ink);
+    overflow-wrap: anywhere;
+  }
+  .ocg-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .ocg-meta span {
+    font-size: 0.72rem;
+    border: 1px solid var(--g-line);
+    border-radius: 99px;
+    padding: 0.18rem 0.44rem;
+    color: var(--g-muted);
+    background: var(--g-panel);
+  }
+  .ocg-details {
+    border-top: 1px solid var(--g-line);
+    font-size: 0.8rem;
+  }
+  .ocg-details summary {
+    cursor: pointer;
+    padding: 0.6rem 0;
+    color: var(--g-accent);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  .ocg-details dl {
+    margin: 0;
+  }
+  .ocg-spec {
+    border-top: 1px solid var(--g-line);
+    padding: 0.42rem 0;
+    display: grid;
+    grid-template-columns: minmax(58px, 0.7fr) minmax(0, 1.3fr);
+    gap: 0.4rem;
+  }
+  .ocg-spec dt {
+    font-weight: 700;
+  }
+  .ocg-spec dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .ocg-spec a {
+    display: inline-block;
+    font-size: 0.7rem;
+  }
+  .ocg-price {
+    display: grid;
+    gap: 0.22rem;
+    padding: 0.55rem;
+    border: 1px solid var(--g-line);
+    border-radius: 8px;
+    background: var(--g-panel);
+    font-size: 0.8rem;
+  }
+  .ocg-price-label {
+    font-size: 0.7rem;
+    color: var(--g-muted);
+  }
+  .ocg-price small {
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+  }
+  .ocg-muted {
+    color: var(--g-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  .ocg-compare {
+    font-size: 0.76rem;
+    min-height: 38px;
+    width: 100%;
+  }
+  .ocg-empty {
+    padding: 1rem;
+    color: var(--g-muted);
+    background: var(--g-panel);
+    border: 1px solid var(--g-line);
+    border-radius: 10px;
+  }
+  .ocg-more {
+    text-align: center;
+    margin: 1rem 0;
+  }
+  .ocg-families {
+    margin: 1.25rem 0;
+  }
+  .ocg-families > p:not(.ocg-kicker) {
+    color: var(--g-muted);
+    line-height: 1.6;
+    font-size: 0.9rem;
+  }
+  .ocg-family-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .ocg-family {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    border: 1px solid var(--g-line);
+    border-radius: 14px;
+    background: var(--g-bg);
+    padding: 1rem;
+  }
+  .ocg-family-models {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+  }
+  .ocg-family-item {
+    background: var(--g-panel);
+    border: 1px solid var(--g-line);
+    border-radius: 9px;
+    padding: 0.75rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .ocg-family-item strong {
+    color: var(--g-ink);
+    font-size: 0.9rem;
+  }
+  .ocg-family-item span {
+    color: var(--g-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  .ocg-family > .ocg-btn {
+    justify-self: start;
+  }
+  .ocg-end {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    border: 1px solid var(--g-line);
+    border-radius: 14px;
+    background: var(--g-panel);
+    padding: 1rem;
+  }
+  .ocg-end p {
+    font-size: 0.85rem;
+    color: var(--g-muted);
+    margin: 0.4rem 0 0;
+  }
+  @media (max-width: 1100px) {
+    .ocg-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .oc-gallery {
+      width: calc(100% - 1.4rem);
+    }
+    .ocg-hero {
+      grid-template-columns: 1fr;
+    }
+    .ocg-hero-art {
+      max-height: 145px;
+    }
+    .ocg-hero-art img {
+      max-height: 145px;
+    }
+    .ocg-grid,
+    .ocg-family-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ocg-family-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .ocg-grid {
+      grid-template-columns: 1fr;
+    }
+    .ocg-photo {
+      height: 180px;
+    }
+    .ocg-filter label {
+      flex-basis: 100%;
+    }
+    .ocg-family-models {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 
 <script is:inline data-astro-rerun>
@@ -363,8 +1065,8 @@ const tabletFamilies = [
     const root = document.querySelector("[data-device-gallery]");
     if (!root || root.dataset.galleryReady === "yes") return;
     root.dataset.galleryReady = "yes";
-    const find = (s) => root.querySelector(s);
-    const all = (s) => Array.from(root.querySelectorAll(s));
+    const find = s => root.querySelector(s);
+    const all = s => Array.from(root.querySelectorAll(s));
     const region = find("[data-ocg-region]");
     const brand = find("[data-ocg-brand]");
     const age = find("[data-ocg-age]");
@@ -376,11 +1078,17 @@ const tabletFamilies = [
     const pageSize = 12;
     let limit = pageSize;
     const params = new URLSearchParams(location.search);
-    const validMarkets = ["US","UK","DE"];
-    if (region && validMarkets.includes(params.get("region"))) region.value = params.get("region");
-    if (brand && Array.from(brand.options).some(o => o.value === params.get("brand"))) brand.value = params.get("brand");
-    if (age && ["recent","older"].includes(params.get("age"))) age.value = params.get("age");
-    if (search && params.has("q")) search.value = params.get("q").slice(0,120);
+    const validMarkets = ["US", "UK", "DE"];
+    if (region && validMarkets.includes(params.get("region")))
+      region.value = params.get("region");
+    if (
+      brand &&
+      Array.from(brand.options).some(o => o.value === params.get("brand"))
+    )
+      brand.value = params.get("brand");
+    if (age && ["recent", "older"].includes(params.get("age")))
+      age.value = params.get("age");
+    if (search && params.has("q")) search.value = params.get("q").slice(0, 120);
 
     function imageError(img) {
       const fallback = img.dataset.fallback;
@@ -392,57 +1100,96 @@ const tabletFamilies = [
       img.hidden = true;
       const placeholder = img.parentElement?.querySelector(".ocg-no-photo");
       if (placeholder) placeholder.hidden = false;
-      else if (img.parentElement?.classList.contains("ocg-hero-art")) img.parentElement.hidden = true;
+      else if (img.parentElement?.classList.contains("ocg-hero-art"))
+        img.parentElement.hidden = true;
     }
     all("img").forEach(img => {
       img.addEventListener("error", () => imageError(img));
-      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) imageError(img);
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src"))
+        imageError(img);
     });
     function render() {
       const market = validMarkets.includes(region?.value) ? region.value : "US";
       const query = (search?.value || "").trim().toLowerCase();
       let total = 0;
       cards.forEach(card => {
-        const match = (!brand?.value || card.dataset.brand === brand.value) &&
+        const match =
+          (!brand?.value || card.dataset.brand === brand.value) &&
           (!age?.value || card.dataset.age === age.value) &&
-          (!query || query.split(/\s+/).every(term => card.dataset.search.includes(term)));
+          (!query ||
+            query
+              .split(/\s+/)
+              .every(term => card.dataset.search.includes(term)));
         if (match) total++;
         card.hidden = !match || total > limit;
       });
-      all("[data-ocg-market]").forEach(panel => panel.hidden = panel.dataset.ocgMarket !== market);
+      all("[data-ocg-market]").forEach(
+        panel => (panel.hidden = panel.dataset.ocgMarket !== market)
+      );
       all("[data-ocg-compare]").forEach(link => {
         const url = new URL(link.getAttribute("href"), location.origin);
-        url.searchParams.set("region",market);
+        url.searchParams.set("region", market);
         link.href = url.pathname + url.search;
       });
       all("[data-ocg-official]").forEach(link => {
         const url = link.dataset[market.toLowerCase()];
         if (url) link.href = url;
       });
-      if (count) count.textContent = `Showing ${Math.min(total,limit)} of ${total} models`;
+      if (count)
+        count.textContent = `Showing ${Math.min(total, limit)} of ${total} models`;
       if (more) more.hidden = total <= limit;
       if (empty) empty.hidden = total !== 0;
       // Keep regional choice when visitors switch between galleries.
-      const other = root.querySelector('.ocg-nav a[href^="/phones/gallery/"], .ocg-nav a[href^="/tablets/gallery/"]');
-      if (other) { const url = new URL(other.href,location.origin); url.searchParams.set("region",market); other.href=url.pathname+url.search; }
+      const other = root.querySelector(
+        '.ocg-nav a[href^="/phones/gallery/"], .ocg-nav a[href^="/tablets/gallery/"]'
+      );
+      if (other) {
+        const url = new URL(other.href, location.origin);
+        url.searchParams.set("region", market);
+        other.href = url.pathname + url.search;
+      }
       const guided = root.querySelector('.ocg-nav a[href^="/phones/reviews/"]');
-      if (guided) {const url=new URL(guided.href,location.origin);url.searchParams.set("region",market);guided.href=url.pathname+url.search;}
+      if (guided) {
+        const url = new URL(guided.href, location.origin);
+        url.searchParams.set("region", market);
+        guided.href = url.pathname + url.search;
+      }
       try {
         const url = new URL(location.href);
-        [["region",market === "US" ? "" : market],["brand",brand?.value || ""],["age",age?.value || ""],["q",search?.value.trim() || ""]].forEach(([key,value]) => value ? url.searchParams.set(key,value) : url.searchParams.delete(key));
-        if (url.href !== location.href) history.replaceState(history.state,"",url.href);
-      } catch { /* filters still work when history is unavailable */ }
+        [
+          ["region", market === "US" ? "" : market],
+          ["brand", brand?.value || ""],
+          ["age", age?.value || ""],
+          ["q", search?.value.trim() || ""],
+        ].forEach(([key, value]) =>
+          value
+            ? url.searchParams.set(key, value)
+            : url.searchParams.delete(key)
+        );
+        if (url.href !== location.href)
+          history.replaceState(history.state, "", url.href);
+      } catch {
+        /* filters still work when history is unavailable */
+      }
     }
-    function resetLimit() { limit=pageSize; render(); }
-    [region,brand,age].filter(Boolean).forEach(el => el.addEventListener("change",resetLimit));
-    search?.addEventListener("input",resetLimit);
-    find("[data-ocg-reset]")?.addEventListener("click",() => {
-      if (brand) brand.value="";
-      if (age) age.value="";
-      if (search) search.value="";
+    function resetLimit() {
+      limit = pageSize;
+      render();
+    }
+    [region, brand, age]
+      .filter(Boolean)
+      .forEach(el => el.addEventListener("change", resetLimit));
+    search?.addEventListener("input", resetLimit);
+    find("[data-ocg-reset]")?.addEventListener("click", () => {
+      if (brand) brand.value = "";
+      if (age) age.value = "";
+      if (search) search.value = "";
       resetLimit();
     });
-    more?.addEventListener("click",() => {limit+=pageSize;render();});
+    more?.addEventListener("click", () => {
+      limit += pageSize;
+      render();
+    });
     render();
   })();
 </script>

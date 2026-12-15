@@ -30,25 +30,23 @@ const vertical = adPlacements[placement].format === "vertical";
           <span lang="en">Advertisements</span>
           <span lang="de">Werbung</span>
         </p>
-        {
-          vertical ? (
-            <ins
-              class="adsbygoogle"
-              style="display:block;width:120px;height:240px;margin-inline:auto"
-              data-ad-client={publisherId}
-              data-ad-slot={slotId}
-            />
-          ) : (
-            <ins
-              class="adsbygoogle"
-              style="display:block"
-              data-ad-client={publisherId}
-              data-ad-slot={slotId}
-              data-ad-format="horizontal"
-              data-full-width-responsive="false"
-            />
-          )
-        }
+        {vertical ? (
+          <ins
+            class="adsbygoogle"
+            style="display:block;width:120px;height:240px;margin-inline:auto"
+            data-ad-client={publisherId}
+            data-ad-slot={slotId}
+          />
+        ) : (
+          <ins
+            class="adsbygoogle"
+            style="display:block"
+            data-ad-client={publisherId}
+            data-ad-slot={slotId}
+            data-ad-format="horizontal"
+            data-full-width-responsive="false"
+          />
+        )}
       </template>
     </section>
   ) : (

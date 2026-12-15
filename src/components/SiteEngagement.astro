@@ -1,163 +1,847 @@
 ---
 // V13-E5 — direct homepage subscription dialog; preserve the existing email API.
-interface Props { locale: "en" | "de" }
+interface Props {
+  locale: "en" | "de";
+}
 const { locale } = Astro.props;
-const t = (en: string, de: string) => locale === "de" ? de : en;
+const t = (en: string, de: string) => (locale === "de" ? de : en);
 ---
+
 <div id="oc-engagement" data-locale={locale} data-no-translate>
-  <dialog id="oc-subscription" class="oc-eng-dialog" aria-labelledby="oc-sub-title">
-    <div class="oc-eng-head"><div><small>ONOCRA.TECH</small><h2 id="oc-sub-title">{t("Stay in the Loop", "Auf dem Laufenden bleiben")}</h2></div><button type="button" data-oc-eng-close aria-label={t("Close", "Schließen")}>×</button></div>
+  <dialog
+    id="oc-subscription"
+    class="oc-eng-dialog"
+    aria-labelledby="oc-sub-title"
+  >
+    <div class="oc-eng-head">
+      <div>
+        <small>ONOCRA.TECH</small><h2 id="oc-sub-title">
+          {t("Stay in the Loop", "Auf dem Laufenden bleiben")}
+        </h2>
+      </div><button
+        type="button"
+        data-oc-eng-close
+        aria-label={t("Close", "Schließen")}>×</button
+      >
+    </div>
     <div class="oc-eng-body">
-      <p data-sub-intro>{t("Request review and practical technology updates. You will need to confirm your email address before receiving updates.", "Abonnieren Sie Reviews und praktische Technik-Updates. Bestätigen Sie zuerst Ihre E-Mail-Adresse.")}</p>
+      <p data-sub-intro>
+        {
+          t(
+            "Request review and practical technology updates. You will need to confirm your email address before receiving updates.",
+            "Abonnieren Sie Reviews und praktische Technik-Updates. Bestätigen Sie zuerst Ihre E-Mail-Adresse."
+          )
+        }
+      </p>
       <form data-oc-sub-form method="post" action="/api/review-feedback">
-        <label for="oc-sub-email" data-sub-label>{t("Email address", "E-Mail-Adresse")}</label>
-        <input id="oc-sub-email" name="email" type="email" maxlength="254" autocomplete="email" required />
-        <label class="oc-eng-consent"><input type="checkbox" name="consent" required /><span data-sub-consent>{t("I am 18 or older and request ONOCRA.TECH review and technology updates. My email address is stored separately. I will not receive updates until I confirm my email address, and I can unsubscribe at any time.", "Ich bin mindestens 18 Jahre alt und möchte ONOCRA.TECH-Updates zu Reviews und Technik erhalten. Meine E-Mail-Adresse wird getrennt gespeichert. Ich erhalte Updates erst nach Bestätigung meiner E-Mail-Adresse und kann mich jederzeit abmelden.")}</span></label>
-        <p><a href="/policies/#privacy" data-sub-policy data-astro-reload>{t("Privacy & subscription information", "Datenschutz und Abonnementinformationen")}</a></p>
-        <button class="oc-eng-primary" type="submit" data-sub-send disabled>{t("Request subscription", "Abonnement anfragen")}</button>
+        <label for="oc-sub-email" data-sub-label
+          >{t("Email address", "E-Mail-Adresse")}</label
+        >
+        <input
+          id="oc-sub-email"
+          name="email"
+          type="email"
+          maxlength="254"
+          autocomplete="email"
+          required
+        />
+        <label class="oc-eng-consent"
+          ><input type="checkbox" name="consent" required /><span
+            data-sub-consent
+            >{
+              t(
+                "I am 18 or older and request ONOCRA.TECH review and technology updates. My email address is stored separately. I will not receive updates until I confirm my email address, and I can unsubscribe at any time.",
+                "Ich bin mindestens 18 Jahre alt und möchte ONOCRA.TECH-Updates zu Reviews und Technik erhalten. Meine E-Mail-Adresse wird getrennt gespeichert. Ich erhalte Updates erst nach Bestätigung meiner E-Mail-Adresse und kann mich jederzeit abmelden."
+              )
+            }</span
+          ></label
+        >
+        <p>
+          <a href="/policies/#privacy" data-sub-policy data-astro-reload
+            >{
+              t(
+                "Privacy & subscription information",
+                "Datenschutz und Abonnementinformationen"
+              )
+            }</a
+          >
+        </p>
+        <button class="oc-eng-primary" type="submit" data-sub-send disabled
+          >{t("Request subscription", "Abonnement anfragen")}</button
+        >
       </form>
-      <p data-sub-status role="status" aria-live="polite">{t("Loading subscription form…", "Abonnementformular wird geladen…")}</p>
-      <p><a data-sub-fallback href="/phones/flagship-reviews/#stay-in-loop" data-astro-reload hidden>{t("Open the subscription page", "Abonnementseite öffnen")}</a></p>
+      <p data-sub-status role="status" aria-live="polite">
+        {t("Loading subscription form…", "Abonnementformular wird geladen…")}
+      </p>
+      <p>
+        <a
+          data-sub-fallback
+          href="/phones/flagship-reviews/#stay-in-loop"
+          data-astro-reload
+          hidden>{t("Open the subscription page", "Abonnementseite öffnen")}</a
+        >
+      </p>
     </div>
   </dialog>
-  <dialog id="oc-useful-feedback" class="oc-eng-dialog" aria-labelledby="oc-useful-title">
-    <div class="oc-eng-head"><div><small>ONOCRA.TECH</small><h2 id="oc-useful-title">{t("Useful Now · Your feedback", "Jetzt nützlich · Ihr Feedback")}</h2></div><button type="button" data-oc-eng-close aria-label={t("Close", "Schließen")}>×</button></div>
+  <dialog
+    id="oc-useful-feedback"
+    class="oc-eng-dialog"
+    aria-labelledby="oc-useful-title"
+  >
+    <div class="oc-eng-head">
+      <div>
+        <small>ONOCRA.TECH</small><h2 id="oc-useful-title">
+          {t("Useful Now · Your feedback", "Jetzt nützlich · Ihr Feedback")}
+        </h2>
+      </div><button
+        type="button"
+        data-oc-eng-close
+        aria-label={t("Close", "Schließen")}>×</button
+      >
+    </div>
     <div class="oc-eng-body">
       <p data-useful-intro></p>
-      <label for="oc-useful-draft" data-useful-label>{t("Review your feedback", "Ihr Feedback prüfen")}</label>
+      <label for="oc-useful-draft" data-useful-label
+        >{t("Review your feedback", "Ihr Feedback prüfen")}</label
+      >
       <textarea id="oc-useful-draft" rows="8" maxlength="3000"></textarea>
       <p data-useful-note></p>
-      <button type="button" data-useful-continue class="oc-eng-primary">{t("Continue to send feedback", "Weiter zum Feedback-Versand")}</button>
+      <button type="button" data-useful-continue class="oc-eng-primary"
+        >{t("Continue to send feedback", "Weiter zum Feedback-Versand")}</button
+      >
       <p data-useful-status role="status" aria-live="polite"></p>
     </div>
   </dialog>
-  <dialog id="oc-safety-reading" class="oc-eng-dialog oc-eng-reading" aria-labelledby="oc-safety-title">
-    <div class="oc-eng-head"><div><small>ONOCRA.TECH · <span data-safety-kicker>{t("DIGITAL SAFETY", "DIGITALE SICHERHEIT")}</span></small><h2 id="oc-safety-title"></h2></div><button type="button" data-oc-eng-close aria-label={t("Close", "Schließen")}>×</button></div>
-    <div class="oc-eng-body"><div data-safety-text></div><a class="oc-eng-primary" data-safety-archive href="/guides/step-4/?zone=read-learn&area=digital-security" data-astro-reload>{t("Read & Learn · Explore Digital Security articles", "Lesen & Lernen · Artikel zur digitalen Sicherheit")}</a></div>
+  <dialog
+    id="oc-safety-reading"
+    class="oc-eng-dialog oc-eng-reading"
+    aria-labelledby="oc-safety-title"
+  >
+    <div class="oc-eng-head">
+      <div>
+        <small
+          >ONOCRA.TECH · <span data-safety-kicker
+            >{t("DIGITAL SAFETY", "DIGITALE SICHERHEIT")}</span
+          ></small
+        ><h2 id="oc-safety-title"></h2>
+      </div><button
+        type="button"
+        data-oc-eng-close
+        aria-label={t("Close", "Schließen")}>×</button
+      >
+    </div>
+    <div class="oc-eng-body">
+      <div data-safety-text></div><a
+        class="oc-eng-primary"
+        data-safety-archive
+        href="/guides/step-4/?zone=read-learn&area=digital-security"
+        data-astro-reload
+        >{
+          t(
+            "Read & Learn · Explore Digital Security articles",
+            "Lesen & Lernen · Artikel zur digitalen Sicherheit"
+          )
+        }</a
+      >
+    </div>
   </dialog>
 </div>
 <style is:global>
-html body #oc-engagement .oc-eng-dialog{position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box!important;width:min(550px,94vw)!important;max-height:88dvh!important;height:fit-content!important;padding:0!important;border:1px solid #b39a62!important;border-radius:14px!important;background:#fffdf5!important;color:#16392d!important;overflow:auto!important;box-shadow:0 14px 54px #0006!important;font:16px/1.5 system-ui,sans-serif!important;}
-html body #oc-engagement .oc-eng-dialog:not([open]){display:none!important;}
-html body #oc-engagement .oc-eng-dialog[open]{display:block!important;}
-html body #oc-engagement .oc-eng-reading{width:min(700px,94vw)!important;}
-#oc-engagement .oc-eng-dialog::backdrop{background:#071c15ad;}
-html body #oc-engagement .oc-eng-head{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;padding:16px 20px!important;background:#eee5d0!important;border-bottom:1px solid #ad9258!important;}
-html body #oc-engagement .oc-eng-head small{display:block;color:#805d15!important;font-weight:750;letter-spacing:.04em;font-size:12px;}
-html body #oc-engagement .oc-eng-head h2{font:700 23px/1.25 Georgia,serif!important;color:#17382b!important;margin:4px 0 0!important;}
-html body #oc-engagement .oc-eng-head button{min-width:44px!important;min-height:44px!important;border:1px solid #a58b54!important;border-radius:8px!important;background:#fffdf5!important;color:#17382b!important;font:24px/1 system-ui,sans-serif!important;cursor:pointer!important;}
-html body #oc-engagement .oc-eng-body{padding:20px!important;}
-html body #oc-engagement :is(p,label,textarea){color:inherit!important;}
-html body #oc-engagement p{margin:0 0 13px!important;line-height:1.55!important;}
-html body #oc-engagement form{display:grid!important;gap:11px!important;margin:0!important;}
-html body #oc-engagement :is(input[type="email"],textarea){width:100%!important;box-sizing:border-box!important;background:#fff!important;color:#17382b!important;border:1px solid #81968a!important;border-radius:7px!important;padding:10px!important;font:16px/1.45 system-ui,sans-serif!important;}
-html body #oc-engagement .oc-eng-consent{display:flex!important;gap:9px!important;align-items:flex-start!important;font-size:14px!important;}
-html body #oc-engagement .oc-eng-consent input{flex:none!important;margin-top:4px!important;}
-html body #oc-engagement a:not(.oc-eng-primary){color:#6d4e0e!important;text-decoration:underline!important;}
-html body #oc-engagement .oc-eng-primary{display:inline-flex!important;justify-content:center!important;align-items:center!important;background:#145640!important;color:#fffdf5!important;padding:11px 16px!important;border:1px solid #145640!important;border-radius:8px!important;font-weight:700!important;min-height:44px!important;text-decoration:none!important;cursor:pointer!important;}
-html body #oc-engagement .oc-eng-primary:disabled{opacity:.65!important;cursor:wait!important;}
-html body #oc-engagement [hidden]{display:none!important;}
-html body #oc-engagement :focus-visible{outline:3px solid #b18c3f!important;outline-offset:2px!important;}
-html body #oc-engagement [role="status"]{overflow-wrap:anywhere!important;}
-html body #oc-engagement [role="status"]:empty{display:none!important;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-engagement .oc-eng-dialog{background:#10271f!important;color:#fff7de!important;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-engagement .oc-eng-head{background:#19372b!important;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-engagement .oc-eng-head small{color:#e9cc86!important;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-engagement .oc-eng-head h2{color:#fff7de!important;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-engagement :is(input[type="email"],textarea,.oc-eng-head button){background:#19372b!important;color:#fff7de!important;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-engagement a:not(.oc-eng-primary){color:#e9cc86!important;}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-engagement .oc-eng-primary{background:#e9cc86!important;color:#132c22!important;border-color:#e9cc86!important;}
+  html body #oc-engagement .oc-eng-dialog {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    box-sizing: border-box !important;
+    width: min(550px, 94vw) !important;
+    max-height: 88dvh !important;
+    height: fit-content !important;
+    padding: 0 !important;
+    border: 1px solid #b39a62 !important;
+    border-radius: 14px !important;
+    background: #fffdf5 !important;
+    color: #16392d !important;
+    overflow: auto !important;
+    box-shadow: 0 14px 54px #0006 !important;
+    font:
+      16px/1.5 system-ui,
+      sans-serif !important;
+  }
+  html body #oc-engagement .oc-eng-dialog:not([open]) {
+    display: none !important;
+  }
+  html body #oc-engagement .oc-eng-dialog[open] {
+    display: block !important;
+  }
+  html body #oc-engagement .oc-eng-reading {
+    width: min(700px, 94vw) !important;
+  }
+  #oc-engagement .oc-eng-dialog::backdrop {
+    background: #071c15ad;
+  }
+  html body #oc-engagement .oc-eng-head {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 16px 20px !important;
+    background: #eee5d0 !important;
+    border-bottom: 1px solid #ad9258 !important;
+  }
+  html body #oc-engagement .oc-eng-head small {
+    display: block;
+    color: #805d15 !important;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    font-size: 12px;
+  }
+  html body #oc-engagement .oc-eng-head h2 {
+    font:
+      700 23px/1.25 Georgia,
+      serif !important;
+    color: #17382b !important;
+    margin: 4px 0 0 !important;
+  }
+  html body #oc-engagement .oc-eng-head button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border: 1px solid #a58b54 !important;
+    border-radius: 8px !important;
+    background: #fffdf5 !important;
+    color: #17382b !important;
+    font:
+      24px/1 system-ui,
+      sans-serif !important;
+    cursor: pointer !important;
+  }
+  html body #oc-engagement .oc-eng-body {
+    padding: 20px !important;
+  }
+  html body #oc-engagement :is(p, label, textarea) {
+    color: inherit !important;
+  }
+  html body #oc-engagement p {
+    margin: 0 0 13px !important;
+    line-height: 1.55 !important;
+  }
+  html body #oc-engagement form {
+    display: grid !important;
+    gap: 11px !important;
+    margin: 0 !important;
+  }
+  html body #oc-engagement :is(input[type="email"], textarea) {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    color: #17382b !important;
+    border: 1px solid #81968a !important;
+    border-radius: 7px !important;
+    padding: 10px !important;
+    font:
+      16px/1.45 system-ui,
+      sans-serif !important;
+  }
+  html body #oc-engagement .oc-eng-consent {
+    display: flex !important;
+    gap: 9px !important;
+    align-items: flex-start !important;
+    font-size: 14px !important;
+  }
+  html body #oc-engagement .oc-eng-consent input {
+    flex: none !important;
+    margin-top: 4px !important;
+  }
+  html body #oc-engagement a:not(.oc-eng-primary) {
+    color: #6d4e0e !important;
+    text-decoration: underline !important;
+  }
+  html body #oc-engagement .oc-eng-primary {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: #145640 !important;
+    color: #fffdf5 !important;
+    padding: 11px 16px !important;
+    border: 1px solid #145640 !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    min-height: 44px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+  }
+  html body #oc-engagement .oc-eng-primary:disabled {
+    opacity: 0.65 !important;
+    cursor: wait !important;
+  }
+  html body #oc-engagement [hidden] {
+    display: none !important;
+  }
+  html body #oc-engagement :focus-visible {
+    outline: 3px solid #b18c3f !important;
+    outline-offset: 2px !important;
+  }
+  html body #oc-engagement [role="status"] {
+    overflow-wrap: anywhere !important;
+  }
+  html body #oc-engagement [role="status"]:empty {
+    display: none !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-engagement
+    .oc-eng-dialog {
+    background: #10271f !important;
+    color: #fff7de !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-engagement
+    .oc-eng-head {
+    background: #19372b !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-engagement
+    .oc-eng-head
+    small {
+    color: #e9cc86 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-engagement
+    .oc-eng-head
+    h2 {
+    color: #fff7de !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-engagement
+    :is(input[type="email"], textarea, .oc-eng-head button) {
+    background: #19372b !important;
+    color: #fff7de !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-engagement
+    a:not(.oc-eng-primary) {
+    color: #e9cc86 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-engagement
+    .oc-eng-primary {
+    background: #e9cc86 !important;
+    color: #132c22 !important;
+    border-color: #e9cc86 !important;
+  }
 </style>
 <script is:inline data-astro-rerun>
-(() => {
- const host=document.getElementById('oc-engagement');if(!host||host.dataset.bound)return;host.dataset.bound='1';
- const controller=new AbortController(),signal=controller.signal;
- const sub=host.querySelector('#oc-subscription'),form=sub.querySelector('[data-oc-sub-form]'),subStatus=sub.querySelector('[data-sub-status]'),send=sub.querySelector('[data-sub-send]'),fallback=sub.querySelector('[data-sub-fallback]');
- const useful=host.querySelector('#oc-useful-feedback'),draft=useful.querySelector('#oc-useful-draft'),usefulStatus=useful.querySelector('[data-useful-status]');
- const safety=host.querySelector('#oc-safety-reading');
- const lang=()=>{const u=new URL(location.href),q=u.searchParams.get('lang');if(q==='de'||q==='en')return q;return /^\/de(?:\/|$)/.test(u.pathname)?'de':(window.onocraSiteLanguage==='de'?'de':'en');};
- const tr=(en,de)=>lang()==='de'?de:en;
- const route=p=>(lang()==='de'?'/de':'')+p;
- const archive=()=>route('/guides/step-4/?zone=read-learn&area=digital-security');
- const set=(el,key,v)=>{if(el&&el.getAttribute(key)!==v)el.setAttribute(key,v);};
- const text=(root,selector,en,de)=>{const el=root.querySelector(selector);if(el)el.textContent=tr(en,de);};
- let sending=false;
- function close(d){if(d===sub&&sending)return;d.close();}
- for(const d of [sub,useful,safety]){d.querySelector('[data-oc-eng-close]').addEventListener('click',()=>close(d));d.addEventListener('cancel',e=>{if(d===sub&&sending)e.preventDefault();});}
- function openSubscription(email=''){
-   if(sending)return;
-   const legacy=document.getElementById('h49-loop');if(legacy?.open)legacy.close();
-   form.reset();form.querySelector('[name="email"]').value=email.slice(0,254);subStatus.textContent='';fallback.hidden=true;send.disabled=false;
-   text(sub,'#oc-sub-title','Stay in the Loop','Auf dem Laufenden bleiben');
-   text(sub,'[data-sub-intro]','Request review and practical technology updates. Confirm your address before receiving updates.','Abonnieren Sie Reviews und praktische Technik-Updates. Bestätigen Sie zuerst Ihre E-Mail-Adresse.');
-   text(sub,'[data-sub-label]','Email address','E-Mail-Adresse');
-   text(sub,'[data-sub-consent]','I am 18 or older and request ONOCRA.TECH review and technology updates. My email address is stored separately. I will not receive updates until I confirm my email address, and I can unsubscribe at any time.','Ich bin mindestens 18 Jahre alt und möchte ONOCRA.TECH-Updates zu Reviews und Technik erhalten. Meine E-Mail-Adresse wird getrennt gespeichert. Ich erhalte Updates erst nach Bestätigung meiner E-Mail-Adresse und kann mich jederzeit abmelden.');
-   text(sub,'[data-sub-policy]','Privacy & subscription information','Datenschutz und Abonnementinformationen');set(sub.querySelector('[data-sub-policy]'),'href',route('/policies/#privacy'));
-   text(sub,'[data-sub-send]','Request subscription','Abonnement anfragen');text(sub,'[data-sub-fallback]','Open the subscription page','Abonnementseite öffnen');set(fallback,'href',route('/phones/flagship-reviews/#stay-in-loop'));
-   set(sub.querySelector('[data-oc-eng-close]'),'aria-label',tr('Close','Schließen'));
-   if(!sub.open)sub.showModal();
- }
- form.addEventListener('submit',async e=>{
-   e.preventDefault();if(sending||!form.reportValidity())return;
-   const fd=new FormData(form),email=String(fd.get('email')||'').trim();if(fd.get('consent')!=='on'||!email)return;
-   sending=true;send.disabled=true;fallback.hidden=true;subStatus.textContent=tr('Checking subscription service…','Abonnementdienst wird geprüft…');
-   try{
-     const check=await fetch('/api/review-feedback',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(12000)});
-     const readiness=await check.json();if(!check.ok||!readiness.ready||!readiness.emailReady)throw Error('unavailable');
-     subStatus.textContent=tr('Requesting confirmation…','Bestätigung wird angefragt…');
-     const response=await fetch('/api/review-feedback',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kind:'subscribe',email,consent:true,locale:lang()}),signal:AbortSignal.timeout(22000)});
-     const data=await response.json();
-     if(!response.ok||!data.ok||data.emailDelivery!=='available')throw Error('not-confirmed');
-     form.reset();subStatus.textContent=tr('If eligible, check your inbox and spam folder for a confirmation email. No updates until you confirm. If necessary, retry after 15 minutes.','Falls möglich, prüfen Sie Ihren Posteingang und Spam-Ordner auf eine Bestätigungs-E-Mail. Updates erhalten Sie erst nach Bestätigung. Bei Bedarf versuchen Sie es nach 15 Minuten erneut.');
-   }catch{fallback.hidden=false;subStatus.textContent=tr('The confirmation request could not be verified. Check your inbox before retrying; or use the existing subscription page.','Die Bestätigungsanfrage konnte nicht überprüft werden. Prüfen Sie vor einem neuen Versuch Ihren Posteingang oder nutzen Sie die Abonnementseite.');}
-   finally{sending=false;send.disabled=false;}
- });
- function openUseful(f){
-   const lines=[];
-   for(const field of f.querySelectorAll('fieldset')){const chosen=field.querySelector('input[type="radio"]:checked');if(!chosen)continue;const question=field.querySelector('legend')?.textContent?.trim()||field.closest('details')?.querySelector('summary span')?.textContent?.trim()||'';if(question)lines.push(question+' — '+(chosen.value==='Yes'?tr('Yes','Ja'):chosen.value==='No'?tr('No','Nein'):chosen.value));}
-   const comment=f.querySelector('textarea')?.value?.trim()||'';
-   if(!lines.length&&!comment){const status=f.querySelector('.feedback-status,[role="status"]');if(status)status.textContent=tr('Please answer at least one question or add a comment.','Bitte beantworten Sie mindestens eine Frage oder schreiben Sie einen Kommentar.');return;}
-   const heading=tr('Website usefulness feedback','Feedback zur Nützlichkeit der Website');const page=location.pathname.replace(/^\/de(?=\/|$)/,'');
-   draft.value=[heading,tr('Page: ','Seite: ')+page,...lines,...(comment?[tr('Comments: ','Kommentar: ')+comment]:[])].join('\n').slice(0,3000);
-   text(useful,'#oc-useful-title','Useful Now · Your feedback','Jetzt nützlich · Ihr Feedback');text(useful,'[data-useful-intro]','Review your answers before continuing. Nothing has been sent.','Prüfen Sie Ihre Antworten. Es wurde noch nichts gesendet.');text(useful,'[data-useful-label]','Review your feedback','Ihr Feedback prüfen');text(useful,'[data-useful-note]','This will open the editorial contact form with your draft. Add a reply email, consent and complete the security check to send. It does not subscribe you or count as a review vote.','Das redaktionelle Kontaktformular wird mit Ihrem Entwurf geöffnet. Geben Sie eine Antwort-E-Mail an, stimmen Sie zu und führen Sie die Sicherheitsprüfung durch. Dies ist kein Abonnement und keine Review-Stimme.');text(useful,'[data-useful-continue]','Continue to send feedback','Weiter zum Feedback-Versand');usefulStatus.textContent='';set(useful.querySelector('[data-oc-eng-close]'),'aria-label',tr('Close','Schließen'));if(!useful.open)useful.showModal();
- }
- useful.querySelector('[data-useful-continue]').addEventListener('click',()=>{
-   const message=draft.value.trim();if(message.length<10){usefulStatus.textContent=tr('Please provide a little more feedback.','Bitte ergänzen Sie Ihr Feedback.');return;}
-   try{sessionStorage.setItem('onocra.feedback.draft.v1',JSON.stringify({message:message.slice(0,3000),at:Date.now()}));}
-   catch{usefulStatus.textContent=tr('Draft transfer is blocked by your browser. Copy your feedback before opening the Contact page.','Ihr Browser blockiert die Entwurfsübertragung. Kopieren Sie Ihr Feedback, bevor Sie die Kontaktseite öffnen.');draft.select();return;}
-   location.assign(route('/contact/?ocContact=editorial&ocDirect=1&ocFeedback=1#contact-editorial'));
- });
- // Original, short ONOCRA reading notes based on the five current Digital Safety topics.
- // These are local article previews, not claims that a separately published archive item exists.
- const articles=[
- {en:'Pause before you click: the household rule that stops many scams',de:'Vor dem Klicken innehalten: eine Haushaltsregel gegen Betrug',bodyEn:['Unexpected urgency is a signal to verify independently, not a reason to act faster. Fraudulent messages can imitate banks, delivery companies, government offices or even people you know. A familiar logo and a threatening deadline do not prove authenticity.','Stop before opening links or attachments. Open the organisation’s official app or type its known address yourself. If a relative requests money, contact them using a number you already trust. Never disclose passwords, recovery codes or one-time verification codes.','If you have already shared payment details or account credentials, use a trusted device to secure affected accounts and contact the bank or provider promptly through verified channels. Save relevant messages and receipts for reporting.'],bodyDe:['Unerwarteter Zeitdruck ist ein Signal, unabhängig zu prüfen, nicht schneller zu handeln. Betrugsnachrichten können Banken, Paketdienste, Behörden oder Bekannte nachahmen. Ein vertrautes Logo und eine drohende Frist beweisen keine Echtheit.','Halten Sie vor dem Öffnen von Links oder Anhängen inne. Öffnen Sie die offizielle App oder geben Sie die bekannte Adresse selbst ein. Bittet ein Angehöriger um Geld, rufen Sie eine bereits bekannte Nummer an. Geben Sie niemals Passwörter, Wiederherstellungs- oder Einmalcodes weiter.','Falls Sie bereits Zahlungs- oder Zugangsdaten weitergegeben haben, sichern Sie betroffene Konten von einem vertrauenswürdigen Gerät aus. Kontaktieren Sie Bank oder Anbieter umgehend über geprüfte Kanäle. Bewahren Sie relevante Nachrichten und Belege auf.']},
- {en:'Five checks before trusting an unexpected message',de:'Fünf Prüfungen bei einer unerwarteten Nachricht',bodyEn:['First, pause and ask whether you expected the message. Second, inspect the sender’s actual address. Third, look for requests for urgent payments, passwords or codes. Fourth, avoid the supplied links; use a known official website or app. Fifth, confirm the request independently before taking action.','Treat display names and logos as clues, not proof. A plausible message can still be fraudulent. If uncertain, leave it unanswered until you have checked.'],bodyDe:['Halten Sie zuerst inne: Haben Sie die Nachricht erwartet? Prüfen Sie zweitens die tatsächliche Absenderadresse. Achten Sie drittens auf dringende Zahlungen, Passwörter oder Codes. Verwenden Sie viertens statt mitgelieferter Links eine bekannte offizielle Website oder App. Bestätigen Sie fünftens die Anfrage unabhängig.','Anzeigenamen und Logos sind Hinweise, keine Beweise. Auch überzeugende Nachrichten können betrügerisch sein. Antworten Sie im Zweifel erst nach der Prüfung.']},
- {en:'Passwords, passkeys and two-factor authentication explained',de:'Passwörter, Passkeys und Zwei-Faktor-Authentifizierung erklärt',bodyEn:['Use a unique password for every important account. A reputable password manager can help store strong credentials; protect it with a strong master password and additional authentication where supported.','Two-factor authentication adds another check beyond a password. Passkeys use cryptographic credentials and can reduce phishing risks when supported. Secure your primary email first and keep recovery options current.'],bodyDe:['Verwenden Sie für jedes wichtige Konto ein eigenes Passwort. Ein vertrauenswürdiger Passwortmanager hilft bei starken Zugangsdaten; schützen Sie ihn mit einem starken Hauptpasswort und zusätzlicher Authentifizierung, sofern verfügbar.','Die Zwei-Faktor-Authentifizierung ergänzt das Passwort durch eine weitere Prüfung. Passkeys verwenden kryptografische Zugangsdaten und können Phishing-Risiken verringern. Sichern Sie zuerst Ihr Haupt-E-Mail-Konto und halten Sie Wiederherstellungsoptionen aktuell.']},
- {en:'Which app permissions deserve a second look?',de:'Welche App-Berechtigungen sollten Sie überprüfen?',bodyEn:['Review camera, microphone, location, contacts, photos and background access in your device settings. Ask whether the app genuinely needs each permission to perform its purpose.','Remove unnecessary access or choose limited access where supported. Some legitimate features may stop working if you restrict their permissions, so make changes gradually and recheck the app.'],bodyDe:['Prüfen Sie Kamera, Mikrofon, Standort, Kontakte, Fotos und Hintergrundzugriff in den Geräteeinstellungen. Fragen Sie, ob die App jede Berechtigung tatsächlich für ihre Funktion benötigt.','Entziehen Sie unnötige Berechtigungen oder wählen Sie eingeschränkten Zugriff. Manche legitimen Funktionen können dadurch ausfallen; ändern Sie Berechtigungen schrittweise und prüfen Sie die App erneut.']},
- {en:'What to do first after an account compromise',de:'Was tun, wenn ein Konto kompromittiert wurde?',bodyEn:['Use a trusted device and follow the provider’s official account recovery procedure. Secure the primary email account, change affected credentials, review recovery methods and remove unknown sessions.','Enable stronger authentication where supported. If money or payment details are involved, contact the relevant financial provider through a verified channel immediately. Preserve evidence and seek qualified technical help if access cannot be recovered safely.'],bodyDe:['Nutzen Sie ein vertrauenswürdiges Gerät und die offizielle Kontowiederherstellung des Anbieters. Sichern Sie das Haupt-E-Mail-Konto, ändern Sie betroffene Zugangsdaten, prüfen Sie Wiederherstellungsoptionen und entfernen Sie unbekannte Sitzungen.','Aktivieren Sie nach Möglichkeit stärkere Authentifizierung. Sind Geld oder Zahlungsdaten betroffen, kontaktieren Sie sofort den zuständigen Finanzdienstleister über einen geprüften Kanal. Sichern Sie Belege und holen Sie qualifizierte Hilfe, wenn die Wiederherstellung nicht sicher gelingt.']}
- ];
- function openSafety(index){const a=articles[index];if(!a)return;const de=lang()==='de';safety.querySelector('#oc-safety-title').textContent=de?a.de:a.en;text(safety,'[data-safety-kicker]','DIGITAL SAFETY','DIGITALE SICHERHEIT');const body=safety.querySelector('[data-safety-text]');body.replaceChildren(...(de?a.bodyDe:a.bodyEn).map(v=>{const p=document.createElement('p');p.textContent=v;return p;}));const link=safety.querySelector('[data-safety-archive]');link.href=archive();link.textContent=tr('Read & Learn · Explore Digital Security articles','Lesen & Lernen · Artikel zur digitalen Sicherheit');set(safety.querySelector('[data-oc-eng-close]'),'aria-label',tr('Close','Schließen'));if(!safety.open)safety.showModal();}
- const homeTriggers=new WeakSet();
- function refresh(){
-   if(!host.isConnected)return;
-   for(const b of document.querySelectorAll('[data-oc-subscribe-open]')){if(homeTriggers.has(b))continue;homeTriggers.add(b);b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();openSubscription();},{signal});}
-   for(const status of document.querySelectorAll('.loop-subscribe + .loop-status,.loop-subscribe ~ .loop-status')){if(/coming soon|folgt in kürze|noch nicht verfügbar|not been sent/i.test(status.textContent||''))status.textContent=tr('Email confirmation is required.','Eine E-Mail-Bestätigung ist erforderlich.');}
-   for(const status of document.querySelectorAll('form.useful-questions .feedback-status')){if(/being prepared|wird vorbereitet|not been sent/i.test(status.textContent||''))status.textContent=tr('Review your feedback before sending.','Prüfen Sie Ihr Feedback vor dem Versand.');}
-   const section=document.querySelector('#main-content.safety-hub-phones-parity .editorial-latest');if(!section)return;
-   const featured=section.querySelector('.featured-copy a');if(featured){set(featured,'data-oc-safety-article','0');set(featured,'aria-haspopup','dialog');set(featured,'href',archive());const label=tr('Read article ↗','Artikel lesen ↗');if(featured.textContent!==label)featured.textContent=label;}
-   const list=section.querySelectorAll('.latest-topic-body a');list.forEach((a,i)=>{if(i>=4)return;set(a,'data-oc-safety-article',String(i+1));set(a,'aria-haspopup','dialog');set(a,'href',archive());const label=tr('Read article ↗','Artikel lesen ↗');if(a.textContent!==label)a.textContent=label;});
-   const view=section.querySelector('.latest-view-all');if(view){set(view,'href',archive());set(view,'data-astro-reload','');const label=tr('Explore the D&G reading hub ↗','Zum D&G-Lesebereich ↗');if(view.textContent!==label)view.textContent=label;}
- }
- window.addEventListener('click',e=>{
-   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const target=e.target instanceof Element?e.target:null;if(!target)return;
-   const article=target.closest('[data-oc-safety-article]');if(article){e.preventDefault();e.stopImmediatePropagation();openSafety(Number(article.dataset.ocSafetyArticle));return;}
-   const old=target.closest('button[id$="-loop-subscribe"],.loop-subscribe button,[data-oc-subscribe-open],[data-h44-open="h49-loop"],#h49-loop a[data-h44-hash="#stay-in-loop"]');
-   if(old&&!old.closest('#oc-engagement,[data-fr-form]')){e.preventDefault();e.stopImmediatePropagation();const email=old.closest('.loop-subscribe')?.querySelector('input[type="email"]')?.value||'';openSubscription(email);}
- },{capture:true,signal});
- window.addEventListener('submit',e=>{const f=e.target;if(!(f instanceof HTMLFormElement))return;if(f.matches('form.useful-questions')){e.preventDefault();e.stopImmediatePropagation();openUseful(f);}}, {capture:true,signal});
- subStatus.textContent='';send.disabled=false;
- refresh();document.addEventListener('astro:page-load',refresh,{signal});window.addEventListener('pageshow',refresh,{signal});
- // Late localization may alter labels; refresh without a DOM-wide mutation feedback loop.
- let timer=setTimeout(refresh,900);document.addEventListener('astro:before-swap',()=>{controller.abort();clearTimeout(timer);delete host.dataset.bound;},{once:true});
-})();
+  (() => {
+    const host = document.getElementById("oc-engagement");
+    if (!host || host.dataset.bound) return;
+    host.dataset.bound = "1";
+    const controller = new AbortController(),
+      signal = controller.signal;
+    const sub = host.querySelector("#oc-subscription"),
+      form = sub.querySelector("[data-oc-sub-form]"),
+      subStatus = sub.querySelector("[data-sub-status]"),
+      send = sub.querySelector("[data-sub-send]"),
+      fallback = sub.querySelector("[data-sub-fallback]");
+    const useful = host.querySelector("#oc-useful-feedback"),
+      draft = useful.querySelector("#oc-useful-draft"),
+      usefulStatus = useful.querySelector("[data-useful-status]");
+    const safety = host.querySelector("#oc-safety-reading");
+    const lang = () => {
+      const u = new URL(location.href),
+        q = u.searchParams.get("lang");
+      if (q === "de" || q === "en") return q;
+      return /^\/de(?:\/|$)/.test(u.pathname)
+        ? "de"
+        : window.onocraSiteLanguage === "de"
+          ? "de"
+          : "en";
+    };
+    const tr = (en, de) => (lang() === "de" ? de : en);
+    const route = p => (lang() === "de" ? "/de" : "") + p;
+    const archive = () =>
+      route("/guides/step-4/?zone=read-learn&area=digital-security");
+    const set = (el, key, v) => {
+      if (el && el.getAttribute(key) !== v) el.setAttribute(key, v);
+    };
+    const text = (root, selector, en, de) => {
+      const el = root.querySelector(selector);
+      if (el) el.textContent = tr(en, de);
+    };
+    let sending = false;
+    function close(d) {
+      if (d === sub && sending) return;
+      d.close();
+    }
+    for (const d of [sub, useful, safety]) {
+      d.querySelector("[data-oc-eng-close]").addEventListener("click", () =>
+        close(d)
+      );
+      d.addEventListener("cancel", e => {
+        if (d === sub && sending) e.preventDefault();
+      });
+    }
+    function openSubscription(email = "") {
+      if (sending) return;
+      const legacy = document.getElementById("h49-loop");
+      if (legacy?.open) legacy.close();
+      form.reset();
+      form.querySelector('[name="email"]').value = email.slice(0, 254);
+      subStatus.textContent = "";
+      fallback.hidden = true;
+      send.disabled = false;
+      text(
+        sub,
+        "#oc-sub-title",
+        "Stay in the Loop",
+        "Auf dem Laufenden bleiben"
+      );
+      text(
+        sub,
+        "[data-sub-intro]",
+        "Request review and practical technology updates. Confirm your address before receiving updates.",
+        "Abonnieren Sie Reviews und praktische Technik-Updates. Bestätigen Sie zuerst Ihre E-Mail-Adresse."
+      );
+      text(sub, "[data-sub-label]", "Email address", "E-Mail-Adresse");
+      text(
+        sub,
+        "[data-sub-consent]",
+        "I am 18 or older and request ONOCRA.TECH review and technology updates. My email address is stored separately. I will not receive updates until I confirm my email address, and I can unsubscribe at any time.",
+        "Ich bin mindestens 18 Jahre alt und möchte ONOCRA.TECH-Updates zu Reviews und Technik erhalten. Meine E-Mail-Adresse wird getrennt gespeichert. Ich erhalte Updates erst nach Bestätigung meiner E-Mail-Adresse und kann mich jederzeit abmelden."
+      );
+      text(
+        sub,
+        "[data-sub-policy]",
+        "Privacy & subscription information",
+        "Datenschutz und Abonnementinformationen"
+      );
+      set(
+        sub.querySelector("[data-sub-policy]"),
+        "href",
+        route("/policies/#privacy")
+      );
+      text(
+        sub,
+        "[data-sub-send]",
+        "Request subscription",
+        "Abonnement anfragen"
+      );
+      text(
+        sub,
+        "[data-sub-fallback]",
+        "Open the subscription page",
+        "Abonnementseite öffnen"
+      );
+      set(fallback, "href", route("/phones/flagship-reviews/#stay-in-loop"));
+      set(
+        sub.querySelector("[data-oc-eng-close]"),
+        "aria-label",
+        tr("Close", "Schließen")
+      );
+      if (!sub.open) sub.showModal();
+    }
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (sending || !form.reportValidity()) return;
+      const fd = new FormData(form),
+        email = String(fd.get("email") || "").trim();
+      if (fd.get("consent") !== "on" || !email) return;
+      sending = true;
+      send.disabled = true;
+      fallback.hidden = true;
+      subStatus.textContent = tr(
+        "Checking subscription service…",
+        "Abonnementdienst wird geprüft…"
+      );
+      try {
+        const check = await fetch("/api/review-feedback", {
+          cache: "no-store",
+          credentials: "same-origin",
+          signal: AbortSignal.timeout(12000),
+        });
+        const readiness = await check.json();
+        if (!check.ok || !readiness.ready || !readiness.emailReady)
+          throw Error("unavailable");
+        subStatus.textContent = tr(
+          "Requesting confirmation…",
+          "Bestätigung wird angefragt…"
+        );
+        const response = await fetch("/api/review-feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            kind: "subscribe",
+            email,
+            consent: true,
+            locale: lang(),
+          }),
+          signal: AbortSignal.timeout(22000),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok || data.emailDelivery !== "available")
+          throw Error("not-confirmed");
+        form.reset();
+        subStatus.textContent = tr(
+          "If eligible, check your inbox and spam folder for a confirmation email. No updates until you confirm. If necessary, retry after 15 minutes.",
+          "Falls möglich, prüfen Sie Ihren Posteingang und Spam-Ordner auf eine Bestätigungs-E-Mail. Updates erhalten Sie erst nach Bestätigung. Bei Bedarf versuchen Sie es nach 15 Minuten erneut."
+        );
+      } catch {
+        fallback.hidden = false;
+        subStatus.textContent = tr(
+          "The confirmation request could not be verified. Check your inbox before retrying; or use the existing subscription page.",
+          "Die Bestätigungsanfrage konnte nicht überprüft werden. Prüfen Sie vor einem neuen Versuch Ihren Posteingang oder nutzen Sie die Abonnementseite."
+        );
+      } finally {
+        sending = false;
+        send.disabled = false;
+      }
+    });
+    function openUseful(f) {
+      const lines = [];
+      for (const field of f.querySelectorAll("fieldset")) {
+        const chosen = field.querySelector('input[type="radio"]:checked');
+        if (!chosen) continue;
+        const question =
+          field.querySelector("legend")?.textContent?.trim() ||
+          field
+            .closest("details")
+            ?.querySelector("summary span")
+            ?.textContent?.trim() ||
+          "";
+        if (question)
+          lines.push(
+            question +
+              " — " +
+              (chosen.value === "Yes"
+                ? tr("Yes", "Ja")
+                : chosen.value === "No"
+                  ? tr("No", "Nein")
+                  : chosen.value)
+          );
+      }
+      const comment = f.querySelector("textarea")?.value?.trim() || "";
+      if (!lines.length && !comment) {
+        const status = f.querySelector('.feedback-status,[role="status"]');
+        if (status)
+          status.textContent = tr(
+            "Please answer at least one question or add a comment.",
+            "Bitte beantworten Sie mindestens eine Frage oder schreiben Sie einen Kommentar."
+          );
+        return;
+      }
+      const heading = tr(
+        "Website usefulness feedback",
+        "Feedback zur Nützlichkeit der Website"
+      );
+      const page = location.pathname.replace(/^\/de(?=\/|$)/, "");
+      draft.value = [
+        heading,
+        tr("Page: ", "Seite: ") + page,
+        ...lines,
+        ...(comment ? [tr("Comments: ", "Kommentar: ") + comment] : []),
+      ]
+        .join("\n")
+        .slice(0, 3000);
+      text(
+        useful,
+        "#oc-useful-title",
+        "Useful Now · Your feedback",
+        "Jetzt nützlich · Ihr Feedback"
+      );
+      text(
+        useful,
+        "[data-useful-intro]",
+        "Review your answers before continuing. Nothing has been sent.",
+        "Prüfen Sie Ihre Antworten. Es wurde noch nichts gesendet."
+      );
+      text(
+        useful,
+        "[data-useful-label]",
+        "Review your feedback",
+        "Ihr Feedback prüfen"
+      );
+      text(
+        useful,
+        "[data-useful-note]",
+        "This will open the editorial contact form with your draft. Add a reply email, consent and complete the security check to send. It does not subscribe you or count as a review vote.",
+        "Das redaktionelle Kontaktformular wird mit Ihrem Entwurf geöffnet. Geben Sie eine Antwort-E-Mail an, stimmen Sie zu und führen Sie die Sicherheitsprüfung durch. Dies ist kein Abonnement und keine Review-Stimme."
+      );
+      text(
+        useful,
+        "[data-useful-continue]",
+        "Continue to send feedback",
+        "Weiter zum Feedback-Versand"
+      );
+      usefulStatus.textContent = "";
+      set(
+        useful.querySelector("[data-oc-eng-close]"),
+        "aria-label",
+        tr("Close", "Schließen")
+      );
+      if (!useful.open) useful.showModal();
+    }
+    useful
+      .querySelector("[data-useful-continue]")
+      .addEventListener("click", () => {
+        const message = draft.value.trim();
+        if (message.length < 10) {
+          usefulStatus.textContent = tr(
+            "Please provide a little more feedback.",
+            "Bitte ergänzen Sie Ihr Feedback."
+          );
+          return;
+        }
+        try {
+          sessionStorage.setItem(
+            "onocra.feedback.draft.v1",
+            JSON.stringify({ message: message.slice(0, 3000), at: Date.now() })
+          );
+        } catch {
+          usefulStatus.textContent = tr(
+            "Draft transfer is blocked by your browser. Copy your feedback before opening the Contact page.",
+            "Ihr Browser blockiert die Entwurfsübertragung. Kopieren Sie Ihr Feedback, bevor Sie die Kontaktseite öffnen."
+          );
+          draft.select();
+          return;
+        }
+        location.assign(
+          route(
+            "/contact/?ocContact=editorial&ocDirect=1&ocFeedback=1#contact-editorial"
+          )
+        );
+      });
+    // Original, short ONOCRA reading notes based on the five current Digital Safety topics.
+    // These are local article previews, not claims that a separately published archive item exists.
+    const articles = [
+      {
+        en: "Pause before you click: the household rule that stops many scams",
+        de: "Vor dem Klicken innehalten: eine Haushaltsregel gegen Betrug",
+        bodyEn: [
+          "Unexpected urgency is a signal to verify independently, not a reason to act faster. Fraudulent messages can imitate banks, delivery companies, government offices or even people you know. A familiar logo and a threatening deadline do not prove authenticity.",
+          "Stop before opening links or attachments. Open the organisation’s official app or type its known address yourself. If a relative requests money, contact them using a number you already trust. Never disclose passwords, recovery codes or one-time verification codes.",
+          "If you have already shared payment details or account credentials, use a trusted device to secure affected accounts and contact the bank or provider promptly through verified channels. Save relevant messages and receipts for reporting.",
+        ],
+        bodyDe: [
+          "Unerwarteter Zeitdruck ist ein Signal, unabhängig zu prüfen, nicht schneller zu handeln. Betrugsnachrichten können Banken, Paketdienste, Behörden oder Bekannte nachahmen. Ein vertrautes Logo und eine drohende Frist beweisen keine Echtheit.",
+          "Halten Sie vor dem Öffnen von Links oder Anhängen inne. Öffnen Sie die offizielle App oder geben Sie die bekannte Adresse selbst ein. Bittet ein Angehöriger um Geld, rufen Sie eine bereits bekannte Nummer an. Geben Sie niemals Passwörter, Wiederherstellungs- oder Einmalcodes weiter.",
+          "Falls Sie bereits Zahlungs- oder Zugangsdaten weitergegeben haben, sichern Sie betroffene Konten von einem vertrauenswürdigen Gerät aus. Kontaktieren Sie Bank oder Anbieter umgehend über geprüfte Kanäle. Bewahren Sie relevante Nachrichten und Belege auf.",
+        ],
+      },
+      {
+        en: "Five checks before trusting an unexpected message",
+        de: "Fünf Prüfungen bei einer unerwarteten Nachricht",
+        bodyEn: [
+          "First, pause and ask whether you expected the message. Second, inspect the sender’s actual address. Third, look for requests for urgent payments, passwords or codes. Fourth, avoid the supplied links; use a known official website or app. Fifth, confirm the request independently before taking action.",
+          "Treat display names and logos as clues, not proof. A plausible message can still be fraudulent. If uncertain, leave it unanswered until you have checked.",
+        ],
+        bodyDe: [
+          "Halten Sie zuerst inne: Haben Sie die Nachricht erwartet? Prüfen Sie zweitens die tatsächliche Absenderadresse. Achten Sie drittens auf dringende Zahlungen, Passwörter oder Codes. Verwenden Sie viertens statt mitgelieferter Links eine bekannte offizielle Website oder App. Bestätigen Sie fünftens die Anfrage unabhängig.",
+          "Anzeigenamen und Logos sind Hinweise, keine Beweise. Auch überzeugende Nachrichten können betrügerisch sein. Antworten Sie im Zweifel erst nach der Prüfung.",
+        ],
+      },
+      {
+        en: "Passwords, passkeys and two-factor authentication explained",
+        de: "Passwörter, Passkeys und Zwei-Faktor-Authentifizierung erklärt",
+        bodyEn: [
+          "Use a unique password for every important account. A reputable password manager can help store strong credentials; protect it with a strong master password and additional authentication where supported.",
+          "Two-factor authentication adds another check beyond a password. Passkeys use cryptographic credentials and can reduce phishing risks when supported. Secure your primary email first and keep recovery options current.",
+        ],
+        bodyDe: [
+          "Verwenden Sie für jedes wichtige Konto ein eigenes Passwort. Ein vertrauenswürdiger Passwortmanager hilft bei starken Zugangsdaten; schützen Sie ihn mit einem starken Hauptpasswort und zusätzlicher Authentifizierung, sofern verfügbar.",
+          "Die Zwei-Faktor-Authentifizierung ergänzt das Passwort durch eine weitere Prüfung. Passkeys verwenden kryptografische Zugangsdaten und können Phishing-Risiken verringern. Sichern Sie zuerst Ihr Haupt-E-Mail-Konto und halten Sie Wiederherstellungsoptionen aktuell.",
+        ],
+      },
+      {
+        en: "Which app permissions deserve a second look?",
+        de: "Welche App-Berechtigungen sollten Sie überprüfen?",
+        bodyEn: [
+          "Review camera, microphone, location, contacts, photos and background access in your device settings. Ask whether the app genuinely needs each permission to perform its purpose.",
+          "Remove unnecessary access or choose limited access where supported. Some legitimate features may stop working if you restrict their permissions, so make changes gradually and recheck the app.",
+        ],
+        bodyDe: [
+          "Prüfen Sie Kamera, Mikrofon, Standort, Kontakte, Fotos und Hintergrundzugriff in den Geräteeinstellungen. Fragen Sie, ob die App jede Berechtigung tatsächlich für ihre Funktion benötigt.",
+          "Entziehen Sie unnötige Berechtigungen oder wählen Sie eingeschränkten Zugriff. Manche legitimen Funktionen können dadurch ausfallen; ändern Sie Berechtigungen schrittweise und prüfen Sie die App erneut.",
+        ],
+      },
+      {
+        en: "What to do first after an account compromise",
+        de: "Was tun, wenn ein Konto kompromittiert wurde?",
+        bodyEn: [
+          "Use a trusted device and follow the provider’s official account recovery procedure. Secure the primary email account, change affected credentials, review recovery methods and remove unknown sessions.",
+          "Enable stronger authentication where supported. If money or payment details are involved, contact the relevant financial provider through a verified channel immediately. Preserve evidence and seek qualified technical help if access cannot be recovered safely.",
+        ],
+        bodyDe: [
+          "Nutzen Sie ein vertrauenswürdiges Gerät und die offizielle Kontowiederherstellung des Anbieters. Sichern Sie das Haupt-E-Mail-Konto, ändern Sie betroffene Zugangsdaten, prüfen Sie Wiederherstellungsoptionen und entfernen Sie unbekannte Sitzungen.",
+          "Aktivieren Sie nach Möglichkeit stärkere Authentifizierung. Sind Geld oder Zahlungsdaten betroffen, kontaktieren Sie sofort den zuständigen Finanzdienstleister über einen geprüften Kanal. Sichern Sie Belege und holen Sie qualifizierte Hilfe, wenn die Wiederherstellung nicht sicher gelingt.",
+        ],
+      },
+    ];
+    function openSafety(index) {
+      const a = articles[index];
+      if (!a) return;
+      const de = lang() === "de";
+      safety.querySelector("#oc-safety-title").textContent = de ? a.de : a.en;
+      text(
+        safety,
+        "[data-safety-kicker]",
+        "DIGITAL SAFETY",
+        "DIGITALE SICHERHEIT"
+      );
+      const body = safety.querySelector("[data-safety-text]");
+      body.replaceChildren(
+        ...(de ? a.bodyDe : a.bodyEn).map(v => {
+          const p = document.createElement("p");
+          p.textContent = v;
+          return p;
+        })
+      );
+      const link = safety.querySelector("[data-safety-archive]");
+      link.href = archive();
+      link.textContent = tr(
+        "Read & Learn · Explore Digital Security articles",
+        "Lesen & Lernen · Artikel zur digitalen Sicherheit"
+      );
+      set(
+        safety.querySelector("[data-oc-eng-close]"),
+        "aria-label",
+        tr("Close", "Schließen")
+      );
+      if (!safety.open) safety.showModal();
+    }
+    const homeTriggers = new WeakSet();
+    function refresh() {
+      if (!host.isConnected) return;
+      for (const b of document.querySelectorAll("[data-oc-subscribe-open]")) {
+        if (homeTriggers.has(b)) continue;
+        homeTriggers.add(b);
+        b.addEventListener(
+          "click",
+          e => {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            openSubscription();
+          },
+          { signal }
+        );
+      }
+      for (const status of document.querySelectorAll(
+        ".loop-subscribe + .loop-status,.loop-subscribe ~ .loop-status"
+      )) {
+        if (
+          /coming soon|folgt in kürze|noch nicht verfügbar|not been sent/i.test(
+            status.textContent || ""
+          )
+        )
+          status.textContent = tr(
+            "Email confirmation is required.",
+            "Eine E-Mail-Bestätigung ist erforderlich."
+          );
+      }
+      for (const status of document.querySelectorAll(
+        "form.useful-questions .feedback-status"
+      )) {
+        if (
+          /being prepared|wird vorbereitet|not been sent/i.test(
+            status.textContent || ""
+          )
+        )
+          status.textContent = tr(
+            "Review your feedback before sending.",
+            "Prüfen Sie Ihr Feedback vor dem Versand."
+          );
+      }
+      const section = document.querySelector(
+        "#main-content.safety-hub-phones-parity .editorial-latest"
+      );
+      if (!section) return;
+      const featured = section.querySelector(".featured-copy a");
+      if (featured) {
+        set(featured, "data-oc-safety-article", "0");
+        set(featured, "aria-haspopup", "dialog");
+        set(featured, "href", archive());
+        const label = tr("Read article ↗", "Artikel lesen ↗");
+        if (featured.textContent !== label) featured.textContent = label;
+      }
+      const list = section.querySelectorAll(".latest-topic-body a");
+      list.forEach((a, i) => {
+        if (i >= 4) return;
+        set(a, "data-oc-safety-article", String(i + 1));
+        set(a, "aria-haspopup", "dialog");
+        set(a, "href", archive());
+        const label = tr("Read article ↗", "Artikel lesen ↗");
+        if (a.textContent !== label) a.textContent = label;
+      });
+      const view = section.querySelector(".latest-view-all");
+      if (view) {
+        set(view, "href", archive());
+        set(view, "data-astro-reload", "");
+        const label = tr(
+          "Explore the D&G reading hub ↗",
+          "Zum D&G-Lesebereich ↗"
+        );
+        if (view.textContent !== label) view.textContent = label;
+      }
+    }
+    window.addEventListener(
+      "click",
+      e => {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+          return;
+        const target = e.target instanceof Element ? e.target : null;
+        if (!target) return;
+        const article = target.closest("[data-oc-safety-article]");
+        if (article) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          openSafety(Number(article.dataset.ocSafetyArticle));
+          return;
+        }
+        const old = target.closest(
+          'button[id$="-loop-subscribe"],.loop-subscribe button,[data-oc-subscribe-open],[data-h44-open="h49-loop"],#h49-loop a[data-h44-hash="#stay-in-loop"]'
+        );
+        if (old && !old.closest("#oc-engagement,[data-fr-form]")) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const email =
+            old.closest(".loop-subscribe")?.querySelector('input[type="email"]')
+              ?.value || "";
+          openSubscription(email);
+        }
+      },
+      { capture: true, signal }
+    );
+    window.addEventListener(
+      "submit",
+      e => {
+        const f = e.target;
+        if (!(f instanceof HTMLFormElement)) return;
+        if (f.matches("form.useful-questions")) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          openUseful(f);
+        }
+      },
+      { capture: true, signal }
+    );
+    subStatus.textContent = "";
+    send.disabled = false;
+    refresh();
+    document.addEventListener("astro:page-load", refresh, { signal });
+    window.addEventListener("pageshow", refresh, { signal });
+    // Late localization may alter labels; refresh without a DOM-wide mutation feedback loop.
+    let timer = setTimeout(refresh, 900);
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        controller.abort();
+        clearTimeout(timer);
+        delete host.dataset.bound;
+      },
+      { once: true }
+    );
+  })();
 </script>

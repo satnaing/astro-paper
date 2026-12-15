@@ -2,7 +2,8 @@ export const BASE = "/computers/reviews";
 
 export type ModeId = "brands" | "match" | "generations" | "value";
 export type WhoId = "under13" | "teen" | "young" | "adult";
-export type ExplorerProfileId = "student" | "professional" | "creator" | "enthusiast" | "other";
+export type ExplorerProfileId =
+  "student" | "professional" | "creator" | "enthusiast" | "other";
 export type PriorityId =
   | "price"
   | "performance"
@@ -18,29 +19,115 @@ export type DeviceKind = "computers" | "laptops" | "";
 export const MAX_PRIORITIES = 5;
 
 export const WHO = [
-  { id: "under13", label: "Under 13", emphasis: "Parent or guardian-led; safety, durability and age-appropriate controls.", icon: "🛡️" },
-  { id: "teen", label: "13–17", emphasis: "Study, creative work, gaming, safety and household oversight.", icon: "🎒" },
-  { id: "young", label: "18–25", emphasis: "Study, early career, portability, performance and budget.", icon: "🎓" },
-  { id: "adult", label: "26+", emphasis: "Your stated priorities, work, home use and ownership needs.", icon: "👤" },
+  {
+    id: "under13",
+    label: "Under 13",
+    emphasis:
+      "Parent or guardian-led; safety, durability and age-appropriate controls.",
+    icon: "🛡️",
+  },
+  {
+    id: "teen",
+    label: "13–17",
+    emphasis: "Study, creative work, gaming, safety and household oversight.",
+    icon: "🎒",
+  },
+  {
+    id: "young",
+    label: "18–25",
+    emphasis: "Study, early career, portability, performance and budget.",
+    icon: "🎓",
+  },
+  {
+    id: "adult",
+    label: "26+",
+    emphasis: "Your stated priorities, work, home use and ownership needs.",
+    icon: "👤",
+  },
 ] as const;
 
 export const EXPLORER_PROFILES = [
-  { id: "student", label: "Student", desc: "Studying and exploring computer technology.", icon: "🎓" },
-  { id: "professional", label: "Technology professional or business owner", desc: "Features, performance and practical use.", icon: "💼" },
-  { id: "creator", label: "Journalist, reviewer or creator", desc: "Research, comparisons and evidence.", icon: "📝" },
-  { id: "enthusiast", label: "Technology enthusiast", desc: "Technical details and generational progress.", icon: "🔬" },
-  { id: "other", label: "None of the above", desc: "Explore for another purpose.", icon: "✦" },
+  {
+    id: "student",
+    label: "Student",
+    desc: "Studying and exploring computer technology.",
+    icon: "🎓",
+  },
+  {
+    id: "professional",
+    label: "Technology professional or business owner",
+    desc: "Features, performance and practical use.",
+    icon: "💼",
+  },
+  {
+    id: "creator",
+    label: "Journalist, reviewer or creator",
+    desc: "Research, comparisons and evidence.",
+    icon: "📝",
+  },
+  {
+    id: "enthusiast",
+    label: "Technology enthusiast",
+    desc: "Technical details and generational progress.",
+    icon: "🔬",
+  },
+  {
+    id: "other",
+    label: "None of the above",
+    desc: "Explore for another purpose.",
+    icon: "✦",
+  },
 ] as const;
 
 export const PRIORITIES = [
-  { id: "price", label: "Price & Value", icon: "£", desc: "Verified local price, useful performance and ownership value." },
-  { id: "performance", label: "Performance", icon: "⚡", desc: "Processor performance, responsiveness and sustained workloads." },
-  { id: "display", label: "Display", icon: "▣", desc: "Size, resolution, brightness, colour and readability." },
-  { id: "memory-storage", label: "Memory & Storage", icon: "◫", desc: "RAM, SSD capacity, expansion and practical usable space." },
-  { id: "battery-portability", label: "Battery & Portability", icon: "🔋", desc: "Battery endurance, charger, weight and working away from a desk." },
-  { id: "build-repair", label: "Build & Repairability", icon: "🛠️", desc: "Durability, ports, upgrade access, repair and service life." },
-  { id: "software-ecosystem", label: "Software & Ecosystem", icon: "⌘", desc: "Windows, macOS, ChromeOS, apps, accessories and device compatibility." },
-  { id: "gaming-graphics", label: "Gaming & Graphics", icon: "🎮", desc: "GPU capability, sustained performance, cooling and game compatibility." },
+  {
+    id: "price",
+    label: "Price & Value",
+    icon: "£",
+    desc: "Verified local price, useful performance and ownership value.",
+  },
+  {
+    id: "performance",
+    label: "Performance",
+    icon: "⚡",
+    desc: "Processor performance, responsiveness and sustained workloads.",
+  },
+  {
+    id: "display",
+    label: "Display",
+    icon: "▣",
+    desc: "Size, resolution, brightness, colour and readability.",
+  },
+  {
+    id: "memory-storage",
+    label: "Memory & Storage",
+    icon: "◫",
+    desc: "RAM, SSD capacity, expansion and practical usable space.",
+  },
+  {
+    id: "battery-portability",
+    label: "Battery & Portability",
+    icon: "🔋",
+    desc: "Battery endurance, charger, weight and working away from a desk.",
+  },
+  {
+    id: "build-repair",
+    label: "Build & Repairability",
+    icon: "🛠️",
+    desc: "Durability, ports, upgrade access, repair and service life.",
+  },
+  {
+    id: "software-ecosystem",
+    label: "Software & Ecosystem",
+    icon: "⌘",
+    desc: "Windows, macOS, ChromeOS, apps, accessories and device compatibility.",
+  },
+  {
+    id: "gaming-graphics",
+    label: "Gaming & Graphics",
+    icon: "🎮",
+    desc: "GPU capability, sustained performance, cooling and game compatibility.",
+  },
 ] as const;
 
 export const REGIONS = [
@@ -49,7 +136,14 @@ export const REGIONS = [
   { id: "DE", label: "Germany", currency: "EUR", symbol: "€" },
 ] as const;
 
-export const BRANDS = ["Apple", "Dell", "HP", "Lenovo", "ASUS", "Acer"] as const;
+export const BRANDS = [
+  "Apple",
+  "Dell",
+  "HP",
+  "Lenovo",
+  "ASUS",
+  "Acer",
+] as const;
 
 export interface ComputerReviewState {
   mode: ModeId | "";
@@ -67,8 +161,10 @@ export interface ComputerReviewState {
   compare: string[];
 }
 
-const has = <T extends string>(list: readonly { id: T }[], value: string | null): value is T =>
-  !!value && list.some((item) => item.id === value);
+const has = <T extends string>(
+  list: readonly { id: T }[],
+  value: string | null
+): value is T => !!value && list.some(item => item.id === value);
 
 export function readState(search: string): ComputerReviewState {
   const p = new URLSearchParams(search);
@@ -82,7 +178,9 @@ export function readState(search: string): ComputerReviewState {
   const budgetRaw = Number(p.get("budget"));
 
   return {
-    mode: ["brands","match","generations","value"].includes(mode || "") ? (mode as ModeId) : "",
+    mode: ["brands", "match", "generations", "value"].includes(mode || "")
+      ? (mode as ModeId)
+      : "",
     who: has(WHO, who) ? who : "",
     explorer: has(EXPLORER_PROFILES, explorer) ? explorer : "",
     purpose: (p.get("purpose") || "").slice(0, 140),
@@ -120,8 +218,12 @@ export function toQuery(state: Partial<ComputerReviewState>): string {
   return q ? `?${q}` : "";
 }
 
-export const stepUrl = (step: "who" | "priorities" | "models" | "verdict", state: Partial<ComputerReviewState>) =>
-  `${BASE}/${step}/${toQuery(state)}`;
+export const stepUrl = (
+  step: "who" | "priorities" | "models" | "verdict",
+  state: Partial<ComputerReviewState>
+) => `${BASE}/${step}/${toQuery(state)}`;
 
-export const regionInfo = (id: RegionId) => REGIONS.find((r) => r.id === id) ?? REGIONS[0];
-export const priorityLabel = (id: string) => PRIORITIES.find((x) => x.id === id)?.label ?? id;
+export const regionInfo = (id: RegionId) =>
+  REGIONS.find(r => r.id === id) ?? REGIONS[0];
+export const priorityLabel = (id: string) =>
+  PRIORITIES.find(x => x.id === id)?.label ?? id;

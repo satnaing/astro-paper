@@ -11,56 +11,187 @@ type Film = {
   poster?: string;
   captions?: Partial<Record<Language, string>>;
   transcript: Record<Language, string>;
-  social?: Partial<Record<"youtube"|"instagram"|"facebook"|"tiktok", string>>;
+  social?: Partial<
+    Record<"youtube" | "instagram" | "facebook" | "tiktok", string>
+  >;
 };
-const {lang} = Astro.props as {lang: Language};
-const t = (en: string, de: string) => lang === "de" ? de : en;
-const localAsset = (path: unknown, ext: string) => typeof path === "string" &&
-  new RegExp("^/digital-parenting/motion/[a-zA-Z0-9_-]+\\.(" + ext + ")$").test(path) &&
+const { lang } = Astro.props as { lang: Language };
+const t = (en: string, de: string) => (lang === "de" ? de : en);
+const localAsset = (path: unknown, ext: string) =>
+  typeof path === "string" &&
+  new RegExp("^/digital-parenting/motion/[a-zA-Z0-9_-]+\\.(" + ext + ")$").test(
+    path
+  ) &&
   existsSync(resolve(process.cwd(), "public", "." + path));
-const hosts = {youtube:["youtube.com","www.youtube.com","youtu.be"], instagram:["instagram.com","www.instagram.com"], facebook:["facebook.com","www.facebook.com","fb.watch"], tiktok:["tiktok.com","www.tiktok.com","vm.tiktok.com"]};
+const hosts = {
+  youtube: ["youtube.com", "www.youtube.com", "youtu.be"],
+  instagram: ["instagram.com", "www.instagram.com"],
+  facebook: ["facebook.com", "www.facebook.com", "fb.watch"],
+  tiktok: ["tiktok.com", "www.tiktok.com", "vm.tiktok.com"],
+};
 type Platform = keyof typeof hosts;
 const social = (p: Platform, raw: unknown) => {
   if (typeof raw !== "string") return undefined;
-  try {const u = new URL(raw); return u.protocol === "https:" && hosts[p].includes(u.hostname) && !u.username && !u.password ? u.href : undefined;} catch {return undefined;}
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" &&
+      hosts[p].includes(u.hostname) &&
+      !u.username &&
+      !u.password
+      ? u.href
+      : undefined;
+  } catch {
+    return undefined;
+  }
 };
-const themes = manifest.themes.map((theme) => ({
+const themes = manifest.themes.map(theme => ({
   ...theme,
-  films: (theme.films as Film[]).filter((film) => Number.isFinite(film.durationSeconds) && film.durationSeconds >= 60 && film.durationSeconds <= 75 &&
-    localAsset(film.file, "mp4|webm") && Boolean(film.title?.en && film.title?.de && film.transcript?.en && film.transcript?.de) &&
-    localAsset(film.captions?.en, "vtt") && localAsset(film.captions?.de, "vtt"))
+  films: (theme.films as Film[]).filter(
+    film =>
+      Number.isFinite(film.durationSeconds) &&
+      film.durationSeconds >= 60 &&
+      film.durationSeconds <= 75 &&
+      localAsset(film.file, "mp4|webm") &&
+      Boolean(
+        film.title?.en &&
+        film.title?.de &&
+        film.transcript?.en &&
+        film.transcript?.de
+      ) &&
+      localAsset(film.captions?.en, "vtt") &&
+      localAsset(film.captions?.de, "vtt")
+  ),
 }));
 ---
-<section id="motion-in-action" class="dp-section dp-motion" aria-labelledby="dp-motion-title">
-  <div class="dp-section-head"><div><p class="dp-kicker">ONOCRA.TECH × Seed &amp; Sapling</p><h2 id="dp-motion-title">Motion in Action</h2></div><span class="dp-duration">60–75 {t("seconds","Sekunden")}</span></div>
-  <p>{t("Educational short films: small moments, meaningful guidance and stronger families.","Kurze Lernvideos: kleine Momente, wertvolle Orientierung und starke Familien.")}</p>
+
+<section
+  id="motion-in-action"
+  class="dp-section dp-motion"
+  aria-labelledby="dp-motion-title"
+>
+  <div class="dp-section-head">
+    <div>
+      <p class="dp-kicker">ONOCRA.TECH × Seed &amp; Sapling</p><h2
+        id="dp-motion-title"
+      >
+        Motion in Action
+      </h2>
+    </div><span class="dp-duration">60–75 {t("seconds", "Sekunden")}</span>
+  </div>
+  <p>
+    {
+      t(
+        "Educational short films: small moments, meaningful guidance and stronger families.",
+        "Kurze Lernvideos: kleine Momente, wertvolle Orientierung und starke Familien."
+      )
+    }
+  </p>
   <label for="dp-motion-theme">{t("Choose a theme", "Thema auswählen")}</label>
   <select id="dp-motion-theme" data-dp-motion-theme>
-    {themes.map((theme) => <option value={theme.id}>{theme.title[lang]}</option>)}
+    {themes.map(theme => <option value={theme.id}>{theme.title[lang]}</option>)}
   </select>
-  {themes.map((theme) => <div class="dp-motion-theme" data-dp-motion-panel={theme.id}>
-    {theme.films.length === 0 ? (
-      <div class="dp-motion-placeholder">
-        <span class="dp-play-circle" aria-hidden="true">▷</span>
-        <h3>{theme.title[lang]}</h3><p>{theme.description[lang]}</p>
-        <span class="dp-badge">{t("Coming soon · educational shorts", "In Vorbereitung · kurze Lernvideos")}</span>
+  {
+    themes.map(theme => (
+      <div class="dp-motion-theme" data-dp-motion-panel={theme.id}>
+        {theme.films.length === 0 ? (
+          <div class="dp-motion-placeholder">
+            <span class="dp-play-circle" aria-hidden="true">
+              ▷
+            </span>
+            <h3>{theme.title[lang]}</h3>
+            <p>{theme.description[lang]}</p>
+            <span class="dp-badge">
+              {t(
+                "Coming soon · educational shorts",
+                "In Vorbereitung · kurze Lernvideos"
+              )}
+            </span>
+          </div>
+        ) : (
+          <div class="dp-film-list">
+            {theme.films.length > 1 && (
+              <label>
+                {t("Select a film", "Video auswählen")}
+                <select data-dp-film-select>
+                  {theme.films.map(f => (
+                    <option value={f.id}>{f.title[lang]}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {theme.films.map(f => (
+              <article data-dp-film={f.id} class="dp-film">
+                <h3>{f.title[lang]}</h3>
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster={
+                    localAsset(f.poster, "jpg|jpeg|png|webp")
+                      ? f.poster
+                      : undefined
+                  }
+                  aria-label={f.title[lang]}
+                >
+                  <source
+                    src={f.file}
+                    type={f.file.endsWith(".webm") ? "video/webm" : "video/mp4"}
+                  />
+                  {(["en", "de"] as const).map(l => (
+                    <track
+                      kind="captions"
+                      srclang={l}
+                      label={l === "de" ? "Deutsch" : "English"}
+                      src={f.captions?.[l]}
+                      default={l === lang}
+                    />
+                  ))}
+                  {t(
+                    "Your browser does not support this video.",
+                    "Ihr Browser unterstützt dieses Video nicht."
+                  )}
+                </video>
+                <details class="dp-reading" data-dp-reading>
+                  <summary>
+                    {t("Read transcript", "Transkript lesen")} ›
+                  </summary>
+                  <div class="dp-reading-content">
+                    <p>{f.transcript[lang]}</p>
+                  </div>
+                </details>
+                <div class="dp-social-links">
+                  {(Object.keys(hosts) as Platform[]).map(p => {
+                    const href = social(p, f.social?.[p]);
+                    return href ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer">
+                        {p} ↗
+                      </a>
+                    ) : null;
+                  })}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
-    ) : (
-      <div class="dp-film-list">
-        {theme.films.length > 1 && <label>{t("Select a film", "Video auswählen")}<select data-dp-film-select>{theme.films.map(f => <option value={f.id}>{f.title[lang]}</option>)}</select></label>}
-        {theme.films.map(f => <article data-dp-film={f.id} class="dp-film">
-          <h3>{f.title[lang]}</h3>
-          <video controls playsinline preload="none" poster={localAsset(f.poster,"jpg|jpeg|png|webp") ? f.poster : undefined} aria-label={f.title[lang]}>
-            <source src={f.file} type={f.file.endsWith(".webm")?"video/webm":"video/mp4"}/>
-            {(["en","de"] as const).map(l => <track kind="captions" srclang={l} label={l === "de" ? "Deutsch" : "English"} src={f.captions?.[l]} default={l === lang}/>)}
-            {t("Your browser does not support this video.","Ihr Browser unterstützt dieses Video nicht.")}
-          </video>
-          <details class="dp-reading" data-dp-reading><summary>{t("Read transcript","Transkript lesen")} ›</summary><div class="dp-reading-content"><p>{f.transcript[lang]}</p></div></details>
-          <div class="dp-social-links">{(Object.keys(hosts) as Platform[]).map(p => {const href = social(p,f.social?.[p]); return href ? <a href={href} target="_blank" rel="noopener noreferrer">{p} ↗</a> : null;})}</div>
-        </article>)}
-      </div>
-    )}
-  </div>)}
-  <p class="dp-motion-social">{t("YouTube · Instagram · Facebook · TikTok — links appear when the respective film is published. No autoplay or third-party embeds.","YouTube · Instagram · Facebook · TikTok – Links erscheinen nach Veröffentlichung des jeweiligen Videos. Kein Autoplay und keine externen Einbettungen.")}</p>
-  <noscript><p>{t("All themes are shown without JavaScript.","Ohne JavaScript werden alle Themen angezeigt.")}</p></noscript>
+    ))
+  }
+  <p class="dp-motion-social">
+    {
+      t(
+        "YouTube · Instagram · Facebook · TikTok — links appear when the respective film is published. No autoplay or third-party embeds.",
+        "YouTube · Instagram · Facebook · TikTok – Links erscheinen nach Veröffentlichung des jeweiligen Videos. Kein Autoplay und keine externen Einbettungen."
+      )
+    }
+  </p>
+  <noscript
+    ><p>
+      {
+        t(
+          "All themes are shown without JavaScript.",
+          "Ohne JavaScript werden alle Themen angezeigt."
+        )
+      }
+    </p></noscript
+  >
 </section>

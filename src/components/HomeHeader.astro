@@ -12,7 +12,11 @@
  *
  * EDIT HERE: the HUBS list below (names, paths, destinations).
  */
-import { getSiteLanguage, getLanguageURL, createTranslator } from "@/utils/languageEngine";
+import {
+  getSiteLanguage,
+  getLanguageURL,
+  createTranslator,
+} from "@/utils/languageEngine";
 import { commonTranslations } from "@/data/commonTranslations";
 import config from "@/config";
 import { SITE_NAV } from "@/data/siteNav";
@@ -41,9 +45,7 @@ const directNavPaths: Record<string, string> = {
 };
 const siteNavHref = (item: (typeof SITE_NAV)[number]) => {
   const directPath = directNavPaths[item.id];
-  return directPath
-    ? url(directPath)
-    : `${homeURL}${item.hash}`;
+  return directPath ? url(directPath) : `${homeURL}${item.hash}`;
 };
 const siteNavLabel = (item: (typeof SITE_NAV)[number]) => {
   if (item.id === "philosophy") {
@@ -57,26 +59,74 @@ const siteNavLabel = (item: (typeof SITE_NAV)[number]) => {
 
 // Required editorial destinations: use the dedicated bilingual pages even
 // when an older SITE_NAV still has only home anchors, or lacks these entries.
-const editorialId = (item: (typeof SITE_NAV)[number]): "philosophy" | "policy" | null => {
-  const normalize = (value: unknown) => String(value ?? "").toLowerCase().replace(/[^a-z]/g, "");
-  const keys = [normalize(item.id), normalize(item.hash), normalize(item.label)];
-  if (keys.some(k => ["about","philosophy","aboutphilosophy","aboutandphilosophy","ourcorephilosophy","aboutonocra","aboutonocraphilosophy"].includes(k))) return "philosophy";
-  if (keys.some(k => ["policy","policies","sitemap","policiesandsitemap","policiessitemap","policiesandsiteinformation","policiessiteinformation","policyandsitemap"].includes(k))) return "policy";
+const editorialId = (
+  item: (typeof SITE_NAV)[number]
+): "philosophy" | "policy" | null => {
+  const normalize = (value: unknown) =>
+    String(value ?? "")
+      .toLowerCase()
+      .replace(/[^a-z]/g, "");
+  const keys = [
+    normalize(item.id),
+    normalize(item.hash),
+    normalize(item.label),
+  ];
+  if (
+    keys.some(k =>
+      [
+        "about",
+        "philosophy",
+        "aboutphilosophy",
+        "aboutandphilosophy",
+        "ourcorephilosophy",
+        "aboutonocra",
+        "aboutonocraphilosophy",
+      ].includes(k)
+    )
+  )
+    return "philosophy";
+  if (
+    keys.some(k =>
+      [
+        "policy",
+        "policies",
+        "sitemap",
+        "policiesandsitemap",
+        "policiessitemap",
+        "policiesandsiteinformation",
+        "policiessiteinformation",
+        "policyandsitemap",
+      ].includes(k)
+    )
+  )
+    return "policy";
   return null;
 };
 const editorialIcons = {
-  philosophy: '<path d="M12 7c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1Z"/><path d="M12 7v13"/>',
-  policy: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  philosophy:
+    '<path d="M12 7c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1Z"/><path d="M12 7v13"/>',
+  policy:
+    '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
 };
 const editorialNav = (id: "philosophy" | "policy", icon?: string) => ({
   id,
   href: url(id === "philosophy" ? "philosophy/" : "policies/"),
-  label: id === "philosophy"
-    ? (locale === "de" ? "Über ONOCRA & Philosophie" : "About & Philosophy")
-    : (locale === "de" ? "Richtlinien & Sitemap" : "Policies & Sitemap"),
+  label:
+    id === "philosophy"
+      ? locale === "de"
+        ? "Über ONOCRA & Philosophie"
+        : "About & Philosophy"
+      : locale === "de"
+        ? "Richtlinien & Sitemap"
+        : "Policies & Sitemap",
   icon: icon ?? editorialIcons[id],
 });
-const navigationItems: Array<{id:string;href:string;label:string;icon:string}> = [];
+const navigationItems: Array<{
+  id: string;
+  href: string;
+  label: string;
+  icon: string;
+}> = [];
 const editorialSeen = new Set<"philosophy" | "policy">();
 for (const item of SITE_NAV) {
   const canonical = editorialId(item);
@@ -86,10 +136,15 @@ for (const item of SITE_NAV) {
       editorialSeen.add(canonical);
     }
   } else {
-    navigationItems.push({id:item.id,href:siteNavHref(item),label:siteNavLabel(item),icon:item.icon});
+    navigationItems.push({
+      id: item.id,
+      href: siteNavHref(item),
+      label: siteNavLabel(item),
+      icon: item.icon,
+    });
   }
 }
-for (const id of ["philosophy","policy"] as const) {
+for (const id of ["philosophy", "policy"] as const) {
   if (!editorialSeen.has(id)) navigationItems.push(editorialNav(id));
 }
 
@@ -97,7 +152,8 @@ for (const id of ["philosophy","policy"] as const) {
 const englishURL = getLanguageURL("en", Astro.url.pathname, Astro.url.search);
 const germanURL = getLanguageURL("de", Astro.url.pathname, Astro.url.search);
 // Hubs without their own pages yet fall back to a site search for that topic.
-const searchFor = (text: string) => `${url("search/")}?q=${encodeURIComponent(text)}`;
+const searchFor = (text: string) =>
+  `${url("search/")}?q=${encodeURIComponent(text)}`;
 const currentPath = Astro.url.pathname;
 
 const HUB_DE: Record<string, { title: string; short: string }> = {
@@ -228,7 +284,7 @@ const HUBS: Hub[] = [
   },
 ];
 
-const hubs = HUBS.map((h) => {
+const hubs = HUBS.map(h => {
   const hubTranslation = localeKey === "de" ? HUB_DE[h.id] : undefined;
   const displayTitle = hubTranslation?.title ?? h.title;
   const displayShort = hubTranslation?.short ?? h.short;
@@ -239,11 +295,11 @@ const hubs = HUBS.map((h) => {
     title: displayTitle,
     short: displayShort,
     href,
-    active: !!h.home && (
-      currentPath.replace(/\/+$/, "") === url(h.home).replace(/\/+$/, "") ||
-      currentPath.startsWith(url(h.home).replace(/\/+$/, "") + "/")
-    ),
-    actions: ACTIONS.map((a) => {
+    active:
+      !!h.home &&
+      (currentPath.replace(/\/+$/, "") === url(h.home).replace(/\/+$/, "") ||
+        currentPath.startsWith(url(h.home).replace(/\/+$/, "") + "/")),
+    actions: ACTIONS.map(a => {
       const label = t(a.label);
       const hint = t(a.hint);
       return {
@@ -255,9 +311,12 @@ const hubs = HUBS.map((h) => {
           : searchFor(`${displayShort} ${label.toLowerCase()}`),
       };
     }),
-    extras: (h.extras ?? []).map((e) => ({
+    extras: (h.extras ?? []).map(e => ({
       ...e,
-      label: localeKey === "de" && e.label === "Diagnostics & Guides" ? "Diagnose & Ratgeber" : t(e.label),
+      label:
+        localeKey === "de" && e.label === "Diagnostics & Guides"
+          ? "Diagnose & Ratgeber"
+          : t(e.label),
       href: e.path.startsWith("#") ? `${homeURL}${e.path}` : hubMenuURL(e.path),
     })),
   };
@@ -265,173 +324,394 @@ const hubs = HUBS.map((h) => {
 ---
 
 <header class="hubbar onocra-home-header" data-hubbar data-onocra-home-header>
-  <svg class="hb-leaves hb-leaves--left" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
-  <g class="hb-sprig-stem">
-    <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-    <path d="M41 105 C24 88 20 64 27 36" />
-    <path d="M58 83 C80 92 102 90 122 79" />
-    <path d="M91 52 C84 29 92 12 109 -3" />
-    <path d="M120 29 C137 35 154 31 171 22" />
-  </g>
-  <g class="hb-sprig-leaves">
-    <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-    <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-    <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-    <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-    <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-    <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-    <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-    <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-    <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-    <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-    <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
-  </g>
-  <g class="hb-sprig-veins">
-    <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
-  </g>
-  <g class="hb-sprig-berries">
-    <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-    <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
-  </g>
-  
-    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
+  <svg
+    class="hb-leaves hb-leaves--left"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="hb-sprig-stem">
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
     </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
-  <svg class="hb-leaves hb-leaves--mid" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
-  <g class="hb-sprig-stem">
-    <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-    <path d="M41 105 C24 88 20 64 27 36" />
-    <path d="M58 83 C80 92 102 90 122 79" />
-    <path d="M91 52 C84 29 92 12 109 -3" />
-    <path d="M120 29 C137 35 154 31 171 22" />
-  </g>
-  <g class="hb-sprig-leaves">
-    <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-    <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-    <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-    <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-    <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-    <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-    <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-    <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-    <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-    <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-    <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
-  </g>
-  <g class="hb-sprig-veins">
-    <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
-  </g>
-  <g class="hb-sprig-berries">
-    <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-    <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
-  </g>
-  
-    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
+    <g class="hb-sprig-leaves">
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
     </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
-  <svg class="hb-leaves hb-leaves--right" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
-  <g class="hb-sprig-stem">
-    <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-    <path d="M41 105 C24 88 20 64 27 36" />
-    <path d="M58 83 C80 92 102 90 122 79" />
-    <path d="M91 52 C84 29 92 12 109 -3" />
-    <path d="M120 29 C137 35 154 31 171 22" />
-  </g>
-  <g class="hb-sprig-leaves">
-    <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-    <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-    <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-    <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-    <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-    <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-    <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-    <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-    <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-    <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-    <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
-  </g>
-  <g class="hb-sprig-veins">
-    <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
-  </g>
-  <g class="hb-sprig-berries">
-    <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-    <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
-  </g>
-  
-    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
+    <g class="hb-sprig-veins">
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
     </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
+    <g class="hb-sprig-berries">
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
+    </g>
 
+    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
+    </g>
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
+  <svg
+    class="hb-leaves hb-leaves--mid"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="hb-sprig-stem">
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
+    </g>
+    <g class="hb-sprig-leaves">
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
+    </g>
+    <g class="hb-sprig-veins">
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
+    </g>
+    <g class="hb-sprig-berries">
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
+    </g>
+
+    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
+    </g>
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
+  <svg
+    class="hb-leaves hb-leaves--right"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="hb-sprig-stem">
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
+    </g>
+    <g class="hb-sprig-leaves">
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
+    </g>
+    <g class="hb-sprig-veins">
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
+    </g>
+    <g class="hb-sprig-berries">
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
+    </g>
+
+    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
+    </g>
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
 
   <!-- BP71 — continuous botanical/navigation ribbon: decorative only, kept clear of controls. -->
-  <svg class="hb-botanical-ribbon" viewBox="0 0 760 116" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+  <svg
+    class="hb-botanical-ribbon"
+    viewBox="0 0 760 116"
+    aria-hidden="true"
+    focusable="false"
+    preserveAspectRatio="none"
+  >
     <defs>
-      <linearGradient id="hb71-leaf" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#236f4d"/><stop offset=".55" stop-color="#72b77b"/><stop offset="1" stop-color="#b7d99b"/></linearGradient>
-      <radialGradient id="hb71-flower"><stop stop-color="#fffef5"/><stop offset=".78" stop-color="#f7efd2"/><stop offset="1" stop-color="#d7dfc5"/></radialGradient>
-      <filter id="hb71-shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#214d3c" flood-opacity=".18"/></filter>
+      <linearGradient id="hb71-leaf" x1="0" y1="1" x2="1" y2="0"
+        ><stop stop-color="#236f4d"></stop><stop
+          offset=".55"
+          stop-color="#72b77b"></stop><stop offset="1" stop-color="#b7d99b"
+        ></stop></linearGradient
+      >
+      <radialGradient id="hb71-flower"
+        ><stop stop-color="#fffef5"></stop><stop
+          offset=".78"
+          stop-color="#f7efd2"></stop><stop offset="1" stop-color="#d7dfc5"
+        ></stop></radialGradient
+      >
+      <filter id="hb71-shadow" x="-20%" y="-30%" width="140%" height="170%"
+        ><feDropShadow
+          dx="0"
+          dy="2"
+          stdDeviation="1.6"
+          flood-color="#214d3c"
+          flood-opacity=".18"></feDropShadow></filter
+      >
     </defs>
-    <g class="hb71-stems" fill="none" stroke="#6a9f75" stroke-width="2.2" stroke-linecap="round">
-      <path d="M5 92C105 18 180 108 278 52S455 15 548 59 675 94 760 35"/>
-      <path d="M148 67C204 19 252 16 315 39"/>
-      <path d="M474 44C515 13 571 10 626 31"/>
+    <g
+      class="hb71-stems"
+      fill="none"
+      stroke="#6a9f75"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    >
+      <path d="M5 92C105 18 180 108 278 52S455 15 548 59 675 94 760 35"></path>
+      <path d="M148 67C204 19 252 16 315 39"></path>
+      <path d="M474 44C515 13 571 10 626 31"></path>
     </g>
-    <g class="hb71-leaves" fill="url(#hb71-leaf)" stroke="#3e7d59" stroke-width=".6" filter="url(#hb71-shadow)">
-      <path d="M78 61q-28-25-43-2 14 24 43 2Z"/><path d="M121 49q10-35 36-25 2 27-36 25Z"/>
-      <path d="M201 66q-31 2-29 28 27 5 29-28Z"/><path d="M250 48q7-34 33-27 5 26-33 27Z"/>
-      <path d="M340 38q-24-27-42-7 10 26 42 7Z"/><path d="M410 39q8-34 34-24 2 28-34 24Z"/>
-      <path d="M504 52q-31-5-35 21 25 12 35-21Z"/><path d="M568 43q11-33 36-21 0 27-36 21Z"/>
-      <path d="M645 67q-30-9-37 16 23 15 37-16Z"/><path d="M704 52q7-32 32-25 5 25-32 25Z"/>
+    <g
+      class="hb71-leaves"
+      fill="url(#hb71-leaf)"
+      stroke="#3e7d59"
+      stroke-width=".6"
+      filter="url(#hb71-shadow)"
+    >
+      <path d="M78 61q-28-25-43-2 14 24 43 2Z"></path><path
+        d="M121 49q10-35 36-25 2 27-36 25Z"></path>
+      <path d="M201 66q-31 2-29 28 27 5 29-28Z"></path><path
+        d="M250 48q7-34 33-27 5 26-33 27Z"></path>
+      <path d="M340 38q-24-27-42-7 10 26 42 7Z"></path><path
+        d="M410 39q8-34 34-24 2 28-34 24Z"></path>
+      <path d="M504 52q-31-5-35 21 25 12 35-21Z"></path><path
+        d="M568 43q11-33 36-21 0 27-36 21Z"></path>
+      <path d="M645 67q-30-9-37 16 23 15 37-16Z"></path><path
+        d="M704 52q7-32 32-25 5 25-32 25Z"></path>
     </g>
-    <g class="hb71-flowers" fill="url(#hb71-flower)" stroke="#d2c79c" stroke-width=".7" filter="url(#hb71-shadow)">
-      <g transform="translate(174 49) scale(.8)"><ellipse cy="-9" rx="6" ry="11"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(288)"/><circle r="4.5" fill="#dfad46" stroke="none"/></g>
-      <g transform="translate(458 37) scale(.68)"><ellipse cy="-9" rx="6" ry="11"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(288)"/><circle r="4.5" fill="#dfad46" stroke="none"/></g>
-      <g transform="translate(667 63) scale(.6)"><ellipse cy="-9" rx="6" ry="11"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(288)"/><circle r="4.5" fill="#dfad46" stroke="none"/></g>
+    <g
+      class="hb71-flowers"
+      fill="url(#hb71-flower)"
+      stroke="#d2c79c"
+      stroke-width=".7"
+      filter="url(#hb71-shadow)"
+    >
+      <g transform="translate(174 49) scale(.8)"
+        ><ellipse cy="-9" rx="6" ry="11"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(72)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(144)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(216)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(288)"></ellipse><circle
+          r="4.5"
+          fill="#dfad46"
+          stroke="none"></circle></g
+      >
+      <g transform="translate(458 37) scale(.68)"
+        ><ellipse cy="-9" rx="6" ry="11"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(72)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(144)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(216)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(288)"></ellipse><circle
+          r="4.5"
+          fill="#dfad46"
+          stroke="none"></circle></g
+      >
+      <g transform="translate(667 63) scale(.6)"
+        ><ellipse cy="-9" rx="6" ry="11"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(72)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(144)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(216)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(288)"></ellipse><circle
+          r="4.5"
+          fill="#dfad46"
+          stroke="none"></circle></g
+      >
     </g>
-    <g class="hb71-nodes" fill="#d8ad59" opacity=".72"><circle cx="307" cy="43" r="2.7"/><circle cx="317" cy="38" r="1.9"/><circle cx="617" cy="31" r="2.5"/><circle cx="628" cy="35" r="1.8"/></g>
+    <g class="hb71-nodes" fill="#d8ad59" opacity=".72"
+      ><circle cx="307" cy="43" r="2.7"></circle><circle
+        cx="317"
+        cy="38"
+        r="1.9"></circle><circle cx="617" cy="31" r="2.5"></circle><circle
+        cx="628"
+        cy="35"
+        r="1.8"></circle></g
+    >
   </svg>
 
   <div class="hb-utility-row">
-    <a href={homeURL} class="hb-logo" aria-label="ONOCRA Home — TechnoNavigation Made Easy">
+    <a
+      href={homeURL}
+      class="hb-logo"
+      aria-label="ONOCRA Home — TechnoNavigation Made Easy"
+    >
       <!-- Independent complete PNG assets: no masks, cropping or overlapping letters. -->
-      <img class="hb-logo-light" src="/Header/logonamehero.onocra-optimized.webp" alt="ONOCRA — TechnoNavigation Made Easy" width="2048" height="682" loading="eager" decoding="async" />
-      <img class="hb-logo-dark" src="/Header/logonamehero-dark.onocra-optimized.webp" alt="" aria-hidden="true" width="2172" height="724" loading="eager" decoding="async" />
+      <img
+        class="hb-logo-light"
+        src="/Header/logonamehero.onocra-optimized.webp"
+        alt="ONOCRA — TechnoNavigation Made Easy"
+        width="2048"
+        height="682"
+        loading="eager"
+        decoding="async"
+      />
+      <img
+        class="hb-logo-dark"
+        src="/Header/logonamehero-dark.onocra-optimized.webp"
+        alt=""
+        aria-hidden="true"
+        width="2172"
+        height="724"
+        loading="eager"
+        decoding="async"
+      />
     </a>
 
     <div class="hb-tools">
       <form class="hb-search" action={searchURL} method="get" role="search">
         <label class="hb-sr" for="hb-q">{t("Search ONOCRA")}</label>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
-        <input id="hb-q" name="q" type="search" placeholder={t("Search…")} autocomplete="off" />
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"
+          ></path></svg
+        >
+        <input
+          id="hb-q"
+          name="q"
+          type="search"
+          placeholder={t("Search…")}
+          autocomplete="off"
+        />
       </form>
 
       <GoogleHeaderControls placement="header" />
@@ -441,32 +721,57 @@ const hubs = HUBS.map((h) => {
           href={englishURL}
           class:list={["hb-language-choice", { "is-current": locale === "en" }]}
           aria-current={locale === "en" ? "page" : undefined}
-          title="English"
-        >EN</a>
+          title="English">EN</a
+        >
         <span class="hb-language-divider" aria-hidden="true"></span>
         <a
           href={germanURL}
           class:list={["hb-language-choice", { "is-current": locale === "de" }]}
           aria-current={locale === "de" ? "page" : undefined}
-          title="Deutsch"
-        >DE</a>
+          title="Deutsch">DE</a
+        >
       </div>
 
-      <button id="theme-btn" type="button" class="hb-icon" aria-label={t("Switch between light and dark theme")} title={t("Change appearance")}>
-        <svg class="hb-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
-        <svg class="hb-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
+      <button
+        id="theme-btn"
+        type="button"
+        class="hb-icon"
+        aria-label={t("Switch between light and dark theme")}
+        title={t("Change appearance")}
+      >
+        <svg class="hb-sun" viewBox="0 0 24 24" aria-hidden="true"
+          ><circle cx="12" cy="12" r="4"></circle><path
+            d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+          ></path></svg
+        >
+        <svg class="hb-moon" viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+          ></path></svg
+        >
       </button>
-      <button type="button" class="hb-icon hb-menu-button" data-hb-toggle aria-expanded="false" aria-controls="onocra-home-hb-menu" aria-label={t("Open ONOCRA navigation")}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <button
+        type="button"
+        class="hb-icon hb-menu-button"
+        data-hb-toggle
+        aria-expanded="false"
+        aria-controls="onocra-home-hb-menu"
+        aria-label={t("Open ONOCRA navigation")}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+        >
       </button>
     </div>
   </div>
 
   <div class="hb-nav-row">
     <!-- Raised hub buttons align right, below the upper-right utility buttons. -->
-    <nav class="hb-hubs" aria-label={locale === "de" ? "Technikbereiche" : "Technology topics"}>
+    <nav
+      class="hb-hubs"
+      aria-label={locale === "de" ? "Technikbereiche" : "Technology topics"}
+    >
       {
-        hubs.map((h) => (
+        hubs.map(h => (
           <div class="hb-hub" style={`--hub:${h.color}`}>
             <button
               type="button"
@@ -482,51 +787,103 @@ const hubs = HUBS.map((h) => {
                 <svg viewBox="0 0 24 24" aria-hidden="true" set:html={h.icon} />
               </span>
               <span class="hb-name">{h.title}</span>
-              <svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              <svg class="hb-chev" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </button>
 
             <div class="hb-panel hb-drop" id={`onocra-home-hb-${h.id}`} hidden>
               <p class="hb-drop-title">{h.title}</p>
               <ul class="hb-actions">
-                {h.actions.map((a) => (
+                {h.actions.map(a => (
                   <li>
-                    <a href={a.href} class={`hb-act hb-act-${a.id}`} data-astro-reload data-astro-prefetch="false">
+                    <a
+                      href={a.href}
+                      class={`hb-act hb-act-${a.id}`}
+                      data-astro-reload
+                      data-astro-prefetch="false"
+                    >
                       <span class="hb-act-ico">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" set:html={a.icon} />
+                        <svg
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                          set:html={a.icon}
+                        />
                       </span>
                       <span class="hb-act-txt">
                         <strong>{a.label}</strong>
                         <span>{a.hint}</span>
                       </span>
-                      <svg class="hb-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+                      <svg class="hb-go" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m9 6 6 6-6 6" />
+                      </svg>
                     </a>
                   </li>
                 ))}
               </ul>
               {h.extras.length > 0 && (
                 <div class="hb-extras">
-                  <span>{locale === "de" ? `Auch in ${h.short}` : `Also in ${h.short}`}</span>
-                  {h.extras.map((e) => (
-                    <a href={e.href} data-astro-reload data-astro-prefetch="false">{e.label}</a>
+                  <span>
+                    {locale === "de"
+                      ? `Auch in ${h.short}`
+                      : `Also in ${h.short}`}
+                  </span>
+                  {h.extras.map(e => (
+                    <a
+                      href={e.href}
+                      data-astro-reload
+                      data-astro-prefetch="false"
+                    >
+                      {e.label}
+                    </a>
                   ))}
                 </div>
               )}
-              <a class="hb-all" href={h.href} data-astro-reload data-astro-prefetch="false" aria-label={locale === "de" ? `${h.short} öffnen` : `Open ${h.short}`} title={locale === "de" ? `${h.short} öffnen` : `Open ${h.short}`}>
-                <span class="hb-entry-signature" aria-hidden="true">TechnoNavigation Made Easy</span>
-                <svg class="hb-entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+              <a
+                class="hb-all"
+                href={h.href}
+                data-astro-reload
+                data-astro-prefetch="false"
+                aria-label={
+                  locale === "de" ? `${h.short} öffnen` : `Open ${h.short}`
+                }
+                title={
+                  locale === "de" ? `${h.short} öffnen` : `Open ${h.short}`
+                }
+              >
+                <span class="hb-entry-signature" aria-hidden="true">
+                  TechnoNavigation Made Easy
+                </span>
+                <svg
+                  class="hb-entry-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                </svg>
               </a>
             </div>
           </div>
         ))
       }
     </nav>
-
   </div>
 
   <!-- Mobile menu: same links as the sidebar -->
-  <nav class="hb-panel hb-menu" id="onocra-home-hb-menu" aria-label={t("ONOCRA navigation")} hidden>
+  <nav
+    class="hb-panel hb-menu"
+    id="onocra-home-hb-menu"
+    aria-label={t("ONOCRA navigation")}
+    hidden
+  >
     {
-      navigationItems.map((item) => (
+      navigationItems.map(item => (
         <a href={item.href}>
           <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
           <span>{item.label}</span>
@@ -589,7 +946,7 @@ const hubs = HUBS.map((h) => {
      page font. The former generic .hubbar button rule overrode .hb-pill. */
   .hubbar button.hb-pill {
     font-family: var(--font-manrope), Arial, sans-serif;
-    font-size: clamp(10px, .73vw, 11px);
+    font-size: clamp(10px, 0.73vw, 11px);
     font-weight: 700;
     color: #1d322b;
     cursor: pointer;
@@ -639,7 +996,11 @@ const hubs = HUBS.map((h) => {
     letter-spacing: -0.005em;
     white-space: nowrap;
     box-shadow: var(--on-shadow-sm);
-    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s,
+      transform 0.15s;
   }
   .hb-pill:hover {
     border-color: color-mix(in srgb, var(--hub) 55%, var(--hb-border));
@@ -762,7 +1123,9 @@ const hubs = HUBS.map((h) => {
     color: var(--hb-muted);
     opacity: 0;
     transform: translateX(-3px);
-    transition: opacity 0.12s, transform 0.12s;
+    transition:
+      opacity 0.12s,
+      transform 0.12s;
   }
   .hb-act:hover .hb-go,
   .hb-act:focus-visible .hb-go {
@@ -859,7 +1222,9 @@ const hubs = HUBS.map((h) => {
     font: inherit;
     font-size: 13.5px;
     box-shadow: var(--on-shadow-sm);
-    transition: width 0.2s, border-color 0.15s;
+    transition:
+      width 0.2s,
+      border-color 0.15s;
   }
   .hb-search input:focus {
     width: 260px;
@@ -907,7 +1272,9 @@ const hubs = HUBS.map((h) => {
     letter-spacing: 0.14em;
     color: var(--hb-brand);
   }
-  .hubbar .hb-panel[hidden] { display: none !important; }
+  .hubbar .hb-panel[hidden] {
+    display: none !important;
+  }
   .hb-menu {
     display: grid;
     gap: 2px;
@@ -1001,7 +1368,10 @@ const hubs = HUBS.map((h) => {
    * Logo left, utility buttons at top right, four hubs below/right.
    * Matches ivory site canvas; leaves are low-contrast decoration.
    * ------------------------------------------------------------- */
-  :root { --onocra-header-height: 150px; --onocra-sidebar-width: 188px; }
+  :root {
+    --onocra-header-height: 150px;
+    --onocra-sidebar-width: 188px;
+  }
   .hubbar {
     position: fixed;
     inset: 0 0 auto 0;
@@ -1011,7 +1381,7 @@ const hubs = HUBS.map((h) => {
     overflow: visible;
     background: linear-gradient(120deg, #fffaf0 0%, #fcfaf5 45%, #fbf7ed 100%);
     border-bottom: 1px solid #ded9cd;
-    box-shadow: 0 3px 12px rgba(47, 54, 37, .06);
+    box-shadow: 0 3px 12px rgba(47, 54, 37, 0.06);
     backdrop-filter: none;
     color: #173a2f;
   }
@@ -1020,161 +1390,481 @@ const hubs = HUBS.map((h) => {
     border-color: #3d4c49;
   }
   .hb-leaves {
-    position: absolute; top: 0; width: 140px; height: 142px;
-    fill: none; stroke: #a5ac7d; stroke-width: 1.3;
-    opacity: .27; pointer-events: none; z-index: 0;
+    position: absolute;
+    top: 0;
+    width: 140px;
+    height: 142px;
+    fill: none;
+    stroke: #a5ac7d;
+    stroke-width: 1.3;
+    opacity: 0.27;
+    pointer-events: none;
+    z-index: 0;
   }
-  .hb-leaves--left { left: 2px; top: -4px; width: 124px; height: 132px; transform: rotate(9deg); opacity: .3; }
-  .hb-leaves--right { right: -18px; top: 0; width: 156px; height: 148px; transform: scaleX(-1) rotate(8deg); }
-  .hb-leaves--mid { left: clamp(395px, 34vw, 520px); top: -6px; width: 112px; height: 118px; transform: rotate(7deg); opacity: .24; }
-  html[data-theme="dark"] .hb-leaves { opacity: .13; }
+  .hb-leaves--left {
+    left: 2px;
+    top: -4px;
+    width: 124px;
+    height: 132px;
+    transform: rotate(9deg);
+    opacity: 0.3;
+  }
+  .hb-leaves--right {
+    right: -18px;
+    top: 0;
+    width: 156px;
+    height: 148px;
+    transform: scaleX(-1) rotate(8deg);
+  }
+  .hb-leaves--mid {
+    left: clamp(395px, 34vw, 520px);
+    top: -6px;
+    width: 112px;
+    height: 118px;
+    transform: rotate(7deg);
+    opacity: 0.24;
+  }
+  html[data-theme="dark"] .hb-leaves {
+    opacity: 0.13;
+  }
   .hb-utility-row {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: space-between;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 10px clamp(16px, 3vw, 42px) 0 clamp(8px, 2vw, 22px);
-    gap: 12px; min-height: 0;
+    gap: 12px;
+    min-height: 0;
     pointer-events: none;
   }
-  .hb-logo { display: flex; align-items: center; justify-content: flex-start; min-width: 0; flex: 0 0 auto; z-index: 1; pointer-events: auto; }
+  .hb-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    flex: 0 0 auto;
+    z-index: 1;
+    pointer-events: auto;
+  }
   .hb-logo img {
-    display: block; width: clamp(420px, 39vw, 565px); height: auto;
-    max-height: 140px; max-width: none; object-fit: contain; object-position: left center;
+    display: block;
+    width: clamp(420px, 39vw, 565px);
+    height: auto;
+    max-height: 140px;
+    max-width: none;
+    object-fit: contain;
+    object-position: left center;
     /* Keep the pelican proportionally correct and visually centred. */
   }
   .hb-utility-row .hb-tools {
-    align-self: flex-start; margin: 0; gap: 11px; z-index: 6;
-    display: flex; flex: 0 0 auto; pointer-events: auto;
+    align-self: flex-start;
+    margin: 0;
+    gap: 11px;
+    z-index: 6;
+    display: flex;
+    flex: 0 0 auto;
+    pointer-events: auto;
   }
   .hb-utility-row .hb-icon {
-    display: inline-grid; place-items: center; height: 44px; width: 44px;
-    color: #132c27; border-radius: 50%; border: 1px solid #e7e1d5;
+    display: inline-grid;
+    place-items: center;
+    height: 44px;
+    width: 44px;
+    color: #132c27;
+    border-radius: 50%;
+    border: 1px solid #e7e1d5;
     background: #fffdfa;
-    box-shadow: 0 4px 8px rgba(37, 58, 40, .12), inset 0 1px 1px rgba(255,255,255,.98);
+    box-shadow:
+      0 4px 8px rgba(37, 58, 40, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.98);
   }
-  .hb-utility-row .hb-icon:hover { background: #f5f2e8; }
-  html[data-theme="dark"] .hb-utility-row .hb-icon { background: #25353a; color: #e9f2eb; border-color: #536662; }
-  .hb-search { position: relative; flex: 0 0 44px; height: 44px; }
-  .hb-search svg { left: 13px; width: 18px; height: 18px; z-index: 2; }
+  .hb-utility-row .hb-icon:hover {
+    background: #f5f2e8;
+  }
+  html[data-theme="dark"] .hb-utility-row .hb-icon {
+    background: #25353a;
+    color: #e9f2eb;
+    border-color: #536662;
+  }
+  .hb-search {
+    position: relative;
+    flex: 0 0 44px;
+    height: 44px;
+  }
+  .hb-search svg {
+    left: 13px;
+    width: 18px;
+    height: 18px;
+    z-index: 2;
+  }
   .hb-search input {
-    position: absolute; right: 0; top: 0;
-    width: 44px; height: 44px; border: 1px solid #e7e1d5;
-    border-radius: 999px; padding: 0 13px 0 41px;
-    background: #fffdfa; color: #153f33; cursor: text;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e7e1d5;
+    border-radius: 999px;
+    padding: 0 13px 0 41px;
+    background: #fffdfa;
+    color: #153f33;
+    cursor: text;
     font-size: 13px;
-    box-shadow: 0 4px 8px rgba(37, 58, 40, .12), inset 0 1px 1px rgba(255,255,255,.98);
-    transition: width .22s ease, box-shadow .22s ease;
+    box-shadow:
+      0 4px 8px rgba(37, 58, 40, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.98);
+    transition:
+      width 0.22s ease,
+      box-shadow 0.22s ease;
   }
-  .hb-search input::placeholder { color: transparent; }
-  .hb-search input:focus, .hb-search input:not(:placeholder-shown) {
-    width: min(250px, 70vw); border-color: #9cafa3;
-    box-shadow: 0 5px 16px rgba(33, 56, 44, .16);
-    outline: 2px solid #df9b44; outline-offset: 1px;
+  .hb-search input::placeholder {
+    color: transparent;
   }
-  .hb-search input:focus::placeholder { color: #65736d; }
-  html[data-theme="dark"] .hb-search input { background: #25353a; color: #eef3f1; border-color: #536662; }
-  .hb-menu-button { display: none !important; }
+  .hb-search input:focus,
+  .hb-search input:not(:placeholder-shown) {
+    width: min(250px, 70vw);
+    border-color: #9cafa3;
+    box-shadow: 0 5px 16px rgba(33, 56, 44, 0.16);
+    outline: 2px solid #df9b44;
+    outline-offset: 1px;
+  }
+  .hb-search input:focus::placeholder {
+    color: #65736d;
+  }
+  html[data-theme="dark"] .hb-search input {
+    background: #25353a;
+    color: #eef3f1;
+    border-color: #536662;
+  }
+  .hb-menu-button {
+    display: none !important;
+  }
   .hb-nav-row {
-    position: absolute; right: clamp(16px, 2vw, 32px); bottom: 24px;
+    position: absolute;
+    right: clamp(16px, 2vw, 32px);
+    bottom: 24px;
     left: max(640px, 45vw);
-    padding: 0; z-index: 5;
-    display: flex; justify-content: flex-end;
+    padding: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: flex-end;
   }
   .hb-hubs {
-    display: flex; width: auto; max-width: 100%; gap: 6px;
-    justify-content: flex-end; align-items: center;
+    display: flex;
+    width: auto;
+    max-width: 100%;
+    gap: 6px;
+    justify-content: flex-end;
+    align-items: center;
   }
-  .hb-hub { position: relative; min-width: 0; flex: 0 0 auto; }
+  .hb-hub {
+    position: relative;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
   .hubbar button.hb-pill {
-    display: inline-flex; width: auto; min-width: 0; height: 49px;
-    align-items: center; justify-content: center; gap: 5px;
+    display: inline-flex;
+    width: auto;
+    min-width: 0;
+    height: 49px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     padding: 4px 10px 4px 5px;
     font-family: var(--font-manrope), Arial, sans-serif;
-    font-size: clamp(11px, .8vw, 12px); font-weight: 700;
-    letter-spacing: -.025em; line-height: 1.1; white-space: nowrap;
-    background: linear-gradient(165deg,#fffefa 0%,#fcfbf8 55%,#ebe8df 100%);
-    border: 1px solid #e0d8c7; border-bottom: 2px solid #d2c8b6;
-    border-radius: 26px; color: #1d322b;
-    box-shadow: 0 4px 0 rgba(121, 110, 84, .09), 0 7px 12px rgba(55, 51, 37, .13), inset 0 2px 1px #fff;
-    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    font-size: clamp(11px, 0.8vw, 12px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    white-space: nowrap;
+    background: linear-gradient(165deg, #fffefa 0%, #fcfbf8 55%, #ebe8df 100%);
+    border: 1px solid #e0d8c7;
+    border-bottom: 2px solid #d2c8b6;
+    border-radius: 26px;
+    color: #1d322b;
+    box-shadow:
+      0 4px 0 rgba(121, 110, 84, 0.09),
+      0 7px 12px rgba(55, 51, 37, 0.13),
+      inset 0 2px 1px #fff;
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease,
+      border-color 0.16s ease;
   }
-  .hb-pill:hover,.hb-pill:focus-visible {
+  .hb-pill:hover,
+  .hb-pill:focus-visible {
     transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--hub) 35%, #ded4c2);
-    box-shadow: 0 5px 0 rgba(121,110,84,.09),0 10px 16px rgba(55,51,37,.19),inset 0 2px 1px #fff;
+    box-shadow:
+      0 5px 0 rgba(121, 110, 84, 0.09),
+      0 10px 16px rgba(55, 51, 37, 0.19),
+      inset 0 2px 1px #fff;
   }
-  .hb-pill[aria-expanded="true"] { background: linear-gradient(165deg,#fffefa,#e8f2eb); border-color: var(--hub); }
-  .hb-pill.is-active { border-color: color-mix(in srgb, var(--hub) 35%, #e0d8c7); box-shadow: 0 4px 12px rgba(40,63,52,.18); }
-  .hb-ico { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; }
-  .hb-ico svg { width: 17px; height: 17px; }
-  .hb-name { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
-  .hb-chev { width: 14px !important; height: 14px !important; flex: 0 0 14px; }
-  .hubbar .hb-drop { z-index: 155; top: calc(100% + 10px); }
+  .hb-pill[aria-expanded="true"] {
+    background: linear-gradient(165deg, #fffefa, #e8f2eb);
+    border-color: var(--hub);
+  }
+  .hb-pill.is-active {
+    border-color: color-mix(in srgb, var(--hub) 35%, #e0d8c7);
+    box-shadow: 0 4px 12px rgba(40, 63, 52, 0.18);
+  }
+  .hb-ico {
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+  .hb-ico svg {
+    width: 17px;
+    height: 17px;
+  }
+  .hb-name {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+  .hb-chev {
+    width: 14px !important;
+    height: 14px !important;
+    flex: 0 0 14px;
+  }
+  .hubbar .hb-drop {
+    z-index: 155;
+    top: calc(100% + 10px);
+  }
   html[data-theme="dark"] .hb-pill {
-    color: #ecf6f1; border-color: #40554c; border-bottom-color: #33483e;
+    color: #ecf6f1;
+    border-color: #40554c;
+    border-bottom-color: #33483e;
     background: linear-gradient(165deg, #34473f, #27362f);
-    box-shadow: 0 4px 12px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.08);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.08);
   }
   /* Header never masks anchor navigation; root padding is adjusted by Layout. */
-  html:has(.hubbar) { scroll-padding-top: calc(var(--onocra-header-height) + 12px); }
+  html:has(.hubbar) {
+    scroll-padding-top: calc(var(--onocra-header-height) + 12px);
+  }
 
   /* Standard laptops: compress pills enough to preserve a visible logo-to-nav gap. */
   @media (min-width: 1361px) and (max-width: 1500px) {
-    .hb-nav-row { left: max(690px, 49vw); bottom: 22px; }
-    .hb-hubs { gap: 5px; }
-    .hubbar button.hb-pill { font-size: 11px; gap: 5px; padding: 4px 8px 4px 5px; }
-    .hb-ico { width: 28px; height: 28px; flex-basis: 28px; }
-    .hb-ico svg { width: 16px; height: 16px; }
-    .hb-chev { width: 12px !important; height: 12px !important; flex-basis: 12px; }
+    .hb-nav-row {
+      left: max(690px, 49vw);
+      bottom: 22px;
+    }
+    .hb-hubs {
+      gap: 5px;
+    }
+    .hubbar button.hb-pill {
+      font-size: 11px;
+      gap: 5px;
+      padding: 4px 8px 4px 5px;
+    }
+    .hb-ico {
+      width: 28px;
+      height: 28px;
+      flex-basis: 28px;
+    }
+    .hb-ico svg {
+      width: 16px;
+      height: 16px;
+    }
+    .hb-chev {
+      width: 12px !important;
+      height: 12px !important;
+      flex-basis: 12px;
+    }
   }
 
   /* Medium desktops: keep large identity at top, add one full-width hub row below. */
   @media (min-width: 900px) and (max-width: 1360px) {
-    :root { --onocra-header-height: 166px; }
-    .hb-utility-row { padding: 8px 18px 0 14px; }
-    .hb-logo img { width: clamp(360px, 39vw, 500px); height: auto; max-height: 124px; }
-    .hb-nav-row { left: auto; right: 16px; bottom: 19px; }
-    .hb-hubs { gap: 5px; }
-    .hubbar button.hb-pill { height: 43px; font-size: 11px; gap: 5px; padding: 4px 8px 4px 5px; }
-    .hb-ico { flex-basis: 27px; width: 27px; height: 27px; }
-    .hb-ico svg { width: 16px; height: 16px; }
-    .hb-chev { width: 12px !important; height: 12px !important; flex-basis: 12px; }
+    :root {
+      --onocra-header-height: 166px;
+    }
+    .hb-utility-row {
+      padding: 8px 18px 0 14px;
+    }
+    .hb-logo img {
+      width: clamp(360px, 39vw, 500px);
+      height: auto;
+      max-height: 124px;
+    }
+    .hb-nav-row {
+      left: auto;
+      right: 16px;
+      bottom: 19px;
+    }
+    .hb-hubs {
+      gap: 5px;
+    }
+    .hubbar button.hb-pill {
+      height: 43px;
+      font-size: 11px;
+      gap: 5px;
+      padding: 4px 8px 4px 5px;
+    }
+    .hb-ico {
+      flex-basis: 27px;
+      width: 27px;
+      height: 27px;
+    }
+    .hb-ico svg {
+      width: 16px;
+      height: 16px;
+    }
+    .hb-chev {
+      width: 12px !important;
+      height: 12px !important;
+      flex-basis: 12px;
+    }
   }
   @media (max-width: 899px) {
-    :root { --onocra-header-height: 168px; }
-    .hubbar { height: var(--onocra-header-height); }
-    .hb-utility-row { padding: 8px 12px 0; height: 75px; min-height: 0; }
-    .hb-logo img { width: clamp(210px, 39vw, 340px); height: auto; max-height: 74px; }
-    .hb-leaves--mid { display: none; }
-    .hb-utility-row .hb-tools { gap: 7px; }
-    .hb-utility-row .hb-icon, .hb-search, .hb-search input { width: 36px; height: 36px; flex-basis: 36px; }
-    .hb-search svg { width: 16px; height: 16px; left: 10px; }
-    .hb-search input:focus { width: min(210px, 62vw); }
-    .hb-menu-button { display: inline-grid !important; }
-    .hb-nav-row { position: absolute; left: 10px; right: 10px; bottom: 9px; padding: 0; }
-    .hb-hubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 7px; }
-    .hb-hub { position: static; }
-    .hubbar button.hb-pill { width: 100%; height: 36px; padding: 3px 8px; justify-content: flex-start; font-size: 11px; }
-    .hb-ico { flex: 0 0 24px; width: 24px; height: 24px; }
-    .hb-ico svg { width: 16px; height: 16px; }
-    .hb-chev { margin-left: auto; }
-    .hubbar .hb-drop { top: 100%; left: 8px; right: 8px; width: auto; }
-    .hb-leaves { width: 84px; height: 84px; opacity: .18; }
+    :root {
+      --onocra-header-height: 168px;
+    }
+    .hubbar {
+      height: var(--onocra-header-height);
+    }
+    .hb-utility-row {
+      padding: 8px 12px 0;
+      height: 75px;
+      min-height: 0;
+    }
+    .hb-logo img {
+      width: clamp(210px, 39vw, 340px);
+      height: auto;
+      max-height: 74px;
+    }
+    .hb-leaves--mid {
+      display: none;
+    }
+    .hb-utility-row .hb-tools {
+      gap: 7px;
+    }
+    .hb-utility-row .hb-icon,
+    .hb-search,
+    .hb-search input {
+      width: 36px;
+      height: 36px;
+      flex-basis: 36px;
+    }
+    .hb-search svg {
+      width: 16px;
+      height: 16px;
+      left: 10px;
+    }
+    .hb-search input:focus {
+      width: min(210px, 62vw);
+    }
+    .hb-menu-button {
+      display: inline-grid !important;
+    }
+    .hb-nav-row {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      padding: 0;
+    }
+    .hb-hubs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      gap: 7px;
+    }
+    .hb-hub {
+      position: static;
+    }
+    .hubbar button.hb-pill {
+      width: 100%;
+      height: 36px;
+      padding: 3px 8px;
+      justify-content: flex-start;
+      font-size: 11px;
+    }
+    .hb-ico {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+    }
+    .hb-ico svg {
+      width: 16px;
+      height: 16px;
+    }
+    .hb-chev {
+      margin-left: auto;
+    }
+    .hubbar .hb-drop {
+      top: 100%;
+      left: 8px;
+      right: 8px;
+      width: auto;
+    }
+    .hb-leaves {
+      width: 84px;
+      height: 84px;
+      opacity: 0.18;
+    }
   }
   @media (max-width: 510px) {
-    :root { --onocra-header-height: 161px; }
-    .hb-utility-row { padding: 6px 8px 0; }
-    .hb-logo img { width: clamp(160px, 41vw, 220px); height: auto; max-height: 62px; }
-    .hb-utility-row .hb-tools { gap: 5px; }
-    .hb-utility-row .hb-icon, .hb-search, .hb-search input { width: 32px; height: 32px; flex-basis: 32px; }
-    .hb-search svg { left: 8px; }
-    .hubbar button.hb-pill { font-size: 10px; gap: 4px; padding: 3px 5px; }
-    .hb-ico { flex-basis: 23px; width: 23px; height: 23px; }
-    .hb-ico svg { width: 14px; height: 14px; }
-    .hb-chev { width: 11px !important; height: 11px !important; }
+    :root {
+      --onocra-header-height: 161px;
+    }
+    .hb-utility-row {
+      padding: 6px 8px 0;
+    }
+    .hb-logo img {
+      width: clamp(160px, 41vw, 220px);
+      height: auto;
+      max-height: 62px;
+    }
+    .hb-utility-row .hb-tools {
+      gap: 5px;
+    }
+    .hb-utility-row .hb-icon,
+    .hb-search,
+    .hb-search input {
+      width: 32px;
+      height: 32px;
+      flex-basis: 32px;
+    }
+    .hb-search svg {
+      left: 8px;
+    }
+    .hubbar button.hb-pill {
+      font-size: 10px;
+      gap: 4px;
+      padding: 3px 5px;
+    }
+    .hb-ico {
+      flex-basis: 23px;
+      width: 23px;
+      height: 23px;
+    }
+    .hb-ico svg {
+      width: 14px;
+      height: 14px;
+    }
+    .hb-chev {
+      width: 11px !important;
+      height: 11px !important;
+    }
   }
-  @media (min-width: 900px) { .hb-menu { display: none !important; } }
+  @media (min-width: 900px) {
+    .hb-menu {
+      display: none !important;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hb-pill, .hb-search input { transition: none !important; }
+    .hb-pill,
+    .hb-search input {
+      transition: none !important;
+    }
   }
 
   /* =============================================================
@@ -1206,16 +1896,27 @@ const hubs = HUBS.map((h) => {
     margin: 0 3px 8px;
     color: var(--hb-text);
   }
-  .hubbar .hb-actions { gap: 1px; }
+  .hubbar .hb-actions {
+    gap: 1px;
+  }
   .hubbar .hb-act {
     grid-template-columns: 28px minmax(0, 1fr) 12px;
     gap: 8px;
     padding: 6px 5px;
     min-height: 42px;
   }
-  .hubbar .hb-act-ico { width: 28px; height: 28px; border-radius: 8px; }
-  .hubbar .hb-act-ico svg { width: 15px; height: 15px; }
-  .hubbar .hb-act-txt { min-width: 0; }
+  .hubbar .hb-act-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+  .hubbar .hb-act-ico svg {
+    width: 15px;
+    height: 15px;
+  }
+  .hubbar .hb-act-txt {
+    min-width: 0;
+  }
   .hubbar .hb-act-txt strong {
     font-family: var(--font-manrope), Arial, sans-serif;
     font-size: 10.5px;
@@ -1231,10 +1932,23 @@ const hubs = HUBS.map((h) => {
     color: var(--hb-muted);
     overflow-wrap: anywhere;
   }
-  .hubbar .hb-go { width: 12px !important; height: 12px !important; }
-  .hubbar .hb-extras { gap: 5px; margin: 7px 3px 0; padding-top: 8px; }
-  .hubbar .hb-extras > span { font-size: 9.5px; letter-spacing: .055em; }
-  .hubbar .hb-extras a { font-size: 10px; padding: 5px 7px; }
+  .hubbar .hb-go {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  .hubbar .hb-extras {
+    gap: 5px;
+    margin: 7px 3px 0;
+    padding-top: 8px;
+  }
+  .hubbar .hb-extras > span {
+    font-size: 9.5px;
+    letter-spacing: 0.055em;
+  }
+  .hubbar .hb-extras a {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
   .hubbar .hb-all {
     margin: 7px 3px 0;
     padding-top: 9px;
@@ -1276,7 +1990,9 @@ const hubs = HUBS.map((h) => {
     background: linear-gradient(165deg, #344c48, #223937);
     border-color: #60776b;
     border-bottom-color: #486157;
-    box-shadow: 0 3px 9px rgba(0,0,0,.28), inset 0 1px 1px rgba(255,255,255,.11);
+    box-shadow:
+      0 3px 9px rgba(0, 0, 0, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.11);
   }
   html[data-theme="dark"] .hubbar button.hb-pill:hover,
   html[data-theme="dark"] .hubbar button.hb-pill[aria-expanded="true"] {
@@ -1285,27 +2001,43 @@ const hubs = HUBS.map((h) => {
   }
   html[data-theme="dark"] .hubbar .hb-ico {
     color: #b7e2d0;
-    background: rgba(172, 224, 201, .13);
+    background: rgba(172, 224, 201, 0.13);
   }
-  html[data-theme="dark"] .hubbar .hb-chev { color: #e0ebe5; }
+  html[data-theme="dark"] .hubbar .hb-chev {
+    color: #e0ebe5;
+  }
   html[data-theme="dark"] .hubbar .hb-drop {
     background: #20383a;
-    box-shadow: 0 18px 36px rgba(0,0,0,.48);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
   }
   html[data-theme="dark"] .hubbar .hb-drop-title,
-  html[data-theme="dark"] .hubbar .hb-act-txt strong { color: #f3f7f5; }
+  html[data-theme="dark"] .hubbar .hb-act-txt strong {
+    color: #f3f7f5;
+  }
   html[data-theme="dark"] .hubbar .hb-act-txt span,
-  html[data-theme="dark"] .hubbar .hb-extras > span { color: #cbdbd5; }
-  html[data-theme="dark"] .hubbar .hb-extras a { background: #294746; border-color: #5d7970; }
-  html[data-theme="dark"] .hubbar .hb-all { color: #b8e7d1; }
+  html[data-theme="dark"] .hubbar .hb-extras > span {
+    color: #cbdbd5;
+  }
+  html[data-theme="dark"] .hubbar .hb-extras a {
+    background: #294746;
+    border-color: #5d7970;
+  }
+  html[data-theme="dark"] .hubbar .hb-all {
+    color: #b8e7d1;
+  }
   html[data-theme="dark"] .hubbar .hb-utility-row .hb-icon,
   html[data-theme="dark"] .hubbar .hb-search input {
     background: #2b4946;
     color: #f3f7f5;
     border-color: #67817a;
   }
-  html[data-theme="dark"] .hubbar .hb-search svg { color: #e0eae6; }
-  html[data-theme="dark"] .hubbar .hb-leaves { stroke: #a8bba1; opacity: .30; }
+  html[data-theme="dark"] .hubbar .hb-search svg {
+    color: #e0eae6;
+  }
+  html[data-theme="dark"] .hubbar .hb-leaves {
+    stroke: #a8bba1;
+    opacity: 0.3;
+  }
 
   /* Small-screen dropdowns span the available width; vertical scroll
      keeps their last entry reachable, even in landscape orientation. */
@@ -1318,10 +2050,14 @@ const hubs = HUBS.map((h) => {
     }
   }
   @media (max-width: 510px) {
-    .hubbar .hb-drop { padding: 10px; }
-    .hubbar .hb-act { min-height: 38px; padding: 4px 5px; }
+    .hubbar .hb-drop {
+      padding: 10px;
+    }
+    .hubbar .hb-act {
+      min-height: 38px;
+      padding: 4px 5px;
+    }
   }
-
 
   /* BP10 — botanical detail restored from the approved blueprint.
      Filled sage leaves and tiny gold berries, not faint wireframe outlines.
@@ -1334,7 +2070,7 @@ const hubs = HUBS.map((h) => {
     pointer-events: none;
     z-index: 0;
     overflow: visible;
-    opacity: .82;
+    opacity: 0.82;
     fill: none;
     stroke: none;
   }
@@ -1347,27 +2083,31 @@ const hubs = HUBS.map((h) => {
   .hubbar .hb-leaves .hb-sprig-leaves path {
     fill: #bac5a1;
     stroke: #9eaa86;
-    stroke-width: .75px;
+    stroke-width: 0.75px;
     stroke-linejoin: round;
   }
-  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) { fill: #d2d8ba; }
-  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(4n) { fill: #aab993; }
+  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) {
+    fill: #d2d8ba;
+  }
+  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(4n) {
+    fill: #aab993;
+  }
   .hubbar .hb-leaves .hb-sprig-veins path {
     fill: none;
     stroke: #899b78;
-    stroke-width: .65px;
-    opacity: .58;
+    stroke-width: 0.65px;
+    opacity: 0.58;
   }
   .hubbar .hb-leaves .hb-sprig-berries circle {
     fill: #c9ad74;
     stroke: #b59a66;
-    stroke-width: .5px;
+    stroke-width: 0.5px;
   }
   .hubbar svg.hb-leaves--left {
     left: -28px;
     top: -5px;
     transform: rotate(8deg);
-    opacity: .77;
+    opacity: 0.77;
   }
   .hubbar svg.hb-leaves--mid {
     left: clamp(440px, 37vw, 610px);
@@ -1375,7 +2115,7 @@ const hubs = HUBS.map((h) => {
     width: 142px;
     height: 143px;
     transform: rotate(-11deg) scaleX(-1);
-    opacity: .88;
+    opacity: 0.88;
   }
   .hubbar svg.hb-leaves--right {
     right: -28px;
@@ -1383,58 +2123,113 @@ const hubs = HUBS.map((h) => {
     width: 183px;
     height: 161px;
     transform: rotate(-7deg) scaleX(-1);
-    opacity: .76;
+    opacity: 0.76;
   }
   /* A slightly stronger olive-grey divider follows the approved BP. */
   .hubbar {
     border-bottom: 3px solid #a6aa8f;
-    box-shadow: 0 3px 12px rgba(47, 54, 37, .09);
+    box-shadow: 0 3px 12px rgba(47, 54, 37, 0.09);
   }
   html[data-theme="dark"] .hubbar {
     border-bottom: 3px solid #6e8578;
   }
-  html[data-theme="dark"] .hubbar svg.hb-leaves { opacity: .55; }
+  html[data-theme="dark"] .hubbar svg.hb-leaves {
+    opacity: 0.55;
+  }
   html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-leaves path {
     fill: #92ad99;
     stroke: #b0c6af;
   }
-  html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) { fill: #829c84; }
-  html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-berries circle { fill: #ceb477; }
-  @media (max-width: 899px) {
-    .hubbar svg.hb-leaves--mid { display: none; }
-    .hubbar svg.hb-leaves--left { width: 90px; height: 82px; left: -22px; top: -6px; opacity: .35; }
-    .hubbar svg.hb-leaves--right { width: 98px; height: 94px; right: -20px; opacity: .4; }
+  html[data-theme="dark"]
+    .hubbar
+    .hb-leaves
+    .hb-sprig-leaves
+    path:nth-child(3n) {
+    fill: #829c84;
   }
-
+  html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-berries circle {
+    fill: #ceb477;
+  }
+  @media (max-width: 899px) {
+    .hubbar svg.hb-leaves--mid {
+      display: none;
+    }
+    .hubbar svg.hb-leaves--left {
+      width: 90px;
+      height: 82px;
+      left: -22px;
+      top: -6px;
+      opacity: 0.35;
+    }
+    .hubbar svg.hb-leaves--right {
+      width: 98px;
+      height: 94px;
+      right: -20px;
+      opacity: 0.4;
+    }
+  }
 
   /* BP11 — MOBILE ONLY: compact fixed header, desktop BP10 untouched.
      Keep two full-label hub rows, accessible controls and approved leaves. */
   @media (max-width: 899px) {
-    :root { --onocra-header-height: 156px; }
-    .hubbar { height: var(--onocra-header-height); }
-    .hubbar .hb-utility-row { height: 67px; padding-top: 5px; }
-    .hubbar .hb-logo img { max-height: 62px; }
-    .hubbar .hb-nav-row { bottom: 7px; }
-    .hubbar .hb-hubs { gap: 6px; }
-    .hubbar button.hb-pill { height: 35px; }
+    :root {
+      --onocra-header-height: 156px;
+    }
+    .hubbar {
+      height: var(--onocra-header-height);
+    }
+    .hubbar .hb-utility-row {
+      height: 67px;
+      padding-top: 5px;
+    }
+    .hubbar .hb-logo img {
+      max-height: 62px;
+    }
+    .hubbar .hb-nav-row {
+      bottom: 7px;
+    }
+    .hubbar .hb-hubs {
+      gap: 6px;
+    }
+    .hubbar button.hb-pill {
+      height: 35px;
+    }
   }
   @media (max-width: 510px) {
-    :root { --onocra-header-height: 149px; }
-    .hubbar .hb-utility-row { height: 64px; padding-top: 4px; }
-    .hubbar .hb-logo img { max-height: 58px; }
-    .hubbar .hb-nav-row { bottom: 6px; }
-    .hubbar .hb-hubs { gap: 5px; }
-    .hubbar button.hb-pill { height: 34px; }
+    :root {
+      --onocra-header-height: 149px;
+    }
+    .hubbar .hb-utility-row {
+      height: 64px;
+      padding-top: 4px;
+    }
+    .hubbar .hb-logo img {
+      max-height: 58px;
+    }
+    .hubbar .hb-nav-row {
+      bottom: 6px;
+    }
+    .hubbar .hb-hubs {
+      gap: 5px;
+    }
+    .hubbar button.hb-pill {
+      height: 34px;
+    }
   }
-
 </style>
 
 <style is:global>
   /* BP30: one intact artwork per theme. No masks or duplicate logo layers. */
-  .hubbar .hb-logo .hb-logo-light { display: block; }
-  .hubbar .hb-logo .hb-logo-dark { display: none; }
+  .hubbar .hb-logo .hb-logo-light {
+    display: block;
+  }
+  .hubbar .hb-logo .hb-logo-dark {
+    display: none;
+  }
   html[data-theme="dark"] .hubbar .hb-logo .hb-logo-light,
-  html.dark .hubbar .hb-logo .hb-logo-light { display: none; }
+  html.dark .hubbar .hb-logo .hb-logo-light {
+    display: none;
+  }
   html[data-theme="dark"] .hubbar .hb-logo .hb-logo-dark,
   html.dark .hubbar .hb-logo .hb-logo-dark {
     display: block;
@@ -1457,19 +2252,26 @@ const hubs = HUBS.map((h) => {
 <script>
   // One delegated set of listeners for the whole site. The guard stops double-binding,
   // and delegation keeps everything working after ClientRouter page swaps.
-  const w = window as unknown as { __onocraHubBar?: boolean; __theme?: { value: string } };
+  const w = window as unknown as {
+    __onocraHubBar?: boolean;
+    __theme?: { value: string };
+  };
   if (!w.__onocraHubBar) {
     w.__onocraHubBar = true;
 
     const closeAll = (except?: Element | null) => {
-      document.querySelectorAll<HTMLElement>('[data-hb-toggle][aria-expanded="true"]').forEach((btn) => {
-        if (btn === except) return;
-        btn.setAttribute("aria-expanded", "false");
-        document.getElementById(btn.getAttribute("aria-controls") || "")?.setAttribute("hidden", "");
-      });
+      document
+        .querySelectorAll<HTMLElement>('[data-hb-toggle][aria-expanded="true"]')
+        .forEach(btn => {
+          if (btn === except) return;
+          btn.setAttribute("aria-expanded", "false");
+          document
+            .getElementById(btn.getAttribute("aria-controls") || "")
+            ?.setAttribute("hidden", "");
+        });
     };
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", e => {
       const target = e.target as HTMLElement;
 
       const toggle = target.closest<HTMLElement>("[data-hb-toggle]");
@@ -1478,7 +2280,9 @@ const hubs = HUBS.map((h) => {
         closeAll();
         if (!wasOpen) {
           toggle.setAttribute("aria-expanded", "true");
-          document.getElementById(toggle.getAttribute("aria-controls") || "")?.removeAttribute("hidden");
+          document
+            .getElementById(toggle.getAttribute("aria-controls") || "")
+            ?.removeAttribute("hidden");
         }
         return;
       }
@@ -1489,12 +2293,15 @@ const hubs = HUBS.map((h) => {
       }
 
       // clicking a link inside a panel, or anywhere outside one, closes the open panel
-      if (target.closest(".hb-panel a") || !target.closest(".hb-panel")) closeAll();
+      if (target.closest(".hb-panel a") || !target.closest(".hb-panel"))
+        closeAll();
     });
 
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
-      const open = document.querySelector<HTMLElement>('[data-hb-toggle][aria-expanded="true"]');
+      const open = document.querySelector<HTMLElement>(
+        '[data-hb-toggle][aria-expanded="true"]'
+      );
       closeAll();
       open?.focus();
     });
@@ -1504,285 +2311,401 @@ const hubs = HUBS.map((h) => {
 </script>
 
 <style is:global>
-/* =========================================================
+  /* =========================================================
    HOME HEADER — Phones/Internet locked visual parity
    Preserves the existing homepage ONOCRA logo artwork exactly.
    Changes only layout, button treatment, botanicals and sidebar styling.
    ========================================================= */
 
-/* Compact header rhythm: remove unnecessary vertical gaps while retaining
+  /* Compact header rhythm: remove unnecessary vertical gaps while retaining
    the complete existing ONOCRA brand artwork. */
-:root {
-  --onocra-header-height: 116px !important;
-}
-
-.hubbar {
-  height: var(--onocra-header-height) !important;
-  min-height: 0 !important;
-  overflow: visible !important;
-}
-
-.hubbar .hb-utility-row {
-  height: 64px !important;
-  min-height: 0 !important;
-  padding: 4px 18px 0 12px !important;
-  align-items: flex-start !important;
-  position: relative !important;
-  z-index: 12 !important;
-}
-
-/* Logo asset/path/content stays exactly as supplied. Only remove spare wrapper space. */
-.hubbar .hb-logo {
-  margin: 0 !important;
-  padding: 0 !important;
-  align-self: flex-start !important;
-}
-.hubbar .hb-logo img {
-  width: clamp(255px, 25vw, 385px) !important;
-  height: auto !important;
-  max-height: 76px !important;
-  object-fit: contain !important;
-  object-position: left top !important;
-  margin: 0 !important;
-}
-
-.hubbar .hb-utility-row .hb-tools {
-  top: 8px !important;
-  right: 18px !important;
-  gap: 6px !important;
-  z-index: 30 !important;
-}
-.hubbar .hb-search,
-.hubbar .hb-utility-row .hb-icon {
-  height: 32px !important;
-  min-height: 32px !important;
-}
-.hubbar .hb-icon {
-  width: 32px !important;
-  flex-basis: 32px !important;
-}
-.hubbar .hb-search {
-  width: 34px !important;
-  flex-basis: 34px !important;
-}
-.hubbar .hb-search:focus-within {
-  width: 175px !important;
-  flex-basis: 175px !important;
-}
-
-/* Same flowing botanical ribbon used on the locked Phones header. */
-.hubbar .hb-botanical-ribbon {
-  position: absolute !important;
-  left: clamp(270px, 27vw, 420px) !important;
-  right: 230px !important;
-  top: 0 !important;
-  width: auto !important;
-  height: 100px !important;
-  opacity: .67 !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-  overflow: visible !important;
-}
-
-/* Phones-style sprig placement. */
-.hubbar svg.hb-leaves--left {
-  left: -28px !important;
-  top: 6px !important;
-  width: 160px !important;
-  height: 132px !important;
-  transform: rotate(31deg) scaleX(-1) !important;
-  opacity: .53 !important;
-}
-.hubbar svg.hb-leaves--mid {
-  left: clamp(365px, 33vw, 550px) !important;
-  top: -54px !important;
-  width: 178px !important;
-  height: 174px !important;
-  transform: rotate(48deg) !important;
-  opacity: .50 !important;
-}
-.hubbar svg.hb-leaves--right {
-  right: 21% !important;
-  top: 36px !important;
-  width: 118px !important;
-  height: 102px !important;
-  transform: rotate(-67deg) scaleX(-1) !important;
-  opacity: .34 !important;
-}
-
-/* Move the navigation closer to the utility row and eliminate the old large gap. */
-.hubbar .hb-nav-row {
-  position: absolute !important;
-  left: auto !important;
-  right: 50px !important;
-  top: 69px !important;
-  bottom: auto !important;
-  width: auto !important;
-  padding: 0 !important;
-  z-index: 30 !important;
-}
-.hubbar .hb-hubs {
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: flex-end !important;
-  gap: 7px !important;
-}
-
-/* Keep the homepage's four hub destinations, but render them with the same
-   raised ivory/sage button language as Phones HOME/FIX/DECODE/COMPARE/CHOOSE. */
-.hubbar button.hb-pill {
-  height: 31px !important;
-  min-height: 31px !important;
-  padding: 0 10px !important;
-  gap: 5px !important;
-  border-radius: 9px !important;
-  border: 1px solid #b7c9ba !important;
-  background: linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%) !important;
-  box-shadow: 0 3px 0 #c8b98e, 0 7px 12px -8px #183f31aa, inset 0 1px 0 #fff !important;
-  color: #245542 !important;
-  font: 800 10.5px/1 var(--font-manrope),Arial,sans-serif !important;
-  letter-spacing: .02em !important;
-  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, color .14s ease !important;
-}
-.hubbar button.hb-pill:hover,
-.hubbar button.hb-pill[aria-expanded="true"],
-.hubbar button.hb-pill.is-active {
-  transform: translateY(-1px) !important;
-  border-color: #7fa78d !important;
-  color: #bd581d !important;
-  background: linear-gradient(180deg,#fffef8 0%,#f3eee1 100%) !important;
-  box-shadow: 0 4px 0 #bfa96f, 0 10px 16px -10px #183f31cc, inset 0 1px 0 #fff !important;
-}
-.hubbar .hb-ico {
-  width: 20px !important;
-  height: 20px !important;
-  background: transparent !important;
-  border-radius: 5px !important;
-}
-.hubbar .hb-ico svg {
-  width: 14px !important;
-  height: 14px !important;
-}
-.hubbar .hb-chev {
-  width: 11px !important;
-  height: 11px !important;
-  color: #c66c31 !important;
-}
-
-/* Phone-style dropdown finish, with tighter vertical rhythm. */
-.hubbar .hb-drop {
-  top: calc(100% + 8px) !important;
-  width: 285px !important;
-  padding: 12px 12px 10px !important;
-  border: 1px solid #aebfaf !important;
-  border-top: 3px solid var(--hub) !important;
-  border-radius: 13px 4px 13px 13px !important;
-  background: rgba(255,252,244,.985) !important;
-  box-shadow: 0 18px 34px -16px #18372ec7, 0 3px 0 #d5c28f !important;
-}
-.hubbar .hb-drop-title { margin: 0 5px 7px !important; }
-.hubbar .hb-actions { gap: 1px !important; }
-.hubbar .hb-act { padding: 6px 7px !important; gap: 9px !important; }
-.hubbar .hb-act-ico { width: 31px !important; height: 31px !important; }
-.hubbar .hb-act-txt strong { font-size: 12.5px !important; }
-.hubbar .hb-act-txt span { font-size: 10px !important; }
-.hubbar .hb-extras { margin-top: 6px !important; padding-top: 6px !important; }
-
-/* Homepage sidebar — import Phones flat-button rhythm without duplicating or
-   replacing the existing homepage navigation/content. */
-@media (min-width: 900px) {
-  html:has(.hubbar) .onocra-sidebar {
-    width: 156px !important;
-    background: rgba(250,248,239,.94) !important;
-    border-right: 1px solid rgba(113,145,124,.28) !important;
-    box-shadow: 8px 0 22px -20px rgba(25,58,47,.35) !important;
+  :root {
+    --onocra-header-height: 116px !important;
   }
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-inner {
-    padding: 8px 7px 12px !important;
+
+  .hubbar {
+    height: var(--onocra-header-height) !important;
+    min-height: 0 !important;
+    overflow: visible !important;
   }
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav {
+
+  .hubbar .hb-utility-row {
+    height: 64px !important;
+    min-height: 0 !important;
+    padding: 4px 18px 0 12px !important;
+    align-items: flex-start !important;
+    position: relative !important;
+    z-index: 12 !important;
+  }
+
+  /* Logo asset/path/content stays exactly as supplied. Only remove spare wrapper space. */
+  .hubbar .hb-logo {
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: flex-start !important;
+  }
+  .hubbar .hb-logo img {
+    width: clamp(255px, 25vw, 385px) !important;
+    height: auto !important;
+    max-height: 76px !important;
+    object-fit: contain !important;
+    object-position: left top !important;
+    margin: 0 !important;
+  }
+
+  .hubbar .hb-utility-row .hb-tools {
+    top: 8px !important;
+    right: 18px !important;
+    gap: 6px !important;
+    z-index: 30 !important;
+  }
+  .hubbar .hb-search,
+  .hubbar .hb-utility-row .hb-icon {
+    height: 32px !important;
+    min-height: 32px !important;
+  }
+  .hubbar .hb-icon {
+    width: 32px !important;
+    flex-basis: 32px !important;
+  }
+  .hubbar .hb-search {
+    width: 34px !important;
+    flex-basis: 34px !important;
+  }
+  .hubbar .hb-search:focus-within {
+    width: 175px !important;
+    flex-basis: 175px !important;
+  }
+
+  /* Same flowing botanical ribbon used on the locked Phones header. */
+  .hubbar .hb-botanical-ribbon {
+    position: absolute !important;
+    left: clamp(270px, 27vw, 420px) !important;
+    right: 230px !important;
+    top: 0 !important;
+    width: auto !important;
+    height: 100px !important;
+    opacity: 0.67 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    overflow: visible !important;
+  }
+
+  /* Phones-style sprig placement. */
+  .hubbar svg.hb-leaves--left {
+    left: -28px !important;
+    top: 6px !important;
+    width: 160px !important;
+    height: 132px !important;
+    transform: rotate(31deg) scaleX(-1) !important;
+    opacity: 0.53 !important;
+  }
+  .hubbar svg.hb-leaves--mid {
+    left: clamp(365px, 33vw, 550px) !important;
+    top: -54px !important;
+    width: 178px !important;
+    height: 174px !important;
+    transform: rotate(48deg) !important;
+    opacity: 0.5 !important;
+  }
+  .hubbar svg.hb-leaves--right {
+    right: 21% !important;
+    top: 36px !important;
+    width: 118px !important;
+    height: 102px !important;
+    transform: rotate(-67deg) scaleX(-1) !important;
+    opacity: 0.34 !important;
+  }
+
+  /* Move the navigation closer to the utility row and eliminate the old large gap. */
+  .hubbar .hb-nav-row {
+    position: absolute !important;
+    left: auto !important;
+    right: 50px !important;
+    top: 69px !important;
+    bottom: auto !important;
+    width: auto !important;
+    padding: 0 !important;
+    z-index: 30 !important;
+  }
+  .hubbar .hb-hubs {
     display: flex !important;
-    flex-direction: column !important;
-    gap: 2px !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    gap: 7px !important;
   }
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a {
-    min-height: 36px !important;
-    padding: 6px 8px !important;
-    border-radius: 8px !important;
-    color: #31594a !important;
-    font: 700 11px/1.22 var(--font-manrope),Arial,sans-serif !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-    transition: background .14s ease, color .14s ease, transform .14s ease !important;
+
+  /* Keep the homepage's four hub destinations, but render them with the same
+   raised ivory/sage button language as Phones HOME/FIX/DECODE/COMPARE/CHOOSE. */
+  .hubbar button.hb-pill {
+    height: 31px !important;
+    min-height: 31px !important;
+    padding: 0 10px !important;
+    gap: 5px !important;
+    border-radius: 9px !important;
+    border: 1px solid #b7c9ba !important;
+    background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%) !important;
+    box-shadow:
+      0 3px 0 #c8b98e,
+      0 7px 12px -8px #183f31aa,
+      inset 0 1px 0 #fff !important;
+    color: #245542 !important;
+    font:
+      800 10.5px/1 var(--font-manrope),
+      Arial,
+      sans-serif !important;
+    letter-spacing: 0.02em !important;
+    transition:
+      transform 0.14s ease,
+      box-shadow 0.14s ease,
+      border-color 0.14s ease,
+      color 0.14s ease !important;
   }
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a:hover,
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a:focus-visible,
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a.active {
-    background: rgba(224,238,226,.82) !important;
+  .hubbar button.hb-pill:hover,
+  .hubbar button.hb-pill[aria-expanded="true"],
+  .hubbar button.hb-pill.is-active {
+    transform: translateY(-1px) !important;
+    border-color: #7fa78d !important;
     color: #bd581d !important;
-    transform: translateX(1px) !important;
-    outline: none !important;
+    background: linear-gradient(180deg, #fffef8 0%, #f3eee1 100%) !important;
+    box-shadow:
+      0 4px 0 #bfa96f,
+      0 10px 16px -10px #183f31cc,
+      inset 0 1px 0 #fff !important;
   }
-  /* If the existing sidebar already carries a decorative botanical SVG,
+  .hubbar .hb-ico {
+    width: 20px !important;
+    height: 20px !important;
+    background: transparent !important;
+    border-radius: 5px !important;
+  }
+  .hubbar .hb-ico svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .hubbar .hb-chev {
+    width: 11px !important;
+    height: 11px !important;
+    color: #c66c31 !important;
+  }
+
+  /* Phone-style dropdown finish, with tighter vertical rhythm. */
+  .hubbar .hb-drop {
+    top: calc(100% + 8px) !important;
+    width: 285px !important;
+    padding: 12px 12px 10px !important;
+    border: 1px solid #aebfaf !important;
+    border-top: 3px solid var(--hub) !important;
+    border-radius: 13px 4px 13px 13px !important;
+    background: rgba(255, 252, 244, 0.985) !important;
+    box-shadow:
+      0 18px 34px -16px #18372ec7,
+      0 3px 0 #d5c28f !important;
+  }
+  .hubbar .hb-drop-title {
+    margin: 0 5px 7px !important;
+  }
+  .hubbar .hb-actions {
+    gap: 1px !important;
+  }
+  .hubbar .hb-act {
+    padding: 6px 7px !important;
+    gap: 9px !important;
+  }
+  .hubbar .hb-act-ico {
+    width: 31px !important;
+    height: 31px !important;
+  }
+  .hubbar .hb-act-txt strong {
+    font-size: 12.5px !important;
+  }
+  .hubbar .hb-act-txt span {
+    font-size: 10px !important;
+  }
+  .hubbar .hb-extras {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+  }
+
+  /* Homepage sidebar — import Phones flat-button rhythm without duplicating or
+   replacing the existing homepage navigation/content. */
+  @media (min-width: 900px) {
+    html:has(.hubbar) .onocra-sidebar {
+      width: 156px !important;
+      background: rgba(250, 248, 239, 0.94) !important;
+      border-right: 1px solid rgba(113, 145, 124, 0.28) !important;
+      box-shadow: 8px 0 22px -20px rgba(25, 58, 47, 0.35) !important;
+    }
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-inner {
+      padding: 8px 7px 12px !important;
+    }
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 2px !important;
+    }
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a {
+      min-height: 36px !important;
+      padding: 6px 8px !important;
+      border-radius: 8px !important;
+      color: #31594a !important;
+      font:
+        700 11px/1.22 var(--font-manrope),
+        Arial,
+        sans-serif !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      transition:
+        background 0.14s ease,
+        color 0.14s ease,
+        transform 0.14s ease !important;
+    }
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a:hover,
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a:focus-visible,
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-nav a.active {
+      background: rgba(224, 238, 226, 0.82) !important;
+      color: #bd581d !important;
+      transform: translateX(1px) !important;
+      outline: none !important;
+    }
+    /* If the existing sidebar already carries a decorative botanical SVG,
      show it with the same fresh sage treatment as the Phones sidebar. */
-  html:has(.hubbar) .onocra-sidebar .internet-sidebar-decor,
-  html:has(.hubbar) .onocra-sidebar .ph-sidebar-leaf {
-    opacity: .36 !important;
-    color: #5ca879 !important;
+    html:has(.hubbar) .onocra-sidebar .internet-sidebar-decor,
+    html:has(.hubbar) .onocra-sidebar .ph-sidebar-leaf {
+      opacity: 0.36 !important;
+      color: #5ca879 !important;
+    }
   }
-}
 
-html:is(.dark,[data-theme="dark"]) .hubbar .hb-botanical-ribbon {
-  opacity: .40 !important;
-  filter: saturate(.82) brightness(1.08) !important;
-}
-html:is(.dark,[data-theme="dark"]) .hubbar button.hb-pill {
-  background: linear-gradient(180deg,#30483f,#263b34) !important;
-  border-color: #60766b !important;
-  color: #edf4ec !important;
-  box-shadow: 0 3px 0 #6e6347,0 7px 12px -8px #000 !important;
-}
-html:is(.dark,[data-theme="dark"]) .hubbar .hb-drop {
-  background: rgba(31,50,44,.99) !important;
-  border-color: #61766b !important;
-}
-html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a { color:#e7f1ea !important; }
-html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:hover,
-html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-visible { background:rgba(100,145,121,.2) !important; color:#ffb681 !important; }
+  html:is(.dark, [data-theme="dark"]) .hubbar .hb-botanical-ribbon {
+    opacity: 0.4 !important;
+    filter: saturate(0.82) brightness(1.08) !important;
+  }
+  html:is(.dark, [data-theme="dark"]) .hubbar button.hb-pill {
+    background: linear-gradient(180deg, #30483f, #263b34) !important;
+    border-color: #60766b !important;
+    color: #edf4ec !important;
+    box-shadow:
+      0 3px 0 #6e6347,
+      0 7px 12px -8px #000 !important;
+  }
+  html:is(.dark, [data-theme="dark"]) .hubbar .hb-drop {
+    background: rgba(31, 50, 44, 0.99) !important;
+    border-color: #61766b !important;
+  }
+  html:is(.dark, [data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a {
+    color: #e7f1ea !important;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:hover,
+  html:is(.dark, [data-theme="dark"])
+    .onocra-sidebar
+    .onocra-sidebar-nav
+    a:focus-visible {
+    background: rgba(100, 145, 121, 0.2) !important;
+    color: #ffb681 !important;
+  }
 
-/* Responsive tightening — preserve functionality while avoiding tall header bands. */
-@media (max-width: 1180px) and (min-width: 900px) {
-  :root { --onocra-header-height: 112px !important; }
-  .hubbar .hb-logo img { width: clamp(230px,26vw,330px) !important; max-height: 69px !important; }
-  .hubbar .hb-botanical-ribbon { left: 245px !important; right: 205px !important; opacity: .56 !important; }
-  .hubbar .hb-nav-row { right: 18px !important; top: 67px !important; }
-  .hubbar button.hb-pill { padding-inline: 8px !important; font-size: 9.8px !important; }
-}
+  /* Responsive tightening — preserve functionality while avoiding tall header bands. */
+  @media (max-width: 1180px) and (min-width: 900px) {
+    :root {
+      --onocra-header-height: 112px !important;
+    }
+    .hubbar .hb-logo img {
+      width: clamp(230px, 26vw, 330px) !important;
+      max-height: 69px !important;
+    }
+    .hubbar .hb-botanical-ribbon {
+      left: 245px !important;
+      right: 205px !important;
+      opacity: 0.56 !important;
+    }
+    .hubbar .hb-nav-row {
+      right: 18px !important;
+      top: 67px !important;
+    }
+    .hubbar button.hb-pill {
+      padding-inline: 8px !important;
+      font-size: 9.8px !important;
+    }
+  }
 
-@media (max-width: 899px) {
-  :root { --onocra-header-height: 118px !important; }
-  .hubbar .hb-utility-row { height: 60px !important; padding: 3px 10px 0 8px !important; }
-  .hubbar .hb-logo img { width: clamp(175px,38vw,275px) !important; max-height: 58px !important; }
-  .hubbar .hb-botanical-ribbon { left: 190px !important; right: 78px !important; height: 88px !important; opacity: .42 !important; }
-  .hubbar .hb-nav-row { left: 8px !important; right: 8px !important; top: 72px !important; bottom: auto !important; }
-  .hubbar .hb-hubs { gap: 5px !important; justify-content: center !important; }
-  .hubbar button.hb-pill { height: 29px !important; min-height: 29px !important; padding: 0 7px !important; font-size: 9.2px !important; }
-  .hubbar .hb-ico { display:none !important; }
-}
+  @media (max-width: 899px) {
+    :root {
+      --onocra-header-height: 118px !important;
+    }
+    .hubbar .hb-utility-row {
+      height: 60px !important;
+      padding: 3px 10px 0 8px !important;
+    }
+    .hubbar .hb-logo img {
+      width: clamp(175px, 38vw, 275px) !important;
+      max-height: 58px !important;
+    }
+    .hubbar .hb-botanical-ribbon {
+      left: 190px !important;
+      right: 78px !important;
+      height: 88px !important;
+      opacity: 0.42 !important;
+    }
+    .hubbar .hb-nav-row {
+      left: 8px !important;
+      right: 8px !important;
+      top: 72px !important;
+      bottom: auto !important;
+    }
+    .hubbar .hb-hubs {
+      gap: 5px !important;
+      justify-content: center !important;
+    }
+    .hubbar button.hb-pill {
+      height: 29px !important;
+      min-height: 29px !important;
+      padding: 0 7px !important;
+      font-size: 9.2px !important;
+    }
+    .hubbar .hb-ico {
+      display: none !important;
+    }
+  }
 
-@media (max-width: 600px) {
-  :root { --onocra-header-height: 108px !important; }
-  .hubbar .hb-botanical-ribbon,
-  .hubbar svg.hb-leaves--mid { display: none !important; }
-  .hubbar .hb-utility-row .hb-tools { top: 7px !important; right: 7px !important; }
-  .hubbar .hb-logo img { width: clamp(150px,42vw,205px) !important; max-height: 53px !important; }
-  .hubbar .hb-nav-row { top: 66px !important; }
-  .hubbar .hb-hubs { gap: 4px !important; }
-  .hubbar button.hb-pill { height: 27px !important; min-height: 27px !important; padding: 0 6px !important; font-size: 8.5px !important; }
-  .hubbar .hb-name { max-width: 76px !important; overflow:hidden !important; text-overflow:ellipsis !important; }
-}
+  @media (max-width: 600px) {
+    :root {
+      --onocra-header-height: 108px !important;
+    }
+    .hubbar .hb-botanical-ribbon,
+    .hubbar svg.hb-leaves--mid {
+      display: none !important;
+    }
+    .hubbar .hb-utility-row .hb-tools {
+      top: 7px !important;
+      right: 7px !important;
+    }
+    .hubbar .hb-logo img {
+      width: clamp(150px, 42vw, 205px) !important;
+      max-height: 53px !important;
+    }
+    .hubbar .hb-nav-row {
+      top: 66px !important;
+    }
+    .hubbar .hb-hubs {
+      gap: 4px !important;
+    }
+    .hubbar button.hb-pill {
+      height: 27px !important;
+      min-height: 27px !important;
+      padding: 0 6px !important;
+      font-size: 8.5px !important;
+    }
+    .hubbar .hb-name {
+      max-width: 76px !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+  }
 </style>
-
 
 <style is:global>
   /* =============================================================
@@ -1795,7 +2718,9 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
      ============================================================= */
 
   @media (min-width: 900px) {
-    :root { --onocra-header-height: 144px; }
+    :root {
+      --onocra-header-height: 144px;
+    }
 
     .hubbar {
       height: var(--onocra-header-height) !important;
@@ -1846,9 +2771,9 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
       padding: 3px 10px 3px 5px !important;
       border-radius: 20px !important;
       box-shadow:
-        0 3px 0 rgba(139,126,94,.13),
-        0 7px 12px rgba(55,51,37,.13),
-        inset 0 2px 1px rgba(255,255,255,.98) !important;
+        0 3px 0 rgba(139, 126, 94, 0.13),
+        0 7px 12px rgba(55, 51, 37, 0.13),
+        inset 0 2px 1px rgba(255, 255, 255, 0.98) !important;
     }
 
     /* Search + theme: immediately above the rightmost hub button with only a tiny gap. */
@@ -1873,11 +2798,16 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
       border-radius: 18px !important;
       border: 1px solid #ddd4c3 !important;
       border-bottom: 2px solid #cfc3ad !important;
-      background: linear-gradient(165deg,#fffefa 0%,#fcfbf8 55%,#ece7dc 100%) !important;
+      background: linear-gradient(
+        165deg,
+        #fffefa 0%,
+        #fcfbf8 55%,
+        #ece7dc 100%
+      ) !important;
       box-shadow:
-        0 3px 0 rgba(139,126,94,.12),
-        0 7px 12px rgba(55,51,37,.13),
-        inset 0 2px 1px rgba(255,255,255,.98) !important;
+        0 3px 0 rgba(139, 126, 94, 0.12),
+        0 7px 12px rgba(55, 51, 37, 0.13),
+        inset 0 2px 1px rgba(255, 255, 255, 0.98) !important;
     }
 
     .hubbar .hb-search {
@@ -1889,13 +2819,20 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
       border-radius: 18px !important;
       border: 1px solid #ddd4c3 !important;
       border-bottom: 2px solid #cfc3ad !important;
-      background: linear-gradient(165deg,#fffefa 0%,#fcfbf8 55%,#ece7dc 100%) !important;
+      background: linear-gradient(
+        165deg,
+        #fffefa 0%,
+        #fcfbf8 55%,
+        #ece7dc 100%
+      ) !important;
       box-shadow:
-        0 3px 0 rgba(139,126,94,.12),
-        0 7px 12px rgba(55,51,37,.13),
-        inset 0 2px 1px rgba(255,255,255,.98) !important;
+        0 3px 0 rgba(139, 126, 94, 0.12),
+        0 7px 12px rgba(55, 51, 37, 0.13),
+        inset 0 2px 1px rgba(255, 255, 255, 0.98) !important;
       padding-left: 38px !important;
-      transition: width .2s ease, box-shadow .2s ease !important;
+      transition:
+        width 0.2s ease,
+        box-shadow 0.2s ease !important;
     }
     .hubbar .hb-search svg {
       left: 11px !important;
@@ -1907,12 +2844,12 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
     .hubbar .hb-search input:not(:placeholder-shown) {
       width: min(232px, 42vw) !important;
       border-color: #b8aa90 !important;
-      outline: 2px solid rgba(223,155,68,.52) !important;
+      outline: 2px solid rgba(223, 155, 68, 0.52) !important;
       outline-offset: 1px !important;
       box-shadow:
-        0 3px 0 rgba(139,126,94,.12),
-        0 9px 18px rgba(55,51,37,.17),
-        inset 0 2px 1px rgba(255,255,255,.98) !important;
+        0 3px 0 rgba(139, 126, 94, 0.12),
+        0 9px 18px rgba(55, 51, 37, 0.17),
+        inset 0 2px 1px rgba(255, 255, 255, 0.98) !important;
     }
 
     /* Keep the decorative ribbon readable around the restored larger logo. */
@@ -1921,19 +2858,22 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
       right: 250px !important;
       top: 0 !important;
       height: 106px !important;
-      opacity: .60 !important;
+      opacity: 0.6 !important;
     }
   }
 
   /* Dark theme: same raised control geometry, darker material only. */
   @media (min-width: 900px) {
-    html:is(.dark,[data-theme="dark"]) .hubbar .hb-utility-row .hb-icon,
-    html:is(.dark,[data-theme="dark"]) .hubbar .hb-search input {
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-utility-row .hb-icon,
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-search input {
       color: #edf6f0 !important;
       border-color: #4e655a !important;
       border-bottom-color: #374b42 !important;
-      background: linear-gradient(165deg,#34473f 0%,#293931 100%) !important;
-      box-shadow: 0 3px 0 rgba(0,0,0,.20),0 7px 12px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.08) !important;
+      background: linear-gradient(165deg, #34473f 0%, #293931 100%) !important;
+      box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.2),
+        0 7px 12px rgba(0, 0, 0, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08) !important;
     }
   }
 
@@ -1942,15 +2882,17 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
     .hubbar .hb-utility-row .hb-icon,
     .hubbar .hb-search input {
       border-bottom-width: 2px !important;
-      background: linear-gradient(165deg,#fffefa,#eee9df) !important;
-      box-shadow: 0 3px 0 rgba(139,126,94,.10),0 6px 10px rgba(55,51,37,.11),inset 0 1px 1px #fff !important;
+      background: linear-gradient(165deg, #fffefa, #eee9df) !important;
+      box-shadow:
+        0 3px 0 rgba(139, 126, 94, 0.1),
+        0 6px 10px rgba(55, 51, 37, 0.11),
+        inset 0 1px 1px #fff !important;
     }
   }
 </style>
 
-
 <style is:global>
-/* =========================================================
+  /* =========================================================
    V3 — final desktop alignment from homepage screenshot
    - preserve ONOCRA artwork, move it upward so the orange rule aligns
      with the lower edge of the hub-button row
@@ -1958,129 +2900,152 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
    - compact rectangular expandable Search, same raised 3-D material
    - move homepage sidebar links slightly lower
    ========================================================= */
-@media (min-width: 900px) {
-  /* Keep the header compact; do not grow empty space around the controls. */
-  :root { --onocra-header-height: 134px !important; }
-  .hubbar { height: var(--onocra-header-height) !important; }
+  @media (min-width: 900px) {
+    /* Keep the header compact; do not grow empty space around the controls. */
+    :root {
+      --onocra-header-height: 134px !important;
+    }
+    .hubbar {
+      height: var(--onocra-header-height) !important;
+    }
 
-  /* Same logo artwork — only positioning/scale. Move it upward so its orange
+    /* Same logo artwork — only positioning/scale. Move it upward so its orange
      underline visually shares the same baseline as the bottom of the hub row. */
-  .hubbar .hb-logo {
-    left: 8px !important;
-    top: -13px !important;
-    height: 136px !important;
-    overflow: visible !important;
-  }
-  .hubbar .hb-logo img {
-    width: clamp(535px, 44vw, 625px) !important;
-    max-height: 136px !important;
-    object-position: left center !important;
-  }
+    .hubbar .hb-logo {
+      left: 8px !important;
+      top: -13px !important;
+      height: 136px !important;
+      overflow: visible !important;
+    }
+    .hubbar .hb-logo img {
+      width: clamp(535px, 44vw, 625px) !important;
+      max-height: 136px !important;
+      object-position: left center !important;
+    }
 
-  /* Hub buttons stay at the bottom edge with only a small breathing space. */
-  .hubbar .hb-nav-row {
-    right: 22px !important;
-    bottom: 7px !important;
-    top: auto !important;
-  }
-  .hubbar button.hb-pill {
-    height: 39px !important;
-  }
+    /* Hub buttons stay at the bottom edge with only a small breathing space. */
+    .hubbar .hb-nav-row {
+      right: 22px !important;
+      bottom: 7px !important;
+      top: auto !important;
+    }
+    .hubbar button.hb-pill {
+      height: 39px !important;
+    }
 
-  /* Search + theme sit directly above Digital Security and are always visible. */
-  .hubbar .hb-utility-row .hb-tools {
-    position: absolute !important;
-    right: 22px !important;
-    top: 11px !important;
-    gap: 7px !important;
-    z-index: 30 !important;
-    align-items: center !important;
-  }
+    /* Search + theme sit directly above Digital Security and are always visible. */
+    .hubbar .hb-utility-row .hb-tools {
+      position: absolute !important;
+      right: 22px !important;
+      top: 11px !important;
+      gap: 7px !important;
+      z-index: 30 !important;
+      align-items: center !important;
+    }
 
-  /* Theme button — same cream raised 3-D language as the four hub controls. */
-  .hubbar .hb-utility-row .hb-icon {
-    width: 38px !important;
-    height: 33px !important;
-    border-radius: 10px !important;
-    border: 1px solid #b7c9ba !important;
-    border-bottom-color: #b8aa82 !important;
-    background: linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%) !important;
-    color: #245542 !important;
-    box-shadow: 0 3px 0 #c8b98e,0 7px 12px -8px #183f31aa,inset 0 1px 0 #fff !important;
-  }
-  .hubbar .hb-utility-row .hb-icon:hover {
-    transform: translateY(-1px) !important;
-    border-color: #7fa78d !important;
-    color: #bd581d !important;
-    box-shadow: 0 4px 0 #bfa96f,0 10px 16px -10px #183f31cc,inset 0 1px 0 #fff !important;
-  }
+    /* Theme button — same cream raised 3-D language as the four hub controls. */
+    .hubbar .hb-utility-row .hb-icon {
+      width: 38px !important;
+      height: 33px !important;
+      border-radius: 10px !important;
+      border: 1px solid #b7c9ba !important;
+      border-bottom-color: #b8aa82 !important;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%) !important;
+      color: #245542 !important;
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px #183f31aa,
+        inset 0 1px 0 #fff !important;
+    }
+    .hubbar .hb-utility-row .hb-icon:hover {
+      transform: translateY(-1px) !important;
+      border-color: #7fa78d !important;
+      color: #bd581d !important;
+      box-shadow:
+        0 4px 0 #bfa96f,
+        0 10px 16px -10px #183f31cc,
+        inset 0 1px 0 #fff !important;
+    }
 
-  /* Compact rectangular search. At rest it stays tiny; focus/type expands left. */
-  .hubbar .hb-search {
-    position: relative !important;
-    flex: 0 0 78px !important;
-    width: 78px !important;
-    height: 33px !important;
-  }
-  .hubbar .hb-search input {
-    position: absolute !important;
-    right: 0 !important;
-    top: 0 !important;
-    width: 78px !important;
-    height: 33px !important;
-    border-radius: 10px !important;
-    border: 1px solid #b7c9ba !important;
-    border-bottom-color: #b8aa82 !important;
-    background: linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%) !important;
-    color: #245542 !important;
-    padding: 0 10px 0 31px !important;
-    font-size: 10px !important;
-    box-shadow: 0 3px 0 #c8b98e,0 7px 12px -8px #183f31aa,inset 0 1px 0 #fff !important;
-    transition: width .18s ease,border-color .18s ease,box-shadow .18s ease !important;
-  }
-  .hubbar .hb-search input::placeholder {
-    color: #667b70 !important;
-    opacity: .92 !important;
-  }
-  .hubbar .hb-search svg {
-    position: absolute !important;
-    left: 9px !important;
-    top: 8px !important;
-    width: 15px !important;
-    height: 15px !important;
-    z-index: 3 !important;
-  }
-  .hubbar .hb-search input:focus,
-  .hubbar .hb-search input:not(:placeholder-shown) {
-    width: min(220px, 34vw) !important;
-    border-color: #7fa78d !important;
-    outline: none !important;
-    box-shadow: 0 4px 0 #bfa96f,0 10px 16px -10px #183f31cc,inset 0 1px 0 #fff !important;
-  }
+    /* Compact rectangular search. At rest it stays tiny; focus/type expands left. */
+    .hubbar .hb-search {
+      position: relative !important;
+      flex: 0 0 78px !important;
+      width: 78px !important;
+      height: 33px !important;
+    }
+    .hubbar .hb-search input {
+      position: absolute !important;
+      right: 0 !important;
+      top: 0 !important;
+      width: 78px !important;
+      height: 33px !important;
+      border-radius: 10px !important;
+      border: 1px solid #b7c9ba !important;
+      border-bottom-color: #b8aa82 !important;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%) !important;
+      color: #245542 !important;
+      padding: 0 10px 0 31px !important;
+      font-size: 10px !important;
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px #183f31aa,
+        inset 0 1px 0 #fff !important;
+      transition:
+        width 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+    }
+    .hubbar .hb-search input::placeholder {
+      color: #667b70 !important;
+      opacity: 0.92 !important;
+    }
+    .hubbar .hb-search svg {
+      position: absolute !important;
+      left: 9px !important;
+      top: 8px !important;
+      width: 15px !important;
+      height: 15px !important;
+      z-index: 3 !important;
+    }
+    .hubbar .hb-search input:focus,
+    .hubbar .hb-search input:not(:placeholder-shown) {
+      width: min(220px, 34vw) !important;
+      border-color: #7fa78d !important;
+      outline: none !important;
+      box-shadow:
+        0 4px 0 #bfa96f,
+        0 10px 16px -10px #183f31cc,
+        inset 0 1px 0 #fff !important;
+    }
 
-  /* Move the first Home item and all following homepage sidebar buttons down
+    /* Move the first Home item and all following homepage sidebar buttons down
      a little without changing their established spacing or labels. */
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-inner {
-    padding-top: 20px !important;
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-inner {
+      padding-top: 20px !important;
+    }
   }
-}
 
-@media (min-width:900px) {
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-search input,
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-utility-row .hb-icon {
-    color:#edf6f0 !important;
-    border-color:#536a5c !important;
-    border-bottom-color:#3b4f45 !important;
-    background:linear-gradient(180deg,#34473f 0%,#293931 100%) !important;
-    box-shadow:0 3px 0 rgba(0,0,0,.22),0 8px 13px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08) !important;
+  @media (min-width: 900px) {
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-search input,
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-utility-row .hb-icon {
+      color: #edf6f0 !important;
+      border-color: #536a5c !important;
+      border-bottom-color: #3b4f45 !important;
+      background: linear-gradient(180deg, #34473f 0%, #293931 100%) !important;
+      box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.22),
+        0 8px 13px -8px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-search input::placeholder {
+      color: #cbd8d1 !important;
+    }
   }
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-search input::placeholder { color:#cbd8d1 !important; }
-}
 </style>
 
-
 <style is:global>
-/* =========================================================
+  /* =========================================================
    V4 — screenshot alignment pass
    - raise ONOCRA brand artwork so orange underline meets hub-row datum
    - Search + Theme visible directly above Digital Security
@@ -2088,161 +3053,184 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
    - same raised 3-D material as hub buttons
    - move sidebar links slightly lower
    ========================================================= */
-@media (min-width: 900px) {
-  :root { --onocra-header-height: 130px !important; }
-  .hubbar { height: var(--onocra-header-height) !important; }
+  @media (min-width: 900px) {
+    :root {
+      --onocra-header-height: 130px !important;
+    }
+    .hubbar {
+      height: var(--onocra-header-height) !important;
+    }
 
-  .hubbar .hb-logo {
-    left: 8px !important;
-    top: -22px !important;
-    height: 142px !important;
-    overflow: visible !important;
-    z-index: 18 !important;
-  }
-  .hubbar .hb-logo img {
-    width: clamp(545px, 45vw, 640px) !important;
-    max-height: 142px !important;
-    height: auto !important;
-    object-fit: contain !important;
-    object-position: left center !important;
+    .hubbar .hb-logo {
+      left: 8px !important;
+      top: -22px !important;
+      height: 142px !important;
+      overflow: visible !important;
+      z-index: 18 !important;
+    }
+    .hubbar .hb-logo img {
+      width: clamp(545px, 45vw, 640px) !important;
+      max-height: 142px !important;
+      height: auto !important;
+      object-fit: contain !important;
+      object-position: left center !important;
+    }
+
+    .hubbar .hb-nav-row {
+      right: 22px !important;
+      bottom: 6px !important;
+      top: auto !important;
+      padding: 0 !important;
+    }
+    .hubbar .hb-hubs {
+      gap: 6px !important;
+    }
+    .hubbar button.hb-pill {
+      height: 38px !important;
+    }
+
+    .hubbar .hb-utility-row .hb-tools {
+      position: absolute !important;
+      right: 22px !important;
+      top: 43px !important;
+      margin: 0 !important;
+      gap: 6px !important;
+      align-items: center !important;
+      z-index: 28 !important;
+    }
+
+    .hubbar .hb-utility-row .hb-icon {
+      width: 37px !important;
+      height: 31px !important;
+      border-radius: 9px !important;
+      border: 1px solid #b7c9ba !important;
+      border-bottom-color: #b8aa82 !important;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%) !important;
+      color: #245542 !important;
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px #183f31aa,
+        inset 0 1px 0 #fff !important;
+    }
+
+    .hubbar .hb-search {
+      position: relative !important;
+      flex: 0 0 72px !important;
+      width: 72px !important;
+      height: 31px !important;
+    }
+    .hubbar .hb-search input {
+      position: absolute !important;
+      right: 0 !important;
+      top: 0 !important;
+      width: 72px !important;
+      height: 31px !important;
+      border-radius: 9px !important;
+      border: 1px solid #b7c9ba !important;
+      border-bottom-color: #b8aa82 !important;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%) !important;
+      color: #245542 !important;
+      padding: 0 9px 0 29px !important;
+      font-size: 9.5px !important;
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px #183f31aa,
+        inset 0 1px 0 #fff !important;
+      transition:
+        width 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+    }
+    .hubbar .hb-search svg {
+      left: 8px !important;
+      top: 7px !important;
+      width: 15px !important;
+      height: 15px !important;
+    }
+    .hubbar .hb-search input::placeholder {
+      color: #667b70 !important;
+      opacity: 0.94 !important;
+    }
+    .hubbar .hb-search input:focus,
+    .hubbar .hb-search input:not(:placeholder-shown) {
+      width: min(208px, 32vw) !important;
+      border-color: #7fa78d !important;
+      outline: none !important;
+      box-shadow:
+        0 4px 0 #bfa96f,
+        0 10px 16px -10px #183f31cc,
+        inset 0 1px 0 #fff !important;
+    }
+
+    .hubbar .hb-botanical-ribbon {
+      left: 500px !important;
+      right: 235px !important;
+      height: 98px !important;
+      top: -2px !important;
+      opacity: 0.58 !important;
+    }
+
+    html:has(.hubbar) .onocra-sidebar .onocra-sidebar-inner {
+      padding-top: 28px !important;
+    }
   }
 
-  .hubbar .hb-nav-row {
-    right: 22px !important;
-    bottom: 6px !important;
-    top: auto !important;
-    padding: 0 !important;
+  @media (min-width: 900px) {
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-search input,
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-utility-row .hb-icon {
+      color: #edf6f0 !important;
+      border-color: #536a5c !important;
+      border-bottom-color: #3b4f45 !important;
+      background: linear-gradient(180deg, #34473f 0%, #293931 100%) !important;
+      box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.22),
+        0 8px 13px -8px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-search input::placeholder {
+      color: #cbd8d1 !important;
+    }
   }
-  .hubbar .hb-hubs { gap: 6px !important; }
-  .hubbar button.hb-pill { height: 38px !important; }
-
-  .hubbar .hb-utility-row .hb-tools {
-    position: absolute !important;
-    right: 22px !important;
-    top: 43px !important;
-    margin: 0 !important;
-    gap: 6px !important;
-    align-items: center !important;
-    z-index: 28 !important;
-  }
-
-  .hubbar .hb-utility-row .hb-icon {
-    width: 37px !important;
-    height: 31px !important;
-    border-radius: 9px !important;
-    border: 1px solid #b7c9ba !important;
-    border-bottom-color: #b8aa82 !important;
-    background: linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%) !important;
-    color: #245542 !important;
-    box-shadow: 0 3px 0 #c8b98e,0 7px 12px -8px #183f31aa,inset 0 1px 0 #fff !important;
-  }
-
-  .hubbar .hb-search {
-    position: relative !important;
-    flex: 0 0 72px !important;
-    width: 72px !important;
-    height: 31px !important;
-  }
-  .hubbar .hb-search input {
-    position: absolute !important;
-    right: 0 !important;
-    top: 0 !important;
-    width: 72px !important;
-    height: 31px !important;
-    border-radius: 9px !important;
-    border: 1px solid #b7c9ba !important;
-    border-bottom-color: #b8aa82 !important;
-    background: linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%) !important;
-    color: #245542 !important;
-    padding: 0 9px 0 29px !important;
-    font-size: 9.5px !important;
-    box-shadow: 0 3px 0 #c8b98e,0 7px 12px -8px #183f31aa,inset 0 1px 0 #fff !important;
-    transition: width .18s ease,border-color .18s ease,box-shadow .18s ease !important;
-  }
-  .hubbar .hb-search svg {
-    left: 8px !important;
-    top: 7px !important;
-    width: 15px !important;
-    height: 15px !important;
-  }
-  .hubbar .hb-search input::placeholder {
-    color: #667b70 !important;
-    opacity: .94 !important;
-  }
-  .hubbar .hb-search input:focus,
-  .hubbar .hb-search input:not(:placeholder-shown) {
-    width: min(208px, 32vw) !important;
-    border-color: #7fa78d !important;
-    outline: none !important;
-    box-shadow: 0 4px 0 #bfa96f,0 10px 16px -10px #183f31cc,inset 0 1px 0 #fff !important;
-  }
-
-  .hubbar .hb-botanical-ribbon {
-    left: 500px !important;
-    right: 235px !important;
-    height: 98px !important;
-    top: -2px !important;
-    opacity: .58 !important;
-  }
-
-  html:has(.hubbar) .onocra-sidebar .onocra-sidebar-inner {
-    padding-top: 28px !important;
-  }
-}
-
-@media (min-width: 900px) {
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-search input,
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-utility-row .hb-icon {
-    color:#edf6f0 !important;
-    border-color:#536a5c !important;
-    border-bottom-color:#3b4f45 !important;
-    background:linear-gradient(180deg,#34473f 0%,#293931 100%) !important;
-    box-shadow:0 3px 0 rgba(0,0,0,.22),0 8px 13px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08) !important;
-  }
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-search input::placeholder { color:#cbd8d1 !important; }
-}
 </style>
 
-
 <style is:global>
-/* =========================================================
+  /* =========================================================
    V4 LOGO-ONLY ALIGNMENT
    User requested no other header/sidebar changes.
    Move only the existing ONOCRA artwork down so its orange underline
    visually aligns with the lower border of the hub-button row and sits
    immediately above the header divider.
    ========================================================= */
-@media (min-width: 900px) {
-  .hubbar .hb-logo {
-    top: -11px !important;
+  @media (min-width: 900px) {
+    .hubbar .hb-logo {
+      top: -11px !important;
+    }
   }
-}
 </style>
 
 <style is:global>
-/* =========================================================
+  /* =========================================================
    V4 follow-up — logo-only second downward move + remove header botanicals.
    No other V4 header/sidebar styling is changed.
    ========================================================= */
-@media (min-width: 900px) {
-  /* Previous V4 follow-up moved the logo from -22px to -11px.
+  @media (min-width: 900px) {
+    /* Previous V4 follow-up moved the logo from -22px to -11px.
      Move it down by the same 11px proportion again. */
-  .hubbar .hb-logo {
-    top: 0 !important;
+    .hubbar .hb-logo {
+      top: 0 !important;
+    }
   }
-}
 
-/* Remove the visible green botanical artwork from the header only.
+  /* Remove the visible green botanical artwork from the header only.
    It can be reintroduced above the homepage hero in index.astro later. */
-.hubbar .hb-leaves,
-.hubbar .hb-botanical-ribbon {
-  display: none !important;
-}
+  .hubbar .hb-leaves,
+  .hubbar .hb-botanical-ribbon {
+    display: none !important;
+  }
 </style>
 
-
 <style is:global>
-/* =====================================================================
+  /* =====================================================================
    ONOCRA HOMEPAGE HEADER — PHILOSOPHY VISUAL PARITY
    - Homepage logo is intentionally untouched.
    - Exact Philosophy botanical composition.
@@ -2252,555 +3240,748 @@ html:is(.dark,[data-theme="dark"]) .onocra-sidebar .onocra-sidebar-nav a:focus-v
    - Matching light and dark utility surfaces.
    ===================================================================== */
 
-/* The previous homepage pass hid header botanicals. Restore them and use
+  /* The previous homepage pass hid header botanicals. Restore them and use
    the same money-plant / morning-glory composition as Philosophy. */
-.hubbar .hb-leaves,
-.hubbar .hb-botanical-ribbon {
-  display: block !important;
-}
-
-.hubbar {
-  overflow: visible !important;
-  border-bottom: 3px solid #a6aa8f !important;
-  box-shadow: 0 3px 12px rgba(47,54,37,.09) !important;
-}
-
-html:is(.dark,[data-theme="dark"]) .hubbar {
-  border-bottom-color: #6e8578 !important;
-}
-
-/* Exact Philosophy botanical geometry. */
-.hubbar .hb-botanical-ribbon {
-  position: absolute !important;
-  inset: 0 250px 0 430px !important;
-  width: auto !important;
-  height: 116px !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-  opacity: .72 !important;
-  overflow: visible !important;
-}
-
-.hubbar svg.hb-leaves--left {
-  left: -28px !important;
-  top: 9px !important;
-  width: 170px !important;
-  height: 142px !important;
-  transform: rotate(31deg) scaleX(-1) !important;
-  opacity: .58 !important;
-}
-
-.hubbar svg.hb-leaves--mid {
-  left: clamp(385px,34vw,560px) !important;
-  top: -48px !important;
-  width: 184px !important;
-  height: 180px !important;
-  transform: rotate(48deg) !important;
-  opacity: .54 !important;
-}
-
-.hubbar svg.hb-leaves--right {
-  right: 23% !important;
-  top: 48px !important;
-  width: 125px !important;
-  height: 108px !important;
-  transform: rotate(-67deg) scaleX(-1) !important;
-  opacity: .36 !important;
-}
-
-/* Exact illustrated leaf / bloom treatment from Philosophy. */
-.hubbar .hb-leaves .hb-sprig-stem path {
-  fill: none !important;
-  stroke: #5f9a67 !important;
-  stroke-width: 2.8px !important;
-}
-.hubbar .hb-leaves .hb-sprig-leaves path {
-  fill: #3c9558 !important;
-  stroke: #2b754e !important;
-  stroke-width: .5px !important;
-}
-.hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) { fill: #71b96c !important; }
-.hubbar .hb-leaves .hb-sprig-leaves path:nth-child(4n) { fill: #a2cf85 !important; }
-.hubbar .hb-leaves .hb-sprig-veins path {
-  fill: none !important;
-  stroke: #d0e4b2 !important;
-  stroke-width: .75px !important;
-}
-.hubbar .hb-leaves .hb-sprig-berries circle { fill: #d7ab5a !important; }
-.hubbar .hb-leaves .wifi-flower ellipse {
-  fill: #fff9df !important;
-  stroke: #e1d3ab !important;
-  stroke-width: 1.1px !important;
-}
-.hubbar .hb-leaves .wifi-flower-center {
-  fill: #f3ba42 !important;
-  stroke: #bd8a21 !important;
-  stroke-width: .9px !important;
-}
-
-/* Utility group: same compact scale as Philosophy.
-   Existing homepage logo rules are deliberately not referenced. */
-@media (min-width: 900px) {
-  .hubbar .hb-utility-row .hb-tools {
-    position: absolute !important;
-    top: 18px !important;
-    right: 22px !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 7px !important;
-    z-index: 30 !important;
-    margin: 0 !important;
-  }
-
-  /* Search rests as a small circular control and expands left on focus/type. */
-  .hubbar .hb-search {
-    position: relative !important;
-    flex: 0 0 33.3px !important;
-    width: 33.3px !important;
-    height: 33.3px !important;
-  }
-
-  .hubbar .hb-search input {
-    position: absolute !important;
-    right: 0 !important;
-    top: 0 !important;
-    width: 33.3px !important;
-    height: 33.3px !important;
-    padding: 0 11px 0 31px !important;
-    border-radius: 999px !important;
-    border: 1px solid #e7e1d5 !important;
-    background: #fffdfa !important;
-    color: #153f33 !important;
-    font-size: 11px !important;
-    cursor: text !important;
-    box-shadow:
-      0 4px 8px rgba(37,58,40,.12),
-      inset 0 1px 1px rgba(255,255,255,.98) !important;
-    transition:
-      width .22s ease,
-      border-color .18s ease,
-      box-shadow .18s ease !important;
-  }
-
-  .hubbar .hb-search input::placeholder {
-    color: transparent !important;
-  }
-
-  .hubbar .hb-search input:focus,
-  .hubbar .hb-search input:not(:placeholder-shown) {
-    width: min(230px,42vw) !important;
-    border-color: #9cafa3 !important;
-    outline: 2px solid #df9b44 !important;
-    outline-offset: 1px !important;
-    box-shadow: 0 5px 16px rgba(33,56,44,.16) !important;
-  }
-
-  .hubbar .hb-search input:focus::placeholder {
-    color: #65736d !important;
-  }
-
-  .hubbar .hb-search svg {
-    left: 8.65px !important;
-    top: 8.4px !important;
-    width: 16px !important;
-    height: 16px !important;
-    z-index: 3 !important;
-    color: #586c63 !important;
-  }
-
-  /* Theme control matches Philosophy's compact circular utility button. */
-  .hubbar .hb-utility-row .hb-icon {
-    width: 33.3px !important;
-    height: 33.3px !important;
-    border-radius: 50% !important;
-    border: 1px solid #e7e1d5 !important;
-    background: #fffdfa !important;
-    color: #132c27 !important;
-    box-shadow:
-      0 4px 8px rgba(37,58,40,.12),
-      inset 0 1px 1px rgba(255,255,255,.98) !important;
-    transition: transform .15s ease, background .15s ease, border-color .15s ease !important;
-  }
-
-  .hubbar .hb-utility-row .hb-icon:hover {
-    transform: translateY(-1px) !important;
-    background: #f5f2e8 !important;
-    border-color: #cfc6b5 !important;
-  }
-
-  .hubbar .hb-icon svg {
-    width: 16.2px !important;
-    height: 16.2px !important;
-  }
-
-  /* EN / DE — compact segmented 3D control, deliberately next to Search. */
-  .hubbar .hb-language {
-    height: 33.3px !important;
-    display: inline-flex !important;
-    align-items: stretch !important;
-    overflow: hidden !important;
-    border: 1px solid #b7c9ba !important;
-    border-bottom-color: #b8aa82 !important;
-    border-radius: 10px !important;
-    background: linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%) !important;
-    box-shadow:
-      0 3px 0 #c8b98e,
-      0 7px 12px -8px rgba(24,63,49,.67),
-      inset 0 1px 0 #fff !important;
-  }
-
-  .hubbar .hb-language-choice {
-    min-width: 34px !important;
-    height: 100% !important;
-    padding: 0 8px !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #53675e !important;
-    font: 800 9.5px/1 var(--font-manrope),Arial,sans-serif !important;
-    letter-spacing: .055em !important;
-    cursor: pointer !important;
-  }
-
-  .hubbar .hb-language-choice:hover {
-    color: #bd581d !important;
-    background: rgba(223,155,68,.08) !important;
-  }
-
-  .hubbar .hb-language-choice.is-current,
-  .hubbar .hb-language-choice[aria-pressed="true"] {
-    color: #bd581d !important;
-    background: linear-gradient(180deg,#fff7e9,#efe4cb) !important;
-    box-shadow: inset 0 0 0 1px rgba(214,137,64,.18) !important;
-  }
-
-  .hubbar .hb-language-divider {
-    width: 1px !important;
-    align-self: stretch !important;
-    background: rgba(155,151,126,.38) !important;
-  }
-
-  /* Hub pills use the Philosophy raised 3D material and rhythm.
-     Hub-specific icon colour remains intact. */
-  .hubbar button.hb-pill {
-    height: 39px !important;
-    padding: 3px 8px 4px 5px !important;
-    gap: 5px !important;
-    border: 1px solid #b7c9ba !important;
-    border-bottom-color: #b8aa82 !important;
-    border-radius: 10px !important;
-    background: linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%) !important;
-    color: #245542 !important;
-    font-size: 10.5px !important;
-    font-weight: 800 !important;
-    letter-spacing: .01em !important;
-    box-shadow:
-      0 3px 0 #c8b98e,
-      0 7px 12px -8px rgba(24,63,49,.67),
-      inset 0 1px 0 #fff !important;
-    transition:
-      transform .14s ease,
-      box-shadow .14s ease,
-      border-color .14s ease,
-      color .14s ease !important;
-  }
-
-  .hubbar button.hb-pill:hover,
-  .hubbar button.hb-pill:focus-visible,
-  .hubbar button.hb-pill[aria-expanded="true"] {
-    transform: translateY(-1px) !important;
-    border-color: #7fa78d !important;
-    color: #bd581d !important;
-    box-shadow:
-      0 4px 0 #bfa96f,
-      0 10px 16px -10px rgba(24,63,49,.80),
-      inset 0 1px 0 #fff !important;
-  }
-
-  .hubbar .hb-ico {
-    flex-basis: 27px !important;
-    width: 27px !important;
-    height: 27px !important;
-  }
-
-  .hubbar .hb-ico svg {
-    width: 16px !important;
-    height: 16px !important;
-  }
-
-  .hubbar .hb-chev {
-    width: 12px !important;
-    height: 12px !important;
-    flex-basis: 12px !important;
-  }
-
-  /* Keep the hub row close to Philosophy's compact lower-right rhythm. */
-  .hubbar .hb-nav-row {
-    right: 22px !important;
-    bottom: 7px !important;
-    top: auto !important;
-  }
-}
-
-/* Dark mode mirrors the approved Philosophy material.
-   Logo artwork is intentionally untouched. */
-html:is(.dark,[data-theme="dark"]) .hubbar .hb-botanical-ribbon {
-  opacity: .42 !important;
-  filter: saturate(.82) brightness(1.08) !important;
-}
-html:is(.dark,[data-theme="dark"]) .hubbar .hb-leaves .hb-sprig-leaves path {
-  fill: #6bb480 !important;
-  stroke: #3e8a66 !important;
-}
-html:is(.dark,[data-theme="dark"]) .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) {
-  fill: #87c090 !important;
-}
-html:is(.dark,[data-theme="dark"]) .hubbar .hb-leaves .wifi-flower ellipse {
-  fill: #fff3d6 !important;
-}
-
-@media (min-width: 900px) {
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-search input,
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-utility-row .hb-icon {
-    color: #edf6f0 !important;
-    border-color: #536a5c !important;
-    background: #25353a !important;
-    box-shadow:
-      0 4px 8px rgba(0,0,0,.28),
-      inset 0 1px 1px rgba(255,255,255,.07) !important;
-  }
-
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-search svg {
-    color: #e0eae6 !important;
-  }
-
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language {
-    border-color: #60766b !important;
-    border-bottom-color: #4b5f54 !important;
-    background: linear-gradient(180deg,#30483f,#263b34) !important;
-    box-shadow:
-      0 3px 0 #6e6347,
-      0 7px 12px -8px #000,
-      inset 0 1px 0 rgba(255,255,255,.08) !important;
-  }
-
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language-choice {
-    color: #edf4ec !important;
-  }
-
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language-choice:hover,
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language-choice.is-current,
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language-choice[aria-pressed="true"] {
-    color: #ffe58b !important;
-    background: rgba(216,180,91,.12) !important;
-  }
-
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language-divider {
-    background: rgba(216,180,91,.30) !important;
-  }
-
-  html:is(.dark,[data-theme="dark"]) .hubbar button.hb-pill {
-    color: #edf4ec !important;
-    border-color: #60766b !important;
-    border-bottom-color: #4b5f54 !important;
-    background: linear-gradient(180deg,#30483f,#263b34) !important;
-    box-shadow:
-      0 3px 0 #6e6347,
-      0 7px 12px -8px #000,
-      inset 0 1px 0 rgba(255,255,255,.08) !important;
-  }
-
-  html:is(.dark,[data-theme="dark"]) .hubbar button.hb-pill:hover,
-  html:is(.dark,[data-theme="dark"]) .hubbar button.hb-pill:focus-visible,
-  html:is(.dark,[data-theme="dark"]) .hubbar button.hb-pill[aria-expanded="true"] {
-    color: #ffe58b !important;
-    border-color: #f08a32 !important;
-    background: linear-gradient(180deg,#395149,#2c433b) !important;
-  }
-}
-
-/* Responsive botanical / utility scaling follows Philosophy, while
-   preserving the homepage's existing mobile navigation structure. */
-@media (max-width: 899px) {
+  .hubbar .hb-leaves,
   .hubbar .hb-botanical-ribbon {
-    inset: 0 85px 0 245px !important;
-    height: 110px !important;
-    opacity: .48 !important;
+    display: block !important;
   }
 
-  .hubbar svg.hb-leaves--right { display: none !important; }
-
-  .hubbar .hb-language {
-    height: 30px !important;
-    border-radius: 8px !important;
+  .hubbar {
+    overflow: visible !important;
+    border-bottom: 3px solid #a6aa8f !important;
+    box-shadow: 0 3px 12px rgba(47, 54, 37, 0.09) !important;
   }
 
-  .hubbar .hb-language-choice {
-    min-width: 29px !important;
-    padding: 0 6px !important;
-    font-size: 8.7px !important;
+  html:is(.dark, [data-theme="dark"]) .hubbar {
+    border-bottom-color: #6e8578 !important;
   }
-}
 
-@media (max-width: 600px) {
-  .hubbar .hb-botanical-ribbon,
+  /* Exact Philosophy botanical geometry. */
+  .hubbar .hb-botanical-ribbon {
+    position: absolute !important;
+    inset: 0 250px 0 430px !important;
+    width: auto !important;
+    height: 116px !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    opacity: 0.72 !important;
+    overflow: visible !important;
+  }
+
+  .hubbar svg.hb-leaves--left {
+    left: -28px !important;
+    top: 9px !important;
+    width: 170px !important;
+    height: 142px !important;
+    transform: rotate(31deg) scaleX(-1) !important;
+    opacity: 0.58 !important;
+  }
+
   .hubbar svg.hb-leaves--mid {
-    display: none !important;
+    left: clamp(385px, 34vw, 560px) !important;
+    top: -48px !important;
+    width: 184px !important;
+    height: 180px !important;
+    transform: rotate(48deg) !important;
+    opacity: 0.54 !important;
   }
-}
+
+  .hubbar svg.hb-leaves--right {
+    right: 23% !important;
+    top: 48px !important;
+    width: 125px !important;
+    height: 108px !important;
+    transform: rotate(-67deg) scaleX(-1) !important;
+    opacity: 0.36 !important;
+  }
+
+  /* Exact illustrated leaf / bloom treatment from Philosophy. */
+  .hubbar .hb-leaves .hb-sprig-stem path {
+    fill: none !important;
+    stroke: #5f9a67 !important;
+    stroke-width: 2.8px !important;
+  }
+  .hubbar .hb-leaves .hb-sprig-leaves path {
+    fill: #3c9558 !important;
+    stroke: #2b754e !important;
+    stroke-width: 0.5px !important;
+  }
+  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) {
+    fill: #71b96c !important;
+  }
+  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(4n) {
+    fill: #a2cf85 !important;
+  }
+  .hubbar .hb-leaves .hb-sprig-veins path {
+    fill: none !important;
+    stroke: #d0e4b2 !important;
+    stroke-width: 0.75px !important;
+  }
+  .hubbar .hb-leaves .hb-sprig-berries circle {
+    fill: #d7ab5a !important;
+  }
+  .hubbar .hb-leaves .wifi-flower ellipse {
+    fill: #fff9df !important;
+    stroke: #e1d3ab !important;
+    stroke-width: 1.1px !important;
+  }
+  .hubbar .hb-leaves .wifi-flower-center {
+    fill: #f3ba42 !important;
+    stroke: #bd8a21 !important;
+    stroke-width: 0.9px !important;
+  }
+
+  /* Utility group: same compact scale as Philosophy.
+   Existing homepage logo rules are deliberately not referenced. */
+  @media (min-width: 900px) {
+    .hubbar .hb-utility-row .hb-tools {
+      position: absolute !important;
+      top: 18px !important;
+      right: 22px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 7px !important;
+      z-index: 30 !important;
+      margin: 0 !important;
+    }
+
+    /* Search rests as a small circular control and expands left on focus/type. */
+    .hubbar .hb-search {
+      position: relative !important;
+      flex: 0 0 33.3px !important;
+      width: 33.3px !important;
+      height: 33.3px !important;
+    }
+
+    .hubbar .hb-search input {
+      position: absolute !important;
+      right: 0 !important;
+      top: 0 !important;
+      width: 33.3px !important;
+      height: 33.3px !important;
+      padding: 0 11px 0 31px !important;
+      border-radius: 999px !important;
+      border: 1px solid #e7e1d5 !important;
+      background: #fffdfa !important;
+      color: #153f33 !important;
+      font-size: 11px !important;
+      cursor: text !important;
+      box-shadow:
+        0 4px 8px rgba(37, 58, 40, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.98) !important;
+      transition:
+        width 0.22s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease !important;
+    }
+
+    .hubbar .hb-search input::placeholder {
+      color: transparent !important;
+    }
+
+    .hubbar .hb-search input:focus,
+    .hubbar .hb-search input:not(:placeholder-shown) {
+      width: min(230px, 42vw) !important;
+      border-color: #9cafa3 !important;
+      outline: 2px solid #df9b44 !important;
+      outline-offset: 1px !important;
+      box-shadow: 0 5px 16px rgba(33, 56, 44, 0.16) !important;
+    }
+
+    .hubbar .hb-search input:focus::placeholder {
+      color: #65736d !important;
+    }
+
+    .hubbar .hb-search svg {
+      left: 8.65px !important;
+      top: 8.4px !important;
+      width: 16px !important;
+      height: 16px !important;
+      z-index: 3 !important;
+      color: #586c63 !important;
+    }
+
+    /* Theme control matches Philosophy's compact circular utility button. */
+    .hubbar .hb-utility-row .hb-icon {
+      width: 33.3px !important;
+      height: 33.3px !important;
+      border-radius: 50% !important;
+      border: 1px solid #e7e1d5 !important;
+      background: #fffdfa !important;
+      color: #132c27 !important;
+      box-shadow:
+        0 4px 8px rgba(37, 58, 40, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.98) !important;
+      transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease !important;
+    }
+
+    .hubbar .hb-utility-row .hb-icon:hover {
+      transform: translateY(-1px) !important;
+      background: #f5f2e8 !important;
+      border-color: #cfc6b5 !important;
+    }
+
+    .hubbar .hb-icon svg {
+      width: 16.2px !important;
+      height: 16.2px !important;
+    }
+
+    /* EN / DE — compact segmented 3D control, deliberately next to Search. */
+    .hubbar .hb-language {
+      height: 33.3px !important;
+      display: inline-flex !important;
+      align-items: stretch !important;
+      overflow: hidden !important;
+      border: 1px solid #b7c9ba !important;
+      border-bottom-color: #b8aa82 !important;
+      border-radius: 10px !important;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%) !important;
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px rgba(24, 63, 49, 0.67),
+        inset 0 1px 0 #fff !important;
+    }
+
+    .hubbar .hb-language-choice {
+      min-width: 34px !important;
+      height: 100% !important;
+      padding: 0 8px !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: #53675e !important;
+      font:
+        800 9.5px/1 var(--font-manrope),
+        Arial,
+        sans-serif !important;
+      letter-spacing: 0.055em !important;
+      cursor: pointer !important;
+    }
+
+    .hubbar .hb-language-choice:hover {
+      color: #bd581d !important;
+      background: rgba(223, 155, 68, 0.08) !important;
+    }
+
+    .hubbar .hb-language-choice.is-current,
+    .hubbar .hb-language-choice[aria-pressed="true"] {
+      color: #bd581d !important;
+      background: linear-gradient(180deg, #fff7e9, #efe4cb) !important;
+      box-shadow: inset 0 0 0 1px rgba(214, 137, 64, 0.18) !important;
+    }
+
+    .hubbar .hb-language-divider {
+      width: 1px !important;
+      align-self: stretch !important;
+      background: rgba(155, 151, 126, 0.38) !important;
+    }
+
+    /* Hub pills use the Philosophy raised 3D material and rhythm.
+     Hub-specific icon colour remains intact. */
+    .hubbar button.hb-pill {
+      height: 39px !important;
+      padding: 3px 8px 4px 5px !important;
+      gap: 5px !important;
+      border: 1px solid #b7c9ba !important;
+      border-bottom-color: #b8aa82 !important;
+      border-radius: 10px !important;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%) !important;
+      color: #245542 !important;
+      font-size: 10.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.01em !important;
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px rgba(24, 63, 49, 0.67),
+        inset 0 1px 0 #fff !important;
+      transition:
+        transform 0.14s ease,
+        box-shadow 0.14s ease,
+        border-color 0.14s ease,
+        color 0.14s ease !important;
+    }
+
+    .hubbar button.hb-pill:hover,
+    .hubbar button.hb-pill:focus-visible,
+    .hubbar button.hb-pill[aria-expanded="true"] {
+      transform: translateY(-1px) !important;
+      border-color: #7fa78d !important;
+      color: #bd581d !important;
+      box-shadow:
+        0 4px 0 #bfa96f,
+        0 10px 16px -10px rgba(24, 63, 49, 0.8),
+        inset 0 1px 0 #fff !important;
+    }
+
+    .hubbar .hb-ico {
+      flex-basis: 27px !important;
+      width: 27px !important;
+      height: 27px !important;
+    }
+
+    .hubbar .hb-ico svg {
+      width: 16px !important;
+      height: 16px !important;
+    }
+
+    .hubbar .hb-chev {
+      width: 12px !important;
+      height: 12px !important;
+      flex-basis: 12px !important;
+    }
+
+    /* Keep the hub row close to Philosophy's compact lower-right rhythm. */
+    .hubbar .hb-nav-row {
+      right: 22px !important;
+      bottom: 7px !important;
+      top: auto !important;
+    }
+  }
+
+  /* Dark mode mirrors the approved Philosophy material.
+   Logo artwork is intentionally untouched. */
+  html:is(.dark, [data-theme="dark"]) .hubbar .hb-botanical-ribbon {
+    opacity: 0.42 !important;
+    filter: saturate(0.82) brightness(1.08) !important;
+  }
+  html:is(.dark, [data-theme="dark"]) .hubbar .hb-leaves .hb-sprig-leaves path {
+    fill: #6bb480 !important;
+    stroke: #3e8a66 !important;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .hubbar
+    .hb-leaves
+    .hb-sprig-leaves
+    path:nth-child(3n) {
+    fill: #87c090 !important;
+  }
+  html:is(.dark, [data-theme="dark"]) .hubbar .hb-leaves .wifi-flower ellipse {
+    fill: #fff3d6 !important;
+  }
+
+  @media (min-width: 900px) {
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-search input,
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-utility-row .hb-icon {
+      color: #edf6f0 !important;
+      border-color: #536a5c !important;
+      background: #25353a !important;
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.07) !important;
+    }
+
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-search svg {
+      color: #e0eae6 !important;
+    }
+
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-language {
+      border-color: #60766b !important;
+      border-bottom-color: #4b5f54 !important;
+      background: linear-gradient(180deg, #30483f, #263b34) !important;
+      box-shadow:
+        0 3px 0 #6e6347,
+        0 7px 12px -8px #000,
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-language-choice {
+      color: #edf4ec !important;
+    }
+
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-language-choice:hover,
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-language-choice.is-current,
+    html:is(.dark, [data-theme="dark"])
+      .hubbar
+      .hb-language-choice[aria-pressed="true"] {
+      color: #ffe58b !important;
+      background: rgba(216, 180, 91, 0.12) !important;
+    }
+
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-language-divider {
+      background: rgba(216, 180, 91, 0.3) !important;
+    }
+
+    html:is(.dark, [data-theme="dark"]) .hubbar button.hb-pill {
+      color: #edf4ec !important;
+      border-color: #60766b !important;
+      border-bottom-color: #4b5f54 !important;
+      background: linear-gradient(180deg, #30483f, #263b34) !important;
+      box-shadow:
+        0 3px 0 #6e6347,
+        0 7px 12px -8px #000,
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    html:is(.dark, [data-theme="dark"]) .hubbar button.hb-pill:hover,
+    html:is(.dark, [data-theme="dark"]) .hubbar button.hb-pill:focus-visible,
+    html:is(.dark, [data-theme="dark"])
+      .hubbar
+      button.hb-pill[aria-expanded="true"] {
+      color: #ffe58b !important;
+      border-color: #f08a32 !important;
+      background: linear-gradient(180deg, #395149, #2c433b) !important;
+    }
+  }
+
+  /* Responsive botanical / utility scaling follows Philosophy, while
+   preserving the homepage's existing mobile navigation structure. */
+  @media (max-width: 899px) {
+    .hubbar .hb-botanical-ribbon {
+      inset: 0 85px 0 245px !important;
+      height: 110px !important;
+      opacity: 0.48 !important;
+    }
+
+    .hubbar svg.hb-leaves--right {
+      display: none !important;
+    }
+
+    .hubbar .hb-language {
+      height: 30px !important;
+      border-radius: 8px !important;
+    }
+
+    .hubbar .hb-language-choice {
+      min-width: 29px !important;
+      padding: 0 6px !important;
+      font-size: 8.7px !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hubbar .hb-botanical-ribbon,
+    .hubbar svg.hb-leaves--mid {
+      display: none !important;
+    }
+  }
 </style>
-
-
 
 <script>
   // Language choices are real locale links rendered by Astro.
   // No client-side preference-only interception is required.
 </script>
 
-
-
 <style is:global>
-.hubbar .hb-language-choice {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-decoration: none !important;
-}
-</style>
-
-<style is:global>
-/* Mobile final pass: undo desktop-only forced flex geometry on small screens. */
-@media(max-width:899px) {
-  :root {--onocra-header-height:146px!important;}
-  .hubbar .hb-utility-row {height:52px!important;padding:4px 8px 0!important;}
-  .hubbar .hb-logo {max-width:calc(100% - 224px)!important;}
-  .hubbar .hb-logo img {width:min(100%,260px)!important;max-height:48px!important;}
-  .hubbar .hb-utility-row .hb-tools {position:absolute!important;top:4px!important;right:8px!important;left:auto!important;height:44px!important;min-height:44px!important;align-items:center!important;gap:5px!important;margin:0!important;}
-  .hubbar .hb-utility-row .hb-icon {width:40px!important;height:44px!important;min-height:44px!important;flex-basis:40px!important;}
-  .hubbar .hb-menu-button {display:inline-grid!important;}
-  .hubbar .hb-language {height:44px!important;}
-  .hubbar .hb-language-choice {min-width:28px!important;}
-  .hubbar .hb-search,.hubbar .hb-search input {height:44px!important;min-height:44px!important;}
-  .hubbar .hb-search {width:36px!important;flex-basis:36px!important;}
-  .hubbar .hb-search input {width:36px!important;padding:0 8px 0 30px!important;}
-  .hubbar .hb-search:focus-within {width:36px!important;flex-basis:36px!important;}
-  .hubbar .hb-search input:focus {width:min(150px,38vw)!important;}
-  .hubbar .hb-nav-row {left:8px!important;right:8px!important;top:53px!important;bottom:auto!important;width:auto!important;}
-  .hubbar .hb-hubs {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;width:100%!important;align-items:stretch!important;}
-  .hubbar .hb-hub {position:static!important;min-width:0!important;}
-  .hubbar button.hb-pill {width:100%!important;height:40px!important;min-height:40px!important;justify-content:flex-start!important;font-size:11px!important;padding:4px 8px!important;}
-  .hubbar .hb-name {max-width:none!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.15;}
-  .hubbar .hb-chev {margin-left:auto!important;}
-  .hubbar .hb-drop {left:0!important;right:0!important;top:calc(100% + 5px)!important;width:auto!important;max-height:calc(100dvh - var(--onocra-header-height) - 8px)!important;overflow-y:auto!important;overscroll-behavior:contain;}
-  .hubbar .hb-menu {position:absolute;top:100%;left:8px;right:8px;z-index:50;max-height:calc(100vh - var(--onocra-header-height) - 8px);max-height:calc(100dvh - var(--onocra-header-height) - 8px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--hb-border);border-radius:0 0 12px 12px;box-shadow:var(--on-shadow-pop);}
-  .hubbar .hb-menu a {min-height:44px;overflow-wrap:anywhere;}
-  html:is(.dark,[data-theme="dark"]) .hubbar :is(.hb-utility-row .hb-icon,.hb-search input,.hb-language) {color:#edf6f0!important;background:#253b33!important;border-color:#60766b!important;box-shadow:0 2px 5px #0005!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language-choice {color:#edf6f0!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-language-choice.is-current {color:#ffe58b!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-search input:focus::placeholder {color:#c4d7cc!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar button.hb-pill {color:#edf4ec!important;background:linear-gradient(180deg,#30483f,#263b34)!important;border-color:#60766b!important;box-shadow:0 3px 0 #6e6347,0 7px 12px -8px #000!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar button.hb-pill:is(:hover,:focus-visible,[aria-expanded="true"]) {color:#ffe58b!important;border-color:#f08a32!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar :is(.hb-menu,.hb-drop) {background:#20342e!important;color:#e6f2e9!important;border-color:#60766b!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-menu a {color:#e6f2e9!important;}
-  html:is(.dark,[data-theme="dark"]) .hubbar .hb-menu a:is(:hover,:focus-visible) {background:#345045!important;color:#ffe0a4!important;}
-}
-@media(max-width:420px) {
-  :root {--onocra-header-height:190px!important;}
-  .hubbar .hb-utility-row {height:96px!important;}
-  .hubbar .hb-logo {max-width:100%!important;width:190px!important;}
-  .hubbar .hb-logo img {width:190px!important;max-height:44px!important;}
-  .hubbar .hb-utility-row .hb-tools {top:48px!important;left:8px!important;right:8px!important;justify-content:flex-end!important;}
-  .hubbar .hb-search,.hubbar .hb-search:focus-within {flex:1 1 auto!important;width:auto!important;min-width:0!important;}
-  .hubbar .hb-search input,.hubbar .hb-search input:focus {width:100%!important;min-width:0!important;}
-  .hubbar .hb-search input::placeholder {color:var(--hb-muted)!important;}
-  .hubbar .hb-nav-row {top:97px!important;}
-}
-</style>
-<style is:global>
-/* Homepage V5: just the navigation arrow, no redundant destination wording.
-   Preserve the dropdown link's full keyboard and pointer hit area. */
-header.onocra-home-header .hb-all {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  min-height: 44px !important;
-  padding: 6px 10px !important;
-  text-decoration: none !important;
-}
-header.onocra-home-header .hb-all .hb-entry-arrow {
-  display: block !important;
-  flex: 0 0 24px !important;
-  width: 24px !important;
-  height: 24px !important;
-  fill: none !important;
-  stroke: currentColor !important;
-  transition: transform .16s ease;
-}
-header.onocra-home-header .hb-all:hover .hb-entry-arrow {
-  transform: translateX(3px);
-}
-header.onocra-home-header .hb-all:focus-visible {
-  outline: 2px solid currentColor !important;
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion:reduce) {
-  header.onocra-home-header .hb-all .hb-entry-arrow {
-    transition: none !important;
-    transform: none !important;
+  .hubbar .hb-language-choice {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
   }
-}
 </style>
 
+<style is:global>
+  /* Mobile final pass: undo desktop-only forced flex geometry on small screens. */
+  @media (max-width: 899px) {
+    :root {
+      --onocra-header-height: 146px !important;
+    }
+    .hubbar .hb-utility-row {
+      height: 52px !important;
+      padding: 4px 8px 0 !important;
+    }
+    .hubbar .hb-logo {
+      max-width: calc(100% - 224px) !important;
+    }
+    .hubbar .hb-logo img {
+      width: min(100%, 260px) !important;
+      max-height: 48px !important;
+    }
+    .hubbar .hb-utility-row .hb-tools {
+      position: absolute !important;
+      top: 4px !important;
+      right: 8px !important;
+      left: auto !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      align-items: center !important;
+      gap: 5px !important;
+      margin: 0 !important;
+    }
+    .hubbar .hb-utility-row .hb-icon {
+      width: 40px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      flex-basis: 40px !important;
+    }
+    .hubbar .hb-menu-button {
+      display: inline-grid !important;
+    }
+    .hubbar .hb-language {
+      height: 44px !important;
+    }
+    .hubbar .hb-language-choice {
+      min-width: 28px !important;
+    }
+    .hubbar .hb-search,
+    .hubbar .hb-search input {
+      height: 44px !important;
+      min-height: 44px !important;
+    }
+    .hubbar .hb-search {
+      width: 36px !important;
+      flex-basis: 36px !important;
+    }
+    .hubbar .hb-search input {
+      width: 36px !important;
+      padding: 0 8px 0 30px !important;
+    }
+    .hubbar .hb-search:focus-within {
+      width: 36px !important;
+      flex-basis: 36px !important;
+    }
+    .hubbar .hb-search input:focus {
+      width: min(150px, 38vw) !important;
+    }
+    .hubbar .hb-nav-row {
+      left: 8px !important;
+      right: 8px !important;
+      top: 53px !important;
+      bottom: auto !important;
+      width: auto !important;
+    }
+    .hubbar .hb-hubs {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+      width: 100% !important;
+      align-items: stretch !important;
+    }
+    .hubbar .hb-hub {
+      position: static !important;
+      min-width: 0 !important;
+    }
+    .hubbar button.hb-pill {
+      width: 100% !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      justify-content: flex-start !important;
+      font-size: 11px !important;
+      padding: 4px 8px !important;
+    }
+    .hubbar .hb-name {
+      max-width: none !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      line-height: 1.15;
+    }
+    .hubbar .hb-chev {
+      margin-left: auto !important;
+    }
+    .hubbar .hb-drop {
+      left: 0 !important;
+      right: 0 !important;
+      top: calc(100% + 5px) !important;
+      width: auto !important;
+      max-height: calc(100dvh - var(--onocra-header-height) - 8px) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+    }
+    .hubbar .hb-menu {
+      position: absolute;
+      top: 100%;
+      left: 8px;
+      right: 8px;
+      z-index: 50;
+      max-height: calc(100vh - var(--onocra-header-height) - 8px);
+      max-height: calc(100dvh - var(--onocra-header-height) - 8px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 1px solid var(--hb-border);
+      border-radius: 0 0 12px 12px;
+      box-shadow: var(--on-shadow-pop);
+    }
+    .hubbar .hb-menu a {
+      min-height: 44px;
+      overflow-wrap: anywhere;
+    }
+    html:is(.dark, [data-theme="dark"])
+      .hubbar
+      :is(.hb-utility-row .hb-icon, .hb-search input, .hb-language) {
+      color: #edf6f0 !important;
+      background: #253b33 !important;
+      border-color: #60766b !important;
+      box-shadow: 0 2px 5px #0005 !important;
+    }
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-language-choice {
+      color: #edf6f0 !important;
+    }
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-language-choice.is-current {
+      color: #ffe58b !important;
+    }
+    html:is(.dark, [data-theme="dark"])
+      .hubbar
+      .hb-search
+      input:focus::placeholder {
+      color: #c4d7cc !important;
+    }
+    html:is(.dark, [data-theme="dark"]) .hubbar button.hb-pill {
+      color: #edf4ec !important;
+      background: linear-gradient(180deg, #30483f, #263b34) !important;
+      border-color: #60766b !important;
+      box-shadow:
+        0 3px 0 #6e6347,
+        0 7px 12px -8px #000 !important;
+    }
+    html:is(.dark, [data-theme="dark"])
+      .hubbar
+      button.hb-pill:is(:hover, :focus-visible, [aria-expanded="true"]) {
+      color: #ffe58b !important;
+      border-color: #f08a32 !important;
+    }
+    html:is(.dark, [data-theme="dark"]) .hubbar :is(.hb-menu, .hb-drop) {
+      background: #20342e !important;
+      color: #e6f2e9 !important;
+      border-color: #60766b !important;
+    }
+    html:is(.dark, [data-theme="dark"]) .hubbar .hb-menu a {
+      color: #e6f2e9 !important;
+    }
+    html:is(.dark, [data-theme="dark"])
+      .hubbar
+      .hb-menu
+      a:is(:hover, :focus-visible) {
+      background: #345045 !important;
+      color: #ffe0a4 !important;
+    }
+  }
+  @media (max-width: 420px) {
+    :root {
+      --onocra-header-height: 190px !important;
+    }
+    .hubbar .hb-utility-row {
+      height: 96px !important;
+    }
+    .hubbar .hb-logo {
+      max-width: 100% !important;
+      width: 190px !important;
+    }
+    .hubbar .hb-logo img {
+      width: 190px !important;
+      max-height: 44px !important;
+    }
+    .hubbar .hb-utility-row .hb-tools {
+      top: 48px !important;
+      left: 8px !important;
+      right: 8px !important;
+      justify-content: flex-end !important;
+    }
+    .hubbar .hb-search,
+    .hubbar .hb-search:focus-within {
+      flex: 1 1 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+    }
+    .hubbar .hb-search input,
+    .hubbar .hb-search input:focus {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .hubbar .hb-search input::placeholder {
+      color: var(--hb-muted) !important;
+    }
+    .hubbar .hb-nav-row {
+      top: 97px !important;
+    }
+  }
+</style>
+<style is:global>
+  /* Homepage V5: just the navigation arrow, no redundant destination wording.
+   Preserve the dropdown link's full keyboard and pointer hit area. */
+  header.onocra-home-header .hb-all {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    min-height: 44px !important;
+    padding: 6px 10px !important;
+    text-decoration: none !important;
+  }
+  header.onocra-home-header .hb-all .hb-entry-arrow {
+    display: block !important;
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    transition: transform 0.16s ease;
+  }
+  header.onocra-home-header .hb-all:hover .hb-entry-arrow {
+    transform: translateX(3px);
+  }
+  header.onocra-home-header .hb-all:focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    header.onocra-home-header .hb-all .hb-entry-arrow {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
 
 <style is:global>
-/* All four dropdowns: match the approved Phones light-ivory panel tone,
+  /* All four dropdowns: match the approved Phones light-ivory panel tone,
    with dark, readable type even when the header is in dark appearance. */
-header.onocra-home-header .hb-drop[id^="onocra-home-hb-"] .hb-extras a {
-  box-sizing:border-box!important;
-  background:#fffcf4!important;
-  color:#294439!important;
-  border:1px solid #cbbd9d!important;
-  text-decoration:none!important;
-  box-shadow:none!important;
-  font-weight:700!important;
-  opacity:1!important;
-}
-header.onocra-home-header .hb-drop[id^="onocra-home-hb-"] .hb-extras a:hover,
-header.onocra-home-header .hb-drop[id^="onocra-home-hb-"] .hb-extras a:focus-visible {
-  background:#f4e9d0!important;
-  color:#173d32!important;
-  border-color:#9b814e!important;
-}
-header.onocra-home-header .hb-drop[id^="onocra-home-hb-"] .hb-extras a:focus-visible {
-  outline:2px solid #9b814e!important;
-  outline-offset:2px;
-}
+  header.onocra-home-header .hb-drop[id^="onocra-home-hb-"] .hb-extras a {
+    box-sizing: border-box !important;
+    background: #fffcf4 !important;
+    color: #294439 !important;
+    border: 1px solid #cbbd9d !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+  }
+  header.onocra-home-header .hb-drop[id^="onocra-home-hb-"] .hb-extras a:hover,
+  header.onocra-home-header
+    .hb-drop[id^="onocra-home-hb-"]
+    .hb-extras
+    a:focus-visible {
+    background: #f4e9d0 !important;
+    color: #173d32 !important;
+    border-color: #9b814e !important;
+  }
+  header.onocra-home-header
+    .hb-drop[id^="onocra-home-hb-"]
+    .hb-extras
+    a:focus-visible {
+    outline: 2px solid #9b814e !important;
+    outline-offset: 2px;
+  }
 </style>
 
-
 <style is:global>
-/* V8: understated ONOCRA signature on the existing open-domain link.
+  /* V8: understated ONOCRA signature on the existing open-domain link.
    The arrow stays at the right and the whole row remains clickable. */
-header.onocra-home-header .hb-drop .hb-all {
-  justify-content:space-between!important;
-  gap:8px!important;
-  min-width:0!important;
-}
-header.onocra-home-header .hb-drop .hb-entry-signature {
-  flex:1 1 auto;
-  min-width:0;
-  font-family:"Segoe Script","Segoe Print","Brush Script MT",Georgia,serif!important;
-  font-size:11px!important;
-  font-style:italic!important;
-  font-weight:600!important;
-  letter-spacing:.005em;
-  line-height:1.35;
-  color:#806340!important;
-  text-shadow:0 1px 0 rgba(255,255,255,.8);
-  text-decoration:none!important;
-  overflow-wrap:normal;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) header.onocra-home-header .hb-drop .hb-entry-signature {
-  color:#dbc69a!important;
-  text-shadow:0 1px 0 rgba(0,0,0,.3);
-}
+  header.onocra-home-header .hb-drop .hb-all {
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  header.onocra-home-header .hb-drop .hb-entry-signature {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family:
+      "Segoe Script", "Segoe Print", "Brush Script MT", Georgia, serif !important;
+    font-size: 11px !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.005em;
+    line-height: 1.35;
+    color: #806340 !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    text-decoration: none !important;
+    overflow-wrap: normal;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    header.onocra-home-header
+    .hb-drop
+    .hb-entry-signature {
+    color: #dbc69a !important;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  }
 </style>

@@ -13,17 +13,11 @@ export const TRANSLATED_DE_ROUTES: readonly string[] = [
 ];
 
 export function normalizeRoute(pathname: string): string {
-  const path = pathname
-    .replace(/^\/(?:en|de)(?=\/|$)/, "")
-    .replace(/\/+$/, "");
+  const path = pathname.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/\/+$/, "");
 
   return path ? `${path}/` : "/";
 }
 
-export function hasGermanTranslation(
-  pathname: string
-): boolean {
-  return TRANSLATED_DE_ROUTES.includes(
-    normalizeRoute(pathname)
-  );
+export function hasGermanTranslation(pathname: string): boolean {
+  return TRANSLATED_DE_ROUTES.includes(normalizeRoute(pathname));
 }

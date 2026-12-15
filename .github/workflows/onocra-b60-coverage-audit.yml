@@ -43,7 +43,7 @@ jobs:
           from collections import Counter, defaultdict
           from urllib.parse import urlparse
           import csv, json, os, subprocess
-          
+
           ROOT=Path.cwd()
           OUT=Path(os.environ.get('B60_OUT','b60-audit')); OUT.mkdir(parents=True,exist_ok=True)
           MARKETS=('US','UK','DE')
@@ -52,7 +52,7 @@ jobs:
           VARIANT={'chipset','ram','storage','sim','network'}
           GL={'performance':['chipset','ram','storage','cpuTest','gpuTest'],'camera':['cameras','zoom','cameraTest','videoTest'],'battery':['battery','charging','enduranceTest','fullChargeTest'],'display':['display','refresh','brightness'],'software':['software','support','security'],'design':['dimensions','connectivity','ipRating','sim','network']}
           VM={'performance':['chipset','cpuTest','gpuTest','sustained'],'features':['cameras','display','software','connectivity'],'battery':['enduranceTest','fullChargeTest','charging']}
-          
+
           def require(ok,msg):
               if not ok: raise RuntimeError(msg)
           class Page(HTMLParser):
@@ -65,20 +65,20 @@ jobs:
                   if self.capture:self.data.append(data)
               def handle_endtag(self,tag):
                   if tag=='script':self.capture=False
-          
+
           def load_page(path):
               p=Page();p.feed((ROOT/path).read_text(encoding='utf-8'));return p
-          
+
           def secure(url):
               try:
                   u=urlparse(url or '');return u.scheme=='https' and bool(u.hostname) and not u.username and not u.password
               except ValueError:return False
-          
+
           def text(v):return str(v).strip() if v is not None else ''
           def write_csv(name,rows,columns):
               with (OUT/name).open('w',encoding='utf-8-sig',newline='') as f:
                   w=csv.DictWriter(f,fieldnames=columns,extrasaction='ignore');w.writeheader();w.writerows(rows)
-          
+
           candidate=json.loads((ROOT/'src/data/phones/ONOCRA_CTS_V2_Candidate.json').read_text())
           models={m['modelId']:m for m in candidate['models']}
           fields={f:g['id'] for g in candidate['groups'] for f in g['fields']}

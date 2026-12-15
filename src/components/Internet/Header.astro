@@ -9,52 +9,67 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import config from "@/config";
 
-const locale = Astro.url.pathname.startsWith("/de/") ? "de" : (Astro.currentLocale ?? config.site.lang);
-const isInternetHub = Astro.url.pathname.replace(/^\/de(?=\/|$)/, "").replace(/\/+$/, "") === "/internet";
+const locale = Astro.url.pathname.startsWith("/de/")
+  ? "de"
+  : (Astro.currentLocale ?? config.site.lang);
+const isInternetHub =
+  Astro.url.pathname.replace(/^\/de(?=\/|$)/, "").replace(/\/+$/, "") ===
+  "/internet";
 const isGermanHub = Astro.url.pathname.replace(/\/+$/, "") === "/de/internet";
-const hubPath = (path: string) => isGermanHub && (path === "/internet/" || path.startsWith("/internet/#") || path === "/contact/") ? `/de${path}` : isGermanHub && path.startsWith("/internet/reviews/") ? `${path}${path.includes("?") ? "&" : "?"}lang=de` : path;
+const hubPath = (path: string) =>
+  isGermanHub &&
+  (path === "/internet/" ||
+    path.startsWith("/internet/#") ||
+    path === "/contact/")
+    ? `/de${path}`
+    : isGermanHub && path.startsWith("/internet/reviews/")
+      ? `${path}${path.includes("?") ? "&" : "?"}lang=de`
+      : path;
 const url = (path: string) => getRelativeLocaleUrl(locale, path);
 const homeURL = url("");
 const searchURL = url("search");
 
-
 const headerDe: Record<string, string> = {
-  "Reviews": "Tests",
-  "Comparisons": "Vergleiche",
-  "FIX": "BEHEBEN",
-  "DECODE": "VERSTEHEN",
-  "COMPARE": "VERGLEICHEN",
-  "CHOOSE": "AUSWÄHLEN",
+  Reviews: "Tests",
+  Comparisons: "Vergleiche",
+  FIX: "BEHEBEN",
+  DECODE: "VERSTEHEN",
+  COMPARE: "VERGLEICHEN",
+  CHOOSE: "AUSWÄHLEN",
   "Fix Your Home Internet & Wi-Fi": "Internet- und WLAN-Probleme beheben",
-  "Troubleshoot connection, coverage and setup problems.": "Probleme mit Verbindung, Reichweite und Einrichtung beheben.",
+  "Troubleshoot connection, coverage and setup problems.":
+    "Probleme mit Verbindung, Reichweite und Einrichtung beheben.",
   "How can ONOCRA help you today?": "Wie kann ONOCRA Ihnen heute helfen?",
   "Quick Help": "Schnelle Hilfe",
   "Diagnostics & Guides": "Diagnose & Ratgeber",
   "Understand Internet & Wi-Fi": "Internet und WLAN verstehen",
-  "Build the know-how before comparing your options.": "Wissen aufbauen, bevor Sie Ihre Optionen vergleichen.",
+  "Build the know-how before comparing your options.":
+    "Wissen aufbauen, bevor Sie Ihre Optionen vergleichen.",
   "Internet & Wi-Fi Technology": "Internet- und WLAN-Technik",
-  "Guides": "Ratgeber",
+  Guides: "Ratgeber",
   "Latest from ONOCRA": "Neues von ONOCRA",
   "Digital Security & Parenting": "Digitale Sicherheit & Erziehung",
   "Compare Your Options": "Optionen vergleichen",
-  "Compare service, equipment, value, safety and family fit.": "Angebote, Geräte, Preis-Leistung, Sicherheit und Familientauglichkeit vergleichen.",
+  "Compare service, equipment, value, safety and family fit.":
+    "Angebote, Geräte, Preis-Leistung, Sicherheit und Familientauglichkeit vergleichen.",
   "Reviews & Comparisons": "Tests & Vergleiche",
   "Compare Home Internet": "Internetanschlüsse vergleichen",
   "Compare Wi-Fi & Mesh": "WLAN & Mesh vergleichen",
   "Compare Internet + Wi-Fi": "Internet + WLAN vergleichen",
   "Choose What You Buy": "Die richtige Wahl treffen",
-  "Move from comparison to the right household solution.": "Vom Vergleich zur passenden Lösung für Ihren Haushalt.",
+  "Move from comparison to the right household solution.":
+    "Vom Vergleich zur passenden Lösung für Ihren Haushalt.",
   "Choose Your Connection": "Anschluss auswählen",
   "Internet Service & Providers": "Internetdienste & Anbieter",
   "Wi-Fi & Mesh Equipment": "WLAN- & Mesh-Geräte",
   "Internet + Wi-Fi Together": "Internet + WLAN zusammen",
-  "Home": "Startseite",
-  "HOME": "START",
+  Home: "Startseite",
+  HOME: "START",
   "Internet Hub": "Internet-Übersicht",
   "Home Internet & Wi-Fi Hub": "Internet & WLAN zu Hause",
-  "Galleries": "Galerien",
+  Galleries: "Galerien",
   "ONOCRA Routes": "ONOCRA-Wege",
-  "Advertising": "Werbung",
+  Advertising: "Werbung",
   "Explore sections": "Bereiche entdecken",
   "ONOCRA Help": "ONOCRA Hilfe",
   "Explore Your Connections": "Anschlussmöglichkeiten entdecken",
@@ -63,18 +78,22 @@ const headerDe: Record<string, string> = {
   "Start Comparison · Step 1": "Vergleich starten · Schritt 1",
   "Choose the Right Connection": "Passenden Anschluss wählen",
   "Stay in the Loop": "Auf dem Laufenden bleiben",
-  "Contact": "Kontakt",
+  Contact: "Kontakt",
   "Search ONOCRA": "ONOCRA durchsuchen",
   "Search…": "Suchen…",
-  "Switch between light and dark theme": "Zwischen hellem und dunklem Design wechseln",
+  "Switch between light and dark theme":
+    "Zwischen hellem und dunklem Design wechseln",
   "Change appearance": "Darstellung ändern",
-  "Open Home Internet and Wi-Fi navigation": "Internet- und WLAN-Navigation öffnen",
+  "Open Home Internet and Wi-Fi navigation":
+    "Internet- und WLAN-Navigation öffnen",
   "Go to ONOCRA home page": "Zur ONOCRA-Startseite",
-  "Fix, decode, compare and choose": "Beheben, verstehen, vergleichen und auswählen",
+  "Fix, decode, compare and choose":
+    "Beheben, verstehen, vergleichen und auswählen",
   "Home Internet and Wi-Fi navigation": "Internet- und WLAN-Navigation",
-  "Home Internet and Wi-Fi section navigation": "Internet- und WLAN-Bereichsnavigation"
+  "Home Internet and Wi-Fi section navigation":
+    "Internet- und WLAN-Bereichsnavigation",
 };
-const t = (text: string) => isGermanHub ? (headerDe[text] ?? text) : text;
+const t = (text: string) => (isGermanHub ? (headerDe[text] ?? text) : text);
 
 const journeyGroups = [
   {
@@ -83,7 +102,10 @@ const journeyGroups = [
     title: "Fix Your Home Internet & Wi-Fi",
     summary: "Troubleshoot connection, coverage and setup problems.",
     links: [
-      { label: "How can ONOCRA help you today?", path: "/internet/#ask-heading" },
+      {
+        label: "How can ONOCRA help you today?",
+        path: "/internet/#ask-heading",
+      },
       { label: "Quick Help", path: "/internet/#quick-help" },
       { label: "Diagnostics & Guides", path: "/internet/#guides-heading" },
     ],
@@ -94,10 +116,19 @@ const journeyGroups = [
     title: "Understand Internet & Wi-Fi",
     summary: "Build the know-how before comparing your options.",
     links: [
-      { label: "Internet & Wi-Fi Technology", path: "/internet/#device-heading" },
+      {
+        label: "Internet & Wi-Fi Technology",
+        path: "/internet/#device-heading",
+      },
       { label: "Guides", path: "/internet/#guides-heading" },
-      { label: "Latest from ONOCRA", path: "/internet/#editorial-latest-heading" },
-      { label: "Digital Security & Parenting", path: "/internet/#parenting-heading" },
+      {
+        label: "Latest from ONOCRA",
+        path: "/internet/#editorial-latest-heading",
+      },
+      {
+        label: "Digital Security & Parenting",
+        path: "/internet/#parenting-heading",
+      },
     ],
   },
   {
@@ -107,9 +138,18 @@ const journeyGroups = [
     summary: "Compare service, equipment, value, safety and family fit.",
     links: [
       { label: "Reviews & Comparisons", path: "/internet/#reviews" },
-      { label: "Compare Home Internet", path: "/internet/reviews/?category=internet" },
-      { label: "Compare Wi-Fi & Mesh", path: "/internet/reviews/?category=wifi" },
-      { label: "Compare Internet + Wi-Fi", path: "/internet/reviews/?category=both" },
+      {
+        label: "Compare Home Internet",
+        path: "/internet/reviews/?category=internet",
+      },
+      {
+        label: "Compare Wi-Fi & Mesh",
+        path: "/internet/reviews/?category=wifi",
+      },
+      {
+        label: "Compare Internet + Wi-Fi",
+        path: "/internet/reviews/?category=both",
+      },
     ],
   },
   {
@@ -120,7 +160,10 @@ const journeyGroups = [
     links: [
       { label: "Choose Your Connection", path: "/internet/#choose" },
       { label: "Galleries", path: "/internet/#iw21-galleries" },
-      { label: "Internet Service & Providers", path: "/internet/#onocra-route" },
+      {
+        label: "Internet Service & Providers",
+        path: "/internet/#onocra-route",
+      },
       { label: "Wi-Fi & Mesh Equipment", path: "/internet/#choose" },
       { label: "Internet + Wi-Fi Together", path: "/internet/#choose" },
     ],
@@ -131,279 +174,674 @@ const sidebarLinks = [
   { icon: "⌂", label: "Home", path: homeURL },
   { icon: "◎", label: "Internet Hub", path: "/internet/" },
   { icon: "✦", label: "ONOCRA Help", path: "/internet/#ask-heading" },
-  { icon: "◎", label: "Explore Your Connections", path: "/internet/#device-heading" },
-  { icon: "?", label: "Quick Help · Practical Answers", path: "/internet/#quick-help" },
-  { icon: "＋", label: "Diagnostics & Guides", path: "/internet/#guides-heading" },
-  { icon: "◷", label: "Latest from ONOCRA", path: "/internet/#editorial-latest-heading" },
-  { icon: "♧", label: "Digital Parenting", path: "/internet/#parenting-heading" },
+  {
+    icon: "◎",
+    label: "Explore Your Connections",
+    path: "/internet/#device-heading",
+  },
+  {
+    icon: "?",
+    label: "Quick Help · Practical Answers",
+    path: "/internet/#quick-help",
+  },
+  {
+    icon: "＋",
+    label: "Diagnostics & Guides",
+    path: "/internet/#guides-heading",
+  },
+  {
+    icon: "◷",
+    label: "Latest from ONOCRA",
+    path: "/internet/#editorial-latest-heading",
+  },
+  {
+    icon: "♧",
+    label: "Digital Parenting",
+    path: "/internet/#parenting-heading",
+  },
   { icon: "⇄", label: "Reviews & Comparisons", path: "/internet/#reviews" },
   { icon: "➜", label: "Start Comparison · Step 1", path: "/internet/reviews/" },
-  { icon: "✓", label: "Choose the Right Connection", path: "/internet/#choose" },
-  { icon: "◌", label: "Stay in the Loop", path: "/internet/#phones-loop-heading" },
+  {
+    icon: "✓",
+    label: "Choose the Right Connection",
+    path: "/internet/#choose",
+  },
+  {
+    icon: "◌",
+    label: "Stay in the Loop",
+    path: "/internet/#phones-loop-heading",
+  },
   { icon: "▦", label: "Galleries", path: "/internet/#iw21-galleries" },
 ];
-const hubSidebarLinks = isInternetHub ? [
-  {icon:"⌂",label:"Home",path:homeURL},
-  {icon:"◎",label:"Explore Your Connections",path:"/internet/#device-heading"},
-  {icon:"＋",label:"Diagnostics & Guides",path:"/internet/#guides-heading"},
-  {icon:"◷",label:"Latest from ONOCRA",path:"/internet/#editorial-latest-heading"},
-  {icon:"♧",label:"Digital Parenting",path:"/internet/#parenting-heading"},
-  {icon:"★",label:"Reviews",path:"/internet/#reviews"},
-  {icon:"⇄",label:"Comparisons",path:"/internet/#iw2-comparisons"},
-  {icon:"✓",label:"Choose the Right Connection",path:"/internet/#choose"},
-  {icon:"▦",label:"Galleries",path:"/internet/#iw21-galleries"},
-  {icon:"↝",label:"ONOCRA Routes",path:"/internet/#onocra-route"},
-  {icon:"◌",label:"Stay in the Loop",path:"/internet/#phones-loop-heading"},
-  {icon:"◇",label:"Advertising",path:"/internet/#iw1-advertising"},
-] : sidebarLinks;
-
+const hubSidebarLinks = isInternetHub
+  ? [
+      { icon: "⌂", label: "Home", path: homeURL },
+      {
+        icon: "◎",
+        label: "Explore Your Connections",
+        path: "/internet/#device-heading",
+      },
+      {
+        icon: "＋",
+        label: "Diagnostics & Guides",
+        path: "/internet/#guides-heading",
+      },
+      {
+        icon: "◷",
+        label: "Latest from ONOCRA",
+        path: "/internet/#editorial-latest-heading",
+      },
+      {
+        icon: "♧",
+        label: "Digital Parenting",
+        path: "/internet/#parenting-heading",
+      },
+      { icon: "★", label: "Reviews", path: "/internet/#reviews" },
+      { icon: "⇄", label: "Comparisons", path: "/internet/#iw2-comparisons" },
+      {
+        icon: "✓",
+        label: "Choose the Right Connection",
+        path: "/internet/#choose",
+      },
+      { icon: "▦", label: "Galleries", path: "/internet/#iw21-galleries" },
+      { icon: "↝", label: "ONOCRA Routes", path: "/internet/#onocra-route" },
+      {
+        icon: "◌",
+        label: "Stay in the Loop",
+        path: "/internet/#phones-loop-heading",
+      },
+      { icon: "◇", label: "Advertising", path: "/internet/#iw1-advertising" },
+    ]
+  : sidebarLinks;
 ---
-<header class="hubbar ph-hub-header" data-hubbar>
-  <svg class="hb-leaves hb-leaves--left" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
-  <g class="hb-sprig-stem">
-    <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-    <path d="M41 105 C24 88 20 64 27 36" />
-    <path d="M58 83 C80 92 102 90 122 79" />
-    <path d="M91 52 C84 29 92 12 109 -3" />
-    <path d="M120 29 C137 35 154 31 171 22" />
-  </g>
-  <g class="hb-sprig-leaves">
-    <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-    <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-    <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-    <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-    <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-    <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-    <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-    <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-    <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-    <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-    <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
-  </g>
-  <g class="hb-sprig-veins">
-    <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
-  </g>
-  <g class="hb-sprig-berries">
-    <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-    <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
-  </g>
-  
-    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
-    </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
-  <svg class="hb-leaves hb-leaves--mid" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
-  <g class="hb-sprig-stem">
-    <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-    <path d="M41 105 C24 88 20 64 27 36" />
-    <path d="M58 83 C80 92 102 90 122 79" />
-    <path d="M91 52 C84 29 92 12 109 -3" />
-    <path d="M120 29 C137 35 154 31 171 22" />
-  </g>
-  <g class="hb-sprig-leaves">
-    <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-    <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-    <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-    <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-    <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-    <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-    <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-    <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-    <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-    <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-    <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
-  </g>
-  <g class="hb-sprig-veins">
-    <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
-  </g>
-  <g class="hb-sprig-berries">
-    <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-    <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
-  </g>
-  
-    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
-    </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
-  <svg class="hb-leaves hb-leaves--right" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
-  <g class="hb-sprig-stem">
-    <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-    <path d="M41 105 C24 88 20 64 27 36" />
-    <path d="M58 83 C80 92 102 90 122 79" />
-    <path d="M91 52 C84 29 92 12 109 -3" />
-    <path d="M120 29 C137 35 154 31 171 22" />
-  </g>
-  <g class="hb-sprig-leaves">
-    <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-    <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-    <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-    <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-    <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-    <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-    <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-    <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-    <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-    <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-    <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
-  </g>
-  <g class="hb-sprig-veins">
-    <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
-  </g>
-  <g class="hb-sprig-berries">
-    <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-    <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
-  </g>
-  
-    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
-    </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
 
+<header class="hubbar ph-hub-header" data-hubbar>
+  <svg
+    class="hb-leaves hb-leaves--left"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="hb-sprig-stem">
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
+    </g>
+    <g class="hb-sprig-leaves">
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
+    </g>
+    <g class="hb-sprig-veins">
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
+    </g>
+    <g class="hb-sprig-berries">
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
+    </g>
+
+    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
+    </g>
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
+  <svg
+    class="hb-leaves hb-leaves--mid"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="hb-sprig-stem">
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
+    </g>
+    <g class="hb-sprig-leaves">
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
+    </g>
+    <g class="hb-sprig-veins">
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
+    </g>
+    <g class="hb-sprig-berries">
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
+    </g>
+
+    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
+    </g>
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
+  <svg
+    class="hb-leaves hb-leaves--right"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="hb-sprig-stem">
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
+    </g>
+    <g class="hb-sprig-leaves">
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
+    </g>
+    <g class="hb-sprig-veins">
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
+    </g>
+    <g class="hb-sprig-berries">
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
+    </g>
+
+    <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
+    </g>
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
 
   <!-- BP71 — continuous botanical/navigation ribbon: decorative only, kept clear of controls. -->
-  <svg class="hb-botanical-ribbon" viewBox="0 0 760 116" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+  <svg
+    class="hb-botanical-ribbon"
+    viewBox="0 0 760 116"
+    aria-hidden="true"
+    focusable="false"
+    preserveAspectRatio="none"
+  >
     <defs>
-      <linearGradient id="hb71-leaf" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#236f4d"/><stop offset=".55" stop-color="#72b77b"/><stop offset="1" stop-color="#b7d99b"/></linearGradient>
-      <radialGradient id="hb71-flower"><stop stop-color="#fffef5"/><stop offset=".78" stop-color="#f7efd2"/><stop offset="1" stop-color="#d7dfc5"/></radialGradient>
-      <filter id="hb71-shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#214d3c" flood-opacity=".18"/></filter>
+      <linearGradient id="hb71-leaf" x1="0" y1="1" x2="1" y2="0"
+        ><stop stop-color="#236f4d"></stop><stop
+          offset=".55"
+          stop-color="#72b77b"></stop><stop offset="1" stop-color="#b7d99b"
+        ></stop></linearGradient
+      >
+      <radialGradient id="hb71-flower"
+        ><stop stop-color="#fffef5"></stop><stop
+          offset=".78"
+          stop-color="#f7efd2"></stop><stop offset="1" stop-color="#d7dfc5"
+        ></stop></radialGradient
+      >
+      <filter id="hb71-shadow" x="-20%" y="-30%" width="140%" height="170%"
+        ><feDropShadow
+          dx="0"
+          dy="2"
+          stdDeviation="1.6"
+          flood-color="#214d3c"
+          flood-opacity=".18"></feDropShadow></filter
+      >
     </defs>
-    <g class="hb71-stems" fill="none" stroke="#6a9f75" stroke-width="2.2" stroke-linecap="round">
-      <path d="M5 92C105 18 180 108 278 52S455 15 548 59 675 94 760 35"/>
-      <path d="M148 67C204 19 252 16 315 39"/>
-      <path d="M474 44C515 13 571 10 626 31"/>
+    <g
+      class="hb71-stems"
+      fill="none"
+      stroke="#6a9f75"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    >
+      <path d="M5 92C105 18 180 108 278 52S455 15 548 59 675 94 760 35"></path>
+      <path d="M148 67C204 19 252 16 315 39"></path>
+      <path d="M474 44C515 13 571 10 626 31"></path>
     </g>
-    <g class="hb71-leaves" fill="url(#hb71-leaf)" stroke="#3e7d59" stroke-width=".6" filter="url(#hb71-shadow)">
-      <path d="M78 61q-28-25-43-2 14 24 43 2Z"/><path d="M121 49q10-35 36-25 2 27-36 25Z"/>
-      <path d="M201 66q-31 2-29 28 27 5 29-28Z"/><path d="M250 48q7-34 33-27 5 26-33 27Z"/>
-      <path d="M340 38q-24-27-42-7 10 26 42 7Z"/><path d="M410 39q8-34 34-24 2 28-34 24Z"/>
-      <path d="M504 52q-31-5-35 21 25 12 35-21Z"/><path d="M568 43q11-33 36-21 0 27-36 21Z"/>
-      <path d="M645 67q-30-9-37 16 23 15 37-16Z"/><path d="M704 52q7-32 32-25 5 25-32 25Z"/>
+    <g
+      class="hb71-leaves"
+      fill="url(#hb71-leaf)"
+      stroke="#3e7d59"
+      stroke-width=".6"
+      filter="url(#hb71-shadow)"
+    >
+      <path d="M78 61q-28-25-43-2 14 24 43 2Z"></path><path
+        d="M121 49q10-35 36-25 2 27-36 25Z"></path>
+      <path d="M201 66q-31 2-29 28 27 5 29-28Z"></path><path
+        d="M250 48q7-34 33-27 5 26-33 27Z"></path>
+      <path d="M340 38q-24-27-42-7 10 26 42 7Z"></path><path
+        d="M410 39q8-34 34-24 2 28-34 24Z"></path>
+      <path d="M504 52q-31-5-35 21 25 12 35-21Z"></path><path
+        d="M568 43q11-33 36-21 0 27-36 21Z"></path>
+      <path d="M645 67q-30-9-37 16 23 15 37-16Z"></path><path
+        d="M704 52q7-32 32-25 5 25-32 25Z"></path>
     </g>
-    <g class="hb71-flowers" fill="url(#hb71-flower)" stroke="#d2c79c" stroke-width=".7" filter="url(#hb71-shadow)">
-      <g transform="translate(174 49) scale(.8)"><ellipse cy="-9" rx="6" ry="11"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(288)"/><circle r="4.5" fill="#dfad46" stroke="none"/></g>
-      <g transform="translate(458 37) scale(.68)"><ellipse cy="-9" rx="6" ry="11"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(288)"/><circle r="4.5" fill="#dfad46" stroke="none"/></g>
-      <g transform="translate(667 63) scale(.6)"><ellipse cy="-9" rx="6" ry="11"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="11" transform="rotate(288)"/><circle r="4.5" fill="#dfad46" stroke="none"/></g>
+    <g
+      class="hb71-flowers"
+      fill="url(#hb71-flower)"
+      stroke="#d2c79c"
+      stroke-width=".7"
+      filter="url(#hb71-shadow)"
+    >
+      <g transform="translate(174 49) scale(.8)"
+        ><ellipse cy="-9" rx="6" ry="11"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(72)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(144)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(216)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(288)"></ellipse><circle
+          r="4.5"
+          fill="#dfad46"
+          stroke="none"></circle></g
+      >
+      <g transform="translate(458 37) scale(.68)"
+        ><ellipse cy="-9" rx="6" ry="11"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(72)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(144)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(216)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(288)"></ellipse><circle
+          r="4.5"
+          fill="#dfad46"
+          stroke="none"></circle></g
+      >
+      <g transform="translate(667 63) scale(.6)"
+        ><ellipse cy="-9" rx="6" ry="11"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(72)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(144)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(216)"></ellipse><ellipse
+          cy="-9"
+          rx="6"
+          ry="11"
+          transform="rotate(288)"></ellipse><circle
+          r="4.5"
+          fill="#dfad46"
+          stroke="none"></circle></g
+      >
     </g>
-    <g class="hb71-nodes" fill="#d8ad59" opacity=".72"><circle cx="307" cy="43" r="2.7"/><circle cx="317" cy="38" r="1.9"/><circle cx="617" cy="31" r="2.5"/><circle cx="628" cy="35" r="1.8"/></g>
+    <g class="hb71-nodes" fill="#d8ad59" opacity=".72"
+      ><circle cx="307" cy="43" r="2.7"></circle><circle
+        cx="317"
+        cy="38"
+        r="1.9"></circle><circle cx="617" cy="31" r="2.5"></circle><circle
+        cx="628"
+        cy="35"
+        r="1.8"></circle></g
+    >
   </svg>
 
   <div class="hb-utility-row">
-    <a href={homeURL} class="hb-logo" aria-label="ONOCRA Home — TechnoNavigation Made Easy">
+    <a
+      href={homeURL}
+      class="hb-logo"
+      aria-label="ONOCRA Home — TechnoNavigation Made Easy"
+    >
       <!-- Same approved dual-artwork approach as the locked homepage header. -->
-      <img class="hb-logo-light" src="/Header/logonamehero.png" alt="ONOCRA — TechnoNavigation Made Easy" width="2048" height="682" loading="eager" decoding="async" />
-      <img class="hb-logo-dark" src="/Header/logonamehero-dark.png" alt="" aria-hidden="true" width="2172" height="724" loading="eager" decoding="async" />
+      <img
+        class="hb-logo-light"
+        src="/Header/logonamehero.png"
+        alt="ONOCRA — TechnoNavigation Made Easy"
+        width="2048"
+        height="682"
+        loading="eager"
+        decoding="async"
+      />
+      <img
+        class="hb-logo-dark"
+        src="/Header/logonamehero-dark.png"
+        alt=""
+        aria-hidden="true"
+        width="2172"
+        height="724"
+        loading="eager"
+        decoding="async"
+      />
     </a>
     <div class="hb-tools">
       <form class="hb-search" action={searchURL} method="get" role="search">
         <label class="hb-sr" for="hb-q">{t("Search ONOCRA")}</label>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
-        <input id="hb-q" name="q" type="search" placeholder={t("Search…")} autocomplete="off" />
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"
+          ></path></svg
+        >
+        <input
+          id="hb-q"
+          name="q"
+          type="search"
+          placeholder={t("Search…")}
+          autocomplete="off"
+        />
       </form>
-      <button id="theme-btn" type="button" class="hb-icon" aria-label={t("Switch between light and dark theme")} title={t("Change appearance")}>
-        <svg class="hb-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
-        <svg class="hb-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
+      <button
+        id="theme-btn"
+        type="button"
+        class="hb-icon"
+        aria-label={t("Switch between light and dark theme")}
+        title={t("Change appearance")}
+      >
+        <svg class="hb-sun" viewBox="0 0 24 24" aria-hidden="true"
+          ><circle cx="12" cy="12" r="4"></circle><path
+            d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+          ></path></svg
+        >
+        <svg class="hb-moon" viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+          ></path></svg
+        >
       </button>
-      <button type="button" class="hb-icon hb-menu-button" data-hb-toggle aria-expanded="false" aria-controls="hb-menu" aria-label={t("Open Home Internet and Wi-Fi navigation")}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <button
+        type="button"
+        class="hb-icon hb-menu-button"
+        data-hb-toggle
+        aria-expanded="false"
+        aria-controls="hb-menu"
+        aria-label={t("Open Home Internet and Wi-Fi navigation")}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+        >
       </button>
     </div>
   </div>
   <div class="hb-nav-row">
-    <a class:list={["ph-header-home", {"iw2-hub-title":isInternetHub}]} href={isInternetHub ? hubPath("/internet/") : homeURL} aria-label={isInternetHub ? t("Home Internet & Wi-Fi Hub") : t("Go to ONOCRA home page")}>{isInternetHub ? (t("Home Internet & Wi-Fi Hub")) : t("HOME")}</a>
-    <nav class="ph-journey-nav" aria-label={t("Fix, decode, compare and choose")}>
-      {journeyGroups.map((group) => (
-        <details class={`ph-journey-group ph-journey-${group.id}`}>
-          <summary class="ph-journey-button">
-            <span>{t(group.label)}</span>
-          </summary>
-          <div class="ph-journey-dropdown">
-            <p class="ph-journey-kicker">{t(group.label)}</p>
-            <strong>{t(group.title)}</strong>
-            <small>{t(group.summary)}</small>
-            <div class="ph-journey-links">
-              {group.links.map((item) => <a href={hubPath(item.path)}>{t(item.label)}<span aria-hidden="true">→</span></a>)}
+    <a
+      class:list={["ph-header-home", { "iw2-hub-title": isInternetHub }]}
+      href={isInternetHub ? hubPath("/internet/") : homeURL}
+      aria-label={isInternetHub
+        ? t("Home Internet & Wi-Fi Hub")
+        : t("Go to ONOCRA home page")}
+      >{isInternetHub ? t("Home Internet & Wi-Fi Hub") : t("HOME")}</a
+    >
+    <nav
+      class="ph-journey-nav"
+      aria-label={t("Fix, decode, compare and choose")}
+    >
+      {
+        journeyGroups.map(group => (
+          <details class={`ph-journey-group ph-journey-${group.id}`}>
+            <summary class="ph-journey-button">
+              <span>{t(group.label)}</span>
+            </summary>
+            <div class="ph-journey-dropdown">
+              <p class="ph-journey-kicker">{t(group.label)}</p>
+              <strong>{t(group.title)}</strong>
+              <small>{t(group.summary)}</small>
+              <div class="ph-journey-links">
+                {group.links.map(item => (
+                  <a href={hubPath(item.path)}>
+                    {t(item.label)}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        </details>
-      ))}
+          </details>
+        ))
+      }
     </nav>
   </div>
-  <nav class="hb-panel hb-menu ph-mobile-nav" id="hb-menu" aria-label={t("Home Internet and Wi-Fi navigation")} hidden>
+  <nav
+    class="hb-panel hb-menu ph-mobile-nav"
+    id="hb-menu"
+    aria-label={t("Home Internet and Wi-Fi navigation")}
+    hidden
+  >
     <a class="ph-mobile-home" href={homeURL}>{t("Home")}</a>
-    {journeyGroups.map((group) => (
-      <div class="ph-mobile-group">
-        <strong>{t(group.label)}</strong>
-        <span>{t(group.title)}</span>
-        {group.links.map((item) => <a href={hubPath(item.path)}>{t(item.label)}</a>)}
-      </div>
-    ))}
-    {isInternetHub && <div class="ph-mobile-group"><strong>{t("Explore sections")}</strong><a href={hubPath("/internet/")}>{t("Home Internet & Wi-Fi Hub")}</a>{hubSidebarLinks.filter(item=>item.label!=="Home").map(item=><a href={hubPath(item.path)}>{t(item.label)}</a>)}</div>}
+    {
+      journeyGroups.map(group => (
+        <div class="ph-mobile-group">
+          <strong>{t(group.label)}</strong>
+          <span>{t(group.title)}</span>
+          {group.links.map(item => (
+            <a href={hubPath(item.path)}>{t(item.label)}</a>
+          ))}
+        </div>
+      ))
+    }
+    {
+      isInternetHub && (
+        <div class="ph-mobile-group">
+          <a href={hubPath("/internet/")}>{t("Home Internet & Wi-Fi Hub")}</a>
+          {hubSidebarLinks
+            .filter(item => item.label !== "Home")
+            .map(item => (
+              <a href={hubPath(item.path)}>{t(item.label)}</a>
+            ))}
+        </div>
+      )
+    }
   </nav>
 </header>
 
 <!-- Page-only sidebar. Layout's original sidebar remains unchanged on all other pages. -->
-<aside class="onocra-sidebar ph-sidebar" aria-label={t("Home Internet and Wi-Fi section navigation")}>
-  <svg class="ph-sidebar-leaf internet-sidebar-decor" viewBox="0 0 136 280" aria-hidden="true" focusable="false">
-    <g class="wifi-vine-stems" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-      <path d="M6 272C19 226 49 213 40 163S57 77 112 8"/><path d="M40 177C13 149 4 132 9 109"/><path d="M48 122C84 132 109 113 125 90"/>
+<aside
+  class="onocra-sidebar ph-sidebar"
+  aria-label={t("Home Internet and Wi-Fi section navigation")}
+>
+  <svg
+    class="ph-sidebar-leaf internet-sidebar-decor"
+    viewBox="0 0 136 280"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g
+      class="wifi-vine-stems"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+    >
+      <path d="M6 272C19 226 49 213 40 163S57 77 112 8"></path><path
+        d="M40 177C13 149 4 132 9 109"></path><path
+        d="M48 122C84 132 109 113 125 90"></path>
     </g>
     <g class="wifi-vine-leaves">
-      <path d="M19 224C-8 217 1 183 15 183C26 171 48 186 19 224Z"/>
-      <path d="M39 188C60 172 71 146 56 135C35 128 24 152 39 188Z"/>
-      <path d="M28 151C0 152 -2 129 6 116C24 111 37 128 28 151Z"/>
-      <path d="M61 116C76 87 103 91 99 115C93 131 73 129 61 116Z"/>
-      <path d="M73 79C57 55 74 41 91 49C100 62 90 78 73 79Z"/>
-      <path d="M95 43C84 20 105 4 120 12C127 28 113 44 95 43Z"/>
+      <path d="M19 224C-8 217 1 183 15 183C26 171 48 186 19 224Z"></path>
+      <path d="M39 188C60 172 71 146 56 135C35 128 24 152 39 188Z"></path>
+      <path d="M28 151C0 152 -2 129 6 116C24 111 37 128 28 151Z"></path>
+      <path d="M61 116C76 87 103 91 99 115C93 131 73 129 61 116Z"></path>
+      <path d="M73 79C57 55 74 41 91 49C100 62 90 78 73 79Z"></path>
+      <path d="M95 43C84 20 105 4 120 12C127 28 113 44 95 43Z"></path>
     </g>
     <g class="wifi-vine-blossom" transform="translate(30 103)">
-      <ellipse cx="0" cy="-9" rx="6" ry="11"/><ellipse cx="9" cy="-2" rx="6" ry="11" transform="rotate(72)"/>
-      <ellipse cx="6" cy="8" rx="6" ry="11" transform="rotate(145)"/><ellipse cx="-7" cy="7" rx="6" ry="11" transform="rotate(215)"/>
-      <ellipse cx="-9" cy="-3" rx="6" ry="11" transform="rotate(288)"/><circle r="4" class="wifi-flower-center"/>
+      <ellipse cx="0" cy="-9" rx="6" ry="11"></ellipse><ellipse
+        cx="9"
+        cy="-2"
+        rx="6"
+        ry="11"
+        transform="rotate(72)"></ellipse>
+      <ellipse cx="6" cy="8" rx="6" ry="11" transform="rotate(145)"
+      ></ellipse><ellipse cx="-7" cy="7" rx="6" ry="11" transform="rotate(215)"
+      ></ellipse>
+      <ellipse cx="-9" cy="-3" rx="6" ry="11" transform="rotate(288)"
+      ></ellipse><circle r="4" class="wifi-flower-center"></circle>
     </g>
   </svg>
   <div class="onocra-sidebar-inner">
-    <nav class="onocra-sidebar-nav ph-flat-sidebar" aria-label={t("Home Internet and Wi-Fi section navigation")}>
-      {hubSidebarLinks.map((item) => (
-        <a href={hubPath(item.path)} data-ph-side-link><span class="ph-side-icon" aria-hidden="true">{item.icon}</span><span>{t(item.label)}</span></a>
-      ))}
+    <nav
+      class="onocra-sidebar-nav ph-flat-sidebar"
+      aria-label={t("Home Internet and Wi-Fi section navigation")}
+    >
+      {
+        hubSidebarLinks.map(item => (
+          <a href={hubPath(item.path)} data-ph-side-link>
+            <>
+              <span class="ph-side-icon" aria-hidden="true">
+                {item.icon}
+              </span>
+              <span>{t(item.label)}</span>
+            </>
+          </a>
+        ))
+      }
     </nav>
   </div>
 </aside>
 
 <!-- Route-based language control: independent of the scrollable sidebar. -->
-{(isGermanHub || Astro.url.pathname.replace(/\/+$/, "") === "/internet") && (
-  <nav class="internet-sticky-language" aria-label={isGermanHub ? "Sprache auswählen" : "Select language"}>
-    <a href="/internet/" data-astro-reload lang="en" title="English" data-language-name="English" aria-label="Switch to English" aria-current={!isGermanHub ? "page" : undefined}>EN</a>
-    <a href="/de/internet/" data-astro-reload lang="de" title="Deutsch" data-language-name="Deutsch (German)" aria-label="Zu Deutsch wechseln" aria-current={isGermanHub ? "page" : undefined}>DE</a>
-  </nav>
-)}
+{
+  (isGermanHub || Astro.url.pathname.replace(/\/+$/, "") === "/internet") && (
+    <nav
+      class="internet-sticky-language"
+      aria-label={isGermanHub ? "Sprache auswählen" : "Select language"}
+    >
+      <a
+        href="/internet/"
+        data-astro-reload
+        lang="en"
+        title="English"
+        data-language-name="English"
+        aria-label="Switch to English"
+        aria-current={!isGermanHub ? "page" : undefined}
+      >
+        EN
+      </a>
+      <a
+        href="/de/internet/"
+        data-astro-reload
+        lang="de"
+        title="Deutsch"
+        data-language-name="Deutsch (German)"
+        aria-label="Zu Deutsch wechseln"
+        aria-current={isGermanHub ? "page" : undefined}
+      >
+        DE
+      </a>
+    </nav>
+  )
+}
 
 <style is:global>
   .hubbar {
@@ -457,7 +895,7 @@ const hubSidebarLinks = isInternetHub ? [
      page font. The former generic .hubbar button rule overrode .hb-pill. */
   .hubbar button.hb-pill {
     font-family: var(--font-manrope), Arial, sans-serif;
-    font-size: clamp(10px, .73vw, 11px);
+    font-size: clamp(10px, 0.73vw, 11px);
     font-weight: 700;
     color: #1d322b;
     cursor: pointer;
@@ -507,7 +945,11 @@ const hubSidebarLinks = isInternetHub ? [
     letter-spacing: -0.005em;
     white-space: nowrap;
     box-shadow: var(--on-shadow-sm);
-    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s,
+      transform 0.15s;
   }
   .hb-pill:hover {
     border-color: color-mix(in srgb, var(--hub) 55%, var(--hb-border));
@@ -630,7 +1072,9 @@ const hubSidebarLinks = isInternetHub ? [
     color: var(--hb-muted);
     opacity: 0;
     transform: translateX(-3px);
-    transition: opacity 0.12s, transform 0.12s;
+    transition:
+      opacity 0.12s,
+      transform 0.12s;
   }
   .hb-act:hover .hb-go,
   .hb-act:focus-visible .hb-go {
@@ -727,7 +1171,9 @@ const hubSidebarLinks = isInternetHub ? [
     font: inherit;
     font-size: 13.5px;
     box-shadow: var(--on-shadow-sm);
-    transition: width 0.2s, border-color 0.15s;
+    transition:
+      width 0.2s,
+      border-color 0.15s;
   }
   .hb-search input:focus {
     width: 260px;
@@ -775,7 +1221,9 @@ const hubSidebarLinks = isInternetHub ? [
     letter-spacing: 0.14em;
     color: var(--hb-brand);
   }
-  .hubbar .hb-panel[hidden] { display: none !important; }
+  .hubbar .hb-panel[hidden] {
+    display: none !important;
+  }
   .hb-menu {
     display: grid;
     gap: 2px;
@@ -869,7 +1317,10 @@ const hubSidebarLinks = isInternetHub ? [
    * Logo left, utility buttons at top right, four hubs below/right.
    * Matches ivory site canvas; leaves are low-contrast decoration.
    * ------------------------------------------------------------- */
-  :root { --onocra-header-height: 150px; --onocra-sidebar-width: 188px; }
+  :root {
+    --onocra-header-height: 150px;
+    --onocra-sidebar-width: 188px;
+  }
   .hubbar {
     position: fixed;
     inset: 0 0 auto 0;
@@ -879,7 +1330,7 @@ const hubSidebarLinks = isInternetHub ? [
     overflow: visible;
     background: linear-gradient(120deg, #fffaf0 0%, #fcfaf5 45%, #fbf7ed 100%);
     border-bottom: 1px solid #ded9cd;
-    box-shadow: 0 3px 12px rgba(47, 54, 37, .06);
+    box-shadow: 0 3px 12px rgba(47, 54, 37, 0.06);
     backdrop-filter: none;
     color: #173a2f;
   }
@@ -888,161 +1339,481 @@ const hubSidebarLinks = isInternetHub ? [
     border-color: #3d4c49;
   }
   .hb-leaves {
-    position: absolute; top: 0; width: 140px; height: 142px;
-    fill: none; stroke: #a5ac7d; stroke-width: 1.3;
-    opacity: .27; pointer-events: none; z-index: 0;
+    position: absolute;
+    top: 0;
+    width: 140px;
+    height: 142px;
+    fill: none;
+    stroke: #a5ac7d;
+    stroke-width: 1.3;
+    opacity: 0.27;
+    pointer-events: none;
+    z-index: 0;
   }
-  .hb-leaves--left { left: 2px; top: -4px; width: 124px; height: 132px; transform: rotate(9deg); opacity: .3; }
-  .hb-leaves--right { right: -18px; top: 0; width: 156px; height: 148px; transform: scaleX(-1) rotate(8deg); }
-  .hb-leaves--mid { left: clamp(395px, 34vw, 520px); top: -6px; width: 112px; height: 118px; transform: rotate(7deg); opacity: .24; }
-  html[data-theme="dark"] .hb-leaves { opacity: .13; }
+  .hb-leaves--left {
+    left: 2px;
+    top: -4px;
+    width: 124px;
+    height: 132px;
+    transform: rotate(9deg);
+    opacity: 0.3;
+  }
+  .hb-leaves--right {
+    right: -18px;
+    top: 0;
+    width: 156px;
+    height: 148px;
+    transform: scaleX(-1) rotate(8deg);
+  }
+  .hb-leaves--mid {
+    left: clamp(395px, 34vw, 520px);
+    top: -6px;
+    width: 112px;
+    height: 118px;
+    transform: rotate(7deg);
+    opacity: 0.24;
+  }
+  html[data-theme="dark"] .hb-leaves {
+    opacity: 0.13;
+  }
   .hb-utility-row {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: space-between;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 10px clamp(16px, 3vw, 42px) 0 clamp(8px, 2vw, 22px);
-    gap: 12px; min-height: 0;
+    gap: 12px;
+    min-height: 0;
     pointer-events: none;
   }
-  .hb-logo { display: flex; align-items: center; justify-content: flex-start; min-width: 0; flex: 0 0 auto; z-index: 1; pointer-events: auto; }
+  .hb-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    flex: 0 0 auto;
+    z-index: 1;
+    pointer-events: auto;
+  }
   .hb-logo img {
-    display: block; width: clamp(420px, 39vw, 565px); height: auto;
-    max-height: 140px; max-width: none; object-fit: contain; object-position: left center;
+    display: block;
+    width: clamp(420px, 39vw, 565px);
+    height: auto;
+    max-height: 140px;
+    max-width: none;
+    object-fit: contain;
+    object-position: left center;
     /* Keep the pelican proportionally correct and visually centred. */
   }
   .hb-utility-row .hb-tools {
-    align-self: flex-start; margin: 0; gap: 11px; z-index: 6;
-    display: flex; flex: 0 0 auto; pointer-events: auto;
+    align-self: flex-start;
+    margin: 0;
+    gap: 11px;
+    z-index: 6;
+    display: flex;
+    flex: 0 0 auto;
+    pointer-events: auto;
   }
   .hb-utility-row .hb-icon {
-    display: inline-grid; place-items: center; height: 44px; width: 44px;
-    color: #132c27; border-radius: 50%; border: 1px solid #e7e1d5;
+    display: inline-grid;
+    place-items: center;
+    height: 44px;
+    width: 44px;
+    color: #132c27;
+    border-radius: 50%;
+    border: 1px solid #e7e1d5;
     background: #fffdfa;
-    box-shadow: 0 4px 8px rgba(37, 58, 40, .12), inset 0 1px 1px rgba(255,255,255,.98);
+    box-shadow:
+      0 4px 8px rgba(37, 58, 40, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.98);
   }
-  .hb-utility-row .hb-icon:hover { background: #f5f2e8; }
-  html[data-theme="dark"] .hb-utility-row .hb-icon { background: #25353a; color: #e9f2eb; border-color: #536662; }
-  .hb-search { position: relative; flex: 0 0 44px; height: 44px; }
-  .hb-search svg { left: 13px; width: 18px; height: 18px; z-index: 2; }
+  .hb-utility-row .hb-icon:hover {
+    background: #f5f2e8;
+  }
+  html[data-theme="dark"] .hb-utility-row .hb-icon {
+    background: #25353a;
+    color: #e9f2eb;
+    border-color: #536662;
+  }
+  .hb-search {
+    position: relative;
+    flex: 0 0 44px;
+    height: 44px;
+  }
+  .hb-search svg {
+    left: 13px;
+    width: 18px;
+    height: 18px;
+    z-index: 2;
+  }
   .hb-search input {
-    position: absolute; right: 0; top: 0;
-    width: 44px; height: 44px; border: 1px solid #e7e1d5;
-    border-radius: 999px; padding: 0 13px 0 41px;
-    background: #fffdfa; color: #153f33; cursor: text;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e7e1d5;
+    border-radius: 999px;
+    padding: 0 13px 0 41px;
+    background: #fffdfa;
+    color: #153f33;
+    cursor: text;
     font-size: 13px;
-    box-shadow: 0 4px 8px rgba(37, 58, 40, .12), inset 0 1px 1px rgba(255,255,255,.98);
-    transition: width .22s ease, box-shadow .22s ease;
+    box-shadow:
+      0 4px 8px rgba(37, 58, 40, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.98);
+    transition:
+      width 0.22s ease,
+      box-shadow 0.22s ease;
   }
-  .hb-search input::placeholder { color: transparent; }
-  .hb-search input:focus, .hb-search input:not(:placeholder-shown) {
-    width: min(250px, 70vw); border-color: #9cafa3;
-    box-shadow: 0 5px 16px rgba(33, 56, 44, .16);
-    outline: 2px solid #df9b44; outline-offset: 1px;
+  .hb-search input::placeholder {
+    color: transparent;
   }
-  .hb-search input:focus::placeholder { color: #65736d; }
-  html[data-theme="dark"] .hb-search input { background: #25353a; color: #eef3f1; border-color: #536662; }
-  .hb-menu-button { display: none !important; }
+  .hb-search input:focus,
+  .hb-search input:not(:placeholder-shown) {
+    width: min(250px, 70vw);
+    border-color: #9cafa3;
+    box-shadow: 0 5px 16px rgba(33, 56, 44, 0.16);
+    outline: 2px solid #df9b44;
+    outline-offset: 1px;
+  }
+  .hb-search input:focus::placeholder {
+    color: #65736d;
+  }
+  html[data-theme="dark"] .hb-search input {
+    background: #25353a;
+    color: #eef3f1;
+    border-color: #536662;
+  }
+  .hb-menu-button {
+    display: none !important;
+  }
   .hb-nav-row {
-    position: absolute; right: clamp(16px, 2vw, 32px); bottom: 31px;
+    position: absolute;
+    right: clamp(16px, 2vw, 32px);
+    bottom: 31px;
     left: max(640px, 45vw);
-    padding: 0; z-index: 5;
-    display: flex; justify-content: flex-end;
+    padding: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: flex-end;
   }
   .hb-hubs {
-    display: flex; width: auto; max-width: 100%; gap: 6px;
-    justify-content: flex-end; align-items: center;
+    display: flex;
+    width: auto;
+    max-width: 100%;
+    gap: 6px;
+    justify-content: flex-end;
+    align-items: center;
   }
-  .hb-hub { position: relative; min-width: 0; flex: 0 0 auto; }
+  .hb-hub {
+    position: relative;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
   .hubbar button.hb-pill {
-    display: inline-flex; width: auto; min-width: 0; height: 45px;
-    align-items: center; justify-content: center; gap: 5px;
+    display: inline-flex;
+    width: auto;
+    min-width: 0;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     padding: 3px 7px 4px 4px;
     font-family: var(--font-manrope), Arial, sans-serif;
-    font-size: clamp(10px, .73vw, 11px); font-weight: 700;
-    letter-spacing: -.025em; line-height: 1.1; white-space: nowrap;
-    background: linear-gradient(165deg,#fffefa 0%,#fcfbf8 55%,#ebe8df 100%);
-    border: 1px solid #e0d8c7; border-bottom: 2px solid #d2c8b6;
-    border-radius: 26px; color: #1d322b;
-    box-shadow: 0 4px 0 rgba(121, 110, 84, .09), 0 7px 12px rgba(55, 51, 37, .13), inset 0 2px 1px #fff;
-    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    font-size: clamp(10px, 0.73vw, 11px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    white-space: nowrap;
+    background: linear-gradient(165deg, #fffefa 0%, #fcfbf8 55%, #ebe8df 100%);
+    border: 1px solid #e0d8c7;
+    border-bottom: 2px solid #d2c8b6;
+    border-radius: 26px;
+    color: #1d322b;
+    box-shadow:
+      0 4px 0 rgba(121, 110, 84, 0.09),
+      0 7px 12px rgba(55, 51, 37, 0.13),
+      inset 0 2px 1px #fff;
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease,
+      border-color 0.16s ease;
   }
-  .hb-pill:hover,.hb-pill:focus-visible {
+  .hb-pill:hover,
+  .hb-pill:focus-visible {
     transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--hub) 35%, #ded4c2);
-    box-shadow: 0 5px 0 rgba(121,110,84,.09),0 10px 16px rgba(55,51,37,.19),inset 0 2px 1px #fff;
+    box-shadow:
+      0 5px 0 rgba(121, 110, 84, 0.09),
+      0 10px 16px rgba(55, 51, 37, 0.19),
+      inset 0 2px 1px #fff;
   }
-  .hb-pill[aria-expanded="true"] { background: linear-gradient(165deg,#fffefa,#e8f2eb); border-color: var(--hub); }
-  .hb-pill.is-active { border-color: color-mix(in srgb, var(--hub) 35%, #e0d8c7); box-shadow: 0 4px 12px rgba(40,63,52,.18); }
-  .hb-ico { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; }
-  .hb-ico svg { width: 15px; height: 15px; }
-  .hb-name { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
-  .hb-chev { width: 13px !important; height: 13px !important; flex: 0 0 13px; }
-  .hubbar .hb-drop { z-index: 155; top: calc(100% + 10px); }
+  .hb-pill[aria-expanded="true"] {
+    background: linear-gradient(165deg, #fffefa, #e8f2eb);
+    border-color: var(--hub);
+  }
+  .hb-pill.is-active {
+    border-color: color-mix(in srgb, var(--hub) 35%, #e0d8c7);
+    box-shadow: 0 4px 12px rgba(40, 63, 52, 0.18);
+  }
+  .hb-ico {
+    display: grid;
+    place-items: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+  .hb-ico svg {
+    width: 15px;
+    height: 15px;
+  }
+  .hb-name {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+  .hb-chev {
+    width: 13px !important;
+    height: 13px !important;
+    flex: 0 0 13px;
+  }
+  .hubbar .hb-drop {
+    z-index: 155;
+    top: calc(100% + 10px);
+  }
   html[data-theme="dark"] .hb-pill {
-    color: #ecf6f1; border-color: #40554c; border-bottom-color: #33483e;
+    color: #ecf6f1;
+    border-color: #40554c;
+    border-bottom-color: #33483e;
     background: linear-gradient(165deg, #34473f, #27362f);
-    box-shadow: 0 4px 12px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.08);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.08);
   }
   /* Header never masks anchor navigation; root padding is adjusted by Layout. */
-  html:has(.hubbar) { scroll-padding-top: calc(var(--onocra-header-height) + 12px); }
+  html:has(.hubbar) {
+    scroll-padding-top: calc(var(--onocra-header-height) + 12px);
+  }
 
   /* Standard laptops: compress pills enough to preserve a visible logo-to-nav gap. */
   @media (min-width: 1361px) and (max-width: 1500px) {
-    .hb-nav-row { left: max(690px, 49vw); bottom: 28px; }
-    .hb-hubs { gap: 5px; }
-    .hubbar button.hb-pill { font-size: 10px; gap: 4px; padding: 3px 6px 4px 4px; }
-    .hb-ico { width: 26px; height: 26px; flex-basis: 26px; }
-    .hb-ico svg { width: 16px; height: 16px; }
-    .hb-chev { width: 11px !important; height: 11px !important; flex-basis: 11px; }
+    .hb-nav-row {
+      left: max(690px, 49vw);
+      bottom: 28px;
+    }
+    .hb-hubs {
+      gap: 5px;
+    }
+    .hubbar button.hb-pill {
+      font-size: 10px;
+      gap: 4px;
+      padding: 3px 6px 4px 4px;
+    }
+    .hb-ico {
+      width: 26px;
+      height: 26px;
+      flex-basis: 26px;
+    }
+    .hb-ico svg {
+      width: 16px;
+      height: 16px;
+    }
+    .hb-chev {
+      width: 11px !important;
+      height: 11px !important;
+      flex-basis: 11px;
+    }
   }
 
   /* Medium desktops: keep large identity at top, add one full-width hub row below. */
   @media (min-width: 900px) and (max-width: 1360px) {
-    :root { --onocra-header-height: 166px; }
-    .hb-utility-row { padding: 8px 18px 0 14px; }
-    .hb-logo img { width: clamp(360px, 39vw, 500px); height: auto; max-height: 124px; }
-    .hb-nav-row { left: auto; right: 16px; bottom: 24px; }
-    .hb-hubs { gap: 5px; }
-    .hubbar button.hb-pill { height: 39px; font-size: 10px; gap: 4px; padding: 3px 6px 3px 5px; }
-    .hb-ico { flex-basis: 25px; width: 25px; height: 25px; }
-    .hb-ico svg { width: 15px; height: 15px; }
-    .hb-chev { width: 11px !important; height: 11px !important; flex-basis: 11px; }
+    :root {
+      --onocra-header-height: 166px;
+    }
+    .hb-utility-row {
+      padding: 8px 18px 0 14px;
+    }
+    .hb-logo img {
+      width: clamp(360px, 39vw, 500px);
+      height: auto;
+      max-height: 124px;
+    }
+    .hb-nav-row {
+      left: auto;
+      right: 16px;
+      bottom: 24px;
+    }
+    .hb-hubs {
+      gap: 5px;
+    }
+    .hubbar button.hb-pill {
+      height: 39px;
+      font-size: 10px;
+      gap: 4px;
+      padding: 3px 6px 3px 5px;
+    }
+    .hb-ico {
+      flex-basis: 25px;
+      width: 25px;
+      height: 25px;
+    }
+    .hb-ico svg {
+      width: 15px;
+      height: 15px;
+    }
+    .hb-chev {
+      width: 11px !important;
+      height: 11px !important;
+      flex-basis: 11px;
+    }
   }
   @media (max-width: 899px) {
-    :root { --onocra-header-height: 168px; }
-    .hubbar { height: var(--onocra-header-height); }
-    .hb-utility-row { padding: 8px 12px 0; height: 75px; min-height: 0; }
-    .hb-logo img { width: clamp(210px, 39vw, 340px); height: auto; max-height: 74px; }
-    .hb-leaves--mid { display: none; }
-    .hb-utility-row .hb-tools { gap: 7px; }
-    .hb-utility-row .hb-icon, .hb-search, .hb-search input { width: 36px; height: 36px; flex-basis: 36px; }
-    .hb-search svg { width: 16px; height: 16px; left: 10px; }
-    .hb-search input:focus { width: min(210px, 62vw); }
-    .hb-menu-button { display: inline-grid !important; }
-    .hb-nav-row { position: absolute; left: 10px; right: 10px; bottom: 9px; padding: 0; }
-    .hb-hubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 7px; }
-    .hb-hub { position: static; }
-    .hubbar button.hb-pill { width: 100%; height: 36px; padding: 3px 8px; justify-content: flex-start; font-size: 11px; }
-    .hb-ico { flex: 0 0 24px; width: 24px; height: 24px; }
-    .hb-ico svg { width: 15px; height: 15px; }
-    .hb-chev { margin-left: auto; }
-    .hubbar .hb-drop { top: 100%; left: 8px; right: 8px; width: auto; }
-    .hb-leaves { width: 84px; height: 84px; opacity: .18; }
+    :root {
+      --onocra-header-height: 168px;
+    }
+    .hubbar {
+      height: var(--onocra-header-height);
+    }
+    .hb-utility-row {
+      padding: 8px 12px 0;
+      height: 75px;
+      min-height: 0;
+    }
+    .hb-logo img {
+      width: clamp(210px, 39vw, 340px);
+      height: auto;
+      max-height: 74px;
+    }
+    .hb-leaves--mid {
+      display: none;
+    }
+    .hb-utility-row .hb-tools {
+      gap: 7px;
+    }
+    .hb-utility-row .hb-icon,
+    .hb-search,
+    .hb-search input {
+      width: 36px;
+      height: 36px;
+      flex-basis: 36px;
+    }
+    .hb-search svg {
+      width: 16px;
+      height: 16px;
+      left: 10px;
+    }
+    .hb-search input:focus {
+      width: min(210px, 62vw);
+    }
+    .hb-menu-button {
+      display: inline-grid !important;
+    }
+    .hb-nav-row {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 9px;
+      padding: 0;
+    }
+    .hb-hubs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      gap: 7px;
+    }
+    .hb-hub {
+      position: static;
+    }
+    .hubbar button.hb-pill {
+      width: 100%;
+      height: 36px;
+      padding: 3px 8px;
+      justify-content: flex-start;
+      font-size: 11px;
+    }
+    .hb-ico {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+    }
+    .hb-ico svg {
+      width: 15px;
+      height: 15px;
+    }
+    .hb-chev {
+      margin-left: auto;
+    }
+    .hubbar .hb-drop {
+      top: 100%;
+      left: 8px;
+      right: 8px;
+      width: auto;
+    }
+    .hb-leaves {
+      width: 84px;
+      height: 84px;
+      opacity: 0.18;
+    }
   }
   @media (max-width: 510px) {
-    :root { --onocra-header-height: 161px; }
-    .hb-utility-row { padding: 6px 8px 0; }
-    .hb-logo img { width: clamp(160px, 41vw, 220px); height: auto; max-height: 62px; }
-    .hb-utility-row .hb-tools { gap: 5px; }
-    .hb-utility-row .hb-icon, .hb-search, .hb-search input { width: 32px; height: 32px; flex-basis: 32px; }
-    .hb-search svg { left: 8px; }
-    .hubbar button.hb-pill { font-size: 10px; gap: 4px; padding: 3px 5px; }
-    .hb-ico { flex-basis: 23px; width: 23px; height: 23px; }
-    .hb-ico svg { width: 14px; height: 14px; }
-    .hb-chev { width: 11px !important; height: 11px !important; }
+    :root {
+      --onocra-header-height: 161px;
+    }
+    .hb-utility-row {
+      padding: 6px 8px 0;
+    }
+    .hb-logo img {
+      width: clamp(160px, 41vw, 220px);
+      height: auto;
+      max-height: 62px;
+    }
+    .hb-utility-row .hb-tools {
+      gap: 5px;
+    }
+    .hb-utility-row .hb-icon,
+    .hb-search,
+    .hb-search input {
+      width: 32px;
+      height: 32px;
+      flex-basis: 32px;
+    }
+    .hb-search svg {
+      left: 8px;
+    }
+    .hubbar button.hb-pill {
+      font-size: 10px;
+      gap: 4px;
+      padding: 3px 5px;
+    }
+    .hb-ico {
+      flex-basis: 23px;
+      width: 23px;
+      height: 23px;
+    }
+    .hb-ico svg {
+      width: 14px;
+      height: 14px;
+    }
+    .hb-chev {
+      width: 11px !important;
+      height: 11px !important;
+    }
   }
-  @media (min-width: 900px) { .hb-menu { display: none !important; } }
+  @media (min-width: 900px) {
+    .hb-menu {
+      display: none !important;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hb-pill, .hb-search input { transition: none !important; }
+    .hb-pill,
+    .hb-search input {
+      transition: none !important;
+    }
   }
 
   /* =============================================================
@@ -1074,16 +1845,27 @@ const hubSidebarLinks = isInternetHub ? [
     margin: 0 3px 8px;
     color: var(--hb-text);
   }
-  .hubbar .hb-actions { gap: 1px; }
+  .hubbar .hb-actions {
+    gap: 1px;
+  }
   .hubbar .hb-act {
     grid-template-columns: 28px minmax(0, 1fr) 12px;
     gap: 8px;
     padding: 6px 5px;
     min-height: 42px;
   }
-  .hubbar .hb-act-ico { width: 28px; height: 28px; border-radius: 8px; }
-  .hubbar .hb-act-ico svg { width: 15px; height: 15px; }
-  .hubbar .hb-act-txt { min-width: 0; }
+  .hubbar .hb-act-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+  .hubbar .hb-act-ico svg {
+    width: 15px;
+    height: 15px;
+  }
+  .hubbar .hb-act-txt {
+    min-width: 0;
+  }
   .hubbar .hb-act-txt strong {
     font-family: var(--font-manrope), Arial, sans-serif;
     font-size: 10.5px;
@@ -1099,10 +1881,23 @@ const hubSidebarLinks = isInternetHub ? [
     color: var(--hb-muted);
     overflow-wrap: anywhere;
   }
-  .hubbar .hb-go { width: 12px !important; height: 12px !important; }
-  .hubbar .hb-extras { gap: 5px; margin: 7px 3px 0; padding-top: 8px; }
-  .hubbar .hb-extras > span { font-size: 9.5px; letter-spacing: .055em; }
-  .hubbar .hb-extras a { font-size: 10px; padding: 5px 7px; }
+  .hubbar .hb-go {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  .hubbar .hb-extras {
+    gap: 5px;
+    margin: 7px 3px 0;
+    padding-top: 8px;
+  }
+  .hubbar .hb-extras > span {
+    font-size: 9.5px;
+    letter-spacing: 0.055em;
+  }
+  .hubbar .hb-extras a {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
   .hubbar .hb-all {
     margin: 7px 3px 0;
     padding-top: 9px;
@@ -1144,7 +1939,7 @@ const hubSidebarLinks = isInternetHub ? [
     padding: 2px 9px 2px 4px;
     border: 1px solid #d5d1c5;
     border-radius: 18px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
   }
   @media (min-width: 900px) {
     /* Avoid excess blank cream space around the dark-mode logo card. */
@@ -1160,7 +1955,9 @@ const hubSidebarLinks = isInternetHub ? [
     background: linear-gradient(165deg, #344c48, #223937);
     border-color: #60776b;
     border-bottom-color: #486157;
-    box-shadow: 0 3px 9px rgba(0,0,0,.28), inset 0 1px 1px rgba(255,255,255,.11);
+    box-shadow:
+      0 3px 9px rgba(0, 0, 0, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.11);
   }
   html[data-theme="dark"] .hubbar button.hb-pill:hover,
   html[data-theme="dark"] .hubbar button.hb-pill[aria-expanded="true"] {
@@ -1169,27 +1966,43 @@ const hubSidebarLinks = isInternetHub ? [
   }
   html[data-theme="dark"] .hubbar .hb-ico {
     color: #b7e2d0;
-    background: rgba(172, 224, 201, .13);
+    background: rgba(172, 224, 201, 0.13);
   }
-  html[data-theme="dark"] .hubbar .hb-chev { color: #e0ebe5; }
+  html[data-theme="dark"] .hubbar .hb-chev {
+    color: #e0ebe5;
+  }
   html[data-theme="dark"] .hubbar .hb-drop {
     background: #20383a;
-    box-shadow: 0 18px 36px rgba(0,0,0,.48);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
   }
   html[data-theme="dark"] .hubbar .hb-drop-title,
-  html[data-theme="dark"] .hubbar .hb-act-txt strong { color: #f3f7f5; }
+  html[data-theme="dark"] .hubbar .hb-act-txt strong {
+    color: #f3f7f5;
+  }
   html[data-theme="dark"] .hubbar .hb-act-txt span,
-  html[data-theme="dark"] .hubbar .hb-extras > span { color: #cbdbd5; }
-  html[data-theme="dark"] .hubbar .hb-extras a { background: #294746; border-color: #5d7970; }
-  html[data-theme="dark"] .hubbar .hb-all { color: #b8e7d1; }
+  html[data-theme="dark"] .hubbar .hb-extras > span {
+    color: #cbdbd5;
+  }
+  html[data-theme="dark"] .hubbar .hb-extras a {
+    background: #294746;
+    border-color: #5d7970;
+  }
+  html[data-theme="dark"] .hubbar .hb-all {
+    color: #b8e7d1;
+  }
   html[data-theme="dark"] .hubbar .hb-utility-row .hb-icon,
   html[data-theme="dark"] .hubbar .hb-search input {
     background: #2b4946;
     color: #f3f7f5;
     border-color: #67817a;
   }
-  html[data-theme="dark"] .hubbar .hb-search svg { color: #e0eae6; }
-  html[data-theme="dark"] .hubbar .hb-leaves { stroke: #a8bba1; opacity: .30; }
+  html[data-theme="dark"] .hubbar .hb-search svg {
+    color: #e0eae6;
+  }
+  html[data-theme="dark"] .hubbar .hb-leaves {
+    stroke: #a8bba1;
+    opacity: 0.3;
+  }
 
   /* Small-screen dropdowns span the available width; vertical scroll
      keeps their last entry reachable, even in landscape orientation. */
@@ -1202,11 +2015,18 @@ const hubSidebarLinks = isInternetHub ? [
     }
   }
   @media (max-width: 510px) {
-    .hubbar .hb-drop { padding: 10px; }
-    .hubbar .hb-act { min-height: 38px; padding: 4px 5px; }
-    html[data-theme="dark"] .hubbar .hb-logo { padding: 1px 4px; border-radius: 11px; }
+    .hubbar .hb-drop {
+      padding: 10px;
+    }
+    .hubbar .hb-act {
+      min-height: 38px;
+      padding: 4px 5px;
+    }
+    html[data-theme="dark"] .hubbar .hb-logo {
+      padding: 1px 4px;
+      border-radius: 11px;
+    }
   }
-
 
   /* BP10 — botanical detail restored from the approved blueprint.
      Filled sage leaves and tiny gold berries, not faint wireframe outlines.
@@ -1219,7 +2039,7 @@ const hubSidebarLinks = isInternetHub ? [
     pointer-events: none;
     z-index: 0;
     overflow: visible;
-    opacity: .82;
+    opacity: 0.82;
     fill: none;
     stroke: none;
   }
@@ -1232,27 +2052,31 @@ const hubSidebarLinks = isInternetHub ? [
   .hubbar .hb-leaves .hb-sprig-leaves path {
     fill: #bac5a1;
     stroke: #9eaa86;
-    stroke-width: .75px;
+    stroke-width: 0.75px;
     stroke-linejoin: round;
   }
-  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) { fill: #d2d8ba; }
-  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(4n) { fill: #aab993; }
+  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) {
+    fill: #d2d8ba;
+  }
+  .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(4n) {
+    fill: #aab993;
+  }
   .hubbar .hb-leaves .hb-sprig-veins path {
     fill: none;
     stroke: #899b78;
-    stroke-width: .65px;
-    opacity: .58;
+    stroke-width: 0.65px;
+    opacity: 0.58;
   }
   .hubbar .hb-leaves .hb-sprig-berries circle {
     fill: #c9ad74;
     stroke: #b59a66;
-    stroke-width: .5px;
+    stroke-width: 0.5px;
   }
   .hubbar svg.hb-leaves--left {
     left: -28px;
     top: -5px;
     transform: rotate(8deg);
-    opacity: .77;
+    opacity: 0.77;
   }
   .hubbar svg.hb-leaves--mid {
     left: clamp(440px, 37vw, 610px);
@@ -1260,7 +2084,7 @@ const hubSidebarLinks = isInternetHub ? [
     width: 142px;
     height: 143px;
     transform: rotate(-11deg) scaleX(-1);
-    opacity: .88;
+    opacity: 0.88;
   }
   .hubbar svg.hb-leaves--right {
     right: -28px;
@@ -1268,123 +2092,346 @@ const hubSidebarLinks = isInternetHub ? [
     width: 183px;
     height: 161px;
     transform: rotate(-7deg) scaleX(-1);
-    opacity: .76;
+    opacity: 0.76;
   }
   /* A slightly stronger olive-grey divider follows the approved BP. */
   .hubbar {
     border-bottom: 3px solid #a6aa8f;
-    box-shadow: 0 3px 12px rgba(47, 54, 37, .09);
+    box-shadow: 0 3px 12px rgba(47, 54, 37, 0.09);
   }
   html[data-theme="dark"] .hubbar {
     border-bottom: 3px solid #6e8578;
   }
-  html[data-theme="dark"] .hubbar svg.hb-leaves { opacity: .55; }
+  html[data-theme="dark"] .hubbar svg.hb-leaves {
+    opacity: 0.55;
+  }
   html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-leaves path {
     fill: #92ad99;
     stroke: #b0c6af;
   }
-  html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-leaves path:nth-child(3n) { fill: #829c84; }
-  html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-berries circle { fill: #ceb477; }
-  @media (max-width: 899px) {
-    .hubbar svg.hb-leaves--mid { display: none; }
-    .hubbar svg.hb-leaves--left { width: 90px; height: 82px; left: -22px; top: -6px; opacity: .35; }
-    .hubbar svg.hb-leaves--right { width: 98px; height: 94px; right: -20px; opacity: .4; }
+  html[data-theme="dark"]
+    .hubbar
+    .hb-leaves
+    .hb-sprig-leaves
+    path:nth-child(3n) {
+    fill: #829c84;
   }
-
+  html[data-theme="dark"] .hubbar .hb-leaves .hb-sprig-berries circle {
+    fill: #ceb477;
+  }
+  @media (max-width: 899px) {
+    .hubbar svg.hb-leaves--mid {
+      display: none;
+    }
+    .hubbar svg.hb-leaves--left {
+      width: 90px;
+      height: 82px;
+      left: -22px;
+      top: -6px;
+      opacity: 0.35;
+    }
+    .hubbar svg.hb-leaves--right {
+      width: 98px;
+      height: 94px;
+      right: -20px;
+      opacity: 0.4;
+    }
+  }
 
   /* BP11 — MOBILE ONLY: compact fixed header, desktop BP10 untouched.
      Keep two full-label hub rows, accessible controls and approved leaves. */
   @media (max-width: 899px) {
-    :root { --onocra-header-height: 156px; }
-    .hubbar { height: var(--onocra-header-height); }
-    .hubbar .hb-utility-row { height: 67px; padding-top: 5px; }
-    .hubbar .hb-logo img { max-height: 62px; }
-    .hubbar .hb-nav-row { bottom: 7px; }
-    .hubbar .hb-hubs { gap: 6px; }
-    .hubbar button.hb-pill { height: 35px; }
+    :root {
+      --onocra-header-height: 156px;
+    }
+    .hubbar {
+      height: var(--onocra-header-height);
+    }
+    .hubbar .hb-utility-row {
+      height: 67px;
+      padding-top: 5px;
+    }
+    .hubbar .hb-logo img {
+      max-height: 62px;
+    }
+    .hubbar .hb-nav-row {
+      bottom: 7px;
+    }
+    .hubbar .hb-hubs {
+      gap: 6px;
+    }
+    .hubbar button.hb-pill {
+      height: 35px;
+    }
   }
   @media (max-width: 510px) {
-    :root { --onocra-header-height: 149px; }
-    .hubbar .hb-utility-row { height: 64px; padding-top: 4px; }
-    .hubbar .hb-logo img { max-height: 58px; }
-    .hubbar .hb-nav-row { bottom: 6px; }
-    .hubbar .hb-hubs { gap: 5px; }
-    .hubbar button.hb-pill { height: 34px; }
+    :root {
+      --onocra-header-height: 149px;
+    }
+    .hubbar .hb-utility-row {
+      height: 64px;
+      padding-top: 4px;
+    }
+    .hubbar .hb-logo img {
+      max-height: 58px;
+    }
+    .hubbar .hb-nav-row {
+      bottom: 6px;
+    }
+    .hubbar .hb-hubs {
+      gap: 5px;
+    }
+    .hubbar button.hb-pill {
+      height: 34px;
+    }
   }
-
 </style>
-
 
 <style is:global>
   /* BP18: Header matches homepage; breadcrumb replaces the four hub buttons. */
-  :root { --onocra-sidebar-width: 136px; }
-  @media (min-width: 900px) {
-    .ph-hub-header { left: 136px; right: 0; width: calc(100% - 136px); }
+  :root {
+    --onocra-sidebar-width: 136px;
   }
-  .ph-hub-header .hb-nav-row {left:auto; right: clamp(18px,3.6vw,55px); bottom: 27px; width:auto; display:block;}
-  .ph-breadcrumb {position:relative; z-index:5; display:flex; gap:14px; align-items:center; justify-content:flex-end;
-    font:700 clamp(17px,1.55vw,22px)/1.2 var(--font-manrope),Arial,sans-serif; white-space:nowrap; }
-  .ph-breadcrumb .ph-crumb-home {color:#275647; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1.5px;}
-  .ph-breadcrumb .ph-crumb-home:hover {color:#db6b2f;}
-  .ph-crumb-chevron {font:400 29px/1 Georgia,serif; color:#e0783d; margin-top:-2px;}
-  .ph-crumb-current {color:#bd581d; font-weight:800;}
-  html[data-theme="dark"] .ph-breadcrumb .ph-crumb-home {color:#b0ddc9;}
-  html[data-theme="dark"] .ph-crumb-current {color:#ffb681;}
-  html[data-theme="dark"] .ph-crumb-chevron {color:#ffc094;}
+  @media (min-width: 900px) {
+    .ph-hub-header {
+      left: 136px;
+      right: 0;
+      width: calc(100% - 136px);
+    }
+  }
+  .ph-hub-header .hb-nav-row {
+    left: auto;
+    right: clamp(18px, 3.6vw, 55px);
+    bottom: 27px;
+    width: auto;
+    display: block;
+  }
+  .ph-breadcrumb {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: flex-end;
+    font:
+      700 clamp(17px, 1.55vw, 22px)/1.2 var(--font-manrope),
+      Arial,
+      sans-serif;
+    white-space: nowrap;
+  }
+  .ph-breadcrumb .ph-crumb-home {
+    color: #275647;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1.5px;
+  }
+  .ph-breadcrumb .ph-crumb-home:hover {
+    color: #db6b2f;
+  }
+  .ph-crumb-chevron {
+    font:
+      400 29px/1 Georgia,
+      serif;
+    color: #e0783d;
+    margin-top: -2px;
+  }
+  .ph-crumb-current {
+    color: #bd581d;
+    font-weight: 800;
+  }
+  html[data-theme="dark"] .ph-breadcrumb .ph-crumb-home {
+    color: #b0ddc9;
+  }
+  html[data-theme="dark"] .ph-crumb-current {
+    color: #ffb681;
+  }
+  html[data-theme="dark"] .ph-crumb-chevron {
+    color: #ffc094;
+  }
 
   /* Change botanical composition, retaining homepage illustrated leaf family. */
-  .ph-hub-header svg.hb-leaves--left {left:0; top:23px; width:140px; height:125px; transform:rotate(45deg) scaleX(-1); opacity:.48;}
-  .ph-hub-header svg.hb-leaves--mid {left:clamp(265px,31vw,510px);top:-24px;width:145px;height:155px;transform:rotate(35deg);opacity:.55;}
-  .ph-hub-header svg.hb-leaves--right {right:16%;top:54px;width:106px;height:95px;transform:rotate(-60deg) scaleX(-1);opacity:.30;}
-  html[data-theme="dark"] .ph-hub-header svg.hb-leaves {opacity:.32;}
+  .ph-hub-header svg.hb-leaves--left {
+    left: 0;
+    top: 23px;
+    width: 140px;
+    height: 125px;
+    transform: rotate(45deg) scaleX(-1);
+    opacity: 0.48;
+  }
+  .ph-hub-header svg.hb-leaves--mid {
+    left: clamp(265px, 31vw, 510px);
+    top: -24px;
+    width: 145px;
+    height: 155px;
+    transform: rotate(35deg);
+    opacity: 0.55;
+  }
+  .ph-hub-header svg.hb-leaves--right {
+    right: 16%;
+    top: 54px;
+    width: 106px;
+    height: 95px;
+    transform: rotate(-60deg) scaleX(-1);
+    opacity: 0.3;
+  }
+  html[data-theme="dark"] .ph-hub-header svg.hb-leaves {
+    opacity: 0.32;
+  }
 
   /* The Layout owns the shared sidebar style. Hide only its original instance on
      this hub page, and render one sidebar with its precise 136px measurements. */
-  html:has(.ph-hub-header) .onocra-site-shell > .onocra-sidebar {display:none !important;}
-  .ph-sidebar {display:none;}
-  @media (min-width:900px) {
-    html:has(.ph-hub-header) .ph-sidebar {display:block; width:136px; z-index:155;}
-    .ph-sidebar .onocra-sidebar-inner {position:relative;z-index:2;}
-    .ph-sidebar .ph-sidebar-leaf {position:absolute;top:285px;left:5px;width:126px;height:280px;opacity:.19;fill:#c6daba;pointer-events:none;z-index:1;}
-    .ph-sidebar .ph-sidebar-leaf .ph-s-stem {fill:none;stroke:#d6e3c5;stroke-width:1.4;}
-    .ph-sidebar .ph-sidebar-leaf circle {fill:#e3bc77;}
-    html[data-theme="dark"] .ph-sidebar .ph-sidebar-leaf {opacity:.13;}
-    .ph-sidebar .onocra-sidebar-inner {overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#a8d3bc transparent;}
-    .ph-sidebar .onocra-sidebar-nav a {position:relative;z-index:2;}
-    .ph-sidebar .onocra-sidebar-nav a.active {background:rgba(194,222,210,.25);}
+  html:has(.ph-hub-header) .onocra-site-shell > .onocra-sidebar {
+    display: none !important;
+  }
+  .ph-sidebar {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    html:has(.ph-hub-header) .ph-sidebar {
+      display: block;
+      width: 136px;
+      z-index: 155;
+    }
+    .ph-sidebar .onocra-sidebar-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .ph-sidebar .ph-sidebar-leaf {
+      position: absolute;
+      top: 285px;
+      left: 5px;
+      width: 126px;
+      height: 280px;
+      opacity: 0.19;
+      fill: #c6daba;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ph-sidebar .ph-sidebar-leaf .ph-s-stem {
+      fill: none;
+      stroke: #d6e3c5;
+      stroke-width: 1.4;
+    }
+    .ph-sidebar .ph-sidebar-leaf circle {
+      fill: #e3bc77;
+    }
+    html[data-theme="dark"] .ph-sidebar .ph-sidebar-leaf {
+      opacity: 0.13;
+    }
+    .ph-sidebar .onocra-sidebar-inner {
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: #a8d3bc transparent;
+    }
+    .ph-sidebar .onocra-sidebar-nav a {
+      position: relative;
+      z-index: 2;
+    }
+    .ph-sidebar .onocra-sidebar-nav a.active {
+      background: rgba(194, 222, 210, 0.25);
+    }
   }
   /* Fixed header needs a matching reserved vertical slot; locked body is untouched. */
-  html:has(.ph-hub-header) .onocra-site-content {padding-top:var(--onocra-header-height,150px);}
-  html:has(.ph-hub-header) {scroll-padding-top:calc(var(--onocra-header-height,150px) + 16px);}
-  html:has(.ph-hub-header) .phones-hub [id] {scroll-margin-top:calc(var(--onocra-header-height,150px) + 12px);}
-  @media (max-width:899px) {
-    .ph-hub-header {left:0;right:0;width:100%;}
-    .ph-hub-header .hb-nav-row {left:14px;right:14px;bottom:17px;}
-    .ph-breadcrumb {justify-content:center;gap:9px;font-size:clamp(15px,3.5vw,19px);}
-    .ph-crumb-chevron {font-size:24px;}
-    .ph-hub-header .hb-menu-button {display:inline-grid !important;}
-    .ph-hub-header .hb-menu[hidden] {display:none !important;}
-    .ph-hub-header .hb-menu:not([hidden]) {position:absolute;top:calc(100% - 1px);left:10px;right:10px;width:auto;z-index:180;
-      padding:8px;max-height:min(66dvh,600px);overflow-y:auto;display:grid;gap:3px;background:#f8f4e9;border:1px solid #b6c6b8;
-      border-radius:0 0 14px 14px;box-shadow:0 18px 28px #0003;}
-    .ph-hub-header .hb-menu a {display:flex;gap:12px;align-items:center;min-height:43px;padding:8px 12px;
-      border-radius:7px;font-size:13px;font-weight:700;color:#25483c;}
-    .ph-hub-header .hb-menu a:hover {background:#e5eee5;color:#cb632f;}
-    html[data-theme="dark"] .ph-hub-header .hb-menu:not([hidden]) {background:#203632;border-color:#536a5c;}
-    html[data-theme="dark"] .ph-hub-header .hb-menu a {color:#f0f5ed;}
+  html:has(.ph-hub-header) .onocra-site-content {
+    padding-top: var(--onocra-header-height, 150px);
   }
-  @media (max-width:510px) {
-    .ph-hub-header .hb-nav-row {bottom:17px;}
-    .ph-breadcrumb {font-size:15px;}
-    .ph-hub-header svg.hb-leaves--right {display:none;}
+  html:has(.ph-hub-header) {
+    scroll-padding-top: calc(var(--onocra-header-height, 150px) + 16px);
   }
-  @media (prefers-reduced-motion: reduce) {.ph-hub-header * {transition:none !important;animation:none !important;}}
+  html:has(.ph-hub-header) .phones-hub [id] {
+    scroll-margin-top: calc(var(--onocra-header-height, 150px) + 12px);
+  }
+  @media (max-width: 899px) {
+    .ph-hub-header {
+      left: 0;
+      right: 0;
+      width: 100%;
+    }
+    .ph-hub-header .hb-nav-row {
+      left: 14px;
+      right: 14px;
+      bottom: 17px;
+    }
+    .ph-breadcrumb {
+      justify-content: center;
+      gap: 9px;
+      font-size: clamp(15px, 3.5vw, 19px);
+    }
+    .ph-crumb-chevron {
+      font-size: 24px;
+    }
+    .ph-hub-header .hb-menu-button {
+      display: inline-grid !important;
+    }
+    .ph-hub-header .hb-menu[hidden] {
+      display: none !important;
+    }
+    .ph-hub-header .hb-menu:not([hidden]) {
+      position: absolute;
+      top: calc(100% - 1px);
+      left: 10px;
+      right: 10px;
+      width: auto;
+      z-index: 180;
+      padding: 8px;
+      max-height: min(66dvh, 600px);
+      overflow-y: auto;
+      display: grid;
+      gap: 3px;
+      background: #f8f4e9;
+      border: 1px solid #b6c6b8;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 18px 28px #0003;
+    }
+    .ph-hub-header .hb-menu a {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      min-height: 43px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #25483c;
+    }
+    .ph-hub-header .hb-menu a:hover {
+      background: #e5eee5;
+      color: #cb632f;
+    }
+    html[data-theme="dark"] .ph-hub-header .hb-menu:not([hidden]) {
+      background: #203632;
+      border-color: #536a5c;
+    }
+    html[data-theme="dark"] .ph-hub-header .hb-menu a {
+      color: #f0f5ed;
+    }
+  }
+  @media (max-width: 510px) {
+    .ph-hub-header .hb-nav-row {
+      bottom: 17px;
+    }
+    .ph-breadcrumb {
+      font-size: 15px;
+    }
+    .ph-hub-header svg.hb-leaves--right {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ph-hub-header * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 
   /* BP19 — compact header with the same full-viewport start as the homepage.
      The right-side utility controls sit immediately before the breadcrumb.
      Keep this override page-specific: the shared homepage header is untouched. */
   @media (min-width: 900px) {
-    :root { --onocra-header-height: 116px; }
+    :root {
+      --onocra-header-height: 116px;
+    }
     .ph-hub-header {
       inset: 0 0 auto 0;
       left: 0;
@@ -1398,7 +2445,11 @@ const hubSidebarLinks = isInternetHub ? [
       gap: 8px;
       align-items: center;
     }
-    .ph-hub-header .hb-logo { margin: 0; padding: 0; align-self: center; }
+    .ph-hub-header .hb-logo {
+      margin: 0;
+      padding: 0;
+      align-self: center;
+    }
     .ph-hub-header .hb-logo img {
       width: clamp(345px, 35vw, 480px);
       height: auto;
@@ -1418,8 +2469,13 @@ const hubSidebarLinks = isInternetHub ? [
       transform: none;
     }
     /* BP20: breadcrumb text is 15% smaller than BP19 (17–20px -> 14.45–17px). */
-    .ph-hub-header .ph-breadcrumb { font-size: clamp(14.45px, 1.1475vw, 17px); gap: 8px; }
-    .ph-hub-header .ph-crumb-chevron { font-size: 21px; }
+    .ph-hub-header .ph-breadcrumb {
+      font-size: clamp(14.45px, 1.1475vw, 17px);
+      gap: 8px;
+    }
+    .ph-hub-header .ph-crumb-chevron {
+      font-size: 21px;
+    }
     .ph-hub-header .hb-utility-row .hb-tools {
       position: absolute;
       right: 20px;
@@ -1432,26 +2488,47 @@ const hubSidebarLinks = isInternetHub ? [
     }
     .ph-hub-header .hb-utility-row .hb-icon,
     .ph-hub-header .hb-search,
-    .ph-hub-header .hb-search input { height: 37px; width: 37px; }
-    .ph-hub-header .hb-search { flex-basis: 37px; }
-    .ph-hub-header .hb-search svg { left: 10px; }
+    .ph-hub-header .hb-search input {
+      height: 37px;
+      width: 37px;
+    }
+    .ph-hub-header .hb-search {
+      flex-basis: 37px;
+    }
+    .ph-hub-header .hb-search svg {
+      left: 10px;
+    }
     .ph-hub-header .hb-search input:focus,
-    .ph-hub-header .hb-search input:not(:placeholder-shown) { width: min(230px, 42vw); }
+    .ph-hub-header .hb-search input:not(:placeholder-shown) {
+      width: min(230px, 42vw);
+    }
     /* A full-width header must appear above the page-only sidebar. */
-    html:has(.ph-hub-header) .ph-sidebar { z-index: 60; }
+    html:has(.ph-hub-header) .ph-sidebar {
+      z-index: 60;
+    }
   }
   /* Compact phones/tablets header on mobile: first row logo + controls,
      second row the accessible breadcrumb. */
   @media (max-width: 899px) {
-    :root { --onocra-header-height: 108px; }
-    .ph-hub-header { left: 0; right: 0; width: 100%; height: var(--onocra-header-height); }
+    :root {
+      --onocra-header-height: 108px;
+    }
+    .ph-hub-header {
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: var(--onocra-header-height);
+    }
     .ph-hub-header .hb-utility-row {
       height: 66px;
       min-height: 0;
       padding: 4px 10px 0 0;
       align-items: center;
     }
-    .ph-hub-header .hb-logo img { width: clamp(200px, 37vw, 295px); max-height: 62px; }
+    .ph-hub-header .hb-logo img {
+      width: clamp(200px, 37vw, 295px);
+      max-height: 62px;
+    }
     .ph-hub-header .hb-utility-row .hb-tools {
       position: absolute;
       right: 10px;
@@ -1468,27 +2545,60 @@ const hubSidebarLinks = isInternetHub ? [
       width: auto;
       transform: none;
     }
-    .ph-hub-header .ph-breadcrumb { justify-content: flex-end; font-size: 13.6px; gap: 7px; }
-    .ph-hub-header .ph-crumb-chevron { font-size: 19px; }
-    .ph-hub-header svg.hb-leaves--left { max-height: 106px; }
+    .ph-hub-header .ph-breadcrumb {
+      justify-content: flex-end;
+      font-size: 13.6px;
+      gap: 7px;
+    }
+    .ph-hub-header .ph-crumb-chevron {
+      font-size: 19px;
+    }
+    .ph-hub-header svg.hb-leaves--left {
+      max-height: 106px;
+    }
   }
   @media (max-width: 510px) {
-    :root { --onocra-header-height: 98px; }
-    .ph-hub-header .hb-utility-row { height: 57px; padding: 2px 8px 0 0; }
-    .ph-hub-header .hb-logo img { width: clamp(156px, 45vw, 220px); max-height: 56px; }
-    .ph-hub-header .hb-utility-row .hb-tools { top: 10px; right: 8px; gap: 5px; }
-    .ph-hub-header .hb-nav-row { top: 49px; right: 8px; bottom: auto; }
-    .ph-hub-header .ph-breadcrumb { font-size: 11.9px; gap: 6px; }
-    .ph-hub-header .ph-crumb-chevron { font-size: 18.7px; }
+    :root {
+      --onocra-header-height: 98px;
+    }
+    .ph-hub-header .hb-utility-row {
+      height: 57px;
+      padding: 2px 8px 0 0;
+    }
+    .ph-hub-header .hb-logo img {
+      width: clamp(156px, 45vw, 220px);
+      max-height: 56px;
+    }
+    .ph-hub-header .hb-utility-row .hb-tools {
+      top: 10px;
+      right: 8px;
+      gap: 5px;
+    }
+    .ph-hub-header .hb-nav-row {
+      top: 49px;
+      right: 8px;
+      bottom: auto;
+    }
+    .ph-hub-header .ph-breadcrumb {
+      font-size: 11.9px;
+      gap: 6px;
+    }
+    .ph-hub-header .ph-crumb-chevron {
+      font-size: 18.7px;
+    }
   }
 
   /* BP21: precise, page-scoped adjustments. All locked hub content is preserved. */
-  :root { --onocra-sidebar-width: 156.4px; } /* +15% from 136px */
+  :root {
+    --onocra-sidebar-width: 156.4px;
+  } /* +15% from 136px */
 
   /* The controls occupy 24–61px on desktop, so moving the crumb top from
      65px to 65.6px increases their 4px separation by exactly 15%. */
   @media (min-width: 900px) {
-    .ph-hub-header .hb-nav-row { top: 65.6px; }
+    .ph-hub-header .hb-nav-row {
+      top: 65.6px;
+    }
     html:has(.ph-hub-header) .ph-sidebar {
       width: 156.4px;
     }
@@ -1498,7 +2608,9 @@ const hubSidebarLinks = isInternetHub ? [
       padding: 14px 10px 16px;
       align-items: stretch;
     }
-    .ph-sidebar .onocra-sidebar-nav { gap: 1.8px; } /* 2px - 10% */
+    .ph-sidebar .onocra-sidebar-nav {
+      gap: 1.8px;
+    } /* 2px - 10% */
     .ph-sidebar .onocra-sidebar-nav a {
       min-height: 50.4px; /* 56px - 10% */
       padding: 4.5px 7px; /* vertical padding - 10% */
@@ -1519,119 +2631,438 @@ const hubSidebarLinks = isInternetHub ? [
   /* Same 15% proportional breathing-room change above the crumb on tablet
      and small mobile widths; no sidebar is displayed there. */
   @media (min-width: 511px) and (max-width: 899px) {
-    .ph-hub-header .hb-nav-row { top: 53.75px; }
+    .ph-hub-header .hb-nav-row {
+      top: 53.75px;
+    }
   }
   @media (max-width: 510px) {
-    .ph-hub-header .hb-nav-row { top: 50px; }
+    .ph-hub-header .hb-nav-row {
+      top: 50px;
+    }
   }
-
 </style>
 <style is:global>
   /* BP71 — journey navigation + botanical finishing pass. */
-  .ph-hub-header { overflow: visible; }
-  .ph-hub-header .hb-botanical-ribbon {
-    position:absolute; inset:0 250px 0 430px; width:auto; height:116px;
-    pointer-events:none; z-index:1; opacity:.72; overflow:visible;
+  .ph-hub-header {
+    overflow: visible;
   }
-  .ph-hub-header .hb-utility-row, .ph-hub-header .hb-nav-row { z-index:12; }
-  .ph-hub-header svg.hb-leaves--left {left:-28px!important;top:9px!important;width:170px!important;height:142px!important;transform:rotate(31deg) scaleX(-1)!important;opacity:.58!important;}
-  .ph-hub-header svg.hb-leaves--mid {left:clamp(385px,34vw,560px)!important;top:-48px!important;width:184px!important;height:180px!important;transform:rotate(48deg)!important;opacity:.54!important;}
-  .ph-hub-header svg.hb-leaves--right {right:23%!important;top:48px!important;width:125px!important;height:108px!important;transform:rotate(-67deg) scaleX(-1)!important;opacity:.36!important;}
+  .ph-hub-header .hb-botanical-ribbon {
+    position: absolute;
+    inset: 0 250px 0 430px;
+    width: auto;
+    height: 116px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.72;
+    overflow: visible;
+  }
+  .ph-hub-header .hb-utility-row,
+  .ph-hub-header .hb-nav-row {
+    z-index: 12;
+  }
+  .ph-hub-header svg.hb-leaves--left {
+    left: -28px !important;
+    top: 9px !important;
+    width: 170px !important;
+    height: 142px !important;
+    transform: rotate(31deg) scaleX(-1) !important;
+    opacity: 0.58 !important;
+  }
+  .ph-hub-header svg.hb-leaves--mid {
+    left: clamp(385px, 34vw, 560px) !important;
+    top: -48px !important;
+    width: 184px !important;
+    height: 180px !important;
+    transform: rotate(48deg) !important;
+    opacity: 0.54 !important;
+  }
+  .ph-hub-header svg.hb-leaves--right {
+    right: 23% !important;
+    top: 48px !important;
+    width: 125px !important;
+    height: 108px !important;
+    transform: rotate(-67deg) scaleX(-1) !important;
+    opacity: 0.36 !important;
+  }
 
-  @media (min-width:900px) {
-    .ph-hub-header .hb-nav-row {right:52px!important;top:69px!important;bottom:auto!important;left:auto!important;width:auto!important;}
-    .ph-journey-nav {display:flex;justify-content:flex-end;align-items:flex-start;gap:7px;position:relative;z-index:30;}
-    .ph-journey-group {position:relative;}
-    .ph-journey-group > summary {list-style:none;}
-    .ph-journey-group > summary::-webkit-details-marker {display:none;}
+  @media (min-width: 900px) {
+    .ph-hub-header .hb-nav-row {
+      right: 52px !important;
+      top: 69px !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: auto !important;
+    }
+    .ph-journey-nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 7px;
+      position: relative;
+      z-index: 30;
+    }
+    .ph-journey-group {
+      position: relative;
+    }
+    .ph-journey-group > summary {
+      list-style: none;
+    }
+    .ph-journey-group > summary::-webkit-details-marker {
+      display: none;
+    }
     .ph-journey-button {
-      min-width:82px;height:31px;padding:0 10px 0 12px;border-radius:9px;
-      border:1px solid #b7c9ba;background:linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%);
-      box-shadow:0 3px 0 #c8b98e,0 7px 12px -8px #183f31aa,inset 0 1px 0 #fff;
-      color:#245542;font:800 10.5px/1 var(--font-manrope),Arial,sans-serif;letter-spacing:.055em;
-      display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;
-      transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease,color .14s ease;
+      min-width: 82px;
+      height: 31px;
+      padding: 0 10px 0 12px;
+      border-radius: 9px;
+      border: 1px solid #b7c9ba;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%);
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px #183f31aa,
+        inset 0 1px 0 #fff;
+      color: #245542;
+      font:
+        800 10.5px/1 var(--font-manrope),
+        Arial,
+        sans-serif;
+      letter-spacing: 0.055em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        transform 0.14s ease,
+        box-shadow 0.14s ease,
+        border-color 0.14s ease,
+        color 0.14s ease;
     }
-    .ph-journey-button:hover,.ph-journey-group[open] .ph-journey-button {transform:translateY(-1px);border-color:#7fa78d;color:#bd581d;box-shadow:0 4px 0 #bfa96f,0 10px 16px -10px #183f31cc,inset 0 1px 0 #fff;}
+    .ph-journey-button:hover,
+    .ph-journey-group[open] .ph-journey-button {
+      transform: translateY(-1px);
+      border-color: #7fa78d;
+      color: #bd581d;
+      box-shadow:
+        0 4px 0 #bfa96f,
+        0 10px 16px -10px #183f31cc,
+        inset 0 1px 0 #fff;
+    }
     .ph-journey-dropdown {
-      position:absolute;right:0;top:calc(100% + 9px);width:285px;padding:15px 16px 13px;
-      text-align:left;background:rgba(255,252,244,.985);border:1px solid #aebfaf;border-radius:13px 4px 13px 13px;
-      box-shadow:0 18px 34px -16px #18372ec7,0 3px 0 #d5c28f;z-index:220;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 9px);
+      width: 285px;
+      padding: 15px 16px 13px;
+      text-align: left;
+      background: rgba(255, 252, 244, 0.985);
+      border: 1px solid #aebfaf;
+      border-radius: 13px 4px 13px 13px;
+      box-shadow:
+        0 18px 34px -16px #18372ec7,
+        0 3px 0 #d5c28f;
+      z-index: 220;
     }
-    .ph-journey-dropdown::before {content:"";position:absolute;right:17px;top:-7px;width:13px;height:13px;background:#fffaf0;border-left:1px solid #aebfaf;border-top:1px solid #aebfaf;transform:rotate(45deg);}
-    .ph-journey-kicker {margin:0 0 5px;color:#c3622e;font:800 9px/1.2 var(--font-manrope),Arial,sans-serif;letter-spacing:.12em;}
-    .ph-journey-dropdown>strong {display:block;color:#244d3e;font:800 14px/1.25 var(--font-manrope),Arial,sans-serif;}
-    .ph-journey-dropdown>small {display:block;margin:5px 0 10px;color:#617268;font:600 10.5px/1.35 var(--font-manrope),Arial,sans-serif;}
-    .ph-journey-links {border-top:1px solid #d9dfd5;padding-top:5px;}
-    .ph-journey-links a {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 3px;color:#2f5c4b;font:700 11.5px/1.25 var(--font-manrope),Arial,sans-serif;border-bottom:1px solid #edf0e9;}
-    .ph-journey-links a:last-child {border-bottom:0;}
-    .ph-journey-links a span {color:#cf6a32;font-size:14px;}
-    .ph-journey-links a:hover {color:#bd581d;padding-left:7px;}
+    .ph-journey-dropdown::before {
+      content: "";
+      position: absolute;
+      right: 17px;
+      top: -7px;
+      width: 13px;
+      height: 13px;
+      background: #fffaf0;
+      border-left: 1px solid #aebfaf;
+      border-top: 1px solid #aebfaf;
+      transform: rotate(45deg);
+    }
+    .ph-journey-kicker {
+      margin: 0 0 5px;
+      color: #c3622e;
+      font:
+        800 9px/1.2 var(--font-manrope),
+        Arial,
+        sans-serif;
+      letter-spacing: 0.12em;
+    }
+    .ph-journey-dropdown > strong {
+      display: block;
+      color: #244d3e;
+      font:
+        800 14px/1.25 var(--font-manrope),
+        Arial,
+        sans-serif;
+    }
+    .ph-journey-dropdown > small {
+      display: block;
+      margin: 5px 0 10px;
+      color: #617268;
+      font:
+        600 10.5px/1.35 var(--font-manrope),
+        Arial,
+        sans-serif;
+    }
+    .ph-journey-links {
+      border-top: 1px solid #d9dfd5;
+      padding-top: 5px;
+    }
+    .ph-journey-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 3px;
+      color: #2f5c4b;
+      font:
+        700 11.5px/1.25 var(--font-manrope),
+        Arial,
+        sans-serif;
+      border-bottom: 1px solid #edf0e9;
+    }
+    .ph-journey-links a:last-child {
+      border-bottom: 0;
+    }
+    .ph-journey-links a span {
+      color: #cf6a32;
+      font-size: 14px;
+    }
+    .ph-journey-links a:hover {
+      color: #bd581d;
+      padding-left: 7px;
+    }
   }
 
   /* Sidebar mirrors the four-stage journey; botanical vine remains visible behind it. */
-  .ph-sidebar .onocra-sidebar-inner {padding-top:10px!important;}
-  .ph-sidebar .ph-journey-sidebar {display:block!important;padding:3px 8px 24px!important;}
-  .ph-side-home {display:block!important;margin:0 2px 7px!important;padding:8px 8px!important;border-radius:8px!important;color:#31594a!important;font:800 11px/1.2 var(--font-manrope),Arial,sans-serif!important;text-transform:none!important;}
-  .ph-side-group {margin:0 0 7px;border:1px solid rgba(91,137,108,.34);border-radius:10px;background:rgba(255,252,244,.60);box-shadow:0 4px 10px -9px #173a2e;overflow:hidden;position:relative;z-index:3;}
-  .ph-side-group>summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 8px;cursor:pointer;color:#245542;font:800 10px/1 var(--font-manrope),Arial,sans-serif;letter-spacing:.055em;background:linear-gradient(180deg,rgba(255,255,250,.88),rgba(229,239,228,.82));}
-  .ph-side-group>summary::-webkit-details-marker {display:none;}
-  .ph-side-plus {color:#c56631;font-size:15px;line-height:1;transition:transform .16s ease;}
-  .ph-side-group[open] .ph-side-plus {transform:rotate(45deg);}
-  .ph-side-group-links {padding:3px 5px 6px;}
-  .ph-sidebar .ph-side-group-links a {display:block!important;min-height:0!important;padding:6px 5px 6px 8px!important;border-radius:6px!important;color:#48675b!important;font:700 9.6px/1.28 var(--font-manrope),Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;}
-  .ph-sidebar .ph-side-group-links a:hover,.ph-sidebar .ph-side-group-links a.active {background:rgba(207,226,213,.66)!important;color:#bd581d!important;}
-  .ph-sidebar .internet-sidebar-decor {top:210px!important;height:430px!important;opacity:.42!important;transform:scale(1.08);transform-origin:top center;}
-
-  html:is(.dark,[data-theme="dark"]) .ph-hub-header .hb-botanical-ribbon {opacity:.42;filter:saturate(.82) brightness(1.08);}
-  html:is(.dark,[data-theme="dark"]) .ph-journey-button {background:linear-gradient(180deg,#30483f,#263b34);border-color:#60766b;color:#edf4ec;box-shadow:0 3px 0 #6e6347,0 7px 12px -8px #000;}
-  html:is(.dark,[data-theme="dark"]) .ph-journey-dropdown {background:rgba(31,50,44,.99);border-color:#61766b;box-shadow:0 18px 34px -16px #000,0 3px 0 #7d6c42;}
-  html:is(.dark,[data-theme="dark"]) .ph-journey-dropdown::before {background:#1f322c;border-color:#61766b;}
-  html:is(.dark,[data-theme="dark"]) .ph-journey-dropdown>strong,html:is(.dark,[data-theme="dark"]) .ph-journey-links a {color:#edf4ec;}
-  html:is(.dark,[data-theme="dark"]) .ph-journey-dropdown>small {color:#b7c9c0;}
-  html:is(.dark,[data-theme="dark"]) .ph-side-group {background:rgba(36,55,49,.68);border-color:#536d61;}
-  html:is(.dark,[data-theme="dark"]) .ph-side-group>summary {background:linear-gradient(180deg,rgba(56,78,69,.92),rgba(42,63,55,.92));color:#eff5ef;}
-  html:is(.dark,[data-theme="dark"]) .ph-side-home,html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-side-group-links a {color:#e4eee8!important;}
-
-  @media (max-width:899px) {
-    .ph-hub-header .hb-botanical-ribbon {inset:0 85px 0 245px;height:110px;opacity:.48;}
-    .ph-hub-header .hb-nav-row {display:none!important;}
-    .ph-hub-header .hb-menu:not([hidden]) {display:block!important;}
-    .ph-mobile-home {display:block!important;padding:9px 11px!important;font-weight:800!important;color:#bd581d!important;}
-    .ph-mobile-group {padding:8px 7px 9px;border-top:1px solid #d7ded4;}
-    .ph-mobile-group>strong {display:block;color:#245542;font:800 10px/1.2 var(--font-manrope),Arial,sans-serif;letter-spacing:.08em;}
-    .ph-mobile-group>span {display:block;margin:3px 0 4px;color:#738078;font:600 10px/1.25 var(--font-manrope),Arial,sans-serif;}
-    .ph-hub-header .hb-menu .ph-mobile-group a {min-height:34px!important;padding:6px 9px!important;font-size:11px!important;}
+  .ph-sidebar .onocra-sidebar-inner {
+    padding-top: 10px !important;
   }
-  @media (max-width:600px) {.ph-hub-header .hb-botanical-ribbon {display:none;}}
+  .ph-sidebar .ph-journey-sidebar {
+    display: block !important;
+    padding: 3px 8px 24px !important;
+  }
+  .ph-side-home {
+    display: block !important;
+    margin: 0 2px 7px !important;
+    padding: 8px 8px !important;
+    border-radius: 8px !important;
+    color: #31594a !important;
+    font:
+      800 11px/1.2 var(--font-manrope),
+      Arial,
+      sans-serif !important;
+    text-transform: none !important;
+  }
+  .ph-side-group {
+    margin: 0 0 7px;
+    border: 1px solid rgba(91, 137, 108, 0.34);
+    border-radius: 10px;
+    background: rgba(255, 252, 244, 0.6);
+    box-shadow: 0 4px 10px -9px #173a2e;
+    overflow: hidden;
+    position: relative;
+    z-index: 3;
+  }
+  .ph-side-group > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 9px 8px;
+    cursor: pointer;
+    color: #245542;
+    font:
+      800 10px/1 var(--font-manrope),
+      Arial,
+      sans-serif;
+    letter-spacing: 0.055em;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 250, 0.88),
+      rgba(229, 239, 228, 0.82)
+    );
+  }
+  .ph-side-group > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ph-side-plus {
+    color: #c56631;
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 0.16s ease;
+  }
+  .ph-side-group[open] .ph-side-plus {
+    transform: rotate(45deg);
+  }
+  .ph-side-group-links {
+    padding: 3px 5px 6px;
+  }
+  .ph-sidebar .ph-side-group-links a {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 6px 5px 6px 8px !important;
+    border-radius: 6px !important;
+    color: #48675b !important;
+    font:
+      700 9.6px/1.28 var(--font-manrope),
+      Arial,
+      sans-serif !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+  .ph-sidebar .ph-side-group-links a:hover,
+  .ph-sidebar .ph-side-group-links a.active {
+    background: rgba(207, 226, 213, 0.66) !important;
+    color: #bd581d !important;
+  }
+  .ph-sidebar .internet-sidebar-decor {
+    top: 210px !important;
+    height: 430px !important;
+    opacity: 0.42 !important;
+    transform: scale(1.08);
+    transform-origin: top center;
+  }
+
+  html:is(.dark, [data-theme="dark"]) .ph-hub-header .hb-botanical-ribbon {
+    opacity: 0.42;
+    filter: saturate(0.82) brightness(1.08);
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-journey-button {
+    background: linear-gradient(180deg, #30483f, #263b34);
+    border-color: #60766b;
+    color: #edf4ec;
+    box-shadow:
+      0 3px 0 #6e6347,
+      0 7px 12px -8px #000;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-journey-dropdown {
+    background: rgba(31, 50, 44, 0.99);
+    border-color: #61766b;
+    box-shadow:
+      0 18px 34px -16px #000,
+      0 3px 0 #7d6c42;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-journey-dropdown::before {
+    background: #1f322c;
+    border-color: #61766b;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-journey-dropdown > strong,
+  html:is(.dark, [data-theme="dark"]) .ph-journey-links a {
+    color: #edf4ec;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-journey-dropdown > small {
+    color: #b7c9c0;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-side-group {
+    background: rgba(36, 55, 49, 0.68);
+    border-color: #536d61;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-side-group > summary {
+    background: linear-gradient(
+      180deg,
+      rgba(56, 78, 69, 0.92),
+      rgba(42, 63, 55, 0.92)
+    );
+    color: #eff5ef;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-side-home,
+  html:is(.dark, [data-theme="dark"]) .ph-sidebar .ph-side-group-links a {
+    color: #e4eee8 !important;
+  }
+
+  @media (max-width: 899px) {
+    .ph-hub-header .hb-botanical-ribbon {
+      inset: 0 85px 0 245px;
+      height: 110px;
+      opacity: 0.48;
+    }
+    .ph-hub-header .hb-nav-row {
+      display: none !important;
+    }
+    .ph-hub-header .hb-menu:not([hidden]) {
+      display: block !important;
+    }
+    .ph-mobile-home {
+      display: block !important;
+      padding: 9px 11px !important;
+      font-weight: 800 !important;
+      color: #bd581d !important;
+    }
+    .ph-mobile-group {
+      padding: 8px 7px 9px;
+      border-top: 1px solid #d7ded4;
+    }
+    .ph-mobile-group > strong {
+      display: block;
+      color: #245542;
+      font:
+        800 10px/1.2 var(--font-manrope),
+        Arial,
+        sans-serif;
+      letter-spacing: 0.08em;
+    }
+    .ph-mobile-group > span {
+      display: block;
+      margin: 3px 0 4px;
+      color: #738078;
+      font:
+        600 10px/1.25 var(--font-manrope),
+        Arial,
+        sans-serif;
+    }
+    .ph-hub-header .hb-menu .ph-mobile-group a {
+      min-height: 34px !important;
+      padding: 6px 9px !important;
+      font-size: 11px !important;
+    }
+  }
+  @media (max-width: 600px) {
+    .ph-hub-header .hb-botanical-ribbon {
+      display: none;
+    }
+  }
 </style>
 
 <script>
   // One delegated set of listeners for the whole site. The guard stops double-binding,
   // and delegation keeps everything working after ClientRouter page swaps.
-  const w = window as unknown as { __onocraHubBar?: boolean; __theme?: { value: string } };
+  const w = window as unknown as {
+    __onocraHubBar?: boolean;
+    __theme?: { value: string };
+  };
   if (!w.__onocraHubBar) {
     w.__onocraHubBar = true;
 
     const closeAll = (except?: Element | null) => {
-      document.querySelectorAll<HTMLElement>('[data-hb-toggle][aria-expanded="true"]').forEach((btn) => {
-        if (btn === except) return;
-        btn.setAttribute("aria-expanded", "false");
-        document.getElementById(btn.getAttribute("aria-controls") || "")?.setAttribute("hidden", "");
-      });
+      document
+        .querySelectorAll<HTMLElement>('[data-hb-toggle][aria-expanded="true"]')
+        .forEach(btn => {
+          if (btn === except) return;
+          btn.setAttribute("aria-expanded", "false");
+          document
+            .getElementById(btn.getAttribute("aria-controls") || "")
+            ?.setAttribute("hidden", "");
+        });
     };
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", e => {
       const target = e.target as HTMLElement;
 
       // Keep only one desktop journey dropdown open and close it after navigation.
       const journeySummary = target.closest<HTMLElement>(".ph-journey-button");
       if (journeySummary) {
-        const current = journeySummary.closest<HTMLDetailsElement>(".ph-journey-group");
-        document.querySelectorAll<HTMLDetailsElement>(".ph-journey-group[open]").forEach((d) => { if (d !== current) d.open = false; });
+        const current =
+          journeySummary.closest<HTMLDetailsElement>(".ph-journey-group");
+        document
+          .querySelectorAll<HTMLDetailsElement>(".ph-journey-group[open]")
+          .forEach(d => {
+            if (d !== current) d.open = false;
+          });
       }
       if (target.closest(".ph-journey-dropdown a")) {
-        target.closest<HTMLDetailsElement>(".ph-journey-group")?.removeAttribute("open");
+        target
+          .closest<HTMLDetailsElement>(".ph-journey-group")
+          ?.removeAttribute("open");
       }
 
       const toggle = target.closest<HTMLElement>("[data-hb-toggle]");
@@ -1640,7 +3071,9 @@ const hubSidebarLinks = isInternetHub ? [
         closeAll();
         if (!wasOpen) {
           toggle.setAttribute("aria-expanded", "true");
-          document.getElementById(toggle.getAttribute("aria-controls") || "")?.removeAttribute("hidden");
+          document
+            .getElementById(toggle.getAttribute("aria-controls") || "")
+            ?.removeAttribute("hidden");
         }
         return;
       }
@@ -1651,12 +3084,15 @@ const hubSidebarLinks = isInternetHub ? [
       }
 
       // clicking a link inside a panel, or anywhere outside one, closes the open panel
-      if (target.closest(".hb-panel a") || !target.closest(".hb-panel")) closeAll();
+      if (target.closest(".hb-panel a") || !target.closest(".hb-panel"))
+        closeAll();
     });
 
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
-      const open = document.querySelector<HTMLElement>('[data-hb-toggle][aria-expanded="true"]');
+      const open = document.querySelector<HTMLElement>(
+        '[data-hb-toggle][aria-expanded="true"]'
+      );
       closeAll();
       open?.focus();
     });
@@ -1673,70 +3109,88 @@ const hubSidebarLinks = isInternetHub ? [
     const refreshActive = () => {
       const currentPath = window.location.pathname.replace(/\/+$/, "/");
       const currentHash = window.location.hash;
-      document.querySelectorAll<HTMLAnchorElement>(".ph-sidebar [data-ph-side-link]").forEach(a => {
-        const href = a.getAttribute("href") || "";
-        let active = false;
-        try {
-          const target = new URL(href, window.location.origin);
-          const targetPath = target.pathname.replace(/\/+$/, "/");
-          if (target.hash) {
-            active = currentPath === targetPath && currentHash === target.hash;
-          } else if (href === "/internet/reviews/") {
-            active = currentPath === "/internet/reviews/";
-          } else if (targetPath === "/internet/" || targetPath === "/de/internet/") {
-            active = currentPath === targetPath && !currentHash;
-          } else {
-            active = currentPath === targetPath;
+      document
+        .querySelectorAll<HTMLAnchorElement>(".ph-sidebar [data-ph-side-link]")
+        .forEach(a => {
+          const href = a.getAttribute("href") || "";
+          let active = false;
+          try {
+            const target = new URL(href, window.location.origin);
+            const targetPath = target.pathname.replace(/\/+$/, "/");
+            if (target.hash) {
+              active =
+                currentPath === targetPath && currentHash === target.hash;
+            } else if (href === "/internet/reviews/") {
+              active = currentPath === "/internet/reviews/";
+            } else if (
+              targetPath === "/internet/" ||
+              targetPath === "/de/internet/"
+            ) {
+              active = currentPath === targetPath && !currentHash;
+            } else {
+              active = currentPath === targetPath;
+            }
+          } catch {
+            active = false;
           }
-        } catch {
-          active = false;
-        }
-        a.classList.toggle("active", active);
-        if(active) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
-      });
+          a.classList.toggle("active", active);
+          if (active) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
     };
     window.addEventListener("hashchange", refreshActive);
     document.addEventListener("astro:page-load", refreshActive);
     refreshActive();
   }
 
-
   // BP72 — journey accordion behaviour is intentionally independent of the
   // legacy hubbar guard above. Opening one stage always closes the other three.
   // Clicking outside the journey navigation, choosing a destination, or Escape
   // also closes any open journey menu.
-  const journeyState = window as unknown as { __onocraJourneyAccordion?: boolean };
+  const journeyState = window as unknown as {
+    __onocraJourneyAccordion?: boolean;
+  };
   if (!journeyState.__onocraJourneyAccordion) {
     journeyState.__onocraJourneyAccordion = true;
 
     const journeyGroups = () =>
-      Array.from(document.querySelectorAll<HTMLDetailsElement>(".ph-journey-group"));
+      Array.from(
+        document.querySelectorAll<HTMLDetailsElement>(".ph-journey-group")
+      );
 
-    journeyGroups().forEach((group) => {
+    journeyGroups().forEach(group => {
       group.addEventListener("toggle", () => {
         if (!group.open) return;
-        journeyGroups().forEach((other) => {
+        journeyGroups().forEach(other => {
           if (other !== group) other.open = false;
         });
       });
     });
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", event => {
       const target = event.target as HTMLElement;
       if (target.closest(".ph-journey-dropdown a")) {
-        journeyGroups().forEach((group) => { group.open = false; });
+        journeyGroups().forEach(group => {
+          group.open = false;
+        });
         return;
       }
       if (!target.closest(".ph-journey-nav")) {
-        journeyGroups().forEach((group) => { group.open = false; });
+        journeyGroups().forEach(group => {
+          group.open = false;
+        });
       }
     });
 
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", event => {
       if (event.key !== "Escape") return;
-      const openGroup = document.querySelector<HTMLDetailsElement>(".ph-journey-group[open]");
+      const openGroup = document.querySelector<HTMLDetailsElement>(
+        ".ph-journey-group[open]"
+      );
       const summary = openGroup?.querySelector<HTMLElement>("summary");
-      journeyGroups().forEach((group) => { group.open = false; });
+      journeyGroups().forEach(group => {
+        group.open = false;
+      });
       summary?.focus();
     });
   }
@@ -1750,11 +3204,21 @@ const hubSidebarLinks = isInternetHub ? [
     .ph-hub-header .hb-search,
     .ph-hub-header .hb-search input {
       box-sizing: border-box;
-      height: 33.3px; width: 33.3px;
+      height: 33.3px;
+      width: 33.3px;
     }
-    .ph-hub-header .hb-search { flex-basis: 33.3px; }
-    .ph-hub-header .hb-search svg { width: 16px; height: 16px; left: 8.65px; }
-    .ph-hub-header .hb-icon svg { width: 16.2px; height: 16.2px; }
+    .ph-hub-header .hb-search {
+      flex-basis: 33.3px;
+    }
+    .ph-hub-header .hb-search svg {
+      width: 16px;
+      height: 16px;
+      left: 8.65px;
+    }
+    .ph-hub-header .hb-icon svg {
+      width: 16.2px;
+      height: 16.2px;
+    }
     .ph-hub-header .hb-search input:focus,
     .ph-hub-header .hb-search input:not(:placeholder-shown) {
       width: min(230px, 42vw);
@@ -1763,32 +3227,66 @@ const hubSidebarLinks = isInternetHub ? [
       font-size: clamp(13.005px, 1.03275vw, 15.3px);
       gap: 7.2px;
     }
-    .ph-hub-header .ph-crumb-chevron { font-size: 18.9px; }
+    .ph-hub-header .ph-crumb-chevron {
+      font-size: 18.9px;
+    }
     /* The smaller buttons now end around 57px: retain a clear gap to 65.6px crumb. */
-    .ph-hub-header .hb-nav-row { top: 65.6px; }
-    .ph-sidebar .onocra-sidebar-nav-label { font-size: 11.7px; line-height: 1.28; }
+    .ph-hub-header .hb-nav-row {
+      top: 65.6px;
+    }
+    .ph-sidebar .onocra-sidebar-nav-label {
+      font-size: 11.7px;
+      line-height: 1.28;
+    }
   }
   @media (min-width: 511px) and (max-width: 899px) {
     .ph-hub-header .hb-utility-row .hb-icon,
     .ph-hub-header .hb-search,
-    .ph-hub-header .hb-search input { width: 30px; height: 30px; }
-    .ph-hub-header .hb-search { flex-basis: 30px; }
-    .ph-hub-header .ph-breadcrumb { font-size: 12.24px; }
-    .ph-hub-header .ph-crumb-chevron { font-size: 17.1px; }
+    .ph-hub-header .hb-search input {
+      width: 30px;
+      height: 30px;
+    }
+    .ph-hub-header .hb-search {
+      flex-basis: 30px;
+    }
+    .ph-hub-header .ph-breadcrumb {
+      font-size: 12.24px;
+    }
+    .ph-hub-header .ph-crumb-chevron {
+      font-size: 17.1px;
+    }
   }
   @media (max-width: 510px) {
     .ph-hub-header .hb-utility-row .hb-icon,
     .ph-hub-header .hb-search,
-    .ph-hub-header .hb-search input { width: 28.8px; height: 28.8px; }
-    .ph-hub-header .hb-search { flex-basis: 28.8px; }
-    .ph-hub-header .ph-breadcrumb { font-size: 10.71px; }
-    .ph-hub-header .ph-crumb-chevron { font-size: 16.83px; }
+    .ph-hub-header .hb-search input {
+      width: 28.8px;
+      height: 28.8px;
+    }
+    .ph-hub-header .hb-search {
+      flex-basis: 28.8px;
+    }
+    .ph-hub-header .ph-breadcrumb {
+      font-size: 10.71px;
+    }
+    .ph-hub-header .ph-crumb-chevron {
+      font-size: 16.83px;
+    }
   }
   @media (max-width: 899px) {
-    .ph-hub-header .hb-search svg { width: 14.5px; height: 14.5px; left: 7px; }
-    .ph-hub-header .hb-icon svg { width: 15px; height: 15px; }
+    .ph-hub-header .hb-search svg {
+      width: 14.5px;
+      height: 14.5px;
+      left: 7px;
+    }
+    .ph-hub-header .hb-icon svg {
+      width: 15px;
+      height: 15px;
+    }
     .ph-hub-header .hb-search input:focus,
-    .ph-hub-header .hb-search input:not(:placeholder-shown) { width: min(205px, 45vw); }
+    .ph-hub-header .hb-search input:not(:placeholder-shown) {
+      width: min(205px, 45vw);
+    }
   }
 </style>
 
@@ -1796,11 +3294,17 @@ const hubSidebarLinks = isInternetHub ? [
   /* BP31 — use the exact same locked dark-mode logo treatment as the homepage.
      Light theme shows the original artwork; dark theme swaps to the approved
      dedicated dark PNG without masks, overlays, or duplicate silhouettes. */
-  .ph-hub-header .hb-logo .hb-logo-light { display: block; }
-  .ph-hub-header .hb-logo .hb-logo-dark { display: none; }
+  .ph-hub-header .hb-logo .hb-logo-light {
+    display: block;
+  }
+  .ph-hub-header .hb-logo .hb-logo-dark {
+    display: none;
+  }
 
   html[data-theme="dark"] .ph-hub-header .hb-logo .hb-logo-light,
-  html.dark .ph-hub-header .hb-logo .hb-logo-light { display: none; }
+  html.dark .ph-hub-header .hb-logo .hb-logo-light {
+    display: none;
+  }
 
   html[data-theme="dark"] .ph-hub-header .hb-logo .hb-logo-dark,
   html.dark .ph-hub-header .hb-logo .hb-logo-dark {
@@ -1822,7 +3326,6 @@ const hubSidebarLinks = isInternetHub ? [
   }
 </style>
 
-
 <style is:global>
   /* BP39 — Home Internet & Wi-Fi desktop header alignment only.
      Keep the approved BP31 logo, theme controls, sidebar and responsive
@@ -1842,85 +3345,256 @@ const hubSidebarLinks = isInternetHub ? [
   }
 </style>
 
-
 <style is:global>
   /* Internet hub: network arcs and nodes instead of botanical header/sidebar graphics. */
-  .ph-hub-header .hb-leaves .internet-net-lines { stroke: #9bcfc6; stroke-width: 2.2px; fill:none; }
-  .ph-hub-header .hb-leaves .internet-net-nodes { fill: #b7e6dc; stroke: #66aaaf; stroke-width: 1.1px; }
-  html:is(.dark,[data-theme="dark"]) .ph-hub-header .hb-leaves .internet-net-lines {stroke:#8fdbde;}
-  html:is(.dark,[data-theme="dark"]) .ph-hub-header .hb-leaves .internet-net-nodes {fill:#c0eef0;stroke:#42898d;}
-  .ph-sidebar .internet-sidebar-decor { opacity:.26; color:#93d5d4; }
-  .ph-sidebar .internet-sidebar-decor .internet-net-nodes {fill:#80c7c8;stroke:none;}
-  html:is(.dark,[data-theme="dark"]) .ph-sidebar .internet-sidebar-decor {opacity:.25;color:#86cfd1;}
-</style>
-
-<style is:global>
-/* BP42 — money-plant leaves and cream morning-glory blooms, new to the Internet hub only. */
-.ph-hub-header .hb-leaves .hb-sprig-stem path {fill:none;stroke:#5f9a67;stroke-width:2.8px;}
-.ph-hub-header .hb-leaves .hb-sprig-leaves path {fill:#3c9558;stroke:#2b754e;stroke-width:.5px;}
-.ph-hub-header .hb-leaves .hb-sprig-leaves path:nth-child(3n) {fill:#71b96c;}
-.ph-hub-header .hb-leaves .hb-sprig-leaves path:nth-child(4n) {fill:#a2cf85;}
-.ph-hub-header .hb-leaves .hb-sprig-veins path {fill:none;stroke:#d0e4b2;stroke-width:.75px;}
-.ph-hub-header .hb-leaves .hb-sprig-berries circle {fill:#d7ab5a;}
-.ph-hub-header .hb-leaves .wifi-flower ellipse {fill:#fff9df;stroke:#e1d3ab;stroke-width:1.1px;}
-.ph-hub-header .hb-leaves .wifi-flower-center {fill:#f3ba42;stroke:#bd8a21;stroke-width:.9px;}
-.ph-hub-header svg.hb-leaves--left {opacity:.57;}
-.ph-hub-header svg.hb-leaves--mid {opacity:.59;}
-.ph-hub-header svg.hb-leaves--right {opacity:.44;}
-.ph-sidebar .internet-sidebar-decor {opacity:.37;color:#5ca879;}
-.ph-sidebar .internet-sidebar-decor .wifi-vine-leaves path {fill:#6dae79;stroke:#3d8a66;stroke-width:.6px;}
-.ph-sidebar .internet-sidebar-decor .wifi-vine-blossom ellipse {fill:#f7f1d3;stroke:#c8be8c;stroke-width:1px;}
-.ph-sidebar .internet-sidebar-decor .wifi-flower-center {fill:#e6b24c;}
-html:is(.dark,[data-theme="dark"]) .ph-hub-header .hb-leaves .hb-sprig-leaves path {fill:#6bb480;stroke:#3e8a66;}
-html:is(.dark,[data-theme="dark"]) .ph-hub-header .hb-leaves .hb-sprig-leaves path:nth-child(3n) {fill:#87c090;}
-html:is(.dark,[data-theme="dark"]) .ph-hub-header .hb-leaves .wifi-flower ellipse {fill:#fff3d6;}
-html:is(.dark,[data-theme="dark"]) .ph-sidebar .internet-sidebar-decor {opacity:.36;}
-@media(max-width:600px){.ph-hub-header svg.hb-leaves--mid {display:none;}}
-</style>
-
-<style is:global>
-/* BP73 — restore the Internet hub sidebar as a direct section list.
-   FIX / DECODE / COMPARE / CHOOSE remains exclusive to the header. */
-.ph-sidebar .ph-flat-sidebar {display:flex;flex-direction:column;gap:2px;}
-.ph-sidebar .ph-flat-sidebar > a {
-  display:flex;align-items:center;gap:8px;min-height:38px;padding:7px 10px;
-  border-radius:8px;font-size:11.5px;line-height:1.22;font-weight:700;
-  color:#31594a;text-decoration:none;position:relative;z-index:3;
-}
-.ph-sidebar .ph-flat-sidebar .ph-side-icon {
-  display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;
-  border:1px solid rgba(75,126,101,.24);border-radius:6px;
-  background:rgba(244,249,241,.72);color:#5f8f70;
-  font-size:12px;line-height:1;font-weight:800;
-}
-.ph-sidebar .ph-flat-sidebar > a:hover .ph-side-icon,
-.ph-sidebar .ph-flat-sidebar > a:focus-visible .ph-side-icon {
-  border-color:rgba(189,88,29,.34);color:#bd581d;background:rgba(255,247,237,.9);
-}
-.ph-sidebar .ph-flat-sidebar > a:hover,
-.ph-sidebar .ph-flat-sidebar > a:focus-visible {
-  background:rgba(224,238,226,.82);color:#bd581d;outline:none;
-}
-html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a {color:#e7f1ea;}
-html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-flat-sidebar .ph-side-icon {border-color:rgba(150,190,166,.24);background:rgba(63,94,78,.28);color:#a8d0b6;}
-html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a:hover,
-html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a:focus-visible {background:rgba(100,145,121,.2);color:#ffb681;}
-</style>
-
-<style is:global>
-/* BP — explicit ONOCRA Home navigation. */
-@media (min-width:900px) {
-  .ph-hub-header .hb-nav-row { display:flex !important; align-items:flex-start !important; gap:7px !important; }
-  .ph-header-home {
-    display:inline-flex;align-items:center;justify-content:center;min-width:66px;height:31px;padding:0 11px;
-    border:1px solid #b7c9ba;border-radius:9px;background:linear-gradient(180deg,#fffdf6 0%,#f2eee0 100%);
-    box-shadow:0 3px 0 #c8b98e,0 7px 12px -8px #183f31aa,inset 0 1px 0 #fff;
-    color:#454846;text-decoration:none;font:800 10.5px/1 var(--font-manrope),Arial,sans-serif;letter-spacing:.055em;
-    transition:transform .14s ease,border-color .14s ease,color .14s ease;
+  .ph-hub-header .hb-leaves .internet-net-lines {
+    stroke: #9bcfc6;
+    stroke-width: 2.2px;
+    fill: none;
   }
-  .ph-header-home:hover,.ph-header-home:focus-visible {transform:translateY(-1px);border-color:#7fa78d;color:#bd581d;outline:none;}
-}
-@media (max-width:899px) {.ph-header-home {display:none !important;}}
+  .ph-hub-header .hb-leaves .internet-net-nodes {
+    fill: #b7e6dc;
+    stroke: #66aaaf;
+    stroke-width: 1.1px;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .ph-hub-header
+    .hb-leaves
+    .internet-net-lines {
+    stroke: #8fdbde;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .ph-hub-header
+    .hb-leaves
+    .internet-net-nodes {
+    fill: #c0eef0;
+    stroke: #42898d;
+  }
+  .ph-sidebar .internet-sidebar-decor {
+    opacity: 0.26;
+    color: #93d5d4;
+  }
+  .ph-sidebar .internet-sidebar-decor .internet-net-nodes {
+    fill: #80c7c8;
+    stroke: none;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-sidebar .internet-sidebar-decor {
+    opacity: 0.25;
+    color: #86cfd1;
+  }
+</style>
+
+<style is:global>
+  /* BP42 — money-plant leaves and cream morning-glory blooms, new to the Internet hub only. */
+  .ph-hub-header .hb-leaves .hb-sprig-stem path {
+    fill: none;
+    stroke: #5f9a67;
+    stroke-width: 2.8px;
+  }
+  .ph-hub-header .hb-leaves .hb-sprig-leaves path {
+    fill: #3c9558;
+    stroke: #2b754e;
+    stroke-width: 0.5px;
+  }
+  .ph-hub-header .hb-leaves .hb-sprig-leaves path:nth-child(3n) {
+    fill: #71b96c;
+  }
+  .ph-hub-header .hb-leaves .hb-sprig-leaves path:nth-child(4n) {
+    fill: #a2cf85;
+  }
+  .ph-hub-header .hb-leaves .hb-sprig-veins path {
+    fill: none;
+    stroke: #d0e4b2;
+    stroke-width: 0.75px;
+  }
+  .ph-hub-header .hb-leaves .hb-sprig-berries circle {
+    fill: #d7ab5a;
+  }
+  .ph-hub-header .hb-leaves .wifi-flower ellipse {
+    fill: #fff9df;
+    stroke: #e1d3ab;
+    stroke-width: 1.1px;
+  }
+  .ph-hub-header .hb-leaves .wifi-flower-center {
+    fill: #f3ba42;
+    stroke: #bd8a21;
+    stroke-width: 0.9px;
+  }
+  .ph-hub-header svg.hb-leaves--left {
+    opacity: 0.57;
+  }
+  .ph-hub-header svg.hb-leaves--mid {
+    opacity: 0.59;
+  }
+  .ph-hub-header svg.hb-leaves--right {
+    opacity: 0.44;
+  }
+  .ph-sidebar .internet-sidebar-decor {
+    opacity: 0.37;
+    color: #5ca879;
+  }
+  .ph-sidebar .internet-sidebar-decor .wifi-vine-leaves path {
+    fill: #6dae79;
+    stroke: #3d8a66;
+    stroke-width: 0.6px;
+  }
+  .ph-sidebar .internet-sidebar-decor .wifi-vine-blossom ellipse {
+    fill: #f7f1d3;
+    stroke: #c8be8c;
+    stroke-width: 1px;
+  }
+  .ph-sidebar .internet-sidebar-decor .wifi-flower-center {
+    fill: #e6b24c;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .ph-hub-header
+    .hb-leaves
+    .hb-sprig-leaves
+    path {
+    fill: #6bb480;
+    stroke: #3e8a66;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .ph-hub-header
+    .hb-leaves
+    .hb-sprig-leaves
+    path:nth-child(3n) {
+    fill: #87c090;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .ph-hub-header
+    .hb-leaves
+    .wifi-flower
+    ellipse {
+    fill: #fff3d6;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-sidebar .internet-sidebar-decor {
+    opacity: 0.36;
+  }
+  @media (max-width: 600px) {
+    .ph-hub-header svg.hb-leaves--mid {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* BP73 — restore the Internet hub sidebar as a direct section list.
+   FIX / DECODE / COMPARE / CHOOSE remains exclusive to the header. */
+  .ph-sidebar .ph-flat-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ph-sidebar .ph-flat-sidebar > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #31594a;
+    text-decoration: none;
+    position: relative;
+    z-index: 3;
+  }
+  .ph-sidebar .ph-flat-sidebar .ph-side-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(75, 126, 101, 0.24);
+    border-radius: 6px;
+    background: rgba(244, 249, 241, 0.72);
+    color: #5f8f70;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 800;
+  }
+  .ph-sidebar .ph-flat-sidebar > a:hover .ph-side-icon,
+  .ph-sidebar .ph-flat-sidebar > a:focus-visible .ph-side-icon {
+    border-color: rgba(189, 88, 29, 0.34);
+    color: #bd581d;
+    background: rgba(255, 247, 237, 0.9);
+  }
+  .ph-sidebar .ph-flat-sidebar > a:hover,
+  .ph-sidebar .ph-flat-sidebar > a:focus-visible {
+    background: rgba(224, 238, 226, 0.82);
+    color: #bd581d;
+    outline: none;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a {
+    color: #e7f1ea;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .ph-sidebar
+    .ph-flat-sidebar
+    .ph-side-icon {
+    border-color: rgba(150, 190, 166, 0.24);
+    background: rgba(63, 94, 78, 0.28);
+    color: #a8d0b6;
+  }
+  html:is(.dark, [data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a:hover,
+  html:is(.dark, [data-theme="dark"])
+    .ph-sidebar
+    .ph-flat-sidebar
+    > a:focus-visible {
+    background: rgba(100, 145, 121, 0.2);
+    color: #ffb681;
+  }
+</style>
+
+<style is:global>
+  /* BP — explicit ONOCRA Home navigation. */
+  @media (min-width: 900px) {
+    .ph-hub-header .hb-nav-row {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 7px !important;
+    }
+    .ph-header-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 66px;
+      height: 31px;
+      padding: 0 11px;
+      border: 1px solid #b7c9ba;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #fffdf6 0%, #f2eee0 100%);
+      box-shadow:
+        0 3px 0 #c8b98e,
+        0 7px 12px -8px #183f31aa,
+        inset 0 1px 0 #fff;
+      color: #454846;
+      text-decoration: none;
+      font:
+        800 10.5px/1 var(--font-manrope),
+        Arial,
+        sans-serif;
+      letter-spacing: 0.055em;
+      transition:
+        transform 0.14s ease,
+        border-color 0.14s ease,
+        color 0.14s ease;
+    }
+    .ph-header-home:hover,
+    .ph-header-home:focus-visible {
+      transform: translateY(-1px);
+      border-color: #7fa78d;
+      color: #bd581d;
+      outline: none;
+    }
+  }
+  @media (max-width: 899px) {
+    .ph-header-home {
+      display: none !important;
+    }
+  }
 </style>
 <style is:global>
   /* V5: raised, low-contrast right-edge vertical language switcher at the right viewport edge.
@@ -1939,11 +3613,14 @@ html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a:focus-visibl
     gap: 3px;
     padding: 3px;
     width: 30px;
-    border: 1px solid rgba(120,157,137,.18);
+    border: 1px solid rgba(120, 157, 137, 0.18);
     border-radius: 10px;
     background: linear-gradient(145deg, #fffef9, #e7eee7);
-    box-shadow: 0 2px 5px rgba(12,37,30,.08);
-    font: 800 9px/1 var(--font-manrope), Arial, sans-serif;
+    box-shadow: 0 2px 5px rgba(12, 37, 30, 0.08);
+    font:
+      800 9px/1 var(--font-manrope),
+      Arial,
+      sans-serif;
   }
   .internet-sticky-language a {
     display: grid;
@@ -1954,8 +3631,10 @@ html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a:focus-visibl
     border: 1px solid transparent;
     color: #31594a;
     text-decoration: none;
-    background: rgba(255,255,255,.5);
-    transition: transform .15s ease, box-shadow .15s ease;
+    background: rgba(255, 255, 255, 0.5);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
   }
   /* Tooltip appears to the LEFT of the right-edge control, never over the scrollbar. */
   .internet-sticky-language a::after {
@@ -1968,132 +3647,179 @@ html:is(.dark,[data-theme="dark"]) .ph-sidebar .ph-flat-sidebar > a:focus-visibl
     border-radius: 9px;
     background: #183b31;
     color: #fff;
-    font: 700 12px/1.2 var(--font-manrope), Arial, sans-serif;
+    font:
+      700 12px/1.2 var(--font-manrope),
+      Arial,
+      sans-serif;
     white-space: nowrap;
-    box-shadow: 0 5px 14px rgba(0,0,0,.22);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s ease,
+      visibility 0.16s ease;
   }
-  .internet-sticky-language a {position: relative;}
+  .internet-sticky-language a {
+    position: relative;
+  }
   .internet-sticky-language a:hover::after,
   .internet-sticky-language a:focus-visible::after {
     opacity: 1;
     visibility: visible;
     transform: translateY(-50%) translateX(0);
   }
-  .internet-sticky-language a:hover {transform: translateY(-1px);box-shadow: 0 3px 7px rgba(19,55,41,.15);}
+  .internet-sticky-language a:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 7px rgba(19, 55, 41, 0.15);
+  }
   .internet-sticky-language a[aria-current="page"] {
     color: #fff;
-    background: linear-gradient(160deg,#3b956f,#205a43);
+    background: linear-gradient(160deg, #3b956f, #205a43);
     border-color: #74b694;
-    box-shadow: 0 3px 0 #164532, inset 0 1px 0 #8ac9a4;
+    box-shadow:
+      0 3px 0 #164532,
+      inset 0 1px 0 #8ac9a4;
   }
-  .internet-sticky-language a:focus-visible {outline: 3px solid #bd581d;outline-offset: 2px;}
-  html:is(.dark,[data-theme="dark"]) .internet-sticky-language {
-    background: linear-gradient(145deg,#344a49,#1c3033);
-    border-color: rgba(125,160,141,.18);
-    box-shadow: 0 2px 6px rgba(0,0,0,.2), inset 0 1px 0 rgba(180,205,190,.14);
+  .internet-sticky-language a:focus-visible {
+    outline: 3px solid #bd581d;
+    outline-offset: 2px;
   }
-  html:is(.dark,[data-theme="dark"]) .internet-sticky-language a:not([aria-current]) {color:#e7f1ea;background:#2c4543;}
+  html:is(.dark, [data-theme="dark"]) .internet-sticky-language {
+    background: linear-gradient(145deg, #344a49, #1c3033);
+    border-color: rgba(125, 160, 141, 0.18);
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(180, 205, 190, 0.14);
+  }
+  html:is(.dark, [data-theme="dark"])
+    .internet-sticky-language
+    a:not([aria-current]) {
+    color: #e7f1ea;
+    background: #2c4543;
+  }
   @media (max-width: 899px) {
-    .internet-sticky-language {right: 4px;top: clamp(58px, calc(53% - 240px), calc(100vh - 130px));width: 30px;padding: 3px;}
-    .internet-sticky-language a {width: 22px;height: 30px;}
+    .internet-sticky-language {
+      right: 4px;
+      top: clamp(58px, calc(53% - 240px), calc(100vh - 130px));
+      width: 30px;
+      padding: 3px;
+    }
+    .internet-sticky-language a {
+      width: 22px;
+      height: 30px;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .internet-sticky-language a, .internet-sticky-language a::after {transition:none;}
+    .internet-sticky-language a,
+    .internet-sticky-language a::after {
+      transition: none;
+    }
   }
 </style>
 
 <style is:global>
-/* V9 — compact mobile header and vertical right-edge language selector. */
-@media (max-width: 899px) {
-  /* Gold group labels with accessible descriptions, in both colour themes. */
-  .ph-hub-header .hb-menu .ph-mobile-group > strong {
-    color: #825819 !important;
-    -webkit-text-fill-color: currentColor !important;
-    opacity: 1 !important;
-  }
-  .ph-hub-header .hb-menu .ph-mobile-group > span {
-    color: #52645b !important;
-    -webkit-text-fill-color: currentColor !important;
-    opacity: 1 !important;
-  }
-  html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])
+  /* V9 — compact mobile header and vertical right-edge language selector. */
+  @media (max-width: 899px) {
+    /* Gold group labels with accessible descriptions, in both colour themes. */
     .ph-hub-header .hb-menu .ph-mobile-group > strong {
-    color: #ffda80 !important;
-  }
-  html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])
+      color: #825819 !important;
+      -webkit-text-fill-color: currentColor !important;
+      opacity: 1 !important;
+    }
     .ph-hub-header .hb-menu .ph-mobile-group > span {
-    color: #d3e3d8 !important;
-  }
+      color: #52645b !important;
+      -webkit-text-fill-color: currentColor !important;
+      opacity: 1 !important;
+    }
+    html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+      .ph-hub-header
+      .hb-menu
+      .ph-mobile-group
+      > strong {
+      color: #ffda80 !important;
+    }
+    html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+      .ph-hub-header
+      .hb-menu
+      .ph-mobile-group
+      > span {
+      color: #d3e3d8 !important;
+    }
 
-  /* Reserve the shorter fixed header's exact height, only on pages with
+    /* Reserve the shorter fixed header's exact height, only on pages with
      the shared Internet language control. Keep every page anchor aligned. */
-  html:has(.ph-hub-header):has(.internet-sticky-language) {
-    --onocra-header-height: 70px;
-  }
-  html:has(.internet-sticky-language) .ph-hub-header {
-    height: var(--onocra-header-height) !important;
-  }
-  html:has(.ph-hub-header):has(.internet-sticky-language) .onocra-site-content {
-    padding-top: var(--onocra-header-height) !important;
-  }
+    html:has(.ph-hub-header):has(.internet-sticky-language) {
+      --onocra-header-height: 70px;
+    }
+    html:has(.internet-sticky-language) .ph-hub-header {
+      height: var(--onocra-header-height) !important;
+    }
+    html:has(.ph-hub-header):has(.internet-sticky-language)
+      .onocra-site-content {
+      padding-top: var(--onocra-header-height) !important;
+    }
 
-  /* Mobile: match the approved desktop right rail without the second
+    /* Mobile: match the approved desktop right rail without the second
      header row. The selector remains fixed while the page scrolls. */
-  .internet-sticky-language {
-    top: calc(var(--onocra-header-height, 70px) + 8px) !important;
-    right: 4px !important;
-    left: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    flex-direction: column !important;
-    width: 30px !important;
-    box-sizing: border-box;
-    gap: 2px;
-    padding: 3px;
-    font: 800 9px/1 var(--font-manrope), Arial, sans-serif;
-  }
-  .internet-sticky-language a {
-    box-sizing: border-box;
-    width: 22px !important;
-    height: 27px !important;
-    font-size: 9px !important;
-  }
-  /* Keep the opened hamburger menu fully accessible. */
-  html:has(.ph-hub-header .hb-menu-button[aria-expanded="true"]) .internet-sticky-language {
-    display: none !important;
-  }
+    .internet-sticky-language {
+      top: calc(var(--onocra-header-height, 70px) + 8px) !important;
+      right: 4px !important;
+      left: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      flex-direction: column !important;
+      width: 30px !important;
+      box-sizing: border-box;
+      gap: 2px;
+      padding: 3px;
+      font:
+        800 9px/1 var(--font-manrope),
+        Arial,
+        sans-serif;
+    }
+    .internet-sticky-language a {
+      box-sizing: border-box;
+      width: 22px !important;
+      height: 27px !important;
+      font-size: 9px !important;
+    }
+    /* Keep the opened hamburger menu fully accessible. */
+    html:has(.ph-hub-header .hb-menu-button[aria-expanded="true"])
+      .internet-sticky-language {
+      display: none !important;
+    }
 
-  /* Remove only the redundant mobile hub toolbar when the replacement
+    /* Remove only the redundant mobile hub toolbar when the replacement
      route-based switcher is actually present. No JS or hub content changes. */
-  html:has(.internet-sticky-language) #main-content.internet-hub .net-lang-toolbar {
-    display: none !important;
+    html:has(.internet-sticky-language)
+      #main-content.internet-hub
+      .net-lang-toolbar {
+      display: none !important;
+    }
   }
-}
-@media (max-width: 510px) {
-  html:has(.ph-hub-header):has(.internet-sticky-language) {
-    --onocra-header-height: 62px;
+  @media (max-width: 510px) {
+    html:has(.ph-hub-header):has(.internet-sticky-language) {
+      --onocra-header-height: 62px;
+    }
   }
-}
-/* Touch screens should not retain a tooltip over the header or content. */
-@media (max-width: 899px) and (hover: none) {
-  .internet-sticky-language a:not(:focus-visible)::after {
-    opacity: 0 !important;
-    visibility: hidden !important;
+  /* Touch screens should not retain a tooltip over the header or content. */
+  @media (max-width: 899px) and (hover: none) {
+    .internet-sticky-language a:not(:focus-visible)::after {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
   }
-}
 </style>
 
 <style is:global>
   /* V8: retain the approved botanical artwork; halve only its intensity. */
   .ph-hub-header > svg.hb-leaves,
   .ph-hub-header > svg.hb-botanical-ribbon {
-    filter: opacity(.5) !important;
+    filter: opacity(0.5) !important;
   }
-  html:is(.dark,[data-theme="dark"]) .ph-hub-header > svg.hb-botanical-ribbon {
-    filter: saturate(.82) brightness(1.08) opacity(.5) !important;
+  html:is(.dark, [data-theme="dark"]) .ph-hub-header > svg.hb-botanical-ribbon {
+    filter: saturate(0.82) brightness(1.08) opacity(0.5) !important;
   }
 </style>

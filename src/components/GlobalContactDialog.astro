@@ -1,130 +1,506 @@
 ---
 // V13-E3 — shared chooser, one canonical direct-message form.
 import { getRelativeLocaleUrl } from "astro:i18n";
-interface Props { locale: "en" | "de"; }
+interface Props {
+  locale: "en" | "de";
+}
 const { locale } = Astro.props;
 const isDe = locale === "de";
-const t = (en: string, de: string) => isDe ? de : en;
+const t = (en: string, de: string) => (isDe ? de : en);
 ---
-<dialog id="oc-global-communication" class="oc-global-communication" aria-labelledby="oc-global-comm-title" data-lang={isDe ? "de" : "en"}>
-      <div class="oc-global-comm-head"><div><strong>ONOCRA.TECH</strong><h2 id="oc-global-comm-title"><span data-oc-en={"We are here to help"} data-oc-de={"Wir sind für Sie da"}>{t("We are here to help", "Wir sind für Sie da")}</span></h2></div><button type="button" autofocus data-close aria-label={t("Close", "Schließen")}>×</button></div>
-      <div class="oc-global-comm-body">
-        <p id="oc-global-comm-address" tabindex="0"></p>
-        <div class="oc-global-comm-options">
-          <button type="button" data-direct><span data-oc-en={"Contact us directly"} data-oc-de={"Direkt Kontakt aufnehmen"}>{t("Contact us directly", "Direkt Kontakt aufnehmen")}</span></button>
-          <a data-gmail target="_blank" rel="noopener noreferrer"><span data-oc-en={"Compose in Gmail"} data-oc-de={"In Gmail schreiben"}>{t("Compose in Gmail", "In Gmail schreiben")}</span> ↗</a>
-          <a data-outlook target="_blank" rel="noopener noreferrer"><span data-oc-en={"Compose in Outlook"} data-oc-de={"In Outlook schreiben"}>{t("Compose in Outlook", "In Outlook schreiben")}</span> ↗</a>
-          <button type="button" data-copy><span data-oc-en={"Copy email address"} data-oc-de={"E-Mail-Adresse kopieren"}>{t("Copy email address", "E-Mail-Adresse kopieren")}</span></button>
-          <a data-native><span data-oc-en={"Open your email application (optional)"} data-oc-de={"E-Mail-App öffnen (optional)"}>{t("Open your email application (optional)", "E-Mail-App öffnen (optional)")}</span></a>
-        </div>
-        <p data-status role="status" aria-live="polite"></p>
-        <p><a data-contact-fallback href={getRelativeLocaleUrl(locale,"contact")}>{t("Open the dedicated Contact page", "Kontaktseite öffnen")}</a></p>
-      </div><div class="oc-global-comm-foot">TechnoNavigation Made Easy</div>
-    </dialog>
+
+<dialog
+  id="oc-global-communication"
+  class="oc-global-communication"
+  aria-labelledby="oc-global-comm-title"
+  data-lang={isDe ? "de" : "en"}
+>
+  <div class="oc-global-comm-head">
+    <div>
+      <strong>ONOCRA.TECH</strong><h2 id="oc-global-comm-title">
+        <span
+          data-oc-en={"We are here to help"}
+          data-oc-de={"Wir sind für Sie da"}
+          >{t("We are here to help", "Wir sind für Sie da")}</span
+        >
+      </h2>
+    </div><button
+      type="button"
+      autofocus
+      data-close
+      aria-label={t("Close", "Schließen")}>×</button
+    >
+  </div>
+  <div class="oc-global-comm-body">
+    <p id="oc-global-comm-address" tabindex="0"></p>
+    <div class="oc-global-comm-options">
+      <button type="button" data-direct
+        ><span
+          data-oc-en={"Contact us directly"}
+          data-oc-de={"Direkt Kontakt aufnehmen"}
+          >{t("Contact us directly", "Direkt Kontakt aufnehmen")}</span
+        ></button
+      >
+      <a data-gmail target="_blank" rel="noopener noreferrer"
+        ><span data-oc-en={"Compose in Gmail"} data-oc-de={"In Gmail schreiben"}
+          >{t("Compose in Gmail", "In Gmail schreiben")}</span
+        > ↗</a
+      >
+      <a data-outlook target="_blank" rel="noopener noreferrer"
+        ><span
+          data-oc-en={"Compose in Outlook"}
+          data-oc-de={"In Outlook schreiben"}
+          >{t("Compose in Outlook", "In Outlook schreiben")}</span
+        > ↗</a
+      >
+      <button type="button" data-copy
+        ><span
+          data-oc-en={"Copy email address"}
+          data-oc-de={"E-Mail-Adresse kopieren"}
+          >{t("Copy email address", "E-Mail-Adresse kopieren")}</span
+        ></button
+      >
+      <a data-native
+        ><span
+          data-oc-en={"Open your email application (optional)"}
+          data-oc-de={"E-Mail-App öffnen (optional)"}
+          >{
+            t(
+              "Open your email application (optional)",
+              "E-Mail-App öffnen (optional)"
+            )
+          }</span
+        ></a
+      >
+    </div>
+    <p data-status role="status" aria-live="polite"></p>
+    <p>
+      <a data-contact-fallback href={getRelativeLocaleUrl(locale, "contact")}
+        >{t("Open the dedicated Contact page", "Kontaktseite öffnen")}</a
+      >
+    </p>
+  </div><div class="oc-global-comm-foot">TechnoNavigation Made Easy</div>
+</dialog>
 
 <style is:inline>
-.oc-global-communication{width:min(540px,94vw);max-height:90dvh;overflow:auto;padding:0;border:1px solid #bba36e;border-radius:15px;background:#fffdf5;color:#17382b;box-shadow:0 16px 60px #0007;margin:auto;font:16px/1.45 system-ui,sans-serif}.oc-global-communication::backdrop{background:#071c15a8}.oc-global-communication .oc-global-comm-head,.oc-global-communication .oc-global-comm-foot{background:#143b2e;color:#f4e6c2;padding:16px;display:flex;justify-content:space-between;align-items:center}.oc-global-communication .oc-global-comm-head h2{font-size:20px;margin:4px 0 0;color:#fffdf5}.oc-global-communication .oc-global-comm-head button{background:transparent;color:white;border:1px solid #c4aa77;font-size:24px;border-radius:6px;min-width:44px;min-height:44px}.oc-global-comm-body{padding:18px}.oc-global-comm-options{display:grid;gap:9px}.oc-global-communication .oc-global-comm-options a,.oc-global-communication button:not([data-close]){display:block;text-align:left;text-decoration:none;background:#f4efdf;color:#143b2e;border:1px solid #bba36e;border-radius:7px;padding:11px;font:inherit;cursor:pointer;min-height:44px}.oc-global-communication button[data-direct],.oc-global-communication button[type=submit]{background:#143b2e;color:white;font-weight:bold}.oc-global-communication button:disabled{opacity:.5;cursor:not-allowed}.oc-global-communication :focus-visible{outline:3px solid #96712b;outline-offset:3px}.oc-global-communication form{margin-top:16px}.oc-global-communication form[hidden]{display:none}.oc-global-communication form label{display:block;margin:12px 0}.oc-global-communication input:not([type=checkbox]),.oc-global-communication textarea{box-sizing:border-box;width:100%;display:block;padding:10px;background:white;color:#143b2e;border:1px solid #8b9b8e;border-radius:6px;font:inherit}.oc-global-communication .oc-global-comm-consent{display:flex;gap:8px;align-items:flex-start}.oc-global-communication form p,.oc-global-communication .oc-global-comm-foot{font-size:13px}.oc-global-communication [data-status]{min-height:1.4em;overflow-wrap:anywhere}.oc-global-communication #oc-global-comm-address{font-weight:700;overflow-wrap:anywhere}
-/* V13-DE2: popup contrast. Use the same theme selectors as the Contact page. */
-html body #oc-global-communication {
-  --comm-bg:#fffdf5; --comm-ink:#17382b; --comm-muted:#40594a;
-  --comm-header:#f2ead6; --comm-title:#17382b; --comm-gold:#78520a;
-  --comm-option:#f4efdf; --comm-line:#a68b51;
-  --comm-action:#143b2e; --comm-action-ink:#fffdf5;
-  --comm-field:#ffffff; --comm-field-line:#718779; --comm-focus:#85631c;
-  background:var(--comm-bg)!important; color:var(--comm-ink)!important;
-  border-color:var(--comm-line); color-scheme:light;
-}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-global-communication {
-  --comm-bg:#10271f; --comm-ink:#fff7e5; --comm-muted:#e4dfcf;
-  --comm-header:#0e2c22; --comm-title:#fff7e5; --comm-gold:#f4d488;
-  --comm-option:#18382c; --comm-line:#c7ab6a;
-  --comm-action:#f4d488; --comm-action-ink:#10271f;
-  --comm-field:#0f201a; --comm-field-line:#a3b5a5; --comm-focus:#f4d488;
-  color-scheme:dark;
-}
-html body #oc-global-communication > :is(.oc-global-comm-head,.oc-global-comm-foot) {
-  background:var(--comm-header)!important; color:var(--comm-title)!important;
-}
-html body #oc-global-communication > .oc-global-comm-head strong {
-  display:block; color:var(--comm-gold)!important; font-weight:800; letter-spacing:.04em;
-}
-html body #oc-global-communication :is(h1,h2,h3) {
-  color:var(--comm-title)!important; text-shadow:none!important; opacity:1;
-}
-html body #oc-global-communication #oc-global-comm-title {font-size:22px; margin:4px 0 0; line-height:1.25;}
-html body #oc-global-communication > .oc-global-comm-head button[data-close] {
-  background:transparent!important; color:var(--comm-title)!important; border-color:var(--comm-line);
-}
-html body #oc-global-communication .oc-global-comm-body {color:var(--comm-ink)!important;}
-html body #oc-global-communication :is(p,label) {color:var(--comm-ink)!important; opacity:1;}
-html body #oc-global-communication #oc-global-comm-address {
-  font-weight:700; overflow-wrap:anywhere; color:var(--comm-gold)!important; margin:0 0 12px;
-}
-html body #oc-global-communication .oc-global-comm-options a,
-html body #oc-global-communication button:not([data-close]) {
-  background:var(--comm-option)!important; color:var(--comm-ink)!important;
-  border-color:var(--comm-line); opacity:1;
-}
-html body #oc-global-communication button:is([data-direct],[type=submit]) {
-  background:var(--comm-action)!important; color:var(--comm-action-ink)!important; font-weight:700;
-}
-html body #oc-global-communication button:disabled {opacity:.65; cursor:not-allowed;}
-html body #oc-global-communication :focus-visible {outline:3px solid var(--comm-focus); outline-offset:3px;}
-html body #oc-global-communication form[hidden] {display:none!important;}
-html body #oc-global-communication form label {font-weight:600;}
-html body #oc-global-communication :is(input:not([type=checkbox]),textarea) {
-  background:var(--comm-field)!important; color:var(--comm-ink)!important;
-  border-color:var(--comm-field-line);
-}
-html body #oc-global-communication form p {color:var(--comm-muted)!important;}
-html body #oc-global-communication form p a {color:var(--comm-gold)!important; text-decoration:underline;}
-html body #oc-global-communication > .oc-global-comm-foot {color:var(--comm-gold)!important;}
-html body #oc-global-communication [data-status] {font-weight:600;}
+  .oc-global-communication {
+    width: min(540px, 94vw);
+    max-height: 90dvh;
+    overflow: auto;
+    padding: 0;
+    border: 1px solid #bba36e;
+    border-radius: 15px;
+    background: #fffdf5;
+    color: #17382b;
+    box-shadow: 0 16px 60px #0007;
+    margin: auto;
+    font:
+      16px/1.45 system-ui,
+      sans-serif;
+  }
+  .oc-global-communication::backdrop {
+    background: #071c15a8;
+  }
+  .oc-global-communication .oc-global-comm-head,
+  .oc-global-communication .oc-global-comm-foot {
+    background: #143b2e;
+    color: #f4e6c2;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .oc-global-communication .oc-global-comm-head h2 {
+    font-size: 20px;
+    margin: 4px 0 0;
+    color: #fffdf5;
+  }
+  .oc-global-communication .oc-global-comm-head button {
+    background: transparent;
+    color: white;
+    border: 1px solid #c4aa77;
+    font-size: 24px;
+    border-radius: 6px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .oc-global-comm-body {
+    padding: 18px;
+  }
+  .oc-global-comm-options {
+    display: grid;
+    gap: 9px;
+  }
+  .oc-global-communication .oc-global-comm-options a,
+  .oc-global-communication button:not([data-close]) {
+    display: block;
+    text-align: left;
+    text-decoration: none;
+    background: #f4efdf;
+    color: #143b2e;
+    border: 1px solid #bba36e;
+    border-radius: 7px;
+    padding: 11px;
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .oc-global-communication button[data-direct],
+  .oc-global-communication button[type="submit"] {
+    background: #143b2e;
+    color: white;
+    font-weight: bold;
+  }
+  .oc-global-communication button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .oc-global-communication :focus-visible {
+    outline: 3px solid #96712b;
+    outline-offset: 3px;
+  }
+  .oc-global-communication form {
+    margin-top: 16px;
+  }
+  .oc-global-communication form[hidden] {
+    display: none;
+  }
+  .oc-global-communication form label {
+    display: block;
+    margin: 12px 0;
+  }
+  .oc-global-communication input:not([type="checkbox"]),
+  .oc-global-communication textarea {
+    box-sizing: border-box;
+    width: 100%;
+    display: block;
+    padding: 10px;
+    background: white;
+    color: #143b2e;
+    border: 1px solid #8b9b8e;
+    border-radius: 6px;
+    font: inherit;
+  }
+  .oc-global-communication .oc-global-comm-consent {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .oc-global-communication form p,
+  .oc-global-communication .oc-global-comm-foot {
+    font-size: 13px;
+  }
+  .oc-global-communication [data-status] {
+    min-height: 1.4em;
+    overflow-wrap: anywhere;
+  }
+  .oc-global-communication #oc-global-comm-address {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  /* V13-DE2: popup contrast. Use the same theme selectors as the Contact page. */
+  html body #oc-global-communication {
+    --comm-bg: #fffdf5;
+    --comm-ink: #17382b;
+    --comm-muted: #40594a;
+    --comm-header: #f2ead6;
+    --comm-title: #17382b;
+    --comm-gold: #78520a;
+    --comm-option: #f4efdf;
+    --comm-line: #a68b51;
+    --comm-action: #143b2e;
+    --comm-action-ink: #fffdf5;
+    --comm-field: #ffffff;
+    --comm-field-line: #718779;
+    --comm-focus: #85631c;
+    background: var(--comm-bg) !important;
+    color: var(--comm-ink) !important;
+    border-color: var(--comm-line);
+    color-scheme: light;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-global-communication {
+    --comm-bg: #10271f;
+    --comm-ink: #fff7e5;
+    --comm-muted: #e4dfcf;
+    --comm-header: #0e2c22;
+    --comm-title: #fff7e5;
+    --comm-gold: #f4d488;
+    --comm-option: #18382c;
+    --comm-line: #c7ab6a;
+    --comm-action: #f4d488;
+    --comm-action-ink: #10271f;
+    --comm-field: #0f201a;
+    --comm-field-line: #a3b5a5;
+    --comm-focus: #f4d488;
+    color-scheme: dark;
+  }
+  html
+    body
+    #oc-global-communication
+    > :is(.oc-global-comm-head, .oc-global-comm-foot) {
+    background: var(--comm-header) !important;
+    color: var(--comm-title) !important;
+  }
+  html body #oc-global-communication > .oc-global-comm-head strong {
+    display: block;
+    color: var(--comm-gold) !important;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  html body #oc-global-communication :is(h1, h2, h3) {
+    color: var(--comm-title) !important;
+    text-shadow: none !important;
+    opacity: 1;
+  }
+  html body #oc-global-communication #oc-global-comm-title {
+    font-size: 22px;
+    margin: 4px 0 0;
+    line-height: 1.25;
+  }
+  html body #oc-global-communication > .oc-global-comm-head button[data-close] {
+    background: transparent !important;
+    color: var(--comm-title) !important;
+    border-color: var(--comm-line);
+  }
+  html body #oc-global-communication .oc-global-comm-body {
+    color: var(--comm-ink) !important;
+  }
+  html body #oc-global-communication :is(p, label) {
+    color: var(--comm-ink) !important;
+    opacity: 1;
+  }
+  html body #oc-global-communication #oc-global-comm-address {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    color: var(--comm-gold) !important;
+    margin: 0 0 12px;
+  }
+  html body #oc-global-communication .oc-global-comm-options a,
+  html body #oc-global-communication button:not([data-close]) {
+    background: var(--comm-option) !important;
+    color: var(--comm-ink) !important;
+    border-color: var(--comm-line);
+    opacity: 1;
+  }
+  html body #oc-global-communication button:is([data-direct], [type="submit"]) {
+    background: var(--comm-action) !important;
+    color: var(--comm-action-ink) !important;
+    font-weight: 700;
+  }
+  html body #oc-global-communication button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  html body #oc-global-communication :focus-visible {
+    outline: 3px solid var(--comm-focus);
+    outline-offset: 3px;
+  }
+  html body #oc-global-communication form[hidden] {
+    display: none !important;
+  }
+  html body #oc-global-communication form label {
+    font-weight: 600;
+  }
+  html
+    body
+    #oc-global-communication
+    :is(input:not([type="checkbox"]), textarea) {
+    background: var(--comm-field) !important;
+    color: var(--comm-ink) !important;
+    border-color: var(--comm-field-line);
+  }
+  html body #oc-global-communication form p {
+    color: var(--comm-muted) !important;
+  }
+  html body #oc-global-communication form p a {
+    color: var(--comm-gold) !important;
+    text-decoration: underline;
+  }
+  html body #oc-global-communication > .oc-global-comm-foot {
+    color: var(--comm-gold) !important;
+  }
+  html body #oc-global-communication [data-status] {
+    font-weight: 600;
+  }
 
-
-html body #oc-global-communication:not([open]) {display:none!important;}
-html body #oc-global-communication[open] {display:block!important; position:fixed!important; inset:0!important; margin:auto!important; height:fit-content; z-index:2147483000;}
-html body #oc-global-communication .oc-global-comm-head,
-html body #oc-global-communication .oc-global-comm-foot {position:static!important; width:auto!important; min-height:0!important; box-shadow:none!important;}
-html body #oc-global-communication .oc-global-comm-options a {display:block;}
+  html body #oc-global-communication:not([open]) {
+    display: none !important;
+  }
+  html body #oc-global-communication[open] {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    height: fit-content;
+    z-index: 2147483000;
+  }
+  html body #oc-global-communication .oc-global-comm-head,
+  html body #oc-global-communication .oc-global-comm-foot {
+    position: static !important;
+    width: auto !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+  }
+  html body #oc-global-communication .oc-global-comm-options a {
+    display: block;
+  }
 </style>
 
 <script is:inline data-astro-rerun>
-(() => {
- const dialog=document.getElementById('oc-global-communication'); if(!dialog||dialog.dataset.bound)return;dialog.dataset.bound='1';
- const q=s=>dialog.querySelector(s),status=q('[data-status]');
- let de=dialog.dataset.lang==='de', address='', route='general';
- const t=(a,b)=>de?b:a;
- const routes={'enquiries@onocra.com':'general','editorial@onocra.com':'editorial','partnerships@onocra.com':'partnerships','privacy@onocra.com':'privacy'};
- const canonicalContact=()=> 'https://onocra.com'+(de?'/de':'')+'/contact/?ocContact='+route+'&ocDirect=1#contact-'+route;
- const controller=new AbortController(),signal=controller.signal;
- function refreshLocale(){const p=new URL(location.href);de=(window.onocraSiteLanguage||p.searchParams.get('lang')||(/^\/de(?:\/|$)/.test(p.pathname)?'de':dialog.dataset.lang))==='de';dialog.dataset.lang=de?'de':'en';dialog.querySelectorAll('[data-oc-en]').forEach(el=>{el.textContent=de?el.dataset.ocDe:el.dataset.ocEn;});q('[data-close]').setAttribute('aria-label',t('Close','Schließen'));q('[data-contact-fallback]').textContent=t('Open the dedicated Contact page','Kontaktseite öffnen');}
- function open(a){
-  if(dialog.open)return;let dest,url;
-  try{url=new URL(a.href,location.href);dest=a.hasAttribute('data-oc-contact-icon')?'enquiries@onocra.com':decodeURIComponent(url.pathname).toLowerCase();}catch{return;}
-  if(a.closest('footer')&&['hello@onocra.com','onocra.tech@gmail.com'].includes(dest))dest='enquiries@onocra.com';
-  if(!Object.hasOwn(routes,dest))return;
-  address=dest;route=routes[dest];refreshLocale();status.textContent='';
-  const subjects={general:t('General enquiry','Allgemeine Anfrage'),editorial:t('Editorial enquiry','Redaktionsanfrage'),partnerships:t('Partnership enquiry','Partnerschaftsanfrage'),privacy:t('Privacy enquiry','Datenschutzanfrage')};
-  const subject=url.searchParams.get('subject')||('ONOCRA | '+subjects[route]);
-  q('#oc-global-comm-address').textContent=address;q('[data-contact-fallback]').href=canonicalContact();
-  q('[data-native]').href='mailto:'+address+'?subject='+encodeURIComponent(subject);
-  q('[data-gmail]').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(address)+'&su='+encodeURIComponent(subject);
-  q('[data-outlook]').href='https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(address)+'&subject='+encodeURIComponent(subject);
-  dialog.showModal();
- }
- document.addEventListener('click',event=>{
-  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return;
-  const a=event.target instanceof Element?event.target.closest('a[data-oc-contact-icon],a[href^="mailto:"]'):null;
-  if(!a||a.closest('dialog')||a.closest('main.ct-contact-page'))return;
-  const dest=(a.getAttribute('href')||'').split('?')[0].toLowerCase();
-  if(!a.hasAttribute('data-oc-contact-icon')&&!Object.keys(routes).some(x=>dest==='mailto:'+x)&&!(a.closest('footer')&&['mailto:hello@onocra.com','mailto:onocra.tech@gmail.com'].includes(dest)))return;
-  event.preventDefault();event.stopImmediatePropagation();open(a);
- },{capture:true,signal});
- q('[data-close]').addEventListener('click',()=>dialog.close());
- q('[data-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(address);status.textContent=t('Address copied.','Adresse kopiert.');}catch{const range=document.createRange();range.selectNodeContents(q('#oc-global-comm-address'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent=t('Select and copy the address.','Adresse auswählen und kopieren.');}});
- // No second readiness check, security widget or sending implementation.
- q('[data-direct]').addEventListener('click',()=>{location.assign(canonicalContact());});
- document.addEventListener('astro:before-swap',()=>{controller.abort();if(dialog.open)dialog.close();},{once:true});
-})();
+  (() => {
+    const dialog = document.getElementById("oc-global-communication");
+    if (!dialog || dialog.dataset.bound) return;
+    dialog.dataset.bound = "1";
+    const q = s => dialog.querySelector(s),
+      status = q("[data-status]");
+    let de = dialog.dataset.lang === "de",
+      address = "",
+      route = "general";
+    const t = (a, b) => (de ? b : a);
+    const routes = {
+      "enquiries@onocra.com": "general",
+      "editorial@onocra.com": "editorial",
+      "partnerships@onocra.com": "partnerships",
+      "privacy@onocra.com": "privacy",
+    };
+    const canonicalContact = () =>
+      "https://onocra.com" +
+      (de ? "/de" : "") +
+      "/contact/?ocContact=" +
+      route +
+      "&ocDirect=1#contact-" +
+      route;
+    const controller = new AbortController(),
+      signal = controller.signal;
+    function refreshLocale() {
+      const p = new URL(location.href);
+      de =
+        (window.onocraSiteLanguage ||
+          p.searchParams.get("lang") ||
+          (/^\/de(?:\/|$)/.test(p.pathname) ? "de" : dialog.dataset.lang)) ===
+        "de";
+      dialog.dataset.lang = de ? "de" : "en";
+      dialog.querySelectorAll("[data-oc-en]").forEach(el => {
+        el.textContent = de ? el.dataset.ocDe : el.dataset.ocEn;
+      });
+      q("[data-close]").setAttribute("aria-label", t("Close", "Schließen"));
+      q("[data-contact-fallback]").textContent = t(
+        "Open the dedicated Contact page",
+        "Kontaktseite öffnen"
+      );
+    }
+    function open(a) {
+      if (dialog.open) return;
+      let dest, url;
+      try {
+        url = new URL(a.href, location.href);
+        dest = a.hasAttribute("data-oc-contact-icon")
+          ? "enquiries@onocra.com"
+          : decodeURIComponent(url.pathname).toLowerCase();
+      } catch {
+        return;
+      }
+      if (
+        a.closest("footer") &&
+        ["hello@onocra.com", "onocra.tech@gmail.com"].includes(dest)
+      )
+        dest = "enquiries@onocra.com";
+      if (!Object.hasOwn(routes, dest)) return;
+      address = dest;
+      route = routes[dest];
+      refreshLocale();
+      status.textContent = "";
+      const subjects = {
+        general: t("General enquiry", "Allgemeine Anfrage"),
+        editorial: t("Editorial enquiry", "Redaktionsanfrage"),
+        partnerships: t("Partnership enquiry", "Partnerschaftsanfrage"),
+        privacy: t("Privacy enquiry", "Datenschutzanfrage"),
+      };
+      const subject =
+        url.searchParams.get("subject") || "ONOCRA | " + subjects[route];
+      q("#oc-global-comm-address").textContent = address;
+      q("[data-contact-fallback]").href = canonicalContact();
+      q("[data-native]").href =
+        "mailto:" + address + "?subject=" + encodeURIComponent(subject);
+      q("[data-gmail]").href =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+        encodeURIComponent(address) +
+        "&su=" +
+        encodeURIComponent(subject);
+      q("[data-outlook]").href =
+        "https://outlook.live.com/mail/0/deeplink/compose?to=" +
+        encodeURIComponent(address) +
+        "&subject=" +
+        encodeURIComponent(subject);
+      dialog.showModal();
+    }
+    document.addEventListener(
+      "click",
+      event => {
+        if (
+          event.button !== 0 ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey ||
+          typeof dialog.showModal !== "function"
+        )
+          return;
+        const a =
+          event.target instanceof Element
+            ? event.target.closest('a[data-oc-contact-icon],a[href^="mailto:"]')
+            : null;
+        if (!a || a.closest("dialog") || a.closest("main.ct-contact-page"))
+          return;
+        const dest = (a.getAttribute("href") || "").split("?")[0].toLowerCase();
+        if (
+          !a.hasAttribute("data-oc-contact-icon") &&
+          !Object.keys(routes).some(x => dest === "mailto:" + x) &&
+          !(
+            a.closest("footer") &&
+            [
+              "mailto:hello@onocra.com",
+              "mailto:onocra.tech@gmail.com",
+            ].includes(dest)
+          )
+        )
+          return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        open(a);
+      },
+      { capture: true, signal }
+    );
+    q("[data-close]").addEventListener("click", () => dialog.close());
+    q("[data-copy]").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        status.textContent = t("Address copied.", "Adresse kopiert.");
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(q("#oc-global-comm-address"));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = t(
+          "Select and copy the address.",
+          "Adresse auswählen und kopieren."
+        );
+      }
+    });
+    // No second readiness check, security widget or sending implementation.
+    q("[data-direct]").addEventListener("click", () => {
+      location.assign(canonicalContact());
+    });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        controller.abort();
+        if (dialog.open) dialog.close();
+      },
+      { once: true }
+    );
+  })();
 </script>

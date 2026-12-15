@@ -1,219 +1,886 @@
 ---
-import { applePhones, activeApplePhones } from '../../data/applePhones';
-import { appleRegionalData, regions } from '../../data/appleRegionalData';
-const activeSlugs = new Set(activeApplePhones.map((phone) => phone.slug));
+import { applePhones, activeApplePhones } from "../../data/applePhones";
+import { appleRegionalData, regions } from "../../data/appleRegionalData";
+const activeSlugs = new Set(activeApplePhones.map(phone => phone.slug));
 const specFields = [
-  ['display', 'Display'], ['chipset', 'Chipset'], ['ram', 'RAM'],
-  ['storage', 'Storage'], ['cameras', 'Cameras'], ['battery', 'Battery'],
-  ['charging', 'Charging'], ['software', 'Software'],
-  ['dimensions', 'Dimensions'], ['connectivity', 'Connectivity'],
+  ["display", "Display"],
+  ["chipset", "Chipset"],
+  ["ram", "RAM"],
+  ["storage", "Storage"],
+  ["cameras", "Cameras"],
+  ["battery", "Battery"],
+  ["charging", "Charging"],
+  ["software", "Software"],
+  ["dimensions", "Dimensions"],
+  ["connectivity", "Connectivity"],
 ] as const;
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="robots" content="noindex, follow" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apple iPhone Gallery | ONOCRA.</title>
-  <meta name="description" content="Browse ONOCRA's curated Apple iPhones with region-specific specifications and price evidence." />
-</head>
-<body>
-<main class="gallery">
-  <a class="back" href="/phones/">← Phones</a>
-  <header>
-    <p class="eyebrow">ONOCRA. / Phones / Apple</p>
-    <h1>Explore Apple iPhones</h1>
-    <p>Explore the phones. Open the details only when you need them.</p>
-    <p class="notice">A curated selection focusing on models from the last three years and selected US, UK and German variants. Older models are retained as comparison references. Availability and configurations vary by market.</p>
-  </header>
-  <section class="tools" aria-label="Gallery controls">
-    <label>Region
-      <select id="region">
-        {regions.map((r) => <option value={r.code} selected={r.code === "DE"}>{r.label} ({r.currency})</option>)}
-      </select>
-    </label>
-    <label>Search models<input id="search" type="search" placeholder="e.g. iPhone 16 Pro" /></label>
-    <label>Generation<select id="generation"><option value="all">All generations</option>{[2026,2025,2024,2023,2022].map((y) => <option value={y}>{y}</option>)}</select></label>
-    <label>Family<select id="family"><option value="all">All families</option>{['Standard','Plus','Pro','Pro Max','Air','e','Duo'].map((f) => <option value={f}>{f}</option>)}</select></label>
-    <label class="toggle"><input id="older" type="checkbox" /> Include older reference models</label>
-  </section>
-  <p id="count" aria-live="polite"></p>
-  <section id="researchPanel" class="research-panel" hidden aria-label="Selected phone research">
-    <div class="research-heading"><div><p class="eyebrow">ONOCRA. / Model details</p><h2 id="researchTitle">Model details</h2><p id="researchRegion" class="meta"></p></div><button id="closeResearch" type="button" aria-label="Close model details">Close ✕</button></div>
-    <div class="research-tabs" role="tablist" aria-label="Research sections">
-      <button type="button" class="research-tab active" data-tab="specs">Technical specifications</button>
-      <button type="button" class="research-tab" data-tab="variant">Regional variants &amp; SIM</button>
-      <button type="button" class="research-tab" data-tab="price">Storage &amp; pricing</button>
-    </div>
-    <div id="researchContent" class="research-content" aria-live="polite"></div>
-  </section>
-  <section class="cards" aria-label="Apple phone gallery">
-    {applePhones.map((phone) => (
-      <article class="card" data-slug={phone.slug} data-name={phone.name.toLowerCase()} data-year={phone.year} data-family={phone.family} data-active={activeSlugs.has(phone.slug) ? 'true' : 'false'} data-status={phone.status}>
-        <div class="picture">{phone.image ? <><img src={phone.image} alt={`${phone.name} product views`} loading="lazy" /><span class="missing-note" hidden>Image unavailable — check filename</span></> : <span class="missing-note">Photo pending — no verified image yet</span>}</div>
-        <div class="card-main">
-          <p class="meta">{phone.year} · {phone.family}</p>
-          <h2>{phone.name}</h2>
-          {phone.status === 'verify' && <p class="warning">Release or specification verification pending</p>}
-          <button type="button" class="show-research" data-open={phone.slug}>View specs, variants &amp; prices ↓</button>
-          <div class="actions"><label><input class="compare" type="checkbox" value={phone.slug} disabled={phone.status === 'verify'} /> Compare</label><a href={`/phones/reviews/?mode=brands&region=DE&model=${encodeURIComponent(phone.slug)}`} data-explore={phone.slug}>Explore →</a></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apple iPhone Gallery | ONOCRA.</title>
+    <meta
+      name="description"
+      content="Browse ONOCRA's curated Apple iPhones with region-specific specifications and price evidence."
+    />
+  </head>
+  <body>
+    <main class="gallery">
+      <a class="back" href="/phones/">← Phones</a>
+      <header>
+        <p class="eyebrow">ONOCRA. / Phones / Apple</p>
+        <h1>Explore Apple iPhones</h1>
+        <p>Explore the phones. Open the details only when you need them.</p>
+        <p class="notice">
+          A curated selection focusing on models from the last three years and
+          selected US, UK and German variants. Older models are retained as
+          comparison references. Availability and configurations vary by market.
+        </p>
+      </header>
+      <section class="tools" aria-label="Gallery controls">
+        <label
+          >Region
+          <select id="region">
+            {
+              regions.map(r => (
+                <option value={r.code} selected={r.code === "DE"}>
+                  {r.label} ({r.currency})
+                </option>
+              ))
+            }
+          </select>
+        </label>
+        <label
+          >Search models<input
+            id="search"
+            type="search"
+            placeholder="e.g. iPhone 16 Pro"
+          /></label
+        >
+        <label
+          >Generation<select id="generation"
+            ><option value="all">All generations</option>{
+              [2026, 2025, 2024, 2023, 2022].map(y => (
+                <option value={y}>{y}</option>
+              ))
+            }</select
+          ></label
+        >
+        <label
+          >Family<select id="family"
+            ><option value="all">All families</option>{
+              ["Standard", "Plus", "Pro", "Pro Max", "Air", "e", "Duo"].map(
+                f => <option value={f}>{f}</option>
+              )
+            }</select
+          ></label
+        >
+        <label class="toggle"
+          ><input id="older" type="checkbox" /> Include older reference models</label
+        >
+      </section>
+      <p id="count" aria-live="polite"></p>
+      <section
+        id="researchPanel"
+        class="research-panel"
+        hidden
+        aria-label="Selected phone research"
+      >
+        <div class="research-heading">
+          <div>
+            <p class="eyebrow">ONOCRA. / Model details</p><h2
+              id="researchTitle"
+            >
+              Model details
+            </h2><p id="researchRegion" class="meta"></p>
+          </div><button
+            id="closeResearch"
+            type="button"
+            aria-label="Close model details">Close ✕</button
+          >
         </div>
-      </article>
-    ))}
-  </section>
-  <p id="empty" hidden>No models match your filters.</p>
-  <p class="footnote">Sources and dates appear alongside verified evidence. Germany-only manufacturer and qualifying refurbished reference prices are separate; they are not retail checkout offers or resale valuations.</p>
-</main>
-<aside class="compare-bar" id="compareBar" hidden><span id="selection">0 of 3 selected</span><button id="clear" type="button">Clear</button><button id="start" type="button">Start comparison →</button></aside>
-<script define:vars={{ research: appleRegionalData, fields: specFields }}>
-  // Server-authored, serializable data; rendered only after explicit user expansion.
-  const cards = Array.from(document.querySelectorAll('.card'));
-  const search = document.querySelector('#search');
-  const generation = document.querySelector('#generation');
-  const family = document.querySelector('#family');
-  const older = document.querySelector('#older');
-  const region = document.querySelector('#region');
-  const count = document.querySelector('#count');
-  const empty = document.querySelector('#empty');
-  const bar = document.querySelector('#compareBar');
-  const selection = document.querySelector('#selection');
-  const boxes = Array.from(document.querySelectorAll('.compare'));
-  const selected = () => boxes.filter((b) => b.checked);
-  document.querySelectorAll('[data-explore]').forEach(a => { a.addEventListener('click', event => { event.preventDefault(); window.location.href = `/phones/reviews/?mode=brands&region=${encodeURIComponent(region.value)}&model=${encodeURIComponent(a.dataset.explore)}`; }); });
-  const escapeHTML = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const missing = '<p class="muted">Not yet verified for this region.</p>';
-  const researchPanel = document.querySelector('#researchPanel');
-  const researchTitle = document.querySelector('#researchTitle');
-  const researchRegion = document.querySelector('#researchRegion');
-  const researchContent = document.querySelector('#researchContent');
-  let openSlug = null;
-  let activeTab = 'specs';
-  const tabButtons = Array.from(document.querySelectorAll('.research-tab'));
-  const validEvidence = (e) => !!(e?.value && e?.source && e?.checkedAt);
-  function evidence(e) {
-    if (!validEvidence(e)) return '<span class="unknown">Not yet verified</span>';
-    const safeURL = /^https:\/\//i.test(e.source) ? e.source : null;
-    const source = safeURL ? `<a href="${escapeHTML(safeURL)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : 'Source not linked';
-    return `<span class="research-value">${escapeHTML(e.value)}</span><details class="source-detail"><summary>Evidence</summary><small>${source} · checked ${escapeHTML(e.checkedAt)} · ${escapeHTML(e.confidence || 'unspecified')} confidence${e.note ? ' · '+escapeHTML(e.note) : ''}</small></details>`;
-  }
-  function row(label, e) { return `<tr><th scope="row">${escapeHTML(label)}</th><td>${evidence(e)}</td></tr>`; }
-  function table(rows) { return `<div class="research-table-wrap"><table class="research-table"><tbody>${rows.join('')}</tbody></table></div>`; }
-  function renderResearch() {
-    if (!openSlug) return;
-    const card = cards.find(c => c.dataset.slug === openSlug);
-    if (!card) return;
-    const record = research[openSlug] || {};
-    const local = record.regions?.[region.value] || {};
-    const common = record.common || {};
-    researchTitle.textContent = card.querySelector('h2')?.textContent || 'Phone details';
-    researchRegion.textContent = region.options[region.selectedIndex].text;
-    tabButtons.forEach(b => { const selected = b.dataset.tab === activeTab; b.classList.toggle('active',selected); b.setAttribute('aria-selected',String(selected)); });
-    if (activeTab === 'specs') {
-      const cards = fields.map(([key,label]) => `<div class="spec-tile"><h3>${escapeHTML(label)}</h3>${evidence(local.specifications?.[key] || common[key])}</div>`).join('');
-      researchContent.innerHTML = `<div class="spec-dashboard">${cards}</div><p class="research-help">Values are evidence-backed. Open Evidence to inspect source and date. Missing fields are not used for scoring.</p>`;
-    } else if (activeTab === 'variant') {
-      researchContent.innerHTML = table([row('Model number',local.modelNumber),row('Availability',local.availability),row('SIM / eSIM',local.sim),row('Network',local.network)]);
-    } else {
-      researchContent.textContent = 'Loading German reference prices…';
-      document.dispatchEvent(new CustomEvent('onocra:apple-gallery-prices',{detail:{modelId:openSlug,region:region.value}}));
-    }
-  }
-  document.querySelectorAll('.show-research').forEach(button => button.addEventListener('click', () => {
-    const slug = button.dataset.open;
-    if (openSlug === slug && !researchPanel.hidden) { researchPanel.hidden = true; openSlug = null; return; }
-    openSlug = slug; activeTab = 'specs'; researchPanel.hidden = false; renderResearch();
-    researchPanel.scrollIntoView({behavior:'smooth',block:'start'});
-  }));
-  tabButtons.forEach(button => button.addEventListener('click', () => {activeTab=button.dataset.tab;renderResearch();}));
-  document.querySelector('#closeResearch').addEventListener('click', () => {researchPanel.hidden = true;openSlug = null;});
-  function update() {
-    let visible = 0;
-    cards.forEach((card) => {
-      const show = (card.dataset.name || '').includes(search.value.toLowerCase().trim()) && (generation.value === 'all' || card.dataset.year === generation.value) && (family.value === 'all' || card.dataset.family === family.value) && (older.checked || card.dataset.active === 'true');
-      card.hidden = !show;
-      if (show) visible++;
-    });
-    count.textContent = `${visible} models shown · ${region.options[region.selectedIndex].text}`;
-    empty.hidden = visible !== 0;
-    const n = selected().length;
-    bar.hidden = n === 0;
-    selection.textContent = `${n} of 3 phones selected`;
-    boxes.forEach((box) => {const card = box.closest('.card');box.disabled = card.dataset.status === 'verify' || (!box.checked && n >= 3);});
-  }
-  [search,generation,family,older].forEach((el) => el.addEventListener('input',update));
-  region.addEventListener('change', () => { renderResearch(); update(); });
-  boxes.forEach((box) => box.addEventListener('change',update));
-  document.querySelector('#clear').addEventListener('click', () => { selected().forEach((b) => b.checked = false);update(); });
-  document.querySelector('#start').addEventListener('click', () => { const ids = selected().map(b => b.value); if (ids.length) { const q = new URLSearchParams({ mode:'brands', region:region.value, model:ids[0] }); if(ids.length>1) q.set('compare',ids.slice(1).join(',')); window.location.href = `/phones/reviews/?${q.toString()}`; } });
-  document.querySelectorAll('.picture img').forEach((img) => img.addEventListener('error', () => { img.hidden = true;img.parentElement.querySelector('.missing-note').hidden = false; }));
-  update();
-</script>
-<script>
-  import { germanyPriceReference, germanyPriceText } from "../../lib/germanyPhonePricing";
-  document.addEventListener("onocra:apple-gallery-prices", event => {
-    const {modelId,region}=(event as CustomEvent<{modelId:string;region:string}>).detail;
-    const holder=document.getElementById("researchContent");
-    if(!holder)return;
-    const list=document.createElement("ul");list.className="b30-gallery-prices";
-    for(const condition of ["new","refurbished"] as const){
-      const li=document.createElement("li");li.textContent=germanyPriceText(modelId,region,condition);
-      germanyPriceReference(modelId,region,condition)?.sources.forEach((url,i)=>{
-        const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Source "+(i+1);li.append(" · ",a);
+        <div
+          class="research-tabs"
+          role="tablist"
+          aria-label="Research sections"
+        >
+          <button type="button" class="research-tab active" data-tab="specs"
+            >Technical specifications</button
+          >
+          <button type="button" class="research-tab" data-tab="variant"
+            >Regional variants &amp; SIM</button
+          >
+          <button type="button" class="research-tab" data-tab="price"
+            >Storage &amp; pricing</button
+          >
+        </div>
+        <div id="researchContent" class="research-content" aria-live="polite">
+        </div>
+      </section>
+      <section class="cards" aria-label="Apple phone gallery">
+        {
+          applePhones.map(phone => (
+            <article
+              class="card"
+              data-slug={phone.slug}
+              data-name={phone.name.toLowerCase()}
+              data-year={phone.year}
+              data-family={phone.family}
+              data-active={activeSlugs.has(phone.slug) ? "true" : "false"}
+              data-status={phone.status}
+            >
+              <div class="picture">
+                {phone.image ? (
+                  <>
+                    <img
+                      src={phone.image}
+                      alt={`${phone.name} product views`}
+                      loading="lazy"
+                    />
+                    <span class="missing-note" hidden>
+                      Image unavailable — check filename
+                    </span>
+                  </>
+                ) : (
+                  <span class="missing-note">
+                    Photo pending — no verified image yet
+                  </span>
+                )}
+              </div>
+              <div class="card-main">
+                <p class="meta">
+                  {phone.year} · {phone.family}
+                </p>
+                <h2>{phone.name}</h2>
+                {phone.status === "verify" && (
+                  <p class="warning">
+                    Release or specification verification pending
+                  </p>
+                )}
+                <button
+                  type="button"
+                  class="show-research"
+                  data-open={phone.slug}
+                >
+                  View specs, variants &amp; prices ↓
+                </button>
+                <div class="actions">
+                  <>
+                    <label>
+                      <input
+                        class="compare"
+                        type="checkbox"
+                        value={phone.slug}
+                        disabled={phone.status === "verify"}
+                      />{" "}
+                      Compare
+                    </label>
+                    <a
+                      href={`/phones/reviews/?mode=brands&region=DE&model=${encodeURIComponent(phone.slug)}`}
+                      data-explore={phone.slug}
+                    >
+                      Explore →
+                    </a>
+                  </>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </section>
+      <p id="empty" hidden>No models match your filters.</p>
+      <p class="footnote">
+        Sources and dates appear alongside verified evidence. Germany-only
+        manufacturer and qualifying refurbished reference prices are separate;
+        they are not retail checkout offers or resale valuations.
+      </p>
+    </main>
+    <aside class="compare-bar" id="compareBar" hidden>
+      <span id="selection">0 of 3 selected</span><button
+        id="clear"
+        type="button">Clear</button
+      ><button id="start" type="button">Start comparison →</button>
+    </aside>
+    <script define:vars={{ research: appleRegionalData, fields: specFields }}>
+      // Server-authored, serializable data; rendered only after explicit user expansion.
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const search = document.querySelector("#search");
+      const generation = document.querySelector("#generation");
+      const family = document.querySelector("#family");
+      const older = document.querySelector("#older");
+      const region = document.querySelector("#region");
+      const count = document.querySelector("#count");
+      const empty = document.querySelector("#empty");
+      const bar = document.querySelector("#compareBar");
+      const selection = document.querySelector("#selection");
+      const boxes = Array.from(document.querySelectorAll(".compare"));
+      const selected = () => boxes.filter(b => b.checked);
+      document.querySelectorAll("[data-explore]").forEach(a => {
+        a.addEventListener("click", event => {
+          event.preventDefault();
+          window.location.href = `/phones/reviews/?mode=brands&region=${encodeURIComponent(region.value)}&model=${encodeURIComponent(a.dataset.explore)}`;
+        });
       });
-      list.append(li);
-    }
-    const note=document.createElement("p");note.className="research-help";
-    note.textContent="Germany only · dated references, not purchase or trade-in offers. Missing prices are not estimated.";
-    const policy=document.createElement("a");policy.href="/policies/#phone-pricing-policy";policy.textContent="Read pricing policy and minimum standards →";
-    holder.replaceChildren(list,note,policy);
-  });
-</script>
-
-</body>
+      const escapeHTML = v =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          c =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c]
+        );
+      const missing = '<p class="muted">Not yet verified for this region.</p>';
+      const researchPanel = document.querySelector("#researchPanel");
+      const researchTitle = document.querySelector("#researchTitle");
+      const researchRegion = document.querySelector("#researchRegion");
+      const researchContent = document.querySelector("#researchContent");
+      let openSlug = null;
+      let activeTab = "specs";
+      const tabButtons = Array.from(document.querySelectorAll(".research-tab"));
+      const validEvidence = e => !!(e?.value && e?.source && e?.checkedAt);
+      function evidence(e) {
+        if (!validEvidence(e))
+          return '<span class="unknown">Not yet verified</span>';
+        const safeURL = /^https:\/\//i.test(e.source) ? e.source : null;
+        const source = safeURL
+          ? `<a href="${escapeHTML(safeURL)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+          : "Source not linked";
+        return `<span class="research-value">${escapeHTML(e.value)}</span><details class="source-detail"><summary>Evidence</summary><small>${source} · checked ${escapeHTML(e.checkedAt)} · ${escapeHTML(e.confidence || "unspecified")} confidence${e.note ? " · " + escapeHTML(e.note) : ""}</small></details>`;
+      }
+      function row(label, e) {
+        return `<tr><th scope="row">${escapeHTML(label)}</th><td>${evidence(e)}</td></tr>`;
+      }
+      function table(rows) {
+        return `<div class="research-table-wrap"><table class="research-table"><tbody>${rows.join("")}</tbody></table></div>`;
+      }
+      function renderResearch() {
+        if (!openSlug) return;
+        const card = cards.find(c => c.dataset.slug === openSlug);
+        if (!card) return;
+        const record = research[openSlug] || {};
+        const local = record.regions?.[region.value] || {};
+        const common = record.common || {};
+        researchTitle.textContent =
+          card.querySelector("h2")?.textContent || "Phone details";
+        researchRegion.textContent = region.options[region.selectedIndex].text;
+        tabButtons.forEach(b => {
+          const selected = b.dataset.tab === activeTab;
+          b.classList.toggle("active", selected);
+          b.setAttribute("aria-selected", String(selected));
+        });
+        if (activeTab === "specs") {
+          const cards = fields
+            .map(
+              ([key, label]) =>
+                `<div class="spec-tile"><h3>${escapeHTML(label)}</h3>${evidence(local.specifications?.[key] || common[key])}</div>`
+            )
+            .join("");
+          researchContent.innerHTML = `<div class="spec-dashboard">${cards}</div><p class="research-help">Values are evidence-backed. Open Evidence to inspect source and date. Missing fields are not used for scoring.</p>`;
+        } else if (activeTab === "variant") {
+          researchContent.innerHTML = table([
+            row("Model number", local.modelNumber),
+            row("Availability", local.availability),
+            row("SIM / eSIM", local.sim),
+            row("Network", local.network),
+          ]);
+        } else {
+          researchContent.textContent = "Loading German reference prices…";
+          document.dispatchEvent(
+            new CustomEvent("onocra:apple-gallery-prices", {
+              detail: { modelId: openSlug, region: region.value },
+            })
+          );
+        }
+      }
+      document.querySelectorAll(".show-research").forEach(button =>
+        button.addEventListener("click", () => {
+          const slug = button.dataset.open;
+          if (openSlug === slug && !researchPanel.hidden) {
+            researchPanel.hidden = true;
+            openSlug = null;
+            return;
+          }
+          openSlug = slug;
+          activeTab = "specs";
+          researchPanel.hidden = false;
+          renderResearch();
+          researchPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
+      tabButtons.forEach(button =>
+        button.addEventListener("click", () => {
+          activeTab = button.dataset.tab;
+          renderResearch();
+        })
+      );
+      document.querySelector("#closeResearch").addEventListener("click", () => {
+        researchPanel.hidden = true;
+        openSlug = null;
+      });
+      function update() {
+        let visible = 0;
+        cards.forEach(card => {
+          const show =
+            (card.dataset.name || "").includes(
+              search.value.toLowerCase().trim()
+            ) &&
+            (generation.value === "all" ||
+              card.dataset.year === generation.value) &&
+            (family.value === "all" || card.dataset.family === family.value) &&
+            (older.checked || card.dataset.active === "true");
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        count.textContent = `${visible} models shown · ${region.options[region.selectedIndex].text}`;
+        empty.hidden = visible !== 0;
+        const n = selected().length;
+        bar.hidden = n === 0;
+        selection.textContent = `${n} of 3 phones selected`;
+        boxes.forEach(box => {
+          const card = box.closest(".card");
+          box.disabled =
+            card.dataset.status === "verify" || (!box.checked && n >= 3);
+        });
+      }
+      [search, generation, family, older].forEach(el =>
+        el.addEventListener("input", update)
+      );
+      region.addEventListener("change", () => {
+        renderResearch();
+        update();
+      });
+      boxes.forEach(box => box.addEventListener("change", update));
+      document.querySelector("#clear").addEventListener("click", () => {
+        selected().forEach(b => (b.checked = false));
+        update();
+      });
+      document.querySelector("#start").addEventListener("click", () => {
+        const ids = selected().map(b => b.value);
+        if (ids.length) {
+          const q = new URLSearchParams({
+            mode: "brands",
+            region: region.value,
+            model: ids[0],
+          });
+          if (ids.length > 1) q.set("compare", ids.slice(1).join(","));
+          window.location.href = `/phones/reviews/?${q.toString()}`;
+        }
+      });
+      document.querySelectorAll(".picture img").forEach(img =>
+        img.addEventListener("error", () => {
+          img.hidden = true;
+          img.parentElement.querySelector(".missing-note").hidden = false;
+        })
+      );
+      update();
+    </script>
+    <script>
+      import {
+        germanyPriceReference,
+        germanyPriceText,
+      } from "../../lib/germanyPhonePricing";
+      document.addEventListener("onocra:apple-gallery-prices", event => {
+        const { modelId, region } = (
+          event as CustomEvent<{ modelId: string; region: string }>
+        ).detail;
+        const holder = document.getElementById("researchContent");
+        if (!holder) return;
+        const list = document.createElement("ul");
+        list.className = "b30-gallery-prices";
+        for (const condition of ["new", "refurbished"] as const) {
+          const li = document.createElement("li");
+          li.textContent = germanyPriceText(modelId, region, condition);
+          germanyPriceReference(modelId, region, condition)?.sources.forEach(
+            (url, i) => {
+              const a = document.createElement("a");
+              a.href = url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.textContent = "Source " + (i + 1);
+              li.append(" · ", a);
+            }
+          );
+          list.append(li);
+        }
+        const note = document.createElement("p");
+        note.className = "research-help";
+        note.textContent =
+          "Germany only · dated references, not purchase or trade-in offers. Missing prices are not estimated.";
+        const policy = document.createElement("a");
+        policy.href = "/policies/#phone-pricing-policy";
+        policy.textContent = "Read pricing policy and minimum standards →";
+        holder.replaceChildren(list, note, policy);
+      });
+    </script>
+  </body>
 </html>
 <style>
-  :global(*){box-sizing:border-box} :global(body){margin:0;background:#f8fbfd;color:#102a43;font-family:Manrope,system-ui,sans-serif}
-  .gallery{max-width:1200px;margin:auto;padding:30px 24px 110px}.back,.actions a{color:#087eba;font-weight:750;text-decoration:none}.eyebrow{color:#087eba;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.1rem);margin:.5rem 0}header>p{max-width:860px;line-height:1.6}.notice{padding:12px 16px;background:#eaf3f8;border-left:3px solid #087eba;border-radius:8px;font-size:.88rem}
-  .tools{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:26px 0 12px}.tools label{display:grid;gap:6px;font-size:.82rem;font-weight:700}.tools input[type=search],.tools select{background:#fff;border:1px solid #d8e5ed;border-radius:9px;padding:10px 12px;color:#102a43;min-width:145px}.tools input[type=search]{min-width:220px}.tools .toggle{display:flex;align-items:center;gap:8px;padding-bottom:10px}#count,.meta,.footnote{color:#60768a;font-size:.82rem}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px;margin-top:18px}.card{background:white;border:1px solid #d8e5ed;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px #102a4308}.card[hidden],#empty[hidden],.compare-bar[hidden]{display:none}.picture{height:210px;background:#f1f7f9;display:flex;justify-content:center;align-items:center;padding:10px}.picture img{max-width:100%;height:100%;object-fit:contain}.picture img[hidden]{display:none}.missing-note{font-size:.8rem;color:#687b89}.missing-note[hidden]{display:none}.card-main{padding:15px}.meta{margin:0}h2{font-size:1.05rem;margin:7px 0 12px}.warning{font-size:.75rem;color:#8a5b00}
-  .detail{border:1px solid #e0eaf0;border-radius:9px;margin:7px 0;overflow:hidden}.detail summary{list-style:none;cursor:pointer;padding:10px 11px;font-size:.8rem;font-weight:750;display:flex;justify-content:space-between;gap:8px;background:#f7fbfd}.detail summary::-webkit-details-marker{display:none}.detail summary:after{content:'⌄';color:#087eba}.detail[open] summary:after{content:'⌃'}.detail-body{padding:9px 11px;max-height:320px;overflow:auto}.detail-body :global(.datum){border-bottom:1px solid #eef2f5;padding:7px 0;font-size:.78rem}.detail-body :global(.datum strong){display:block;margin-bottom:4px}.detail-body :global(.datum small){display:block;color:#61768a;font-size:.7rem;line-height:1.4;margin-top:4px}.detail-body :global(a){color:#087eba}.detail-body :global(.muted){color:#748596;font-size:.78rem}
-  .actions{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:10px}.actions label,.actions a{font-size:.82rem}.actions label{display:flex;align-items:center;gap:6px}.compare-bar{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:10px;background:#102a43;color:white;padding:12px max(20px,calc((100vw - 1200px)/2));z-index:20}.compare-bar span{margin-right:auto}.compare-bar button{border:0;border-radius:8px;padding:10px 12px;cursor:pointer}.compare-bar #start{background:#087eba;color:white;font-weight:700}.footnote{margin-top:25px;line-height:1.5}
-  @media(max-width:600px){.gallery{padding:20px 12px 110px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.picture{height:145px}.card-main{padding:9px}h2{font-size:.9rem}.tools{gap:9px}.tools input[type=search]{min-width:0;width:100%}.actions{flex-wrap:wrap}.compare-bar{padding:10px;font-size:.8rem}.compare-bar button{font-size:.75rem;padding:9px}}
+  :global(*) {
+    box-sizing: border-box;
+  }
+  :global(body) {
+    margin: 0;
+    background: #f8fbfd;
+    color: #102a43;
+    font-family: Manrope, system-ui, sans-serif;
+  }
+  .gallery {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 24px 110px;
+  }
+  .back,
+  .actions a {
+    color: #087eba;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  .eyebrow {
+    color: #087eba;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    margin: 0.5rem 0;
+  }
+  header > p {
+    max-width: 860px;
+    line-height: 1.6;
+  }
+  .notice {
+    padding: 12px 16px;
+    background: #eaf3f8;
+    border-left: 3px solid #087eba;
+    border-radius: 8px;
+    font-size: 0.88rem;
+  }
+  .tools {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 26px 0 12px;
+  }
+  .tools label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .tools input[type="search"],
+  .tools select {
+    background: #fff;
+    border: 1px solid #d8e5ed;
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: #102a43;
+    min-width: 145px;
+  }
+  .tools input[type="search"] {
+    min-width: 220px;
+  }
+  .tools .toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+  #count,
+  .meta,
+  .footnote {
+    color: #60768a;
+    font-size: 0.82rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .card {
+    background: white;
+    border: 1px solid #d8e5ed;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px #102a4308;
+  }
+  .card[hidden],
+  #empty[hidden],
+  .compare-bar[hidden] {
+    display: none;
+  }
+  .picture {
+    height: 210px;
+    background: #f1f7f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+  }
+  .picture img {
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .picture img[hidden] {
+    display: none;
+  }
+  .missing-note {
+    font-size: 0.8rem;
+    color: #687b89;
+  }
+  .missing-note[hidden] {
+    display: none;
+  }
+  .card-main {
+    padding: 15px;
+  }
+  .meta {
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.05rem;
+    margin: 7px 0 12px;
+  }
+  .warning {
+    font-size: 0.75rem;
+    color: #8a5b00;
+  }
+  .detail {
+    border: 1px solid #e0eaf0;
+    border-radius: 9px;
+    margin: 7px 0;
+    overflow: hidden;
+  }
+  .detail summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 11px;
+    font-size: 0.8rem;
+    font-weight: 750;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f7fbfd;
+  }
+  .detail summary::-webkit-details-marker {
+    display: none;
+  }
+  .detail summary:after {
+    content: "⌄";
+    color: #087eba;
+  }
+  .detail[open] summary:after {
+    content: "⌃";
+  }
+  .detail-body {
+    padding: 9px 11px;
+    max-height: 320px;
+    overflow: auto;
+  }
+  .detail-body :global(.datum) {
+    border-bottom: 1px solid #eef2f5;
+    padding: 7px 0;
+    font-size: 0.78rem;
+  }
+  .detail-body :global(.datum strong) {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .detail-body :global(.datum small) {
+    display: block;
+    color: #61768a;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+  .detail-body :global(a) {
+    color: #087eba;
+  }
+  .detail-body :global(.muted) {
+    color: #748596;
+    font-size: 0.78rem;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 13px;
+    gap: 10px;
+  }
+  .actions label,
+  .actions a {
+    font-size: 0.82rem;
+  }
+  .actions label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .compare-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #102a43;
+    color: white;
+    padding: 12px max(20px, calc((100vw - 1200px) / 2));
+    z-index: 20;
+  }
+  .compare-bar span {
+    margin-right: auto;
+  }
+  .compare-bar button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .compare-bar #start {
+    background: #087eba;
+    color: white;
+    font-weight: 700;
+  }
+  .footnote {
+    margin-top: 25px;
+    line-height: 1.5;
+  }
+  @media (max-width: 600px) {
+    .gallery {
+      padding: 20px 12px 110px;
+    }
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .picture {
+      height: 145px;
+    }
+    .card-main {
+      padding: 9px;
+    }
+    h2 {
+      font-size: 0.9rem;
+    }
+    .tools {
+      gap: 9px;
+    }
+    .tools input[type="search"] {
+      min-width: 0;
+      width: 100%;
+    }
+    .actions {
+      flex-wrap: wrap;
+    }
+    .compare-bar {
+      padding: 10px;
+      font-size: 0.8rem;
+    }
+    .compare-bar button {
+      font-size: 0.75rem;
+      padding: 9px;
+    }
+  }
 </style>
 
 <style>
-  .research-panel[hidden]{display:none}
-  .research-panel{margin:20px 0 28px;padding:22px;background:#fff;border:1px solid #cbdfe9;border-radius:16px;box-shadow:0 7px 22px #102a4312;scroll-margin-top:20px}
-  .research-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-  .research-heading h2{font-family:Georgia,serif;font-size:1.6rem;margin:5px 0 7px}
-  #closeResearch{border:1px solid #d8e5ed;border-radius:8px;padding:9px 12px;background:white;color:#102a43;cursor:pointer}
-  .research-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 15px;border-bottom:1px solid #d8e5ed;padding-bottom:10px}
-  .research-tab{border:1px solid #d8e5ed;border-radius:8px;background:#f7fbfd;color:#102a43;padding:10px 13px;cursor:pointer;font-weight:700}
-  .research-tab.active{background:#087eba;color:white;border-color:#087eba}
-  .research-table-wrap{width:100%;overflow-x:auto}
-  .research-table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:left}
-  .research-table tr{border-bottom:1px solid #e6eef3}
-  .research-table th{width:27%;min-width:135px;padding:14px 16px 14px 8px;vertical-align:top;font-weight:750;color:#102a43}
-  .research-table td{padding:14px 8px;vertical-align:top;line-height:1.55}
-  .research-value{font-weight:500}
-  .source-detail{margin-top:4px;color:#60768a;font-size:.77rem}
-  .source-detail summary{cursor:pointer;color:#087eba;display:inline-block}
-  .source-detail small{display:block;margin-top:4px;line-height:1.5}
-  .source-detail a{color:#087eba}
-  .unknown{color:#82909a;font-style:italic}
-  .research-empty{padding:16px}
-  .show-research{width:100%;border:1px solid #d8e5ed;background:#f0f7fa;border-radius:9px;color:#087eba;padding:10px 8px;font-size:.8rem;font-weight:800;text-align:center;cursor:pointer}
-  .show-research:hover{background:#e2f0f7}
-  @media(max-width:600px){.research-panel{padding:13px}.research-table th{width:38%;min-width:105px;padding:12px 8px 12px 2px}.research-table td{padding:12px 2px}.research-tab{font-size:.76rem;padding:9px 7px}.research-heading h2{font-size:1.3rem}}
+  .research-panel[hidden] {
+    display: none;
+  }
+  .research-panel {
+    margin: 20px 0 28px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #cbdfe9;
+    border-radius: 16px;
+    box-shadow: 0 7px 22px #102a4312;
+    scroll-margin-top: 20px;
+  }
+  .research-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .research-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+    margin: 5px 0 7px;
+  }
+  #closeResearch {
+    border: 1px solid #d8e5ed;
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: white;
+    color: #102a43;
+    cursor: pointer;
+  }
+  .research-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0 15px;
+    border-bottom: 1px solid #d8e5ed;
+    padding-bottom: 10px;
+  }
+  .research-tab {
+    border: 1px solid #d8e5ed;
+    border-radius: 8px;
+    background: #f7fbfd;
+    color: #102a43;
+    padding: 10px 13px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .research-tab.active {
+    background: #087eba;
+    color: white;
+    border-color: #087eba;
+  }
+  .research-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .research-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+  .research-table tr {
+    border-bottom: 1px solid #e6eef3;
+  }
+  .research-table th {
+    width: 27%;
+    min-width: 135px;
+    padding: 14px 16px 14px 8px;
+    vertical-align: top;
+    font-weight: 750;
+    color: #102a43;
+  }
+  .research-table td {
+    padding: 14px 8px;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .research-value {
+    font-weight: 500;
+  }
+  .source-detail {
+    margin-top: 4px;
+    color: #60768a;
+    font-size: 0.77rem;
+  }
+  .source-detail summary {
+    cursor: pointer;
+    color: #087eba;
+    display: inline-block;
+  }
+  .source-detail small {
+    display: block;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .source-detail a {
+    color: #087eba;
+  }
+  .unknown {
+    color: #82909a;
+    font-style: italic;
+  }
+  .research-empty {
+    padding: 16px;
+  }
+  .show-research {
+    width: 100%;
+    border: 1px solid #d8e5ed;
+    background: #f0f7fa;
+    border-radius: 9px;
+    color: #087eba;
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+  }
+  .show-research:hover {
+    background: #e2f0f7;
+  }
+  @media (max-width: 600px) {
+    .research-panel {
+      padding: 13px;
+    }
+    .research-table th {
+      width: 38%;
+      min-width: 105px;
+      padding: 12px 8px 12px 2px;
+    }
+    .research-table td {
+      padding: 12px 2px;
+    }
+    .research-tab {
+      font-size: 0.76rem;
+      padding: 9px 7px;
+    }
+    .research-heading h2 {
+      font-size: 1.3rem;
+    }
+  }
 </style>
 
 <style>
-.spec-dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.spec-tile{background:#f6fafc;border:1px solid #d8e5ed;border-radius:12px;padding:15px;min-width:0;overflow-wrap:anywhere;line-height:1.5}
-.spec-tile h3{font-size:.84rem;color:#31526a;margin:0 0 8px;font-weight:800}
-.spec-tile .research-value{font-size:.96rem;color:#102a43}
-.research-help{font-size:.79rem;color:#60768a;margin:15px 0 0}
-@media(max-width:850px){.spec-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.spec-dashboard{grid-template-columns:1fr}}
+  .spec-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .spec-tile {
+    background: #f6fafc;
+    border: 1px solid #d8e5ed;
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .spec-tile h3 {
+    font-size: 0.84rem;
+    color: #31526a;
+    margin: 0 0 8px;
+    font-weight: 800;
+  }
+  .spec-tile .research-value {
+    font-size: 0.96rem;
+    color: #102a43;
+  }
+  .research-help {
+    font-size: 0.79rem;
+    color: #60768a;
+    margin: 15px 0 0;
+  }
+  @media (max-width: 850px) {
+    .spec-dashboard {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .spec-dashboard {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

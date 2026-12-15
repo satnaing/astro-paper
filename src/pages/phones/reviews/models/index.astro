@@ -9,7 +9,12 @@ import { primaryGallery, comparisonGallery } from "@/data/phoneSelectionV19";
 import { samsungField, samsungPredecessor } from "@/lib/samsungEvidenceBridge";
 import { appleRegionalData } from "@/data/appleRegionalData";
 import { BRANDS, readState, stepUrl } from "@/lib/reviewFlow";
-import { B44_MARKETS, b44Today, getB44PriceRows, getB44StorageOptions } from "@/lib/b44Pricing";
+import {
+  B44_MARKETS,
+  b44Today,
+  getB44PriceRows,
+  getB44StorageOptions,
+} from "@/lib/b44Pricing";
 
 const buildDay = b44Today();
 
@@ -18,67 +23,153 @@ const initial = readState(Astro.url.search);
 // guarantee of local stock; archived and specialty models are references only.
 // ONOCRA_PHONE_B48_ACTIVE
 const targetBrands: string[] = [...BRANDS];
-const activeIds = new Set(targetBrands.flatMap(brand => primaryGallery(brand, devices).map(d => d.id)));
-const referenceIds = new Set(targetBrands.flatMap(brand => comparisonGallery(brand, devices).map(d => d.id)));
+const activeIds = new Set(
+  targetBrands.flatMap(brand => primaryGallery(brand, devices).map(d => d.id))
+);
+const referenceIds = new Set(
+  targetBrands.flatMap(brand =>
+    comparisonGallery(brand, devices).map(d => d.id)
+  )
+);
 const checkedAppleSpec = (e: any) => {
   if (!e?.value || e.publicationApproved !== true) return undefined;
   try {
     const u = new URL(e.source);
-    if (u.protocol !== "https:" || !(u.hostname === "apple.com" || u.hostname.endsWith(".apple.com"))) return undefined;
-  } catch { return undefined; }
-  return {value:e.value,source:e.source,kind:"manufacturer",publicationApproved:true,sourceScope:e.scope,sourceNote:e.note};
+    if (
+      u.protocol !== "https:" ||
+      !(u.hostname === "apple.com" || u.hostname.endsWith(".apple.com"))
+    )
+      return undefined;
+  } catch {
+    return undefined;
+  }
+  return {
+    value: e.value,
+    source: e.source,
+    kind: "manufacturer",
+    publicationApproved: true,
+    sourceScope: e.scope,
+    sourceNote: e.note,
+  };
 };
-const publicDevices = devices.map((d) => {
+const publicDevices = devices.map(d => {
   const raw = d as any;
-  const specs: Record<string, any> = {...d.specs};
-  const regionalSpecs: Record<string, Record<string, any>> = {...d.regionalSpecs};
+  const specs: Record<string, any> = { ...d.specs };
+  const regionalSpecs: Record<string, Record<string, any>> = {
+    ...d.regionalSpecs,
+  };
   const target = targetBrands.includes(d.brand);
-  const predecessorId = d.brand === "Samsung" ? samsungPredecessor(d.id)
-    : d.brand === "Apple" ? devices.find(p => p.brand === "Apple" && p.family === d.family && p.year === d.year-1)?.id ?? null : null;
+  const predecessorId =
+    d.brand === "Samsung"
+      ? samsungPredecessor(d.id)
+      : d.brand === "Apple"
+        ? (devices.find(
+            p =>
+              p.brand === "Apple" &&
+              p.family === d.family &&
+              p.year === d.year - 1
+          )?.id ?? null)
+        : null;
   if (d.brand === "Apple") {
     const source = appleRegionalData[d.id];
     const chip = checkedAppleSpec(source?.common?.chipset);
     if (chip) specs.chipset = chip;
-    for (const region of ["US","UK","DE"] as const) {
+    for (const region of ["US", "UK", "DE"] as const) {
       const local = source?.regions?.[region];
-      const chipset = checkedAppleSpec(local?.specifications?.chipset ?? source?.common?.chipset);
+      const chipset = checkedAppleSpec(
+        local?.specifications?.chipset ?? source?.common?.chipset
+      );
       const network = checkedAppleSpec(local?.network);
-      regionalSpecs[region] = {...regionalSpecs[region], ...(chipset ? {chipset} : {}), ...(network ? {network} : {})};
+      regionalSpecs[region] = {
+        ...regionalSpecs[region],
+        ...(chipset ? { chipset } : {}),
+        ...(network ? { network } : {}),
+      };
     }
   } else if (d.brand === "Samsung") {
     for (const market of B44_MARKETS.map(m => m.id)) {
-      const fields: Record<string, any> = {...regionalSpecs[market]};
+      const fields: Record<string, any> = { ...regionalSpecs[market] };
       // Same source-market manufacturer descriptions as the Gallery. They
       // support discovery only; this does not approve a GL/VM or local-SKU score.
-      for (const key of ["display","chipset","ram","storage","cameras","battery","charging","refresh","network"]) {
-        const e = samsungField(d.id,key,market) ?? samsungField(d.id,key);
-        if (e) fields[key] = {value:e.value,source:e.source,kind:"manufacturer",publicationApproved:false,researchOnly:true,sourceScope:e.scope,sourceNote:e.note};
+      for (const key of [
+        "display",
+        "chipset",
+        "ram",
+        "storage",
+        "cameras",
+        "battery",
+        "charging",
+        "refresh",
+        "network",
+      ]) {
+        const e = samsungField(d.id, key, market) ?? samsungField(d.id, key);
+        if (e)
+          fields[key] = {
+            value: e.value,
+            source: e.source,
+            kind: "manufacturer",
+            publicationApproved: false,
+            researchOnly: true,
+            sourceScope: e.scope,
+            sourceNote: e.note,
+          };
       }
       regionalSpecs[market] = fields;
     }
   }
   // Project only the fields needed in Step 4. B44 remains the source of
   // eligibility; never expose an expired amount, or use converted quotes as local offers.
-  const b44 = Object.fromEntries(B44_MARKETS.map(m => {
-    const selection = {modelId:d.id,brand:d.brand,releaseYear:d.year,market:m.id};
-    return [m.id, {
-      storage: getB44StorageOptions(selection,buildDay),
-      rows: getB44PriceRows(selection,buildDay).map(r => ({
-        amount:r.amount,currency:r.currency,storageGB:r.storageGB,ramGB:r.ramGB,track:r.track,
-        kind:r.kind,observedOn:r.observedOn,checkedOn:r.checkedOn,validThrough:r.validThrough,
-      })),
-    }];
-  }));
+  const b44 = Object.fromEntries(
+    B44_MARKETS.map(m => {
+      const selection = {
+        modelId: d.id,
+        brand: d.brand,
+        releaseYear: d.year,
+        market: m.id,
+      };
+      return [
+        m.id,
+        {
+          storage: getB44StorageOptions(selection, buildDay),
+          rows: getB44PriceRows(selection, buildDay).map(r => ({
+            amount: r.amount,
+            currency: r.currency,
+            storageGB: r.storageGB,
+            ramGB: r.ramGB,
+            track: r.track,
+            kind: r.kind,
+            observedOn: r.observedOn,
+            checkedOn: r.checkedOn,
+            validThrough: r.validThrough,
+          })),
+        },
+      ];
+    })
+  );
   return {
     b44,
-    id: d.id, brand: d.brand, name: d.name, family: raw.family ?? "",
-    category: d.category, year: d.year, summary: d.summary,
-    image: raw.image, images: raw.images, status: d.status,
+    id: d.id,
+    brand: d.brand,
+    name: d.name,
+    family: raw.family ?? "",
+    category: d.category,
+    year: d.year,
+    summary: d.summary,
+    image: raw.image,
+    images: raw.images,
+    status: d.status,
     releaseDate: raw.releaseDate ?? raw.releasedAt ?? raw.launchDate ?? null,
-    prices: d.prices, specs, fit: raw.fit ?? {},
-    regionalSpecs, regionalOffers: d.regionalOffers,
-    v19Target: target, v19Primary: activeIds.has(d.id), v19Reference: referenceIds.has(d.id),
-    catalogueRole: d.catalogueRole, identitySource: d.identitySource, predecessorId,
+    prices: d.prices,
+    specs,
+    fit: raw.fit ?? {},
+    regionalSpecs,
+    regionalOffers: d.regionalOffers,
+    v19Target: target,
+    v19Primary: activeIds.has(d.id),
+    v19Reference: referenceIds.has(d.id),
+    catalogueRole: d.catalogueRole,
+    identitySource: d.identitySource,
+    predecessorId,
     regionalVariants: d.regionalVariants,
     // Include optional explicit network evidence if it already exists in the catalogue.
     // Missing values remain unknown; never infer 5G from phone name or release year.
@@ -90,6 +181,7 @@ const publicDevices = devices.map((d) => {
   };
 });
 ---
+
 <FlowShell
   step={4}
   wide
@@ -99,11 +191,30 @@ const publicDevices = devices.map((d) => {
 >
   <div id="onocra-step4">
     <aside class="s4-guide" aria-label="ONOCRA guide for this step">
-      <div class="s4-guide-icon" aria-hidden="true"><img src="/phones/reviews/categories/pelican-step4.png" alt="" width="112" height="112" loading="eager" decoding="async" /></div>
+      <div class="s4-guide-icon" aria-hidden="true">
+        <img
+          src="/phones/reviews/categories/pelican-step4.png"
+          alt=""
+          width="112"
+          height="112"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
       <div>
         <strong>ONOCRA guide — how this step works</strong>
-        <p>Find a phone in the <b>numbered phone list</b> or through <b>Filters</b>. Click a model to see its photograph, specifications and price, then set it as your <b>primary phone</b>. In <b>Build Your Comparison</b>, choose <b>Same brand</b>, <b>Other brands</b> or <b>Mixed</b>, then tap up to two suggested phones or choose your own comparison model, including historical references.</p>
-        <button type="button" class="s4-method-video" data-onocra-method>▶ How ONOCRA compares — GL · VM · independent reviews (2:20)</button>
+        <p>
+          Find a phone in the <b>numbered phone list</b> or through <b
+            >Filters</b
+          >. Click a model to see its photograph, specifications and price, then
+          set it as your <b>primary phone</b>. In <b>Build Your Comparison</b>,
+          choose <b>Same brand</b>, <b>Other brands</b> or <b>Mixed</b>, then
+          tap up to two suggested phones or choose your own comparison model,
+          including historical references.
+        </p>
+        <button type="button" class="s4-method-video" data-onocra-method
+          >▶ How ONOCRA compares — GL · VM · independent reviews (2:20)</button
+        >
       </div>
     </aside>
     <ComparisonIntro offerOnEntry />
@@ -111,862 +222,2378 @@ const publicDevices = devices.map((d) => {
     <div class="s4-columns" id="discovery">
       <section class="s4-panel s4-popular" aria-labelledby="s4-popular-title">
         <header class="s4-panel-head">
-          <div><h2 id="s4-popular-title">① Popular &amp; Latest Phones</h2><p>Numbered compact list. Tap any phone to expand.</p></div>
-          <details class="s4-help"><summary aria-label="How are phones ordered?">ⓘ</summary><div>Phones are currently numbered by release recency because ONOCRA does not yet have verified seven-day view counts. We will use genuine popularity figures once available. The numbers are <strong>list positions, not popularity scores</strong>.</div></details>
+          <div>
+            <h2 id="s4-popular-title">① Popular &amp; Latest Phones</h2><p>
+              Numbered compact list. Tap any phone to expand.
+            </p>
+          </div>
+          <details class="s4-help">
+            <summary aria-label="How are phones ordered?">ⓘ</summary><div>
+              Phones are currently numbered by release recency because ONOCRA
+              does not yet have verified seven-day view counts. We will use
+              genuine popularity figures once available. The numbers are <strong
+                >list positions, not popularity scores</strong
+              >.
+            </div>
+          </details>
         </header>
-        <div class="s4-table-head"><span>#</span><span>Phone model</span><span>Year</span><span>7d views</span><span aria-hidden="true">⌄</span></div>
+        <div class="s4-table-head">
+          <span>#</span><span>Phone model</span><span>Year</span><span
+            >7d views</span
+          ><span aria-hidden="true">⌄</span>
+        </div>
         <div id="s4-popular-list" aria-live="polite"></div>
-        <button class="s4-muted-button" type="button" id="s4-more-popular">Show next 10 phones ↓</button>
-        <button class="s4-text-button s4-less-popular" type="button" id="s4-less-popular" hidden>↑ Show first 10 phones</button>
+        <button class="s4-muted-button" type="button" id="s4-more-popular"
+          >Show next 10 phones ↓</button
+        >
+        <button
+          class="s4-text-button s4-less-popular"
+          type="button"
+          id="s4-less-popular"
+          hidden>↑ Show first 10 phones</button
+        >
       </section>
 
       <section class="s4-panel s4-filter" aria-labelledby="s4-filter-title">
-        <header class="s4-panel-head"><div><h2 id="s4-filter-title">② Find Phones Using Filters</h2><p>Search only the phone models in ONOCRA's database.</p></div></header>
+        <header class="s4-panel-head">
+          <div>
+            <h2 id="s4-filter-title">② Find Phones Using Filters</h2><p>
+              Search only the phone models in ONOCRA's database.
+            </p>
+          </div>
+        </header>
         <div class="s4-filters">
-          <label class="s4-field s4-wide">Search model
-            <input id="s4-search" type="search" placeholder="e.g. Galaxy S25 or iPhone 16" autocomplete="off" />
+          <label class="s4-field s4-wide"
+            >Search model
+            <input
+              id="s4-search"
+              type="search"
+              placeholder="e.g. Galaxy S25 or iPhone 16"
+              autocomplete="off"
+            />
           </label>
-          <label class="s4-field">Brand<select id="s4-brand"><option value="">All brands</option>{BRANDS.map(b => <option value={b}>{b}</option>)}</select></label>
-          <label class="s4-field">Region<select id="s4-region">{B44_MARKETS.map(r => <option value={r.id}>{r.label}</option>)}</select></label>
-          <label class="s4-field">Price basis<select id="s4-track"><option value="">New + refurbished</option><option value="new">New · manufacturer price</option><option value="refurbished">Refurbished · reference</option></select></label>
-          <label class="s4-field">Price range <span id="s4-currency">(USD)</span><select id="s4-price"><option value="">Any price / awaiting refresh</option><option value="verified">Current B48 references only</option></select></label>
-          <label class="s4-field">Release year <details class="s4-inline-help"><summary title="ONOCRA comparison eligibility policy" aria-label="Read ONOCRA model eligibility policy">ⓘ</summary><div><strong>ONOCRA eligibility policy</strong><p>Route 1 lists active research candidates. Route 2 includes the eligible six-brand Gallery catalogue, including older refurbished models. New means current and previous calendar year; refurbished means earlier years. Other brands retain the existing release cutoff. No future models or unverified stock claims are included.</p></div></details>
-            <select id="s4-year"><option value="">All eligible years</option></select>
+          <label class="s4-field"
+            >Brand<select id="s4-brand"
+              ><option value="">All brands</option>{
+                BRANDS.map(b => <option value={b}>{b}</option>)
+              }</select
+            ></label
+          >
+          <label class="s4-field"
+            >Region<select id="s4-region"
+              >{
+                B44_MARKETS.map(r => <option value={r.id}>{r.label}</option>)
+              }</select
+            ></label
+          >
+          <label class="s4-field"
+            >Price basis<select id="s4-track"
+              ><option value="">New + refurbished</option><option value="new"
+                >New · manufacturer price</option
+              ><option value="refurbished">Refurbished · reference</option
+              ></select
+            ></label
+          >
+          <label class="s4-field"
+            >Price range <span id="s4-currency">(USD)</span><select
+              id="s4-price"
+              ><option value="">Any price / awaiting refresh</option><option
+                value="verified">Current B48 references only</option
+              ></select
+            ></label
+          >
+          <label class="s4-field"
+            >Release year <details class="s4-inline-help">
+              <summary
+                title="ONOCRA comparison eligibility policy"
+                aria-label="Read ONOCRA model eligibility policy">ⓘ</summary
+              ><div>
+                <strong>ONOCRA eligibility policy</strong><p>
+                  Route 1 lists active research candidates. Route 2 includes the
+                  eligible six-brand Gallery catalogue, including older
+                  refurbished models. New means current and previous calendar
+                  year; refurbished means earlier years. Other brands retain the
+                  existing release cutoff. No future models or unverified stock
+                  claims are included.
+                </p>
+              </div>
+            </details>
+            <select id="s4-year"
+              ><option value="">All eligible years</option></select
+            >
           </label>
-          <label class="s4-field">RAM (minimum)<select id="s4-ram"><option value="">Any verified RAM</option></select></label>
-          <label class="s4-field">ROM (minimum)<select id="s4-storage"><option value="">Any verified ROM</option></select></label>
-          <label class="s4-field">5G support<select id="s4-5g"><option value="">Any / not specified</option><option value="yes">5G supported (documented)</option><option value="no">No 5G (documented)</option><option value="unknown">5G status not recorded</option></select></label>
-          <label class="s4-field">Battery (minimum)<select id="s4-battery"><option value="">Any verified battery</option></select></label>
-          <label class="s4-field">Screen (minimum)<select id="s4-screen"><option value="">Any verified size</option></select></label>
-          <label class="s4-field">Main rear camera (minimum MP)<select id="s4-camera"><option value="">Any verified camera</option></select></label>
-          <button class="s4-action s4-search-button" type="button" id="s4-run-filter">⌕ Show matching phones</button>
+          <label class="s4-field"
+            >RAM (minimum)<select id="s4-ram"
+              ><option value="">Any verified RAM</option></select
+            ></label
+          >
+          <label class="s4-field"
+            >ROM (minimum)<select id="s4-storage"
+              ><option value="">Any verified ROM</option></select
+            ></label
+          >
+          <label class="s4-field"
+            >5G support<select id="s4-5g"
+              ><option value="">Any / not specified</option><option value="yes"
+                >5G supported (documented)</option
+              ><option value="no">No 5G (documented)</option><option
+                value="unknown">5G status not recorded</option
+              ></select
+            ></label
+          >
+          <label class="s4-field"
+            >Battery (minimum)<select id="s4-battery"
+              ><option value="">Any verified battery</option></select
+            ></label
+          >
+          <label class="s4-field"
+            >Screen (minimum)<select id="s4-screen"
+              ><option value="">Any verified size</option></select
+            ></label
+          >
+          <label class="s4-field"
+            >Main rear camera (minimum MP)<select id="s4-camera"
+              ><option value="">Any verified camera</option></select
+            ></label
+          >
+          <button
+            class="s4-action s4-search-button"
+            type="button"
+            id="s4-run-filter">⌕ Show matching phones</button
+          >
         </div>
-        <p class="s4-evidence-note">Filter choices cover the eligible catalogue, not just the latest models. Once phones are selected, “selected” marks their documented values in the dropdowns; all other thresholds remain available. Numeric filters use documented manufacturer specifications, including source-market descriptions where local configurations are pending. Options may vary by configuration; missing specifications do not match a numeric minimum. In Help Me Choose, price limits use only current local indicative references; overseas conversions do not qualify. Explore &amp; Compare may use current, clearly labelled overseas equivalents for conditional comparisons. Neither establishes current stock or a checkout offer.</p>
-        <div id="s4-filtered" hidden><div class="s4-filtered-label"><strong id="s4-filtered-title">Matching phones</strong><button type="button" id="s4-more-filtered" class="s4-text-button" hidden>Show more ↓</button></div><div id="s4-filtered-list"></div></div>
+        <p class="s4-evidence-note">
+          Filter choices cover the eligible catalogue, not just the latest
+          models. Once phones are selected, “selected” marks their documented
+          values in the dropdowns; all other thresholds remain available.
+          Numeric filters use documented manufacturer specifications, including
+          source-market descriptions where local configurations are pending.
+          Options may vary by configuration; missing specifications do not match
+          a numeric minimum. In Help Me Choose, price limits use only current
+          local indicative references; overseas conversions do not qualify.
+          Explore &amp; Compare may use current, clearly labelled overseas
+          equivalents for conditional comparisons. Neither establishes current
+          stock or a checkout offer.
+        </p>
+        <div id="s4-filtered" hidden>
+          <div class="s4-filtered-label">
+            <strong id="s4-filtered-title">Matching phones</strong><button
+              type="button"
+              id="s4-more-filtered"
+              class="s4-text-button"
+              hidden>Show more ↓</button
+            >
+          </div><div id="s4-filtered-list"></div>
+        </div>
       </section>
     </div>
 
-    <section class="s4-panel s4-builder" id="s4-comparison" aria-labelledby="s4-compare-title">
+    <section
+      class="s4-panel s4-builder"
+      id="s4-comparison"
+      aria-labelledby="s4-compare-title"
+    >
       <header class="s4-panel-head">
-        <div><h2 id="s4-compare-title">③ Build Your Comparison</h2><p>Choose Same brand, Other brands or Mixed. ONOCRA suggests five alternatives; tap up to two to compare.</p></div>
+        <div>
+          <h2 id="s4-compare-title">③ Build Your Comparison</h2><p>
+            Choose Same brand, Other brands or Mixed. ONOCRA suggests five
+            alternatives; tap up to two to compare.
+          </p>
+        </div>
         <span id="s4-selection-count" class="s4-count">0 of 2 added</span>
       </header>
       <div id="s4-comparison-controls" class="s4-comparison-controls" hidden>
         <fieldset class="s4-scope-fieldset">
           <legend>Which phones would you like to compare?</legend>
           <div class="s4-scope-choices">
-            <label class="s4-scope-choice"><input type="radio" name="s4-scope" value="same" /> Same brand</label>
-            <label class="s4-scope-choice"><input type="radio" name="s4-scope" value="other" /> Other brands</label>
-            <label class="s4-scope-choice"><input type="radio" name="s4-scope" value="mixed" checked /> Mixed (both)</label>
+            <label class="s4-scope-choice"
+              ><input type="radio" name="s4-scope" value="same" /> Same brand</label
+            >
+            <label class="s4-scope-choice"
+              ><input type="radio" name="s4-scope" value="other" /> Other brands</label
+            >
+            <label class="s4-scope-choice"
+              ><input type="radio" name="s4-scope" value="mixed" checked /> Mixed
+              (both)</label
+            >
           </div>
         </fieldset>
-        <p id="s4-scope-message" class="s4-scope-message" role="status" hidden></p>
+        <p id="s4-scope-message" class="s4-scope-message" role="status" hidden>
+        </p>
         <details class="s4-manual-compare">
           <summary>Choose another model or historical reference</summary>
-          <p class="s4-evidence-note">Select a model from the chosen brand group. Historical and specialty entries are research references, not current-retail offers.</p>
-          <label class="s4-field">Comparison model<select id="s4-manual-model"><option value="">Choose a phone</option></select></label>
-          <button class="s4-action" type="button" id="s4-manual-add" disabled>Add to comparison</button>
+          <p class="s4-evidence-note">
+            Select a model from the chosen brand group. Historical and specialty
+            entries are research references, not current-retail offers.
+          </p>
+          <label class="s4-field"
+            >Comparison model<select id="s4-manual-model"
+              ><option value="">Choose a phone</option></select
+            ></label
+          >
+          <button class="s4-action" type="button" id="s4-manual-add" disabled
+            >Add to comparison</button
+          >
         </details>
       </div>
-      <div id="s4-comparison-content" aria-live="polite"><p class="s4-empty">Choose your primary phone above to see ONOCRA's shortlist.</p></div>
+      <div id="s4-comparison-content" aria-live="polite">
+        <p class="s4-empty">
+          Choose your primary phone above to see ONOCRA's shortlist.
+        </p>
+      </div>
       <p id="s4-recommendation-note" class="s4-evidence-note" hidden></p>
     </section>
   </div>
-  <div slot="nav"><a class="btn ghost" id="models-back" href={stepUrl("priorities", initial)}>← Back</a><a class="btn" id="models-next" href={stepUrl("verdict", initial)} aria-disabled="true">Continue to Step 5 →</a></div>
-  <script type="application/json" id="s4-catalogue" set:html={JSON.stringify(publicDevices).replace(/</g, "\\u003c")} />
+  <div slot="nav">
+    <a class="btn ghost" id="models-back" href={stepUrl("priorities", initial)}
+      >← Back</a
+    ><a
+      class="btn"
+      id="models-next"
+      href={stepUrl("verdict", initial)}
+      aria-disabled="true">Continue to Step 5 →</a
+    >
+  </div>
+  <script
+    type="application/json"
+    id="s4-catalogue"
+    set:html={JSON.stringify(publicDevices).replace(/</g, "\\u003c")}
+  />
 </FlowShell>
 
 <script>
-  import {readState,stepUrl,regionInfo, type PriorityId} from "@/lib/reviewFlow";
-  import {resolvePhoneId} from "@/data/phoneSelectionV19";
-  type Spec = {value:string; source?:string; kind?:string; numeric?:number; publicationApproved?:boolean; researchOnly?:boolean; sourceScope?:string; sourceNote?:string};
-  type Market = "US"|"UK"|"DE";
-  type Track = "new"|"refurbished";
-  type PriceRow = {amount:number;currency:string;storageGB:number;ramGB?:number;track:Track;kind:"manufacturer-new"|"local-single-source"|"overseas-converted";observedOn:string;checkedOn:string;validThrough:string};
-  type Offer = {value:string;storage:string;channel:string;checkedAt?:string};
-  type Item = {
-    id:string;brand:string;name:string;family?:string;category:string;year:number;summary?:string;
-    image?:string;images?:string[];status?:string;releaseDate?:string|null;
-    v19Target?:boolean;v19Primary?:boolean;v19Reference?:boolean;catalogueRole?:string;identitySource?:string;predecessorId?:string|null;
-    b44?:Partial<Record<Market,{storage:number[];rows:PriceRow[]}>>;
-    prices?:Record<string,{amount:number;config:string;seller:string;asOf:string}|undefined>;
-    specs?:Record<string,Spec>;regionalSpecs?:Record<string,Record<string,Spec>>;
-    regionalOffers?:Record<string,Offer[]>;
-    regionalVariants?:Record<string,{network?:string; networks?:string; connectivity?:string; fiveG?:boolean; supports5G?:boolean; [key:string]:unknown}>;
-    fiveG?: boolean|string|null; network?: string|null;
-    fit?:Record<string,"strong"|"adequate"|"limited"|"unverified">;
-    popularity7d?:number|null;popularitySource?:string|null;
+  import {
+    readState,
+    stepUrl,
+    regionInfo,
+    type PriorityId,
+  } from "@/lib/reviewFlow";
+  import { resolvePhoneId } from "@/data/phoneSelectionV19";
+  type Spec = {
+    value: string;
+    source?: string;
+    kind?: string;
+    numeric?: number;
+    publicationApproved?: boolean;
+    researchOnly?: boolean;
+    sourceScope?: string;
+    sourceNote?: string;
   };
-  type FilterKey = "ram"|"storage"|"battery"|"screen"|"camera";
+  type Market = "US" | "UK" | "DE";
+  type Track = "new" | "refurbished";
+  type PriceRow = {
+    amount: number;
+    currency: string;
+    storageGB: number;
+    ramGB?: number;
+    track: Track;
+    kind: "manufacturer-new" | "local-single-source" | "overseas-converted";
+    observedOn: string;
+    checkedOn: string;
+    validThrough: string;
+  };
+  type Offer = {
+    value: string;
+    storage: string;
+    channel: string;
+    checkedAt?: string;
+  };
+  type Item = {
+    id: string;
+    brand: string;
+    name: string;
+    family?: string;
+    category: string;
+    year: number;
+    summary?: string;
+    image?: string;
+    images?: string[];
+    status?: string;
+    releaseDate?: string | null;
+    v19Target?: boolean;
+    v19Primary?: boolean;
+    v19Reference?: boolean;
+    catalogueRole?: string;
+    identitySource?: string;
+    predecessorId?: string | null;
+    b44?: Partial<Record<Market, { storage: number[]; rows: PriceRow[] }>>;
+    prices?: Record<
+      string,
+      | { amount: number; config: string; seller: string; asOf: string }
+      | undefined
+    >;
+    specs?: Record<string, Spec>;
+    regionalSpecs?: Record<string, Record<string, Spec>>;
+    regionalOffers?: Record<string, Offer[]>;
+    regionalVariants?: Record<
+      string,
+      {
+        network?: string;
+        networks?: string;
+        connectivity?: string;
+        fiveG?: boolean;
+        supports5G?: boolean;
+        [key: string]: unknown;
+      }
+    >;
+    fiveG?: boolean | string | null;
+    network?: string | null;
+    fit?: Record<string, "strong" | "adequate" | "limited" | "unverified">;
+    popularity7d?: number | null;
+    popularitySource?: string | null;
+  };
+  type FilterKey = "ram" | "storage" | "battery" | "screen" | "camera";
   const MIN_DATE = "2023-10-01";
-  const query = <T extends Element>(root:ParentNode, sel:string) => root.querySelector<T>(sel);
-  const el=(tag:string,cls?:string,content?:string)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(content!=null)e.textContent=content;return e;};
-  const num=(v:unknown)=>v===null||v===undefined||String(v).trim()===""?null:(Number.isFinite(Number(v))?Number(v):null);
-  const isSafeUrl=(url:string)=>url.startsWith("/")||/^https:\/\//i.test(url);
-  const displayName=(d:Item)=>d.name.toLowerCase().startsWith(d.brand.toLowerCase())?d.name:`${d.brand} ${d.name}`;
+  const query = <T extends Element>(root: ParentNode, sel: string) =>
+    root.querySelector<T>(sel);
+  const el = (tag: string, cls?: string, content?: string) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (content != null) e.textContent = content;
+    return e;
+  };
+  const num = (v: unknown) =>
+    v === null || v === undefined || String(v).trim() === ""
+      ? null
+      : Number.isFinite(Number(v))
+        ? Number(v)
+        : null;
+  const isSafeUrl = (url: string) =>
+    url.startsWith("/") || /^https:\/\//i.test(url);
+  const displayName = (d: Item) =>
+    d.name.toLowerCase().startsWith(d.brand.toLowerCase())
+      ? d.name
+      : `${d.brand} ${d.name}`;
 
-  function initStep4(){
-    const root=document.getElementById("onocra-step4");
-    if(!root || root.dataset.s4Ready==="yes") return;
-    root.dataset.s4Ready="yes";
-    const dataNode=document.querySelector<HTMLScriptElement>("#s4-catalogue");
-    if(!dataNode)return;
-    let all:Item[]=[];
-    try { all=JSON.parse(dataNode.textContent||"[]") as Item[]; } catch { /* show empty state */ }
-    const s=readState(location.search);
+  function initStep4() {
+    const root = document.getElementById("onocra-step4");
+    if (!root || root.dataset.s4Ready === "yes") return;
+    root.dataset.s4Ready = "yes";
+    const dataNode = document.querySelector<HTMLScriptElement>("#s4-catalogue");
+    if (!dataNode) return;
+    let all: Item[] = [];
+    try {
+      all = JSON.parse(dataNode.textContent || "[]") as Item[];
+    } catch {
+      /* show empty state */
+    }
+    const s = readState(location.search);
     // ONOCRA_GALLERY_HANDOFF_V2 — preserve explicit gallery identity and storage.
     const galleryQuery = new URLSearchParams(location.search);
-    const galleryRequested = galleryQuery.get("from")==="gallery" ? resolvePhoneId(galleryQuery.get("model")) : "";
+    const galleryRequested =
+      galleryQuery.get("from") === "gallery"
+        ? resolvePhoneId(galleryQuery.get("model"))
+        : "";
     const galleryStorage = galleryQuery.get("storageGB") || "";
-    const galleryStorageGB = /^\d{1,5}$/.test(galleryStorage) && Number(galleryStorage)>0 ? galleryStorage : "";
-    const markets:Market[]=["US","UK","DE"];
-    const day=new Date().toISOString().slice(0,10);
-    const thisYear=Number(day.slice(0,4));
-    const trackFor=(d:Item):Track=>d.year>=thisYear-1?"new":"refurbished";
-    const prior=s as typeof s & {brands?:string[]; compare?:string[]};
+    const galleryStorageGB =
+      /^\d{1,5}$/.test(galleryStorage) && Number(galleryStorage) > 0
+        ? galleryStorage
+        : "";
+    const markets: Market[] = ["US", "UK", "DE"];
+    const day = new Date().toISOString().slice(0, 10);
+    const thisYear = Number(day.slice(0, 4));
+    const trackFor = (d: Item): Track =>
+      d.year >= thisYear - 1 ? "new" : "refurbished";
+    const prior = s as typeof s & { brands?: string[]; compare?: string[] };
     // Phones only, regardless of obsolete category in an earlier URL.
-    s.cat="phones";
-    const requestedRegion=galleryQuery.get("region") || s.region;
-    let region:Market=markets.includes(requestedRegion as Market)?requestedRegion as Market:"US";
-    let primary="";
-    let additional:string[]=[];
-    type DiscoveryRoute="popular"|"filters";
-    const expanded:Record<DiscoveryRoute,string>={popular:"",filters:""};
-    const openComparison=new Set<string>();
-    let primaryStorageGB=galleryStorageGB;
+    s.cat = "phones";
+    const requestedRegion = galleryQuery.get("region") || s.region;
+    let region: Market = markets.includes(requestedRegion as Market)
+      ? (requestedRegion as Market)
+      : "US";
+    let primary = "";
+    let additional: string[] = [];
+    type DiscoveryRoute = "popular" | "filters";
+    const expanded: Record<DiscoveryRoute, string> = {
+      popular: "",
+      filters: "",
+    };
+    const openComparison = new Set<string>();
+    let primaryStorageGB = galleryStorageGB;
     const POPULAR_BATCH = 10; // Start with ten, reveal ten more on each click.
-    let latestLimit=POPULAR_BATCH;
-    let filteredLimit=8;
-    let lastMatches:Item[]|null=null;
-    let recommendationNote="";
+    let latestLimit = POPULAR_BATCH;
+    let filteredLimit = 8;
+    let lastMatches: Item[] | null = null;
+    let recommendationNote = "";
     type ComparisonScope = "same" | "other" | "mixed";
-    let comparisonScope:ComparisonScope="mixed";
-    let shortlistCache:{key:string;ids:string[]}|null=null;
-    const byId=new Map(all.map(d=>[d.id,d]));
-    const $=<T extends Element>(selector:string)=>query<T>(document,selector)!;
-    const val=(id:string)=>$<HTMLSelectElement>(id).value;
+    let comparisonScope: ComparisonScope = "mixed";
+    let shortlistCache: { key: string; ids: string[] } | null = null;
+    const byId = new Map(all.map(d => [d.id, d]));
+    const $ = <T extends Element>(selector: string) =>
+      query<T>(document, selector)!;
+    const val = (id: string) => $<HTMLSelectElement>(id).value;
 
-    function rawSpec(d:Item,keys:string[]):Spec|undefined{
-      const combined={...(d.specs||{}),...(d.regionalSpecs?.[region]||{})};
-      const norm=(k:string)=>k.toLowerCase().replace(/[^a-z0-9]/g,"");
-      for(const key of keys){
-        const match=Object.entries(combined).find(([k])=>norm(k)===norm(key));
-        if(match?.[1]?.value && !/^(not verified|unknown|n\/a)$/i.test(match[1].value.trim()))return match[1];
-        const fallback=Object.entries(d.specs||{}).find(([k])=>norm(k)===norm(key));
+    function rawSpec(d: Item, keys: string[]): Spec | undefined {
+      const combined = {
+        ...(d.specs || {}),
+        ...(d.regionalSpecs?.[region] || {}),
+      };
+      const norm = (k: string) => k.toLowerCase().replace(/[^a-z0-9]/g, "");
+      for (const key of keys) {
+        const match = Object.entries(combined).find(
+          ([k]) => norm(k) === norm(key)
+        );
+        if (
+          match?.[1]?.value &&
+          !/^(not verified|unknown|n\/a)$/i.test(match[1].value.trim())
+        )
+          return match[1];
+        const fallback = Object.entries(d.specs || {}).find(
+          ([k]) => norm(k) === norm(key)
+        );
         // Local unknown does not erase a documented common model description.
-        if(fallback?.[1]?.value && !/^(not verified|unknown|n\/a)$/i.test(fallback[1].value.trim()))return fallback[1];
+        if (
+          fallback?.[1]?.value &&
+          !/^(not verified|unknown|n\/a)$/i.test(fallback[1].value.trim())
+        )
+          return fallback[1];
       }
       return undefined;
     }
-    const spec=(d:Item,keys:string[])=>rawSpec(d,keys)?.value||"";
-    function releaseDate(d:Item):string|null{
-      const raw=d.releaseDate||spec(d,["releaseDate","release date","release","released","launchDate","launch date","availability date"]);
-      if(!raw)return null;
-      const iso=raw.match(/\b(20\d\d)[\/-](\d{1,2})(?:[\/-](\d{1,2}))?\b/);
-      if(iso){const [_,y,m,day]=iso;const month=Number(m);if(month>=1&&month<=12)return `${y}-${m.padStart(2,"0")}-${(day||"01").padStart(2,"0")}`;}
-      const months:Record<string,number>={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
-      const words=raw.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(?:\d{1,2},?\s+)?(20\d{2})\b/i);
-      if(words){const m=months[words[1].slice(0,3).toLowerCase()];return `${words[2]}-${String(m).padStart(2,"0")}-01`;}
+    const spec = (d: Item, keys: string[]) => rawSpec(d, keys)?.value || "";
+    function releaseDate(d: Item): string | null {
+      const raw =
+        d.releaseDate ||
+        spec(d, [
+          "releaseDate",
+          "release date",
+          "release",
+          "released",
+          "launchDate",
+          "launch date",
+          "availability date",
+        ]);
+      if (!raw) return null;
+      const iso = raw.match(/\b(20\d\d)[\/-](\d{1,2})(?:[\/-](\d{1,2}))?\b/);
+      if (iso) {
+        const [_, y, m, day] = iso;
+        const month = Number(m);
+        if (month >= 1 && month <= 12)
+          return `${y}-${m.padStart(2, "0")}-${(day || "01").padStart(2, "0")}`;
+      }
+      const months: Record<string, number> = {
+        jan: 1,
+        feb: 2,
+        mar: 3,
+        apr: 4,
+        may: 5,
+        jun: 6,
+        jul: 7,
+        aug: 8,
+        sep: 9,
+        oct: 10,
+        nov: 11,
+        dec: 12,
+      };
+      const words = raw.match(
+        /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(?:\d{1,2},?\s+)?(20\d{2})\b/i
+      );
+      if (words) {
+        const m = months[words[1].slice(0, 3).toLowerCase()];
+        return `${words[2]}-${String(m).padStart(2, "0")}-01`;
+      }
       return null;
     }
-    function eligible(d:Item){
-      if(d.category!=="phones"||!Number.isInteger(d.year)||d.year>thisYear||/forecast|rumou?r|unreleased/i.test(d.catalogueRole||""))return false;
-      if(d.v19Target)return d.v19Reference===true||d.v19Primary===true;
-      if(d.year<2023)return false;
-      if(d.year>=2024)return true;
-      const date=releaseDate(d);return !!date&&date>=MIN_DATE;
+    function eligible(d: Item) {
+      if (
+        d.category !== "phones" ||
+        !Number.isInteger(d.year) ||
+        d.year > thisYear ||
+        /forecast|rumou?r|unreleased/i.test(d.catalogueRole || "")
+      )
+        return false;
+      if (d.v19Target) return d.v19Reference === true || d.v19Primary === true;
+      if (d.year < 2023) return false;
+      if (d.year >= 2024) return true;
+      const date = releaseDate(d);
+      return !!date && date >= MIN_DATE;
     }
-    const inventory=all.filter(eligible);
-    const popularInventory=inventory.filter(d=>!d.v19Target||d.v19Primary===true);
-    const primaryIds=new Set(inventory.map(d=>d.id));
-    const comparisonInventory=inventory;
-    const comparisonIds=new Set(comparisonInventory.map(d=>d.id));
-    const references=(d:Item)=> (d.b44?.[region]?.rows||[]).filter(r=>
-      r.track===trackFor(d)&&r.currency===regionInfo(region).currency&&r.observedOn<=r.checkedOn&&r.checkedOn<=day&&day<=r.validThrough);
+    const inventory = all.filter(eligible);
+    const popularInventory = inventory.filter(
+      d => !d.v19Target || d.v19Primary === true
+    );
+    const primaryIds = new Set(inventory.map(d => d.id));
+    const comparisonInventory = inventory;
+    const comparisonIds = new Set(comparisonInventory.map(d => d.id));
+    const references = (d: Item) =>
+      (d.b44?.[region]?.rows || []).filter(
+        r =>
+          r.track === trackFor(d) &&
+          r.currency === regionInfo(region).currency &&
+          r.observedOn <= r.checkedOn &&
+          r.checkedOn <= day &&
+          day <= r.validThrough
+      );
     // ONOCRA_B50_LOCAL_BUYING_BUDGET: comparison-only overseas estimates never qualify as local buying-budget evidence.
-    const matchingPrices=(d:Item,storageMin:number|null=null,exactStorage:number|null=null)=>
-      references(d).filter(r=>(s.mode!=="match"||r.kind!=="overseas-converted")&&(storageMin===null||r.storageGB>=storageMin)&&(exactStorage===null||r.storageGB===exactStorage)).sort((a,b)=>a.amount-b.amount||a.storageGB-b.storageGB);
-    const price=(d:Item)=>matchingPrices(d,null,d.id===primary?num(primaryStorageGB):null)[0]?.amount;
-    const activeBudget=()=>num(val("#s4-price"));
-    const money=(n:number)=>new Intl.NumberFormat("en",{style:"currency",currency:regionInfo(region).currency,maximumFractionDigits:2}).format(n);
-    const storageLabel=(n:number)=>n>=1024&&n%1024===0?`${n/1024} TB (${n.toLocaleString("en-US")} GB)`:`${n} GB`;
-    const priceKind=(r:PriceRow)=>r.kind==="manufacturer-new"?"Manufacturer reference":r.kind==="local-single-source"?"Single-seller indicative reference":"Estimated overseas equivalent · comparison only";
-    const verify=(d:Item,storageMin:number|null=null)=>{
-      const exact=d.id===primary?num(primaryStorageGB):null;
-      const p=matchingPrices(d,storageMin,exact)[0];
-      if(p)return `${exact!==null?"":"From "}${money(p.amount)} · ${storageLabel(p.storageGB)}${p.ramGB?" / "+p.ramGB+" GB RAM":""} · ${priceKind(p)} · checked ${p.checkedOn}`;
-      const expired=(d.b44?.[region]?.rows||[]).some(r=>r.track===trackFor(d)&&r.validThrough<day&&(exact===null||r.storageGB===exact)&&(storageMin===null||r.storageGB>=storageMin));
-      return expired?"Price awaiting refresh":`Current ${regionInfo(region).currency} reference not verified`;
+    const matchingPrices = (
+      d: Item,
+      storageMin: number | null = null,
+      exactStorage: number | null = null
+    ) =>
+      references(d)
+        .filter(
+          r =>
+            (s.mode !== "match" || r.kind !== "overseas-converted") &&
+            (storageMin === null || r.storageGB >= storageMin) &&
+            (exactStorage === null || r.storageGB === exactStorage)
+        )
+        .sort((a, b) => a.amount - b.amount || a.storageGB - b.storageGB);
+    const price = (d: Item) =>
+      matchingPrices(
+        d,
+        null,
+        d.id === primary ? num(primaryStorageGB) : null
+      )[0]?.amount;
+    const activeBudget = () => num(val("#s4-price"));
+    const money = (n: number) =>
+      new Intl.NumberFormat("en", {
+        style: "currency",
+        currency: regionInfo(region).currency,
+        maximumFractionDigits: 2,
+      }).format(n);
+    const storageLabel = (n: number) =>
+      n >= 1024 && n % 1024 === 0
+        ? `${n / 1024} TB (${n.toLocaleString("en-US")} GB)`
+        : `${n} GB`;
+    const priceKind = (r: PriceRow) =>
+      r.kind === "manufacturer-new"
+        ? "Manufacturer reference"
+        : r.kind === "local-single-source"
+          ? "Single-seller indicative reference"
+          : "Estimated overseas equivalent · comparison only";
+    const verify = (d: Item, storageMin: number | null = null) => {
+      const exact = d.id === primary ? num(primaryStorageGB) : null;
+      const p = matchingPrices(d, storageMin, exact)[0];
+      if (p)
+        return `${exact !== null ? "" : "From "}${money(p.amount)} · ${storageLabel(p.storageGB)}${p.ramGB ? " / " + p.ramGB + " GB RAM" : ""} · ${priceKind(p)} · checked ${p.checkedOn}`;
+      const expired = (d.b44?.[region]?.rows || []).some(
+        r =>
+          r.track === trackFor(d) &&
+          r.validThrough < day &&
+          (exact === null || r.storageGB === exact) &&
+          (storageMin === null || r.storageGB >= storageMin)
+      );
+      return expired
+        ? "Price awaiting refresh"
+        : `Current ${regionInfo(region).currency} reference not verified`;
     };
-    const photo=(d:Item)=>[...(Array.isArray(d.images)?d.images:[]),...(d.image?[d.image]:[])].find(url=>typeof url==="string"&&isSafeUrl(url));
-    function picture(d:Item,cls="s4-photo"){
-      const wrap=el("div",cls);const url=photo(d);if(!url){wrap.append(el("span","s4-no-photo","Photo pending"));return wrap;}
-      const img=document.createElement("img");img.src=url;img.alt=`${displayName(d)} product photograph`;img.loading="lazy";img.addEventListener("error",()=>{wrap.replaceChildren(el("span","s4-no-photo","Photo unavailable"));});wrap.append(img);return wrap;
+    const photo = (d: Item) =>
+      [
+        ...(Array.isArray(d.images) ? d.images : []),
+        ...(d.image ? [d.image] : []),
+      ].find(url => typeof url === "string" && isSafeUrl(url));
+    function picture(d: Item, cls = "s4-photo") {
+      const wrap = el("div", cls);
+      const url = photo(d);
+      if (!url) {
+        wrap.append(el("span", "s4-no-photo", "Photo pending"));
+        return wrap;
+      }
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = `${displayName(d)} product photograph`;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        wrap.replaceChildren(el("span", "s4-no-photo", "Photo unavailable"));
+      });
+      wrap.append(img);
+      return wrap;
     }
-    function approvedSpec(d:Item,f:Spec|undefined):boolean{
-      return !!f?.value && /^https:\/\//i.test(f.source||"") &&
-        (f.kind==="manufacturer"||f.kind==="independent") && !f.researchOnly &&
-        (d.v19Target?f.publicationApproved===true:f.publicationApproved!==false);
+    function approvedSpec(d: Item, f: Spec | undefined): boolean {
+      return (
+        !!f?.value &&
+        /^https:\/\//i.test(f.source || "") &&
+        (f.kind === "manufacturer" || f.kind === "independent") &&
+        !f.researchOnly &&
+        (d.v19Target
+          ? f.publicationApproved === true
+          : f.publicationApproved !== false)
+      );
     }
-    const specKeys:Record<FilterKey,string[]>={
-      ram:["ram","memory","memory ram"],storage:["storage","rom","internal storage","memory storage"],
-      battery:["battery","batteryCapacity","battery capacity"],screen:["display","screen","screen size","display size"],
-      camera:["cameras","camera","rear camera","main camera"]
+    const specKeys: Record<FilterKey, string[]> = {
+      ram: ["ram", "memory", "memory ram"],
+      storage: ["storage", "rom", "internal storage", "memory storage"],
+      battery: ["battery", "batteryCapacity", "battery capacity"],
+      screen: ["display", "screen", "screen size", "display size"],
+      camera: ["cameras", "camera", "rear camera", "main camera"],
     };
-    function discoverySpec(d:Item,f:Spec|undefined):f is Spec{
-      if(f&&approvedSpec(d,f))return true;
+    function discoverySpec(d: Item, f: Spec | undefined): f is Spec {
+      if (f && approvedSpec(d, f)) return true;
       // Samsung reference text is already shown in the Gallery. It may be used
       // for model discovery, never as verified regional SKU or scoring evidence.
-      if(d.brand!=="Samsung"||!f?.value||f.kind!=="manufacturer"||!f.researchOnly)return false;
-      try {const u=new URL(f.source||"");return u.protocol==="https:"&&(u.hostname==="samsung.com"||u.hostname.endsWith(".samsung.com"));}catch{return false;}
+      if (
+        d.brand !== "Samsung" ||
+        !f?.value ||
+        f.kind !== "manufacturer" ||
+        !f.researchOnly
+      )
+        return false;
+      try {
+        const u = new URL(f.source || "");
+        return (
+          u.protocol === "https:" &&
+          (u.hostname === "samsung.com" || u.hostname.endsWith(".samsung.com"))
+        );
+      } catch {
+        return false;
+      }
     }
-    const uniqueNumbers=(values:number[])=>[...new Set(values.filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b);
-    function capacityValues(text:string,ram=false):number[]{
+    const uniqueNumbers = (values: number[]) =>
+      [...new Set(values.filter(n => Number.isFinite(n) && n > 0))].sort(
+        (a, b) => a - b
+      );
+    function capacityValues(text: string, ram = false): number[] {
       // "128 / 256 / 512 GB" has a shared unit. Exclude microSD expansion and
       // parenthetical storage in RAM fields, e.g. 8 GB (128 GB); 12 GB (...).
-      const clean=(ram?text.replace(/\([^)]*\)/g,""):text.split(/(?:micro\s*sd|expandable|external storage)/i)[0]).replace(/\b([12]),(0\d{2})\s*(?=GB\b)/gi,"$1$2 ");
-      const values:number[]=[];
-      for(const m of clean.matchAll(/((?:\d+(?:\.\d+)?\s*[/,]\s*)*\d+(?:\.\d+)?)\s*(GB|TB)\b/gi)){
-        const unit=m[2].toUpperCase()==="TB"?1024:1;
-        for(const n of m[1].split(/[/,]/))values.push(Number(n.trim())*unit);
+      const clean = (
+        ram
+          ? text.replace(/\([^)]*\)/g, "")
+          : text.split(/(?:micro\s*sd|expandable|external storage)/i)[0]
+      ).replace(/\b([12]),(0\d{2})\s*(?=GB\b)/gi, "$1$2 ");
+      const values: number[] = [];
+      for (const m of clean.matchAll(
+        /((?:\d+(?:\.\d+)?\s*[/,]\s*)*\d+(?:\.\d+)?)\s*(GB|TB)\b/gi
+      )) {
+        const unit = m[2].toUpperCase() === "TB" ? 1024 : 1;
+        for (const n of m[1].split(/[/,]/))
+          values.push(Number(n.trim()) * unit);
       }
-      return uniqueNumbers(values.filter(n=>!ram||n<=128));
+      return uniqueNumbers(values.filter(n => !ram || n <= 128));
     }
-    function valuesFromSpec(field:Spec,key:FilterKey):number[]{
-      const value=field.value;
-      if(key==="ram"||key==="storage")return capacityValues(value,key==="ram");
-      if(key==="battery"){
+    function valuesFromSpec(field: Spec, key: FilterKey): number[] {
+      const value = field.value;
+      if (key === "ram" || key === "storage")
+        return capacityValues(value, key === "ram");
+      if (key === "battery") {
         // Prefer the documented typical capacity, not the separately rated value.
-        const match=value.match(/(\d[\d,]*)\s*mAh\b/i);return match?[Number(match[1].replace(/,/g,""))]:[];
+        const match = value.match(/(\d[\d,]*)\s*mAh\b/i);
+        return match ? [Number(match[1].replace(/,/g, ""))] : [];
       }
-      if(key==="screen"){
-        const main=value.split(/;|\bcover\b|\bouter\b/i)[0];
-        const m=main.match(/(\d+(?:\.\d+)?)\s*[-‑–—]?\s*(?:inches|inch|in\b|[″”"])/i);return m?[Number(m[1])]:[];
+      if (key === "screen") {
+        const main = value.split(/;|\bcover\b|\bouter\b/i)[0];
+        const m = main.match(
+          /(\d+(?:\.\d+)?)\s*[-‑–—]?\s*(?:inches|inch|in\b|[″”"])/i
+        );
+        return m ? [Number(m[1])] : [];
       }
       // Main rear camera only, not a front camera or a telephoto/ultrawide
       // value. MP is resolution, not a measure of photo quality.
-      const explicit=value.match(/(\d+(?:\.\d+)?)\s*MP\s*(?:main|wide\b|fusion\b|rear\b)/i);
-      if(explicit)return [Number(explicit[1])];
-      const rear=value.split(/;|\bfront\b|\bselfie\b/i)[0];
-      const first=rear.match(/(\d+(?:\.\d+)?)\s*MP\b/i);
-      return first&&!/ultra\s*-?wide|telephoto|front|selfie/i.test(rear.slice(0,(first.index||0)+first[0].length))?[Number(first[1])]:[];
+      const explicit = value.match(
+        /(\d+(?:\.\d+)?)\s*MP\s*(?:main|wide\b|fusion\b|rear\b)/i
+      );
+      if (explicit) return [Number(explicit[1])];
+      const rear = value.split(/;|\bfront\b|\bselfie\b/i)[0];
+      const first = rear.match(/(\d+(?:\.\d+)?)\s*MP\b/i);
+      return first &&
+        !/ultra\s*-?wide|telephoto|front|selfie/i.test(
+          rear.slice(0, (first.index || 0) + first[0].length)
+        )
+        ? [Number(first[1])]
+        : [];
     }
-    function dataValues(d:Item,key:FilterKey):number[]{
-      const field=rawSpec(d,specKeys[key]);
-      const observed=discoverySpec(d,field)?valuesFromSpec(field,key):[];
+    function dataValues(d: Item, key: FilterKey): number[] {
+      const field = rawSpec(d, specKeys[key]);
+      const observed = discoverySpec(d, field)
+        ? valuesFromSpec(field, key)
+        : [];
       // Manufacturer-published B44 internal storage, not removable storage.
-      return uniqueNumbers(key==="storage"?[...observed,...(d.b44?.[region]?.storage||[])]:observed);
+      return uniqueNumbers(
+        key === "storage"
+          ? [...observed, ...(d.b44?.[region]?.storage || [])]
+          : observed
+      );
     }
-    function dataNumber(d:Item,key:FilterKey):number|null{
-      const values=dataValues(d,key);return values.length?Math.max(...values):null;
+    function dataNumber(d: Item, key: FilterKey): number | null {
+      const values = dataValues(d, key);
+      return values.length ? Math.max(...values) : null;
     }
     // Only explicitly recorded model/network evidence is sufficient for 5G filtering.
     // Source-market descriptions do not confirm a local SKU. Missing 5G is not "No".
-    function supports5g(d:Item):"yes"|"no"|"unknown"{
+    function supports5g(d: Item): "yes" | "no" | "unknown" {
       // Target brands require documented source-linked network evidence.
-      if(d.v19Target){
-        const field=rawSpec(d,["5g","network","connectivity","cellular"]);
-        if(!discoverySpec(d,field))return "unknown";
-        if(/\b(?:no[ -]?5g|non[ -]?5g|4g\s+only|lte\s+only)\b/i.test(field.value))return "no";
-        return /\b5g\b/i.test(field.value)?"yes":"unknown";
+      if (d.v19Target) {
+        const field = rawSpec(d, ["5g", "network", "connectivity", "cellular"]);
+        if (!discoverySpec(d, field)) return "unknown";
+        if (
+          /\b(?:no[ -]?5g|non[ -]?5g|4g\s+only|lte\s+only)\b/i.test(field.value)
+        )
+          return "no";
+        return /\b5g\b/i.test(field.value) ? "yes" : "unknown";
       }
-      if(typeof d.fiveG === "boolean")return d.fiveG?"yes":"no";
-      if(typeof d.fiveG === "string"){
-        const flag=d.fiveG.trim().toLowerCase();
-        if(["yes","true","supported","5g","5g supported"].includes(flag))return "yes";
-        if(["no","false","unsupported","not supported","non-5g"].includes(flag))return "no";
+      if (typeof d.fiveG === "boolean") return d.fiveG ? "yes" : "no";
+      if (typeof d.fiveG === "string") {
+        const flag = d.fiveG.trim().toLowerCase();
+        if (["yes", "true", "supported", "5g", "5g supported"].includes(flag))
+          return "yes";
+        if (
+          ["no", "false", "unsupported", "not supported", "non-5g"].includes(
+            flag
+          )
+        )
+          return "no";
       }
-      const variant=d.regionalVariants?.[region];
-      if(typeof variant?.fiveG === "boolean")return variant.fiveG?"yes":"no";
-      if(typeof variant?.supports5G === "boolean")return variant.supports5G?"yes":"no";
-      const combined={...(d.specs||{}),...(d.regionalSpecs?.[region]||{})};
-      const fields=["5g","5g support","5gSupport","network","networks","network support","connectivity","cellular","technology","mobile network"];
-      const norm=(name:string)=>name.toLowerCase().replace(/[^a-z0-9]/g,"");
-      const wanted=new Set(fields.map(norm));
-      const recorded=Object.entries(combined)
-        .filter(([key,value])=>wanted.has(norm(key)) && approvedSpec(d,value))
-        .map(([,value])=>value.value);
-      const values=[...recorded,d.network,d.fiveG,variant?.network,variant?.networks,variant?.connectivity]
-        .filter((v):v is string=>typeof v==="string" && !!v.trim());
-      for(const value of values){
-        if(/\b(?:no[ -]?5g|without[ -]?5g|5g\s*[:=]\s*(?:no|false|unsupported)|5g\s+(?:not supported|unavailable)|non[ -]?5g|4g\s+only|lte\s+only)\b/i.test(value))return "no";
-        if(/\b(?:5g|nr\s*bands?|5g\s*nr)\b/i.test(value))return "yes";
+      const variant = d.regionalVariants?.[region];
+      if (typeof variant?.fiveG === "boolean")
+        return variant.fiveG ? "yes" : "no";
+      if (typeof variant?.supports5G === "boolean")
+        return variant.supports5G ? "yes" : "no";
+      const combined = {
+        ...(d.specs || {}),
+        ...(d.regionalSpecs?.[region] || {}),
+      };
+      const fields = [
+        "5g",
+        "5g support",
+        "5gSupport",
+        "network",
+        "networks",
+        "network support",
+        "connectivity",
+        "cellular",
+        "technology",
+        "mobile network",
+      ];
+      const norm = (name: string) =>
+        name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const wanted = new Set(fields.map(norm));
+      const recorded = Object.entries(combined)
+        .filter(
+          ([key, value]) => wanted.has(norm(key)) && approvedSpec(d, value)
+        )
+        .map(([, value]) => value.value);
+      const values = [
+        ...recorded,
+        d.network,
+        d.fiveG,
+        variant?.network,
+        variant?.networks,
+        variant?.connectivity,
+      ].filter((v): v is string => typeof v === "string" && !!v.trim());
+      for (const value of values) {
+        if (
+          /\b(?:no[ -]?5g|without[ -]?5g|5g\s*[:=]\s*(?:no|false|unsupported)|5g\s+(?:not supported|unavailable)|non[ -]?5g|4g\s+only|lte\s+only)\b/i.test(
+            value
+          )
+        )
+          return "no";
+        if (/\b(?:5g|nr\s*bands?|5g\s*nr)\b/i.test(value)) return "yes";
       }
       return "unknown";
     }
-    function miniSpecRows(d:Item){
-      const aliases:[string,string[]][]=[
-        ["Display",["display","screen"]],["Chipset",["chipset","processor","chip","soc"]],
-        ["RAM",["ram","memory"]],["Storage",["storage","rom","internal storage"]],
-        ["Camera",["cameras","camera","rear camera","main camera"]],
-        ["Battery",["battery","battery capacity"]],["Charging",["charging"]],["Refresh rate",["refresh","refresh rate"]],["5G / network",["5g","network","connectivity"]],
+    function miniSpecRows(d: Item) {
+      const aliases: [string, string[]][] = [
+        ["Display", ["display", "screen"]],
+        ["Chipset", ["chipset", "processor", "chip", "soc"]],
+        ["RAM", ["ram", "memory"]],
+        ["Storage", ["storage", "rom", "internal storage"]],
+        ["Camera", ["cameras", "camera", "rear camera", "main camera"]],
+        ["Battery", ["battery", "battery capacity"]],
+        ["Charging", ["charging"]],
+        ["Refresh rate", ["refresh", "refresh rate"]],
+        ["5G / network", ["5g", "network", "connectivity"]],
       ];
-      const table=el("dl","s4-spec-grid");
-      for(const [name,keys] of aliases){
-        const field=rawSpec(d,keys);
-        const documented=discoverySpec(d,field);
-        const storage=name==="Storage"?d.b44?.[region]?.storage||[]:[];
-        const status=documented&&field.researchOnly?` · research reference (${field.sourceScope||"source market"}); local SKU pending`:"";
-        const dt=el("dt","",name),dd=el("dd","",documented?field.value+status:storage.length?storage.map(storageLabel).join(" / ")+" · B48 manufacturer-listed options; local stock not confirmed":"Not verified");
-        if(documented&&/^https:\/\//i.test(field.source||"")){const link=el("a","s4-spec-source","Source") as HTMLAnchorElement;link.href=field.source!;link.target="_blank";link.rel="noopener noreferrer";dd.append(" · ",link);}
-        table.append(dt,dd);
+      const table = el("dl", "s4-spec-grid");
+      for (const [name, keys] of aliases) {
+        const field = rawSpec(d, keys);
+        const documented = discoverySpec(d, field);
+        const storage =
+          name === "Storage" ? d.b44?.[region]?.storage || [] : [];
+        const status =
+          documented && field.researchOnly
+            ? ` · research reference (${field.sourceScope || "source market"}); local SKU pending`
+            : "";
+        const dt = el("dt", "", name),
+          dd = el(
+            "dd",
+            "",
+            documented
+              ? field.value + status
+              : storage.length
+                ? storage.map(storageLabel).join(" / ") +
+                  " · B48 manufacturer-listed options; local stock not confirmed"
+                : "Not verified"
+          );
+        if (documented && /^https:\/\//i.test(field.source || "")) {
+          const link = el("a", "s4-spec-source", "Source") as HTMLAnchorElement;
+          link.href = field.source!;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          dd.append(" · ", link);
+        }
+        table.append(dt, dd);
       }
-      const regionalStorage=d.b44?.[region]?.storage||[];
-      if(regionalStorage.length){
-        table.append(el("dt","","B48 storage options"),el("dd","",regionalStorage.map(storageLabel).join(" / ")+" · published options; local availability not confirmed"));
+      const regionalStorage = d.b44?.[region]?.storage || [];
+      if (regionalStorage.length) {
+        table.append(
+          el("dt", "", "B48 storage options"),
+          el(
+            "dd",
+            "",
+            regionalStorage.map(storageLabel).join(" / ") +
+              " · published options; local availability not confirmed"
+          )
+        );
       }
       return table;
     }
-    function openDetails(d:Item,route:DiscoveryRoute){
-      const panel=el("div","s4-expanded");const body=el("div","s4-expanded-body");body.append(picture(d));
-      const info=el("div","s4-model-data");info.append(el("h3","",displayName(d)),miniSpecRows(d));
-      info.append(el("p","s4-price-note",verify(d,route==="filters"?num(val("#s4-storage")):null)));
-      if(d.v19Target)info.append(el("p","s4-evidence-note",d.brand==="Samsung"?"Manufacturer source-market reference; local configuration, stock and scores pending.":"Manufacturer specifications; local stock and independent comparisons pending."));
-      const button=el("button","s4-action s4-primary-action",primary===d.id?"✓ Selected as primary":"+ Set as primary phone") as HTMLButtonElement;
-      button.type="button";button.dataset.primary=d.id;button.dataset.route=route;info.append(button);body.append(info);panel.append(body);return panel;
+    function openDetails(d: Item, route: DiscoveryRoute) {
+      const panel = el("div", "s4-expanded");
+      const body = el("div", "s4-expanded-body");
+      body.append(picture(d));
+      const info = el("div", "s4-model-data");
+      info.append(el("h3", "", displayName(d)), miniSpecRows(d));
+      info.append(
+        el(
+          "p",
+          "s4-price-note",
+          verify(d, route === "filters" ? num(val("#s4-storage")) : null)
+        )
+      );
+      if (d.v19Target)
+        info.append(
+          el(
+            "p",
+            "s4-evidence-note",
+            d.brand === "Samsung"
+              ? "Manufacturer source-market reference; local configuration, stock and scores pending."
+              : "Manufacturer specifications; local stock and independent comparisons pending."
+          )
+        );
+      const button = el(
+        "button",
+        "s4-action s4-primary-action",
+        primary === d.id ? "✓ Selected as primary" : "+ Set as primary phone"
+      ) as HTMLButtonElement;
+      button.type = "button";
+      button.dataset.primary = d.id;
+      button.dataset.route = route;
+      info.append(button);
+      body.append(info);
+      panel.append(body);
+      return panel;
     }
-    function row(d:Item,position:number,route:DiscoveryRoute){
-      const openId=expanded[route];
-      const wrap=el("div","s4-model-row");
-      const btn=el("button","s4-model-toggle") as HTMLButtonElement;btn.type="button";btn.dataset.expand=d.id;btn.dataset.route=route;btn.setAttribute("aria-expanded",String(openId===d.id));
-      btn.append(el("span","s4-rank",String(position)),el("span","s4-row-name",displayName(d)),el("span","s4-row-year",String(d.year)),el("span","s4-row-views",verifiedViews(d)?(d.popularity7d||0).toLocaleString("en-US"):"—"),el("span","s4-arrow",openId===d.id?"⌃":"⌄"));
-      wrap.append(btn);if(openId===d.id)wrap.append(openDetails(d,route));return wrap;
+    function row(d: Item, position: number, route: DiscoveryRoute) {
+      const openId = expanded[route];
+      const wrap = el("div", "s4-model-row");
+      const btn = el("button", "s4-model-toggle") as HTMLButtonElement;
+      btn.type = "button";
+      btn.dataset.expand = d.id;
+      btn.dataset.route = route;
+      btn.setAttribute("aria-expanded", String(openId === d.id));
+      btn.append(
+        el("span", "s4-rank", String(position)),
+        el("span", "s4-row-name", displayName(d)),
+        el("span", "s4-row-year", String(d.year)),
+        el(
+          "span",
+          "s4-row-views",
+          verifiedViews(d) ? (d.popularity7d || 0).toLocaleString("en-US") : "—"
+        ),
+        el("span", "s4-arrow", openId === d.id ? "⌃" : "⌄")
+      );
+      wrap.append(btn);
+      if (openId === d.id) wrap.append(openDetails(d, route));
+      return wrap;
     }
     // When verified ONOCRA analytics is connected, measured 7d popularity can
     // be sorted first; otherwise we rank visibly by recency, not fake hits.
-    const verifiedViews=(d:Item)=>typeof d.popularity7d==="number"&&d.popularity7d>=0&&!!d.popularitySource;
-    function sortLatest(items:Item[]){
-      return [...items].sort((a,b)=>{
-        if(verifiedViews(a)!==verifiedViews(b))return verifiedViews(a)?-1:1;
-        if(verifiedViews(a)&&verifiedViews(b))return (b.popularity7d||0)-(a.popularity7d||0)||b.year-a.year;
-        return b.year-a.year || displayName(a).localeCompare(displayName(b));
+    const verifiedViews = (d: Item) =>
+      typeof d.popularity7d === "number" &&
+      d.popularity7d >= 0 &&
+      !!d.popularitySource;
+    function sortLatest(items: Item[]) {
+      return [...items].sort((a, b) => {
+        if (verifiedViews(a) !== verifiedViews(b))
+          return verifiedViews(a) ? -1 : 1;
+        if (verifiedViews(a) && verifiedViews(b))
+          return (
+            (b.popularity7d || 0) - (a.popularity7d || 0) || b.year - a.year
+          );
+        return b.year - a.year || displayName(a).localeCompare(displayName(b));
       });
     }
-    function renderPopular(){const rootList=$<HTMLElement>("#s4-popular-list");rootList.replaceChildren();const ranked=sortLatest(popularInventory);
-      const shown=ranked.slice(0,latestLimit);if(!shown.length)rootList.append(el("p","s4-empty","No release-eligible phone records found."));
-      shown.forEach((d,i)=>rootList.append(row(d,i+1,"popular")));
-      const remaining=Math.max(0,ranked.length-shown.length);
-      const more=$<HTMLButtonElement>("#s4-more-popular");
-      more.hidden=remaining===0;
-      more.textContent=`Show next ${Math.min(POPULAR_BATCH,remaining)} phones ↓`;
-      $<HTMLButtonElement>("#s4-less-popular").hidden=shown.length<=POPULAR_BATCH;
+    function renderPopular() {
+      const rootList = $<HTMLElement>("#s4-popular-list");
+      rootList.replaceChildren();
+      const ranked = sortLatest(popularInventory);
+      const shown = ranked.slice(0, latestLimit);
+      if (!shown.length)
+        rootList.append(
+          el("p", "s4-empty", "No release-eligible phone records found.")
+        );
+      shown.forEach((d, i) => rootList.append(row(d, i + 1, "popular")));
+      const remaining = Math.max(0, ranked.length - shown.length);
+      const more = $<HTMLButtonElement>("#s4-more-popular");
+      more.hidden = remaining === 0;
+      more.textContent = `Show next ${Math.min(POPULAR_BATCH, remaining)} phones ↓`;
+      $<HTMLButtonElement>("#s4-less-popular").hidden =
+        shown.length <= POPULAR_BATCH;
     }
-    function setOptions(id:string,options:HTMLOptionElement[],preserve=true){
-      const ctrl=$<HTMLSelectElement>(id);
-      const old=ctrl.value;
+    function setOptions(
+      id: string,
+      options: HTMLOptionElement[],
+      preserve = true
+    ) {
+      const ctrl = $<HTMLSelectElement>(id);
+      const old = ctrl.value;
       ctrl.replaceChildren(...options);
-      ctrl.disabled=false;
-      if(preserve&&options.some(o=>o.value===old))ctrl.value=old;
+      ctrl.disabled = false;
+      if (preserve && options.some(o => o.value === old)) ctrl.value = old;
     }
-    function optionList(id:string,values:number[],suffix:string){
-      setOptions(id,[new Option("Any",""),...values.map(n=>new Option(id==="#s4-storage"?storageLabel(n):`${n.toLocaleString("en-US")}${suffix}`,String(n)))]);
+    function optionList(id: string, values: number[], suffix: string) {
+      setOptions(id, [
+        new Option("Any", ""),
+        ...values.map(
+          n =>
+            new Option(
+              id === "#s4-storage"
+                ? storageLabel(n)
+                : `${n.toLocaleString("en-US")}${suffix}`,
+              String(n)
+            )
+        ),
+      ]);
     }
-    function fillFilterChoices(){
+    function fillFilterChoices() {
       // Stable thresholds come from the complete eligible catalogue, not the
       // result set, the first model, the chosen brand or an applied price cap.
-      const years=[...new Set(inventory.map(d=>d.year))].sort((a,b)=>b-a);
-      setOptions("#s4-year",[new Option("All eligible years",""),...years.map(y=>new Option(String(y),String(y)))]);
-      const choices:{id:string;key:FilterKey;unit:string}[]=[
-        {id:"#s4-ram",key:"ram",unit:" GB"},{id:"#s4-storage",key:"storage",unit:" GB"},
-        {id:"#s4-battery",key:"battery",unit:" mAh"},{id:"#s4-screen",key:"screen",unit:'"'},
-        {id:"#s4-camera",key:"camera",unit:" MP"},
+      const years = [...new Set(inventory.map(d => d.year))].sort(
+        (a, b) => b - a
+      );
+      setOptions("#s4-year", [
+        new Option("All eligible years", ""),
+        ...years.map(y => new Option(String(y), String(y))),
+      ]);
+      const choices: { id: string; key: FilterKey; unit: string }[] = [
+        { id: "#s4-ram", key: "ram", unit: " GB" },
+        { id: "#s4-storage", key: "storage", unit: " GB" },
+        { id: "#s4-battery", key: "battery", unit: " mAh" },
+        { id: "#s4-screen", key: "screen", unit: '"' },
+        { id: "#s4-camera", key: "camera", unit: " MP" },
       ];
-      for(const c of choices){
+      for (const c of choices) {
         // All recorded capacities/thresholds from the supported regional
         // catalogue, plus the requested 2 GB RAM minimum; missing values are not invented.
-        const options=inventory.flatMap(d=>dataValues(d,c.key));
-        const fullRange=uniqueNumbers(c.key==="ram"?[2,...options]:options);
-        optionList(c.id,fullRange,c.unit);
+        const options = inventory.flatMap(d => dataValues(d, c.key));
+        const fullRange = uniqueNumbers(
+          c.key === "ram" ? [2, ...options] : options
+        );
+        optionList(c.id, fullRange, c.unit);
       }
-      $<HTMLSelectElement>("#s4-5g").disabled=false;
+      $<HTMLSelectElement>("#s4-5g").disabled = false;
     }
-    function markSelectedSpecOptions(){
-      const selected=[primary,...additional].map(id=>byId.get(id)).filter((d):d is Item=>!!d);
-      const controls:[string,FilterKey,string][]=[
-        ["#s4-ram","ram"," GB"],["#s4-storage","storage"," GB"],
-        ["#s4-battery","battery"," mAh"],["#s4-screen","screen",'"'],["#s4-camera","camera"," MP"]
+    function markSelectedSpecOptions() {
+      const selected = [primary, ...additional]
+        .map(id => byId.get(id))
+        .filter((d): d is Item => !!d);
+      const controls: [string, FilterKey, string][] = [
+        ["#s4-ram", "ram", " GB"],
+        ["#s4-storage", "storage", " GB"],
+        ["#s4-battery", "battery", " mAh"],
+        ["#s4-screen", "screen", '"'],
+        ["#s4-camera", "camera", " MP"],
       ];
-      for(const [id,key,suffix] of controls){
-        const ctrl=$<HTMLSelectElement>(id);
-        const known=new Set(selected.flatMap(d=>dataValues(d,key)));
-        for(const option of Array.from(ctrl.options)){
-          const n=num(option.value);
-          if(n===null)continue;
-          const label=key==="storage"?storageLabel(n):n.toLocaleString("en-US")+suffix;
-          option.textContent=label+(known.has(n)?" · selected":"");
+      for (const [id, key, suffix] of controls) {
+        const ctrl = $<HTMLSelectElement>(id);
+        const known = new Set(selected.flatMap(d => dataValues(d, key)));
+        for (const option of Array.from(ctrl.options)) {
+          const n = num(option.value);
+          if (n === null) continue;
+          const label =
+            key === "storage"
+              ? storageLabel(n)
+              : n.toLocaleString("en-US") + suffix;
+          option.textContent = label + (known.has(n) ? " · selected" : "");
         }
       }
     }
-    function fillPrice(preserve=true){
-      const max=inventory.flatMap(d=>matchingPrices(d)).reduce((m,r)=>Math.max(m,r.amount),0);
-      const caps=uniqueNumbers([300,600,1000,1500,2000,2500,3000,4000,...(max>4000?[Math.ceil(max/500)*500]:[])]);
-      setOptions("#s4-price",[new Option("Any price / awaiting refresh",""),new Option(s.mode==="match"?"Current local price references only":"Current B48 references only","verified"),...caps.map(n=>new Option(`Up to ${money(n)}`,String(n)))],preserve);
-      $<HTMLElement>("#s4-currency").textContent=`(${regionInfo(region).currency})`;
+    function fillPrice(preserve = true) {
+      const max = inventory
+        .flatMap(d => matchingPrices(d))
+        .reduce((m, r) => Math.max(m, r.amount), 0);
+      const caps = uniqueNumbers([
+        300,
+        600,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        4000,
+        ...(max > 4000 ? [Math.ceil(max / 500) * 500] : []),
+      ]);
+      setOptions(
+        "#s4-price",
+        [
+          new Option("Any price / awaiting refresh", ""),
+          new Option(
+            s.mode === "match"
+              ? "Current local price references only"
+              : "Current B48 references only",
+            "verified"
+          ),
+          ...caps.map(n => new Option(`Up to ${money(n)}`, String(n))),
+        ],
+        preserve
+      );
+      $<HTMLElement>("#s4-currency").textContent =
+        `(${regionInfo(region).currency})`;
     }
-    function filterMatches():Item[]{
-      const q=$<HTMLInputElement>("#s4-search").value.trim().toLowerCase();const brand=val("#s4-brand"),yr=val("#s4-year"),pMax=activeBudget();
-      const fiveG=val("#s4-5g"),track=val("#s4-track"),priceMode=val("#s4-price"),storageMin=num(val("#s4-storage"));const thresholds:{key:FilterKey;control:string}[]=[
-        {key:"ram",control:"#s4-ram"},{key:"storage",control:"#s4-storage"},{key:"battery",control:"#s4-battery"},
-        {key:"screen",control:"#s4-screen"},{key:"camera",control:"#s4-camera"}];
-      return sortLatest(inventory.filter(d=>{
-        if(q&&!displayName(d).toLowerCase().includes(q))return false;
-        if(brand&&d.brand!==brand)return false;
-        if(yr&&d.year!==Number(yr))return false;
-        if(track&&trackFor(d)!==track)return false;
-        if(pMax!==null||priceMode==="verified"){
-          const matching=matchingPrices(d,storageMin);
-          if(!matching.length||(pMax!==null&&matching[0].amount>pMax))return false;
-        }
-        if(fiveG&&supports5g(d)!==fiveG)return false;
-        return thresholds.every(({key,control})=>{const min=num(val(control));if(min===null)return true;const actual=dataNumber(d,key);return actual!==null&&actual>=min;});
-      }));
+    function filterMatches(): Item[] {
+      const q = $<HTMLInputElement>("#s4-search").value.trim().toLowerCase();
+      const brand = val("#s4-brand"),
+        yr = val("#s4-year"),
+        pMax = activeBudget();
+      const fiveG = val("#s4-5g"),
+        track = val("#s4-track"),
+        priceMode = val("#s4-price"),
+        storageMin = num(val("#s4-storage"));
+      const thresholds: { key: FilterKey; control: string }[] = [
+        { key: "ram", control: "#s4-ram" },
+        { key: "storage", control: "#s4-storage" },
+        { key: "battery", control: "#s4-battery" },
+        { key: "screen", control: "#s4-screen" },
+        { key: "camera", control: "#s4-camera" },
+      ];
+      return sortLatest(
+        inventory.filter(d => {
+          if (q && !displayName(d).toLowerCase().includes(q)) return false;
+          if (brand && d.brand !== brand) return false;
+          if (yr && d.year !== Number(yr)) return false;
+          if (track && trackFor(d) !== track) return false;
+          if (pMax !== null || priceMode === "verified") {
+            const matching = matchingPrices(d, storageMin);
+            if (
+              !matching.length ||
+              (pMax !== null && matching[0].amount > pMax)
+            )
+              return false;
+          }
+          if (fiveG && supports5g(d) !== fiveG) return false;
+          return thresholds.every(({ key, control }) => {
+            const min = num(val(control));
+            if (min === null) return true;
+            const actual = dataNumber(d, key);
+            return actual !== null && actual >= min;
+          });
+        })
+      );
     }
-    function renderMatches(){const outer=$<HTMLElement>("#s4-filtered");const list=$<HTMLElement>("#s4-filtered-list");list.replaceChildren();if(lastMatches===null){outer.hidden=true;return;}
-      outer.hidden=false;
-      $<HTMLElement>("#s4-filtered-title").textContent=`Matching phones (${lastMatches.length})`;
-      lastMatches.slice(0,filteredLimit).forEach((d,i)=>list.append(row(d,i+1,"filters")));
-      if(!lastMatches.length){
-        const fiveG=val("#s4-5g");
-        const known=inventory.some(d=>supports5g(d)!=="unknown");
-        const message=(fiveG==="yes"||fiveG==="no")&&!known
-          ? "No documented 5G classifications are currently recorded for these models. Try Any / not specified."
-          : val("#s4-price")!==""&&!inventory.some(d=>references(d).length)
-            ? "No current B48 price references are available in this region. Choose Any price to include models awaiting refresh."
-            : "No phone with documented specifications and price evidence matches every selected filter. Try broadening the criteria.";
-        list.append(el("p","s4-empty",message));
+    function renderMatches() {
+      const outer = $<HTMLElement>("#s4-filtered");
+      const list = $<HTMLElement>("#s4-filtered-list");
+      list.replaceChildren();
+      if (lastMatches === null) {
+        outer.hidden = true;
+        return;
       }
-      $<HTMLButtonElement>("#s4-more-filtered").hidden=filteredLimit>=lastMatches.length;
+      outer.hidden = false;
+      $<HTMLElement>("#s4-filtered-title").textContent =
+        `Matching phones (${lastMatches.length})`;
+      lastMatches
+        .slice(0, filteredLimit)
+        .forEach((d, i) => list.append(row(d, i + 1, "filters")));
+      if (!lastMatches.length) {
+        const fiveG = val("#s4-5g");
+        const known = inventory.some(d => supports5g(d) !== "unknown");
+        const message =
+          (fiveG === "yes" || fiveG === "no") && !known
+            ? "No documented 5G classifications are currently recorded for these models. Try Any / not specified."
+            : val("#s4-price") !== "" &&
+                !inventory.some(d => references(d).length)
+              ? "No current B48 price references are available in this region. Choose Any price to include models awaiting refresh."
+              : "No phone with documented specifications and price evidence matches every selected filter. Try broadening the criteria.";
+        list.append(el("p", "s4-empty", message));
+      }
+      $<HTMLButtonElement>("#s4-more-filtered").hidden =
+        filteredLimit >= lastMatches.length;
     }
-    function allowedComparator(d:Item,chosen:Item):boolean{
-      if(d.id===chosen.id || !comparisonIds.has(d.id))return false;
-      if(comparisonScope==="same")return d.brand===chosen.brand;
-      if(comparisonScope==="other")return d.brand!==chosen.brand;
+    function allowedComparator(d: Item, chosen: Item): boolean {
+      if (d.id === chosen.id || !comparisonIds.has(d.id)) return false;
+      if (comparisonScope === "same") return d.brand === chosen.brand;
+      if (comparisonScope === "other") return d.brand !== chosen.brand;
       return true;
     }
-    function comparableTier(name:string):string{
-      const x=name.toLowerCase();
-      if(/pro\s*max/.test(x))return "pro max";
-      if(/\bultra\b/.test(x))return "ultra";
-      if(/\bpro\b/.test(x))return "pro";
-      if(/\bplus\b|\+/.test(x))return "plus";
-      if(/\d+e\b|\bfe\b/.test(x))return "entry";
+    function comparableTier(name: string): string {
+      const x = name.toLowerCase();
+      if (/pro\s*max/.test(x)) return "pro max";
+      if (/\bultra\b/.test(x)) return "ultra";
+      if (/\bpro\b/.test(x)) return "pro";
+      if (/\bplus\b|\+/.test(x)) return "plus";
+      if (/\d+e\b|\bfe\b/.test(x)) return "entry";
       return "standard";
     }
-    function scoredCandidates(selected:Item):Item[]{
-      const prio=[...s.prio] as PriorityId[];
-      const current=price(selected);
-      const budget=activeBudget();
-      recommendationNote="";
-      let pool=comparisonInventory.filter(d=>allowedComparator(d,selected)&&(!d.v19Target||d.v19Primary===true||d.id===selected.predecessorId||trackFor(d)===trackFor(selected)));
+    function scoredCandidates(selected: Item): Item[] {
+      const prio = [...s.prio] as PriorityId[];
+      const current = price(selected);
+      const budget = activeBudget();
+      recommendationNote = "";
+      let pool = comparisonInventory.filter(
+        d =>
+          allowedComparator(d, selected) &&
+          (!d.v19Target ||
+            d.v19Primary === true ||
+            d.id === selected.predecessorId ||
+            trackFor(d) === trackFor(selected))
+      );
       // The price filter narrows automatic suggestions; a missing price is not invented.
-      if(budget!==null||val("#s4-price")==="verified")pool=pool.filter(d=>{const p=price(d);return p!=null&&(budget===null||p<=budget);});
-      const baseTier=comparableTier(selected.name);
-      const rank=(d:Item)=>{
-        let score=0;
-        prio.forEach((id,i)=>{const fit=d.fit?.[id];const w=prio.length-i;if(fit==="strong")score+=w*3;else if(fit==="adequate")score+=w*2;else if(fit==="limited")score+=w*.5;});
-        if(d.brand===selected.brand){
+      if (budget !== null || val("#s4-price") === "verified")
+        pool = pool.filter(d => {
+          const p = price(d);
+          return p != null && (budget === null || p <= budget);
+        });
+      const baseTier = comparableTier(selected.name);
+      const rank = (d: Item) => {
+        let score = 0;
+        prio.forEach((id, i) => {
+          const fit = d.fit?.[id];
+          const w = prio.length - i;
+          if (fit === "strong") score += w * 3;
+          else if (fit === "adequate") score += w * 2;
+          else if (fit === "limited") score += w * 0.5;
+        });
+        if (d.brand === selected.brand) {
           // For same-brand research, favour the immediately preceding generation,
           // including its different variants (Pro, Pro Max, standard, etc.).
-          const yearsBack=selected.year-d.year;
-          if(d.id===selected.predecessorId)score+=100;
-          if(yearsBack===1)score+=30;
-          else if(yearsBack===0)score+=11;
-          else if(yearsBack>1)score+=Math.max(0,15-5*(yearsBack-2));
-          else score+=5;
-          const tier=comparableTier(d.name);
-          if(tier===baseTier)score+=14;
-          else if((baseTier==="pro"&&tier==="pro max")||(baseTier==="pro max"&&tier==="pro"))score+=12;
-          else if((baseTier==="standard"&&tier==="plus")||(baseTier==="plus"&&tier==="standard"))score+=8;
-          if(d.family&&selected.family&&d.family===selected.family)score+=7;
-        }else{
-          if(d.year===selected.year)score+=10;
-          else if(Math.abs(d.year-selected.year)===1)score+=7;
-          if(s.mode==="brands")score+=2;
+          const yearsBack = selected.year - d.year;
+          if (d.id === selected.predecessorId) score += 100;
+          if (yearsBack === 1) score += 30;
+          else if (yearsBack === 0) score += 11;
+          else if (yearsBack > 1)
+            score += Math.max(0, 15 - 5 * (yearsBack - 2));
+          else score += 5;
+          const tier = comparableTier(d.name);
+          if (tier === baseTier) score += 14;
+          else if (
+            (baseTier === "pro" && tier === "pro max") ||
+            (baseTier === "pro max" && tier === "pro")
+          )
+            score += 12;
+          else if (
+            (baseTier === "standard" && tier === "plus") ||
+            (baseTier === "plus" && tier === "standard")
+          )
+            score += 8;
+          if (d.family && selected.family && d.family === selected.family)
+            score += 7;
+        } else {
+          if (d.year === selected.year) score += 10;
+          else if (Math.abs(d.year - selected.year) === 1) score += 7;
+          if (s.mode === "brands") score += 2;
         }
-        const p=price(d);
-        if(current!=null&&p!=null&&current>0){const gap=Math.abs(p-current)/current;score+=gap<=.15?5:gap<=.3?3:gap<=.5?1:0;}
-        if(p!=null)score+=1;
+        const p = price(d);
+        if (current != null && p != null && current > 0) {
+          const gap = Math.abs(p - current) / current;
+          score += gap <= 0.15 ? 5 : gap <= 0.3 ? 3 : gap <= 0.5 ? 1 : 0;
+        }
+        if (p != null) score += 1;
         return score;
       };
-      const ranked=(items:Item[])=>items.sort((a,b)=>rank(b)-rank(a)||b.year-a.year||displayName(a).localeCompare(displayName(b)));
-      let suggestions:Item[]=[];
-      if(comparisonScope==="mixed"){
+      const ranked = (items: Item[]) =>
+        items.sort(
+          (a, b) =>
+            rank(b) - rank(a) ||
+            b.year - a.year ||
+            displayName(a).localeCompare(displayName(b))
+        );
+      let suggestions: Item[] = [];
+      if (comparisonScope === "mixed") {
         // Keep both sides represented, not five other-brand phones by default.
-        const same=ranked(pool.filter(d=>d.brand===selected.brand));
-        const other=ranked(pool.filter(d=>d.brand!==selected.brand));
-        const seeded=[...same.slice(0,2),...other.slice(0,3)];
-        const remainder=ranked([...same.slice(2),...other.slice(3)]);
-        suggestions=[...seeded,...remainder];
-      }else suggestions=ranked(pool);
+        const same = ranked(pool.filter(d => d.brand === selected.brand));
+        const other = ranked(pool.filter(d => d.brand !== selected.brand));
+        const seeded = [...same.slice(0, 2), ...other.slice(0, 3)];
+        const remainder = ranked([...same.slice(2), ...other.slice(3)]);
+        suggestions = [...seeded, ...remainder];
+      } else suggestions = ranked(pool);
       // Hold the order steady when visitors tap a card. Previously, selecting a
       // suggestion moved it to the top of the list, making the click feel unreliable.
-      const key=[selected.id,region,comparisonScope,val("#s4-price")].join("|");
-      if(shortlistCache?.key!==key){
-        const matches=suggestions.slice(0,5);
+      const key = [selected.id, region, comparisonScope, val("#s4-price")].join(
+        "|"
+      );
+      if (shortlistCache?.key !== key) {
+        const matches = suggestions.slice(0, 5);
         // Preserve URL-loaded comparisons even when they fall outside today's top five.
-        const previouslySelected=additional.map(id=>byId.get(id)).filter((d):d is Item=>!!d&&allowedComparator(d,selected));
-        previouslySelected.forEach(d=>{
-          if(matches.some(x=>x.id===d.id))return;
-          if(matches.length===5){
-            let replaceIndex=matches.length-1;
-            while(replaceIndex>=0&&additional.includes(matches[replaceIndex].id))replaceIndex--;
-            if(replaceIndex>=0)matches.splice(replaceIndex,1);
+        const previouslySelected = additional
+          .map(id => byId.get(id))
+          .filter((d): d is Item => !!d && allowedComparator(d, selected));
+        previouslySelected.forEach(d => {
+          if (matches.some(x => x.id === d.id)) return;
+          if (matches.length === 5) {
+            let replaceIndex = matches.length - 1;
+            while (
+              replaceIndex >= 0 &&
+              additional.includes(matches[replaceIndex].id)
+            )
+              replaceIndex--;
+            if (replaceIndex >= 0) matches.splice(replaceIndex, 1);
           }
-          if(matches.length<5)matches.push(d);
+          if (matches.length < 5) matches.push(d);
         });
-        shortlistCache={key,ids:matches.map(d=>d.id)};
+        shortlistCache = { key, ids: matches.map(d => d.id) };
       }
-      const matches=shortlistCache.ids.map(id=>byId.get(id)).filter((d):d is Item=>!!d&&allowedComparator(d,selected));
-      if(!matches.length)recommendationNote="No eligible alternatives match this brand choice and price filter. Try another comparison type or remove the price limit.";
-      else if(!prio.length&&current==null)recommendationNote="Suggested phones are based on the available models and release information. Missing price or performance research does not mean a phone is worse.";
+      const matches = shortlistCache.ids
+        .map(id => byId.get(id))
+        .filter((d): d is Item => !!d && allowedComparator(d, selected));
+      if (!matches.length)
+        recommendationNote =
+          "No eligible alternatives match this brand choice and price filter. Try another comparison type or remove the price limit.";
+      else if (!prio.length && current == null)
+        recommendationNote =
+          "Suggested phones are based on the available models and release information. Missing price or performance research does not mean a phone is worse.";
       return matches;
     }
-    function summaryCard(d:Item,kind:"primary"|"alternative",selected=false){
-      const locked=kind==="alternative"&&!selected&&additional.length>=2;
-      const css=`s4-compare-card ${kind==="primary"?"s4-is-primary":"s4-choice-card"} ${selected?"s4-is-selected":""}`;
-      const wrapper=el("article","s4-comparison-item");
-      const c=kind==="primary"?el("div",css):el("button",css) as HTMLElement;
+    function summaryCard(
+      d: Item,
+      kind: "primary" | "alternative",
+      selected = false
+    ) {
+      const locked =
+        kind === "alternative" && !selected && additional.length >= 2;
+      const css = `s4-compare-card ${kind === "primary" ? "s4-is-primary" : "s4-choice-card"} ${selected ? "s4-is-selected" : ""}`;
+      const wrapper = el("article", "s4-comparison-item");
+      const c =
+        kind === "primary"
+          ? el("div", css)
+          : (el("button", css) as HTMLElement);
       wrapper.append(c);
-      if(kind==="primary")c.append(el("span","s4-primary-tag","✓ Primary phone"));
-      else{
-        const button=c as HTMLButtonElement;
-        button.type="button";
-        button.dataset.compare=d.id;
-        button.disabled=locked;
-        button.setAttribute("aria-pressed",String(selected));
-        button.setAttribute("aria-label",`${selected?"Remove":"Add"} ${displayName(d)} ${selected?"from":"to"} comparison`);
-        const status=el("span","s4-choice-status",selected?"✓ Added — tap to remove":locked?"2 selected — remove one":"＋ Add to compare");
+      if (kind === "primary")
+        c.append(el("span", "s4-primary-tag", "✓ Primary phone"));
+      else {
+        const button = c as HTMLButtonElement;
+        button.type = "button";
+        button.dataset.compare = d.id;
+        button.disabled = locked;
+        button.setAttribute("aria-pressed", String(selected));
+        button.setAttribute(
+          "aria-label",
+          `${selected ? "Remove" : "Add"} ${displayName(d)} ${selected ? "from" : "to"} comparison`
+        );
+        const status = el(
+          "span",
+          "s4-choice-status",
+          selected
+            ? "✓ Added — tap to remove"
+            : locked
+              ? "2 selected — remove one"
+              : "＋ Add to compare"
+        );
         c.append(status);
       }
-      c.append(picture(d,"s4-card-photo"),el("strong","s4-card-title",displayName(d)),el("small","s4-card-price",verify(d)));
-      if(d.v19Target&&!d.v19Primary)c.append(el("small","s4-card-price","Historical / specialty research reference"));
-      if(kind==="primary"){
-        const change=el("button","s4-text-button","Change primary") as HTMLButtonElement;
-        change.type="button";change.dataset.clearPrimary="true";c.append(change);
+      c.append(
+        picture(d, "s4-card-photo"),
+        el("strong", "s4-card-title", displayName(d)),
+        el("small", "s4-card-price", verify(d))
+      );
+      if (d.v19Target && !d.v19Primary)
+        c.append(
+          el(
+            "small",
+            "s4-card-price",
+            "Historical / specialty research reference"
+          )
+        );
+      if (kind === "primary") {
+        const change = el(
+          "button",
+          "s4-text-button",
+          "Change primary"
+        ) as HTMLButtonElement;
+        change.type = "button";
+        change.dataset.clearPrimary = "true";
+        c.append(change);
       }
-      if(kind==="primary"||selected){
-        const details=document.createElement("details");
-        details.className="s4-comparison-specs";
-        details.open=openComparison.has(d.id);
-        const summary=el("summary","",`Specifications · ${displayName(d)}`);
-        details.append(summary,miniSpecRows(d));
-        details.addEventListener("toggle",()=>{
-          if(!details.isConnected)return;
-          if(details.open)openComparison.add(d.id);else openComparison.delete(d.id);
+      if (kind === "primary" || selected) {
+        const details = document.createElement("details");
+        details.className = "s4-comparison-specs";
+        details.open = openComparison.has(d.id);
+        const summary = el("summary", "", `Specifications · ${displayName(d)}`);
+        details.append(summary, miniSpecRows(d));
+        details.addEventListener("toggle", () => {
+          if (!details.isConnected) return;
+          if (details.open) openComparison.add(d.id);
+          else openComparison.delete(d.id);
         });
         wrapper.append(details);
       }
       return wrapper;
     }
-    function renderManual(chosen:Item){
-      const select=$<HTMLSelectElement>("#s4-manual-model"),button=$<HTMLButtonElement>("#s4-manual-add");
-      const old=select.value;
-      const options=sortLatest(comparisonInventory.filter(d=>allowedComparator(d,chosen)&&!additional.includes(d.id)));
-      select.replaceChildren(new Option("Choose a phone",""),...options.map(d=>new Option(`${displayName(d)} · ${d.year}${d.v19Target&&!d.v19Primary?" · reference":""}`,d.id)));
-      if(options.some(d=>d.id===old))select.value=old;
-      select.disabled=additional.length>=2||!options.length;
-      button.disabled=select.disabled||!select.value;
+    function renderManual(chosen: Item) {
+      const select = $<HTMLSelectElement>("#s4-manual-model"),
+        button = $<HTMLButtonElement>("#s4-manual-add");
+      const old = select.value;
+      const options = sortLatest(
+        comparisonInventory.filter(
+          d => allowedComparator(d, chosen) && !additional.includes(d.id)
+        )
+      );
+      select.replaceChildren(
+        new Option("Choose a phone", ""),
+        ...options.map(
+          d =>
+            new Option(
+              `${displayName(d)} · ${d.year}${d.v19Target && !d.v19Primary ? " · reference" : ""}`,
+              d.id
+            )
+        )
+      );
+      if (options.some(d => d.id === old)) select.value = old;
+      select.disabled = additional.length >= 2 || !options.length;
+      button.disabled = select.disabled || !select.value;
     }
-    function renderBuilder(){
-      const box=$<HTMLElement>("#s4-comparison-content");box.replaceChildren();
-      const note=$<HTMLElement>("#s4-recommendation-note");note.hidden=true;
-      const chosen=byId.get(primary);
-      $<HTMLElement>("#s4-comparison-controls").hidden=!chosen;
-      if(!chosen){$<HTMLElement>("#s4-selection-count").textContent="0 of 2 added";box.append(el("p","s4-empty","Choose your primary phone from the list or filter results above."));return;}
-      additional=additional.filter(id=>{const d=byId.get(id);return !!d&&allowedComparator(d,chosen);}).slice(0,2);
+    function renderBuilder() {
+      const box = $<HTMLElement>("#s4-comparison-content");
+      box.replaceChildren();
+      const note = $<HTMLElement>("#s4-recommendation-note");
+      note.hidden = true;
+      const chosen = byId.get(primary);
+      $<HTMLElement>("#s4-comparison-controls").hidden = !chosen;
+      if (!chosen) {
+        $<HTMLElement>("#s4-selection-count").textContent = "0 of 2 added";
+        box.append(
+          el(
+            "p",
+            "s4-empty",
+            "Choose your primary phone from the list or filter results above."
+          )
+        );
+        return;
+      }
+      additional = additional
+        .filter(id => {
+          const d = byId.get(id);
+          return !!d && allowedComparator(d, chosen);
+        })
+        .slice(0, 2);
       renderManual(chosen);
-      const results=scoredCandidates(chosen);
-      $<HTMLElement>("#s4-selection-count").textContent=`${additional.length} of 2 added`;
-      const group=el("div","s4-comparison-grid");group.append(summaryCard(chosen,"primary"));
-      results.forEach(d=>group.append(summaryCard(d,"alternative",additional.includes(d.id))));box.append(group);
-      if(!results.length)box.append(el("p","s4-empty","No eligible phone suggestions for these settings. Try another brand group or broaden the price filter."));
-      if(recommendationNote){note.hidden=false;note.textContent=recommendationNote;}
+      const results = scoredCandidates(chosen);
+      $<HTMLElement>("#s4-selection-count").textContent =
+        `${additional.length} of 2 added`;
+      const group = el("div", "s4-comparison-grid");
+      group.append(summaryCard(chosen, "primary"));
+      results.forEach(d =>
+        group.append(summaryCard(d, "alternative", additional.includes(d.id)))
+      );
+      box.append(group);
+      if (!results.length)
+        box.append(
+          el(
+            "p",
+            "s4-empty",
+            "No eligible phone suggestions for these settings. Try another brand group or broaden the price filter."
+          )
+        );
+      if (recommendationNote) {
+        note.hidden = false;
+        note.textContent = recommendationNote;
+      }
     }
-    function updateLinks(){
+    function updateLinks() {
       // Current ONOCRA reviewFlow.ts supports s.brands and s.compare (from supplied Step 4).
-      prior.cat="phones";prior.region=region;prior.model=primary;prior.compare=[...additional];
+      prior.cat = "phones";
+      prior.region = region;
+      prior.model = primary;
+      prior.compare = [...additional];
       // Step 4 search filters must not overwrite Step 1 journey preferences.
       // Only explicitly selected models, region, and budget are carried forward.
-      const chosenBudget=num(val("#s4-price"));prior.budget=chosenBudget;
-      $<HTMLAnchorElement>("#models-back").href=stepUrl("priorities",prior);
-      const next=$<HTMLAnchorElement>("#models-next");next.href=stepUrl("verdict",prior);
-      if(primary){
-        const selected=byId.get(primary);
-        const handoff=new URL(next.href,location.origin);
-        if(selected)handoff.searchParams.set("track",trackFor(selected));
-        if(galleryRequested&&primary===galleryRequested)handoff.searchParams.set("from","gallery");
-        if(primaryStorageGB)handoff.searchParams.set("storageGB",primaryStorageGB);
-        next.href=handoff.pathname+handoff.search;
+      const chosenBudget = num(val("#s4-price"));
+      prior.budget = chosenBudget;
+      $<HTMLAnchorElement>("#models-back").href = stepUrl("priorities", prior);
+      const next = $<HTMLAnchorElement>("#models-next");
+      next.href = stepUrl("verdict", prior);
+      if (primary) {
+        const selected = byId.get(primary);
+        const handoff = new URL(next.href, location.origin);
+        if (selected) handoff.searchParams.set("track", trackFor(selected));
+        if (galleryRequested && primary === galleryRequested)
+          handoff.searchParams.set("from", "gallery");
+        if (primaryStorageGB)
+          handoff.searchParams.set("storageGB", primaryStorageGB);
+        next.href = handoff.pathname + handoff.search;
       }
-      next.setAttribute("aria-disabled",String(!primary));
+      next.setAttribute("aria-disabled", String(!primary));
     }
-    function rerender(){renderPopular();renderMatches();renderBuilder();markSelectedSpecOptions();updateLinks();}
-    function setPrimary(id:string,route:DiscoveryRoute){
-      id=resolvePhoneId(id);if(!primaryIds.has(id))return;
-      if(primary!==id){
-        primary=id;primaryStorageGB=id===galleryRequested?galleryStorageGB:"";
-        additional=[];openComparison.clear();shortlistCache=null;
+    function rerender() {
+      renderPopular();
+      renderMatches();
+      renderBuilder();
+      markSelectedSpecOptions();
+      updateLinks();
+    }
+    function setPrimary(id: string, route: DiscoveryRoute) {
+      id = resolvePhoneId(id);
+      if (!primaryIds.has(id)) return;
+      if (primary !== id) {
+        primary = id;
+        primaryStorageGB = id === galleryRequested ? galleryStorageGB : "";
+        additional = [];
+        openComparison.clear();
+        shortlistCache = null;
       }
-      expanded[route]=id;expanded[route==="filters"?"popular":"filters"]="";
-      $<HTMLElement>("#s4-scope-message").hidden=true;
-      rerender();$<HTMLElement>("#s4-comparison").scrollIntoView({behavior:"smooth",block:"start"});
+      expanded[route] = id;
+      expanded[route === "filters" ? "popular" : "filters"] = "";
+      $<HTMLElement>("#s4-scope-message").hidden = true;
+      rerender();
+      $<HTMLElement>("#s4-comparison").scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }
 
     // Seed only eligible primary/comparison phones from the current URL.
-    const requested=galleryRequested||resolvePhoneId(s.model);
-    primary=primaryIds.has(requested)?requested:"";
-    additional=primary?[...new Set((prior.compare||[]).map(resolvePhoneId))].filter(id=>id!==primary&&comparisonIds.has(id)).slice(0,2):[];
-    const initialPhone=byId.get(primary);
-    if(primary!==galleryRequested)primaryStorageGB="";
-    if(initialPhone && primary===galleryRequested){
-      const note=el("p","s4-evidence-note","Selected from Phones Gallery: "+displayName(initialPhone)+(primaryStorageGB?" · "+storageLabel(Number(primaryStorageGB))+" (selected storage)":"")+" · "+trackFor(initialPhone)+". Choose alternatives below. Local stock and configuration remain subject to confirmation.");
+    const requested = galleryRequested || resolvePhoneId(s.model);
+    primary = primaryIds.has(requested) ? requested : "";
+    additional = primary
+      ? [...new Set((prior.compare || []).map(resolvePhoneId))]
+          .filter(id => id !== primary && comparisonIds.has(id))
+          .slice(0, 2)
+      : [];
+    const initialPhone = byId.get(primary);
+    if (primary !== galleryRequested) primaryStorageGB = "";
+    if (initialPhone && primary === galleryRequested) {
+      const note = el(
+        "p",
+        "s4-evidence-note",
+        "Selected from Phones Gallery: " +
+          displayName(initialPhone) +
+          (primaryStorageGB
+            ? " · " +
+              storageLabel(Number(primaryStorageGB)) +
+              " (selected storage)"
+            : "") +
+          " · " +
+          trackFor(initialPhone) +
+          ". Choose alternatives below. Local stock and configuration remain subject to confirmation."
+      );
       root.querySelector(".s4-guide")?.after(note);
-      $<HTMLSelectElement>("#s4-track").value=trackFor(initialPhone);
+      $<HTMLSelectElement>("#s4-track").value = trackFor(initialPhone);
       // Gallery selection opens in the builder, never in either discovery list.
     }
-    additional.forEach(id=>openComparison.add(id));
-    if(initialPhone&&additional.length){
-      const picks=additional.map(id=>byId.get(id)).filter((d):d is Item=>!!d);
-      comparisonScope=picks.every(d=>d.brand===initialPhone.brand)?"same":picks.every(d=>d.brand!==initialPhone.brand)?"other":"mixed";
+    additional.forEach(id => openComparison.add(id));
+    if (initialPhone && additional.length) {
+      const picks = additional
+        .map(id => byId.get(id))
+        .filter((d): d is Item => !!d);
+      comparisonScope = picks.every(d => d.brand === initialPhone.brand)
+        ? "same"
+        : picks.every(d => d.brand !== initialPhone.brand)
+          ? "other"
+          : "mixed";
     }
-    const scopeRadio=document.querySelector<HTMLInputElement>(`input[name="s4-scope"][value="${comparisonScope}"]`);
-    if(scopeRadio)scopeRadio.checked=true;
-    const s4Brand=$<HTMLSelectElement>("#s4-brand");
-    if(prior.brands?.length===1&&[...s4Brand.options].some(o=>o.value===prior.brands![0]))s4Brand.value=prior.brands[0];
-    else if(s.brand&&[...s4Brand.options].some(o=>o.value===s.brand))s4Brand.value=s.brand;
-    $<HTMLSelectElement>("#s4-region").value=region;
+    const scopeRadio = document.querySelector<HTMLInputElement>(
+      `input[name="s4-scope"][value="${comparisonScope}"]`
+    );
+    if (scopeRadio) scopeRadio.checked = true;
+    const s4Brand = $<HTMLSelectElement>("#s4-brand");
+    if (
+      prior.brands?.length === 1 &&
+      [...s4Brand.options].some(o => o.value === prior.brands![0])
+    )
+      s4Brand.value = prior.brands[0];
+    else if (s.brand && [...s4Brand.options].some(o => o.value === s.brand))
+      s4Brand.value = s.brand;
+    $<HTMLSelectElement>("#s4-region").value = region;
     fillFilterChoices();
     fillPrice();
-    if(typeof s.budget==="number"&&Number.isFinite(s.budget)&&s.budget>0&&markets.includes(requestedRegion as Market)){const select=$<HTMLSelectElement>("#s4-price");
-      if(![...select.options].some(o=>o.value===String(s.budget)))select.add(new Option(`Up to ${money(s.budget)}`,String(s.budget)));
-      select.value=String(s.budget);
+    if (
+      typeof s.budget === "number" &&
+      Number.isFinite(s.budget) &&
+      s.budget > 0 &&
+      markets.includes(requestedRegion as Market)
+    ) {
+      const select = $<HTMLSelectElement>("#s4-price");
+      if (![...select.options].some(o => o.value === String(s.budget)))
+        select.add(new Option(`Up to ${money(s.budget)}`, String(s.budget)));
+      select.value = String(s.budget);
     }
     rerender();
-    root.addEventListener("click",e=>{
-      const target=e.target as Element;
-      const expand=target.closest<HTMLButtonElement>("[data-expand]");
-      if(expand){
-        const route=expand.dataset.route as DiscoveryRoute;
-        if(route!=="popular"&&route!=="filters")return;
-        expanded[route]=expanded[route]===expand.dataset.expand?"":expand.dataset.expand||"";
-        if(route==="popular")renderPopular();else renderMatches();
+    root.addEventListener("click", e => {
+      const target = e.target as Element;
+      const expand = target.closest<HTMLButtonElement>("[data-expand]");
+      if (expand) {
+        const route = expand.dataset.route as DiscoveryRoute;
+        if (route !== "popular" && route !== "filters") return;
+        expanded[route] =
+          expanded[route] === expand.dataset.expand
+            ? ""
+            : expand.dataset.expand || "";
+        if (route === "popular") renderPopular();
+        else renderMatches();
         return;
       }
-      const makePrimary=target.closest<HTMLButtonElement>("[data-primary]");
-      if(makePrimary){
-        const route=makePrimary.dataset.route as DiscoveryRoute;
-        if(route==="popular"||route==="filters")setPrimary(makePrimary.dataset.primary||"",route);
+      const makePrimary = target.closest<HTMLButtonElement>("[data-primary]");
+      if (makePrimary) {
+        const route = makePrimary.dataset.route as DiscoveryRoute;
+        if (route === "popular" || route === "filters")
+          setPrimary(makePrimary.dataset.primary || "", route);
         return;
       }
-      const compare=target.closest<HTMLButtonElement>("button[data-compare]");
-      if(compare){
-        const id=compare.dataset.compare||"";
-        const chosen=byId.get(primary),alternative=byId.get(id);
-        if(!chosen||!alternative||!allowedComparator(alternative,chosen))return;
-        if(additional.includes(id)){additional=additional.filter(x=>x!==id);openComparison.delete(id);}
-        else if(additional.length<2){additional=[...additional,id];openComparison.add(id);}
-        rerender();return;
+      const compare = target.closest<HTMLButtonElement>("button[data-compare]");
+      if (compare) {
+        const id = compare.dataset.compare || "";
+        const chosen = byId.get(primary),
+          alternative = byId.get(id);
+        if (!chosen || !alternative || !allowedComparator(alternative, chosen))
+          return;
+        if (additional.includes(id)) {
+          additional = additional.filter(x => x !== id);
+          openComparison.delete(id);
+        } else if (additional.length < 2) {
+          additional = [...additional, id];
+          openComparison.add(id);
+        }
+        rerender();
+        return;
       }
-      if(target.closest("[data-clear-primary]")){primary="";primaryStorageGB="";additional=[];openComparison.clear();shortlistCache=null;expanded.popular="";expanded.filters="";rerender();$<HTMLElement>("#discovery").scrollIntoView({behavior:"smooth",block:"start"});}
+      if (target.closest("[data-clear-primary]")) {
+        primary = "";
+        primaryStorageGB = "";
+        additional = [];
+        openComparison.clear();
+        shortlistCache = null;
+        expanded.popular = "";
+        expanded.filters = "";
+        rerender();
+        $<HTMLElement>("#discovery").scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
     });
-    root.addEventListener("change",e=>{
-      const t=e.target as HTMLInputElement;
-      if(t.matches("#s4-region")){
-        if(!markets.includes(t.value as Market))return;
-        region=t.value as Market;s.budget=null;
+    root.addEventListener("change", e => {
+      const t = e.target as HTMLInputElement;
+      if (t.matches("#s4-region")) {
+        if (!markets.includes(t.value as Market)) return;
+        region = t.value as Market;
+        s.budget = null;
         // Numeric price limits are in the selected currency, not converted.
-        fillFilterChoices();fillPrice(false);shortlistCache=null;
-        if(lastMatches!==null)lastMatches=filterMatches();
-        rerender();return;
+        fillFilterChoices();
+        fillPrice(false);
+        shortlistCache = null;
+        if (lastMatches !== null) lastMatches = filterMatches();
+        rerender();
+        return;
       }
-      if(t.matches("#s4-manual-model")){$<HTMLButtonElement>("#s4-manual-add").disabled=additional.length>=2||!t.value;return;}
-      if(t.matches("#s4-price,#s4-track,#s4-brand,#s4-year,#s4-ram,#s4-storage,#s4-battery,#s4-screen,#s4-camera,#s4-5g")){
+      if (t.matches("#s4-manual-model")) {
+        $<HTMLButtonElement>("#s4-manual-add").disabled =
+          additional.length >= 2 || !t.value;
+        return;
+      }
+      if (
+        t.matches(
+          "#s4-price,#s4-track,#s4-brand,#s4-year,#s4-ram,#s4-storage,#s4-battery,#s4-screen,#s4-camera,#s4-5g"
+        )
+      ) {
         // Keep native selects mounted; never disable/rebuild them on selection.
         // Refresh an existing search, or wait for the Show matching phones button.
-        if(lastMatches!==null){lastMatches=filterMatches();filteredLimit=8;renderMatches();}
-        if(t.matches("#s4-price")){shortlistCache=null;renderBuilder();updateLinks();}
+        if (lastMatches !== null) {
+          lastMatches = filterMatches();
+          filteredLimit = 8;
+          renderMatches();
+        }
+        if (t.matches("#s4-price")) {
+          shortlistCache = null;
+          renderBuilder();
+          updateLinks();
+        }
         return;
       }
-      if(t.matches('input[name="s4-scope"]')){
-        const next=t.value as ComparisonScope;
-        if(next!=="same"&&next!=="other"&&next!=="mixed")return;
-        comparisonScope=next;
-        shortlistCache=null;
-        const chosen=byId.get(primary);
-        const before=additional.length;
-        if(chosen)additional=additional.filter(id=>{const d=byId.get(id);return !!d&&allowedComparator(d,chosen);});
-        const message=$<HTMLElement>("#s4-scope-message");
-        for(const id of [...openComparison])if(id!==primary&&!additional.includes(id))openComparison.delete(id);
-        const removed=before-additional.length;
-        message.hidden=removed===0;
-        message.textContent=removed?`${removed} previously selected phone${removed===1?" was":"s were"} removed because it doesn't match your new brand choice.`:"";
-        rerender();return;
+      if (t.matches('input[name="s4-scope"]')) {
+        const next = t.value as ComparisonScope;
+        if (next !== "same" && next !== "other" && next !== "mixed") return;
+        comparisonScope = next;
+        shortlistCache = null;
+        const chosen = byId.get(primary);
+        const before = additional.length;
+        if (chosen)
+          additional = additional.filter(id => {
+            const d = byId.get(id);
+            return !!d && allowedComparator(d, chosen);
+          });
+        const message = $<HTMLElement>("#s4-scope-message");
+        for (const id of [...openComparison])
+          if (id !== primary && !additional.includes(id))
+            openComparison.delete(id);
+        const removed = before - additional.length;
+        message.hidden = removed === 0;
+        message.textContent = removed
+          ? `${removed} previously selected phone${removed === 1 ? " was" : "s were"} removed because it doesn't match your new brand choice.`
+          : "";
+        rerender();
+        return;
       }
     });
-    $<HTMLButtonElement>("#s4-manual-add").addEventListener("click",()=>{
-      const chosen=byId.get(primary),candidate=byId.get(val("#s4-manual-model"));
-      if(!chosen||!candidate||additional.length>=2||additional.includes(candidate.id)||!allowedComparator(candidate,chosen))return;
-      additional=[...additional,candidate.id];openComparison.add(candidate.id);shortlistCache=null;rerender();
+    $<HTMLButtonElement>("#s4-manual-add").addEventListener("click", () => {
+      const chosen = byId.get(primary),
+        candidate = byId.get(val("#s4-manual-model"));
+      if (
+        !chosen ||
+        !candidate ||
+        additional.length >= 2 ||
+        additional.includes(candidate.id) ||
+        !allowedComparator(candidate, chosen)
+      )
+        return;
+      additional = [...additional, candidate.id];
+      openComparison.add(candidate.id);
+      shortlistCache = null;
+      rerender();
     });
-    $<HTMLButtonElement>("#s4-run-filter").addEventListener("click",()=>{lastMatches=filterMatches();filteredLimit=8;renderMatches();$<HTMLElement>("#s4-filtered").scrollIntoView({behavior:"smooth",block:"nearest"});});
-    $<HTMLButtonElement>("#s4-more-popular").addEventListener("click",()=>{
-      latestLimit=Math.min(popularInventory.length,latestLimit+POPULAR_BATCH);
+    $<HTMLButtonElement>("#s4-run-filter").addEventListener("click", () => {
+      lastMatches = filterMatches();
+      filteredLimit = 8;
+      renderMatches();
+      $<HTMLElement>("#s4-filtered").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    });
+    $<HTMLButtonElement>("#s4-more-popular").addEventListener("click", () => {
+      latestLimit = Math.min(
+        popularInventory.length,
+        latestLimit + POPULAR_BATCH
+      );
       renderPopular();
     });
-    $<HTMLButtonElement>("#s4-less-popular").addEventListener("click",()=>{
-      latestLimit=POPULAR_BATCH;
-      expanded.popular="";
+    $<HTMLButtonElement>("#s4-less-popular").addEventListener("click", () => {
+      latestLimit = POPULAR_BATCH;
+      expanded.popular = "";
       renderPopular();
-      $<HTMLElement>("#s4-popular-title").scrollIntoView({behavior:"smooth",block:"start"});
+      $<HTMLElement>("#s4-popular-title").scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     });
-    $<HTMLButtonElement>("#s4-more-filtered").addEventListener("click",()=>{filteredLimit+=8;renderMatches();});
-    $<HTMLAnchorElement>("#models-next").addEventListener("click",e=>{if(!primary)e.preventDefault();});
+    $<HTMLButtonElement>("#s4-more-filtered").addEventListener("click", () => {
+      filteredLimit += 8;
+      renderMatches();
+    });
+    $<HTMLAnchorElement>("#models-next").addEventListener("click", e => {
+      if (!primary) e.preventDefault();
+    });
   }
   // Astro view transitions may replace page HTML without replaying a script.
   // Initialise on each visit and guard against double binding on one page.
-  document.addEventListener("astro:page-load",initStep4);
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initStep4,{once:true});
+  document.addEventListener("astro:page-load", initStep4);
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", initStep4, { once: true });
   else initStep4();
 </script>
 
 <style is:global>
   /* Global selectors are intentional: many rows are created client-side. */
-  #onocra-step4{color:#1b3d30;font-family:inherit;--s4-border:#cbded0;--s4-muted:#596d61;--s4-green:#17683f;--s4-pale:#f3f8f0;--s4-white:#fffefa}
-  #onocra-step4 *{box-sizing:border-box}
-  #onocra-step4 .s4-guide{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;margin:10px 0 18px;border:1px solid #c8e1ce;border-radius:13px;background:#eaf5e9;font-size:13px;line-height:1.45}
-  #onocra-step4 .s4-guide-icon{flex:0 0 112px;width:112px;height:112px;display:flex;align-items:center;justify-content:center}
-  #onocra-step4 .s4-guide-icon img{width:112px;height:112px;object-fit:contain;display:block}
-  #onocra-step4 .s4-guide p{margin:4px 0 0;font-size:12.5px}
-  #onocra-step4 .s4-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  #onocra-step4 .s4-panel{min-width:0;border:1px solid var(--s4-border);border-radius:14px;background:var(--s4-white);padding:13px;margin:0}
-  #onocra-step4 .s4-popular{background:#fbfdf9}#onocra-step4 .s4-filter{background:#f9fbff;border-color:#cfdbeb}
-  #onocra-step4 .s4-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}
-  #onocra-step4 .s4-panel-head h2{font:700 18px Georgia,serif;margin:0 0 4px;color:#173c2c}
-  #onocra-step4 .s4-panel-head p{font-size:12px;color:var(--s4-muted);line-height:1.4;margin:0}
-  #onocra-step4 .s4-help,#onocra-step4 .s4-inline-help{position:relative;display:inline-block;font-size:12px}
-  #onocra-step4 .s4-help summary,#onocra-step4 .s4-inline-help summary{list-style:none;cursor:pointer;color:#215d8a;border-radius:50%;font-size:15px}
-  #onocra-step4 .s4-help summary::-webkit-details-marker,#onocra-step4 .s4-inline-help summary::-webkit-details-marker{display:none}
-  #onocra-step4 .s4-help>div,#onocra-step4 .s4-inline-help>div{position:absolute;z-index:15;right:0;top:24px;width:min(310px,75vw);padding:12px;border-radius:12px;background:#fff;border:1px solid #c2d4cf;box-shadow:0 10px 20px #18372728;color:#224637;font-size:12px;line-height:1.5}
-  #onocra-step4 .s4-inline-help>div{right:auto;left:0}#onocra-step4 .s4-inline-help p{margin:6px 0 0}
-  #onocra-step4 .s4-table-head{display:grid;grid-template-columns:22px minmax(0,1fr) 35px 46px 11px;gap:6px;background:#e0efdf;font-size:11px;font-weight:700;padding:9px;border-radius:7px}
-  #onocra-step4 .s4-model-row{border-bottom:1px solid #e5eee5}
-  #onocra-step4 .s4-model-toggle{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) 35px 46px 11px;gap:6px;align-items:center;padding:8px;text-align:left;border:0;background:transparent;color:#173b2b;cursor:pointer;font:inherit}
-  #onocra-step4 .s4-model-toggle[aria-expanded="true"]{background:#e5f3e6}
-  #onocra-step4 .s4-rank,#onocra-step4 .s4-row-year,#onocra-step4 .s4-row-views{font-size:10px;color:#687d70}#onocra-step4 .s4-row-name{font-size:12px;line-height:1.3;font-weight:600}
-  #onocra-step4 .s4-arrow{font-size:15px;color:#37644c}
-  #onocra-step4 .s4-expanded{padding:9px;background:#f6faf5;border-radius:9px;margin:2px 1px 8px;border:1px solid #dce9df}
-  #onocra-step4 .s4-expanded-body{display:grid;grid-template-columns:minmax(80px,32%) 1fr;gap:11px}
-  #onocra-step4 .s4-photo{width:100%;height:175px;background:#eff3ef;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  #onocra-step4 .s4-photo img,#onocra-step4 .s4-card-photo img{width:100%;height:100%;object-fit:contain}
-  #onocra-step4 .s4-no-photo{font-size:11px;color:#789087;text-align:center}
-  #onocra-step4 .s4-model-data{min-width:0}
-  #onocra-step4 .s4-model-data h3{font-size:13px;line-height:1.3;margin:0 0 5px;color:#1b4a34}
-  #onocra-step4 .s4-spec-grid{display:grid;grid-template-columns:minmax(70px,35%) 1fr;gap:4px 6px;font-size:10.5px;line-height:1.3;margin:0}
-  #onocra-step4 .s4-spec-grid dt{font-weight:700;color:#546e60}#onocra-step4 .s4-spec-grid dd{margin:0;overflow-wrap:anywhere}
-  #onocra-step4 .s4-price-note{font-size:10.5px;color:#536e5d;margin:7px 0 8px}
-  #onocra-step4 .s4-action{border:0;border-radius:8px;background:#17683f;color:#fff;cursor:pointer;padding:9px 11px;font-weight:700;font-size:12px}
-  #onocra-step4 .s4-primary-action{width:100%;font-size:11.5px}
-  #onocra-step4 .s4-muted-button{width:100%;border:1px solid #c7d8ce;border-radius:8px;background:#ecf3ed;color:#245739;cursor:pointer;padding:9px;font-size:12px;margin-top:12px}
-  #onocra-step4 .s4-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
-  #onocra-step4 .s4-field{font-size:11px;font-weight:700;color:#2b463a;min-width:0;line-height:1.4}
-  #onocra-step4 .s4-wide{grid-column:1/-1}
-  #onocra-step4 .s4-field input,#onocra-step4 .s4-field select{display:block;width:100%;margin-top:5px;padding:8px 6px;border-radius:7px;background:white;border:1px solid #cbd6dc;color:#193d2b;font-size:11px;font-family:inherit;font-weight:400;min-height:36px}
-  #onocra-step4 .s4-search-button{grid-column:1/-1;background:#1465b4;margin-top:4px}
-  #onocra-step4 .s4-evidence-note{font-size:11px;color:#65796d;line-height:1.5;margin:10px 0 0}
-  #onocra-step4 .s4-filtered-label{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px;font-size:12px}
-  #onocra-step4 .s4-text-button{border:0;background:transparent;color:#166241;text-decoration:underline;cursor:pointer;font-size:11px;padding:5px}
-  #onocra-step4 .s4-builder{margin-top:15px;background:#fffdfa;border-color:#ead5b6}
-  #onocra-step4 .s4-count{white-space:nowrap;color:#17683f;font-size:11px;font-weight:700}
-  #onocra-step4 .s4-comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-  #onocra-step4 .s4-compare-card{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;border:1px solid #d5dfd7;min-width:0;background:#fff}
-  #onocra-step4 .s4-comparison-item{min-width:0;display:flex;flex-direction:column;gap:6px;align-self:start}
-  #onocra-step4 .s4-comparison-specs{border:1px solid #cbded0;border-radius:8px;background:var(--s4-white);padding:7px;min-width:0}
-  #onocra-step4 .s4-comparison-specs>summary{cursor:pointer;font-weight:700;font-size:12px;line-height:1.4;color:#17683f;overflow-wrap:anywhere}
-  #onocra-step4 .s4-comparison-specs[open]>summary{margin-bottom:9px}
-  #onocra-step4 .s4-comparison-specs .s4-spec-grid{grid-template-columns:minmax(48px,30%) minmax(0,1fr);font-size:12px}
-  #onocra-step4 .s4-filters select{max-width:100%;min-width:0;cursor:pointer;touch-action:manipulation;}
+  #onocra-step4 {
+    color: #1b3d30;
+    font-family: inherit;
+    --s4-border: #cbded0;
+    --s4-muted: #596d61;
+    --s4-green: #17683f;
+    --s4-pale: #f3f8f0;
+    --s4-white: #fffefa;
+  }
+  #onocra-step4 * {
+    box-sizing: border-box;
+  }
+  #onocra-step4 .s4-guide {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 16px;
+    margin: 10px 0 18px;
+    border: 1px solid #c8e1ce;
+    border-radius: 13px;
+    background: #eaf5e9;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  #onocra-step4 .s4-guide-icon {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #onocra-step4 .s4-guide-icon img {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    display: block;
+  }
+  #onocra-step4 .s4-guide p {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+  }
+  #onocra-step4 .s4-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  #onocra-step4 .s4-panel {
+    min-width: 0;
+    border: 1px solid var(--s4-border);
+    border-radius: 14px;
+    background: var(--s4-white);
+    padding: 13px;
+    margin: 0;
+  }
+  #onocra-step4 .s4-popular {
+    background: #fbfdf9;
+  }
+  #onocra-step4 .s4-filter {
+    background: #f9fbff;
+    border-color: #cfdbeb;
+  }
+  #onocra-step4 .s4-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  #onocra-step4 .s4-panel-head h2 {
+    font:
+      700 18px Georgia,
+      serif;
+    margin: 0 0 4px;
+    color: #173c2c;
+  }
+  #onocra-step4 .s4-panel-head p {
+    font-size: 12px;
+    color: var(--s4-muted);
+    line-height: 1.4;
+    margin: 0;
+  }
+  #onocra-step4 .s4-help,
+  #onocra-step4 .s4-inline-help {
+    position: relative;
+    display: inline-block;
+    font-size: 12px;
+  }
+  #onocra-step4 .s4-help summary,
+  #onocra-step4 .s4-inline-help summary {
+    list-style: none;
+    cursor: pointer;
+    color: #215d8a;
+    border-radius: 50%;
+    font-size: 15px;
+  }
+  #onocra-step4 .s4-help summary::-webkit-details-marker,
+  #onocra-step4 .s4-inline-help summary::-webkit-details-marker {
+    display: none;
+  }
+  #onocra-step4 .s4-help > div,
+  #onocra-step4 .s4-inline-help > div {
+    position: absolute;
+    z-index: 15;
+    right: 0;
+    top: 24px;
+    width: min(310px, 75vw);
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #c2d4cf;
+    box-shadow: 0 10px 20px #18372728;
+    color: #224637;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  #onocra-step4 .s4-inline-help > div {
+    right: auto;
+    left: 0;
+  }
+  #onocra-step4 .s4-inline-help p {
+    margin: 6px 0 0;
+  }
+  #onocra-step4 .s4-table-head {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 35px 46px 11px;
+    gap: 6px;
+    background: #e0efdf;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 9px;
+    border-radius: 7px;
+  }
+  #onocra-step4 .s4-model-row {
+    border-bottom: 1px solid #e5eee5;
+  }
+  #onocra-step4 .s4-model-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 35px 46px 11px;
+    gap: 6px;
+    align-items: center;
+    padding: 8px;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: #173b2b;
+    cursor: pointer;
+    font: inherit;
+  }
+  #onocra-step4 .s4-model-toggle[aria-expanded="true"] {
+    background: #e5f3e6;
+  }
+  #onocra-step4 .s4-rank,
+  #onocra-step4 .s4-row-year,
+  #onocra-step4 .s4-row-views {
+    font-size: 10px;
+    color: #687d70;
+  }
+  #onocra-step4 .s4-row-name {
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  #onocra-step4 .s4-arrow {
+    font-size: 15px;
+    color: #37644c;
+  }
+  #onocra-step4 .s4-expanded {
+    padding: 9px;
+    background: #f6faf5;
+    border-radius: 9px;
+    margin: 2px 1px 8px;
+    border: 1px solid #dce9df;
+  }
+  #onocra-step4 .s4-expanded-body {
+    display: grid;
+    grid-template-columns: minmax(80px, 32%) 1fr;
+    gap: 11px;
+  }
+  #onocra-step4 .s4-photo {
+    width: 100%;
+    height: 175px;
+    background: #eff3ef;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #onocra-step4 .s4-photo img,
+  #onocra-step4 .s4-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #onocra-step4 .s4-no-photo {
+    font-size: 11px;
+    color: #789087;
+    text-align: center;
+  }
+  #onocra-step4 .s4-model-data {
+    min-width: 0;
+  }
+  #onocra-step4 .s4-model-data h3 {
+    font-size: 13px;
+    line-height: 1.3;
+    margin: 0 0 5px;
+    color: #1b4a34;
+  }
+  #onocra-step4 .s4-spec-grid {
+    display: grid;
+    grid-template-columns: minmax(70px, 35%) 1fr;
+    gap: 4px 6px;
+    font-size: 10.5px;
+    line-height: 1.3;
+    margin: 0;
+  }
+  #onocra-step4 .s4-spec-grid dt {
+    font-weight: 700;
+    color: #546e60;
+  }
+  #onocra-step4 .s4-spec-grid dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  #onocra-step4 .s4-price-note {
+    font-size: 10.5px;
+    color: #536e5d;
+    margin: 7px 0 8px;
+  }
+  #onocra-step4 .s4-action {
+    border: 0;
+    border-radius: 8px;
+    background: #17683f;
+    color: #fff;
+    cursor: pointer;
+    padding: 9px 11px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  #onocra-step4 .s4-primary-action {
+    width: 100%;
+    font-size: 11.5px;
+  }
+  #onocra-step4 .s4-muted-button {
+    width: 100%;
+    border: 1px solid #c7d8ce;
+    border-radius: 8px;
+    background: #ecf3ed;
+    color: #245739;
+    cursor: pointer;
+    padding: 9px;
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  #onocra-step4 .s4-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+  #onocra-step4 .s4-field {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2b463a;
+    min-width: 0;
+    line-height: 1.4;
+  }
+  #onocra-step4 .s4-wide {
+    grid-column: 1/-1;
+  }
+  #onocra-step4 .s4-field input,
+  #onocra-step4 .s4-field select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px 6px;
+    border-radius: 7px;
+    background: white;
+    border: 1px solid #cbd6dc;
+    color: #193d2b;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 400;
+    min-height: 36px;
+  }
+  #onocra-step4 .s4-search-button {
+    grid-column: 1/-1;
+    background: #1465b4;
+    margin-top: 4px;
+  }
+  #onocra-step4 .s4-evidence-note {
+    font-size: 11px;
+    color: #65796d;
+    line-height: 1.5;
+    margin: 10px 0 0;
+  }
+  #onocra-step4 .s4-filtered-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0 6px;
+    font-size: 12px;
+  }
+  #onocra-step4 .s4-text-button {
+    border: 0;
+    background: transparent;
+    color: #166241;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 5px;
+  }
+  #onocra-step4 .s4-builder {
+    margin-top: 15px;
+    background: #fffdfa;
+    border-color: #ead5b6;
+  }
+  #onocra-step4 .s4-count {
+    white-space: nowrap;
+    color: #17683f;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  #onocra-step4 .s4-comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #onocra-step4 .s4-compare-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #d5dfd7;
+    min-width: 0;
+    background: #fff;
+  }
+  #onocra-step4 .s4-comparison-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-self: start;
+  }
+  #onocra-step4 .s4-comparison-specs {
+    border: 1px solid #cbded0;
+    border-radius: 8px;
+    background: var(--s4-white);
+    padding: 7px;
+    min-width: 0;
+  }
+  #onocra-step4 .s4-comparison-specs > summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #17683f;
+    overflow-wrap: anywhere;
+  }
+  #onocra-step4 .s4-comparison-specs[open] > summary {
+    margin-bottom: 9px;
+  }
+  #onocra-step4 .s4-comparison-specs .s4-spec-grid {
+    grid-template-columns: minmax(48px, 30%) minmax(0, 1fr);
+    font-size: 12px;
+  }
+  #onocra-step4 .s4-filters select {
+    max-width: 100%;
+    min-width: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
   /* Entire suggestion is the click target; clearly show added and full states. */
-  #onocra-step4 .s4-choice-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:175px;transition:border-color .15s,background-color .15s,box-shadow .15s}
-  #onocra-step4 .s4-choice-card:hover:not(:disabled){border-color:#3b9270;box-shadow:0 0 0 1px #3b927041}
-  #onocra-step4 .s4-choice-card:focus-visible{outline:3px solid #167f9d;outline-offset:2px}
-  #onocra-step4 .s4-choice-card:disabled{opacity:.58;cursor:not-allowed}
-  #onocra-step4 .s4-choice-card.s4-is-selected{border:2px solid #25835b;background:#e7f7ec}
-  #onocra-step4 .s4-choice-status{display:block;width:100%;border-radius:7px;background:#eaf1eb;color:#1a5838;padding:7px 9px;font-size:13px;font-weight:700;text-align:center;line-height:1.25}
-  #onocra-step4 .s4-is-selected .s4-choice-status{background:#24774f;color:#fff}
-  #onocra-step4 .s4-choice-card:disabled .s4-choice-status{color:#66776e;background:#eef0ee}
+  #onocra-step4 .s4-choice-card {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    min-height: 175px;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      box-shadow 0.15s;
+  }
+  #onocra-step4 .s4-choice-card:hover:not(:disabled) {
+    border-color: #3b9270;
+    box-shadow: 0 0 0 1px #3b927041;
+  }
+  #onocra-step4 .s4-choice-card:focus-visible {
+    outline: 3px solid #167f9d;
+    outline-offset: 2px;
+  }
+  #onocra-step4 .s4-choice-card:disabled {
+    opacity: 0.58;
+    cursor: not-allowed;
+  }
+  #onocra-step4 .s4-choice-card.s4-is-selected {
+    border: 2px solid #25835b;
+    background: #e7f7ec;
+  }
+  #onocra-step4 .s4-choice-status {
+    display: block;
+    width: 100%;
+    border-radius: 7px;
+    background: #eaf1eb;
+    color: #1a5838;
+    padding: 7px 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.25;
+  }
+  #onocra-step4 .s4-is-selected .s4-choice-status {
+    background: #24774f;
+    color: #fff;
+  }
+  #onocra-step4 .s4-choice-card:disabled .s4-choice-status {
+    color: #66776e;
+    background: #eef0ee;
+  }
 
-  #onocra-step4 .s4-is-primary,#onocra-step4 .s4-is-selected{background:#f1f8f0;border-color:#7eb591}
-  #onocra-step4 .s4-primary-tag{font-size:10px;font-weight:700;color:#15703b}
-  #onocra-step4 .s4-card-photo{height:76px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  #onocra-step4 .s4-card-title{font-size:11px;line-height:1.3}
-  #onocra-step4 .s4-card-price{font-size:10px;color:#66766d;line-height:1.35;overflow-wrap:anywhere}
-  #onocra-step4 .s4-empty{padding:12px;border-radius:9px;background:#f1f6f0;font-size:12px;color:#546f5f;margin:6px 0}
-  #onocra-step4 button:focus-visible,#onocra-step4 select:focus-visible,#onocra-step4 input:focus-visible,#onocra-step4 summary:focus-visible{outline:2px solid #1e80a6;outline-offset:2px}
-  #models-next[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
-  @media(max-width:980px){#onocra-step4 .s4-columns{grid-template-columns:1fr}#onocra-step4 .s4-comparison-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(max-width:600px){#onocra-step4 .s4-panel{padding:10px}#onocra-step4 .s4-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#onocra-step4 .s4-comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#onocra-step4 .s4-expanded-body{grid-template-columns:minmax(72px,30%) 1fr}#onocra-step4 .s4-photo{height:136px}#onocra-step4 .s4-panel-head h2{font-size:16px}}
+  #onocra-step4 .s4-is-primary,
+  #onocra-step4 .s4-is-selected {
+    background: #f1f8f0;
+    border-color: #7eb591;
+  }
+  #onocra-step4 .s4-primary-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: #15703b;
+  }
+  #onocra-step4 .s4-card-photo {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #onocra-step4 .s4-card-title {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  #onocra-step4 .s4-card-price {
+    font-size: 10px;
+    color: #66766d;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  #onocra-step4 .s4-empty {
+    padding: 12px;
+    border-radius: 9px;
+    background: #f1f6f0;
+    font-size: 12px;
+    color: #546f5f;
+    margin: 6px 0;
+  }
+  #onocra-step4 button:focus-visible,
+  #onocra-step4 select:focus-visible,
+  #onocra-step4 input:focus-visible,
+  #onocra-step4 summary:focus-visible {
+    outline: 2px solid #1e80a6;
+    outline-offset: 2px;
+  }
+  #models-next[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  @media (max-width: 980px) {
+    #onocra-step4 .s4-columns {
+      grid-template-columns: 1fr;
+    }
+    #onocra-step4 .s4-comparison-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    #onocra-step4 .s4-panel {
+      padding: 10px;
+    }
+    #onocra-step4 .s4-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #onocra-step4 .s4-comparison-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #onocra-step4 .s4-expanded-body {
+      grid-template-columns: minmax(72px, 30%) 1fr;
+    }
+    #onocra-step4 .s4-photo {
+      height: 136px;
+    }
+    #onocra-step4 .s4-panel-head h2 {
+      font-size: 16px;
+    }
+  }
 
   /* ONOCRA Step 4 typography refinement — October 2026.
      Keeps all existing cards, grids, spacing, layout and selection logic intact.
      Smaller text increases approximately 25%; main headings increase modestly. */
-  #onocra-step4 .s4-panel-head h2 { font-size: 20px; }
-  #onocra-step4 .s4-panel-head p { font-size: 15px; }
-  #onocra-step4 .s4-guide { font-size: 16px; }
-  #onocra-step4 .s4-guide p { font-size: 15.5px; }
-  #onocra-step4 .s4-table-head { font-size: 13.75px; }
-  #onocra-step4 .s4-row-name { font-size: 15px; }
+  #onocra-step4 .s4-panel-head h2 {
+    font-size: 20px;
+  }
+  #onocra-step4 .s4-panel-head p {
+    font-size: 15px;
+  }
+  #onocra-step4 .s4-guide {
+    font-size: 16px;
+  }
+  #onocra-step4 .s4-guide p {
+    font-size: 15.5px;
+  }
+  #onocra-step4 .s4-table-head {
+    font-size: 13.75px;
+  }
+  #onocra-step4 .s4-row-name {
+    font-size: 15px;
+  }
   #onocra-step4 .s4-rank,
   #onocra-step4 .s4-row-year,
-  #onocra-step4 .s4-row-views { font-size: 12.5px; }
-  #onocra-step4 .s4-model-data h3 { font-size: 16px; }
+  #onocra-step4 .s4-row-views {
+    font-size: 12.5px;
+  }
+  #onocra-step4 .s4-model-data h3 {
+    font-size: 16px;
+  }
   #onocra-step4 .s4-spec-grid,
-  #onocra-step4 .s4-price-note { font-size: 13px; }
-  #onocra-step4 .s4-action { font-size: 14.5px; }
-  #onocra-step4 .s4-primary-action { font-size: 14px; }
-  #onocra-step4 .s4-muted-button { font-size: 14.5px; }
-  #onocra-step4 .s4-less-popular { display: block; margin: 5px auto 0; }
-  #onocra-step4 .s4-less-popular[hidden] { display: none; }
+  #onocra-step4 .s4-price-note {
+    font-size: 13px;
+  }
+  #onocra-step4 .s4-action {
+    font-size: 14.5px;
+  }
+  #onocra-step4 .s4-primary-action {
+    font-size: 14px;
+  }
+  #onocra-step4 .s4-muted-button {
+    font-size: 14.5px;
+  }
+  #onocra-step4 .s4-less-popular {
+    display: block;
+    margin: 5px auto 0;
+  }
+  #onocra-step4 .s4-less-popular[hidden] {
+    display: none;
+  }
   #onocra-step4 .s4-field,
   #onocra-step4 .s4-field input,
-  #onocra-step4 .s4-field select { font-size: 13.75px; }
-  #onocra-step4 .s4-evidence-note { font-size: 13.5px; }
-  #onocra-step4 .s4-filtered-label { font-size: 15px; }
-  #onocra-step4 .s4-text-button { font-size: 13.5px; }
-  #onocra-step4 .s4-count { font-size: 13.5px; }
-  #onocra-step4 .s4-primary-tag { font-size: 12.5px; }
-  #onocra-step4 .s4-card-title { font-size: 13.75px; }
-  #onocra-step4 .s4-card-price { font-size: 12.5px; }
-  #onocra-step4 .s4-empty { font-size: 15px; }
+  #onocra-step4 .s4-field select {
+    font-size: 13.75px;
+  }
+  #onocra-step4 .s4-evidence-note {
+    font-size: 13.5px;
+  }
+  #onocra-step4 .s4-filtered-label {
+    font-size: 15px;
+  }
+  #onocra-step4 .s4-text-button {
+    font-size: 13.5px;
+  }
+  #onocra-step4 .s4-count {
+    font-size: 13.5px;
+  }
+  #onocra-step4 .s4-primary-tag {
+    font-size: 12.5px;
+  }
+  #onocra-step4 .s4-card-title {
+    font-size: 13.75px;
+  }
+  #onocra-step4 .s4-card-price {
+    font-size: 12.5px;
+  }
+  #onocra-step4 .s4-empty {
+    font-size: 15px;
+  }
   #onocra-step4 .s4-help,
-  #onocra-step4 .s4-inline-help { font-size: 14px; }
+  #onocra-step4 .s4-inline-help {
+    font-size: 14px;
+  }
   #onocra-step4 .s4-help > div,
-  #onocra-step4 .s4-inline-help > div { font-size: 14px; }
+  #onocra-step4 .s4-inline-help > div {
+    font-size: 14px;
+  }
 
   /* Step 4: brand-scope and automatic five-phone suggestions. */
-  #onocra-step4 .s4-comparison-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,1fr);gap:9px 18px;padding:11px 13px;margin:0 0 12px;background:#f3f8f2;border:1px solid #d6e4d9;border-radius:11px}
-  #onocra-step4 .s4-comparison-controls[hidden]{display:none}
-  #onocra-step4 .s4-scope-fieldset{min-width:0;border:0;margin:0;padding:0}
-  #onocra-step4 .s4-scope-fieldset legend{display:block;margin:0 0 7px;font-size:13.75px;font-weight:700;color:#28513a}
-  #onocra-step4 .s4-scope-choices{display:flex;flex-wrap:wrap;gap:6px}
-  #onocra-step4 .s4-scope-choice{display:flex;align-items:center;gap:6px;border:1px solid #c5dacf;border-radius:8px;background:white;padding:7px 9px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-  #onocra-step4 .s4-scope-choice:has(input:checked){background:#dff1e2;border-color:#62a67a;color:#145638}
-  #onocra-step4 .s4-scope-choice input{accent-color:#1b7648;margin:0}
-  #onocra-step4 .s4-scope-message{grid-column:1/-1;color:#80531a;background:#fff5de;border:1px solid #e8d6a8;padding:6px 9px;border-radius:7px;font-size:12px;margin:0}
-  #onocra-step4 .s4-scope-message[hidden]{display:none}
-  #onocra-step4 .s4-manual-compare{grid-column:1/-1;border-top:1px solid #d6e4d9;padding-top:8px;font-size:13px}
-  #onocra-step4 .s4-manual-compare summary{cursor:pointer;font-weight:700;color:#244739}
-  #onocra-step4 .s4-manual-compare .s4-field{display:block;max-width:540px;margin:8px 0}
-  #onocra-step4 .s4-manual-compare .s4-action:disabled{opacity:.55;cursor:not-allowed}
-  #onocra-step4 .s4-spec-source{font-size:inherit;text-decoration:underline}
-  @media(max-width:840px){#onocra-step4 .s4-comparison-controls{grid-template-columns:1fr}}
-  @media(max-width:500px){#onocra-step4 .s4-scope-choice{font-size:12px;padding:7px}}
+  #onocra-step4 .s4-comparison-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 1fr);
+    gap: 9px 18px;
+    padding: 11px 13px;
+    margin: 0 0 12px;
+    background: #f3f8f2;
+    border: 1px solid #d6e4d9;
+    border-radius: 11px;
+  }
+  #onocra-step4 .s4-comparison-controls[hidden] {
+    display: none;
+  }
+  #onocra-step4 .s4-scope-fieldset {
+    min-width: 0;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #onocra-step4 .s4-scope-fieldset legend {
+    display: block;
+    margin: 0 0 7px;
+    font-size: 13.75px;
+    font-weight: 700;
+    color: #28513a;
+  }
+  #onocra-step4 .s4-scope-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #onocra-step4 .s4-scope-choice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #c5dacf;
+    border-radius: 8px;
+    background: white;
+    padding: 7px 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #onocra-step4 .s4-scope-choice:has(input:checked) {
+    background: #dff1e2;
+    border-color: #62a67a;
+    color: #145638;
+  }
+  #onocra-step4 .s4-scope-choice input {
+    accent-color: #1b7648;
+    margin: 0;
+  }
+  #onocra-step4 .s4-scope-message {
+    grid-column: 1/-1;
+    color: #80531a;
+    background: #fff5de;
+    border: 1px solid #e8d6a8;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    margin: 0;
+  }
+  #onocra-step4 .s4-scope-message[hidden] {
+    display: none;
+  }
+  #onocra-step4 .s4-manual-compare {
+    grid-column: 1/-1;
+    border-top: 1px solid #d6e4d9;
+    padding-top: 8px;
+    font-size: 13px;
+  }
+  #onocra-step4 .s4-manual-compare summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #244739;
+  }
+  #onocra-step4 .s4-manual-compare .s4-field {
+    display: block;
+    max-width: 540px;
+    margin: 8px 0;
+  }
+  #onocra-step4 .s4-manual-compare .s4-action:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  #onocra-step4 .s4-spec-source {
+    font-size: inherit;
+    text-decoration: underline;
+  }
+  @media (max-width: 840px) {
+    #onocra-step4 .s4-comparison-controls {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 500px) {
+    #onocra-step4 .s4-scope-choice {
+      font-size: 12px;
+      padding: 7px;
+    }
+  }
 
   /* Mobile: preserve the compact appearance despite larger body text. */
   @media (max-width: 600px) {
-    #onocra-step4 .s4-panel-head h2 { font-size: 18px; }
+    #onocra-step4 .s4-panel-head h2 {
+      font-size: 18px;
+    }
     #onocra-step4 .s4-field,
     #onocra-step4 .s4-field input,
-    #onocra-step4 .s4-field select { font-size: 13px; }
+    #onocra-step4 .s4-field select {
+      font-size: 13px;
+    }
   }
-  #onocra-step4 .s4-method-video{display:inline-flex;margin-top:8px;padding:7px 11px;border:1px solid #91b5a4;border-radius:7px;background:#17683f;color:#fff;font-family:inherit;font-weight:700;font-size:12px;line-height:1.4;cursor:pointer}
+  #onocra-step4 .s4-method-video {
+    display: inline-flex;
+    margin-top: 8px;
+    padding: 7px 11px;
+    border: 1px solid #91b5a4;
+    border-radius: 7px;
+    background: #17683f;
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
 </style>

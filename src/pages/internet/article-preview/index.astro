@@ -2,96 +2,800 @@
 import Layout from "@/layouts/Layout.astro";
 /** BP44: unindexed design preview for an English/German editorial article; not a published feature. */
 ---
+
 <Layout>
   <meta slot="head" name="robots" content="noindex, nofollow" />
   <main class="bp44-page" id="main-content">
     <header class="bp44-masthead">
-      <a class="bp44-brand" href="/internet/" aria-label="ONOCRA Home Internet & Wi-Fi"><strong>ONOCRA<span>.</span></strong><small>TechnoNavigation Made Easy</small></a>
-      <a class="bp44-return" id="bp44-back" href="/internet/?lang=en">← Back to Wi-Fi hub</a>
+      <a
+        class="bp44-brand"
+        href="/internet/"
+        aria-label="ONOCRA Home Internet & Wi-Fi"
+        ><strong>ONOCRA<span>.</span></strong><small
+          >TechnoNavigation Made Easy</small
+        ></a
+      >
+      <a class="bp44-return" id="bp44-back" href="/internet/?lang=en"
+        >← Back to Wi-Fi hub</a
+      >
     </header>
     <div class="bp44-language-bar">
-      <p><strong id="bp44-lang-title">Reading language</strong><small>This is a preview of two manually prepared drafts. Other site pages may remain English.</small></p>
-      <div role="group" aria-label="Select article language" class="bp44-switch">
-        <button type="button" data-bp44-toggle="en" aria-pressed="true" lang="en">EN · English</button>
-        <button type="button" data-bp44-toggle="de" aria-pressed="false" lang="de">DE · Deutsch</button>
+      <p>
+        <strong id="bp44-lang-title">Reading language</strong><small
+          >This is a preview of two manually prepared drafts. Other site pages
+          may remain English.</small
+        >
+      </p>
+      <div
+        role="group"
+        aria-label="Select article language"
+        class="bp44-switch"
+      >
+        <button
+          type="button"
+          data-bp44-toggle="en"
+          aria-pressed="true"
+          lang="en">EN · English</button
+        >
+        <button
+          type="button"
+          data-bp44-toggle="de"
+          aria-pressed="false"
+          lang="de">DE · Deutsch</button
+        >
       </div>
     </div>
-    <div class="bp44-hero-image"><img src="/internet/feature-article-internet.png" loading="eager" alt="Copper-to-fibre broadband transition editorial illustration" /></div>
+    <div class="bp44-hero-image">
+      <img
+        src="/internet/feature-article-internet.png"
+        loading="eager"
+        alt="Copper-to-fibre broadband transition editorial illustration"
+      />
+    </div>
     <article class="bp44-draft" lang="en" data-bp44-draft="en">
       <div class="bp44-heading">
         <p class="bp44-eyebrow">UNPUBLISHED EDITORIAL PREVIEW</p>
         <h1>The Great Internet Swap</h1>
-        <h2>What UK and German households need to know about retiring copper connections</h2>
-        <p class="bp44-byline">ONOCRA Editorial · Article design preview · October 2026</p>
-        <p class="bp44-lead">Old telephone and broadband connections are changing, but the UK and Germany are not following the same timetable. Here is what to check before signing up for a new service or buying a router.</p>
+        <h2>
+          What UK and German households need to know about retiring copper
+          connections
+        </h2>
+        <p class="bp44-byline">
+          ONOCRA Editorial · Article design preview · October 2026
+        </p>
+        <p class="bp44-lead">
+          Old telephone and broadband connections are changing, but the UK and
+          Germany are not following the same timetable. Here is what to check
+          before signing up for a new service or buying a router.
+        </p>
       </div>
-      <aside class="bp44-takeaway"><strong>Key household decision</strong><p>What exactly will change at your address—and how much will it cost?</p></aside>
-      <section><h2>At a glance</h2><p>A letter from your provider does not automatically mean your internet will stop tomorrow, or that everyone must buy full-fibre broadband. The correct next step depends on your address, equipment and existing contract.</p>
-        <div class="bp44-table-wrap"><table><thead><tr><th scope="col">What matters</th><th scope="col">United Kingdom</th><th scope="col">Germany</th></tr></thead><tbody><tr><th scope="row">Main development</th><td>Traditional telephone services shifting to digital</td><td>Gradual copper broadband to fibre migration</td></tr><tr><th scope="row">Timing</th><td>Openreach PSTN target: 31 January 2027</td><td>No single nationwide copper closure date</td></tr><tr><th scope="row">Equipment</th><td>Digital phone adapter/router; backup where needed</td><td>Fibre-ready equipment where service is installed</td></tr><tr><th scope="row">First action</th><td>Ask your existing provider about your line</td><td>Check building-level fibre availability</td></tr></tbody></table></div></section>
-<section><h2>United Kingdom: a deadline for traditional landlines</h2><p>The traditional telephone network used by many UK landlines—known as the PSTN—is scheduled to close on 31 January 2027 on the Openreach network. This affects analogue telephone services. Your provider should explain how a digital phone service will work at your address.</p><p>In October 2026, Openreach announced a further 112 exchange areas covering more than 619,000 premises in its copper-retirement programme. A local “Stop Sell” restricts new orders or some changes to older services. It does not mean every existing connection is cut off immediately.</p><p>Moving a home phone to digital service does not automatically require every household to purchase a full-fibre internet package. Some suitable existing broadband connections can support digital voice. Ask your provider what is actually necessary.</p></section>
-<section><h2>The overlooked issue: telephones during power cuts</h2><p>Some traditional corded landlines can continue operating during a power outage because the exchange supplies the power. Digital phones usually rely on equipment in your home; if the router loses electricity, phone service can stop.</p><p>This is particularly important if you or someone in your household depends on a landline, medical alarm or other connected safety device. Ask the provider about compatibility and suitable emergency-call backup before the switch.</p></section>
-<section><h2>Germany: a gradual copper-to-fibre transition</h2><p>Germany is expanding fibre coverage, but having fibre on your street does not guarantee an active connection inside your apartment. Building wiring, ownership permission and provider availability may still matter.</p><p>Germany’s telecommunications regulator has discussed a coordinated and gradual transition from copper to fibre, rather than a single nationwide copper shutdown date. Proposed simplifications to network installation should not be treated as rules already in force everywhere.</p><p>If you rent, ask the provider whether fibre reaches the building, whether internal installation is required and whether the property owner or owners’ association must agree.</p></section>
-<section><h2>Before you accept an upgrade</h2><p>These checks can protect both your connection and your monthly budget.</p><ol><li>Ask which service is changing: the home phone, broadband connection, or both.</li><li>Compare the price after introductory discounts, installation fees, equipment rental and contract length.</li><li>Check whether phones, alarm systems, home security and other devices will continue to work.</li><li>Find out what happens during a power cut and whether emergency backup is needed.</li><li>Verify sales calls, letters and doorstep offers using your provider’s published contact details.</li></ol></section>
-<section><h2>ONOCRA’s takeaway</h2><p>The move away from older copper technology is real, but it is not one single Europe-wide event. UK households with traditional landlines should prepare for the approaching PSTN deadline. In Germany, the practical question is often local fibre availability and building access.</p><p>Do not rush into an expensive plan simply because someone says your connection is disappearing. Check what applies to your address and choose the least disruptive, good-value option.</p></section>
-      <footer class="bp44-article-footer"><h2>Official background and further reading</h2>
-        <p><a href="https://www.openreach.com/" target="_blank" rel="noopener noreferrer">Openreach</a> · <a href="https://www.ofcom.org.uk/" target="_blank" rel="noopener noreferrer">Ofcom</a> · <a href="https://www.bundesnetzagentur.de/" target="_blank" rel="noopener noreferrer">Bundesnetzagentur</a></p>
-        <p class="bp44-disclaimer">Illustrative bilingual article draft only. Not published or indexed. Figures, dates, links and legal details must receive editorial verification before publication.</p></footer>
+      <aside class="bp44-takeaway">
+        <strong>Key household decision</strong><p>
+          What exactly will change at your address—and how much will it cost?
+        </p>
+      </aside>
+      <section>
+        <h2>At a glance</h2><p>
+          A letter from your provider does not automatically mean your internet
+          will stop tomorrow, or that everyone must buy full-fibre broadband.
+          The correct next step depends on your address, equipment and existing
+          contract.
+        </p>
+        <div class="bp44-table-wrap">
+          <table>
+            <thead
+              ><tr
+                ><th scope="col">What matters</th><th scope="col"
+                  >United Kingdom</th
+                ><th scope="col">Germany</th></tr
+              ></thead
+            ><tbody
+              ><tr
+                ><th scope="row">Main development</th><td
+                  >Traditional telephone services shifting to digital</td
+                ><td>Gradual copper broadband to fibre migration</td></tr
+              ><tr
+                ><th scope="row">Timing</th><td
+                  >Openreach PSTN target: 31 January 2027</td
+                ><td>No single nationwide copper closure date</td></tr
+              ><tr
+                ><th scope="row">Equipment</th><td
+                  >Digital phone adapter/router; backup where needed</td
+                ><td>Fibre-ready equipment where service is installed</td></tr
+              ><tr
+                ><th scope="row">First action</th><td
+                  >Ask your existing provider about your line</td
+                ><td>Check building-level fibre availability</td></tr
+              ></tbody
+            >
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2>United Kingdom: a deadline for traditional landlines</h2><p>
+          The traditional telephone network used by many UK landlines—known as
+          the PSTN—is scheduled to close on 31 January 2027 on the Openreach
+          network. This affects analogue telephone services. Your provider
+          should explain how a digital phone service will work at your address.
+        </p><p>
+          In October 2026, Openreach announced a further 112 exchange areas
+          covering more than 619,000 premises in its copper-retirement
+          programme. A local “Stop Sell” restricts new orders or some changes to
+          older services. It does not mean every existing connection is cut off
+          immediately.
+        </p><p>
+          Moving a home phone to digital service does not automatically require
+          every household to purchase a full-fibre internet package. Some
+          suitable existing broadband connections can support digital voice. Ask
+          your provider what is actually necessary.
+        </p>
+      </section>
+      <section>
+        <h2>The overlooked issue: telephones during power cuts</h2><p>
+          Some traditional corded landlines can continue operating during a
+          power outage because the exchange supplies the power. Digital phones
+          usually rely on equipment in your home; if the router loses
+          electricity, phone service can stop.
+        </p><p>
+          This is particularly important if you or someone in your household
+          depends on a landline, medical alarm or other connected safety device.
+          Ask the provider about compatibility and suitable emergency-call
+          backup before the switch.
+        </p>
+      </section>
+      <section>
+        <h2>Germany: a gradual copper-to-fibre transition</h2><p>
+          Germany is expanding fibre coverage, but having fibre on your street
+          does not guarantee an active connection inside your apartment.
+          Building wiring, ownership permission and provider availability may
+          still matter.
+        </p><p>
+          Germany’s telecommunications regulator has discussed a coordinated and
+          gradual transition from copper to fibre, rather than a single
+          nationwide copper shutdown date. Proposed simplifications to network
+          installation should not be treated as rules already in force
+          everywhere.
+        </p><p>
+          If you rent, ask the provider whether fibre reaches the building,
+          whether internal installation is required and whether the property
+          owner or owners’ association must agree.
+        </p>
+      </section>
+      <section>
+        <h2>Before you accept an upgrade</h2><p>
+          These checks can protect both your connection and your monthly budget.
+        </p><ol>
+          <li>
+            Ask which service is changing: the home phone, broadband connection,
+            or both.
+          </li><li>
+            Compare the price after introductory discounts, installation fees,
+            equipment rental and contract length.
+          </li><li>
+            Check whether phones, alarm systems, home security and other devices
+            will continue to work.
+          </li><li>
+            Find out what happens during a power cut and whether emergency
+            backup is needed.
+          </li><li>
+            Verify sales calls, letters and doorstep offers using your
+            provider’s published contact details.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>ONOCRA’s takeaway</h2><p>
+          The move away from older copper technology is real, but it is not one
+          single Europe-wide event. UK households with traditional landlines
+          should prepare for the approaching PSTN deadline. In Germany, the
+          practical question is often local fibre availability and building
+          access.
+        </p><p>
+          Do not rush into an expensive plan simply because someone says your
+          connection is disappearing. Check what applies to your address and
+          choose the least disruptive, good-value option.
+        </p>
+      </section>
+      <footer class="bp44-article-footer">
+        <h2>Official background and further reading</h2>
+        <p>
+          <a
+            href="https://www.openreach.com/"
+            target="_blank"
+            rel="noopener noreferrer">Openreach</a
+          > · <a
+            href="https://www.ofcom.org.uk/"
+            target="_blank"
+            rel="noopener noreferrer">Ofcom</a
+          > · <a
+            href="https://www.bundesnetzagentur.de/"
+            target="_blank"
+            rel="noopener noreferrer">Bundesnetzagentur</a
+          >
+        </p>
+        <p class="bp44-disclaimer">
+          Illustrative bilingual article draft only. Not published or indexed.
+          Figures, dates, links and legal details must receive editorial
+          verification before publication.
+        </p>
+      </footer>
     </article>
     <article class="bp44-draft" lang="de" data-bp44-draft="de">
       <div class="bp44-heading">
         <p class="bp44-eyebrow">UNVERÖFFENTLICHTE ARTIKELVORSCHAU</p>
         <h1>Der große Internetwechsel</h1>
-        <h2>Was Haushalte in Großbritannien und Deutschland über das Ende alter Kupferleitungen wissen sollten</h2>
-        <p class="bp44-byline">ONOCRA Redaktion · Entwurf zur Ansicht · Oktober 2026</p>
-        <p class="bp44-lead">Alte Telefon- und Internetanschlüsse werden modernisiert. Großbritannien und Deutschland gehen dabei jedoch unterschiedlich vor. Darauf sollten Sie achten, bevor Sie einen neuen Tarif abschließen oder einen Router kaufen.</p>
+        <h2>
+          Was Haushalte in Großbritannien und Deutschland über das Ende alter
+          Kupferleitungen wissen sollten
+        </h2>
+        <p class="bp44-byline">
+          ONOCRA Redaktion · Entwurf zur Ansicht · Oktober 2026
+        </p>
+        <p class="bp44-lead">
+          Alte Telefon- und Internetanschlüsse werden modernisiert.
+          Großbritannien und Deutschland gehen dabei jedoch unterschiedlich vor.
+          Darauf sollten Sie achten, bevor Sie einen neuen Tarif abschließen
+          oder einen Router kaufen.
+        </p>
       </div>
-      <aside class="bp44-takeaway"><strong>Entscheidende Frage für Ihren Haushalt</strong><p>Was ändert sich an Ihrer Adresse wirklich – und wie viel kostet es?</p></aside>
-      <section><h2>Das Wichtigste auf einen Blick</h2><p>Ein Schreiben Ihres Anbieters bedeutet nicht automatisch, dass morgen das Internet ausfällt oder dass Sie zwingend einen Glasfaservertrag brauchen. Entscheidend sind Ihre Adresse, Ihre Geräte und Ihr bestehender Vertrag.</p>
-        <div class="bp44-table-wrap"><table><thead><tr><th scope="col">Worauf es ankommt</th><th scope="col">Großbritannien</th><th scope="col">Deutschland</th></tr></thead><tbody><tr><th scope="row">Wichtigste Änderung</th><td>Klassische Festnetztelefonie wird digital</td><td>Schrittweiser Wechsel von Kupfer zu Glasfaser</td></tr><tr><th scope="row">Zeitplan</th><td>Openreach-PSTN: Zieltermin 31. Januar 2027</td><td>Kein einheitlicher bundesweiter Abschalttermin</td></tr><tr><th scope="row">Geräte</th><td>Router/Telefonadapter; bei Bedarf Notstrom</td><td>Passende Glasfasergeräte nach Installation</td></tr><tr><th scope="row">Erster Schritt</th><td>Beim Anbieter nach dem Anschluss fragen</td><td>Glasfaserverfügbarkeit bis zum Gebäude prüfen</td></tr></tbody></table></div></section>
-<section><h2>Großbritannien: eine Frist für klassische Festnetzanschlüsse</h2><p>Das herkömmliche Telefonnetz, auch PSTN genannt, soll im Openreach-Netz am 31. Januar 2027 abgeschaltet werden. Das betrifft analoge Telefondienste. Ihr Anbieter sollte erklären, wie ein digitaler Telefonanschluss an Ihrer Adresse funktioniert.</p><p>Im Oktober 2026 kündigte Openreach weitere 112 Vermittlungsbereiche mit mehr als 619.000 Anschlüssen für die schrittweise Stilllegung des Kupfernetzes an. Ein örtlicher „Stop Sell“ schränkt Neuaufträge oder bestimmte Änderungen bei älteren Diensten ein. Bestehende Leitungen werden dadurch nicht automatisch sofort getrennt.</p><p>Für den Wechsel zu einem digitalen Festnetztelefon muss nicht jeder Haushalt zwangsläufig einen Glasfaservertrag abschließen. Auch bestimmte vorhandene Breitbandanschlüsse können digitale Telefonie ermöglichen. Fragen Sie Ihren Anbieter, was in Ihrem Fall tatsächlich nötig ist.</p></section>
-<section><h2>Oft vergessen: Telefonieren bei Stromausfall</h2><p>Einige klassische schnurgebundene Festnetztelefone funktionieren selbst bei Stromausfall, weil sie über die Vermittlungsstelle versorgt werden. Digitale Telefone benötigen dagegen meist Geräte im Haushalt. Ohne Strom für den Router kann auch die Telefonverbindung ausfallen.</p><p>Besonders wichtig ist das, wenn Familienmitglieder auf ein Festnetztelefon, einen Hausnotruf oder andere vernetzte Sicherheitsgeräte angewiesen sind. Klären Sie die Kompatibilität und eine geeignete Notstromlösung, bevor die Umstellung erfolgt.</p></section>
-<section><h2>Deutschland: schrittweise von Kupfer zu Glasfaser</h2><p>In Deutschland wird das Glasfasernetz ausgebaut. Eine Glasfaserleitung in Ihrer Straße bedeutet aber noch nicht, dass Ihre Wohnung bereits angeschlossen werden kann. Hausverkabelung, Genehmigungen und die Verfügbarkeit beim Anbieter können entscheidend sein.</p><p>Die Bundesnetzagentur befasst sich mit einem koordinierten, schrittweisen Wechsel von Kupfer auf Glasfaser. Anders als in Großbritannien gibt es derzeit keinen einheitlichen bundesweiten Abschalttermin für alle Kupferanschlüsse. Vorschläge zur Vereinfachung des Netzausbaus sollten nicht mit bereits überall geltendem Recht verwechselt werden.</p><p>Wenn Sie zur Miete wohnen, fragen Sie nach, ob Glasfaser das Gebäude bereits erreicht, ob Arbeiten im Haus notwendig sind und ob der Eigentümer oder die Eigentümergemeinschaft zustimmen muss.</p></section>
-<section><h2>Vor einem neuen Vertrag: fünf wichtige Fragen</h2><p>Mit diesen Kontrollen schützen Sie Ihre Verbindung und Ihr Haushaltsbudget.</p><ol><li>Was ändert sich überhaupt: der Telefonanschluss, das Internet oder beides?</li><li>Wie hoch sind Preis und Kosten nach Ablauf von Rabatten – einschließlich Einrichtung, Routermiete und Vertragslaufzeit?</li><li>Funktionieren Telefon, Hausnotruf, Alarmanlage und andere Geräte weiterhin?</li><li>Was geschieht bei Stromausfall, und ist eine Notstromversorgung nötig?</li><li>Prüfen Sie Werbeanrufe, Briefe und Haustürangebote über die offiziell veröffentlichte Kontaktadresse Ihres Anbieters.</li></ol></section>
-<section><h2>ONOCRA-Fazit</h2><p>Der Abschied von älteren Kupfernetzen ist real, aber kein einheitlicher europäischer Vorgang. Britische Haushalte mit klassischen Festnetzanschlüssen sollten sich auf die bevorstehende PSTN-Umstellung vorbereiten. In Deutschland geht es häufig zunächst um die Verfügbarkeit von Glasfaser und den Anschluss des Gebäudes.</p><p>Lassen Sie sich nicht vorschnell zu einem teuren Tarif drängen. Prüfen Sie die Situation an Ihrer Adresse und wählen Sie eine passende, möglichst unkomplizierte Lösung.</p></section>
-      <footer class="bp44-article-footer"><h2>Offizielle Hintergründe und weitere Informationen</h2>
-        <p><a href="https://www.openreach.com/" target="_blank" rel="noopener noreferrer">Openreach</a> · <a href="https://www.ofcom.org.uk/" target="_blank" rel="noopener noreferrer">Ofcom</a> · <a href="https://www.bundesnetzagentur.de/" target="_blank" rel="noopener noreferrer">Bundesnetzagentur</a></p>
-        <p class="bp44-disclaimer">Nur eine zweisprachige Artikelvorschau, weder veröffentlicht noch indexiert. Zahlen, Fristen, Verweise und rechtliche Angaben sind vor einer Veröffentlichung redaktionell zu prüfen.</p></footer>
+      <aside class="bp44-takeaway">
+        <strong>Entscheidende Frage für Ihren Haushalt</strong><p>
+          Was ändert sich an Ihrer Adresse wirklich – und wie viel kostet es?
+        </p>
+      </aside>
+      <section>
+        <h2>Das Wichtigste auf einen Blick</h2><p>
+          Ein Schreiben Ihres Anbieters bedeutet nicht automatisch, dass morgen
+          das Internet ausfällt oder dass Sie zwingend einen Glasfaservertrag
+          brauchen. Entscheidend sind Ihre Adresse, Ihre Geräte und Ihr
+          bestehender Vertrag.
+        </p>
+        <div class="bp44-table-wrap">
+          <table>
+            <thead
+              ><tr
+                ><th scope="col">Worauf es ankommt</th><th scope="col"
+                  >Großbritannien</th
+                ><th scope="col">Deutschland</th></tr
+              ></thead
+            ><tbody
+              ><tr
+                ><th scope="row">Wichtigste Änderung</th><td
+                  >Klassische Festnetztelefonie wird digital</td
+                ><td>Schrittweiser Wechsel von Kupfer zu Glasfaser</td></tr
+              ><tr
+                ><th scope="row">Zeitplan</th><td
+                  >Openreach-PSTN: Zieltermin 31. Januar 2027</td
+                ><td>Kein einheitlicher bundesweiter Abschalttermin</td></tr
+              ><tr
+                ><th scope="row">Geräte</th><td
+                  >Router/Telefonadapter; bei Bedarf Notstrom</td
+                ><td>Passende Glasfasergeräte nach Installation</td></tr
+              ><tr
+                ><th scope="row">Erster Schritt</th><td
+                  >Beim Anbieter nach dem Anschluss fragen</td
+                ><td>Glasfaserverfügbarkeit bis zum Gebäude prüfen</td></tr
+              ></tbody
+            >
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2>Großbritannien: eine Frist für klassische Festnetzanschlüsse</h2><p>
+          Das herkömmliche Telefonnetz, auch PSTN genannt, soll im
+          Openreach-Netz am 31. Januar 2027 abgeschaltet werden. Das betrifft
+          analoge Telefondienste. Ihr Anbieter sollte erklären, wie ein
+          digitaler Telefonanschluss an Ihrer Adresse funktioniert.
+        </p><p>
+          Im Oktober 2026 kündigte Openreach weitere 112 Vermittlungsbereiche
+          mit mehr als 619.000 Anschlüssen für die schrittweise Stilllegung des
+          Kupfernetzes an. Ein örtlicher „Stop Sell“ schränkt Neuaufträge oder
+          bestimmte Änderungen bei älteren Diensten ein. Bestehende Leitungen
+          werden dadurch nicht automatisch sofort getrennt.
+        </p><p>
+          Für den Wechsel zu einem digitalen Festnetztelefon muss nicht jeder
+          Haushalt zwangsläufig einen Glasfaservertrag abschließen. Auch
+          bestimmte vorhandene Breitbandanschlüsse können digitale Telefonie
+          ermöglichen. Fragen Sie Ihren Anbieter, was in Ihrem Fall tatsächlich
+          nötig ist.
+        </p>
+      </section>
+      <section>
+        <h2>Oft vergessen: Telefonieren bei Stromausfall</h2><p>
+          Einige klassische schnurgebundene Festnetztelefone funktionieren
+          selbst bei Stromausfall, weil sie über die Vermittlungsstelle versorgt
+          werden. Digitale Telefone benötigen dagegen meist Geräte im Haushalt.
+          Ohne Strom für den Router kann auch die Telefonverbindung ausfallen.
+        </p><p>
+          Besonders wichtig ist das, wenn Familienmitglieder auf ein
+          Festnetztelefon, einen Hausnotruf oder andere vernetzte
+          Sicherheitsgeräte angewiesen sind. Klären Sie die Kompatibilität und
+          eine geeignete Notstromlösung, bevor die Umstellung erfolgt.
+        </p>
+      </section>
+      <section>
+        <h2>Deutschland: schrittweise von Kupfer zu Glasfaser</h2><p>
+          In Deutschland wird das Glasfasernetz ausgebaut. Eine Glasfaserleitung
+          in Ihrer Straße bedeutet aber noch nicht, dass Ihre Wohnung bereits
+          angeschlossen werden kann. Hausverkabelung, Genehmigungen und die
+          Verfügbarkeit beim Anbieter können entscheidend sein.
+        </p><p>
+          Die Bundesnetzagentur befasst sich mit einem koordinierten,
+          schrittweisen Wechsel von Kupfer auf Glasfaser. Anders als in
+          Großbritannien gibt es derzeit keinen einheitlichen bundesweiten
+          Abschalttermin für alle Kupferanschlüsse. Vorschläge zur Vereinfachung
+          des Netzausbaus sollten nicht mit bereits überall geltendem Recht
+          verwechselt werden.
+        </p><p>
+          Wenn Sie zur Miete wohnen, fragen Sie nach, ob Glasfaser das Gebäude
+          bereits erreicht, ob Arbeiten im Haus notwendig sind und ob der
+          Eigentümer oder die Eigentümergemeinschaft zustimmen muss.
+        </p>
+      </section>
+      <section>
+        <h2>Vor einem neuen Vertrag: fünf wichtige Fragen</h2><p>
+          Mit diesen Kontrollen schützen Sie Ihre Verbindung und Ihr
+          Haushaltsbudget.
+        </p><ol>
+          <li>
+            Was ändert sich überhaupt: der Telefonanschluss, das Internet oder
+            beides?
+          </li><li>
+            Wie hoch sind Preis und Kosten nach Ablauf von Rabatten –
+            einschließlich Einrichtung, Routermiete und Vertragslaufzeit?
+          </li><li>
+            Funktionieren Telefon, Hausnotruf, Alarmanlage und andere Geräte
+            weiterhin?
+          </li><li>
+            Was geschieht bei Stromausfall, und ist eine Notstromversorgung
+            nötig?
+          </li><li>
+            Prüfen Sie Werbeanrufe, Briefe und Haustürangebote über die
+            offiziell veröffentlichte Kontaktadresse Ihres Anbieters.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>ONOCRA-Fazit</h2><p>
+          Der Abschied von älteren Kupfernetzen ist real, aber kein
+          einheitlicher europäischer Vorgang. Britische Haushalte mit
+          klassischen Festnetzanschlüssen sollten sich auf die bevorstehende
+          PSTN-Umstellung vorbereiten. In Deutschland geht es häufig zunächst um
+          die Verfügbarkeit von Glasfaser und den Anschluss des Gebäudes.
+        </p><p>
+          Lassen Sie sich nicht vorschnell zu einem teuren Tarif drängen. Prüfen
+          Sie die Situation an Ihrer Adresse und wählen Sie eine passende,
+          möglichst unkomplizierte Lösung.
+        </p>
+      </section>
+      <footer class="bp44-article-footer">
+        <h2>Offizielle Hintergründe und weitere Informationen</h2>
+        <p>
+          <a
+            href="https://www.openreach.com/"
+            target="_blank"
+            rel="noopener noreferrer">Openreach</a
+          > · <a
+            href="https://www.ofcom.org.uk/"
+            target="_blank"
+            rel="noopener noreferrer">Ofcom</a
+          > · <a
+            href="https://www.bundesnetzagentur.de/"
+            target="_blank"
+            rel="noopener noreferrer">Bundesnetzagentur</a
+          >
+        </p>
+        <p class="bp44-disclaimer">
+          Nur eine zweisprachige Artikelvorschau, weder veröffentlicht noch
+          indexiert. Zahlen, Fristen, Verweise und rechtliche Angaben sind vor
+          einer Veröffentlichung redaktionell zu prüfen.
+        </p>
+      </footer>
     </article>
-    <div class="bp44-end"><a id="bp44-back-bottom" href="/internet/?lang=en">← Back to Wi-Fi hub</a></div>
+    <div class="bp44-end">
+      <a id="bp44-back-bottom" href="/internet/?lang=en">← Back to Wi-Fi hub</a>
+    </div>
   </main>
 </Layout>
 <style is:global>
-.bp44-page{color:#14362e;background:#f9f6ef;width:min(100% - 32px,960px);margin:22px auto 60px;border:1px solid #d8dfd3;border-radius:18px;overflow:hidden;box-shadow:0 20px 70px rgba(10,38,31,.09)}
-.bp44-masthead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:18px clamp(18px,4vw,45px);background:linear-gradient(135deg,#0b4237,#1c6154);color:#fff7e4}
-.bp44-brand{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:3px;line-height:1}.bp44-brand strong{font:700 clamp(24px,3vw,34px) Georgia,serif;letter-spacing:.02em}.bp44-brand strong span{color:#ed9a38}.bp44-brand small{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.bp44-return{font:700 14px Arial,sans-serif;color:#f8e6c6;text-decoration:none}.bp44-return:hover{text-decoration:underline}
-.bp44-language-bar{padding:14px clamp(18px,4vw,45px);background:#e6f0e7;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #c4d8ca}.bp44-language-bar p{margin:0;display:flex;flex-direction:column;gap:4px}.bp44-language-bar strong{font:700 15px Arial,sans-serif;color:#123d32}.bp44-language-bar small{font:400 12px/1.5 Arial,sans-serif;color:#52665b}.bp44-switch{display:flex;gap:8px}.bp44-switch button{min-height:40px;padding:10px 15px;border-radius:9px;border:1px solid #98b9a6;color:#174636;background:#fff;font:700 13px Arial,sans-serif;cursor:pointer}.bp44-switch button[aria-pressed="true"]{background:#125947;color:#fff;border-color:#125947}.bp44-switch button:focus-visible{outline:3px solid #edaa54;outline-offset:2px}
-.bp44-hero-image{width:100%;background:#244b4d}.bp44-hero-image img{display:block;width:100%;max-height:390px;object-fit:cover;object-position:center}
-.bp44-draft{padding:23px clamp(18px,4vw,55px) 36px;font:400 16px/1.74 system-ui,-apple-system,Segoe UI,sans-serif}.bp44-draft[data-bp44-draft="de"]{display:none}html[data-bp44-article-lang="de"] .bp44-draft[data-bp44-draft="en"]{display:none}html[data-bp44-article-lang="de"] .bp44-draft[data-bp44-draft="de"]{display:block}
-.bp44-heading{padding-bottom:16px;border-bottom:1px solid #d9e2d7}.bp44-eyebrow{color:#af661b;font:700 11px Arial,sans-serif;letter-spacing:.11em;margin:0 0 10px}.bp44-heading h1{font:700 clamp(34px,5vw,53px)/1.08 Georgia,serif;color:#103e33;margin:0 0 12px}.bp44-heading h2{font:500 clamp(19px,2.6vw,26px)/1.35 Georgia,serif;color:#3d5447;margin:0 0 13px}.bp44-byline{font:600 12px Arial,sans-serif;color:#68786d}.bp44-draft .bp44-lead{font-size:18px;font-weight:500;line-height:1.65}.bp44-draft section{margin-top:29px}.bp44-draft section h2,.bp44-article-footer h2{font:700 clamp(23px,3vw,30px)/1.2 Georgia,serif;color:#124d3e;margin:0 0 12px}.bp44-draft p{margin:10px 0 15px}.bp44-draft a{color:#087761}.bp44-draft ol{padding-left:24px;margin:14px 0}.bp44-draft li{padding-left:4px;margin-bottom:12px}.bp44-takeaway{background:#e8f1ea;padding:18px 22px;border-left:4px solid #edaa54;border-radius:8px;margin-top:19px}.bp44-takeaway strong{font:700 14px Arial,sans-serif;color:#145642}.bp44-takeaway p{font:600 17px/1.55 Georgia,serif;margin:6px 0 0}.bp44-table-wrap{width:100%;overflow-x:auto;border:1px solid #d9e4d9;border-radius:10px;margin:18px 0 20px}.bp44-table-wrap table{border-collapse:collapse;width:100%;min-width:570px;font:400 13px/1.5 Arial,sans-serif}.bp44-table-wrap th,.bp44-table-wrap td{padding:13px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #dde8de}.bp44-table-wrap thead{background:#e4eee4;color:#174d3b}.bp44-table-wrap tbody th{font-weight:700}.bp44-table-wrap tr:last-child th,.bp44-table-wrap tr:last-child td{border-bottom:0}.bp44-article-footer{margin-top:36px;padding-top:19px;border-top:1px solid #d5ded6}.bp44-article-footer h2{font-size:21px}.bp44-disclaimer{color:#6c726a;font-size:12px;line-height:1.55}.bp44-end{background:#e8f0e8;border-top:1px solid #d2e0d3;padding:20px clamp(18px,4vw,55px)}.bp44-end a{color:#0c6b57;font-weight:700;text-decoration:none}
-html:is(.dark,[data-theme="dark"]) .bp44-page{background:#1c2c2e;border-color:#405e57;color:#e7efe9}html:is(.dark,[data-theme="dark"]) .bp44-heading h1,html:is(.dark,[data-theme="dark"]) .bp44-draft section h2,html:is(.dark,[data-theme="dark"]) .bp44-article-footer h2{color:#f2f3e9}html:is(.dark,[data-theme="dark"]) .bp44-heading h2{color:#c6d8ca}html:is(.dark,[data-theme="dark"]) .bp44-byline{color:#c0cfc5}html:is(.dark,[data-theme="dark"]) .bp44-language-bar,html:is(.dark,[data-theme="dark"]) .bp44-takeaway,html:is(.dark,[data-theme="dark"]) .bp44-end{background:#273e39;border-color:#51776c}html:is(.dark,[data-theme="dark"]) .bp44-language-bar :is(strong,small),html:is(.dark,[data-theme="dark"]) .bp44-takeaway strong{color:#e8f4e8}html:is(.dark,[data-theme="dark"]) .bp44-switch button{background:#254139;color:#fff;border-color:#709a84}html:is(.dark,[data-theme="dark"]) .bp44-switch button[aria-pressed="true"]{background:#eeb86e;color:#14392d}html:is(.dark,[data-theme="dark"]) .bp44-table-wrap{border-color:#50635e}html:is(.dark,[data-theme="dark"]) .bp44-table-wrap thead{background:#31524b;color:#fff}html:is(.dark,[data-theme="dark"]) .bp44-table-wrap :is(th,td){border-color:#435a50}html:is(.dark,[data-theme="dark"]) .bp44-draft a{color:#f1c789}html:is(.dark,[data-theme="dark"]) .bp44-disclaimer{color:#becfc2}html:is(.dark,[data-theme="dark"]) .bp44-end a{color:#f5cc8c}
-@media(max-width:600px){.bp44-page{width:100%;margin:0 0 30px;border-radius:0}.bp44-masthead{padding:15px 17px}.bp44-language-bar{padding:15px 17px}.bp44-language-bar small{max-width:360px}.bp44-hero-image img{max-height:230px}.bp44-draft{padding:18px 17px 30px;font-size:15px}.bp44-switch{width:100%}.bp44-switch button{flex:1}.bp44-draft section{margin-top:24px}}
+  .bp44-page {
+    color: #14362e;
+    background: #f9f6ef;
+    width: min(100% - 32px, 960px);
+    margin: 22px auto 60px;
+    border: 1px solid #d8dfd3;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px rgba(10, 38, 31, 0.09);
+  }
+  .bp44-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 18px clamp(18px, 4vw, 45px);
+    background: linear-gradient(135deg, #0b4237, #1c6154);
+    color: #fff7e4;
+  }
+  .bp44-brand {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1;
+  }
+  .bp44-brand strong {
+    font:
+      700 clamp(24px, 3vw, 34px) Georgia,
+      serif;
+    letter-spacing: 0.02em;
+  }
+  .bp44-brand strong span {
+    color: #ed9a38;
+  }
+  .bp44-brand small {
+    font:
+      700 10px Arial,
+      sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .bp44-return {
+    font:
+      700 14px Arial,
+      sans-serif;
+    color: #f8e6c6;
+    text-decoration: none;
+  }
+  .bp44-return:hover {
+    text-decoration: underline;
+  }
+  .bp44-language-bar {
+    padding: 14px clamp(18px, 4vw, 45px);
+    background: #e6f0e7;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #c4d8ca;
+  }
+  .bp44-language-bar p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bp44-language-bar strong {
+    font:
+      700 15px Arial,
+      sans-serif;
+    color: #123d32;
+  }
+  .bp44-language-bar small {
+    font:
+      400 12px/1.5 Arial,
+      sans-serif;
+    color: #52665b;
+  }
+  .bp44-switch {
+    display: flex;
+    gap: 8px;
+  }
+  .bp44-switch button {
+    min-height: 40px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    border: 1px solid #98b9a6;
+    color: #174636;
+    background: #fff;
+    font:
+      700 13px Arial,
+      sans-serif;
+    cursor: pointer;
+  }
+  .bp44-switch button[aria-pressed="true"] {
+    background: #125947;
+    color: #fff;
+    border-color: #125947;
+  }
+  .bp44-switch button:focus-visible {
+    outline: 3px solid #edaa54;
+    outline-offset: 2px;
+  }
+  .bp44-hero-image {
+    width: 100%;
+    background: #244b4d;
+  }
+  .bp44-hero-image img {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    object-position: center;
+  }
+  .bp44-draft {
+    padding: 23px clamp(18px, 4vw, 55px) 36px;
+    font:
+      400 16px/1.74 system-ui,
+      -apple-system,
+      Segoe UI,
+      sans-serif;
+  }
+  .bp44-draft[data-bp44-draft="de"] {
+    display: none;
+  }
+  html[data-bp44-article-lang="de"] .bp44-draft[data-bp44-draft="en"] {
+    display: none;
+  }
+  html[data-bp44-article-lang="de"] .bp44-draft[data-bp44-draft="de"] {
+    display: block;
+  }
+  .bp44-heading {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #d9e2d7;
+  }
+  .bp44-eyebrow {
+    color: #af661b;
+    font:
+      700 11px Arial,
+      sans-serif;
+    letter-spacing: 0.11em;
+    margin: 0 0 10px;
+  }
+  .bp44-heading h1 {
+    font:
+      700 clamp(34px, 5vw, 53px)/1.08 Georgia,
+      serif;
+    color: #103e33;
+    margin: 0 0 12px;
+  }
+  .bp44-heading h2 {
+    font:
+      500 clamp(19px, 2.6vw, 26px)/1.35 Georgia,
+      serif;
+    color: #3d5447;
+    margin: 0 0 13px;
+  }
+  .bp44-byline {
+    font:
+      600 12px Arial,
+      sans-serif;
+    color: #68786d;
+  }
+  .bp44-draft .bp44-lead {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.65;
+  }
+  .bp44-draft section {
+    margin-top: 29px;
+  }
+  .bp44-draft section h2,
+  .bp44-article-footer h2 {
+    font:
+      700 clamp(23px, 3vw, 30px)/1.2 Georgia,
+      serif;
+    color: #124d3e;
+    margin: 0 0 12px;
+  }
+  .bp44-draft p {
+    margin: 10px 0 15px;
+  }
+  .bp44-draft a {
+    color: #087761;
+  }
+  .bp44-draft ol {
+    padding-left: 24px;
+    margin: 14px 0;
+  }
+  .bp44-draft li {
+    padding-left: 4px;
+    margin-bottom: 12px;
+  }
+  .bp44-takeaway {
+    background: #e8f1ea;
+    padding: 18px 22px;
+    border-left: 4px solid #edaa54;
+    border-radius: 8px;
+    margin-top: 19px;
+  }
+  .bp44-takeaway strong {
+    font:
+      700 14px Arial,
+      sans-serif;
+    color: #145642;
+  }
+  .bp44-takeaway p {
+    font:
+      600 17px/1.55 Georgia,
+      serif;
+    margin: 6px 0 0;
+  }
+  .bp44-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d9e4d9;
+    border-radius: 10px;
+    margin: 18px 0 20px;
+  }
+  .bp44-table-wrap table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 570px;
+    font:
+      400 13px/1.5 Arial,
+      sans-serif;
+  }
+  .bp44-table-wrap th,
+  .bp44-table-wrap td {
+    padding: 13px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #dde8de;
+  }
+  .bp44-table-wrap thead {
+    background: #e4eee4;
+    color: #174d3b;
+  }
+  .bp44-table-wrap tbody th {
+    font-weight: 700;
+  }
+  .bp44-table-wrap tr:last-child th,
+  .bp44-table-wrap tr:last-child td {
+    border-bottom: 0;
+  }
+  .bp44-article-footer {
+    margin-top: 36px;
+    padding-top: 19px;
+    border-top: 1px solid #d5ded6;
+  }
+  .bp44-article-footer h2 {
+    font-size: 21px;
+  }
+  .bp44-disclaimer {
+    color: #6c726a;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .bp44-end {
+    background: #e8f0e8;
+    border-top: 1px solid #d2e0d3;
+    padding: 20px clamp(18px, 4vw, 55px);
+  }
+  .bp44-end a {
+    color: #0c6b57;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-page {
+    background: #1c2c2e;
+    border-color: #405e57;
+    color: #e7efe9;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-heading h1,
+  html:is(.dark, [data-theme="dark"]) .bp44-draft section h2,
+  html:is(.dark, [data-theme="dark"]) .bp44-article-footer h2 {
+    color: #f2f3e9;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-heading h2 {
+    color: #c6d8ca;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-byline {
+    color: #c0cfc5;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-language-bar,
+  html:is(.dark, [data-theme="dark"]) .bp44-takeaway,
+  html:is(.dark, [data-theme="dark"]) .bp44-end {
+    background: #273e39;
+    border-color: #51776c;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-language-bar :is(strong, small),
+  html:is(.dark, [data-theme="dark"]) .bp44-takeaway strong {
+    color: #e8f4e8;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-switch button {
+    background: #254139;
+    color: #fff;
+    border-color: #709a84;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-switch button[aria-pressed="true"] {
+    background: #eeb86e;
+    color: #14392d;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-table-wrap {
+    border-color: #50635e;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-table-wrap thead {
+    background: #31524b;
+    color: #fff;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-table-wrap :is(th, td) {
+    border-color: #435a50;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-draft a {
+    color: #f1c789;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-disclaimer {
+    color: #becfc2;
+  }
+  html:is(.dark, [data-theme="dark"]) .bp44-end a {
+    color: #f5cc8c;
+  }
+  @media (max-width: 600px) {
+    .bp44-page {
+      width: 100%;
+      margin: 0 0 30px;
+      border-radius: 0;
+    }
+    .bp44-masthead {
+      padding: 15px 17px;
+    }
+    .bp44-language-bar {
+      padding: 15px 17px;
+    }
+    .bp44-language-bar small {
+      max-width: 360px;
+    }
+    .bp44-hero-image img {
+      max-height: 230px;
+    }
+    .bp44-draft {
+      padding: 18px 17px 30px;
+      font-size: 15px;
+    }
+    .bp44-switch {
+      width: 100%;
+    }
+    .bp44-switch button {
+      flex: 1;
+    }
+    .bp44-draft section {
+      margin-top: 24px;
+    }
+  }
 </style>
 <script is:inline>
-(() => {
-  const langBar = document.querySelector('.bp44-switch');
-  if (!langBar) return;
-  const btns = Array.from(langBar.querySelectorAll('[data-bp44-toggle]'));
-  const back = document.getElementById('bp44-back');
-  const bottom = document.getElementById('bp44-back-bottom');
-  const langTitle = document.getElementById('bp44-lang-title');
-  function setLang(lang, updateUrl = false) {
-    const active = lang === 'de' ? 'de' : 'en';
-    document.documentElement.dataset.bp44ArticleLang = active;
-    document.documentElement.setAttribute('lang', active);
-    btns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.bp44Toggle === active)));
-    for (const link of [back, bottom]) if (link) {
-      link.href = '/internet/?lang=' + active;
-      link.textContent = active === 'de' ? '← Zurück zum WLAN-Bereich' : '← Back to Wi-Fi hub';
+  (() => {
+    const langBar = document.querySelector(".bp44-switch");
+    if (!langBar) return;
+    const btns = Array.from(langBar.querySelectorAll("[data-bp44-toggle]"));
+    const back = document.getElementById("bp44-back");
+    const bottom = document.getElementById("bp44-back-bottom");
+    const langTitle = document.getElementById("bp44-lang-title");
+    function setLang(lang, updateUrl = false) {
+      const active = lang === "de" ? "de" : "en";
+      document.documentElement.dataset.bp44ArticleLang = active;
+      document.documentElement.setAttribute("lang", active);
+      btns.forEach(btn =>
+        btn.setAttribute(
+          "aria-pressed",
+          String(btn.dataset.bp44Toggle === active)
+        )
+      );
+      for (const link of [back, bottom])
+        if (link) {
+          link.href = "/internet/?lang=" + active;
+          link.textContent =
+            active === "de"
+              ? "← Zurück zum WLAN-Bereich"
+              : "← Back to Wi-Fi hub";
+        }
+      if (langTitle)
+        langTitle.textContent =
+          active === "de" ? "Lesesprache" : "Reading language";
+      if (updateUrl)
+        history.replaceState(
+          {},
+          "",
+          "/internet/article-preview/?lang=" + active
+        );
     }
-    if (langTitle) langTitle.textContent = active === 'de' ? 'Lesesprache' : 'Reading language';
-    if (updateUrl) history.replaceState({}, '', '/internet/article-preview/?lang=' + active);
-  }
-  btns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.bp44Toggle, true)));
-  setLang(new URLSearchParams(location.search).get('lang'));
-})();
+    btns.forEach(btn =>
+      btn.addEventListener("click", () => setLang(btn.dataset.bp44Toggle, true))
+    );
+    setLang(new URLSearchParams(location.search).get("lang"));
+  })();
 </script>

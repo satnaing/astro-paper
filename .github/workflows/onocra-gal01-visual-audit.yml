@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Install image inspection tools
         run: python -m pip install Pillow==11.3.0
       - name: Inspect actual images and create contact sheets

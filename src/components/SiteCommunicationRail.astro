@@ -1,140 +1,934 @@
 ---
 // V13-E4 — central language, assistance and site engagement.
 import SiteEngagement from "@/components/SiteEngagement.astro";
-interface Props { locale: "en" | "de" }
+interface Props {
+  locale: "en" | "de";
+}
 const { locale } = Astro.props;
 const de = locale === "de";
-const t = (en: string, german: string) => de ? german : en;
+const t = (en: string, german: string) => (de ? german : en);
 ---
+
 <SiteEngagement locale={locale} />
-<nav id="oc-site-rail" aria-label={t("Language and help", "Sprache und Hilfe")} hidden>
-  <a href="/?lang=en" data-oc-language="en" lang="en" title="English" aria-label="Switch to English">EN</a>
-  <a href="/?lang=de" data-oc-language="de" lang="de" title="Deutsch" aria-label="Zu Deutsch wechseln">DE</a>
-  <button type="button" data-oc-ask aria-label={t("Ask ONOCRA", "ONOCRA fragen")} title={t("Ask ONOCRA", "ONOCRA fragen")}>
-    <img src="/contact/contact-welcome.webp" width="27" height="30" alt=""/><span data-oc-ask-label>{t("Ask", "Fragen")}</span>
+<nav
+  id="oc-site-rail"
+  aria-label={t("Language and help", "Sprache und Hilfe")}
+  hidden
+>
+  <a
+    href="/?lang=en"
+    data-oc-language="en"
+    lang="en"
+    title="English"
+    aria-label="Switch to English">EN</a
+  >
+  <a
+    href="/?lang=de"
+    data-oc-language="de"
+    lang="de"
+    title="Deutsch"
+    aria-label="Zu Deutsch wechseln">DE</a
+  >
+  <button
+    type="button"
+    data-oc-ask
+    aria-label={t("Ask ONOCRA", "ONOCRA fragen")}
+    title={t("Ask ONOCRA", "ONOCRA fragen")}
+  >
+    <img
+      src="/contact/contact-welcome.webp"
+      width="27"
+      height="30"
+      alt=""
+    /><span data-oc-ask-label>{t("Ask", "Fragen")}</span>
   </button>
-  <a data-oc-wa href="https://wa.me/923192844710" target="_blank" rel="noopener noreferrer" aria-label={t("Contact ONOCRA on WhatsApp", "ONOCRA über WhatsApp kontaktieren")} title="WhatsApp">
-    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.4L3 20l1.3-4.4a8.5 8.5 0 1 1 16.2-4.1Z"/><path d="M9 7.6c-.4-.7-1.6-.5-2 .2-1 1.7.7 4.5 2.6 6.1 1.9 1.6 4.5 2.6 5.9 1.1.4-.4.7-1.4.1-1.7l-2-1-1 1c-1.6-.6-3-2-3.5-3.4l.8-.9L9 7.6Z"/></svg><span>WhatsApp</span>
+  <a
+    data-oc-wa
+    href="https://wa.me/923192844710"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={t(
+      "Contact ONOCRA on WhatsApp",
+      "ONOCRA über WhatsApp kontaktieren"
+    )}
+    title="WhatsApp"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="23"
+      height="23"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      aria-hidden="true"
+      ><path
+        d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.4L3 20l1.3-4.4a8.5 8.5 0 1 1 16.2-4.1Z"
+      ></path><path
+        d="M9 7.6c-.4-.7-1.6-.5-2 .2-1 1.7.7 4.5 2.6 6.1 1.9 1.6 4.5 2.6 5.9 1.1.4-.4.7-1.4.1-1.7l-2-1-1 1c-1.6-.6-3-2-3.5-3.4l.8-.9L9 7.6Z"
+      ></path></svg
+    ><span>WhatsApp</span>
   </a>
 </nav>
 <dialog id="oc-ask-fallback" aria-labelledby="oc-ask-title">
-  <div class="oc-ask-head"><h2 id="oc-ask-title">{t("Ask ONOCRA", "ONOCRA fragen")}</h2><button type="button" data-oc-ask-close aria-label={t("Close", "Schließen")}>×</button></div>
-  <p data-oc-ask-description>{t("Search ONOCRA for practical technology guidance.", "Suchen Sie bei ONOCRA nach praktischen Technikratgebern.")}</p>
+  <div class="oc-ask-head">
+    <h2 id="oc-ask-title">{t("Ask ONOCRA", "ONOCRA fragen")}</h2><button
+      type="button"
+      data-oc-ask-close
+      aria-label={t("Close", "Schließen")}>×</button
+    >
+  </div>
+  <p data-oc-ask-description>
+    {
+      t(
+        "Search ONOCRA for practical technology guidance.",
+        "Suchen Sie bei ONOCRA nach praktischen Technikratgebern."
+      )
+    }
+  </p>
   <form action="/search/" method="get" data-oc-ask-search data-astro-reload>
-    <label for="oc-ask-query" data-oc-ask-prompt>{t("What would you like help with?", "Wobei benötigen Sie Hilfe?")}</label>
+    <label for="oc-ask-query" data-oc-ask-prompt
+      >{
+        t("What would you like help with?", "Wobei benötigen Sie Hilfe?")
+      }</label
+    >
     <input id="oc-ask-query" name="q" type="search" required maxlength="300" />
-    <button type="submit" data-oc-search-label>{t("Search guides", "Ratgeber suchen")}</button>
+    <button type="submit" data-oc-search-label
+      >{t("Search guides", "Ratgeber suchen")}</button
+    >
   </form>
-  <p><a href="/guides/" data-oc-guides data-astro-reload>{t("Diagnostics & Guides", "Diagnose & Ratgeber")}</a> · <a href="/contact/" data-oc-contact data-astro-reload>{t("Contact ONOCRA", "ONOCRA kontaktieren")}</a></p>
+  <p>
+    <a href="/guides/" data-oc-guides data-astro-reload
+      >{t("Diagnostics & Guides", "Diagnose & Ratgeber")}</a
+    > · <a href="/contact/" data-oc-contact data-astro-reload
+      >{t("Contact ONOCRA", "ONOCRA kontaktieren")}</a
+    >
+  </p>
 </dialog>
 <style is:inline>
-html body #oc-site-rail[hidden]{display:none!important}
-html body #oc-site-rail:not([hidden]){position:fixed!important;z-index:242!important;right:3px!important;top:calc(var(--onocra-header-height,116px) + 12px)!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:38px!important;padding:0!important;margin:0!important;align-items:stretch!important;background:transparent!important;pointer-events:auto!important}
-html body #oc-site-rail :is(a,button){box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:3px!important;min-width:38px!important;min-height:37px!important;padding:4px 2px!important;border:1px solid #a58a52!important;border-radius:8px!important;background:#f7f2e5!important;color:#173b2e!important;box-shadow:0 2px 5px #0002!important;font:700 12px/1.1 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer!important;opacity:1!important}
-html body #oc-site-rail [aria-current="page"]{background:#173b2e!important;color:#fff8e5!important}
-html body #oc-site-rail [data-oc-wa]{color:#12683c!important}
-html body #oc-site-rail :is([data-oc-ask],[data-oc-wa]) span{font-size:8px!important;line-height:1.1!important;white-space:nowrap!important;letter-spacing:-.3px!important}
-html body #oc-site-rail img{width:27px!important;height:30px!important;object-fit:cover!important;border-radius:4px!important}
-html body #oc-site-rail :is(a,button):focus-visible{outline:3px solid #a17520!important;outline-offset:2px!important}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-site-rail :is(a,button){background:#19372b!important;color:#fff5da!important;border-color:#c7aa69!important}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-site-rail [aria-current="page"]{background:#e9cc86!important;color:#132c22!important}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-site-rail [data-oc-wa]{color:#a8f4c8!important}
-html[data-oc-rail-ready] body :is(.home-sticky-language,.phones-sticky-language,.internet-sticky-language,.computers-sticky-language,.safety-sticky-language,.onocra-about-lang,.onocra-sticky-language,.onocra-language-rail,.h44-ask-rail,.ph12-ask-rail,.iw22-floating,.computer-ask-rail){display:none!important}
-html[data-oc-rail-ready] body .dp [data-dp-locale]{display:none!important}
-html:has(.hubbar .hb-menu-button[aria-expanded="true"]) body #oc-site-rail,html.onocra-promo-open body #oc-site-rail{display:none!important}
-@media(max-width:560px){html body #oc-site-rail:not([hidden]){right:2px!important;top:calc(var(--onocra-header-height,140px) + 8px)!important;width:34px!important}html body #oc-site-rail :is(a,button){min-width:34px!important;min-height:34px!important}}
-@media(max-height:430px){html body #oc-site-rail:not([hidden]){top:auto!important;bottom:70px!important;max-height:48vh!important;overflow:auto!important}}
-html body #oc-ask-fallback{position:fixed!important;inset:0!important;margin:auto!important;width:min(500px,92vw)!important;max-height:88dvh!important;height:fit-content;overflow:auto;padding:18px!important;border:1px solid #ad9258!important;border-radius:12px!important;background:#fffdf5!important;color:#17382b!important;font:16px/1.5 system-ui,sans-serif!important}
-html body #oc-ask-fallback:not([open]){display:none!important}html body #oc-ask-fallback[open]{display:block!important}#oc-ask-fallback::backdrop{background:#071c15a8}
-html body #oc-ask-fallback .oc-ask-head{display:flex;align-items:center;justify-content:space-between;gap:12px}html body #oc-ask-fallback :is(h2,p,label,a){color:#17382b!important}html body #oc-ask-fallback h2{font-size:23px!important;margin:0!important}html body #oc-ask-fallback form{display:grid;gap:8px;margin:16px 0}html body #oc-ask-fallback input{width:100%;padding:10px;border:1px solid #718779;border-radius:6px;background:#fff;color:#17382b}html body #oc-ask-fallback button{min-height:40px;padding:8px 14px;border:1px solid #ad9258;border-radius:6px;background:#143b2e;color:#fffdf5;font-weight:700}
-html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-ask-fallback{background:#10271f!important;color:#fff7de!important}html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-ask-fallback :is(h2,p,label,a){color:#fff7de!important}
-/* Only the actual Phones hub: preserve the frame, cover it regardless of copy length. */
-@media(min-width:900px){html:root[data-oc-phones-hub]:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero-marketing>.hero-art.hero-art-portrait{position:relative!important;align-self:stretch!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:hidden!important;}
-html:root[data-oc-phones-hub]:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero-marketing>.hero-art.hero-art-portrait>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;transform:none!important;}}
-@media(max-width:899px){html:root[data-oc-phones-hub]:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero-marketing>.hero-art.hero-art-portrait{position:relative!important;aspect-ratio:1122/1402!important;min-height:0!important;overflow:hidden!important;}
-html:root[data-oc-phones-hub]:has(#main-content.phones-hub.internet-hub.phones-internet-parity) body #main-content.phones-hub.internet-hub.phones-internet-parity .phones-hero-marketing>.hero-art.hero-art-portrait>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;transform:none!important;}}
-/* Digital Parenting footer only: fixed, with measured clearance for long content. */
-html:root:has([data-digital-parenting]) body .onocra-site-shell > .onocra-site-content,html:root:has([data-review-studio]) body .onocra-site-shell > .onocra-site-content{padding-bottom:calc(var(--oc-fixed-footer-height,145px) + 12px)!important;}
-html:root:has([data-digital-parenting]) body .dp-footer-shell{position:fixed!important;inset:auto 0 0 0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;z-index:210!important;pointer-events:auto!important;}
-html:root:has([data-digital-parenting]) body .dp-footer-shell :is(footer.phones-footer,footer.onocra-brand-footer){position:relative!important;width:100%!important;max-width:100%!important;margin:0!important;pointer-events:auto!important;}
-html:root:has([data-digital-parenting]) body .dp-footer-shell .footer-socials{position:relative!important;z-index:2!important;pointer-events:auto!important;}
-html:root:has([data-review-studio]) body .onocra-site-content > footer:is(.phones-footer,.onocra-brand-footer){position:fixed!important;inset:auto 0 0 0!important;width:100%!important;max-width:none!important;margin:0!important;z-index:210!important;pointer-events:auto!important;}
-html:root:has([data-digital-parenting],[data-review-studio]) body .onocra-site-content footer:is(.phones-footer,.onocra-brand-footer) .footer-socials{position:relative!important;z-index:5!important;}
-html body footer :is(.footer-socials,.footer-socials a){pointer-events:auto!important;}
-html body footer :is(.footer-botanical, .footer-botanical *){pointer-events:none!important;}
+  html body #oc-site-rail[hidden] {
+    display: none !important;
+  }
+  html body #oc-site-rail:not([hidden]) {
+    position: fixed !important;
+    z-index: 242 !important;
+    right: 3px !important;
+    top: calc(var(--onocra-header-height, 116px) + 12px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 38px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: stretch !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+  }
+  html body #oc-site-rail :is(a, button) {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 3px !important;
+    min-width: 38px !important;
+    min-height: 37px !important;
+    padding: 4px 2px !important;
+    border: 1px solid #a58a52 !important;
+    border-radius: 8px !important;
+    background: #f7f2e5 !important;
+    color: #173b2e !important;
+    box-shadow: 0 2px 5px #0002 !important;
+    font:
+      700 12px/1.1 system-ui,
+      sans-serif !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+  }
+  html body #oc-site-rail [aria-current="page"] {
+    background: #173b2e !important;
+    color: #fff8e5 !important;
+  }
+  html body #oc-site-rail [data-oc-wa] {
+    color: #12683c !important;
+  }
+  html body #oc-site-rail :is([data-oc-ask], [data-oc-wa]) span {
+    font-size: 8px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.3px !important;
+  }
+  html body #oc-site-rail img {
+    width: 27px !important;
+    height: 30px !important;
+    object-fit: cover !important;
+    border-radius: 4px !important;
+  }
+  html body #oc-site-rail :is(a, button):focus-visible {
+    outline: 3px solid #a17520 !important;
+    outline-offset: 2px !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-site-rail
+    :is(a, button) {
+    background: #19372b !important;
+    color: #fff5da !important;
+    border-color: #c7aa69 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-site-rail
+    [aria-current="page"] {
+    background: #e9cc86 !important;
+    color: #132c22 !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-site-rail
+    [data-oc-wa] {
+    color: #a8f4c8 !important;
+  }
+  html[data-oc-rail-ready]
+    body
+    :is(
+      .home-sticky-language,
+      .phones-sticky-language,
+      .internet-sticky-language,
+      .computers-sticky-language,
+      .safety-sticky-language,
+      .onocra-about-lang,
+      .onocra-sticky-language,
+      .onocra-language-rail,
+      .h44-ask-rail,
+      .ph12-ask-rail,
+      .iw22-floating,
+      .computer-ask-rail
+    ) {
+    display: none !important;
+  }
+  html[data-oc-rail-ready] body .dp [data-dp-locale] {
+    display: none !important;
+  }
+  html:has(.hubbar .hb-menu-button[aria-expanded="true"]) body #oc-site-rail,
+  html.onocra-promo-open body #oc-site-rail {
+    display: none !important;
+  }
+  @media (max-width: 560px) {
+    html body #oc-site-rail:not([hidden]) {
+      right: 2px !important;
+      top: calc(var(--onocra-header-height, 140px) + 8px) !important;
+      width: 34px !important;
+    }
+    html body #oc-site-rail :is(a, button) {
+      min-width: 34px !important;
+      min-height: 34px !important;
+    }
+  }
+  @media (max-height: 430px) {
+    html body #oc-site-rail:not([hidden]) {
+      top: auto !important;
+      bottom: 70px !important;
+      max-height: 48vh !important;
+      overflow: auto !important;
+    }
+  }
+  html body #oc-ask-fallback {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: min(500px, 92vw) !important;
+    max-height: 88dvh !important;
+    height: fit-content;
+    overflow: auto;
+    padding: 18px !important;
+    border: 1px solid #ad9258 !important;
+    border-radius: 12px !important;
+    background: #fffdf5 !important;
+    color: #17382b !important;
+    font:
+      16px/1.5 system-ui,
+      sans-serif !important;
+  }
+  html body #oc-ask-fallback:not([open]) {
+    display: none !important;
+  }
+  html body #oc-ask-fallback[open] {
+    display: block !important;
+  }
+  #oc-ask-fallback::backdrop {
+    background: #071c15a8;
+  }
+  html body #oc-ask-fallback .oc-ask-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  html body #oc-ask-fallback :is(h2, p, label, a) {
+    color: #17382b !important;
+  }
+  html body #oc-ask-fallback h2 {
+    font-size: 23px !important;
+    margin: 0 !important;
+  }
+  html body #oc-ask-fallback form {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  html body #oc-ask-fallback input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #718779;
+    border-radius: 6px;
+    background: #fff;
+    color: #17382b;
+  }
+  html body #oc-ask-fallback button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid #ad9258;
+    border-radius: 6px;
+    background: #143b2e;
+    color: #fffdf5;
+    font-weight: 700;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-ask-fallback {
+    background: #10271f !important;
+    color: #fff7de !important;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-ask-fallback
+    :is(h2, p, label, a) {
+    color: #fff7de !important;
+  }
+  /* Only the actual Phones hub: preserve the frame, cover it regardless of copy length. */
+  @media (min-width: 900px) {
+    html:root[data-oc-phones-hub]:has(
+        #main-content.phones-hub.internet-hub.phones-internet-parity
+      )
+      body
+      #main-content.phones-hub.internet-hub.phones-internet-parity
+      .phones-hero-marketing
+      > .hero-art.hero-art-portrait {
+      position: relative !important;
+      align-self: stretch !important;
+      aspect-ratio: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      height: auto !important;
+      overflow: hidden !important;
+    }
+    html:root[data-oc-phones-hub]:has(
+        #main-content.phones-hub.internet-hub.phones-internet-parity
+      )
+      body
+      #main-content.phones-hub.internet-hub.phones-internet-parity
+      .phones-hero-marketing
+      > .hero-art.hero-art-portrait
+      > img {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      transform: none !important;
+    }
+  }
+  @media (max-width: 899px) {
+    html:root[data-oc-phones-hub]:has(
+        #main-content.phones-hub.internet-hub.phones-internet-parity
+      )
+      body
+      #main-content.phones-hub.internet-hub.phones-internet-parity
+      .phones-hero-marketing
+      > .hero-art.hero-art-portrait {
+      position: relative !important;
+      aspect-ratio: 1122/1402 !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    html:root[data-oc-phones-hub]:has(
+        #main-content.phones-hub.internet-hub.phones-internet-parity
+      )
+      body
+      #main-content.phones-hub.internet-hub.phones-internet-parity
+      .phones-hero-marketing
+      > .hero-art.hero-art-portrait
+      > img {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      transform: none !important;
+    }
+  }
+  /* Digital Parenting footer only: fixed, with measured clearance for long content. */
+  html:root:has([data-digital-parenting])
+    body
+    .onocra-site-shell
+    > .onocra-site-content,
+  html:root:has([data-review-studio])
+    body
+    .onocra-site-shell
+    > .onocra-site-content {
+    padding-bottom: calc(
+      var(--oc-fixed-footer-height, 145px) + 12px
+    ) !important;
+  }
+  html:root:has([data-digital-parenting]) body .dp-footer-shell {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 210 !important;
+    pointer-events: auto !important;
+  }
+  html:root:has([data-digital-parenting])
+    body
+    .dp-footer-shell
+    :is(footer.phones-footer, footer.onocra-brand-footer) {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+  }
+  html:root:has([data-digital-parenting])
+    body
+    .dp-footer-shell
+    .footer-socials {
+    position: relative !important;
+    z-index: 2 !important;
+    pointer-events: auto !important;
+  }
+  html:root:has([data-review-studio])
+    body
+    .onocra-site-content
+    > footer:is(.phones-footer, .onocra-brand-footer) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    z-index: 210 !important;
+    pointer-events: auto !important;
+  }
+  html:root:has([data-digital-parenting], [data-review-studio])
+    body
+    .onocra-site-content
+    footer:is(.phones-footer, .onocra-brand-footer)
+    .footer-socials {
+    position: relative !important;
+    z-index: 5 !important;
+  }
+  html body footer :is(.footer-socials, .footer-socials a) {
+    pointer-events: auto !important;
+  }
+  html body footer :is(.footer-botanical, .footer-botanical *) {
+    pointer-events: none !important;
+  }
 
-/* V13-E4: the original gallery and Wi-Fi controls must not remain behind the shared rail. */
-html:root[data-oc-rail-ready]:has(.pg) body .pg :is(.pg-home-language,.pg-language,.pg-support-rail),
-html:root[data-oc-rail-ready] body :is(.pg-home-language,.pg-support-rail),
-html:root[data-oc-rail-ready]:has(#main-content.iw1-hub.phones-hub.internet-hub) body #iw22-floating,
-html:root[data-oc-rail-ready]:has(#main-content.iw1-hub.phones-hub.internet-hub) body #main-content.iw1-hub.phones-hub.internet-hub .iw1-floating {
- display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;box-shadow:none!important;filter:none!important;
-}
-html:root:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-site-rail,
-html:root:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"]) body #oc-site-rail :is(a,button,img,svg,span){box-shadow:none!important;filter:none!important;text-shadow:none!important;}
-
+  /* V13-E4: the original gallery and Wi-Fi controls must not remain behind the shared rail. */
+  html:root[data-oc-rail-ready]:has(.pg)
+    body
+    .pg
+    :is(.pg-home-language, .pg-language, .pg-support-rail),
+  html:root[data-oc-rail-ready] body :is(.pg-home-language, .pg-support-rail),
+  html:root[data-oc-rail-ready]:has(
+      #main-content.iw1-hub.phones-hub.internet-hub
+    )
+    body
+    #iw22-floating,
+  html:root[data-oc-rail-ready]:has(
+      #main-content.iw1-hub.phones-hub.internet-hub
+    )
+    body
+    #main-content.iw1-hub.phones-hub.internet-hub
+    .iw1-floating {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-site-rail,
+  html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    body
+    #oc-site-rail
+    :is(a, button, img, svg, span) {
+    box-shadow: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
 </style>
 <script is:inline data-astro-rerun>
-(() => {
- const rail=document.getElementById('oc-site-rail');if(!rail||rail.dataset.bound)return;rail.dataset.bound='1';
- const root=document.documentElement, controller=new AbortController(), signal=controller.signal;
- const KEY='onocra.site.language.v1';
- const languages=['en','de'];
- const read=()=>{try{const v=localStorage.getItem(KEY);return languages.includes(v)?v:null;}catch{return null;}};
- const save=lang=>{try{localStorage.setItem(KEY,lang);}catch{}};
- const plain=p=>p.replace(/^\/(?:de|en)(?=\/|$)/,'')||'/';
- const pathKey=p=>plain(p).replace(/\/+$/,'')||'/';
- const routeRoots=['/phones','/internet','/computers','/safety','/guides','/digital-parenting','/contact','/policies','/philosophy','/search','/about','/privacy','/terms','/archives','/tags','/posts'];
- const known=p=>pathKey(p)==='/'||routeRoots.some(x=>pathKey(p)===x||pathKey(p).startsWith(x+'/'));
- const queryDriven=p=>['/','/computers','/safety','/phones/gallery','/tablets/gallery'].includes(pathKey(p));
- const languageOf=u=>{if(pathKey(u.pathname)==='/'&&/^\/de(?:\/|$)/.test(u.pathname))return 'de';const q=u.searchParams.get('lang');if(queryDriven(u.pathname)&&languages.includes(q))return q;return /^\/de(?:\/|$)/.test(u.pathname)?'de':'en';};
- const initial=new URL(location.href);const explicit=initial.searchParams.get('lang');
- // A native localized URL is authoritative, including direct visits and SEO redirects.
- // Retain the saved preference for the query-driven homepage and other fallback routes.
- const explicitQuery=queryDriven(initial.pathname)&&languages.includes(explicit)&&!/^\/de(?:\/|$)/.test(initial.pathname);
- const explicitRoute=/^\/(?:de|en)(?:\/|$)/.test(initial.pathname)||['/','/contact','/philosophy','/phones','/policies'].includes(pathKey(initial.pathname));
- let active=explicitQuery?explicit:explicitRoute?languageOf(initial):(read()||languageOf(initial));
- if(explicitQuery||explicitRoute)save(active);
- const localized=(u,lang)=>{const next=new URL(u.href);const p=plain(next.pathname);if(pathKey(p)==='/'){next.pathname=lang==='de'?'/de/':'/';next.searchParams.delete('lang');}else{next.pathname=(lang==='de'?'/de':'')+p;if(queryDriven(p)||next.searchParams.has('lang'))next.searchParams.set('lang',lang);}return next;};
- const relative=u=>u.pathname+u.search+u.hash;
- const choose=lang=>{if(!languages.includes(lang))return;save(lang);const next=localized(new URL(location.href),lang);if(next.href!==location.href){location.assign(relative(next));}else{active=lang;update();}};
- if(known(initial.pathname)&&languageOf(initial)!==active){location.replace(relative(localized(initial,active)));return;}
- if(!read())save(active);
- window.onocraSiteLanguage=active;
- const tr=(en,de)=>active==='de'?de:en;
- const socialMap={X:'https://x.com/onocratech',YouTube:'https://www.youtube.com/@OnocraTech',TikTok:'https://www.tiktok.com/@onocratech',Pinterest:'https://pin.it/3oKFzhhv8',Facebook:'https://www.facebook.com/profile.php?id=61597266112188',Instagram:'https://www.instagram.com/'};
- const identify=a=>{const title=(a.getAttribute('title')||'').trim().toLowerCase();const label=(a.getAttribute('aria-label')||'').trim().toLowerCase();const href=a.getAttribute('href')||'';if(/^mailto:/i.test(href)||a.hasAttribute('data-oc-contact-icon')||/^(?:email|e-mail)$/.test(title)||/email onocra|e-mail.*onocra|onocra.*e-mail/.test(label))return 'email';for(const name of Object.keys(socialMap)){if(title===name.toLowerCase()||title.startsWith(name.toLowerCase()+' (')||(name!=='X'&&label.includes(name.toLowerCase()))||(name==='X'&&(a.classList.contains('social-x')||/onocra (?:on|auf) x$/.test(label))))return name;}return null;};
- const set=(el,key,val)=>{if(el.getAttribute(key)!==val)el.setAttribute(key,val);};
- function fixSocial(a){const name=identify(a);if(name==='email'){set(a,'href',(active==='de'?'/de':'')+'/contact/?ocContact=general&ocDirect=1#contact-general');set(a,'data-astro-reload','');set(a,'data-oc-contact-icon','');set(a,'aria-label',tr('Email ONOCRA','ONOCRA per E-Mail kontaktieren'));set(a,'title',tr('Email','E-Mail'));return name;}if(name&&socialMap[name]){set(a,'href',socialMap[name]);set(a,'target','_blank');set(a,'rel','noopener noreferrer');set(a,'data-astro-reload','');if(name==='Instagram'){set(a,'title',tr('Instagram (platform)','Instagram (Plattform)'));set(a,'aria-label',tr('Instagram (platform)','Instagram (Plattform)'));}return name;}return null;}
- const oldRailSelector='.home-sticky-language,.phones-sticky-language,.internet-sticky-language,.computers-sticky-language,.safety-sticky-language,.onocra-about-lang,.onocra-sticky-language,.onocra-language-rail';
- function switchChoice(a){if(a.hasAttribute('data-oc-language'))return a.dataset.ocLanguage;if(a.hasAttribute('data-dp-locale'))return a.dataset.dpLocale;const code=a.getAttribute('lang')||a.getAttribute('hreflang');if(languages.includes(code)&&(a.closest(oldRailSelector)||a.closest('.hb-language,.hb-language-choice')||['EN','DE'].includes(a.textContent.trim())))return code;return null;}
- function eligible(a){const authoredParent=a.matches('[data-home-parenting-link],[data-h44-path="/digital-parenting/"]');const href=authoredParent?'/digital-parenting/'+(a.dataset.h44Hash||''):a.getAttribute('href');if(!href||href.startsWith('#')||a.hasAttribute('download')||a.closest('dialog[data-no-localize]')||switchChoice(a))return null;let u;try{u=new URL(href,location.href);}catch{return null;}if(u.origin!==location.origin||!known(u.pathname)||/\.[a-z0-9]{2,8}$/i.test(u.pathname))return null;return u;}
- function update(){
-  if(!rail.isConnected)return;
-  window.onocraSiteLanguage=active;root.setAttribute('data-oc-rail-ready','');root.toggleAttribute('data-oc-phones-hub',pathKey(location.pathname)==='/phones');
-  rail.hidden=false;rail.setAttribute('aria-label',tr('Language and help','Sprache und Hilfe'));
-  for(const a of rail.querySelectorAll('[data-oc-language]')){const lang=a.dataset.ocLanguage;set(a,'href',relative(localized(new URL(location.href),lang)));if(lang===active)set(a,'aria-current','page');else a.removeAttribute('aria-current');}
-  const ask=rail.querySelector('[data-oc-ask]');set(ask,'aria-label',tr('Ask ONOCRA','ONOCRA fragen'));set(ask,'title',tr('Ask ONOCRA','ONOCRA fragen'));const askLabel=rail.querySelector('[data-oc-ask-label]');if(askLabel.textContent!==tr('Ask','Fragen'))askLabel.textContent=tr('Ask','Fragen');
-  const wa=rail.querySelector('[data-oc-wa]');set(wa,'href','https://wa.me/923192844710?text='+encodeURIComponent(tr('Hello ONOCRA, I have a general enquiry.','Hallo ONOCRA, ich habe eine allgemeine Anfrage.')));set(wa,'aria-label',tr('Contact ONOCRA on WhatsApp','ONOCRA über WhatsApp kontaktieren'));
-  document.querySelectorAll('footer .footer-socials a').forEach(fixSocial);
-  document.querySelectorAll('a[href]').forEach(a=>{const u=eligible(a);if(!u)return;const next=localized(u,active);if(next.href!==u.href){set(a,'href',relative(next));set(a,'data-astro-reload','');}});
- }
- // Capture recognized social links before old page-local video/anchor handlers.
- // Native navigation remains in use; unrelated links and video controls are untouched.
- window.addEventListener('click',event=>{if(event.button!==0||event.defaultPrevented)return;const target=event.target instanceof Element?event.target:null;const a=target?.closest('a');if(!a)return;const lang=switchChoice(a);if(languages.includes(lang)&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();event.stopImmediatePropagation();choose(lang);return;}
-   if(a.closest('footer .footer-socials')){const name=fixSocial(a);if(name&&name!=='email'){return;}if(name==='email')return;}
-   const u=eligible(a);if(u){const next=localized(u,active);if(next.href!==u.href||pathKey(u.pathname)==='/digital-parenting'){set(a,'href',relative(next));set(a,'data-astro-reload','');if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&(!a.target||a.target==='_self')){event.preventDefault();event.stopImmediatePropagation();location.assign(relative(next));}}}
- },{capture:true,signal});
- const fallback=document.getElementById('oc-ask-fallback');
- const askSelectors=['[data-h44-open="h44-assistant"]','[data-ph12-open="ph12-ask"]','[data-iw-open="iw1-ask"]','[data-computer-ask-open]','[data-gallery-ask-open]'];
- rail.querySelector('[data-oc-ask]').addEventListener('click',()=>{const existing=askSelectors.map(s=>document.querySelector(s)).find(Boolean);if(existing){existing.click();const open=Array.from(document.querySelectorAll('dialog[open]')).some(d=>d!==fallback);if(open)return;}if(!fallback||typeof fallback.showModal!=='function'){location.assign(relative(localized(new URL('/search/',location.href),active)));return;}fallback.querySelector('#oc-ask-title').textContent=tr('Ask ONOCRA','ONOCRA fragen');fallback.querySelector('[data-oc-ask-description]').textContent=tr('Search ONOCRA for practical technology guidance.','Suchen Sie bei ONOCRA nach praktischen Technikratgebern.');fallback.querySelector('[data-oc-ask-prompt]').textContent=tr('What would you like help with?','Wobei benötigen Sie Hilfe?');fallback.querySelector('[data-oc-search-label]').textContent=tr('Search guides','Ratgeber suchen');fallback.querySelector('[data-oc-ask-close]').setAttribute('aria-label',tr('Close','Schließen'));fallback.querySelector('form').action=relative(localized(new URL('/search/',location.href),active));for(const [selector,path,en,de] of [['[data-oc-guides]','/guides/','Diagnostics & Guides','Diagnose & Ratgeber'],['[data-oc-contact]','/contact/','Contact ONOCRA','ONOCRA kontaktieren']]){const a=fallback.querySelector(selector);a.href=relative(localized(new URL(path,location.href),active));a.textContent=tr(en,de);}if(!fallback.open)fallback.showModal();});
- fallback?.querySelector('[data-oc-ask-close]')?.addEventListener('click',()=>fallback.close());
- const fixedFooter=document.querySelector('[data-digital-parenting]')?document.querySelector('.dp-footer-shell'):document.querySelector('[data-review-studio]')?document.querySelector('.onocra-site-content > footer.phones-footer'):null;
- let resizeObserver=null;if(fixedFooter){const measure=()=>root.style.setProperty('--oc-fixed-footer-height',Math.ceil(fixedFooter.getBoundingClientRect().height)+'px');measure();if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(measure);resizeObserver.observe(fixedFooter);}else window.addEventListener('resize',measure,{signal});}
- update();document.addEventListener('astro:page-load',update,{signal});window.addEventListener('pageshow',update,{signal});
- // Existing page scripts may restore old links during hydration. Reconcile only DOM additions / changed hrefs.
- let queued=false;const observer=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;if(rail.isConnected)update();});});
- observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
- document.addEventListener('astro:before-swap',()=>{controller.abort();observer.disconnect();resizeObserver?.disconnect();root.removeAttribute('data-oc-rail-ready');root.removeAttribute('data-oc-phones-hub');root.removeAttribute('data-oc-parenting-footer');root.style.removeProperty('--oc-fixed-footer-height');},{once:true});
-})();
+  (() => {
+    const rail = document.getElementById("oc-site-rail");
+    if (!rail || rail.dataset.bound) return;
+    rail.dataset.bound = "1";
+    const root = document.documentElement,
+      controller = new AbortController(),
+      signal = controller.signal;
+    const KEY = "onocra.site.language.v1";
+    const languages = ["en", "de"];
+    const read = () => {
+      try {
+        const v = localStorage.getItem(KEY);
+        return languages.includes(v) ? v : null;
+      } catch {
+        return null;
+      }
+    };
+    const save = lang => {
+      try {
+        localStorage.setItem(KEY, lang);
+      } catch {}
+    };
+    const plain = p => p.replace(/^\/(?:de|en)(?=\/|$)/, "") || "/";
+    const pathKey = p => plain(p).replace(/\/+$/, "") || "/";
+    const routeRoots = [
+      "/phones",
+      "/internet",
+      "/computers",
+      "/safety",
+      "/guides",
+      "/digital-parenting",
+      "/contact",
+      "/policies",
+      "/philosophy",
+      "/search",
+      "/about",
+      "/privacy",
+      "/terms",
+      "/archives",
+      "/tags",
+      "/posts",
+    ];
+    const known = p =>
+      pathKey(p) === "/" ||
+      routeRoots.some(x => pathKey(p) === x || pathKey(p).startsWith(x + "/"));
+    const queryDriven = p =>
+      [
+        "/",
+        "/computers",
+        "/safety",
+        "/phones/gallery",
+        "/tablets/gallery",
+      ].includes(pathKey(p));
+    const languageOf = u => {
+      if (pathKey(u.pathname) === "/" && /^\/de(?:\/|$)/.test(u.pathname))
+        return "de";
+      const q = u.searchParams.get("lang");
+      if (queryDriven(u.pathname) && languages.includes(q)) return q;
+      return /^\/de(?:\/|$)/.test(u.pathname) ? "de" : "en";
+    };
+    const initial = new URL(location.href);
+    const explicit = initial.searchParams.get("lang");
+    // A native localized URL is authoritative, including direct visits and SEO redirects.
+    // Retain the saved preference for the query-driven homepage and other fallback routes.
+    const explicitQuery =
+      queryDriven(initial.pathname) &&
+      languages.includes(explicit) &&
+      !/^\/de(?:\/|$)/.test(initial.pathname);
+    const explicitRoute =
+      /^\/(?:de|en)(?:\/|$)/.test(initial.pathname) ||
+      ["/", "/contact", "/philosophy", "/phones", "/policies"].includes(
+        pathKey(initial.pathname)
+      );
+    let active = explicitQuery
+      ? explicit
+      : explicitRoute
+        ? languageOf(initial)
+        : read() || languageOf(initial);
+    if (explicitQuery || explicitRoute) save(active);
+    const localized = (u, lang) => {
+      const next = new URL(u.href);
+      const p = plain(next.pathname);
+      if (pathKey(p) === "/") {
+        next.pathname = lang === "de" ? "/de/" : "/";
+        next.searchParams.delete("lang");
+      } else {
+        next.pathname = (lang === "de" ? "/de" : "") + p;
+        if (queryDriven(p) || next.searchParams.has("lang"))
+          next.searchParams.set("lang", lang);
+      }
+      return next;
+    };
+    const relative = u => u.pathname + u.search + u.hash;
+    const choose = lang => {
+      if (!languages.includes(lang)) return;
+      save(lang);
+      const next = localized(new URL(location.href), lang);
+      if (next.href !== location.href) {
+        location.assign(relative(next));
+      } else {
+        active = lang;
+        update();
+      }
+    };
+    if (known(initial.pathname) && languageOf(initial) !== active) {
+      location.replace(relative(localized(initial, active)));
+      return;
+    }
+    if (!read()) save(active);
+    window.onocraSiteLanguage = active;
+    const tr = (en, de) => (active === "de" ? de : en);
+    const socialMap = {
+      X: "https://x.com/onocratech",
+      YouTube: "https://www.youtube.com/@OnocraTech",
+      TikTok: "https://www.tiktok.com/@onocratech",
+      Pinterest: "https://pin.it/3oKFzhhv8",
+      Facebook: "https://www.facebook.com/profile.php?id=61597266112188",
+      Instagram: "https://www.instagram.com/",
+    };
+    const identify = a => {
+      const title = (a.getAttribute("title") || "").trim().toLowerCase();
+      const label = (a.getAttribute("aria-label") || "").trim().toLowerCase();
+      const href = a.getAttribute("href") || "";
+      if (
+        /^mailto:/i.test(href) ||
+        a.hasAttribute("data-oc-contact-icon") ||
+        /^(?:email|e-mail)$/.test(title) ||
+        /email onocra|e-mail.*onocra|onocra.*e-mail/.test(label)
+      )
+        return "email";
+      for (const name of Object.keys(socialMap)) {
+        if (
+          title === name.toLowerCase() ||
+          title.startsWith(name.toLowerCase() + " (") ||
+          (name !== "X" && label.includes(name.toLowerCase())) ||
+          (name === "X" &&
+            (a.classList.contains("social-x") ||
+              /onocra (?:on|auf) x$/.test(label)))
+        )
+          return name;
+      }
+      return null;
+    };
+    const set = (el, key, val) => {
+      if (el.getAttribute(key) !== val) el.setAttribute(key, val);
+    };
+    function fixSocial(a) {
+      const name = identify(a);
+      if (name === "email") {
+        set(
+          a,
+          "href",
+          (active === "de" ? "/de" : "") +
+            "/contact/?ocContact=general&ocDirect=1#contact-general"
+        );
+        set(a, "data-astro-reload", "");
+        set(a, "data-oc-contact-icon", "");
+        set(
+          a,
+          "aria-label",
+          tr("Email ONOCRA", "ONOCRA per E-Mail kontaktieren")
+        );
+        set(a, "title", tr("Email", "E-Mail"));
+        return name;
+      }
+      if (name && socialMap[name]) {
+        set(a, "href", socialMap[name]);
+        set(a, "target", "_blank");
+        set(a, "rel", "noopener noreferrer");
+        set(a, "data-astro-reload", "");
+        if (name === "Instagram") {
+          set(a, "title", tr("Instagram (platform)", "Instagram (Plattform)"));
+          set(
+            a,
+            "aria-label",
+            tr("Instagram (platform)", "Instagram (Plattform)")
+          );
+        }
+        return name;
+      }
+      return null;
+    }
+    const oldRailSelector =
+      ".home-sticky-language,.phones-sticky-language,.internet-sticky-language,.computers-sticky-language,.safety-sticky-language,.onocra-about-lang,.onocra-sticky-language,.onocra-language-rail";
+    function switchChoice(a) {
+      if (a.hasAttribute("data-oc-language")) return a.dataset.ocLanguage;
+      if (a.hasAttribute("data-dp-locale")) return a.dataset.dpLocale;
+      const code = a.getAttribute("lang") || a.getAttribute("hreflang");
+      if (
+        languages.includes(code) &&
+        (a.closest(oldRailSelector) ||
+          a.closest(".hb-language,.hb-language-choice") ||
+          ["EN", "DE"].includes(a.textContent.trim()))
+      )
+        return code;
+      return null;
+    }
+    function eligible(a) {
+      const authoredParent = a.matches(
+        '[data-home-parenting-link],[data-h44-path="/digital-parenting/"]'
+      );
+      const href = authoredParent
+        ? "/digital-parenting/" + (a.dataset.h44Hash || "")
+        : a.getAttribute("href");
+      if (
+        !href ||
+        href.startsWith("#") ||
+        a.hasAttribute("download") ||
+        a.closest("dialog[data-no-localize]") ||
+        switchChoice(a)
+      )
+        return null;
+      let u;
+      try {
+        u = new URL(href, location.href);
+      } catch {
+        return null;
+      }
+      if (
+        u.origin !== location.origin ||
+        !known(u.pathname) ||
+        /\.[a-z0-9]{2,8}$/i.test(u.pathname)
+      )
+        return null;
+      return u;
+    }
+    function update() {
+      if (!rail.isConnected) return;
+      window.onocraSiteLanguage = active;
+      root.setAttribute("data-oc-rail-ready", "");
+      root.toggleAttribute(
+        "data-oc-phones-hub",
+        pathKey(location.pathname) === "/phones"
+      );
+      rail.hidden = false;
+      rail.setAttribute(
+        "aria-label",
+        tr("Language and help", "Sprache und Hilfe")
+      );
+      for (const a of rail.querySelectorAll("[data-oc-language]")) {
+        const lang = a.dataset.ocLanguage;
+        set(a, "href", relative(localized(new URL(location.href), lang)));
+        if (lang === active) set(a, "aria-current", "page");
+        else a.removeAttribute("aria-current");
+      }
+      const ask = rail.querySelector("[data-oc-ask]");
+      set(ask, "aria-label", tr("Ask ONOCRA", "ONOCRA fragen"));
+      set(ask, "title", tr("Ask ONOCRA", "ONOCRA fragen"));
+      const askLabel = rail.querySelector("[data-oc-ask-label]");
+      if (askLabel.textContent !== tr("Ask", "Fragen"))
+        askLabel.textContent = tr("Ask", "Fragen");
+      const wa = rail.querySelector("[data-oc-wa]");
+      set(
+        wa,
+        "href",
+        "https://wa.me/923192844710?text=" +
+          encodeURIComponent(
+            tr(
+              "Hello ONOCRA, I have a general enquiry.",
+              "Hallo ONOCRA, ich habe eine allgemeine Anfrage."
+            )
+          )
+      );
+      set(
+        wa,
+        "aria-label",
+        tr("Contact ONOCRA on WhatsApp", "ONOCRA über WhatsApp kontaktieren")
+      );
+      document.querySelectorAll("footer .footer-socials a").forEach(fixSocial);
+      document.querySelectorAll("a[href]").forEach(a => {
+        const u = eligible(a);
+        if (!u) return;
+        const next = localized(u, active);
+        if (next.href !== u.href) {
+          set(a, "href", relative(next));
+          set(a, "data-astro-reload", "");
+        }
+      });
+    }
+    // Capture recognized social links before old page-local video/anchor handlers.
+    // Native navigation remains in use; unrelated links and video controls are untouched.
+    window.addEventListener(
+      "click",
+      event => {
+        if (event.button !== 0 || event.defaultPrevented) return;
+        const target = event.target instanceof Element ? event.target : null;
+        const a = target?.closest("a");
+        if (!a) return;
+        const lang = switchChoice(a);
+        if (
+          languages.includes(lang) &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.shiftKey &&
+          !event.altKey
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          choose(lang);
+          return;
+        }
+        if (a.closest("footer .footer-socials")) {
+          const name = fixSocial(a);
+          if (name && name !== "email") {
+            return;
+          }
+          if (name === "email") return;
+        }
+        const u = eligible(a);
+        if (u) {
+          const next = localized(u, active);
+          if (
+            next.href !== u.href ||
+            pathKey(u.pathname) === "/digital-parenting"
+          ) {
+            set(a, "href", relative(next));
+            set(a, "data-astro-reload", "");
+            if (
+              !event.ctrlKey &&
+              !event.metaKey &&
+              !event.shiftKey &&
+              !event.altKey &&
+              (!a.target || a.target === "_self")
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              location.assign(relative(next));
+            }
+          }
+        }
+      },
+      { capture: true, signal }
+    );
+    const fallback = document.getElementById("oc-ask-fallback");
+    const askSelectors = [
+      '[data-h44-open="h44-assistant"]',
+      '[data-ph12-open="ph12-ask"]',
+      '[data-iw-open="iw1-ask"]',
+      "[data-computer-ask-open]",
+      "[data-gallery-ask-open]",
+    ];
+    rail.querySelector("[data-oc-ask]").addEventListener("click", () => {
+      const existing = askSelectors
+        .map(s => document.querySelector(s))
+        .find(Boolean);
+      if (existing) {
+        existing.click();
+        const open = Array.from(document.querySelectorAll("dialog[open]")).some(
+          d => d !== fallback
+        );
+        if (open) return;
+      }
+      if (!fallback || typeof fallback.showModal !== "function") {
+        location.assign(
+          relative(localized(new URL("/search/", location.href), active))
+        );
+        return;
+      }
+      fallback.querySelector("#oc-ask-title").textContent = tr(
+        "Ask ONOCRA",
+        "ONOCRA fragen"
+      );
+      fallback.querySelector("[data-oc-ask-description]").textContent = tr(
+        "Search ONOCRA for practical technology guidance.",
+        "Suchen Sie bei ONOCRA nach praktischen Technikratgebern."
+      );
+      fallback.querySelector("[data-oc-ask-prompt]").textContent = tr(
+        "What would you like help with?",
+        "Wobei benötigen Sie Hilfe?"
+      );
+      fallback.querySelector("[data-oc-search-label]").textContent = tr(
+        "Search guides",
+        "Ratgeber suchen"
+      );
+      fallback
+        .querySelector("[data-oc-ask-close]")
+        .setAttribute("aria-label", tr("Close", "Schließen"));
+      fallback.querySelector("form").action = relative(
+        localized(new URL("/search/", location.href), active)
+      );
+      for (const [selector, path, en, de] of [
+        [
+          "[data-oc-guides]",
+          "/guides/",
+          "Diagnostics & Guides",
+          "Diagnose & Ratgeber",
+        ],
+        [
+          "[data-oc-contact]",
+          "/contact/",
+          "Contact ONOCRA",
+          "ONOCRA kontaktieren",
+        ],
+      ]) {
+        const a = fallback.querySelector(selector);
+        a.href = relative(localized(new URL(path, location.href), active));
+        a.textContent = tr(en, de);
+      }
+      if (!fallback.open) fallback.showModal();
+    });
+    fallback
+      ?.querySelector("[data-oc-ask-close]")
+      ?.addEventListener("click", () => fallback.close());
+    const fixedFooter = document.querySelector("[data-digital-parenting]")
+      ? document.querySelector(".dp-footer-shell")
+      : document.querySelector("[data-review-studio]")
+        ? document.querySelector(".onocra-site-content > footer.phones-footer")
+        : null;
+    let resizeObserver = null;
+    if (fixedFooter) {
+      const measure = () =>
+        root.style.setProperty(
+          "--oc-fixed-footer-height",
+          Math.ceil(fixedFooter.getBoundingClientRect().height) + "px"
+        );
+      measure();
+      if (typeof ResizeObserver === "function") {
+        resizeObserver = new ResizeObserver(measure);
+        resizeObserver.observe(fixedFooter);
+      } else window.addEventListener("resize", measure, { signal });
+    }
+    update();
+    document.addEventListener("astro:page-load", update, { signal });
+    window.addEventListener("pageshow", update, { signal });
+    // Existing page scripts may restore old links during hydration. Reconcile only DOM additions / changed hrefs.
+    let queued = false;
+    const observer = new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (rail.isConnected) update();
+      });
+    });
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["href"],
+    });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        controller.abort();
+        observer.disconnect();
+        resizeObserver?.disconnect();
+        root.removeAttribute("data-oc-rail-ready");
+        root.removeAttribute("data-oc-phones-hub");
+        root.removeAttribute("data-oc-parenting-footer");
+        root.style.removeProperty("--oc-fixed-footer-height");
+      },
+      { once: true }
+    );
+  })();
 </script>

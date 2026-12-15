@@ -65,9 +65,11 @@ const t = useTranslations(locale);
   }
 
   function isCurrentSearch(host: HTMLElement): boolean {
-    return /(?:^|\/)search\/?$/.test(window.location.pathname) &&
+    return (
+      /(?:^|\/)search\/?$/.test(window.location.pathname) &&
       host.isConnected &&
-      document.querySelector("#pagefind-search") === host;
+      document.querySelector("#pagefind-search") === host
+    );
   }
 
   function updateSearchUrl(host: HTMLElement, term: string): void {
@@ -83,7 +85,10 @@ const t = useTranslations(locale);
 
     // Preserve other URL parameters, including the language, and the hash.
     const target = url.pathname + url.search + url.hash;
-    if (target !== window.location.pathname + window.location.search + window.location.hash) {
+    if (
+      target !==
+      window.location.pathname + window.location.search + window.location.hash
+    ) {
       history.replaceState(history.state, "", target);
     }
 
@@ -142,13 +147,17 @@ const t = useTranslations(locale);
 
     // Let the Default UI finish mounting its search field before triggering
     // a query. Read the current URL again, not a stale URL from a prior page.
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
     starting = false;
 
     if (!isCurrentSearch(host)) return null;
 
-    const searchInput = host.querySelector<HTMLInputElement>(".pagefind-ui__search-input");
-    const clearButton = host.querySelector<HTMLButtonElement>(".pagefind-ui__search-clear");
+    const searchInput = host.querySelector<HTMLInputElement>(
+      ".pagefind-ui__search-input"
+    );
+    const clearButton = host.querySelector<HTMLButtonElement>(
+      ".pagefind-ui__search-clear"
+    );
 
     searchInput?.addEventListener("input", () => {
       // Track the actual value as the user edits, and remove only q on clear.
@@ -190,7 +199,10 @@ const t = useTranslations(locale);
     if (state.lastQuery === query) return;
 
     state.lastQuery = query;
-    if (query || host.querySelector<HTMLInputElement>(".pagefind-ui__search-input")?.value) {
+    if (
+      query ||
+      host.querySelector<HTMLInputElement>(".pagefind-ui__search-input")?.value
+    ) {
       state.ui.triggerSearch(query);
     }
   }
