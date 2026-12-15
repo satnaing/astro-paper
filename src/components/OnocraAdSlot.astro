@@ -1,5 +1,6 @@
 ---
 import {
+  adPlacements,
   getAdSlot,
   publisherId,
   type AdPlacement,
@@ -11,24 +12,43 @@ interface Props {
 
 const { placement } = Astro.props;
 const slotId = getAdSlot(placement, Astro.url.pathname);
-const isGerman =
-  /^\/de(?:\/|$)/.test(Astro.url.pathname) || Astro.currentLocale === "de";
-const label = isGerman ? "Werbung" : "Advertisements";
+const vertical = adPlacements[placement].format === "vertical";
 ---
 
 {
   slotId ? (
-    <section class="onocra-ad-placement" data-onocra-manual-ad={placement}>
+    <section
+      class="onocra-ad-placement"
+      data-onocra-manual-ad={placement}
+      data-onocra-ad-orientation={vertical ? "vertical" : "horizontal"}
+    >
+      <div data-onocra-ad-fallback>
+        <slot />
+      </div>
       <template>
-        <p class="onocra-ad-label">{label}</p>
-        <ins
-          class="adsbygoogle"
-          style="display:block"
-          data-ad-client={publisherId}
-          data-ad-slot={slotId}
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        />
+        <p class="onocra-ad-label">
+          <span lang="en">Advertisements</span>
+          <span lang="de">Werbung</span>
+        </p>
+        {
+          vertical ? (
+            <ins
+              class="adsbygoogle"
+              style="display:block;width:120px;height:240px;margin-inline:auto"
+              data-ad-client={publisherId}
+              data-ad-slot={slotId}
+            />
+          ) : (
+            <ins
+              class="adsbygoogle"
+              style="display:block"
+              data-ad-client={publisherId}
+              data-ad-slot={slotId}
+              data-ad-format="horizontal"
+              data-full-width-responsive="false"
+            />
+          )
+        }
       </template>
     </section>
   ) : (
@@ -37,8 +57,12 @@ const label = isGerman ? "Werbung" : "Advertisements";
 }
 
 <script>
+  let observer: IntersectionObserver | undefined;
+
   function mountManualAds() {
-    // Do not request ads on preview hosts or during CMP debug tests.
+    observer?.disconnect();
+
+    // Never request units on previews or privacy-message debug URLs.
     if (
       window.location.hostname !== "onocra.com" ||
       new URLSearchParams(window.location.search).has("fc") ||
@@ -53,22 +77,62 @@ const label = isGerman ? "Werbung" : "Advertisements";
       adsbygoogle?: Record<string, never>[];
     };
 
+    function mount(section: HTMLElement) {
+      const template = section.querySelector<HTMLTemplateElement>("template");
+      const fallback = section.querySelector<HTMLElement>(
+        "[data-onocra-ad-fallback]"
+      );
+      if (
+        !template ||
+        !fallback ||
+        section.clientWidth < 120 ||
+        !section.getClientRects().length ||
+        getComputedStyle(section).visibility !== "visible"
+      ) {
+        return;
+      }
+
+      // Narrow rails retain the reserve unless the full proposed size fits.
+      if (section.dataset.onocraAdOrientation === "vertical") {
+        const rail = section.closest<HTMLElement>(".pg-sidebar-ad");
+        if (
+          !rail ||
+          !matchMedia("(min-width: 900px)").matches ||
+          rail.clientHeight < 280
+        ) {
+          return;
+        }
+      }
+
+      // A template can be consumed only once, including after navigation.
+      const fragment = template.content.cloneNode(true);
+      fallback.replaceWith(fragment);
+      template.remove();
+      observer?.unobserve(section);
+      try {
+        (adWindow.adsbygoogle ||= []).push({});
+      } catch (error) {
+        console.warn("ONOCRA ad initialization failed", error);
+      }
+    }
+
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+          mount(entry.target);
+        }
+      }
+    });
     document
       .querySelectorAll<HTMLElement>("[data-onocra-manual-ad]")
       .forEach(section => {
-        const template = section.querySelector<HTMLTemplateElement>("template");
-        if (!template || section.clientWidth === 0 || !section.getClientRects().length) {
-          return;
-        }
-
-        // Removing the template prevents duplicate requests for the same unit.
-        template.replaceWith(template.content.cloneNode(true));
-        (adWindow.adsbygoogle ||= []).push({});
+        if (section.querySelector("template")) observer?.observe(section);
       });
   }
 
   mountManualAds();
   document.addEventListener("astro:page-load", mountManualAds);
+  window.addEventListener("resize", mountManualAds, { passive: true });
 </script>
 
 <style>
@@ -82,5 +146,14 @@ const label = isGerman ? "Werbung" : "Advertisements";
     color: var(--on-muted, currentColor);
     font-size: 0.75rem;
     text-align: center;
+  }
+
+  .onocra-ad-label [lang="de"],
+  :global(html[lang|="de"]) .onocra-ad-label [lang="en"] {
+    display: none;
+  }
+
+  :global(html[lang|="de"]) .onocra-ad-label [lang="de"] {
+    display: inline;
   }
 </style>
