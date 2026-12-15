@@ -1,0 +1,67 @@
+name: EAI free resources scoped formatting repair
+
+on:
+  push:
+    branches:
+      - onocra/eai-phase1-free-resources
+    paths:
+      - .github/workflows/eai-free-format-repair.yml
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Format only the reported component
+        run: |
+          set -euo pipefail
+          file=src/components/DigitalParenting/EthicalAIPhase1.astro
+          for attempt in 1 2 3; do
+            pnpm exec prettier --write "$file"
+            if pnpm exec prettier --check "$file"; then break; fi
+          done
+          pnpm exec prettier --check "$file"
+          git diff --check
+          git add -- "$file"
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "EAI-P1B-07F: format free-resource component with pinned Prettier"
+            git push origin HEAD:refs/heads/onocra/eai-phase1-free-resources
+          fi
+      - name: Repository lint
+        run: pnpm run lint
+      - name: Repository format check
+        run: pnpm run format:check
+      - name: Astro build
+        run: pnpm run build
+      - name: Verify all 24 free PDF assets in build
+        run: |
+          set -euo pipefail
+          for id in f01 f02 f03 f04 f05 toolkit; do
+            for lang in en de; do
+              for paper in a4 us-letter; do
+                file="digital-parenting/ethical-ai/free/eai-$id-$lang-$paper-review.pdf"
+                test -s "public/$file"
+                test -s "dist/$file"
+                test "$(head -c 5 "dist/$file")" = "%PDF-"
+                cmp "public/$file" "dist/$file"
+              done
+            done
+          done
+      - name: SEO generated output
+        run: node scripts/validate-seo-v1.mjs
