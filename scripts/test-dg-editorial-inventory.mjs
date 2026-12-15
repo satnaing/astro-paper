@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, onRequest } from "../functions/admin/diagnosticsguides.js";
+import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, buildBmsFocus, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
-assert.equal(rows.length, 362);
+assert.equal(rows.length, 368);
 assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
 assert.ok(rows.every((r) => r.gate === "Held"));
 assert.equal(rows.filter((r) => r.kind === "Video").length, 81);
@@ -29,7 +29,7 @@ const call = (url, options, e = env) => onRequest({ request: new Request(url, op
 const anon = await call(origin);
 assert.equal(anon.status, 401);
 assert.equal(dbReads, 0);
-assert.doesNotMatch(await anon.text(), /362|Editorial queue/);
+assert.doesNotMatch(await anon.text(), /368|Editorial queue/);
 assert.equal((await call(origin, { method: "POST", headers })).status, 405);
 assert.equal((await call("https://preview.pages.dev/admin/diagnosticsguides", { headers })).status, 404);
 assert.equal((await call(origin, { headers }, {})).status, 401);
@@ -85,3 +85,16 @@ assert.equal(rows.filter(r=>r.kind==="Digital product reference").length,6);
 const eaiPage=await call(origin+"?kind=External+training+reference",{headers});
 assert.equal(eaiPage.status,200);
 assert.match(await eaiPage.text(),/6 matches/);
+
+const focus = buildBmsFocus();
+assert.equal(focus.pathways.length,2);
+assert.equal(focus.providers.length,4);
+assert.ok(focus.pathways.every(p=>p.access==="free" && p.level==="introductory-only" && p.publicationAllowed===false && p.modules.length===4));
+assert.ok(focus.providers.every(p=>p.relationship==="none-established" && p.referralEnabled===false && p.affiliateTracking===false));
+assert.equal(focus.pathways.find(p=>p.id==="BMS-FOCUS-CYBER").existingPeerPathwayId,"PG-SEC");
+assert.equal(focus.pathways.find(p=>p.id==="BMS-FOCUS-ROBOTICS").existingPeerPathwayId,null);
+assert.equal(rows.filter(r=>r.kind==="Priority training pathway").length,2);
+assert.equal(rows.filter(r=>r.kind==="Prospective institution").length,4);
+const focusPage=await call(origin+"?kind=Prospective+institution",{headers});
+assert.equal(focusPage.status,200);
+assert.match(await focusPage.text(),/4 matches/);

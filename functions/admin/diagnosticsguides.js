@@ -1,3 +1,4 @@
+import bmsFocus from "../_lib/dg-bms-focus.json" with { type: "json" };
 import eaiHandoff from "../_lib/dg-eai-handoff.json" with { type: "json" };
 import peerCounsellingMethod from "../../src/data/diagnosticsguides/peerCounsellingMethod.json" with { type: "json" };
 import { reservationInventory } from "../../src/lib/diagnosticsguides/institutionalReservations.mjs";
@@ -54,6 +55,8 @@ export function buildOperationalControls() {
   const services = [
     {
       id: "PEER-SERVICE",
+      priorityFocus: ["Cybersecurity", "Robotics and automation"],
+      progressionPolicy: "Guide interested candidates to independently selected external institutions after free foundations; no affiliation claims or personal data transfer.",
       title: { en: "Peer Guidance service readiness", de: "Betriebsbereitschaft der Peer-Beratung" },
       status: "preview-only-review-held",
       source: "peerCounsellingMethod.json",
@@ -65,6 +68,8 @@ export function buildOperationalControls() {
     },
     {
       id: "BMS-SERVICE",
+      priorityFocus: ["Cybersecurity", "Robotics and automation"],
+      trainingBoundary: "Free introductory foundations only for these specialist pathways; preserve existing supporting skills and separate EAI programme.",
       title: { en: "BMS training and institutional readiness", de: "Betriebsbereitschaft von BMS und Lerninstitutionen" },
       status: "preview-only-review-held",
       source: "library.courses and BMS curricula",
@@ -122,6 +127,22 @@ export function buildEaiHandoff() {
   return { courses:eaiHandoff.courses.map(project), products:eaiHandoff.products.map(project) };
 }
 
+export function buildBmsFocus() {
+  const {pathways, providers} = bmsFocus;
+  const providerIds = new Set(providers.map(p => p.id));
+  const lessonIds = new Set(Object.values(curricula).flatMap(c => c.lessons.map(l => l.id)));
+  if (providers.length !== 4 || providerIds.size !== providers.length || pathways.length !== 2 ||
+      new Set(pathways.map(p=>p.id)).size !== 2 ||
+      providers.some(p=>p.relationship!=="none-established"||p.referralEnabled!==false||p.affiliateTracking!==false||p.publicationAllowed!==false) ||
+      pathways.some(p=>p.access!=="free"||p.level!=="introductory-only"||p.publicationAllowed!==false||
+        p.providerIds.length!==2||p.providerIds.some(id=>!providerIds.has(id))||
+        p.modules.some(m=>(m.reuseLessonIds??[]).some(id=>!lessonIds.has(id)))||
+        (p.existingPeerPathwayId!==null&&!peerCareerPaths.pathways.some(r=>r.id===p.existingPeerPathwayId)))) {
+    throw new Error("Invalid BMS priority strategy");
+  }
+  return bmsFocus;
+}
+
 export function buildEditorialInventory(includeRecords = false) {
   const rows = [];
   const seen = new Set();
@@ -164,6 +185,9 @@ export function buildEditorialInventory(includeRecords = false) {
   const eai = buildEaiHandoff();
   add("eaiHandoff", "External training reference", eai.courses);
   add("eaiHandoff", "Digital product reference", eai.products);
+  const focus = buildBmsFocus();
+  add("bmsFocus", "Priority training pathway", focus.pathways);
+  add("bmsFocus", "Prospective institution", focus.providers);
   return rows;
 }
 
@@ -183,7 +207,7 @@ export async function sessionFor(request, env) {
 
 export async function editorialRevision() {
   // Conservative dependency policy: any change in the covered registry invalidates all prior reviews.
-  const material = JSON.stringify([library, householdGapPacks, householdKnowledgeMappings, curricula, peerCareerPaths, archives, peerCounsellingMethod, buildOperationalControls(), eaiHandoff]);
+  const material = JSON.stringify([library, householdGapPacks, householdKnowledgeMappings, curricula, peerCareerPaths, archives, peerCounsellingMethod, buildOperationalControls(), eaiHandoff, buildBmsFocus()]);
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(material));
   return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -212,9 +236,9 @@ function dashboard(url) {
   const table = filtered.slice((current - 1) * size, current * size).map((r) =>
     `<tr><td>${esc(r.kind)}<br><small>${esc(r.dataset)}</small></td><td>${esc(r.en)}<br>${esc(r.de)}<br><small>${esc(r.id)}</small><br><a href="${esc("/admin/diagnosticsguides-review?" + new URLSearchParams({ key: r.key }))}">Review &amp; history</a><br><a href="${esc("/admin/diagnosticsguides-release?" + new URLSearchParams({ key: r.key }))}">Release controls</a></td><td>${esc(r.sourceStatus)}</td><td>${esc(r.titleCoverage)}</td><td class="hold">Held</td></tr>`).join("");
   return page(`<nav><a href="/admin/reviews">Reviews administration</a><a href="/admin/notifications">Subscriber notifications</a></nav>
-<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03F · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
+<h1>D&amp;G Central Editorial Inventory</h1><p>DG-OR03F-02 · Read-only source registry; private review history available per record. No content, advertising, counselling, payments or AI services are activated here.</p>
 <section><h2>Inventory overview</h2><div class="grid">${tiles.map(([name,n]) => `<div class="tile"><small>${esc(name)}</small><strong>${n}</strong></div>`).join("")}</div></section>
-<section><h2>Commercial and institutional readiness</h2><p>Six inactive advertising reservations; Peer Guidance and BMS service controls; two parallel programme handoffs. All ten operational records use the existing private review, quality and audit routes. Internal acceptance is never commercial authorization.</p><nav><a href="${ROUTE}?kind=Institutional+reservation">Advertising reservations</a><a href="${ROUTE}?kind=Service+control">Peer and BMS readiness</a><a href="${ROUTE}?kind=Programme+handoff">Digital Parenting and EAI handoffs</a></nav><p>Target launch 5 January 2027 is conditional. Individual product records, reviewed training assets and commercial release authorization remain with the owning workstream until handoff. Free training only if paid readiness is incomplete.</p></section><section><h2>Ethical AI and Digital Parenting handoff</h2><p>Six course references (four free and two proposed paid), six product references. Two course previews and three product drafts/previews identified in the 15 December source snapshot; other materials remain planned. Working titles and source pins are not editorial approval. Existing D&amp;G training and Digital Parenting product routes remain owned by the parallel workstream. No commercial activation.</p><nav><a href="${ROUTE}?kind=External+training+reference">Training references</a><a href="${ROUTE}?kind=Digital+product+reference">Product references</a></nav></section><section><h2>Editorial queue</h2><p>Source status is not an approval. Title coverage is not translation certification. All records remain held for public delivery by this console.</p>
+<section><h2>Commercial and institutional readiness</h2><p>Six inactive advertising reservations; Peer Guidance and BMS service controls; two parallel programme handoffs. All ten operational records use the existing private review, quality and audit routes. Internal acceptance is never commercial authorization.</p><nav><a href="${ROUTE}?kind=Institutional+reservation">Advertising reservations</a><a href="${ROUTE}?kind=Service+control">Peer and BMS readiness</a><a href="${ROUTE}?kind=Programme+handoff">Digital Parenting and EAI handoffs</a></nav><p>Target launch 5 January 2027 is conditional. Individual product records, reviewed training assets and commercial release authorization remain with the owning workstream until handoff. Free training only if paid readiness is incomplete.</p></section><section><h2>Ethical AI and Digital Parenting handoff</h2><p>Six course references (four free and two proposed paid), six product references. Two course previews and three product drafts/previews identified in the 15 December source snapshot; other materials remain planned. Working titles and source pins are not editorial approval. Existing D&amp;G training and Digital Parenting product routes remain owned by the parallel workstream. No commercial activation.</p><nav><a href="${ROUTE}?kind=External+training+reference">Training references</a><a href="${ROUTE}?kind=Digital+product+reference">Product references</a></nav></section><section><h2>BMS and Peer Guidance — priority strategy</h2><p>Cybersecurity and robotics/automation are the two priority specialist areas. ONOCRA provides free introductory orientation and guides interested learners towards established external providers after independent review. Existing AI, networking, IT support and digital skills remain supporting foundations.</p><p>Four prospective institutions: Cisco Networking Academy, Grow with Google, Universal Robots Academy and ABB Robotics Academy. No affiliation, referral agreement, accreditation or commission is established. Regional terms and suitability remain unverified. Robotics is a draft outline pending taxonomy and content integration.</p><nav><a href="${ROUTE}?kind=Priority+training+pathway">Priority pathways</a><a href="${ROUTE}?kind=Prospective+institution">Prospective institutions</a></nav></section><section><h2>Editorial queue</h2><p>Source status is not an approval. Title coverage is not translation certification. All records remain held for public delivery by this console.</p>
 <form action="${ROUTE}" method="get"><label>Content category<select name="kind"><option value="">All categories</option>${kinds.map((k) => `<option value="${esc(k)}"${k === selected ? " selected" : ""}>${esc(k)}</option>`).join("")}</select></label><label>Search<input name="q" maxlength="120" value="${esc(search)}"></label><button>Filter</button><a href="${ROUTE}">Reset</a></form>
 <p>${filtered.length} matches · Page ${current} of ${maxPage}</p><div class="scroll"><table><thead><tr><th>Category</th><th>Title / ID</th><th>Source status</th><th>Title language coverage</th><th>Console gate</th></tr></thead><tbody>${table || '<tr><td colspan="5">No matching records.</td></tr>'}</tbody></table></div><nav>${current > 1 ? `<a href="${link(current-1)}">Previous</a>` : ""}${current < maxPage ? `<a href="${link(current+1)}">Next</a>` : ""}</nav></section>
 <section><h2>Next editorial controls</h2><p>Review decisions and D1 audit history are handled by the private review route. Quality checks and separate release decisions are available through each record. Public delivery remains disconnected. The legacy local library prototype is not a production publishing authority. Institutional reservations, service readiness and parallel programme handoffs are connected as internal review records. These are not live campaigns, product listings, or service authorizations.</p></section>`);
