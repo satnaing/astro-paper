@@ -81,6 +81,76 @@ const products = [
   cover: catalogueAsset(p.id, "cover"),
   preview: catalogueAsset(p.id, "preview"),
 }));
+const freeDownload = (id: string, paper: "a4" | "us-letter") => {
+  const name = `eai-${id}-${lang}-${paper}-review.pdf`;
+  const path = `/digital-parenting/ethical-ai/free/${name}`;
+  return existsSync(resolve(process.cwd(), "public", "." + path))
+    ? path
+    : undefined;
+};
+const freeResources = [
+  {
+    id: "toolkit",
+    title: t("Complete family toolkit", "Komplettes Familienpaket"),
+    desc: t(
+      "All five printable sheets in one PDF.",
+      "Alle fünf Druckvorlagen in einer PDF-Datei."
+    ),
+    pages: 5,
+  },
+  {
+    id: "f01",
+    title: t("The Ethical Red Line", "Die ethische rote Linie"),
+    desc: t(
+      "Use AI to help, never to humiliate.",
+      "Nutze KI, um zu helfen – niemals, um zu demütigen."
+    ),
+    pages: 1,
+  },
+  {
+    id: "f02",
+    title: t("THINK before using AI", "THINK: Vor der KI-Nutzung"),
+    desc: t(
+      "Five principles for independent and responsible thinking.",
+      "Fünf Grundsätze für selbstständiges und verantwortungsvolles Denken."
+    ),
+    pages: 1,
+  },
+  {
+    id: "f03",
+    title: t("Five questions before you share", "Fünf Fragen vor dem Teilen"),
+    desc: t(
+      "Check dignity, permission, fairness, harm and responsibility.",
+      "Prüfe Würde, Erlaubnis, Fairness, möglichen Schaden und Verantwortung."
+    ),
+    pages: 1,
+  },
+  {
+    id: "f04",
+    title: t("When AI is used to hurt someone", "Wenn KI anderen schadet"),
+    desc: t(
+      "Stop sharing, support the affected person and seek help.",
+      "Nicht weiterteilen, Betroffene unterstützen und Hilfe holen."
+    ),
+    pages: 1,
+  },
+  {
+    id: "f05",
+    title: t(
+      "Growing up with responsible AI",
+      "Verantwortungsvoll mit KI aufwachsen"
+    ),
+    desc: t(
+      "Age-aware guidance for family conversations and learning.",
+      "Altersgerechte Orientierung für Familiengespräche und Lernen."
+    ),
+    pages: 1,
+  },
+].map(r => ({
+  ...r,
+  a4: freeDownload(r.id, "a4"),
+  letter: freeDownload(r.id, "us-letter"),
+}));
 const principles = [
   [
     t("Think independently", "Selbst denken"),
@@ -384,6 +454,11 @@ const sources = [
                 "Entdecken Sie Vorschauen unserer ersten drei günstigen Downloads. Der Verkauf ist noch nicht geöffnet."
               )}
             </p>
+            <p>
+              <a href="#ethical-ai-free-resources">
+                {t("Explore free family resources", "Kostenlose Familienhilfen")}
+              </a>
+            </p>
             <a class="dp-raised" href="#digital-parenting-products">
               {t("Preview products", "Produktvorschau")} →
             </a>
@@ -464,6 +539,58 @@ const sources = [
           )}
         </p>
       </>
+      <section id="ethical-ai-free-resources" aria-labelledby="eai-free-title">
+        <h3 id="eai-free-title">
+          {t("Free family resources", "Kostenlose Familienmaterialien")}
+        </h3>
+        <p>
+          {t(
+            "Printable guidance for parents, carers and children. No registration, payment or personal information required. These PDF editions are marked for editorial review; the essential safety guidance above is always freely accessible.",
+            "Druckbare Hilfen für Eltern, Betreuungspersonen und Kinder. Keine Registrierung, Zahlung oder persönlichen Angaben nötig. Diese PDF-Ausgaben sind zur redaktionellen Prüfung gekennzeichnet; die wichtigen Sicherheitshinweise oben bleiben stets frei zugänglich."
+          )}
+        </p>
+        <div class="eai-grid eai-two">
+          {freeResources.map(r => (
+            <article class="eai-free-resource">
+              <p class="eai-kicker">
+                {r.id === "toolkit" ? "ONOCRA" : "EAI-" + r.id.toUpperCase()} ·{" "}
+                {t("Free", "Kostenlos")}
+              </p>
+              <h4>{r.title}</h4>
+              <p>{r.desc}</p>
+              <p class="eai-small">
+                PDF · {r.pages}{" "}
+                {r.pages === 1 ? t("page", "Seite") : t("pages", "Seiten")} ·{" "}
+                {t("Review edition", "Prüffassung")}
+              </p>
+              <div class="eai-free-links">
+                {r.a4 ? (
+                  <a href={r.a4} download>
+                    {t("Download A4", "A4 herunterladen")}
+                  </a>
+                ) : (
+                  <span>{t("A4 pending", "A4 in Vorbereitung")}</span>
+                )}
+                {r.letter ? (
+                  <a href={r.letter} download>
+                    {t("Download US Letter", "US Letter herunterladen")}
+                  </a>
+                ) : (
+                  <span>
+                    {t("US Letter pending", "US Letter in Vorbereitung")}
+                  </span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="eai-small">
+          {t(
+            "Choose the English or German site language to see the corresponding editions. PDFs are optional companions to the guidance on this page.",
+            "Wählen Sie Englisch oder Deutsch als Seitensprache, um die passenden Ausgaben zu sehen. Die PDFs ergänzen die Hinweise auf dieser Seite."
+          )}
+        </p>
+      </section>
       <section id="digital-parenting-products">
         <>
           <h3>
@@ -733,6 +860,29 @@ const sources = [
   }
   .eai-course {
     margin: 14px 0;
+  }
+  #ethical-ai-free-resources {
+    scroll-margin-top: 100px;
+    margin: 24px 0;
+  }
+  .eai-free-resource {
+    display: flex;
+    flex-direction: column;
+  }
+  .eai-free-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .eai-free-links a,
+  .eai-free-links span {
+    border: 1px solid var(--eai-edge);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: var(--eai-ink);
   }
   .eai-product {
     display: flex;
