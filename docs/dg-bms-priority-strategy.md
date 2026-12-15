@@ -22,6 +22,14 @@ After merging, prioritize the robotics taxonomy/content gap and then the operati
 
 ## Global gateway scope — V2
 
-Free cybersecurity and robotics foundations and the institutional education gateway are intended for learners worldwide, subject to applicable law. English and German remain initial languages. Country is optional context, not an admission criterion. Outside priority evidence markets, offer general guidance rather than unsupported local salary, employment, licensing or credential-recognition claims. Existing device, household and EAI market policies remain unchanged.
+Free cybersecurity and robotics foundations and the institutional education gateway are intended for learners worldwide, subject to applicable law. English and German remain initial languages. Country is optional context, not an admission criterion. Outside priority evidence markets, offer general guidance rather than unsupported local salary, employment, licensing or credential-recognition claims. Superseded in part by DG-GLOBAL-V3 below: D&G household guidance, Digital Parenting and EAI education are also globally focused. Device pricing and comparison markets remain unchanged.
 
 External enrolment is conditional on provider rules. No affiliation or referral tracking is established. Public routing and worldwide-access validation remain pending. This update does not activate public services.
+
+## DG-GLOBAL-V3 — Global D&G and Digital Parenting platform policy
+
+D&G is primarily global-open, including household diagnostics, Peer Guidance, BMS, Ethical AI and the institutional gateway. The Digital Parenting Hub is also globally focused. Visitors arriving directly and those routed from any ONOCRA section use the same services, without separate country-based admission or duplicate engines. English and German are the initial languages; US, UK and Germany are priority evidence markets, not access restrictions.
+
+The public routing implementation must support D&G and Digital Parenting entry points from relevant ONOCRA device and guidance pages, and route Digital Parenting training to central D&G and product visitors to the hub. General guidance is usable worldwide; region-specific laws, school policies, reporting contacts, emergency numbers, employment and professional recognition require exact local evidence. No generalization of US/UK/DE findings to other countries.
+
+Paid training and downloadable products have a worldwide intended audience, subject to country-specific legal, tax, payment, consumer and delivery readiness. Essential safeguarding guidance remains free. No live commercial activation, institutional affiliation, country-specific promises or changes to existing approval gates. The current release schema requires US/UK/DE evidence and does not implement worldwide content eligibility: adapt and test a separate explicit general-guidance audience/evidence contract during the public delivery audit before activation. Existing country-specific datasets retain their evidence boundaries. No changes to public routes or other workstream-owned assets in this policy PR.
