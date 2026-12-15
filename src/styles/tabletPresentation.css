@@ -1,0 +1,462 @@
+/* Tablet presentation standard — Gallery and all five comparison steps.
+   Separate heading and reading colours; no catalogue or scoring changes. */
+:is([data-tablet-gallery], [data-tablet-journey]) {
+  --tg-heading: #155440;
+  --tg-text: #253c34;
+  --tg-muted: #486258;
+  --tg-link: #0d5c63;
+  --tg-paper: #fffdf6;
+  --tg-panel: #f1f5ed;
+  --tg-border: #9eb2a4;
+  --tg-action: #1b6d4e;
+  --tg-action-text: #fffdf6;
+  --tg-focus: #9c681c;
+  --tg-font: var(--font-manrope, Arial), Arial, sans-serif;
+  --tg-body-size: 16px;
+  --tg-note-size: 14px;
+  --tg-heading-font: Georgia, "Times New Roman", serif;
+  font-family: var(--tg-font);
+}
+html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+  :is([data-tablet-gallery], [data-tablet-journey]) {
+  --tg-heading: #f3d99d;
+  --tg-text: #edf5ee;
+  --tg-muted: #d0e0d5;
+  --tg-link: #a5e8dc;
+  --tg-paper: #182c24;
+  --tg-panel: #294231;
+  --tg-border: #7b9984;
+  --tg-action: #e8ba73;
+  --tg-action-text: #203b2c;
+  --tg-focus: #f3d99d;
+  color-scheme: dark;
+}
+
+/* Phones-style step header, including the current and completed steps. */
+[data-tablet-journey].tablet-journey {
+  --f-surface: var(--tg-paper);
+  --f-border: var(--tg-border);
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 12px clamp(12px, 3vw, 38px) 24px;
+  padding-inline-end: clamp(38px, 4vw, 50px);
+  box-sizing: border-box;
+  background: var(--tg-paper);
+  color: var(--tg-text);
+  font: 400 var(--tg-body-size) / 1.6 var(--tg-font);
+}
+[data-tablet-journey] *,
+[data-tablet-journey] *::before,
+[data-tablet-journey] *::after {
+  box-sizing: border-box;
+}
+[data-tablet-journey] .flow-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--tg-muted);
+  font-size: var(--tg-note-size);
+}
+[data-tablet-journey] .flow-crumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  margin: 0 0 8px;
+  list-style: none;
+  border: 1px solid var(--tg-border);
+  border-radius: 12px;
+  background: var(--tg-panel);
+}
+[data-tablet-journey] .flow-crumbs li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 7px 4px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: var(--tg-note-size);
+  font-weight: 750;
+  line-height: 1.25;
+  color: var(--tg-muted);
+  overflow-wrap: anywhere;
+}
+[data-tablet-journey] .flow-crumbs li.done {
+  background: var(--tg-paper);
+  color: var(--tg-heading);
+}
+[data-tablet-journey] .flow-crumbs li[aria-current="step"] {
+  background: var(--tg-action);
+  color: var(--tg-action-text);
+}
+[data-tablet-journey] .tj-complete {
+  flex-shrink: 0;
+  font-weight: 800;
+}
+[data-tablet-journey] .flow-bar {
+  height: 5px;
+  margin: 0 1px 12px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--tg-panel);
+}
+[data-tablet-journey] .flow-bar span {
+  display: block;
+  height: 100%;
+  background: var(--tg-action);
+  transition: width 180ms ease;
+}
+[data-tablet-journey] .flow-card {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--tg-border);
+  border-radius: 16px;
+  background: var(--tg-panel);
+  color: var(--tg-text);
+}
+[data-tablet-journey] :is(h1, h2, h3, h4) {
+  margin: 8px 0;
+  color: var(--tg-heading);
+  font-family: var(--tg-heading-font);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[data-tablet-journey] #flow-heading {
+  font-size: clamp(26px, 3vw, 40px);
+}
+[data-tablet-journey] h2 {
+  font-size: clamp(20px, 2vw, 25px);
+}
+[data-tablet-journey] :is(h3, h4) {
+  font-size: 20px;
+}
+[data-tablet-journey] :is(p, li, dd, label) {
+  color: var(--tg-text);
+}
+[data-tablet-journey] .flow-crumbs li.done,
+[data-tablet-journey] .flow-crumbs li[aria-current="step"] {
+  opacity: 1;
+}
+[data-tablet-journey] :is(.flow-lead, .tj-note, .tj-small, .tj-disclosure) {
+  font-size: var(--tg-note-size);
+  line-height: 1.6;
+  color: var(--tg-muted);
+}
+[data-tablet-journey] .flow-step {
+  color: var(--tg-heading);
+  font-size: var(--tg-note-size);
+  font-weight: 750;
+}
+[data-tablet-journey] :is(summary, dt, .tj-name) {
+  color: var(--tg-heading);
+  font-size: var(--tg-body-size);
+  font-weight: 700;
+}
+[data-tablet-journey] :is(.tj-row dd, .tj-options label) {
+  font-size: var(--tg-body-size);
+  line-height: 1.6;
+}
+[data-tablet-journey] a {
+  color: var(--tg-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+[data-tablet-journey].tablet-journey
+  :is(button, select, input:not([type="checkbox"]):not([type="radio"])) {
+  color: var(--tg-text);
+  background: var(--tg-paper);
+  border-color: var(--tg-border);
+  font-family: var(--tg-font);
+  font-size: var(--tg-body-size);
+  line-height: 1.4;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+[data-tablet-journey] select {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-tablet-journey].tablet-journey
+  :is(button[aria-pressed="true"], button.tj-primary, button[data-act="next"]) {
+  color: var(--tg-action-text);
+  background: var(--tg-action);
+  border-color: var(--tg-action);
+}
+[data-tablet-journey].tablet-journey button:disabled {
+  background: var(--tg-panel);
+  color: var(--tg-muted);
+  border-color: var(--tg-border);
+  opacity: 1;
+  cursor: not-allowed;
+}
+[data-tablet-journey] .tj-route-card.is-selected {
+  border-color: var(--tg-action);
+  outline-color: var(--tg-focus);
+}
+[data-tablet-journey] .flow-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+[data-tablet-journey] .flow-nav button {
+  min-width: 145px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+[data-tablet-journey] .flow-nav button[data-act="next"] {
+  margin-inline-start: auto;
+}
+[data-tablet-journey]
+  :is(button, a, input, select, summary):focus-visible {
+  outline: 3px solid var(--tg-focus);
+  outline-offset: 2px;
+}
+[data-tablet-journey] .tj-spec-dialog {
+  width: min(780px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  background: var(--tg-paper);
+  color: var(--tg-text);
+  font: 400 var(--tg-body-size) / 1.65 var(--tg-font);
+}
+[data-tablet-journey] .tj-spec-dialog:not([open]) {
+  display: none;
+}
+[data-tablet-journey] .tj-spec-dialog::backdrop {
+  background: #061c17c7;
+}
+html:has([data-tablet-journey] .tj-spec-dialog[open]) {
+  overflow: hidden;
+}
+[data-tablet-journey] :is(.tj-spec-head, .tj-spec-foot) {
+  position: sticky;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--tg-paper);
+}
+[data-tablet-journey] .tj-spec-head {
+  top: 0;
+  border-bottom: 1px solid var(--tg-border);
+}
+[data-tablet-journey] .tj-spec-head h2 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 26px);
+}
+[data-tablet-journey] .tj-spec-head button {
+  flex: 0 0 44px;
+  min-width: 44px;
+  padding: 0;
+  font-size: 25px;
+}
+[data-tablet-journey] .tj-spec-body {
+  padding: 12px 18px;
+  overflow-wrap: anywhere;
+}
+[data-tablet-journey] .tj-specs > details {
+  margin: 5px 0;
+  padding: 9px 12px;
+  border: 1px solid var(--tg-border);
+  border-radius: 8px;
+  background: var(--tg-panel);
+}
+[data-tablet-journey] .tj-specs summary {
+  padding: 8px 0;
+  min-height: 44px;
+}
+[data-tablet-journey] .tj-spec-foot {
+  bottom: 0;
+  justify-content: flex-end;
+  border-top: 1px solid var(--tg-border);
+}
+
+/* Gallery: the existing native specification/policy reader retains its data,
+   controls, language and focus restoration. All reading panels share a scale. */
+[data-tablet-gallery].pg .pg-reader-dialog,
+[data-tablet-gallery].pg .pg-dialog {
+  color: var(--tg-text);
+  font-family: var(--tg-font);
+  font-size: var(--tg-body-size);
+  line-height: 1.65;
+}
+[data-tablet-gallery].pg .pg-reader-dialog .pg-reader-head h2,
+[data-tablet-gallery].pg .pg-dialog .pg-dialog-head h2 {
+  color: var(--tg-heading);
+  font-family: var(--tg-heading-font);
+  font-size: clamp(20px, 3vw, 26px);
+}
+[data-tablet-gallery].pg
+  .pg-reader-dialog
+  .pg-reader-body
+  :is(h3, h4, summary, dt) {
+  color: var(--tg-heading);
+  font-family: var(--tg-font);
+  font-size: var(--tg-body-size) !important;
+  font-weight: 750;
+  line-height: 1.5;
+}
+[data-tablet-gallery].pg
+  .pg-reader-dialog
+  .pg-reader-body
+  :is(p, li, dd, small, label) {
+  color: var(--tg-text);
+  font-family: var(--tg-font);
+  font-size: var(--tg-body-size) !important;
+  line-height: 1.65 !important;
+}
+[data-tablet-gallery].pg .pg-reader-dialog .pg-reader-body a {
+  font-family: var(--tg-font);
+  color: var(--tg-link);
+  font-size: var(--tg-body-size) !important;
+}
+[data-tablet-gallery].pg .pg-reader-dialog .pg-reader-close {
+  color: var(--tg-text);
+  font-family: var(--tg-font);
+}
+[data-tablet-gallery].pg .pg-reader-dialog .cts-preview-section {
+  background: var(--tg-panel);
+  border-color: var(--tg-border);
+}
+[data-tablet-gallery].pg .pg-policy-capsule .pg-policy-text p {
+  font-family: var(--tg-font);
+  font-size: var(--tg-body-size);
+  line-height: 1.65;
+}
+[data-tablet-gallery].pg .pg-content .pg-feature > p:not(.pg-kicker) {
+  font-family: var(--tg-font);
+  font-size: var(--tg-note-size);
+  line-height: 1.6;
+}
+[data-tablet-gallery].pg .pg-placeholder {
+  color: var(--tg-muted);
+}
+/* Increase both Gallery wordmark variants by five percent, within the
+   actual header grid. The shared journey header gets only a tablet override. */
+@media (min-width: 900px) {
+  html [data-tablet-gallery].pg > .pg-hero {
+    grid-template-columns:
+      clamp(288.75px, 31.5vw, 393.75px) minmax(0, 1fr)
+      auto !important;
+  }
+  html [data-tablet-gallery].pg .pg-hero > .pg-header-logo {
+    height: 98.7px !important;
+  }
+}
+@media (max-width: 899px) {
+  html [data-tablet-gallery].pg .pg-hero > .pg-header-logo {
+    height: 54.6px !important;
+    max-width: 273px;
+  }
+  [data-tablet-journey].tablet-journey {
+    padding: 10px 34px 20px 10px;
+  }
+  [data-tablet-journey] .flow-crumbs {
+    gap: 3px;
+    padding: 4px;
+  }
+  [data-tablet-journey] .flow-crumbs li {
+    font-size: 12px;
+    padding: 7px 2px;
+    flex-wrap: wrap;
+  }
+  [data-tablet-journey] .flow-nav button {
+    min-width: 0;
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 420px) {
+  html [data-tablet-gallery].pg .pg-hero > .pg-header-logo {
+    max-width: 199.5px;
+  }
+  [data-tablet-journey] .flow-crumbs li {
+    font-size: 11px;
+  }
+}
+html:has([data-tablet-journey]) .ph-hub-header .hb-logo img {
+  scale: 1.05;
+  transform-origin: left center;
+}
+
+/* Make the actual site communication rail slimmer on tablet pages only.
+   Keep accessible names, links, focus states and the WhatsApp icon. */
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  #oc-site-rail:not([hidden]) {
+  width: 32px !important;
+  gap: 4px !important;
+}
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  #oc-site-rail
+  :is(a, button) {
+  width: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 3px 1px !important;
+}
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  #oc-site-rail
+  [data-oc-wa]
+  span {
+  display: none !important;
+}
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  #oc-site-rail
+  [data-oc-wa]
+  svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+@media (max-width: 899px) {
+  html:root:has([data-tablet-gallery], [data-tablet-journey])
+    body
+    #oc-site-rail:not([hidden]) {
+    width: 26px !important;
+    gap: 2px !important;
+  }
+  html:root:has([data-tablet-gallery], [data-tablet-journey])
+    body
+    #oc-site-rail
+    :is(a, button) {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 2px !important;
+  }
+  html:root:has([data-tablet-gallery], [data-tablet-journey])
+    body
+    #oc-site-rail
+    [data-oc-wa]
+    svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tablet-journey] .flow-bar span {
+    transition: none;
+  }
+}
