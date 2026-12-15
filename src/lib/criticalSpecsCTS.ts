@@ -6,6 +6,7 @@ import supplementB6704C from "../data/phones/ctsSupplementB6704C.json";
 import supplementB6704D from "../data/phones/ctsSupplementB6704D.json";
 import supplementB6704E from "../data/phones/ctsSupplementB6704E.json";
 import supplementB6704F from "../data/phones/ctsSupplementB6704F.json";
+import supplementB6704G from "../data/phones/ctsSupplementB6704G.json";
 import { appleRegionalData } from "../data/appleRegionalData";
 import { samsungReference } from "./samsungEvidenceBridge";
 import otherJson from "../data/phones/otherPhonesB45.json";
@@ -152,12 +153,13 @@ export function getCriticalSpecsCTS(modelId: string, market: CTSMarket) {
     })),
     ...supplementB6704E.map(e => ({ ...e, batch: "B67.04E" })),
     ...supplementB6704F.map(e => ({ ...e, batch: "B67.04F" })),
+    ...supplementB6704G.map(e => ({ ...e, batch: "B67.04G" })),
   ]
     .filter(
       e =>
         device.brand === e.brand &&
         e.modelId === modelId &&
-        e.field === "videoCapability" &&
+        (e.field === "videoCapability" || e.field === "support") &&
         e.kind === "manufacturer" &&
         official(e.source, device.brand) &&
         present(e.value) &&
@@ -166,7 +168,7 @@ export function getCriticalSpecsCTS(modelId: string, market: CTSMarket) {
     )
     .map(e => ({
       field: e.field,
-      group: "photoVideo",
+      group: e.field === "support" ? "softwareLongevity" : "photoVideo",
       value: e.value,
       market: null,
       batch: e.batch,
