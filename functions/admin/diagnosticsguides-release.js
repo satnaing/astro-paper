@@ -23,6 +23,7 @@ export function sourceEligible(row) {
   // A new reviewed source revision must explicitly opt in. Never infer free access or approval.
   return Boolean(row && ALLOWED_KINDS.has(row.kind) &&
     row.record?.publicationAllowed===true && row.record.status==="approved-for-publication" &&
+    row.record.purpose!=="provider-progression-only" &&
     row.record.releaseAccess==="free" && row.record.releaseAudience==="general-guidance" &&
     Array.isArray(row.record.releaseMarkets) && row.record.releaseMarkets.length===3 && ["US","UK","DE"].every(m=>row.record.releaseMarkets.includes(m)) &&
     Array.isArray(row.record.releaseLanguages) && row.record.releaseLanguages.length===2 &&
