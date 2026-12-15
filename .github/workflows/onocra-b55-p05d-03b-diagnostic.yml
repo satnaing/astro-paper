@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       preview_url:
-        description: 'Optional ONOCRA Pages preview HTTPS URL (leave blank for production GET only)'
+        description: "Optional ONOCRA Pages preview HTTPS URL (leave blank for production GET only)"
         required: false
-        default: ''
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Inspect endpoint and run read-only GET checks
         shell: bash
         env:
@@ -34,7 +34,7 @@ jobs:
           from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
           from urllib.error import HTTPError, URLError
           from urllib.parse import urlparse
-          
+
           ALLOWED={'onocra.com','www.onocra.com','onocra.pages.dev'}
           def allowed(url):
               p=urlparse(url)
@@ -43,7 +43,7 @@ jobs:
               def redirect_request(self, req, fp, code, msg, headers, newurl):
                   if not allowed(newurl): raise HTTPError(req.full_url,code,'Redirect outside allowed ONOCRA endpoint',headers,fp)
                   return super().redirect_request(req,fp,code,msg,headers,newurl)
-          
+
           def classify(status, mime, body):
               out={'status':status,'content_type':mime}
               if status!=200:
@@ -63,7 +63,7 @@ jobs:
                   for market in ('US','UK','DE'):
                       if market in row and (type(row[market]) is not int or row[market]<0 or row[market]>9007199254740991): bad+=1
               return {**out,'invalid_rank_rows_or_fields':bad,'state':'INVALID_RANK_ROWS' if bad else 'ACTIVE_GET_OK'}
-          
+
           def probe(base):
               if not allowed(base): return {'state':'INVALID_URL'}
               url=base.rstrip('/')
@@ -75,13 +75,13 @@ jobs:
                       return {'url':url,'final_url':r.geturl(),'cache_control':r.headers.get('Cache-Control'),**classify(r.status,r.headers.get('Content-Type',''),body)}
               except HTTPError as e: return {'url':url,**classify(e.code,e.headers.get('Content-Type',''),b'')}
               except (URLError,TimeoutError,OSError) as e: return {'url':url,'state':'NETWORK_ERROR','error_type':type(e).__name__}
-          
+
           def selftest():
               cases=[(200,'application/json',b'{"active":true,"hits":[],"comparisons":[]}','ACTIVE_GET_OK'),(200,'application/json',b'{"active":false}','INACTIVE_REPORTED'),(200,'text/html',b'<html>','NOT_JSON'),(404,'text/html',b'','ROUTE_NOT_FOUND'),(503,'application/json',b'','SERVICE_UNAVAILABLE'),(200,'application/json',b'{"active":true,"hits":[]}','INVALID_CONTRACT'),(200,'application/json',b'{"active":true,"hits":[{"label":"x","total":-1}],"comparisons":[]}','INVALID_RANK_ROWS'),(200,'text/plain',b'{"active":true,"hits":[],"comparisons":[]}','JSON_CONTENT_TYPE_MISMATCH')]
               for status,mime,body,expected in cases: assert classify(status,mime,body)['state']==expected,expected
               assert allowed('https://onocra.com') and allowed('https://abc.onocra.pages.dev/') and not allowed('https://onocra.com.evil.com') and not allowed('http://onocra.com')
               return {'contract_cases':len(cases),'url_guard_cases':4,'passed':True}
-          
+
           def main():
               out=Path(os.environ['D03B_REPORT']);out.mkdir(parents=True,exist_ok=True)
               tracked=[Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p]

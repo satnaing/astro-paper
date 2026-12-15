@@ -1,4 +1,3 @@
-
 /**
  * ONOCRA — Central multilingual engine V1.0
  * Shared by headers, sidebars, footers and hub pages.
@@ -8,8 +7,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 export type SiteLanguage = "en" | "de";
 
-export type TranslationDictionary =
-  Readonly<Record<string, string>>;
+export type TranslationDictionary = Readonly<Record<string, string>>;
 
 // Detect the active language.
 export function getSiteLanguage(
@@ -24,12 +22,8 @@ export function getSiteLanguage(
 }
 
 // Remove the language prefix.
-export function getLocaleFreePath(
-  pathname: string
-): string {
-  return pathname
-    .replace(/^\/(?:en|de)(?=\/|$)/, "")
-    .replace(/^\/+/, "");
+export function getLocaleFreePath(pathname: string): string {
+  return pathname.replace(/^\/(?:en|de)(?=\/|$)/, "").replace(/^\/+/, "");
 }
 
 // Generate a language-specific URL.
@@ -40,10 +34,7 @@ export function getLanguageURL(
   hash = ""
 ): string {
   return (
-    getRelativeLocaleUrl(
-      language,
-      getLocaleFreePath(pathname)
-    ) + search + hash
+    getRelativeLocaleUrl(language, getLocaleFreePath(pathname)) + search + hash
   );
 }
 
@@ -57,12 +48,7 @@ export function translateText(
 
   const key = text.trim();
 
-  if (
-    Object.prototype.hasOwnProperty.call(
-      dictionary,
-      key
-    )
-  ) {
+  if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
     return text.replace(key, () => dictionary[key]);
   }
 
@@ -74,11 +60,7 @@ export function createTranslator(
   language: SiteLanguage,
   ...dictionaries: TranslationDictionary[]
 ) {
-  const dictionary = Object.assign(
-    {},
-    ...dictionaries
-  );
+  const dictionary = Object.assign({}, ...dictionaries);
 
-  return (text: string): string =>
-    translateText(text, language, dictionary);
+  return (text: string): string => translateText(text, language, dictionary);
 }

@@ -13,7 +13,7 @@ jobs:
           fetch-depth: 10
       - uses: actions/setup-node@v4
         with:
-          node-version: '22.23.4'
+          node-version: "22.23.4"
       - name: Capture relevant source and commit information
         shell: bash
         run: |

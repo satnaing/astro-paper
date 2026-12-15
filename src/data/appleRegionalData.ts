@@ -1,12 +1,44 @@
 /** ONOCRA Apple V11: source-checked manufacturer descriptions only, 2026-12-04.
  * No old offers, independent lead values, ratings or derived scores are exported.
  * A published specification is not an assessed user-experience gain. */
-export type Region = 'US' | 'UK' | 'DE';
-export type Evidence = { value:string; source:string; checkedAt:string; confidence:'high'|'medium'|'low'; note?:string; publicationApproved?:boolean; scope?:string };
-export type PriceEvidence = Evidence & { storage:string; currency:'USD'|'GBP'|'EUR'; channel:'official-msrp'|'retailer-new'|'completed-resale'|'dealer-buyback'|'listing'; condition?:string };
-export type RegionalRecord = { modelNumber?:Evidence; availability?:Evidence; sim?:Evidence; network?:Evidence; specifications?:Partial<Record<string,Evidence>>; prices?:PriceEvidence[] };
-export type ModelResearch = {common?:RegionalRecord['specifications']; regions?:Partial<Record<Region,RegionalRecord>> };
-export const regions: {code:Region;label:string;currency:string}[] = [{code:'US',label:'United States',currency:'USD'},{code:'UK',label:'United Kingdom',currency:'GBP'},{code:'DE',label:'Germany',currency:'EUR'}];
+export type Region = "US" | "UK" | "DE";
+export type Evidence = {
+  value: string;
+  source: string;
+  checkedAt: string;
+  confidence: "high" | "medium" | "low";
+  note?: string;
+  publicationApproved?: boolean;
+  scope?: string;
+};
+export type PriceEvidence = Evidence & {
+  storage: string;
+  currency: "USD" | "GBP" | "EUR";
+  channel:
+    | "official-msrp"
+    | "retailer-new"
+    | "completed-resale"
+    | "dealer-buyback"
+    | "listing";
+  condition?: string;
+};
+export type RegionalRecord = {
+  modelNumber?: Evidence;
+  availability?: Evidence;
+  sim?: Evidence;
+  network?: Evidence;
+  specifications?: Partial<Record<string, Evidence>>;
+  prices?: PriceEvidence[];
+};
+export type ModelResearch = {
+  common?: RegionalRecord["specifications"];
+  regions?: Partial<Record<Region, RegionalRecord>>;
+};
+export const regions: { code: Region; label: string; currency: string }[] = [
+  { code: "US", label: "United States", currency: "USD" },
+  { code: "UK", label: "United Kingdom", currency: "GBP" },
+  { code: "DE", label: "Germany", currency: "EUR" },
+];
 export const appleRegionalData: Record<string, ModelResearch> = {
   // B30: official German product identity and priced storage options only.
   // Hardware model code, other specs, image and checkout stock remain unverified.
@@ -17,3038 +49,3052 @@ export const appleRegionalData: Record<string, ModelResearch> = {
           storage: {
             value: "256 GB, 512 GB, 1 TB, 2 TB",
             source: "https://www.apple.com/de/shop/buy-iphone/iphone-duo",
-            checkedAt: "2026-12-06", confidence: "high", publicationApproved: true,
+            checkedAt: "2026-12-06",
+            confidence: "high",
+            publicationApproved: true,
             note: "German manufacturer store configurations; not stock or performance verification.",
-            scope: "Germany manufacturer listing"
-          }
-        }
-      }
-    }
+            scope: "Germany manufacturer listing",
+          },
+        },
+      },
+    },
   },
   "iphone18-pro": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB, 1 TB, 2 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB, 2 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.3-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.3-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A20 Pro",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A20 Pro",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: 48 MP main (variable aperture), 48 MP ultra-wide, 48 MP telephoto",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value:
+          "3 rear cameras: 48 MP main (variable aperture), 48 MP ultra-wide, 48 MP telephoto",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "8.75 mm; 211 g",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "8.75 mm; 211 g",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "zoom": {
-        "value": "Dedicated 4x telephoto; 8x optical-quality crop",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      zoom: {
+        value: "Dedicated 4x telephoto; 8x optical-quality crop",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3472",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3472"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3472",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3472",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3472"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3472",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 36 hours",
-            "source": "https://www.apple.com/iphone-18-pro/specs/",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A3472"
-          }
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 36 hours",
+            source: "https://www.apple.com/iphone-18-pro/specs/",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A3472",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3714",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3714"
+      UK: {
+        modelNumber: {
+          value: "A3714",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3714",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3714"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3714",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3714",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3714"
+      DE: {
+        modelNumber: {
+          value: "A3714",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3714",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3714"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3714",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone18-promax": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB, 1 TB, 2 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB, 2 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.9-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.9-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A20 Pro",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A20 Pro",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: 48 MP main (variable aperture), 48 MP ultra-wide, 48 MP telephoto",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value:
+          "3 rear cameras: 48 MP main (variable aperture), 48 MP ultra-wide, 48 MP telephoto",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "8.75 mm; 249 g",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "8.75 mm; 249 g",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "zoom": {
-        "value": "Dedicated 4x telephoto; 8x optical-quality crop",
-        "source": "https://www.apple.com/iphone-18-pro/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      zoom: {
+        value: "Dedicated 4x telephoto; 8x optical-quality crop",
+        source: "https://www.apple.com/iphone-18-pro/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3473",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3473"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3473",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3473",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3473"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3473",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 45 hours",
-            "source": "https://www.apple.com/iphone-18-pro/specs/",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A3473"
-          }
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 45 hours",
+            source: "https://www.apple.com/iphone-18-pro/specs/",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A3473",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3717",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3717"
+      UK: {
+        modelNumber: {
+          value: "A3717",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3717",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3717"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3717",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3717",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3717"
+      DE: {
+        modelNumber: {
+          value: "A3717",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3717",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3717"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3717",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone17-standard": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.3-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.3-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A19",
-        "source": "https://support.apple.com/en-us/125089",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A19",
+        source: "https://support.apple.com/en-us/125089",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "2 rear cameras: main and ultra-wide",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "2 rear cameras: main and ultra-wide",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/125089",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/125089",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/125089",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/125089",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.95 mm; 177 g",
-        "source": "https://support.apple.com/en-us/125089",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.95 mm; 177 g",
+        source: "https://support.apple.com/en-us/125089",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/125089",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/125089",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 7",
-        "source": "https://support.apple.com/en-us/125089",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 7",
+        source: "https://support.apple.com/en-us/125089",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3258",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3258"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3258",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3258",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3258"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3258",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 30 hours",
-            "source": "https://support.apple.com/en-us/125089",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A3258"
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 30 hours",
+            source: "https://support.apple.com/en-us/125089",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A3258",
           },
-          "charging": {
-            "value": "Apple claim: 50% in about 20 min using a 40 W or higher adapter",
-            "source": "https://support.apple.com/en-us/125089",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
-            "publicationApproved": true,
-            "scope": "A3258"
-          }
+          charging: {
+            value:
+              "Apple claim: 50% in about 20 min using a 40 W or higher adapter",
+            source: "https://support.apple.com/en-us/125089",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
+            publicationApproved: true,
+            scope: "A3258",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3520",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3520"
+      UK: {
+        modelNumber: {
+          value: "A3520",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3520",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3520"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3520",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3520",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3520"
+      DE: {
+        modelNumber: {
+          value: "A3520",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3520",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3520"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3520",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone17-pro": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.3-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.3-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A19 Pro",
-        "source": "https://support.apple.com/en-us/125090",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A19 Pro",
+        source: "https://support.apple.com/en-us/125090",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/125090",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/125090",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/125090",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/125090",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "8.75 mm; 206 g",
-        "source": "https://support.apple.com/en-us/125090",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "8.75 mm; 206 g",
+        source: "https://support.apple.com/en-us/125090",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/125090",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/125090",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3256",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3256"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3256",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3256",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3256"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3256",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3523",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3523"
+      UK: {
+        modelNumber: {
+          value: "A3523",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3523",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3523"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3523",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3523",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3523"
+      DE: {
+        modelNumber: {
+          value: "A3523",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3523",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3523"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3523",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone17-promax": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB, 1 TB, 2 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB, 2 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.9-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.9-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A19 Pro",
-        "source": "https://support.apple.com/en-us/125091",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A19 Pro",
+        source: "https://support.apple.com/en-us/125091",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-my/125091",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-my/125091",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3257",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3257"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3257",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3257",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3257"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3257",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 39 hours",
-            "source": "https://support.apple.com/en-us/125091",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A3257"
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 39 hours",
+            source: "https://support.apple.com/en-us/125091",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A3257",
           },
-          "charging": {
-            "value": "Apple claim: 50% in about 20 min using a 40 W or higher adapter",
-            "source": "https://support.apple.com/en-us/125091",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
-            "publicationApproved": true,
-            "scope": "A3257"
-          }
+          charging: {
+            value:
+              "Apple claim: 50% in about 20 min using a 40 W or higher adapter",
+            source: "https://support.apple.com/en-us/125091",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
+            publicationApproved: true,
+            scope: "A3257",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3526",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3526"
+      UK: {
+        modelNumber: {
+          value: "A3526",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3526",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3526"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3526",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3526",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3526"
+      DE: {
+        modelNumber: {
+          value: "A3526",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3526",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3526"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3526",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone17-air": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.5-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.5-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A19 Pro",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A19 Pro",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "1 rear camera: 48 MP Fusion main",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "1 rear camera: 48 MP Fusion main",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "5.64 mm; 165 g",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "5.64 mm; 165 g",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 7",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      connectivity: {
+        value: "Wi-Fi 7",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "zoom": {
-        "value": "2x optical-quality sensor crop; no separate telephoto lens",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      zoom: {
+        value: "2x optical-quality sensor crop; no separate telephoto lens",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "charging": {
-        "value": "Apple claims 50% in about 30 minutes with a 20 W or higher wired adapter; MagSafe up to 20 W (with suitable adapter)",
-        "source": "https://support.apple.com/en-gb/125092",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Adapter power is not phone input wattage. Charge-to-50% is not full charge time.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      charging: {
+        value:
+          "Apple claims 50% in about 30 minutes with a 20 W or higher wired adapter; MagSafe up to 20 W (with suitable adapter)",
+        source: "https://support.apple.com/en-gb/125092",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Adapter power is not phone input wattage. Charge-to-50% is not full charge time.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3260",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3260"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3260",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3260",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3260"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3260",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3517",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3517"
+      UK: {
+        modelNumber: {
+          value: "A3517",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3517",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3517"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3517",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 27 hours",
-            "source": "https://support.apple.com/en-gb/125092",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh or measured mixed-use endurance.",
-            "publicationApproved": true,
-            "scope": "A3517"
-          }
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 27 hours",
+            source: "https://support.apple.com/en-gb/125092",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh or measured mixed-use endurance.",
+            publicationApproved: true,
+            scope: "A3517",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3517",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3517"
+      DE: {
+        modelNumber: {
+          value: "A3517",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3517",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3517"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3517",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone17-e": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.1-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.1-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A19",
-        "source": "https://www.apple.com/iphone-17e/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A19",
+        source: "https://www.apple.com/iphone-17e/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "1 rear camera: 48 MP Fusion main",
-        "source": "https://www.apple.com/iphone-17e/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "1 rear camera: 48 MP Fusion main",
+        source: "https://www.apple.com/iphone-17e/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "800 nits typical; 1200 nits HDR peak",
-        "source": "https://www.apple.com/iphone-17e/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "800 nits typical; 1200 nits HDR peak",
+        source: "https://www.apple.com/iphone-17e/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://www.apple.com/iphone-17e/specs/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://www.apple.com/iphone-17e/specs/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3575",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3575"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3575",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3575",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3575"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3575",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 26 hours",
-            "source": "https://www.apple.com/iphone-17e/specs/",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A3575"
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 26 hours",
+            source: "https://www.apple.com/iphone-17e/specs/",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A3575",
           },
-          "charging": {
-            "value": "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
-            "source": "https://www.apple.com/iphone-17e/specs/",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
-            "publicationApproved": true,
-            "scope": "A3575"
-          }
+          charging: {
+            value:
+              "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
+            source: "https://www.apple.com/iphone-17e/specs/",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
+            publicationApproved: true,
+            scope: "A3575",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3634",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3634"
+      UK: {
+        modelNumber: {
+          value: "A3634",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3634",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3634"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3634",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3634",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3634"
+      DE: {
+        modelNumber: {
+          value: "A3634",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3634",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3634"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3634",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone16-standard": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.1-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.1-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A18",
-        "source": "https://www.apple.com/newsroom/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A18",
+        source:
+          "https://www.apple.com/newsroom/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "2 rear cameras: main and ultra-wide",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "2 rear cameras: main and ultra-wide",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 7",
-        "source": "https://support.apple.com/en-za/121029",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 7",
+        source: "https://support.apple.com/en-za/121029",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3081",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3081"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3081",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3081",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3081"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3081",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3287",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3287"
+      UK: {
+        modelNumber: {
+          value: "A3287",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3287",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3287"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3287",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3287",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3287"
+      DE: {
+        modelNumber: {
+          value: "A3287",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3287",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3287"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3287",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone16-plus": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.7-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.7-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A18",
-        "source": "https://support.apple.com/en-us/121030",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A18",
+        source: "https://support.apple.com/en-us/121030",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "2 rear cameras: main and ultra-wide",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "2 rear cameras: main and ultra-wide",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/121030",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/121030",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.80 mm; 199 g",
-        "source": "https://support.apple.com/en-us/121030",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.80 mm; 199 g",
+        source: "https://support.apple.com/en-us/121030",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/121030",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/121030",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 7",
-        "source": "https://support.apple.com/en-us/121030",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 7",
+        source: "https://support.apple.com/en-us/121030",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3082",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3082"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3082",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3082",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3082"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3082",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 27 hours",
-            "source": "https://support.apple.com/en-us/121030",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A3082"
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 27 hours",
+            source: "https://support.apple.com/en-us/121030",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A3082",
           },
-          "charging": {
-            "value": "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
-            "source": "https://support.apple.com/en-us/121030",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
-            "publicationApproved": true,
-            "scope": "A3082"
-          }
+          charging: {
+            value:
+              "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
+            source: "https://support.apple.com/en-us/121030",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
+            publicationApproved: true,
+            scope: "A3082",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3290",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3290"
+      UK: {
+        modelNumber: {
+          value: "A3290",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3290",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3290"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3290",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3290",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3290"
+      DE: {
+        modelNumber: {
+          value: "A3290",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3290",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3290"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3290",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone16-pro": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.3-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.3-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A18 Pro",
-        "source": "https://support.apple.com/en-us/121031",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A18 Pro",
+        source: "https://support.apple.com/en-us/121031",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/121031",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/121031",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/121031",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/121031",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "8.25 mm; 199 g",
-        "source": "https://support.apple.com/en-us/121031",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "8.25 mm; 199 g",
+        source: "https://support.apple.com/en-us/121031",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/121031",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/121031",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3083",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3083"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3083",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3083",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3083"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3083",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3293",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3293"
+      UK: {
+        modelNumber: {
+          value: "A3293",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3293",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3293"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3293",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3293",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3293"
+      DE: {
+        modelNumber: {
+          value: "A3293",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3293",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3293"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3293",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone16-promax": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.9-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.9-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A18 Pro",
-        "source": "https://support.apple.com/en-us/121032",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A18 Pro",
+        source: "https://support.apple.com/en-us/121032",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/121032",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/121032",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/121032",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/121032",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "8.25 mm; 227 g",
-        "source": "https://support.apple.com/en-us/121032",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "8.25 mm; 227 g",
+        source: "https://support.apple.com/en-us/121032",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/121032",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/121032",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 7",
-        "source": "https://support.apple.com/en-us/121032",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 7",
+        source: "https://support.apple.com/en-us/121032",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3084",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3084"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3084",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3084",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3084"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3084",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3296",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3296"
+      UK: {
+        modelNumber: {
+          value: "A3296",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3296",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3296"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3296",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3296",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3296"
+      DE: {
+        modelNumber: {
+          value: "A3296",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3296",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3296"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3296",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone16-e": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.1-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.1-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A18",
-        "source": "https://support.apple.com/en-us/122208",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A18",
+        source: "https://support.apple.com/en-us/122208",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "1 rear camera: main",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "1 rear camera: main",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "800 nits typical; 1200 nits HDR peak",
-        "source": "https://support.apple.com/en-us/122208",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "800 nits typical; 1200 nits HDR peak",
+        source: "https://support.apple.com/en-us/122208",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.80 mm; 167 g",
-        "source": "https://support.apple.com/en-us/122208",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.80 mm; 167 g",
+        source: "https://support.apple.com/en-us/122208",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/122208",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/122208",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A3212",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3212"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A3212",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3212",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3212"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3212",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 26 hours",
-            "source": "https://support.apple.com/en-us/122208",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A3212"
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 26 hours",
+            source: "https://support.apple.com/en-us/122208",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A3212",
           },
-          "charging": {
-            "value": "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
-            "source": "https://support.apple.com/en-us/122208",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
-            "publicationApproved": true,
-            "scope": "A3212"
-          }
+          charging: {
+            value:
+              "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
+            source: "https://support.apple.com/en-us/122208",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
+            publicationApproved: true,
+            scope: "A3212",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3409",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3409"
+      UK: {
+        modelNumber: {
+          value: "A3409",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3409",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3409"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3409",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3409",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3409"
+      DE: {
+        modelNumber: {
+          value: "A3409",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3409",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3409"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3409",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone15-standard": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.1-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.1-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A16 Bionic",
-        "source": "https://support.apple.com/en-my/111831",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A16 Bionic",
+        source: "https://support.apple.com/en-my/111831",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "2 rear cameras: main and ultra-wide",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "2 rear cameras: main and ultra-wide",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-my/111831",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-my/111831",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.80 mm; 171 g",
-        "source": "https://support.apple.com/en-my/111831",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.80 mm; 171 g",
+        source: "https://support.apple.com/en-my/111831",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-my/111831",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-my/111831",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2846",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2846"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2846",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2846",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2846"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2846",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 20 hours",
-            "source": "https://support.apple.com/en-us/111831",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A2846"
-          }
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 20 hours",
+            source: "https://support.apple.com/en-us/111831",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A2846",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3090",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3090"
+      UK: {
+        modelNumber: {
+          value: "A3090",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3090",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3090"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3090",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3090",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3090"
+      DE: {
+        modelNumber: {
+          value: "A3090",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3090",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3090"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3090",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone15-plus": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.7-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.7-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A16 Bionic",
-        "source": "https://support.apple.com/en-ie/111830",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A16 Bionic",
+        source: "https://support.apple.com/en-ie/111830",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "2 rear cameras: main and ultra-wide",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "2 rear cameras: main and ultra-wide",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-ie/111830",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-ie/111830",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.80 mm; 201 g",
-        "source": "https://support.apple.com/en-ie/111830",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.80 mm; 201 g",
+        source: "https://support.apple.com/en-ie/111830",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-ie/111830",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-ie/111830",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 6",
-        "source": "https://support.apple.com/en-my/111830",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 6",
+        source: "https://support.apple.com/en-my/111830",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2847",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2847"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2847",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2847",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2847"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2847",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3094",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3094"
+      UK: {
+        modelNumber: {
+          value: "A3094",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3094",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3094"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3094",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3094",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3094"
+      DE: {
+        modelNumber: {
+          value: "A3094",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3094",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3094"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3094",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone15-pro": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.1-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.1-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A17 Pro",
-        "source": "https://support.apple.com/en-us/111829",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A17 Pro",
+        source: "https://support.apple.com/en-us/111829",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/111829",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/111829",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/111829",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/111829",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "8.25 mm; 187 g",
-        "source": "https://support.apple.com/en-us/111829",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "8.25 mm; 187 g",
+        source: "https://support.apple.com/en-us/111829",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/111829",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/111829",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 6E",
-        "source": "https://support.apple.com/en-us/111829",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 6E",
+        source: "https://support.apple.com/en-us/111829",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2848",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2848"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2848",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2848",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2848"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2848",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3102",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3102"
+      UK: {
+        modelNumber: {
+          value: "A3102",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3102",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3102"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3102",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3102",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3102"
+      DE: {
+        modelNumber: {
+          value: "A3102",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3102",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3102"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3102",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone15-promax": {
-    "common": {
-      "storage": {
-        "value": "256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.7-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.7-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A17 Pro",
-        "source": "https://support.apple.com/en-us/111828",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A17 Pro",
+        source: "https://support.apple.com/en-us/111828",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/111828",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/111828",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/111828",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/111828",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "8.25 mm; 221 g",
-        "source": "https://support.apple.com/en-us/111828",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "8.25 mm; 221 g",
+        source: "https://support.apple.com/en-us/111828",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/111828",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/111828",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 6E",
-        "source": "https://support.apple.com/en-us/111828",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 6E",
+        source: "https://support.apple.com/en-us/111828",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2849",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2849"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2849",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2849",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2849"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2849",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 29 hours",
-            "source": "https://support.apple.com/en-us/111828",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A2849"
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 29 hours",
+            source: "https://support.apple.com/en-us/111828",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A2849",
           },
-          "charging": {
-            "value": "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
-            "source": "https://support.apple.com/en-us/111828",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
-            "publicationApproved": true,
-            "scope": "A2849"
-          }
+          charging: {
+            value:
+              "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
+            source: "https://support.apple.com/en-us/111828",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
+            publicationApproved: true,
+            scope: "A2849",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A3106",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3106"
+      UK: {
+        modelNumber: {
+          value: "A3106",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3106",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3106"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3106",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A3106",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A3106"
+      DE: {
+        modelNumber: {
+          value: "A3106",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A3106",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A3106"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A3106",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone14-standard": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.1-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.1-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A15 Bionic",
-        "source": "https://www.apple.com/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A15 Bionic",
+        source:
+          "https://www.apple.com/newsroom/2022/09/apple-introduces-iphone-14-and-iphone-14-plus/",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "2 rear cameras: main and ultra-wide",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      cameras: {
+        value: "2 rear cameras: main and ultra-wide",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2649",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2649"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2649",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2649",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2649"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2649",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A2882",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2882"
+      UK: {
+        modelNumber: {
+          value: "A2882",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2882",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2882"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2882",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A2882",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2882"
+      DE: {
+        modelNumber: {
+          value: "A2882",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2882",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2882"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2882",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone14-plus": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.7-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.7-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A15 Bionic",
-        "source": "https://support.apple.com/en-us/111854",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A15 Bionic",
+        source: "https://support.apple.com/en-us/111854",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "2 rear cameras: main and ultra-wide",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "2 rear cameras: main and ultra-wide",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "800 nits typical; 1200 nits HDR peak",
-        "source": "https://support.apple.com/en-us/111854",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "800 nits typical; 1200 nits HDR peak",
+        source: "https://support.apple.com/en-us/111854",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.80 mm; 203 g",
-        "source": "https://support.apple.com/en-us/111854",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.80 mm; 203 g",
+        source: "https://support.apple.com/en-us/111854",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/111854",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/111854",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 6",
-        "source": "https://support.apple.com/en-us/111854",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 6",
+        source: "https://support.apple.com/en-us/111854",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2632",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2632"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2632",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2632",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2632"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2632",
         },
-        "specifications": {
-          "battery": {
-            "value": "Apple video playback estimate: up to 26 hours",
-            "source": "https://support.apple.com/en-us/111854",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
-            "publicationApproved": true,
-            "scope": "A2632"
+        specifications: {
+          battery: {
+            value: "Apple video playback estimate: up to 26 hours",
+            source: "https://support.apple.com/en-us/111854",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer video claim; not mAh, independent web endurance or EU regulatory endurance.",
+            publicationApproved: true,
+            scope: "A2632",
           },
-          "charging": {
-            "value": "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
-            "source": "https://support.apple.com/en-us/111854",
-            "checkedAt": "2026-12-04",
-            "confidence": "high",
-            "note": "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
-            "publicationApproved": true,
-            "scope": "A2632"
-          }
+          charging: {
+            value:
+              "Apple claim: 50% in about 30 min using a 20 W or higher adapter",
+            source: "https://support.apple.com/en-us/111854",
+            checkedAt: "2026-12-04",
+            confidence: "high",
+            note: "Manufacturer charge-to-50% claim; adapter rating is not phone power draw or full charge time.",
+            publicationApproved: true,
+            scope: "A2632",
+          },
         },
-        "prices": []
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A2886",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2886"
+      UK: {
+        modelNumber: {
+          value: "A2886",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2886",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2886"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2886",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A2886",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2886"
+      DE: {
+        modelNumber: {
+          value: "A2886",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2886",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2886"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2886",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone14-pro": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.1-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.1-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A16 Bionic",
-        "source": "https://support.apple.com/en-us/111849",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A16 Bionic",
+        source: "https://support.apple.com/en-us/111849",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/111849",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/111849",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/111849",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/111849",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.85 mm; 206 g",
-        "source": "https://support.apple.com/en-us/111849",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.85 mm; 206 g",
+        source: "https://support.apple.com/en-us/111849",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/111849",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/111849",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 6",
-        "source": "https://support.apple.com/en-us/111849",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 6",
+        source: "https://support.apple.com/en-us/111849",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2650",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2650"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2650",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2650",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2650"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2650",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A2890",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2890"
+      UK: {
+        modelNumber: {
+          value: "A2890",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2890",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2890"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2890",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A2890",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2890"
+      DE: {
+        modelNumber: {
+          value: "A2890",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2890",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2890"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2890",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
+        specifications: {},
+        prices: [],
+      },
+    },
   },
   "iphone14-promax": {
-    "common": {
-      "storage": {
-        "value": "128 GB, 256 GB, 512 GB, 1 TB",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+    common: {
+      storage: {
+        value: "128 GB, 256 GB, 512 GB, 1 TB",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "display": {
-        "value": "6.7-inch OLED",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      display: {
+        value: "6.7-inch OLED",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "chipset": {
-        "value": "A16 Bionic",
-        "source": "https://support.apple.com/en-us/111846",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      chipset: {
+        value: "A16 Bionic",
+        source: "https://support.apple.com/en-us/111846",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "cameras": {
-        "value": "3 rear cameras: main, ultra-wide and telephoto",
-        "source": "https://support.apple.com/en-us/108044",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      cameras: {
+        value: "3 rear cameras: main, ultra-wide and telephoto",
+        source: "https://support.apple.com/en-us/108044",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "refresh": {
-        "value": "Up to 120 Hz adaptive (ProMotion)",
-        "source": "https://support.apple.com/en-us/111846",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      refresh: {
+        value: "Up to 120 Hz adaptive (ProMotion)",
+        source: "https://support.apple.com/en-us/111846",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "brightness": {
-        "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
-        "source": "https://support.apple.com/en-us/111846",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Different brightness modes are not interchangeable; manufacturer ratings.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak",
+        source: "https://support.apple.com/en-us/111846",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Different brightness modes are not interchangeable; manufacturer ratings.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "dimensions": {
-        "value": "7.85 mm; 240 g",
-        "source": "https://support.apple.com/en-us/111846",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      dimensions: {
+        value: "7.85 mm; 240 g",
+        source: "https://support.apple.com/en-us/111846",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "ipRating": {
-        "value": "IP68 (manufacturer laboratory rating)",
-        "source": "https://support.apple.com/en-us/111846",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Not a permanent waterproofing claim; wear can reduce resistance.",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://support.apple.com/en-us/111846",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Not a permanent waterproofing claim; wear can reduce resistance.",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
       },
-      "connectivity": {
-        "value": "Wi-Fi 6",
-        "source": "https://support.apple.com/en-us/111846",
-        "checkedAt": "2026-12-04",
-        "confidence": "high",
-        "note": "Source-attributed specification only; not measured performance or scoring approval",
-        "publicationApproved": true,
-        "scope": "Shared manufacturer model description"
-      }
+      connectivity: {
+        value: "Wi-Fi 6",
+        source: "https://support.apple.com/en-us/111846",
+        checkedAt: "2026-12-04",
+        confidence: "high",
+        note: "Source-attributed specification only; not measured performance or scoring approval",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
     },
-    "regions": {
-      "US": {
-        "modelNumber": {
-          "value": "A2651",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2651"
+    regions: {
+      US: {
+        modelNumber: {
+          value: "A2651",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2651",
         },
-        "sim": {
-          "value": "eSIM-only; no physical SIM tray",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2651"
+        sim: {
+          value: "eSIM-only; no physical SIM tray",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2651",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "UK": {
-        "modelNumber": {
-          "value": "A2894",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2894"
+      UK: {
+        modelNumber: {
+          value: "A2894",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2894",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2894"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2894",
         },
-        "specifications": {},
-        "prices": []
+        specifications: {},
+        prices: [],
       },
-      "DE": {
-        "modelNumber": {
-          "value": "A2894",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Official hardware identifier; not retailer-specific SKU or stock.",
-          "publicationApproved": true,
-          "scope": "A2894"
+      DE: {
+        modelNumber: {
+          value: "A2894",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Official hardware identifier; not retailer-specific SKU or stock.",
+          publicationApproved: true,
+          scope: "A2894",
         },
-        "sim": {
-          "value": "Physical nano-SIM tray present",
-          "source": "https://support.apple.com/en-us/108044",
-          "checkedAt": "2026-12-04",
-          "confidence": "high",
-          "note": "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
-          "publicationApproved": true,
-          "scope": "A2894"
+        sim: {
+          value: "Physical nano-SIM tray present",
+          source: "https://support.apple.com/en-us/108044",
+          checkedAt: "2026-12-04",
+          confidence: "high",
+          note: "Physical tray presence checked; carrier compatibility and eSIM provisioning must be verified separately.",
+          publicationApproved: true,
+          scope: "A2894",
         },
-        "specifications": {},
-        "prices": []
-      }
-    }
-  }
+        specifications: {},
+        prices: [],
+      },
+    },
+  },
 };

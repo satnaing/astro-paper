@@ -21,16 +21,16 @@ import { commonTranslations } from "@/data/commonTranslations";
 
 const language = getSiteLanguage(Astro.url.pathname, Astro.currentLocale);
 const footerTranslations = {
-  "Caring": "Fürsorge",
-  "Authenticity": "Authentizität",
-  "Perseverance": "Ausdauer",
+  Caring: "Fürsorge",
+  Authenticity: "Authentizität",
+  Perseverance: "Ausdauer",
   "ONOCRA home": "ONOCRA-Startseite",
   "ONOCRA O. signature": "ONOCRA O.-Signatur",
   "ONOCRA values": "ONOCRA-Werte",
   "Footer navigation": "Fußzeilennavigation",
   "ONOCRA social links": "ONOCRA in sozialen Medien",
   "Email ONOCRA": "E-Mail an ONOCRA",
-  "Email": "E-Mail",
+  Email: "E-Mail",
   "ONOCRA on X": "ONOCRA auf X",
   "ONOCRA on YouTube": "ONOCRA auf YouTube",
   "ONOCRA on TikTok": "ONOCRA auf TikTok",
@@ -38,10 +38,9 @@ const footerTranslations = {
   "ONOCRA on Facebook": "ONOCRA auf Facebook",
   "ONOCRA on Instagram": "ONOCRA auf Instagram",
   "Policies & Site Information": "Richtlinien & Website-Infos",
-  "Back to top": "Nach oben"
+  "Back to top": "Nach oben",
 };
 const t = createTranslator(language, commonTranslations, footerTranslations);
-
 
 type Props = HTMLAttributes<"footer"> & {
   noMarginTop?: boolean;
@@ -49,144 +48,236 @@ type Props = HTMLAttributes<"footer"> & {
 
 const { class: className, noMarginTop = false, ...attrs } = Astro.props;
 // V13-E3: real localized footer destinations; no JS needed for links.
-const ocFooterDe = /^\/de(?:\/|$)/.test(Astro.url.pathname) || Astro.currentLocale === "de";
-const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?lang=en") : (ocFooterDe ? "/de" : "") + p;
-
+const ocFooterDe =
+  /^\/de(?:\/|$)/.test(Astro.url.pathname) || Astro.currentLocale === "de";
+const ocFooterPath = (p: string) =>
+  p === "/"
+    ? ocFooterDe
+      ? "/?lang=de"
+      : "/?lang=en"
+    : (ocFooterDe ? "/de" : "") + p;
 ---
 
-<footer class:list={["phones-footer", "onocra-brand-footer", { "no-margin-top": noMarginTop }, className]} {...attrs}>
+<footer
+  class:list={[
+    "phones-footer",
+    "onocra-brand-footer",
+    { "no-margin-top": noMarginTop },
+    className,
+  ]}
+  {...attrs}
+>
   <!-- Decorative botanical branches mirror the locked homepage header. -->
-  <svg class="footer-botanical footer-botanical--left" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
+  <svg
+    class="footer-botanical footer-botanical--left"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
     <g class="footer-sprig-stem">
-      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-      <path d="M41 105 C24 88 20 64 27 36" />
-      <path d="M58 83 C80 92 102 90 122 79" />
-      <path d="M91 52 C84 29 92 12 109 -3" />
-      <path d="M120 29 C137 35 154 31 171 22" />
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
     </g>
     <g class="footer-sprig-leaves">
-      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
     </g>
     <g class="footer-sprig-veins">
-      <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
     </g>
     <g class="footer-sprig-berries">
-      <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-      <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
     </g>
-  
+
     <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
     </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
-  <svg class="footer-botanical footer-botanical--right" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
+  <svg
+    class="footer-botanical footer-botanical--right"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
     <g class="footer-sprig-stem">
-      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-      <path d="M41 105 C24 88 20 64 27 36" />
-      <path d="M58 83 C80 92 102 90 122 79" />
-      <path d="M91 52 C84 29 92 12 109 -3" />
-      <path d="M120 29 C137 35 154 31 171 22" />
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
     </g>
     <g class="footer-sprig-leaves">
-      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
     </g>
     <g class="footer-sprig-veins">
-      <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
     </g>
     <g class="footer-sprig-berries">
-      <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-      <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
     </g>
-  
+
     <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
     </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
-  <svg class="footer-botanical footer-botanical--middle" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
+  <svg
+    class="footer-botanical footer-botanical--middle"
+    viewBox="0 0 180 170"
+    aria-hidden="true"
+    focusable="false"
+  >
     <g class="footer-sprig-stem">
-      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4" />
-      <path d="M41 105 C24 88 20 64 27 36" />
-      <path d="M58 83 C80 92 102 90 122 79" />
-      <path d="M91 52 C84 29 92 12 109 -3" />
-      <path d="M120 29 C137 35 154 31 171 22" />
+      <path d="M7 169 C20 134 39 102 69 73 C103 40 129 24 169 -4"></path>
+      <path d="M41 105 C24 88 20 64 27 36"></path>
+      <path d="M58 83 C80 92 102 90 122 79"></path>
+      <path d="M91 52 C84 29 92 12 109 -3"></path>
+      <path d="M120 29 C137 35 154 31 171 22"></path>
     </g>
     <g class="footer-sprig-leaves">
-      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z" />
-      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z" />
-      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z" />
-      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z" />
-      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z" />
-      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z" />
-      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z" />
-      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z" />
-      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z" />
-      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z" />
-      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z" />
+      <path d="M18 139 C1 120 3 99 10 88 C30 101 34 124 18 139 Z"></path>
+      <path d="M34 118 C12 110 5 91 8 74 C29 80 43 101 34 118 Z"></path>
+      <path d="M43 102 C58 104 75 94 81 77 C62 71 45 83 43 102 Z"></path>
+      <path d="M44 77 C24 68 17 46 27 29 C49 40 57 62 44 77 Z"></path>
+      <path d="M66 78 C83 82 103 73 112 54 C89 49 69 59 66 78 Z"></path>
+      <path d="M84 59 C68 42 74 22 88 9 C106 26 105 44 84 59 Z"></path>
+      <path d="M104 45 C122 52 140 43 152 26 C129 20 110 28 104 45 Z"></path>
+      <path d="M125 27 C119 10 127 -2 143 -10 C154 6 145 22 125 27 Z"></path>
+      <path d="M61 83 C61 65 78 54 94 55 C96 74 79 88 61 83 Z"></path>
+      <path d="M111 82 C125 65 142 66 155 74 C148 91 130 93 111 82 Z"></path>
+      <path d="M24 63 C9 47 9 29 21 17 C40 31 41 49 24 63 Z"></path>
     </g>
     <g class="footer-sprig-veins">
-      <path d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4" />
+      <path
+        d="M18 134Q17 114 11 92M34 113Q23 94 9 78M47 98Q61 86 78 80M44 74Q33 53 27 33M69 76Q91 61 109 56M85 55Q84 31 88 13M108 43Q129 34 150 27M126 24Q134 8 141 -4"
+      ></path>
     </g>
     <g class="footer-sprig-berries">
-      <circle cx="153" cy="22" r="4"/><circle cx="161" cy="17" r="3"/><circle cx="166" cy="29" r="2.8" />
-      <circle cx="97" cy="91" r="3.3"/><circle cx="105" cy="97" r="2.5"/>
+      <circle cx="153" cy="22" r="4"></circle><circle cx="161" cy="17" r="3"
+      ></circle><circle cx="166" cy="29" r="2.8"></circle>
+      <circle cx="97" cy="91" r="3.3"></circle><circle cx="105" cy="97" r="2.5"
+      ></circle>
     </g>
-  
+
     <g class="wifi-flower wifi-flower--one" transform="translate(122 79)">
-      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"/>
-      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"/>
-      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"/>
-      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"/>
-      <circle class="wifi-flower-center" r="5"/>
+      <ellipse cx="0" cy="-11" rx="7.5" ry="12" transform="rotate(-9)"
+      ></ellipse>
+      <ellipse cx="10" cy="-3" rx="7.5" ry="12" transform="rotate(62)"
+      ></ellipse>
+      <ellipse cx="5" cy="9" rx="7.5" ry="12" transform="rotate(132)"></ellipse>
+      <ellipse cx="-8" cy="7" rx="7.5" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-12" cy="-5" rx="7.5" ry="12" transform="rotate(279)"
+      ></ellipse>
+      <circle class="wifi-flower-center" r="5"></circle>
     </g>
-    <g class="wifi-flower wifi-flower--two" transform="translate(52 37) scale(.65)">
-      <ellipse cx="0" cy="-11" rx="8" ry="12"/><ellipse cx="10" cy="-3" rx="8" ry="12" transform="rotate(65)"/>
-      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"/><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"/>
-      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"/><circle class="wifi-flower-center" r="5"/>
-    </g></svg>
+    <g
+      class="wifi-flower wifi-flower--two"
+      transform="translate(52 37) scale(.65)"
+    >
+      <ellipse cx="0" cy="-11" rx="8" ry="12"></ellipse><ellipse
+        cx="10"
+        cy="-3"
+        rx="8"
+        ry="12"
+        transform="rotate(65)"></ellipse>
+      <ellipse cx="6" cy="9" rx="8" ry="12" transform="rotate(130)"
+      ></ellipse><ellipse cx="-7" cy="8" rx="8" ry="12" transform="rotate(205)"
+      ></ellipse>
+      <ellipse cx="-11" cy="-4" rx="8" ry="12" transform="rotate(280)"
+      ></ellipse><circle class="wifi-flower-center" r="5"></circle>
+    </g></svg
+  >
 
   <div class="phones-footer-inner">
     <!-- Signature at the extreme left, followed by ONOCRA's three pelican values. -->
     <div class="footer-identity">
-      <a class="footer-brand" href={ocFooterPath("/")} aria-label={t("ONOCRA home")}>
+      <a
+        class="footer-brand"
+        href={ocFooterPath("/")}
+        aria-label={t("ONOCRA home")}
+      >
         <img
           src="/phones/brand/faviconsignature.png.onocra-optimized.webp"
           alt={t("ONOCRA O. signature")}
@@ -208,41 +299,126 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     <nav class="footer-links" aria-label={t("Footer navigation")}>
       <a href={ocFooterPath("/philosophy/")}>{t("About & Philosophy")}</a>
       <a href={ocFooterPath("/contact/")}>{t("Contact")}</a>
-      <a href={ocFooterPath("/policies/")}>{t("Policies & Site Information")}</a>
+      <a href={ocFooterPath("/policies/")}>{t("Policies & Site Information")}</a
+      >
     </nav>
 
     <!-- Original social order retained; '#' placeholders await real profile URLs. -->
     <nav class="footer-socials" aria-label={t("ONOCRA social links")}>
-      <a href="https://x.com/onocratech" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link social-x" aria-label={t("ONOCRA on X")} title="X">𝕏</a>
-      <a href="https://www.youtube.com/@OnocraTech" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label={t("ONOCRA on YouTube")} title="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+      <a
+        href="https://x.com/onocratech"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-astro-reload
+        class="social-link social-x"
+        aria-label={t("ONOCRA on X")}
+        title="X">𝕏</a
+      >
+      <a
+        href="https://www.youtube.com/@OnocraTech"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-astro-reload
+        class="social-link"
+        aria-label={t("ONOCRA on YouTube")}
+        title="YouTube"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"
+          ></path></svg
+        >
       </a>
-      <a href="https://www.tiktok.com/@onocratech" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link social-tiktok" aria-label={t("ONOCRA on TikTok")} title="TikTok">♪</a>
-      <a href="https://pin.it/3oKFzhhv8" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label={t("ONOCRA on Pinterest")} title="Pinterest">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1.9 0-4.1.5-6.1l1.5-6.3s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.7.9 1.7 2 0 1.2-.7 2.9-1.1 4.5-.3 1.3.7 2.4 2 2.4 2.4 0 4.2-2.5 4.2-6.1 0-3.2-2.3-5.4-5.6-5.4-3.8 0-6.1 2.9-6.1 5.8 0 1.2.4 2.4 1 3 .1.1.1.3.1.5l-.4 1.5c-.1.5-.5.6-.9.4-2.2-1-3.5-4.1-3.5-6.6C3.1 4.1 6.9 1 13.1 1c5.3 0 9.4 3.8 9.4 8.8 0 5.2-3.3 9.4-7.8 9.4-1.5 0-3-.8-3.4-1.7l-.9 3.6c-.3 1.3-1.3 2.9-1.9 3.8A12 12 0 1 0 12 0Z"/></svg>
+      <a
+        href="https://www.tiktok.com/@onocratech"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-astro-reload
+        class="social-link social-tiktok"
+        aria-label={t("ONOCRA on TikTok")}
+        title="TikTok">♪</a
+      >
+      <a
+        href="https://pin.it/3oKFzhhv8"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-astro-reload
+        class="social-link"
+        aria-label={t("ONOCRA on Pinterest")}
+        title="Pinterest"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1.9 0-4.1.5-6.1l1.5-6.3s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.7.9 1.7 2 0 1.2-.7 2.9-1.1 4.5-.3 1.3.7 2.4 2 2.4 2.4 0 4.2-2.5 4.2-6.1 0-3.2-2.3-5.4-5.6-5.4-3.8 0-6.1 2.9-6.1 5.8 0 1.2.4 2.4 1 3 .1.1.1.3.1.5l-.4 1.5c-.1.5-.5.6-.9.4-2.2-1-3.5-4.1-3.5-6.6C3.1 4.1 6.9 1 13.1 1c5.3 0 9.4 3.8 9.4 8.8 0 5.2-3.3 9.4-7.8 9.4-1.5 0-3-.8-3.4-1.7l-.9 3.6c-.3 1.3-1.3 2.9-1.9 3.8A12 12 0 1 0 12 0Z"
+          ></path></svg
+        >
       </a>
-      <a href="https://www.facebook.com/profile.php?id=61597266112188" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label={t("ONOCRA on Facebook")} title="Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg>
+      <a
+        href="https://www.facebook.com/profile.php?id=61597266112188"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-astro-reload
+        class="social-link"
+        aria-label={t("ONOCRA on Facebook")}
+        title="Facebook"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"
+          ></path></svg
+        >
       </a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-astro-reload class="social-link" aria-label="Instagram (platform)" title="Instagram (platform)">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.2 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/></svg>
+      <a
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-astro-reload
+        class="social-link"
+        aria-label="Instagram (platform)"
+        title="Instagram (platform)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.2 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 2a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"
+          ></path></svg
+        >
       </a>
-      <a href={ocFooterPath("/contact/") + "?ocContact=general&ocDirect=1#contact-general"} data-oc-contact-icon data-astro-reload class="social-link" aria-label={t("Email ONOCRA")} title={t("Email")}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm0 2 9 6 9-6H3Zm19 2.4-9.4 6.3a1 1 0 0 1-1.2 0L2 8.4V17a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.4Z"/></svg>
+      <a
+        href={ocFooterPath("/contact/") +
+          "?ocContact=general&ocDirect=1#contact-general"}
+        data-oc-contact-icon
+        data-astro-reload
+        class="social-link"
+        aria-label={t("Email ONOCRA")}
+        title={t("Email")}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M3 4h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm0 2 9 6 9-6H3Zm19 2.4-9.4 6.3a1 1 0 0 1-1.2 0L2 8.4V17a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8.4Z"
+          ></path></svg
+        >
       </a>
     </nav>
   </div>
 </footer>
 
 <!-- Floating navigation remains available halfway down long hub pages. -->
-<button type="button" class="onocra-back-to-top" data-onocra-back-to-top
-  aria-label={t("Back to top")} title={t("Back to top")} hidden>
+<button
+  type="button"
+  class="onocra-back-to-top"
+  data-onocra-back-to-top
+  aria-label={t("Back to top")}
+  title={t("Back to top")}
+  hidden
+>
   <span aria-hidden="true">↑</span>
   <span class="back-to-top-label">{t("Back to top")}</span>
 </button>
 
 <style is:global>
-  .onocra-back-to-top[hidden] { display: none !important; }
+  .onocra-back-to-top[hidden] {
+    display: none !important;
+  }
   .onocra-back-to-top {
     position: fixed;
     right: 20px;
@@ -254,44 +430,82 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     gap: 7px;
     padding: 10px 14px;
     min-height: 44px;
-    border: 1px solid rgba(255,255,255,.25);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 999px;
     background: #1d5646;
     color: #fff;
-    font: 700 13px/1.2 var(--font-manrope), Arial, sans-serif;
-    box-shadow: 0 4px 18px rgba(0,0,0,.22);
+    font:
+      700 13px/1.2 var(--font-manrope),
+      Arial,
+      sans-serif;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
     cursor: pointer;
   }
-  .onocra-back-to-top:hover { background: #12392d; }
-  .onocra-back-to-top:focus-visible { outline: 3px solid #dfad62; outline-offset: 3px; }
-  html:is(.dark,[data-theme="dark"]) .onocra-back-to-top { background: #bde6d4; color: #12392d; border-color: #1d5646; }
+  .onocra-back-to-top:hover {
+    background: #12392d;
+  }
+  .onocra-back-to-top:focus-visible {
+    outline: 3px solid #dfad62;
+    outline-offset: 3px;
+  }
+  html:is(.dark, [data-theme="dark"]) .onocra-back-to-top {
+    background: #bde6d4;
+    color: #12392d;
+    border-color: #1d5646;
+  }
   @media (max-width: 680px) {
-    .onocra-back-to-top { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 11px 13px; }
-    .onocra-back-to-top .back-to-top-label { display: none; }
-    .onocra-back-to-top span[aria-hidden="true"] { font-size: 20px; }
+    .onocra-back-to-top {
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      padding: 11px 13px;
+    }
+    .onocra-back-to-top .back-to-top-label {
+      display: none;
+    }
+    .onocra-back-to-top span[aria-hidden="true"] {
+      font-size: 20px;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+    }
   }
 </style>
 
 <script>
   // Event delegation survives Astro ClientRouter navigation without duplicate listeners.
-  if (!(window as Window & { __onocraBackTopBound?: boolean }).__onocraBackTopBound) {
-    (window as Window & { __onocraBackTopBound?: boolean }).__onocraBackTopBound = true;
+  if (
+    !(window as Window & { __onocraBackTopBound?: boolean })
+      .__onocraBackTopBound
+  ) {
+    (
+      window as Window & { __onocraBackTopBound?: boolean }
+    ).__onocraBackTopBound = true;
     const updateBackTop = () => {
-      document.querySelectorAll<HTMLButtonElement>('[data-onocra-back-to-top]').forEach(button => {
-        button.hidden = window.scrollY < 400;
-      });
+      document
+        .querySelectorAll<HTMLButtonElement>("[data-onocra-back-to-top]")
+        .forEach(button => {
+          button.hidden = window.scrollY < 400;
+        });
     };
-    document.addEventListener('click', event => {
+    document.addEventListener("click", event => {
       const target = event.target;
-      if (target instanceof Element && target.closest('[data-onocra-back-to-top]')) {
-        window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      if (
+        target instanceof Element &&
+        target.closest("[data-onocra-back-to-top]")
+      ) {
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        });
       }
     });
-    window.addEventListener('scroll', updateBackTop, {passive: true});
-    document.addEventListener('astro:page-load', updateBackTop);
+    window.addEventListener("scroll", updateBackTop, { passive: true });
+    document.addEventListener("astro:page-load", updateBackTop);
     updateBackTop();
   }
 </script>
@@ -314,7 +528,7 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     font-family: var(--font-manrope), Arial, sans-serif;
     background: linear-gradient(120deg, #fffaf0 0%, #fcfaf5 45%, #fbf7ed 100%);
     border-top: 0; /* replaced by viewport-wide ::before */
-    box-shadow: 0 -2px 9px rgba(47, 54, 37, .08);
+    box-shadow: 0 -2px 9px rgba(47, 54, 37, 0.08);
   }
   /* Top rule reaches the exact browser-content right edge, joining the vertical
      rail without leaving an exposed strip before a classic Windows scrollbar. */
@@ -326,12 +540,17 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     width: var(--bp36-footer-visible-width, 100vw);
     height: 2px;
     background: linear-gradient(90deg, #829a89, #c3cebd 48%, #829a89);
-    box-shadow: 0 1px 2px rgba(35,66,51,.22);
+    box-shadow: 0 1px 2px rgba(35, 66, 51, 0.22);
     z-index: 3;
     pointer-events: none;
   }
-  .phones-footer, .phones-footer * { box-sizing: border-box; }
-  .phones-footer.no-margin-top { margin-top: 0; }
+  .phones-footer,
+  .phones-footer * {
+    box-sizing: border-box;
+  }
+  .phones-footer.no-margin-top {
+    margin-top: 0;
+  }
 
   /* Three positions repeat the botanical shapes of the homepage header. */
   .footer-botanical {
@@ -341,18 +560,35 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     z-index: 0;
     pointer-events: none;
     overflow: visible;
-    opacity: .31;
+    opacity: 0.31;
   }
-  .footer-botanical--left   { left: -17px; bottom: -32px; transform: rotate(9deg); }
-  .footer-botanical--middle { left: 49%; top: -35px; width: 118px; height: 114px; transform: rotate(7deg); opacity: .19; }
-  .footer-botanical--right  { right: -20px; top: -25px; transform: scaleX(-1) rotate(8deg); }
+  .footer-botanical--left {
+    left: -17px;
+    bottom: -32px;
+    transform: rotate(9deg);
+  }
+  .footer-botanical--middle {
+    left: 49%;
+    top: -35px;
+    width: 118px;
+    height: 114px;
+    transform: rotate(7deg);
+    opacity: 0.19;
+  }
+  .footer-botanical--right {
+    right: -20px;
+    top: -25px;
+    transform: scaleX(-1) rotate(8deg);
+  }
 
   /* BP071 — stop decorative SVGs from extending BELOW the footer.
      The original botanicals were positioned partly outside the lower border,
      adding approximately 44px of scrollable overflow on ordinary pages.
      Position the ornaments safely within the lower edge, while allowing their
      upper portions to remain a subtle part of the approved footer design. */
-  .footer-botanical { overflow: hidden; }
+  .footer-botanical {
+    overflow: hidden;
+  }
   .footer-botanical--left {
     bottom: 15px;
     width: 105px;
@@ -369,12 +605,35 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     height: 88px;
   }
 
-  .footer-sprig-stem path { stroke: #98a57b; stroke-width: 1.6; fill: none; stroke-linecap: round; }
-  .footer-sprig-leaves path { fill: #bac5a1; stroke: #9eaa86; stroke-width: .75; stroke-linejoin: round; }
-  .footer-sprig-leaves path:nth-child(3n) { fill: #d2d8ba; }
-  .footer-sprig-leaves path:nth-child(4n) { fill: #aab993; }
-  .footer-sprig-veins path { fill: none; stroke: #899b78; stroke-width: .65; opacity: .58; }
-  .footer-sprig-berries circle { fill: #c9ad74; stroke: #b59a66; stroke-width: .5; }
+  .footer-sprig-stem path {
+    stroke: #98a57b;
+    stroke-width: 1.6;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .footer-sprig-leaves path {
+    fill: #bac5a1;
+    stroke: #9eaa86;
+    stroke-width: 0.75;
+    stroke-linejoin: round;
+  }
+  .footer-sprig-leaves path:nth-child(3n) {
+    fill: #d2d8ba;
+  }
+  .footer-sprig-leaves path:nth-child(4n) {
+    fill: #aab993;
+  }
+  .footer-sprig-veins path {
+    fill: none;
+    stroke: #899b78;
+    stroke-width: 0.65;
+    opacity: 0.58;
+  }
+  .footer-sprig-berries circle {
+    fill: #c9ad74;
+    stroke: #b59a66;
+    stroke-width: 0.5;
+  }
 
   /* All three footer groups share a single compact horizontal row on desktop. */
   .phones-footer-inner {
@@ -384,16 +643,27 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     min-height: 76px;
     padding: 3px 14px 3px 8px;
     display: grid;
-    grid-template-columns: minmax(310px, 330px) minmax(465px, 1fr) minmax(260px, 264px);
+    grid-template-columns: minmax(310px, 330px) minmax(465px, 1fr) minmax(
+        260px,
+        264px
+      );
     align-items: center;
     column-gap: 13px;
     row-gap: 6px;
   }
-  .footer-identity { display: flex; align-items: center; justify-content: flex-start; min-width: 0; gap: 12px; }
+  .footer-identity {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    gap: 12px;
+  }
   /* Keep BP38 identity placement but omit the decorative vertical separator.
      The main sidebar and page-edge divider remain untouched. */
   @media (min-width: 900px) {
-    .footer-identity { margin-left: 64px; }
+    .footer-identity {
+      margin-left: 64px;
+    }
   }
   .footer-brand {
     flex: 0 0 auto;
@@ -423,14 +693,17 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     min-width: 0;
     white-space: nowrap;
     color: #1b6247;
-    font-family: "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive;
+    font-family:
+      "Segoe Print", "Segoe Script", "Brush Script MT", Georgia, cursive;
     font-size: 14px;
     line-height: 1.3;
     font-style: italic;
     font-weight: 700;
-    letter-spacing: -.02em;
+    letter-spacing: -0.02em;
   }
-  .footer-values span { white-space: nowrap; }
+  .footer-values span {
+    white-space: nowrap;
+  }
   .footer-values span:not(:last-child)::after {
     content: "·";
     display: inline;
@@ -457,9 +730,13 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     line-height: 1.3;
     white-space: nowrap;
     text-decoration: none;
-    transition: color .15s ease;
+    transition: color 0.15s ease;
   }
-  .footer-links a:hover { color: #c26921; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-links a:hover {
+    color: #c26921;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 
   /* All SEVEN icons: explicit non-shrinking width and sufficient column space.
      +10% icon artwork vs BP32; 10.35px retains the enlarged group spacing. */
@@ -487,7 +764,9 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     text-align: center;
     color: #173a2f;
     text-decoration: none;
-    transition: color .15s ease, transform .15s ease;
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease;
   }
   .social-link svg {
     display: block;
@@ -497,10 +776,23 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     fill: currentColor;
     stroke: none;
   }
-  .social-x { font: 500 20.6px/1 Arial, sans-serif; }
-  .social-tiktok { font: 900 23px/1 Arial, sans-serif; }
-  .social-link:hover { color: #c26921; transform: translateY(-2px); }
-  .footer-brand:focus-visible, .footer-links a:focus-visible, .social-link:focus-visible {
+  .social-x {
+    font:
+      500 20.6px/1 Arial,
+      sans-serif;
+  }
+  .social-tiktok {
+    font:
+      900 23px/1 Arial,
+      sans-serif;
+  }
+  .social-link:hover {
+    color: #c26921;
+    transform: translateY(-2px);
+  }
+  .footer-brand:focus-visible,
+  .footer-links a:focus-visible,
+  .social-link:focus-visible {
     outline: 2px solid #b87924;
     outline-offset: 3px;
   }
@@ -510,33 +802,50 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
     background: linear-gradient(120deg, #1a252a, #222d31);
     border-top-color: transparent;
     color: #f0f5ec;
-    box-shadow: 0 -2px 9px rgba(0,0,0,.2);
+    box-shadow: 0 -2px 9px rgba(0, 0, 0, 0.2);
   }
   :global(html[data-theme="dark"]) .phones-footer::before,
   :global(html.dark) .phones-footer::before {
     background: linear-gradient(90deg, #536f65, #829b8b 48%, #536f65);
-    box-shadow: 0 1px 3px rgba(0,0,0,.34);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.34);
   }
   :global(html[data-theme="dark"]) .footer-botanical,
-  :global(html.dark) .footer-botanical { opacity: .21; }
+  :global(html.dark) .footer-botanical {
+    opacity: 0.21;
+  }
   :global(html[data-theme="dark"]) .footer-botanical--middle,
-  :global(html.dark) .footer-botanical--middle { opacity: .15; }
+  :global(html.dark) .footer-botanical--middle {
+    opacity: 0.15;
+  }
   :global(html[data-theme="dark"]) .footer-sprig-leaves path,
-  :global(html.dark) .footer-sprig-leaves path { fill: #92ad99; stroke: #b0c6af; }
+  :global(html.dark) .footer-sprig-leaves path {
+    fill: #92ad99;
+    stroke: #b0c6af;
+  }
   :global(html[data-theme="dark"]) .footer-sprig-leaves path:nth-child(3n),
-  :global(html.dark) .footer-sprig-leaves path:nth-child(3n) { fill: #829c84; }
+  :global(html.dark) .footer-sprig-leaves path:nth-child(3n) {
+    fill: #829c84;
+  }
   :global(html[data-theme="dark"]) .footer-sprig-berries circle,
-  :global(html.dark) .footer-sprig-berries circle { fill: #ceb477; }
+  :global(html.dark) .footer-sprig-berries circle {
+    fill: #ceb477;
+  }
   :global(html[data-theme="dark"]) .footer-values,
-  :global(html.dark) .footer-values { color: #f0d59a; }
+  :global(html.dark) .footer-values {
+    color: #f0d59a;
+  }
   :global(html[data-theme="dark"]) .footer-links a,
   :global(html.dark) .footer-links a,
   :global(html[data-theme="dark"]) .social-link,
-  :global(html.dark) .social-link { color: #eff4eb; }
+  :global(html.dark) .social-link {
+    color: #eff4eb;
+  }
   :global(html[data-theme="dark"]) .footer-links a:hover,
   :global(html.dark) .footer-links a:hover,
   :global(html[data-theme="dark"]) .social-link:hover,
-  :global(html.dark) .social-link:hover { color: #ffcd83; }
+  :global(html.dark) .social-link:hover {
+    color: #ffcd83;
+  }
 
   /* A second row is intentional on narrower devices rather than hiding icons. */
   @media (max-width: 1250px) {
@@ -547,13 +856,26 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
       column-gap: 12px;
       row-gap: 5px;
     }
-    .footer-identity { grid-column: 1; grid-row: 1; }
-    .footer-socials { grid-column: 2; grid-row: 1; }
-    .footer-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+    .footer-identity {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .footer-socials {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .footer-links {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: center;
+    }
   }
   @media (max-width: 899px) {
     /* Sidebar is absent here; the footer already spans the entire page. */
-    .phones-footer { width: 100%; margin-left: 0; }
+    .phones-footer {
+      width: 100%;
+      margin-left: 0;
+    }
   }
   @media (max-width: 680px) {
     .phones-footer-inner {
@@ -562,23 +884,55 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
       padding: 9px 12px 10px;
       row-gap: 8px;
     }
-    .footer-identity { grid-row: auto; grid-column: 1; justify-content: center; }
-    .footer-signature { width: 57px; height: 57px; }
-    .footer-values { font-size: 13.5px; }
-    .footer-socials { grid-row: auto; grid-column: 1; justify-content: center; }
-    .footer-links { grid-row: auto; grid-column: 1; justify-content: center; gap: 8px 14px; }
-    .footer-links a { font-size: 18px; }
-    .footer-botanical--middle { opacity: .12; }
+    .footer-identity {
+      grid-row: auto;
+      grid-column: 1;
+      justify-content: center;
+    }
+    .footer-signature {
+      width: 57px;
+      height: 57px;
+    }
+    .footer-values {
+      font-size: 13.5px;
+    }
+    .footer-socials {
+      grid-row: auto;
+      grid-column: 1;
+      justify-content: center;
+    }
+    .footer-links {
+      grid-row: auto;
+      grid-column: 1;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+    .footer-links a {
+      font-size: 18px;
+    }
+    .footer-botanical--middle {
+      opacity: 0.12;
+    }
   }
   @media (max-width: 390px) {
-    .footer-values { font-size: 12px; }
-    .footer-signature { width: 50px; height: 50px; }
-    .footer-brand { padding-right: 0; }
-    .footer-identity { gap: 7px; }
-    .footer-socials { gap: 5px; }
+    .footer-values {
+      font-size: 12px;
+    }
+    .footer-signature {
+      width: 50px;
+      height: 50px;
+    }
+    .footer-brand {
+      padding-right: 0;
+    }
+    .footer-identity {
+      gap: 7px;
+    }
+    .footer-socials {
+      gap: 5px;
+    }
   }
 </style>
-
 
 <style is:global>
   /* BP36 — keep the fixed right rail exactly against the content-side edge
@@ -592,36 +946,50 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
       right: var(--bp36-scrollbar-space, 0px);
       width: 2px;
       background: linear-gradient(180deg, #a7b7a5, #cfdecf 45%, #9aac9f);
-      box-shadow: -1px 0 2px rgba(37,69,51,.14);
+      box-shadow: -1px 0 2px rgba(37, 69, 51, 0.14);
       pointer-events: none;
       z-index: 160;
     }
-    html:is([data-theme="dark"],.dark):has(footer.onocra-brand-footer)::after {
+    html:is([data-theme="dark"], .dark):has(footer.onocra-brand-footer)::after {
       background: linear-gradient(180deg, #719784, #4b7768 42%, #7d9987);
-      box-shadow: -1px 0 2px rgba(0,0,0,.36);
+      box-shadow: -1px 0 2px rgba(0, 0, 0, 0.36);
     }
   }
 </style>
-
 
 <style is:global>
   /* BP37: The Phones hub page has a broad dark-mode footer override using
      !important. Restore the approved homepage footer colors only for this
      specific footer, without modifying src/pages/phones/index.astro. */
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.phones-footer {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header) footer.phones-footer {
     background: linear-gradient(120deg, #1a252a, #222d31) !important;
     border-color: transparent !important;
     color: #f0f5ec !important;
   }
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.phones-footer .footer-values > span {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.phones-footer
+    .footer-values
+    > span {
     color: #f0d59a !important;
   }
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.phones-footer .footer-links a,
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.phones-footer .footer-socials a {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.phones-footer
+    .footer-links
+    a,
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.phones-footer
+    .footer-socials
+    a {
     color: #eff4eb !important;
   }
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.phones-footer .footer-links a:hover,
-  html:is(.dark,[data-theme="dark"]):has(.ph-hub-header) footer.phones-footer .footer-socials a:hover {
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.phones-footer
+    .footer-links
+    a:hover,
+  html:is(.dark, [data-theme="dark"]):has(.ph-hub-header)
+    footer.phones-footer
+    .footer-socials
+    a:hover {
     color: #ffcd83 !important;
   }
 </style>
@@ -631,37 +999,102 @@ const ocFooterPath = (p: string) => p === "/" ? (ocFooterDe ? "/?lang=de" : "/?l
   // browser-content edge (not the outside of a Windows-style scrollbar).
   // Only decorative CSS variables are updated; no layout styles are changed.
   const alignFullBleedFooterEdge = () => {
-    const footer = document.querySelector<HTMLElement>("footer.onocra-brand-footer");
+    const footer = document.querySelector<HTMLElement>(
+      "footer.onocra-brand-footer"
+    );
     if (!footer) return;
     const contentWidth = document.documentElement.clientWidth;
     const scrollbarSpace = Math.max(0, window.innerWidth - contentWidth);
     const offset = footer.getBoundingClientRect().left;
     footer.style.setProperty("--bp34-footer-offset-left", `${offset}px`);
-    footer.style.setProperty("--bp36-footer-visible-width", `${contentWidth}px`);
-    document.documentElement.style.setProperty("--bp36-scrollbar-space", `${scrollbarSpace}px`);
+    footer.style.setProperty(
+      "--bp36-footer-visible-width",
+      `${contentWidth}px`
+    );
+    document.documentElement.style.setProperty(
+      "--bp36-scrollbar-space",
+      `${scrollbarSpace}px`
+    );
   };
   alignFullBleedFooterEdge();
-  window.addEventListener("resize", alignFullBleedFooterEdge, { passive: true });
+  window.addEventListener("resize", alignFullBleedFooterEdge, {
+    passive: true,
+  });
   document.addEventListener("astro:page-load", alignFullBleedFooterEdge);
 </script>
 
 <style is:global>
   /* BP41: wireless-network ornament in all three footer positions. */
-  .phones-footer .footer-botanical .internet-net-lines {fill:none;stroke:#8dbdb7;stroke-width:2.2;}
-  .phones-footer .footer-botanical .internet-net-nodes {fill:#82c8c9;stroke:#e1f6eb;stroke-width:1;}
-  html:is(.dark,[data-theme="dark"]) .phones-footer .footer-botanical .internet-net-lines {stroke:#8ad2d1;}
-  html:is(.dark,[data-theme="dark"]) .phones-footer .footer-botanical .internet-net-nodes {fill:#bbdfe0;}
+  .phones-footer .footer-botanical .internet-net-lines {
+    fill: none;
+    stroke: #8dbdb7;
+    stroke-width: 2.2;
+  }
+  .phones-footer .footer-botanical .internet-net-nodes {
+    fill: #82c8c9;
+    stroke: #e1f6eb;
+    stroke-width: 1;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .phones-footer
+    .footer-botanical
+    .internet-net-lines {
+    stroke: #8ad2d1;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .phones-footer
+    .footer-botanical
+    .internet-net-nodes {
+    fill: #bbdfe0;
+  }
 </style>
 
 <style is:global>
-/* BP42 — green money-plant floral detail matches the Internet hub header. */
-.phones-footer .footer-botanical .footer-sprig-stem path {fill:none;stroke:#568e67;stroke-width:2.5px;}
-.phones-footer .footer-botanical .footer-sprig-leaves path {fill:#4b9a64;stroke:#2e744f;stroke-width:.5px;}
-.phones-footer .footer-botanical .footer-sprig-leaves path:nth-child(3n){fill:#8cbd7d;}
-.phones-footer .footer-botanical .footer-sprig-veins path{fill:none;stroke:#d2e4b6;stroke-width:.8px;}
-.phones-footer .footer-botanical .wifi-flower ellipse{fill:#fff9df;stroke:#dfd2a5;stroke-width:1.1px;}
-.phones-footer .footer-botanical .wifi-flower-center{fill:#ecb347;stroke:#b9892b;stroke-width:.8px;}
-.phones-footer .footer-botanical--left,.phones-footer .footer-botanical--right{opacity:.46;}
-html:is(.dark,[data-theme="dark"]) .phones-footer .footer-botanical .footer-sprig-leaves path{fill:#7cb58c;}
-html:is(.dark,[data-theme="dark"]) .phones-footer .footer-botanical .wifi-flower ellipse{fill:#fff3d7;}
+  /* BP42 — green money-plant floral detail matches the Internet hub header. */
+  .phones-footer .footer-botanical .footer-sprig-stem path {
+    fill: none;
+    stroke: #568e67;
+    stroke-width: 2.5px;
+  }
+  .phones-footer .footer-botanical .footer-sprig-leaves path {
+    fill: #4b9a64;
+    stroke: #2e744f;
+    stroke-width: 0.5px;
+  }
+  .phones-footer .footer-botanical .footer-sprig-leaves path:nth-child(3n) {
+    fill: #8cbd7d;
+  }
+  .phones-footer .footer-botanical .footer-sprig-veins path {
+    fill: none;
+    stroke: #d2e4b6;
+    stroke-width: 0.8px;
+  }
+  .phones-footer .footer-botanical .wifi-flower ellipse {
+    fill: #fff9df;
+    stroke: #dfd2a5;
+    stroke-width: 1.1px;
+  }
+  .phones-footer .footer-botanical .wifi-flower-center {
+    fill: #ecb347;
+    stroke: #b9892b;
+    stroke-width: 0.8px;
+  }
+  .phones-footer .footer-botanical--left,
+  .phones-footer .footer-botanical--right {
+    opacity: 0.46;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .phones-footer
+    .footer-botanical
+    .footer-sprig-leaves
+    path {
+    fill: #7cb58c;
+  }
+  html:is(.dark, [data-theme="dark"])
+    .phones-footer
+    .footer-botanical
+    .wifi-flower
+    ellipse {
+    fill: #fff3d7;
+  }
 </style>

@@ -1,5 +1,5 @@
 name: TG-V2B-10B tablet Gallery connection
-'on':
+"on":
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -12,173 +12,173 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-    - uses: actions/checkout@v4
-      with:
-        ref: ${{ github.sha }}
-        persist-credentials: false
-    - uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-    - name: Record baseline
-      shell: bash
-      run: |
-        set -euo pipefail
-        mkdir -p "$RUNNER_TEMP/tg10b-report"
-        test "$GITHUB_REF" = refs/heads/main
-        git rev-parse HEAD | tee "$RUNNER_TEMP/tg10b-report/baseline.txt"
-        test -z "$(git status --porcelain)"
-    - name: Recover verified 10A source and connect Gallery wrappers
-      shell: bash
-      run: |
-        set -euo pipefail
-        # Read-only authentication is scoped to this fetch.
-        auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-        git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags origin refs/heads/onocra/tablets-tg-v2b-10a-integration
-        unset auth
-        actual=$(git rev-parse FETCH_HEAD)
-        printf '%s\n' "$actual" | tee "$RUNNER_TEMP/tg10b-report/source-commit.txt"
-        test "$actual" = c3fe23ae5455ee19c7a8229c175f2f744cf95486
-        python3 - <<'PYCODE'
-        import pathlib, subprocess, hashlib, json, os, re
-        report=pathlib.Path(os.environ['RUNNER_TEMP'])/'tg10b-report'
-        expected={'src/data/tablets/preview-feed.json': 'dc6a56606331f050dacf912ba575750d077760f7353a90602b3665c24aa15fe4', 'src/pages/tablets/gallery/preview/index.astro': '897a68427822cd89d5d7c8b2eedf0044e5a0fa91218cbe11a51b01aca29798ec', 'src/pages/tablets/compare-preview/index.astro': '39091a1795faeefb34f4c38c9b98920d25735a36beac32ae1b97a76bfad69a79', 'src/components/Tablets/TabletsGalleryPreview09.astro': '3b730bcf62e37d2f8f706123ae52dc8dd940138cd9bdb8632b84c8fafc3f4a8f', 'scripts/validate-tablets-preview09.mjs': 'a5f8f78d572165a46b6c936eaeb7bdd88073d995aacb847b6bf3b9b3d2a7c2a1', 'scripts/test-tablets-preview09.cjs': '5b09a91e02d74b93668ef76a41c1ded37db38614b45c51fc8d3100ee22f137e1'}
-        for name, digest in expected.items():
-            p=pathlib.Path(name)
-            data=subprocess.check_output(['git','show','c3fe23ae5455ee19c7a8229c175f2f744cf95486:'+name])
-            assert hashlib.sha256(data).hexdigest()==digest, name
-            if p.exists() and p.read_bytes()!=data: raise SystemExit('STOP: differing existing file: '+name)
-            p.parent.mkdir(parents=True,exist_ok=True)
-            p.write_bytes(data)
-            print('Verified',name)
-        feed=json.loads(pathlib.Path('src/data/tablets/preview-feed.json').read_text())
-        assert feed['productionApproved'] is False
-        assert len(feed['models'])==62 and len(feed['rows'])==742
-        # Retain the actual main route source as evidence. Only change a thin component wrapper.
-        # A substantive route requires separate review, not blind replacement.
-        for name in ['src/pages/tablets/gallery/index.astro','src/pages/de/tablets/gallery/index.astro']:
-            p=pathlib.Path(name)
-            if not p.exists():
-                if name=='src/pages/tablets/gallery/index.astro': raise SystemExit('STOP: main gallery route missing')
-                print('No explicit DE wrapper; test existing Astro localized output')
-                continue
-            text=p.read_text()
-            (report/('original-'+('de' if '/de/' in name else 'en')+'-gallery.astro.txt')).write_text(text)
-            cleaned=re.sub(r'//[^\n]*','',text).strip()
-            m=re.fullmatch(r'---\s*import\s+(\w+)\s+from\s+[\'"]([^\'"]+)[\'"]\s*;?\s*---\s*<\s*(\w+)\s*/>\s*',cleaned)
-            if not m or m.group(1)!=m.group(3) or not re.search(r'tablet|gallery',m.group(2),re.I):
-                raise SystemExit('STOP: non-trivial Gallery wrapper; inspect original route report: '+name)
-            p.write_text('---\nimport Gallery from "@/components/Tablets/TabletsGalleryPreview09.astro";\n---\n<Gallery />\n')
-            print('Connected canonical route',name)
-        # No change to existing component, feed or production comparison engine.
-        PYCODE
-      env:
-        GH_TOKEN: ${{ github.token }}
-    - name: Validate central feed
-      shell: bash
-      run: |
-        set -euo pipefail
-        node scripts/validate-tablets-preview09.mjs 2>&1 | tee "$RUNNER_TEMP/tg10b-report/data-validation.log"
-    - name: Install and build
-      shell: bash
-      run: |
-        set -euo pipefail
-        {
-          if [[ -f pnpm-lock.yaml ]]; then
-            corepack enable
-            pnpm install --frozen-lockfile
-            pnpm run build
-          elif [[ -f yarn.lock ]]; then
-            corepack enable
-            yarn install --immutable
-            yarn build
-          else
-            npm ci
-            npm run build
-          fi
-        } 2>&1 | tee "$RUNNER_TEMP/tg10b-report/build.log"
-    - name: Install browser harness
-      shell: bash
-      run: |
-        set -euo pipefail
-        mkdir -p "$RUNNER_TEMP/tablet-browser"
-        npm install --prefix "$RUNNER_TEMP/tablet-browser" --no-save playwright
-        "$RUNNER_TEMP/tablet-browser/node_modules/.bin/playwright" install --with-deps chromium
-    - name: Test original and canonical Gallery
-      shell: bash
-      run: |
-        set -euo pipefail
-        python3 -m http.server 4173 --directory dist > "$RUNNER_TEMP/tg10b-report/server.log" 2>&1 &
-        server_pid=$!
-        trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-        for i in {1..30}; do
-          if curl --fail --silent http://127.0.0.1:4173/tablets/gallery/preview/ >/dev/null; then break; fi
-          sleep 1
-        done
-        curl --fail --silent http://127.0.0.1:4173/tablets/gallery/preview/ >/dev/null
-        NODE_PATH="$RUNNER_TEMP/tablet-browser/node_modules" node scripts/test-tablets-preview09.cjs 2>&1 | tee "$RUNNER_TEMP/tg10b-report/browser-test.log"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Record baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tg10b-report"
+          test "$GITHUB_REF" = refs/heads/main
+          git rev-parse HEAD | tee "$RUNNER_TEMP/tg10b-report/baseline.txt"
+          test -z "$(git status --porcelain)"
+      - name: Recover verified 10A source and connect Gallery wrappers
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Read-only authentication is scoped to this fetch.
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags origin refs/heads/onocra/tablets-tg-v2b-10a-integration
+          unset auth
+          actual=$(git rev-parse FETCH_HEAD)
+          printf '%s\n' "$actual" | tee "$RUNNER_TEMP/tg10b-report/source-commit.txt"
+          test "$actual" = c3fe23ae5455ee19c7a8229c175f2f744cf95486
+          python3 - <<'PYCODE'
+          import pathlib, subprocess, hashlib, json, os, re
+          report=pathlib.Path(os.environ['RUNNER_TEMP'])/'tg10b-report'
+          expected={'src/data/tablets/preview-feed.json': 'dc6a56606331f050dacf912ba575750d077760f7353a90602b3665c24aa15fe4', 'src/pages/tablets/gallery/preview/index.astro': '897a68427822cd89d5d7c8b2eedf0044e5a0fa91218cbe11a51b01aca29798ec', 'src/pages/tablets/compare-preview/index.astro': '39091a1795faeefb34f4c38c9b98920d25735a36beac32ae1b97a76bfad69a79', 'src/components/Tablets/TabletsGalleryPreview09.astro': '3b730bcf62e37d2f8f706123ae52dc8dd940138cd9bdb8632b84c8fafc3f4a8f', 'scripts/validate-tablets-preview09.mjs': 'a5f8f78d572165a46b6c936eaeb7bdd88073d995aacb847b6bf3b9b3d2a7c2a1', 'scripts/test-tablets-preview09.cjs': '5b09a91e02d74b93668ef76a41c1ded37db38614b45c51fc8d3100ee22f137e1'}
+          for name, digest in expected.items():
+              p=pathlib.Path(name)
+              data=subprocess.check_output(['git','show','c3fe23ae5455ee19c7a8229c175f2f744cf95486:'+name])
+              assert hashlib.sha256(data).hexdigest()==digest, name
+              if p.exists() and p.read_bytes()!=data: raise SystemExit('STOP: differing existing file: '+name)
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(data)
+              print('Verified',name)
+          feed=json.loads(pathlib.Path('src/data/tablets/preview-feed.json').read_text())
+          assert feed['productionApproved'] is False
+          assert len(feed['models'])==62 and len(feed['rows'])==742
+          # Retain the actual main route source as evidence. Only change a thin component wrapper.
+          # A substantive route requires separate review, not blind replacement.
+          for name in ['src/pages/tablets/gallery/index.astro','src/pages/de/tablets/gallery/index.astro']:
+              p=pathlib.Path(name)
+              if not p.exists():
+                  if name=='src/pages/tablets/gallery/index.astro': raise SystemExit('STOP: main gallery route missing')
+                  print('No explicit DE wrapper; test existing Astro localized output')
+                  continue
+              text=p.read_text()
+              (report/('original-'+('de' if '/de/' in name else 'en')+'-gallery.astro.txt')).write_text(text)
+              cleaned=re.sub(r'//[^\n]*','',text).strip()
+              m=re.fullmatch(r'---\s*import\s+(\w+)\s+from\s+[\'"]([^\'"]+)[\'"]\s*;?\s*---\s*<\s*(\w+)\s*/>\s*',cleaned)
+              if not m or m.group(1)!=m.group(3) or not re.search(r'tablet|gallery',m.group(2),re.I):
+                  raise SystemExit('STOP: non-trivial Gallery wrapper; inspect original route report: '+name)
+              p.write_text('---\nimport Gallery from "@/components/Tablets/TabletsGalleryPreview09.astro";\n---\n<Gallery />\n')
+              print('Connected canonical route',name)
+          # No change to existing component, feed or production comparison engine.
+          PYCODE
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Validate central feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/validate-tablets-preview09.mjs 2>&1 | tee "$RUNNER_TEMP/tg10b-report/data-validation.log"
+      - name: Install and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            if [[ -f pnpm-lock.yaml ]]; then
+              corepack enable
+              pnpm install --frozen-lockfile
+              pnpm run build
+            elif [[ -f yarn.lock ]]; then
+              corepack enable
+              yarn install --immutable
+              yarn build
+            else
+              npm ci
+              npm run build
+            fi
+          } 2>&1 | tee "$RUNNER_TEMP/tg10b-report/build.log"
+      - name: Install browser harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tablet-browser"
+          npm install --prefix "$RUNNER_TEMP/tablet-browser" --no-save playwright
+          "$RUNNER_TEMP/tablet-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test original and canonical Gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --directory dist > "$RUNNER_TEMP/tg10b-report/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/tablets/gallery/preview/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/tablets/gallery/preview/ >/dev/null
+          NODE_PATH="$RUNNER_TEMP/tablet-browser/node_modules" node scripts/test-tablets-preview09.cjs 2>&1 | tee "$RUNNER_TEMP/tg10b-report/browser-test.log"
 
-        cat > "$RUNNER_TEMP/tg10b-test.cjs" <<'JS'
-        const {chromium}=require('playwright');
-        const assert=require('node:assert/strict');
-        (async()=>{const browser=await chromium.launch({headless:true});
-        try { const page=await browser.newPage({viewport:{width:1440,height:900}}); const errors=[];page.on('pageerror',e=>errors.push(e.message));const base='http://127.0.0.1:4173';
-        for(const [path,lang] of [['/tablets/gallery/','en'],['/de/tablets/gallery/','de']]){
-         const response=await page.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);
-         await page.waitForFunction(lang=>document.querySelector('[data-tablet-gallery]')?.lang===lang,lang);
-         assert.equal(await page.locator('[data-card]').count(),62);
-         assert.ok((await page.locator('aside').allTextContents()).some(t=>t.includes('STAGING / TESTVORSCHAU')));
-         for(const [brand,count] of Object.entries({Apple:18,Samsung:21,Lenovo:11,Amazon:12})) assert.equal(await page.locator(`[data-card][data-brand="${brand}"]`).count(),count);
-         for(const track of ['new','refurbished']) assert.ok(await page.locator(`[data-card][data-track="${track}"]`).count()>0);
-         for(const [market,symbol] of [['US','$'],['UK','£'],['DE','€']]){
-          await page.locator('[data-region]').selectOption(market);
-          const card=page.locator('[data-card][data-model="tablet-tab-s12-ultra"]');
-          await page.waitForFunction(({market,symbol})=>{const c=document.querySelector('[data-card][data-model="tablet-tab-s12-ultra"]');return !c.querySelector(`[data-market="${market}"]`).hidden&&c.querySelector('[data-price-display]').textContent.includes(symbol)},{market,symbol});
-          const ref=card.locator(`[data-storage-market="${market}"]`);const chosen=await ref.locator('option').last().getAttribute('value');
-          await ref.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));},chosen);
-          await page.waitForFunction(({chosen,market})=>{const c=document.querySelector('[data-card][data-model="tablet-tab-s12-ultra"]');const r=c.querySelector(`[data-market="${market}"] [data-row-id="${chosen}"]`);return !r.hidden&&c.querySelector('[data-price-display]').textContent===r.dataset.cash;},{chosen,market});
-         }
-         const card=page.locator('[data-card][data-model="tablet-tab-s12-ultra"]');
-         await card.locator('[data-spec-box]').evaluate(el=>el.open=true);
-         await page.waitForFunction(()=>document.querySelector('[data-card][data-model="tablet-tab-s12-ultra"] [data-spec-list] dt'));
-         await card.locator('[data-seller-menu]').evaluate(el=>el.open=true);
-         await page.waitForFunction(()=>document.querySelectorAll('[data-card][data-model="tablet-tab-s12-ultra"] [data-seller-dropdown] a').length===5);
-         const links=await card.locator('[data-seller-dropdown] a').evaluateAll(as=>as.map(a=>({href:a.href,target:a.target,rel:a.rel})));
-         assert.ok(links.every(a=>a.href.startsWith('https://')&&a.target==='_blank'&&a.rel.includes('noopener')));
-         const ref=await card.locator('[data-storage-market="DE"]').inputValue();const link=new URL(await card.locator('[data-compare]').getAttribute('href'),base);
-         assert.equal(link.pathname,'/tablets/compare-preview/');assert.equal(link.searchParams.get('reference'),ref);assert.equal(link.searchParams.get('region'),'DE');
-         if(lang==='de')assert.equal(link.searchParams.get('lang'),'de');
-         await page.goto(link.href,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('[data-model="0"]').inputValue(),'tablet-tab-s12-ultra');assert.equal(await page.locator('[data-reference="0"]').inputValue(),ref);
-         console.log('PASS canonical '+lang+': 62 models, shelves, three markets, configuration, specs, five browse links, exact comparison reference');
-        }
-        await page.setViewportSize({width:390,height:844});await page.goto(base+'/tablets/gallery/',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('[data-card]').count(),62);console.log('PASS canonical mobile route loads');assert.deepEqual(errors,[]);
-        }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
-        JS
-        NODE_PATH="$RUNNER_TEMP/tablet-browser/node_modules" node "$RUNNER_TEMP/tg10b-test.cjs" 2>&1 | tee "$RUNNER_TEMP/tg10b-report/canonical-test.log"
-    - name: Prepare allowlisted integration patch
-      shell: bash
-      run: |
-        set -euo pipefail
-        python3 - <<'PYCODE'
-        import pathlib, subprocess, os
-        allowed=['src/data/tablets/preview-feed.json', 'src/pages/tablets/gallery/preview/index.astro', 'src/pages/tablets/compare-preview/index.astro', 'src/components/Tablets/TabletsGalleryPreview09.astro', 'scripts/validate-tablets-preview09.mjs', 'scripts/test-tablets-preview09.cjs', 'src/pages/tablets/gallery/index.astro', 'src/pages/de/tablets/gallery/index.astro']
-        for name in allowed:
-         if pathlib.Path(name).exists(): subprocess.run(['git','add','--',name],check=True)
-        changed=subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().strip('\0').split('\0')
-        assert changed and set(changed)<=set(allowed), changed
-        assert 'src/pages/tablets/gallery/index.astro' in changed, changed
-        print('Allowlisted paths:',changed)
-        PYCODE
-        git diff --cached --stat | tee "$RUNNER_TEMP/tg10b-report/changes.txt"
-        git diff --cached --binary --full-index > "$RUNNER_TEMP/tg10b-report/integration.patch"
-        cd "$RUNNER_TEMP/tg10b-report"
-        sha256sum integration.patch > patch.sha256
-    - name: Upload report
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: TG-V2B-10B-validation-report
-        path: ${{ runner.temp }}/tg10b-report/
-        if-no-files-found: warn
+          cat > "$RUNNER_TEMP/tg10b-test.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{const browser=await chromium.launch({headless:true});
+          try { const page=await browser.newPage({viewport:{width:1440,height:900}}); const errors=[];page.on('pageerror',e=>errors.push(e.message));const base='http://127.0.0.1:4173';
+          for(const [path,lang] of [['/tablets/gallery/','en'],['/de/tablets/gallery/','de']]){
+           const response=await page.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);
+           await page.waitForFunction(lang=>document.querySelector('[data-tablet-gallery]')?.lang===lang,lang);
+           assert.equal(await page.locator('[data-card]').count(),62);
+           assert.ok((await page.locator('aside').allTextContents()).some(t=>t.includes('STAGING / TESTVORSCHAU')));
+           for(const [brand,count] of Object.entries({Apple:18,Samsung:21,Lenovo:11,Amazon:12})) assert.equal(await page.locator(`[data-card][data-brand="${brand}"]`).count(),count);
+           for(const track of ['new','refurbished']) assert.ok(await page.locator(`[data-card][data-track="${track}"]`).count()>0);
+           for(const [market,symbol] of [['US','$'],['UK','£'],['DE','€']]){
+            await page.locator('[data-region]').selectOption(market);
+            const card=page.locator('[data-card][data-model="tablet-tab-s12-ultra"]');
+            await page.waitForFunction(({market,symbol})=>{const c=document.querySelector('[data-card][data-model="tablet-tab-s12-ultra"]');return !c.querySelector(`[data-market="${market}"]`).hidden&&c.querySelector('[data-price-display]').textContent.includes(symbol)},{market,symbol});
+            const ref=card.locator(`[data-storage-market="${market}"]`);const chosen=await ref.locator('option').last().getAttribute('value');
+            await ref.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));},chosen);
+            await page.waitForFunction(({chosen,market})=>{const c=document.querySelector('[data-card][data-model="tablet-tab-s12-ultra"]');const r=c.querySelector(`[data-market="${market}"] [data-row-id="${chosen}"]`);return !r.hidden&&c.querySelector('[data-price-display]').textContent===r.dataset.cash;},{chosen,market});
+           }
+           const card=page.locator('[data-card][data-model="tablet-tab-s12-ultra"]');
+           await card.locator('[data-spec-box]').evaluate(el=>el.open=true);
+           await page.waitForFunction(()=>document.querySelector('[data-card][data-model="tablet-tab-s12-ultra"] [data-spec-list] dt'));
+           await card.locator('[data-seller-menu]').evaluate(el=>el.open=true);
+           await page.waitForFunction(()=>document.querySelectorAll('[data-card][data-model="tablet-tab-s12-ultra"] [data-seller-dropdown] a').length===5);
+           const links=await card.locator('[data-seller-dropdown] a').evaluateAll(as=>as.map(a=>({href:a.href,target:a.target,rel:a.rel})));
+           assert.ok(links.every(a=>a.href.startsWith('https://')&&a.target==='_blank'&&a.rel.includes('noopener')));
+           const ref=await card.locator('[data-storage-market="DE"]').inputValue();const link=new URL(await card.locator('[data-compare]').getAttribute('href'),base);
+           assert.equal(link.pathname,'/tablets/compare-preview/');assert.equal(link.searchParams.get('reference'),ref);assert.equal(link.searchParams.get('region'),'DE');
+           if(lang==='de')assert.equal(link.searchParams.get('lang'),'de');
+           await page.goto(link.href,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('[data-model="0"]').inputValue(),'tablet-tab-s12-ultra');assert.equal(await page.locator('[data-reference="0"]').inputValue(),ref);
+           console.log('PASS canonical '+lang+': 62 models, shelves, three markets, configuration, specs, five browse links, exact comparison reference');
+          }
+          await page.setViewportSize({width:390,height:844});await page.goto(base+'/tablets/gallery/',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('[data-card]').count(),62);console.log('PASS canonical mobile route loads');assert.deepEqual(errors,[]);
+          }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          NODE_PATH="$RUNNER_TEMP/tablet-browser/node_modules" node "$RUNNER_TEMP/tg10b-test.cjs" 2>&1 | tee "$RUNNER_TEMP/tg10b-report/canonical-test.log"
+      - name: Prepare allowlisted integration patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import pathlib, subprocess, os
+          allowed=['src/data/tablets/preview-feed.json', 'src/pages/tablets/gallery/preview/index.astro', 'src/pages/tablets/compare-preview/index.astro', 'src/components/Tablets/TabletsGalleryPreview09.astro', 'scripts/validate-tablets-preview09.mjs', 'scripts/test-tablets-preview09.cjs', 'src/pages/tablets/gallery/index.astro', 'src/pages/de/tablets/gallery/index.astro']
+          for name in allowed:
+           if pathlib.Path(name).exists(): subprocess.run(['git','add','--',name],check=True)
+          changed=subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().strip('\0').split('\0')
+          assert changed and set(changed)<=set(allowed), changed
+          assert 'src/pages/tablets/gallery/index.astro' in changed, changed
+          print('Allowlisted paths:',changed)
+          PYCODE
+          git diff --cached --stat | tee "$RUNNER_TEMP/tg10b-report/changes.txt"
+          git diff --cached --binary --full-index > "$RUNNER_TEMP/tg10b-report/integration.patch"
+          cd "$RUNNER_TEMP/tg10b-report"
+          sha256sum integration.patch > patch.sha256
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TG-V2B-10B-validation-report
+          path: ${{ runner.temp }}/tg10b-report/
+          if-no-files-found: warn
   integrate:
     needs: validate
     if: needs.validate.result == 'success' && github.ref == 'refs/heads/main'
@@ -187,49 +187,49 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v4
-      with:
-        ref: ${{ github.sha }}
-    - uses: actions/download-artifact@v4
-      with:
-        name: TG-V2B-10B-validation-report
-        path: ${{ runner.temp }}/tg10b-report/
-    - name: Create and verify separate 10B branch
-      shell: bash
-      run: |
-        set -euo pipefail
-        report="$RUNNER_TEMP/tg10b-report"
-        test "$GITHUB_REF" = refs/heads/main
-        test "$(git rev-parse HEAD)" = "$(cat "$report/baseline.txt")"
-        (cd "$report" && sha256sum -c patch.sha256)
-        git apply --check --index "$report/integration.patch"
-        git apply --index "$report/integration.patch"
-        python3 - <<'PYCODE'
-        import subprocess, pathlib, hashlib
-        allowed=['src/data/tablets/preview-feed.json', 'src/pages/tablets/gallery/preview/index.astro', 'src/pages/tablets/compare-preview/index.astro', 'src/components/Tablets/TabletsGalleryPreview09.astro', 'scripts/validate-tablets-preview09.mjs', 'scripts/test-tablets-preview09.cjs', 'src/pages/tablets/gallery/index.astro', 'src/pages/de/tablets/gallery/index.astro']
-        changed=subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().strip('\0').split('\0')
-        assert 'src/pages/tablets/gallery/index.astro' in changed and set(changed)<=set(allowed), changed
-        for p,h in {'src/data/tablets/preview-feed.json': 'dc6a56606331f050dacf912ba575750d077760f7353a90602b3665c24aa15fe4', 'src/pages/tablets/gallery/preview/index.astro': '897a68427822cd89d5d7c8b2eedf0044e5a0fa91218cbe11a51b01aca29798ec', 'src/pages/tablets/compare-preview/index.astro': '39091a1795faeefb34f4c38c9b98920d25735a36beac32ae1b97a76bfad69a79', 'src/components/Tablets/TabletsGalleryPreview09.astro': '3b730bcf62e37d2f8f706123ae52dc8dd940138cd9bdb8632b84c8fafc3f4a8f', 'scripts/validate-tablets-preview09.mjs': 'a5f8f78d572165a46b6c936eaeb7bdd88073d995aacb847b6bf3b9b3d2a7c2a1', 'scripts/test-tablets-preview09.cjs': '5b09a91e02d74b93668ef76a41c1ded37db38614b45c51fc8d3100ee22f137e1'}.items(): assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
-        PYCODE
-        git config user.name 'github-actions[bot]'
-        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-        git commit -m 'TG-V2B-10B: connect tablet Gallery on integration branch only'
-        branch='onocra/tablets-tg-v2b-10b-gallery'
-        # Never overwrite an existing branch; an identical tree is an idempotent success.
-        if git ls-remote --exit-code --heads origin "refs/heads/$branch" > "$report/remote-before.txt"; then
-         git fetch --no-tags origin "refs/heads/$branch"
-         test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git rev-parse HEAD^{tree})" || { echo 'STOP: existing 10B branch has a different tree'; exit 1; }
-        else
-         status=$?; test "$status" = 2
-         git push origin "HEAD:refs/heads/$branch"
-        fi
-        git fetch --no-tags origin "refs/heads/$branch"
-        test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git rev-parse HEAD^{tree})"
-        printf 'Integration branch: %s\nVerified remote commit: %s\nProduction activation: false\n' "$branch" "$(git rev-parse FETCH_HEAD)" | tee "$report/integration-result.txt"
-    - name: Upload report
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: TG-V2B-10B-integration-report
-        path: ${{ runner.temp }}/tg10b-report/
-        if-no-files-found: warn
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: TG-V2B-10B-validation-report
+          path: ${{ runner.temp }}/tg10b-report/
+      - name: Create and verify separate 10B branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/tg10b-report"
+          test "$GITHUB_REF" = refs/heads/main
+          test "$(git rev-parse HEAD)" = "$(cat "$report/baseline.txt")"
+          (cd "$report" && sha256sum -c patch.sha256)
+          git apply --check --index "$report/integration.patch"
+          git apply --index "$report/integration.patch"
+          python3 - <<'PYCODE'
+          import subprocess, pathlib, hashlib
+          allowed=['src/data/tablets/preview-feed.json', 'src/pages/tablets/gallery/preview/index.astro', 'src/pages/tablets/compare-preview/index.astro', 'src/components/Tablets/TabletsGalleryPreview09.astro', 'scripts/validate-tablets-preview09.mjs', 'scripts/test-tablets-preview09.cjs', 'src/pages/tablets/gallery/index.astro', 'src/pages/de/tablets/gallery/index.astro']
+          changed=subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().strip('\0').split('\0')
+          assert 'src/pages/tablets/gallery/index.astro' in changed and set(changed)<=set(allowed), changed
+          for p,h in {'src/data/tablets/preview-feed.json': 'dc6a56606331f050dacf912ba575750d077760f7353a90602b3665c24aa15fe4', 'src/pages/tablets/gallery/preview/index.astro': '897a68427822cd89d5d7c8b2eedf0044e5a0fa91218cbe11a51b01aca29798ec', 'src/pages/tablets/compare-preview/index.astro': '39091a1795faeefb34f4c38c9b98920d25735a36beac32ae1b97a76bfad69a79', 'src/components/Tablets/TabletsGalleryPreview09.astro': '3b730bcf62e37d2f8f706123ae52dc8dd940138cd9bdb8632b84c8fafc3f4a8f', 'scripts/validate-tablets-preview09.mjs': 'a5f8f78d572165a46b6c936eaeb7bdd88073d995aacb847b6bf3b9b3d2a7c2a1', 'scripts/test-tablets-preview09.cjs': '5b09a91e02d74b93668ef76a41c1ded37db38614b45c51fc8d3100ee22f137e1'}.items(): assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+          PYCODE
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'TG-V2B-10B: connect tablet Gallery on integration branch only'
+          branch='onocra/tablets-tg-v2b-10b-gallery'
+          # Never overwrite an existing branch; an identical tree is an idempotent success.
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" > "$report/remote-before.txt"; then
+           git fetch --no-tags origin "refs/heads/$branch"
+           test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git rev-parse HEAD^{tree})" || { echo 'STOP: existing 10B branch has a different tree'; exit 1; }
+          else
+           status=$?; test "$status" = 2
+           git push origin "HEAD:refs/heads/$branch"
+          fi
+          git fetch --no-tags origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git rev-parse HEAD^{tree})"
+          printf 'Integration branch: %s\nVerified remote commit: %s\nProduction activation: false\n' "$branch" "$(git rev-parse FETCH_HEAD)" | tee "$report/integration-result.txt"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TG-V2B-10B-integration-report
+          path: ${{ runner.temp }}/tg10b-report/
+          if-no-files-found: warn

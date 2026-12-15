@@ -25,20 +25,10 @@
   },
   "questions": {
     "market": {
-      "options": [
-        "US",
-        "UK",
-        "DE",
-        "other",
-        "unsure"
-      ]
+      "options": ["US", "UK", "DE", "other", "unsure"]
     },
     "adult": {
-      "options": [
-        true,
-        false,
-        "unsure"
-      ]
+      "options": [true, false, "unsure"]
     },
     "goal": {
       "options": [
@@ -216,40 +206,21 @@
       "missing": "unknown"
     },
     "weeklyHours": {
-      "options": [
-        "under-2",
-        "2-5",
-        "6-plus",
-        "unsure"
-      ]
+      "options": ["under-2", "2-5", "6-plus", "unsure"]
     },
     "budget": {
-      "options": [
-        "free-only",
-        "low-cost",
-        "flexible",
-        "unsure"
-      ]
+      "options": ["free-only", "low-cost", "flexible", "unsure"]
     },
     "language": {
-      "options": [
-        "en",
-        "de"
-      ]
+      "options": ["en", "de"]
     }
   },
   "profiles": [
     {
       "id": "PG-AI",
       "primary": "ai",
-      "related": [
-        "productivity",
-        "data"
-      ],
-      "foundations": [
-        "digital",
-        "ai"
-      ],
+      "related": ["productivity", "data"],
+      "foundations": ["digital", "ai"],
       "topicKeys": [
         "digital-skills-ai/digital-foundations/devices-basics",
         "digital-skills-ai/ai-foundations/ai-verification"
@@ -258,14 +229,8 @@
     {
       "id": "PG-DIGITAL",
       "primary": "productivity",
-      "related": [
-        "support",
-        "data"
-      ],
-      "foundations": [
-        "digital",
-        "files"
-      ],
+      "related": ["support", "data"],
+      "foundations": ["digital", "files"],
       "topicKeys": [
         "digital-skills-ai/digital-foundations/files-cloud",
         "digital-skills-ai/digital-productivity/productivity-tools"
@@ -274,14 +239,8 @@
     {
       "id": "PG-IT",
       "primary": "support",
-      "related": [
-        "network",
-        "productivity"
-      ],
-      "foundations": [
-        "digital",
-        "support"
-      ],
+      "related": ["network", "productivity"],
+      "foundations": ["digital", "support"],
       "topicKeys": [
         "it-support/customer-support-skills/troubleshooting-basics",
         "it-support/computer-support-skills/os-support"
@@ -290,14 +249,8 @@
     {
       "id": "PG-NET",
       "primary": "network",
-      "related": [
-        "support",
-        "security"
-      ],
-      "foundations": [
-        "digital",
-        "network"
-      ],
+      "related": ["support", "security"],
+      "foundations": ["digital", "network"],
       "topicKeys": [
         "networking-wifi/networking-foundations/network-basics",
         "networking-wifi/networking-foundations/ip-dns"
@@ -306,15 +259,8 @@
     {
       "id": "PG-SEC",
       "primary": "security",
-      "related": [
-        "network",
-        "support"
-      ],
-      "foundations": [
-        "digital",
-        "network",
-        "security"
-      ],
+      "related": ["network", "support"],
+      "foundations": ["digital", "network", "security"],
       "topicKeys": [
         "cybersecurity/cybersecurity-foundations/security-basics",
         "cybersecurity/account-security-skills/password-security"
@@ -323,16 +269,8 @@
     {
       "id": "PG-CLOUD-DATA",
       "primary": "data",
-      "related": [
-        "network",
-        "ai"
-      ],
-      "foundations": [
-        "digital",
-        "files",
-        "network",
-        "data"
-      ],
+      "related": ["network", "ai"],
+      "foundations": ["digital", "files", "network", "data"],
       "topicKeys": [
         "digital-skills-ai/digital-productivity/files-cloud",
         "networking-wifi/networking-foundations/ip-dns"

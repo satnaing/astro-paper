@@ -4,91 +4,307 @@
 // No autoplay, no preload, no navigation or scoring changes.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-interface Props { offerOnEntry?: boolean; }
-const {offerOnEntry=false}=Astro.props;
-const path="/phones/onocra-compare-methodology.mp4";
-const available=existsSync(resolve(process.cwd(),"public","."+path));
+interface Props {
+  offerOnEntry?: boolean;
+}
+const { offerOnEntry = false } = Astro.props;
+const path = "/phones/onocra-compare-methodology.mp4";
+const available = existsSync(resolve(process.cwd(), "public", "." + path));
 ---
-<dialog class="oc-method-dialog" data-onocra-method-dialog data-offer-entry={offerOnEntry?"yes":"no"} aria-labelledby="oc-method-title">
+
+<dialog
+  class="oc-method-dialog"
+  data-onocra-method-dialog
+  data-offer-entry={offerOnEntry ? "yes" : "no"}
+  aria-labelledby="oc-method-title"
+>
   <header class="oc-method-head">
-    <div><p>ONOCRA · TECHNONAVIGATION MADE EASY</p><h2 id="oc-method-title">Three avenues. One balanced verdict.</h2></div>
-    <button class="oc-method-close" type="button" data-method-close aria-label="Close comparison introduction">×</button>
+    <div>
+      <p>ONOCRA · TECHNONAVIGATION MADE EASY</p><h2 id="oc-method-title">
+        Three avenues. One balanced verdict.
+      </h2>
+    </div>
+    <button
+      class="oc-method-close"
+      type="button"
+      data-method-close
+      aria-label="Close comparison introduction">×</button
+    >
   </header>
-  <p class="oc-method-lead">See how Generational Leap (GL), Value Matrix (VM), independent third-party reviews and your own preferences help you compare compatible phones and decide with confidence.</p>
-  {available ? <div class="oc-method-film"><video controls playsinline preload="none" data-method-video data-video-src={path} aria-label="ONOCRA Reviews and Compare methodology — 2 minutes 20 seconds"></video><p>2 min 20 sec · narrated introduction with on-screen text. Viewing is optional.</p></div> : <p class="oc-method-lead">The introduction film will appear here after publication. You can still use the comparison platform.</p>}
+  <p class="oc-method-lead">
+    See how Generational Leap (GL), Value Matrix (VM), independent third-party
+    reviews and your own preferences help you compare compatible phones and
+    decide with confidence.
+  </p>
+  {
+    available ? (
+      <div class="oc-method-film">
+        <>
+          <video
+            controls
+            playsinline
+            preload="none"
+            data-method-video
+            data-video-src={path}
+            aria-label="ONOCRA Reviews and Compare methodology — 2 minutes 20 seconds"
+          />
+          <p>
+            2 min 20 sec · narrated introduction with on-screen text. Viewing is
+            optional.
+          </p>
+        </>
+      </div>
+    ) : (
+      <p class="oc-method-lead">
+        The introduction film will appear here after publication. You can still
+        use the comparison platform.
+      </p>
+    )
+  }
   <div class="oc-method-actions">
     <button type="button" data-method-close>Close / continue here</button>
-    <a href="/phones/reviews/models/" data-method-continue data-astro-reload hidden>Continue to comparison →</a>
+    <a
+      href="/phones/reviews/models/"
+      data-method-continue
+      data-astro-reload
+      hidden>Continue to comparison →</a
+    >
   </div>
 </dialog>
 <style>
-.oc-method-dialog{--oc-ink:#153c34;--oc-muted:#526b61;--oc-surface:#fffdf8;--oc-panel:#eef5ec;--oc-edge:#cbdcd0;--oc-teal:#0d5c63;--oc-button:#fff;--oc-gold:#9f762c;color:var(--oc-ink);background:var(--oc-surface);border:1px solid var(--oc-edge);border-radius:16px;padding:16px;margin:auto;width:min(930px,calc(100% - 24px));max-height:calc(100dvh - 36px);overflow:auto;box-shadow:0 20px 70px #0008;font-family:var(--font-manrope,system-ui,sans-serif)}
-:global(html:is(.dark,[data-theme="dark"],[data-onocra-appearance="darker"])) .oc-method-dialog{--oc-ink:#f1f5e9;--oc-muted:#bdd2c8;--oc-surface:#1d302b;--oc-panel:#263d35;--oc-edge:#48675c;--oc-teal:#86d8d0;--oc-button:#102d27;--oc-gold:#f1cf82}
-.oc-method-dialog::backdrop{background:#062622bd;backdrop-filter:blur(2px)}
-.oc-method-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:8px;border-bottom:1px solid var(--oc-edge)}
-.oc-method-head p{font-size:10px;letter-spacing:.12em;color:var(--oc-gold);font-weight:800;margin:0 0 5px}
-.oc-method-head h2{font:700 clamp(19px,3vw,27px)/1.2 Georgia,serif;margin:0;color:var(--oc-ink)}
-.oc-method-close{border:1px solid var(--oc-edge);border-radius:50%;background:var(--oc-panel);color:var(--oc-ink);font-size:24px;width:36px;height:36px;cursor:pointer;flex:none}
-.oc-method-lead{font-size:13px;line-height:1.55;color:var(--oc-muted);margin:10px 0}
-.oc-method-film video{width:100%;display:block;max-height:63dvh;background:#0b2926;aspect-ratio:16/9;border-radius:10px}
-.oc-method-film p{font-size:11px;color:var(--oc-muted);margin:6px 0}
-.oc-method-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:10px}
-.oc-method-actions a,.oc-method-actions button{display:inline-flex;border:1px solid var(--oc-edge);border-radius:8px;padding:9px 13px;background:var(--oc-panel);color:var(--oc-ink);font:700 12px/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.oc-method-actions a{background:var(--oc-teal);color:var(--oc-button)}
-.oc-method-actions a[hidden]{display:none!important}
-.oc-method-dialog :is(a,button,video):focus-visible{outline:2px solid var(--oc-gold);outline-offset:3px}
+  .oc-method-dialog {
+    --oc-ink: #153c34;
+    --oc-muted: #526b61;
+    --oc-surface: #fffdf8;
+    --oc-panel: #eef5ec;
+    --oc-edge: #cbdcd0;
+    --oc-teal: #0d5c63;
+    --oc-button: #fff;
+    --oc-gold: #9f762c;
+    color: var(--oc-ink);
+    background: var(--oc-surface);
+    border: 1px solid var(--oc-edge);
+    border-radius: 16px;
+    padding: 16px;
+    margin: auto;
+    width: min(930px, calc(100% - 24px));
+    max-height: calc(100dvh - 36px);
+    overflow: auto;
+    box-shadow: 0 20px 70px #0008;
+    font-family: var(--font-manrope, system-ui, sans-serif);
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .oc-method-dialog {
+    --oc-ink: #f1f5e9;
+    --oc-muted: #bdd2c8;
+    --oc-surface: #1d302b;
+    --oc-panel: #263d35;
+    --oc-edge: #48675c;
+    --oc-teal: #86d8d0;
+    --oc-button: #102d27;
+    --oc-gold: #f1cf82;
+  }
+  .oc-method-dialog::backdrop {
+    background: #062622bd;
+    backdrop-filter: blur(2px);
+  }
+  .oc-method-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--oc-edge);
+  }
+  .oc-method-head p {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--oc-gold);
+    font-weight: 800;
+    margin: 0 0 5px;
+  }
+  .oc-method-head h2 {
+    font:
+      700 clamp(19px, 3vw, 27px)/1.2 Georgia,
+      serif;
+    margin: 0;
+    color: var(--oc-ink);
+  }
+  .oc-method-close {
+    border: 1px solid var(--oc-edge);
+    border-radius: 50%;
+    background: var(--oc-panel);
+    color: var(--oc-ink);
+    font-size: 24px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    flex: none;
+  }
+  .oc-method-lead {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--oc-muted);
+    margin: 10px 0;
+  }
+  .oc-method-film video {
+    width: 100%;
+    display: block;
+    max-height: 63dvh;
+    background: #0b2926;
+    aspect-ratio: 16/9;
+    border-radius: 10px;
+  }
+  .oc-method-film p {
+    font-size: 11px;
+    color: var(--oc-muted);
+    margin: 6px 0;
+  }
+  .oc-method-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .oc-method-actions a,
+  .oc-method-actions button {
+    display: inline-flex;
+    border: 1px solid var(--oc-edge);
+    border-radius: 8px;
+    padding: 9px 13px;
+    background: var(--oc-panel);
+    color: var(--oc-ink);
+    font:
+      700 12px/1.3 system-ui,
+      sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .oc-method-actions a {
+    background: var(--oc-teal);
+    color: var(--oc-button);
+  }
+  .oc-method-actions a[hidden] {
+    display: none !important;
+  }
+  .oc-method-dialog :is(a, button, video):focus-visible {
+    outline: 2px solid var(--oc-gold);
+    outline-offset: 3px;
+  }
 </style>
 <script is:inline data-astro-rerun>
-(()=>{
-  const dialog=document.querySelector("[data-onocra-method-dialog]");
-  if(!dialog||dialog.dataset.ready==="yes")return;
-  dialog.dataset.ready="yes";
-  const video=dialog.querySelector("[data-method-video]");
-  const proceed=dialog.querySelector("[data-method-continue]");
-  let trigger=null;
-  const key="onocra-methodology-offered-v1";
-  let seen=false;
-  try{seen=sessionStorage.getItem(key)==="yes";}catch{}
-  function open(source,href){
-    if(dialog.open)return false;
-    trigger=source||null;
-    proceed.hidden=!href;
-    if(href) {
-      // Preserve the exact existing path and query, including model/region/storage.
-      const target=new URL(href,location.href);
-      if(target.origin!==location.origin||!target.pathname.startsWith("/phones/reviews/"))return false;
-      proceed.href=target.href;
+  (() => {
+    const dialog = document.querySelector("[data-onocra-method-dialog]");
+    if (!dialog || dialog.dataset.ready === "yes") return;
+    dialog.dataset.ready = "yes";
+    const video = dialog.querySelector("[data-method-video]");
+    const proceed = dialog.querySelector("[data-method-continue]");
+    let trigger = null;
+    const key = "onocra-methodology-offered-v1";
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(key) === "yes";
+    } catch {}
+    function open(source, href) {
+      if (dialog.open) return false;
+      trigger = source || null;
+      proceed.hidden = !href;
+      if (href) {
+        // Preserve the exact existing path and query, including model/region/storage.
+        const target = new URL(href, location.href);
+        if (
+          target.origin !== location.origin ||
+          !target.pathname.startsWith("/phones/reviews/")
+        )
+          return false;
+        proceed.href = target.href;
+      }
+      if (video && !video.src) video.src = video.dataset.videoSrc;
+      if (typeof dialog.showModal !== "function") {
+        if (href) return false;
+        if (video)
+          window.open(video.dataset.videoSrc, "_blank", "noopener,noreferrer");
+        return false;
+      }
+      dialog.showModal();
+      seen = true;
+      try {
+        sessionStorage.setItem(key, "yes");
+      } catch {}
+      return true;
     }
-    if(video&&!video.src)video.src=video.dataset.videoSrc;
-    if(typeof dialog.showModal!=="function"){
-      if(href)return false;
-      if(video)window.open(video.dataset.videoSrc,"_blank","noopener,noreferrer");
-      return false;
+    // The first comparison entry in a tab offers induction, with a direct
+    // continue button. Subsequent comparisons remain one-click; the explicit
+    // methodology link always opens it again.
+    const abort = new AbortController();
+    document.addEventListener(
+      "click",
+      e => {
+        if (!dialog.isConnected || e.defaultPrevented) return;
+        const method = e.target.closest?.("[data-onocra-method]");
+        if (method) {
+          e.preventDefault();
+          open(method, null);
+          return;
+        }
+        const entry = e.target.closest?.("a[data-onocra-comparison-entry]");
+        if (
+          entry &&
+          !seen &&
+          e.button === 0 &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !e.shiftKey &&
+          !e.altKey
+        ) {
+          if (open(entry, entry.href)) e.preventDefault();
+        }
+      },
+      { capture: true, signal: abort.signal }
+    );
+    dialog
+      .querySelectorAll("[data-method-close]")
+      .forEach(b => b.addEventListener("click", () => dialog.close()));
+    dialog.addEventListener("close", () => {
+      if (video) video.pause();
+      trigger?.focus();
+      trigger = null;
+    });
+    dialog.addEventListener("click", e => {
+      if (e.target === dialog) {
+        const r = dialog.getBoundingClientRect();
+        if (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        )
+          dialog.close();
+      }
+    });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        if (video) video.pause();
+        abort.abort();
+      },
+      { once: true }
+    );
+    if (dialog.dataset.offerEntry === "yes" && !seen && video) {
+      const ready = () => {
+        if (
+          dialog.isConnected &&
+          !seen &&
+          !document.querySelector("dialog[open]")
+        )
+          open(null, null);
+      };
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", ready, { once: true });
+      else ready();
     }
-    dialog.showModal();
-    seen=true;try{sessionStorage.setItem(key,"yes");}catch{}
-    return true;
-  }
-  // The first comparison entry in a tab offers induction, with a direct
-  // continue button. Subsequent comparisons remain one-click; the explicit
-  // methodology link always opens it again.
-  const abort=new AbortController();
-  document.addEventListener("click",e=>{
-    if(!dialog.isConnected||e.defaultPrevented)return;
-    const method=e.target.closest?.("[data-onocra-method]");
-    if(method){e.preventDefault();open(method,null);return;}
-    const entry=e.target.closest?.("a[data-onocra-comparison-entry]");
-    if(entry&&!seen&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
-      if(open(entry,entry.href))e.preventDefault();
-    }
-  },{capture:true,signal:abort.signal});
-  dialog.querySelectorAll("[data-method-close]").forEach(b=>b.addEventListener("click",()=>dialog.close()));
-  dialog.addEventListener("close",()=>{if(video)video.pause();trigger?.focus();trigger=null;});
-  dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  document.addEventListener("astro:before-swap",()=>{if(video)video.pause();abort.abort();},{once:true});
-  if(dialog.dataset.offerEntry==="yes"&&!seen&&video){
-    const ready=()=>{if(dialog.isConnected&&!seen&&!document.querySelector("dialog[open]"))open(null,null);};
-    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready,{once:true});else ready();
-  }
-})();
+  })();
 </script>

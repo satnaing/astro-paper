@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Extract research payload and verify live source anchors
         shell: bash
         run: |
@@ -2859,7 +2859,7 @@ jobs:
           PY_EXPORT
       - name: Build preview (no publication)
         env:
-          ONOCRA_B55_PREVIEW: '1'
+          ONOCRA_B55_PREVIEW: "1"
         shell: bash
         run: |
           set -euo pipefail
@@ -2879,7 +2879,7 @@ jobs:
           echo "Preview build completed; no commit or deploy."
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Install pinned Playwright and Chromium
         run: |
           python -m pip install playwright==1.57.0

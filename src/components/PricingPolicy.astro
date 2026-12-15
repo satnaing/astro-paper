@@ -1,122 +1,477 @@
 ---
-import policy from './pricingPolicyDE.json';
-interface Props { lang?: 'en' | 'de' | 'auto'; mode?: 'popup' | 'inline'; id?: string; }
-const { lang = 'en', mode = 'popup', id = 'phone-price-policy' } = Astro.props;
-const actual = lang === 'de' ? 'de' : 'en';
+import policy from "./pricingPolicyDE.json";
+interface Props {
+  lang?: "en" | "de" | "auto";
+  mode?: "popup" | "inline";
+  id?: string;
+}
+const { lang = "en", mode = "popup", id = "phone-price-policy" } = Astro.props;
+const actual = lang === "de" ? "de" : "en";
 const t = policy[actual];
-const languages: ('en'|'de')[] = lang === 'auto' ? ['en','de'] : [actual];
-const groups = (l: 'en'|'de') => [
-  { title:policy[l].newTitle, items:policy[l].new },
-  { title:policy[l].usedTitle, items:policy[l].used },
-  { title:policy[l].methodTitle, items:policy[l].method },
+const languages: ("en" | "de")[] = lang === "auto" ? ["en", "de"] : [actual];
+const groups = (l: "en" | "de") => [
+  { title: policy[l].newTitle, items: policy[l].new },
+  { title: policy[l].usedTitle, items: policy[l].used },
+  { title: policy[l].methodTitle, items: policy[l].method },
 ];
 ---
-{mode === 'popup' ? (
-  <div class="onocra-price-policy" data-policy>
-    <button type="button" class="policy-plaque" data-policy-open aria-haspopup="dialog" aria-controls={id} data-no-translate>
-      <span class="policy-plaque-icon" aria-hidden="true">§</span>
-      <span>{languages.map(l => <span lang={l} class={lang==='auto' ? 'b30-'+l : undefined}>{l==='de'?'Preisrichtlinie & Mindeststandards':'Pricing policy & minimum standards'}</span>)}</span>
-      <span class="policy-plaque-arrow" aria-hidden="true">↗</span>
-    </button>
-    <dialog id={id} aria-labelledby={id + '-title'} data-policy-dialog data-no-translate>
-      <header class="policy-heading">
-        <div><p class="policy-eyebrow">ONOCRA · {policy.version} · {policy.effectiveDate}</p>
-          <h2 id={id + '-title'} tabindex="-1">{languages.map(l=><span lang={l} class={lang==='auto'?'b30-'+l:undefined}>{policy[l].title}</span>)}</h2>
+
+{
+  mode === "popup" ? (
+    <div class="onocra-price-policy" data-policy>
+      <button
+        type="button"
+        class="policy-plaque"
+        data-policy-open
+        aria-haspopup="dialog"
+        aria-controls={id}
+        data-no-translate
+      >
+        <span class="policy-plaque-icon" aria-hidden="true">
+          §
+        </span>
+        <span>
+          {languages.map(l => (
+            <span lang={l} class={lang === "auto" ? "b30-" + l : undefined}>
+              {l === "de"
+                ? "Preisrichtlinie & Mindeststandards"
+                : "Pricing policy & minimum standards"}
+            </span>
+          ))}
+        </span>
+        <span class="policy-plaque-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </button>
+      <dialog
+        id={id}
+        aria-labelledby={id + "-title"}
+        data-policy-dialog
+        data-no-translate
+      >
+        <header class="policy-heading">
+          <div>
+            <p class="policy-eyebrow">
+              ONOCRA · {policy.version} · {policy.effectiveDate}
+            </p>
+            <h2 id={id + "-title"} tabindex="-1">
+              {languages.map(l => (
+                <span lang={l} class={lang === "auto" ? "b30-" + l : undefined}>
+                  {policy[l].title}
+                </span>
+              ))}
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="policy-control"
+            data-policy-close
+            aria-label={
+              lang === "auto"
+                ? "Close / Schließen"
+                : actual === "de"
+                  ? "Schließen"
+                  : "Close"
+            }
+            autofocus
+          >
+            ×
+          </button>
+        </header>
+        <div data-policy-summary>
+          {languages.map(l => (
+            <div lang={l} class={lang === "auto" ? "b30-" + l : undefined}>
+              <ul class="policy-summary-list">
+                {policy[l].summary.map(x => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+              <p class="policy-disclaimer">{policy[l].disclaimer}</p>
+            </div>
+          ))}
         </div>
-        <button type="button" class="policy-control" data-policy-close aria-label={lang==='auto'?'Close / Schließen':actual==='de'?'Schließen':'Close'} autofocus>×</button>
-      </header>
-      <div data-policy-summary>
-        {languages.map(l => <div lang={l} class={lang==='auto'?'b30-'+l:undefined}>
-          <ul class="policy-summary-list">{policy[l].summary.map(x => <li>{x}</li>)}</ul>
-          <p class="policy-disclaimer">{policy[l].disclaimer}</p>
-        </div>)}
-      </div>
-      <div data-policy-full hidden>
-        {languages.map(l => <div lang={l} class={lang==='auto'?'b30-'+l:undefined}>
-          <div class="policy-full-grid">{groups(l).map(s=><section><h3>{s.title}</h3><ul>{s.items.map(x=><li>{x}</li>)}</ul></section>)}</div>
-          <p class="policy-disclaimer">{policy[l].disclaimer}</p>
-        </div>)}
-      </div>
-      <footer class="policy-actions">
-        <button type="button" class="policy-control policy-switch" data-policy-expand>{languages.map(l=><span lang={l} class={lang==='auto'?'b30-'+l:undefined}>{l==='de'?'Vollständige Richtlinie lesen →':'Read the full policy →'}</span>)}</button>
-        <button type="button" class="policy-control policy-switch" data-policy-back hidden>{languages.map(l=><span lang={l} class={lang==='auto'?'b30-'+l:undefined}>{l==='de'?'← Zur Zusammenfassung':'← Back to summary'}</span>)}</button>
-        <button type="button" class="policy-control" data-policy-done>{languages.map(l=><span lang={l} class={lang==='auto'?'b30-'+l:undefined}>{l==='de'?'Schließen':'Close'}</span>)}</button>
-      </footer>
-    </dialog>
-  </div>
-) : (
-  <section class="onocra-price-policy policy-inline" id={id}>
-    <h2>{t.title}</h2>
-    {groups(actual).map(s => <section><h3>{s.title}</h3><ul>{s.items.map(x => <li>{x}</li>)}</ul></section>)}
-    <p class="policy-disclaimer">{t.disclaimer}</p>
-  </section>
-)}
+        <div data-policy-full hidden>
+          {languages.map(l => (
+            <div lang={l} class={lang === "auto" ? "b30-" + l : undefined}>
+              <div class="policy-full-grid">
+                {groups(l).map(s => (
+                  <section>
+                    <h3>{s.title}</h3>
+                    <ul>
+                      {s.items.map(x => (
+                        <li>{x}</li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+              <p class="policy-disclaimer">{policy[l].disclaimer}</p>
+            </div>
+          ))}
+        </div>
+        <footer class="policy-actions">
+          <button
+            type="button"
+            class="policy-control policy-switch"
+            data-policy-expand
+          >
+            {languages.map(l => (
+              <span lang={l} class={lang === "auto" ? "b30-" + l : undefined}>
+                {l === "de"
+                  ? "Vollständige Richtlinie lesen →"
+                  : "Read the full policy →"}
+              </span>
+            ))}
+          </button>
+          <button
+            type="button"
+            class="policy-control policy-switch"
+            data-policy-back
+            hidden
+          >
+            {languages.map(l => (
+              <span lang={l} class={lang === "auto" ? "b30-" + l : undefined}>
+                {l === "de" ? "← Zur Zusammenfassung" : "← Back to summary"}
+              </span>
+            ))}
+          </button>
+          <button type="button" class="policy-control" data-policy-done>
+            {languages.map(l => (
+              <span lang={l} class={lang === "auto" ? "b30-" + l : undefined}>
+                {l === "de" ? "Schließen" : "Close"}
+              </span>
+            ))}
+          </button>
+        </footer>
+      </dialog>
+    </div>
+  ) : (
+    <section class="onocra-price-policy policy-inline" id={id}>
+      <h2>{t.title}</h2>
+      {groups(actual).map(s => (
+        <section>
+          <h3>{s.title}</h3>
+          <ul>
+            {s.items.map(x => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="policy-disclaimer">{t.disclaimer}</p>
+    </section>
+  )
+}
 <script>
   function bindPricingPolicies() {
-    document.querySelectorAll<HTMLElement>('[data-policy]').forEach(root => {
+    document.querySelectorAll<HTMLElement>("[data-policy]").forEach(root => {
       if (root.dataset.bound) return;
-      const opener = root.querySelector<HTMLButtonElement>('[data-policy-open]');
-      const dialog = root.querySelector<HTMLDialogElement>('[data-policy-dialog]');
-      const closer = root.querySelector<HTMLButtonElement>('[data-policy-close]');
-      const done = root.querySelector<HTMLButtonElement>('[data-policy-done]');
-      const summary = root.querySelector<HTMLElement>('[data-policy-summary]');
-      const full = root.querySelector<HTMLElement>('[data-policy-full]');
-      const expand = root.querySelector<HTMLButtonElement>('[data-policy-expand]');
-      const back = root.querySelector<HTMLButtonElement>('[data-policy-back]');
-      if (!opener || !dialog || !closer || !done || !summary || !full || !expand || !back) return;
-      root.dataset.bound = 'true';
-      function view(showFull:boolean) {
-        summary!.hidden = showFull; full!.hidden = !showFull;
-        expand!.hidden = showFull; back!.hidden = !showFull;
-        dialog!.classList.toggle('policy-expanded',showFull);
+      const opener =
+        root.querySelector<HTMLButtonElement>("[data-policy-open]");
+      const dialog = root.querySelector<HTMLDialogElement>(
+        "[data-policy-dialog]"
+      );
+      const closer = root.querySelector<HTMLButtonElement>(
+        "[data-policy-close]"
+      );
+      const done = root.querySelector<HTMLButtonElement>("[data-policy-done]");
+      const summary = root.querySelector<HTMLElement>("[data-policy-summary]");
+      const full = root.querySelector<HTMLElement>("[data-policy-full]");
+      const expand = root.querySelector<HTMLButtonElement>(
+        "[data-policy-expand]"
+      );
+      const back = root.querySelector<HTMLButtonElement>("[data-policy-back]");
+      if (
+        !opener ||
+        !dialog ||
+        !closer ||
+        !done ||
+        !summary ||
+        !full ||
+        !expand ||
+        !back
+      )
+        return;
+      root.dataset.bound = "true";
+      function view(showFull: boolean) {
+        summary!.hidden = showFull;
+        full!.hidden = !showFull;
+        expand!.hidden = showFull;
+        back!.hidden = !showFull;
+        dialog!.classList.toggle("policy-expanded", showFull);
         dialog!.scrollTop = 0;
       }
-      opener.addEventListener('click', () => { view(false); dialog.showModal(); });
-      expand.addEventListener('click', () => { view(true); dialog.querySelector<HTMLElement>('h2')?.focus({preventScroll:true}); dialog.scrollTop=0; });
-      back.addEventListener('click', () => { view(false); expand.focus(); });
-      [closer,done].forEach(button=>button.addEventListener('click',()=>dialog.close()));
-      dialog.addEventListener('close', () => { view(false); opener.focus(); });
+      opener.addEventListener("click", () => {
+        view(false);
+        dialog.showModal();
+      });
+      expand.addEventListener("click", () => {
+        view(true);
+        dialog.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+        dialog.scrollTop = 0;
+      });
+      back.addEventListener("click", () => {
+        view(false);
+        expand.focus();
+      });
+      [closer, done].forEach(button =>
+        button.addEventListener("click", () => dialog.close())
+      );
+      dialog.addEventListener("close", () => {
+        view(false);
+        opener.focus();
+      });
     });
   }
   bindPricingPolicies();
-  document.addEventListener('astro:page-load', bindPricingPolicies);
+  document.addEventListener("astro:page-load", bindPricingPolicies);
 </script>
 <style>
-  .onocra-price-policy[data-policy] { text-align:center; margin:.9rem 0 .5rem; }
-  .onocra-price-policy [hidden] { display:none !important; }
-  .b30-de { display:none; }
-  :global([data-phone-review-locale="de"]) .b30-en { display:none; }
-  :global([data-phone-review-locale="de"]) span.b30-de { display:inline; }
-  :global([data-phone-review-locale="de"]) div.b30-de { display:block; }
-  .policy-plaque { display:inline-flex; align-items:center; justify-content:center; gap:.68rem; max-width:100%; min-height:46px; padding:.65rem 1rem; color:#f4e9c9; border:1px solid #59715f; border-radius:10px; background:linear-gradient(155deg,#354c40 0%,#1d3028 42%,#13231d 100%); box-shadow:inset 0 1px 2px #c0d5b955,inset 0 -2px 4px #0008,0 4px 0 #0b1a14,0 8px 14px #13281d36; font:650 .92rem/1.25 system-ui,sans-serif; letter-spacing:.015em; text-shadow:0 1px 1px #000,0 -1px 0 #bac8a222; cursor:pointer; transition:transform .16s,box-shadow .16s,filter .16s; }
-  .policy-plaque-icon { color:#d6b86e; font:700 1.25rem/1 Georgia,serif; }
-  .policy-plaque-arrow { color:#dcc994; font-size:1rem; }
-  .policy-plaque:hover { filter:brightness(1.14); transform:translateY(-2px); box-shadow:inset 0 1px 2px #c0d5b955,inset 0 -2px 4px #0008,0 6px 0 #0b1a14,0 12px 18px #13281d44; }
-  .policy-plaque:active { transform:translateY(3px); box-shadow:inset 0 2px 5px #0009,0 1px 0 #0b1a14; }
-  .onocra-price-policy button:focus-visible { outline:2px solid #b38a37; outline-offset:4px; }
-  .onocra-price-policy dialog { box-sizing:border-box; text-align:start; margin:auto; color:#26392e; background:#fbfaf5; border:1px solid #a6b4a5; border-radius:12px; width:min(44rem,calc(100% - 2rem)); max-width:calc(100% - 2rem); max-height:calc(100dvh - 2rem); padding:1rem 1.2rem; overflow:auto; box-shadow:0 20px 72px #0006; font:400 .82rem/1.42 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; text-transform:none; }
-  .onocra-price-policy dialog.policy-expanded { width:min(76rem,calc(100% - 2rem)); }
-  :global(html[data-theme="dark"]) .onocra-price-policy dialog, :global(html.dark) .onocra-price-policy dialog, :global(html[data-onocra-appearance="darker"]) .onocra-price-policy dialog { color:#f5f1e5;background:#24332d;border-color:#86998a; }
-  .onocra-price-policy dialog::backdrop { background:rgb(0 0 0 / .64); backdrop-filter:blur(2px); }
-  .policy-heading { display:flex; gap:1rem; align-items:start; justify-content:space-between; border-bottom:1px solid #859a874d; padding-bottom:.6rem; }
-  .policy-eyebrow { margin:0 0 .26rem; font-size:.66rem; font-weight:700; letter-spacing:.12em; opacity:.78; }
-  .onocra-price-policy h2 { font-size:1.2rem;font-weight:700; }
-  .onocra-price-policy dialog h2 { font:700 1.17rem/1.2 system-ui,sans-serif; margin:0; letter-spacing:-.02em; }
-  .onocra-price-policy h3 { margin-top:1rem;font-weight:650; }
-  .onocra-price-policy ul { list-style:disc;padding-inline-start:1.2rem;margin-block:.4rem; }
-  .onocra-price-policy li { margin-block:.25rem; }
-  .policy-summary-list { padding-top:.3rem; }
-  .policy-full-grid { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.15fr) minmax(0,1.15fr); gap:1rem; padding:.6rem 0 0; }
-  .policy-full-grid section+section { border-inline-start:1px solid #859a8740;padding-inline-start:1rem; }
-  .policy-full-grid h3 { font:700 .85rem/1.25 system-ui,sans-serif;margin:.18rem 0 .36rem; }
-  .policy-disclaimer { border-top:1px solid currentColor;margin-top:1rem;padding-top:.75rem;font-size:.9rem; }
-  dialog .policy-disclaimer { margin:.65rem 0 0;padding:.55rem 0 0;font-size:.74rem;line-height:1.4;border-color:#859a875c; }
-  .policy-actions { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-top:.75rem; }
-  .policy-control { border:1px solid #859a87; padding:.33rem .65rem; border-radius:.4rem; color:inherit;background:transparent;font:650 .78rem/1.25 system-ui,sans-serif;cursor:pointer;min-height:34px; }
-  .policy-control:hover { background:#859a8726; }
-  .policy-heading .policy-control { font-size:1.3rem;line-height:1;min-width:34px; }
-  .policy-switch { color:#fff9e8;background:#294a38;border-color:#294a38; }
-  .policy-switch:hover { background:#3a604b; }
-  @media(max-width:780px){.policy-full-grid{grid-template-columns:1fr;gap:.5rem}.policy-full-grid section+section{border-inline-start:0;padding-inline-start:0;border-top:1px solid #859a8740;padding-top:.45rem}.onocra-price-policy dialog{padding:.85rem;max-height:calc(100dvh - 1rem)}}
-  @media(prefers-reduced-motion:reduce){.policy-plaque{transition:none}.policy-plaque:hover,.policy-plaque:active{transform:none}}
+  .onocra-price-policy[data-policy] {
+    text-align: center;
+    margin: 0.9rem 0 0.5rem;
+  }
+  .onocra-price-policy [hidden] {
+    display: none !important;
+  }
+  .b30-de {
+    display: none;
+  }
+  :global([data-phone-review-locale="de"]) .b30-en {
+    display: none;
+  }
+  :global([data-phone-review-locale="de"]) span.b30-de {
+    display: inline;
+  }
+  :global([data-phone-review-locale="de"]) div.b30-de {
+    display: block;
+  }
+  .policy-plaque {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.68rem;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 0.65rem 1rem;
+    color: #f4e9c9;
+    border: 1px solid #59715f;
+    border-radius: 10px;
+    background: linear-gradient(155deg, #354c40 0%, #1d3028 42%, #13231d 100%);
+    box-shadow:
+      inset 0 1px 2px #c0d5b955,
+      inset 0 -2px 4px #0008,
+      0 4px 0 #0b1a14,
+      0 8px 14px #13281d36;
+    font:
+      650 0.92rem/1.25 system-ui,
+      sans-serif;
+    letter-spacing: 0.015em;
+    text-shadow:
+      0 1px 1px #000,
+      0 -1px 0 #bac8a222;
+    cursor: pointer;
+    transition:
+      transform 0.16s,
+      box-shadow 0.16s,
+      filter 0.16s;
+  }
+  .policy-plaque-icon {
+    color: #d6b86e;
+    font:
+      700 1.25rem/1 Georgia,
+      serif;
+  }
+  .policy-plaque-arrow {
+    color: #dcc994;
+    font-size: 1rem;
+  }
+  .policy-plaque:hover {
+    filter: brightness(1.14);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 2px #c0d5b955,
+      inset 0 -2px 4px #0008,
+      0 6px 0 #0b1a14,
+      0 12px 18px #13281d44;
+  }
+  .policy-plaque:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 2px 5px #0009,
+      0 1px 0 #0b1a14;
+  }
+  .onocra-price-policy button:focus-visible {
+    outline: 2px solid #b38a37;
+    outline-offset: 4px;
+  }
+  .onocra-price-policy dialog {
+    box-sizing: border-box;
+    text-align: start;
+    margin: auto;
+    color: #26392e;
+    background: #fbfaf5;
+    border: 1px solid #a6b4a5;
+    border-radius: 12px;
+    width: min(44rem, calc(100% - 2rem));
+    max-width: calc(100% - 2rem);
+    max-height: calc(100dvh - 2rem);
+    padding: 1rem 1.2rem;
+    overflow: auto;
+    box-shadow: 0 20px 72px #0006;
+    font:
+      400 0.82rem/1.42 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    text-transform: none;
+  }
+  .onocra-price-policy dialog.policy-expanded {
+    width: min(76rem, calc(100% - 2rem));
+  }
+  :global(html[data-theme="dark"]) .onocra-price-policy dialog,
+  :global(html.dark) .onocra-price-policy dialog,
+  :global(html[data-onocra-appearance="darker"]) .onocra-price-policy dialog {
+    color: #f5f1e5;
+    background: #24332d;
+    border-color: #86998a;
+  }
+  .onocra-price-policy dialog::backdrop {
+    background: rgb(0 0 0 / 0.64);
+    backdrop-filter: blur(2px);
+  }
+  .policy-heading {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    justify-content: space-between;
+    border-bottom: 1px solid #859a874d;
+    padding-bottom: 0.6rem;
+  }
+  .policy-eyebrow {
+    margin: 0 0 0.26rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    opacity: 0.78;
+  }
+  .onocra-price-policy h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .onocra-price-policy dialog h2 {
+    font:
+      700 1.17rem/1.2 system-ui,
+      sans-serif;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .onocra-price-policy h3 {
+    margin-top: 1rem;
+    font-weight: 650;
+  }
+  .onocra-price-policy ul {
+    list-style: disc;
+    padding-inline-start: 1.2rem;
+    margin-block: 0.4rem;
+  }
+  .onocra-price-policy li {
+    margin-block: 0.25rem;
+  }
+  .policy-summary-list {
+    padding-top: 0.3rem;
+  }
+  .policy-full-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.15fr) minmax(
+        0,
+        1.15fr
+      );
+    gap: 1rem;
+    padding: 0.6rem 0 0;
+  }
+  .policy-full-grid section + section {
+    border-inline-start: 1px solid #859a8740;
+    padding-inline-start: 1rem;
+  }
+  .policy-full-grid h3 {
+    font:
+      700 0.85rem/1.25 system-ui,
+      sans-serif;
+    margin: 0.18rem 0 0.36rem;
+  }
+  .policy-disclaimer {
+    border-top: 1px solid currentColor;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  dialog .policy-disclaimer {
+    margin: 0.65rem 0 0;
+    padding: 0.55rem 0 0;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    border-color: #859a875c;
+  }
+  .policy-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .policy-control {
+    border: 1px solid #859a87;
+    padding: 0.33rem 0.65rem;
+    border-radius: 0.4rem;
+    color: inherit;
+    background: transparent;
+    font:
+      650 0.78rem/1.25 system-ui,
+      sans-serif;
+    cursor: pointer;
+    min-height: 34px;
+  }
+  .policy-control:hover {
+    background: #859a8726;
+  }
+  .policy-heading .policy-control {
+    font-size: 1.3rem;
+    line-height: 1;
+    min-width: 34px;
+  }
+  .policy-switch {
+    color: #fff9e8;
+    background: #294a38;
+    border-color: #294a38;
+  }
+  .policy-switch:hover {
+    background: #3a604b;
+  }
+  @media (max-width: 780px) {
+    .policy-full-grid {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .policy-full-grid section + section {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+      border-top: 1px solid #859a8740;
+      padding-top: 0.45rem;
+    }
+    .onocra-price-policy dialog {
+      padding: 0.85rem;
+      max-height: calc(100dvh - 1rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .policy-plaque {
+      transition: none;
+    }
+    .policy-plaque:hover,
+    .policy-plaque:active {
+      transform: none;
+    }
+  }
 </style>
