@@ -1,0 +1,34 @@
+name: Isolated T05 format repair
+
+on:
+  push:
+    branches:
+      - onocra/eai-t05-format-repair
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Format and check component
+        run: |
+          pnpm exec prettier --write src/components/DigitalParenting/EthicalAIPhase1.astro
+          pnpm exec prettier --check src/components/DigitalParenting/EthicalAIPhase1.astro
+          git diff -- src/components/DigitalParenting/EthicalAIPhase1.astro
+      - name: Export formatted component
+        run: |
+          echo 'FORMAT_RESULT_BEGIN'
+          base64 -w 76 src/components/DigitalParenting/EthicalAIPhase1.astro
+          echo 'FORMAT_RESULT_END'
