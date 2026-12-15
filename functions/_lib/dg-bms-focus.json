@@ -1,12 +1,7 @@
 {
   "schemaVersion": 1,
-  "policyId": "DG-BMS-FOCUS-V1",
+  "policyId": "DG-BMS-FOCUS-V2",
   "asOf": "2026-12-15",
-  "markets": [
-    "US",
-    "UK",
-    "DE"
-  ],
   "languages": [
     "en",
     "de"
@@ -79,7 +74,8 @@
       ],
       "publicationAllowed": false,
       "existingPeerPathwayId": "PG-SEC",
-      "curriculumApproach": "Reuse reviewed existing lessons; no duplication. New career orientation remains to be authored."
+      "curriculumApproach": "Reuse reviewed existing lessons; no duplication. New career orientation remains to be authored.",
+      "audienceScope": "worldwide"
     },
     {
       "id": "BMS-FOCUS-ROBOTICS",
@@ -131,7 +127,8 @@
       "publicationAllowed": false,
       "existingPeerPathwayId": null,
       "curriculumApproach": "New draft outline only. Robotics taxonomy, full bilingual lessons and peer pathway need validation before integration.",
-      "safety": "Simulation and conceptual activities only; no industrial equipment operation, bypassing safeguards or unsupervised physical exercises."
+      "safety": "Simulation and conceptual activities only; no industrial equipment operation, bypassing safeguards or unsupervised physical exercises.",
+      "audienceScope": "worldwide"
     }
   ],
   "providers": [
@@ -150,11 +147,15 @@
       "referralEnabled": false,
       "affiliateTracking": false,
       "publicationAllowed": false,
-      "regionalVerificationRequired": [
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
         "US",
         "UK",
         "DE"
-      ]
+      ],
+      "globalEvidenceUrl": "https://www.cisco.com/c/m/en_us/about/purpose/reporting-hub/community-resilience/digital-skills.html",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
     },
     {
       "id": "GOOGLE",
@@ -171,11 +172,15 @@
       "referralEnabled": false,
       "affiliateTracking": false,
       "publicationAllowed": false,
-      "regionalVerificationRequired": [
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
         "US",
         "UK",
         "DE"
-      ]
+      ],
+      "globalEvidenceUrl": "https://grow.google/intl/en_in/cybersecurity-course",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
     },
     {
       "id": "UR",
@@ -192,11 +197,15 @@
       "referralEnabled": false,
       "affiliateTracking": false,
       "publicationAllowed": false,
-      "regionalVerificationRequired": [
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
         "US",
         "UK",
         "DE"
-      ]
+      ],
+      "globalEvidenceUrl": "https://academy.universal-robots.com/",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
     },
     {
       "id": "ABB",
@@ -213,11 +222,31 @@
       "referralEnabled": false,
       "affiliateTracking": false,
       "publicationAllowed": false,
-      "regionalVerificationRequired": [
+      "audienceScope": "international-provider-eligibility-conditional",
+      "priorityEvidenceMarkets": [
         "US",
         "UK",
         "DE"
-      ]
+      ],
+      "globalEvidenceUrl": "https://www.abb.com/global/en/areas/robotics/services/training/online-learning",
+      "globalEvidenceCheckedOn": "2026-12-15",
+      "eligibilityPolicy": "Check official programme terms for the learner's location, age, language, fees, access restrictions and practical requirements; do not guarantee enrolment or local qualification recognition."
     }
-  ]
+  ],
+  "audienceScope": "worldwide",
+  "priorityEvidenceMarkets": [
+    "US",
+    "UK",
+    "DE"
+  ],
+  "accessPolicy": {
+    "countryRestriction": "none-by-ONOCRA-subject-to-applicable-law",
+    "countrySelection": "optional-context-only",
+    "outsidePriorityMarkets": "general career guidance; no unsupported local salary, licensing, employment or credential-recognition claims",
+    "institutionalProgression": "official provider links only after review; actual enrolment subject to provider country, age, language, fee, availability and practical prerequisites",
+    "languageScope": "English and German initially",
+    "personalDataTransfer": false,
+    "geoBlocking": false,
+    "scopeBoundary": "Part of global D&G and Digital Parenting audience policy DG-GLOBAL-V3; device pricing and buying comparisons remain US, UK and DE focused."
+  }
 }

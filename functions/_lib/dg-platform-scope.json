@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "policyId": "DG-GLOBAL-V3",
+  "effectiveDate": "2026-12-15",
+  "audienceScope": "worldwide",
+  "initialLanguages": [
+    "en",
+    "de"
+  ],
+  "priorityEvidenceMarkets": [
+    "US",
+    "UK",
+    "DE"
+  ],
+  "principle": "Global audience access is distinct from verified regional evidence and service eligibility.",
+  "areas": {
+    "diagnosticsGuides": "worldwide-general-guidance",
+    "digitalParenting": "worldwide-general-guidance",
+    "ethicalAI": "worldwide-education",
+    "bmsTraining": "worldwide-learning",
+    "peerGuidance": "worldwide-general-career-guidance",
+    "institutionalGateway": "worldwide-provider-eligibility-conditional",
+    "digitalParentingProducts": "worldwide-commercial-readiness-conditional"
+  },
+  "routing": {
+    "allOnocraVisitorsWelcome": true,
+    "directVisitorsWelcome": true,
+    "optionalCountryContext": true,
+    "sharedTrainingDestination": "D&G central training",
+    "productDestination": "Digital Parenting Hub",
+    "duplicateTrainingOrProductEngine": false
+  },
+  "regionalPolicy": {
+    "generalGuidanceOutsidePriorityMarkets": true,
+    "exactJurisdictionLabels": true,
+    "localEvidenceRequiredForSpecificClaims": true,
+    "localEmergencyAndReportingInformationRequiresVerification": true,
+    "unknownLocalEligibility": "explain limitations and direct learners to suitable local official resources"
+  },
+  "safeguards": {
+    "noCountryBasedAdmissionForGeneralGuidance": true,
+    "applicableLawAndProviderRestrictionsApply": true,
+    "essentialSafeguardingGuidanceFree": true,
+    "noChildAccountsOrAssessmentUploads": true,
+    "commercialActivationSeparate": true,
+    "referralDataTransfer": false,
+    "independentRecommendations": true
+  },
+  "unchanged": {
+    "devicePricingAndComparisons": [
+      "US",
+      "UK",
+      "DE"
+    ],
+    "existingPublicationAndCommercialGates": true
+  },
+  "status": "policy-approved-by-user-implementation-pending"
+}
