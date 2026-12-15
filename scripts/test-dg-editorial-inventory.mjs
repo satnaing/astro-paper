@@ -98,3 +98,11 @@ assert.equal(rows.filter(r=>r.kind==="Prospective institution").length,4);
 const focusPage=await call(origin+"?kind=Prospective+institution",{headers});
 assert.equal(focusPage.status,200);
 assert.match(await focusPage.text(),/4 matches/);
+
+assert.equal(focus.audienceScope,"worldwide");
+assert.deepEqual(focus.priorityEvidenceMarkets,["US","UK","DE"]);
+assert.equal(focus.accessPolicy.geoBlocking,false);
+assert.equal(focus.accessPolicy.countrySelection,"optional-context-only");
+assert.equal(focus.accessPolicy.personalDataTransfer,false);
+assert.ok(focus.pathways.every(p=>p.audienceScope==="worldwide"));
+assert.ok(focus.providers.every(p=>p.audienceScope==="international-provider-eligibility-conditional" && p.referralEnabled===false));
