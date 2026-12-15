@@ -56,12 +56,12 @@ assert.ok(controls.reservations.every(r=>r.activation==="disabled" && r.adSlot==
 assert.equal(controls.services.length,2);
 assert.equal(controls.handoffs.length,2);
 const dp=controls.handoffs.find(r=>r.id==="DP-PRODUCTS");
-const eai=controls.handoffs.find(r=>r.id==="EAI-TRAINING");
+const eaiControl=controls.handoffs.find(r=>r.id==="EAI-TRAINING");
 assert.equal(dp.plannedDownloadableProducts,6);
-assert.equal(eai.plannedFreeCourses,4);
-assert.equal(eai.plannedPaidCourses,2);
-assert.equal(eai.courseIds.length,6);
-assert.equal(eai.duplicateCourseCreation,false);
+assert.equal(eaiControl.plannedFreeCourses,4);
+assert.equal(eaiControl.plannedPaidCourses,2);
+assert.equal(eaiControl.courseIds.length,6);
+assert.equal(eaiControl.duplicateCourseCreation,false);
 assert.ok([...controls.services,...controls.handoffs].every(r=>r.publicationAllowed===false));
 assert.equal(rows.filter(r=>r.kind==="Institutional reservation").length,6);
 assert.equal(rows.filter(r=>r.kind==="Service control").length,2);
