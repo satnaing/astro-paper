@@ -652,6 +652,61 @@ function ctsReadingData(d: Device) {
                     status: "lab",
                   });
               }
+              // B67.03: retain explicitly scoped independent test-unit references
+              // for missing non-variant specifications, never as local specifications.
+              if (
+                !primary &&
+                !references.length &&
+                !measurements.length &&
+                !ctsVariant.has(key) &&
+                !ctsMeasured.has(key)
+              ) {
+                const recovered = new Set<string>();
+                for (const e of f.candidates || []) {
+                  const raw = e.raw || {};
+                  const value = ctsFieldText(key, e.value);
+                  const url = safeURL(raw.source || raw["Source URL"]);
+                  const scope = String(
+                    raw.sourceScope ||
+                      raw["Source scope"] ||
+                      raw.Scope ||
+                      raw.evidenceKind ||
+                      ""
+                  );
+                  const limit = String(raw.limit || raw.Limit || "");
+                  const status = String(raw.status || raw.originalStatus || "");
+                  if (
+                    !url ||
+                    !ctsPresent(value) ||
+                    !/test|tested|reviewed/i.test(scope + " " + limit) ||
+                    !/independent|notebookcheck/i.test(scope) ||
+                    !/unit|variant|configuration/i.test(scope + " " + limit) ||
+                    /conflict|exception|not located|not verified|undisclosed/i.test(
+                      status
+                    ) ||
+                    !limit
+                  )
+                    continue;
+                  const host = new URL(url).hostname;
+                  if (
+                    !["notebookcheck.net", "phonearena.com"].some(
+                      domain => host === domain || host.endsWith("." + domain)
+                    )
+                  )
+                    continue;
+                  const identity = value + "|" + url + "|" + scope;
+                  if (recovered.has(identity)) continue;
+                  recovered.add(identity);
+                  measurements.push({
+                    value,
+                    source: url,
+                    scope,
+                    limit,
+                    status: "lab",
+                    recoveredB6703: true,
+                  });
+                }
+              }
               return {
                 key,
                 gl: ctsGLKeys.has(key),
@@ -7838,6 +7893,8 @@ const pgSideItems: {
         price: "Published price-configuration reference",
         research: "Research reference · not publication-validated",
         lab: "Independent test observation · test unit only",
+        labResearch:
+          "Independent research candidate · test unit only · not approved",
         scope: "Source scope",
         limit: "Limitation",
         more: "Further research references retained in database",
@@ -7849,7 +7906,8 @@ const pgSideItems: {
         vm: "VM non-price criteria linked",
         priceMethod:
           "VM price criteria use the separate price evidence and comparison engine; indicative references are not approved price scores.",
-        evidenceOnly: "Reference coverage, not verified completeness or a rating.",
+        evidenceOnly:
+          "Reference coverage, not verified completeness or a rating.",
         noPrimary: "Verified local specification not established",
       },
       de: {
@@ -7860,6 +7918,8 @@ const pgSideItems: {
         price: "Veröffentlichte Preiskonfiguration",
         research: "Recherchereferenz · nicht zur Veröffentlichung validiert",
         lab: "Unabhängiger Testwert · nur Testgerät",
+        labResearch:
+          "Unabhängiger Recherchekandidat · nur Testgerät · nicht freigegeben",
         scope: "Quellenbereich",
         limit: "Einschränkung",
         more: "Weitere Recherchereferenzen in der Datenbank",
@@ -7871,7 +7931,8 @@ const pgSideItems: {
         vm: "Verknüpfte VM-Kriterien ohne Preis",
         priceMethod:
           "VM-Preiskriterien nutzen separate Preisnachweise und die Vergleichslogik; Richtpreise sind keine genehmigten Preiswertungen.",
-        evidenceOnly: "Referenzabdeckung, keine bestätigte Vollständigkeit oder Wertung.",
+        evidenceOnly:
+          "Referenzabdeckung, keine bestätigte Vollständigkeit oder Wertung.",
         noPrimary: "Geprüfte lokale Spezifikation nicht nachgewiesen",
       },
     };
@@ -7944,7 +8005,9 @@ const pgSideItems: {
               : e.status === "research"
                 ? ui.research
                 : e.status === "lab"
-                  ? ui.lab
+                  ? e.recoveredB6703
+                    ? ui.labResearch
+                    : ui.lab
                   : ui.sourceMarket;
         const meta = make("small", "pg-cts-status", status);
         if (e.scope) meta.append(" · " + e.scope);
@@ -7974,8 +8037,7 @@ const pgSideItems: {
             if (f.primary) showEvidence(dd, f.primary);
             else if (!present(f))
               dd.append(make("span", "pg-cts-missing", ui.missing));
-            else
-              dd.append(make("small", "pg-cts-status", ui.noPrimary));
+            else dd.append(make("small", "pg-cts-status", ui.noPrimary));
             for (const ref of f.references) showEvidence(dd, ref);
             for (const lab of f.measurements) showEvidence(dd, lab);
             if (f.additional)

@@ -37,6 +37,10 @@ jobs:
           const {chromium}=require('playwright');
           const out=path.join(process.env.RUNNER_TEMP,'b6701-report');
           const expected={Apple:21,Samsung:75,Google:12,Xiaomi:24,Motorola:4,Nothing:11};
+          const db=JSON.parse(fs.readFileSync('src/data/phones/ONOCRA_CTS_V2_Candidate.json','utf8'));
+          const models=new Map(db.models.map(m=>[m.modelId,m]));
+          const variant=new Set(['chipset','ram','storage','sim','network']);
+          const measured=new Set(['cpuTest','gpuTest','sustained','cameraTest','videoTest','enduranceTest','fullChargeTest']);
           (async()=>{
             const browser=await chromium.launch({headless:true});
             try{
@@ -48,7 +52,7 @@ jobs:
                 const cards=await page.locator('[data-card][data-cts-reading]').evaluateAll(xs=>xs.map(x=>({id:x.dataset.model,brand:x.dataset.brand,markets:JSON.parse(x.dataset.ctsReading)})));
                 assert.equal(cards.length,147);
                 assert.equal(new Set(cards.map(c=>c.id)).size,147);
-                const counts={},audit=[];
+                const counts={},audit=[],review=[],recovered=[];
                 for(const card of cards){
                   counts[card.brand]=(counts[card.brand]||0)+1;
                   assert.deepEqual(Object.keys(card.markets).sort(),['DE','UK','US']);
@@ -61,12 +65,31 @@ jobs:
                     assert.equal(new Set(fields.map(f=>f.key)).size,26);
                     assert.equal(fields.filter(f=>f.gl).length,24);
                     assert.equal(new Set(fields.flatMap(f=>f.vm)).size,11);
+                    for(const f of fields){
+                      const newRefs=f.measurements.filter(e=>e.recoveredB6703===true);
+                      if(newRefs.length){
+                        assert.ok(!variant.has(f.key)&&!measured.has(f.key)&&!f.primary&&!f.references.length);
+                        for(const e of newRefs){
+                          assert.equal(e.status,'lab');
+                          assert.ok(e.limit&&e.scope);
+                          const host=new URL(e.source).hostname;
+                          assert.ok(['notebookcheck.net','phonearena.com'].some(d=>host===d||host.endsWith('.'+d)));
+                        }
+                        recovered.push({model:card.id,brand:card.brand,market,field:f.key,references:newRefs});
+                      }
+                      if(f.primary||f.references.length||f.measurements.length)continue;
+                      const saved=(models.get(card.id)?.observations||[]).filter(e=>e.field===f.key&&e.value!=null&&String(e.value).trim());
+                      const matching=saved.filter(e=>e.market===market||e.raw?.targetMarkets?.includes(market));
+                      review.push({model:card.id,brand:card.brand,market,field:f.key,lane:measured.has(f.key)?'independent-test':'specification',variantSensitive:variant.has(f.key),status:saved.length?'candidate-review-required':'no-candidate-in-CTS',candidateCount:saved.length,marketTaggedCount:matching.length,candidates:saved});
+                    }
                     audit.push({model:card.id,brand:card.brand,market,referenceFields:fields.filter(f=>f.primary||f.references.length||f.measurements.length).length,missingFields:fields.filter(f=>!f.primary&&!f.references.length&&!f.measurements.length).map(f=>f.key)});
                   }
                 }
                 assert.deepEqual(counts,expected);
                 assert.equal(audit.length,441);
                 fs.writeFileSync(path.join(out,lang+'-coverage.json'),JSON.stringify(audit,null,2));
+                fs.writeFileSync(path.join(out,lang+'-candidate-recovery.json'),JSON.stringify({recoveredFields:recovered.length,remainingFields:review.length,recovered,review},null,2));
+                assert.equal(review.length+audit.reduce((n,r)=>n+r.referenceFields,0),147*3*26);
                 for(const brand of Object.keys(expected)){
                   const card=page.locator('[data-card][data-brand="'+brand+'"]:visible').first();
                   await card.locator('[data-spec-box] > summary').click();
