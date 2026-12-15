@@ -1,0 +1,36 @@
+name: D&G library review evidence
+
+on:
+  pull_request:
+    paths:
+      - "scripts/extract-dg-library.py"
+      - "src/data/diagnosticsguides/library.json"
+      - "public/guides/library/documents/**"
+      - ".github/workflows/onocra-dg-library-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure PDF text utilities
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+      - name: Extract registered files without publishing
+        run: python3 scripts/extract-dg-library.py --output "${{ runner.temp }}/dg-library-review"
+      - name: Upload review bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ONOCRA-DG-library-review
+          path: ${{ runner.temp }}/dg-library-review/
+          if-no-files-found: error
+          retention-days: 7
