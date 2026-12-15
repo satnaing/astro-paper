@@ -26,8 +26,8 @@ const data = names.map((name) =>
 const build = (d) => buildKnowledgeIndex(d[0], d[1], d[2], d.slice(3, 8), d[8], d.slice(9));
 const index = build(data);
 const projection = publicAvailability(index);
-assert.equal(index.size, 462);
-assert.equal(Object.values(projection).flatMap(Object.values).length, 1249);
+assert.equal(index.size, 463);
+assert.equal(Object.values(projection).flatMap(Object.values).length, 1250);
 assert.equal(projection["digital-skills-ai/ai-prompting/ai-workflows"]["build-skills"], "review-pending");
 assert.equal(projection["phones/ios/setup-transfer"]["build-skills"], undefined);
 assert.equal(projection["not/a/topic"], undefined);
@@ -64,3 +64,6 @@ for(const v of progression){
   assert.equal(v.mappings.length,0);
   assert.ok([...index.values()].every(entry=>!entry.videoIds.has(v.id)));
 }
+
+assert.equal(projection["cybersecurity/cybersecurity-foundations/career-orientation"]["build-skills"],"review-pending");
+assert.ok(index.get("cybersecurity/cybersecurity-foundations/career-orientation").lessonIds.has("BMS-CS-CAREERS"));
