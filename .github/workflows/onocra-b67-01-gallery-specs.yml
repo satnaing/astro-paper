@@ -77,6 +77,22 @@ jobs:
             assert.ok(models.has(e.modelId));
             models.get(e.modelId).observations.push({field:e.field,value:e.value,market:null,raw:e});
           }
+          const supportG=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704G.json','utf8'));
+          const supportModels=new Map(supportG.map(e=>[e.modelId,e]));
+          assert.equal(supportModels.size,21);
+          assert.equal(supportG.filter(e=>e.brand==='Apple').length,14);
+          assert.equal(supportG.filter(e=>e.brand==='Samsung').length,7);
+          for(const e of supportG){
+            assert.equal(e.field,'support');
+            assert.equal(e.publicationApproved,false);
+            assert.equal(e.scoreApproved,false);
+            assert.equal(models.get(e.modelId)?.brand,e.brand);
+            const host=new URL(e.source).hostname;
+            const domain=e.brand==='Apple'?'apple.com':'samsung.com';
+            assert.ok(host===domain||host.endsWith('.'+domain));
+            assert.ok(e.limit&&e.checkedAt);
+            models.get(e.modelId).observations.push({field:e.field,value:e.value,market:null,raw:e});
+          }
           const variant=new Set(['chipset','ram','storage','sim','network']);
           const measured=new Set(['cpuTest','gpuTest','sustained','cameraTest','videoTest','enduranceTest','fullChargeTest']);
           (async()=>{
@@ -112,6 +128,12 @@ jobs:
                       const video=fields.find(f=>f.key==='videoCapability');
                       assert.ok(video,'Missing video field '+card.id);
                       assert.ok(video.references.some(e=>e.source===supplementalSpec.source&&e.status==='research')||video.primary,'Missing source-linked video reference '+card.id+' '+market);
+                    }
+                    const supportSpec=supportModels.get(card.id);
+                    if(supportSpec){
+                      const support=fields.find(f=>f.key==='support');
+                      assert.ok(support,'Missing support field '+card.id);
+                      assert.ok(support.references.some(e=>e.source===supportSpec.source&&e.status==='research')||support.primary,'Missing support reference '+card.id+' '+market);
                     }
                     for(const f of fields){
                       const newRefs=f.measurements.filter(e=>e.recoveredB6703===true);
