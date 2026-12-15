@@ -12,10 +12,12 @@ interface Props {
 }
 const { isGerman, step5Path } = Astro.props;
 const lang = isGerman ? "de" : "en";
-const t = (en: string, de: string) => isGerman ? de : en;
-const titles = Object.fromEntries([digital, support, networking, security].flatMap(c =>
-  c.lessons.flatMap(l => l.topicKeys.map(key => [key, l.title[lang]]))
-));
+const t = (en: string, de: string) => (isGerman ? de : en);
+const titles = Object.fromEntries(
+  [digital, support, networking, security].flatMap(c =>
+    c.lessons.flatMap(l => l.topicKeys.map(key => [key, l.title[lang]]))
+  )
+);
 const profileData = careers.pathways.map(p => ({
   id: p.id,
   title: p.title[lang],
@@ -34,18 +36,52 @@ const payload = {
   topicTitles: titles,
 };
 const context = [
-  { id: "market", title: t("Where are you exploring opportunities?", "Wo möchten Sie Möglichkeiten erkunden?"), options: [
-    ["US", t("United States", "USA")], ["UK", t("United Kingdom", "Vereinigtes Königreich")], ["DE", t("Germany", "Deutschland")], ["other", t("Other", "Anderes Land")], ["unsure", t("Not sure", "Unsicher")],
-  ] },
-  { id: "goal", title: t("Your current goal", "Ihr aktuelles Ziel"), options: [
-    ["explore", t("Explore options", "Möglichkeiten erkunden")], ["first-job", t("First job", "Erste Arbeitsstelle")], ["career-change", t("Career change", "Berufswechsel")], ["workplace-skills", t("Workplace skills", "Berufliche Kompetenzen")], ["qualification", t("Qualification", "Qualifikation")], ["unsure", t("Not sure", "Unsicher")],
-  ] },
-  { id: "weeklyHours", title: t("Available weekly study time", "Wöchentliche Lernzeit"), options: [
-    ["under-2", t("Under 2 hours", "Unter 2 Stunden")], ["2-5", t("2–5 hours", "2–5 Stunden")], ["6-plus", t("6 or more hours", "6 oder mehr Stunden")], ["unsure", t("Not sure", "Unsicher")],
-  ] },
-  { id: "budget", title: t("Learning budget", "Lernbudget"), options: [
-    ["free-only", t("Free resources first", "Zunächst kostenlose Angebote")], ["low-cost", t("Low-cost options", "Kostengünstige Angebote")], ["flexible", t("Flexible", "Flexibel")], ["unsure", t("Not sure", "Unsicher")],
-  ] },
+  {
+    id: "market",
+    title: t(
+      "Where are you exploring opportunities?",
+      "Wo möchten Sie Möglichkeiten erkunden?"
+    ),
+    options: [
+      ["US", t("United States", "USA")],
+      ["UK", t("United Kingdom", "Vereinigtes Königreich")],
+      ["DE", t("Germany", "Deutschland")],
+      ["other", t("Other", "Anderes Land")],
+      ["unsure", t("Not sure", "Unsicher")],
+    ],
+  },
+  {
+    id: "goal",
+    title: t("Your current goal", "Ihr aktuelles Ziel"),
+    options: [
+      ["explore", t("Explore options", "Möglichkeiten erkunden")],
+      ["first-job", t("First job", "Erste Arbeitsstelle")],
+      ["career-change", t("Career change", "Berufswechsel")],
+      ["workplace-skills", t("Workplace skills", "Berufliche Kompetenzen")],
+      ["qualification", t("Qualification", "Qualifikation")],
+      ["unsure", t("Not sure", "Unsicher")],
+    ],
+  },
+  {
+    id: "weeklyHours",
+    title: t("Available weekly study time", "Wöchentliche Lernzeit"),
+    options: [
+      ["under-2", t("Under 2 hours", "Unter 2 Stunden")],
+      ["2-5", t("2–5 hours", "2–5 Stunden")],
+      ["6-plus", t("6 or more hours", "6 oder mehr Stunden")],
+      ["unsure", t("Not sure", "Unsicher")],
+    ],
+  },
+  {
+    id: "budget",
+    title: t("Learning budget", "Lernbudget"),
+    options: [
+      ["free-only", t("Free resources first", "Zunächst kostenlose Angebote")],
+      ["low-cost", t("Low-cost options", "Kostengünstige Angebote")],
+      ["flexible", t("Flexible", "Flexibel")],
+      ["unsure", t("Not sure", "Unsicher")],
+    ],
+  },
 ];
 ---
 
@@ -60,76 +96,177 @@ const context = [
   hidden
 >
   <header class="peer-explorer-intro">
-    <p class="peer-kicker">ONOCRA · {t("Peer career guidance", "Berufsorientierung")}</p>
-    <h3 id="peer-explorer-title">{t("Explore your next learning pathway", "Entdecken Sie Ihren nächsten Lernweg")}</h3>
-    <p>{t("Interactive editorial preview — not a published career assessment. Explore interests, identify learning needs and plan a possible next step.", "Interaktive redaktionelle Vorschau – keine veröffentlichte Berufsberatung. Interessen erkunden, Lernbedarf erkennen und einen möglichen nächsten Schritt planen.")}</p>
-    <p class="peer-note">{t("This explorer is not an aptitude test, employment prediction or qualification decision. Answers are processed in this component in your browser. It does not save or send them. No name, date of birth, contact details or income required.", "Diese Orientierungshilfe ist kein Eignungstest, keine Beschäftigungsprognose und keine Zulassungsentscheidung. Antworten werden in dieser Komponente im Browser verarbeitet, nicht gespeichert oder versendet. Name, Geburtsdatum, Kontaktdaten und Einkommen werden nicht benötigt.")}</p>
+    <p class="peer-kicker">
+      ONOCRA · {t("Peer career guidance", "Berufsorientierung")}
+    </p>
+    <h3 id="peer-explorer-title">
+      {
+        t(
+          "Explore your next learning pathway",
+          "Entdecken Sie Ihren nächsten Lernweg"
+        )
+      }
+    </h3>
+    <p>
+      {
+        t(
+          "Interactive editorial preview — not a published career assessment. Explore interests, identify learning needs and plan a possible next step.",
+          "Interaktive redaktionelle Vorschau – keine veröffentlichte Berufsberatung. Interessen erkunden, Lernbedarf erkennen und einen möglichen nächsten Schritt planen."
+        )
+      }
+    </p>
+    <p class="peer-note">
+      {
+        t(
+          "This explorer is not an aptitude test, employment prediction or qualification decision. Answers are processed in this component in your browser. It does not save or send them. No name, date of birth, contact details or income required.",
+          "Diese Orientierungshilfe ist kein Eignungstest, keine Beschäftigungsprognose und keine Zulassungsentscheidung. Antworten werden in dieser Komponente im Browser verarbeitet, nicht gespeichert oder versendet. Name, Geburtsdatum, Kontaktdaten und Einkommen werden nicht benötigt."
+        )
+      }
+    </p>
   </header>
 
   <fieldset class="peer-fieldset">
     <legend>{t("1 · Before you begin", "1 · Vor dem Beginn")}</legend>
-    <label for="peer-adult">{t("Are you aged 18 or over?", "Sind Sie mindestens 18 Jahre alt?")}</label>
+    <label for="peer-adult"
+      >{
+        t("Are you aged 18 or over?", "Sind Sie mindestens 18 Jahre alt?")
+      }</label
+    >
     <select id="peer-adult" autocomplete="off">
       <option value="">{t("Choose an answer", "Antwort auswählen")}</option>
       <option value="yes">{t("Yes", "Ja")}</option>
       <option value="no">{t("No", "Nein")}</option>
-      <option value="unsure">{t("Prefer not to say / unsure", "Keine Angabe / unsicher")}</option>
+      <option value="unsure"
+        >{t("Prefer not to say / unsure", "Keine Angabe / unsicher")}</option
+      >
     </select>
-    <p id="peer-general" class="peer-note" role="status">{t("For younger learners, general digital skills information is available. Explore it with a trusted adult or qualified adviser.", "Jüngere Lernende können allgemeine Informationen zu digitalen Kompetenzen mit einer Vertrauensperson oder Fachberatung erkunden.")}</p>
+    <p id="peer-general" class="peer-note" role="status">
+      {
+        t(
+          "For younger learners, general digital skills information is available. Explore it with a trusted adult or qualified adviser.",
+          "Jüngere Lernende können allgemeine Informationen zu digitalen Kompetenzen mit einer Vertrauensperson oder Fachberatung erkunden."
+        )
+      }
+    </p>
   </fieldset>
 
   <div id="peer-adult-fields" hidden>
     <fieldset class="peer-fieldset" disabled>
-      <legend>{t("2 · Your learning context (optional)", "2 · Ihr Lernkontext (freiwillig)")}</legend>
+      <legend
+        >{
+          t(
+            "2 · Your learning context (optional)",
+            "2 · Ihr Lernkontext (freiwillig)"
+          )
+        }</legend
+      >
       <div class="peer-context">
-        {context.map(q => (
-          <div class="peer-question">
-            <label for={"peer-" + q.id}>{q.title}</label>
-            <select id={"peer-" + q.id} autocomplete="off">
-              <option value="">{t("Not answered", "Nicht beantwortet")}</option>
-              {q.options.map(([value, label]) => <option value={value}>{label}</option>)}
-            </select>
-          </div>
-        ))}
+        {
+          context.map(q => (
+            <div class="peer-question">
+              <label for={"peer-" + q.id}>{q.title}</label>
+              <select id={"peer-" + q.id} autocomplete="off">
+                <option value="">
+                  {t("Not answered", "Nicht beantwortet")}
+                </option>
+                {q.options.map(([value, label]) => (
+                  <option value={value}>{label}</option>
+                ))}
+              </select>
+            </div>
+          ))
+        }
       </div>
     </fieldset>
     <fieldset class="peer-fieldset" disabled>
-      <legend>{t("3 · What interests you?", "3 · Was interessiert Sie?")}</legend>
-      <p>{t("Answer at least four of the six items. A pathway needs all three relevant interest answers to be compared. Blank answers are unknown, not zero.", "Beantworten Sie mindestens vier der sechs Fragen. Für einen Vergleich müssen alle drei relevanten Interessen eines Lernwegs beantwortet sein. Leere Antworten gelten als unbekannt, nicht als null.")}</p>
-      {method.questions.interests.options.map(q => (
-        <div class="peer-question peer-rating">
-          <label for={"peer-interest-" + q.id}>{q.label[lang]}</label>
-          <select id={"peer-interest-" + q.id} data-peer-interest={q.id} autocomplete="off">
-            <option value="">{t("Not answered", "Nicht beantwortet")}</option>
-            {method.questions.interests.scale.map(s => <option value={s.value}>{s.label[lang]}</option>)}
-          </select>
-        </div>
-      ))}
+      <legend
+        >{t("3 · What interests you?", "3 · Was interessiert Sie?")}</legend
+      >
+      <p>
+        {
+          t(
+            "Answer at least four of the six items. A pathway needs all three relevant interest answers to be compared. Blank answers are unknown, not zero.",
+            "Beantworten Sie mindestens vier der sechs Fragen. Für einen Vergleich müssen alle drei relevanten Interessen eines Lernwegs beantwortet sein. Leere Antworten gelten als unbekannt, nicht als null."
+          )
+        }
+      </p>
+      {
+        method.questions.interests.options.map(q => (
+          <div class="peer-question peer-rating">
+            <label for={"peer-interest-" + q.id}>{q.label[lang]}</label>
+            <select
+              id={"peer-interest-" + q.id}
+              data-peer-interest={q.id}
+              autocomplete="off"
+            >
+              <option value="">{t("Not answered", "Nicht beantwortet")}</option>
+              {method.questions.interests.scale.map(s => (
+                <option value={s.value}>{s.label[lang]}</option>
+              ))}
+            </select>
+          </div>
+        ))
+      }
     </fieldset>
     <fieldset class="peer-fieldset" disabled>
-      <legend>{t("4 · Your current skills (optional)", "4 · Ihre aktuellen Kompetenzen (freiwillig)")}</legend>
-      <p>{t("Self-reported skills identify possible learning needs; they do not lower interest rankings.", "Selbsteingeschätzte Kompetenzen zeigen möglichen Lernbedarf; sie senken nicht die Interessenrangfolge.")}</p>
-      {method.questions.skills.options.map(q => (
-        <div class="peer-question peer-rating">
-          <label for={"peer-skill-" + q.id}>{q.label[lang]}</label>
-          <select id={"peer-skill-" + q.id} data-peer-skill={q.id} autocomplete="off">
-            <option value="">{t("Not answered", "Nicht beantwortet")}</option>
-            {method.questions.skills.scale.map(s => <option value={s.value}>{s.label[lang]}</option>)}
-          </select>
-        </div>
-      ))}
+      <legend
+        >{
+          t(
+            "4 · Your current skills (optional)",
+            "4 · Ihre aktuellen Kompetenzen (freiwillig)"
+          )
+        }</legend
+      >
+      <p>
+        {
+          t(
+            "Self-reported skills identify possible learning needs; they do not lower interest rankings.",
+            "Selbsteingeschätzte Kompetenzen zeigen möglichen Lernbedarf; sie senken nicht die Interessenrangfolge."
+          )
+        }
+      </p>
+      {
+        method.questions.skills.options.map(q => (
+          <div class="peer-question peer-rating">
+            <label for={"peer-skill-" + q.id}>{q.label[lang]}</label>
+            <select
+              id={"peer-skill-" + q.id}
+              data-peer-skill={q.id}
+              autocomplete="off"
+            >
+              <option value="">{t("Not answered", "Nicht beantwortet")}</option>
+              {method.questions.skills.scale.map(s => (
+                <option value={s.value}>{s.label[lang]}</option>
+              ))}
+            </select>
+          </div>
+        ))
+      }
     </fieldset>
     <div class="peer-actions">
-      <button type="button" id="peer-evaluate" class="peer-primary">{t("Explore my learning pathways", "Meine Lernwege erkunden")}</button>
-      <button type="button" id="peer-clear" class="peer-secondary">{t("Clear my answers", "Antworten löschen")}</button>
+      <button type="button" id="peer-evaluate" class="peer-primary"
+        >{t("Explore my learning pathways", "Meine Lernwege erkunden")}</button
+      >
+      <button type="button" id="peer-clear" class="peer-secondary"
+        >{t("Clear my answers", "Antworten löschen")}</button
+      >
     </div>
   </div>
   <div id="peer-result" class="peer-result" hidden>
-    <h4 id="peer-result-heading" tabindex="-1">{t("Your exploration results", "Ihre Orientierungsergebnisse")}</h4>
+    <h4 id="peer-result-heading" tabindex="-1">
+      {t("Your exploration results", "Ihre Orientierungsergebnisse")}
+    </h4>
     <p id="peer-result-status" role="status"></p>
     <div id="peer-result-cards" class="peer-cards"></div>
     <p id="peer-result-context" class="peer-note"></p>
-    <p class="peer-note">{t("No course enrolment, accredited qualification, salary or employment is promised. Verify entry requirements and costs directly before choosing any provider. No advertising influences these results.", "Es werden weder Kurseinschreibung, akkreditierter Abschluss, Gehalt noch Beschäftigung zugesichert. Prüfen Sie Zugangsvoraussetzungen und Kosten direkt beim Anbieter. Werbung beeinflusst diese Ergebnisse nicht.")}</p>
+    <p class="peer-note">
+      {
+        t(
+          "No course enrolment, accredited qualification, salary or employment is promised. Verify entry requirements and costs directly before choosing any provider. No advertising influences these results.",
+          "Es werden weder Kurseinschreibung, akkreditierter Abschluss, Gehalt noch Beschäftigung zugesichert. Prüfen Sie Zugangsvoraussetzungen und Kosten direkt beim Anbieter. Werbung beeinflusst diese Ergebnisse nicht."
+        )
+      }
+    </p>
   </div>
 </section>
 
@@ -143,16 +280,21 @@ const context = [
     topicKeys: string[];
   };
   type Profile = {
-    id: string; title: string; summary: string;
-    foundations: string[]; firstProject: string; possibleProgression: string;
+    id: string;
+    title: string;
+    summary: string;
+    foundations: string[];
+    firstProject: string;
+    possibleProgression: string;
   };
   const initPeer = () => {
     const panel = document.querySelector<HTMLElement>("[data-peer-explorer]");
     if (!panel || panel.dataset.peerReady === "true") return;
     panel.dataset.peerReady = "true";
     const de = panel.dataset.peerLanguage === "de";
-    const t = (en: string, german: string) => de ? german : en;
-    const el = <T extends HTMLElement>(id: string) => panel.querySelector<T>("#" + id);
+    const t = (en: string, german: string) => (de ? german : en);
+    const el = <T extends HTMLElement>(id: string) =>
+      panel.querySelector<T>("#" + id);
     const adult = el<HTMLSelectElement>("peer-adult");
     const fields = el<HTMLElement>("peer-adult-fields");
     const general = el<HTMLElement>("peer-general");
@@ -160,11 +302,24 @@ const context = [
     const cards = el<HTMLElement>("peer-result-cards");
     const status = el<HTMLElement>("peer-result-status");
     const context = el<HTMLElement>("peer-result-context");
-    if (!adult || !fields || !general || !result || !cards || !status || !context) return;
+    if (
+      !adult ||
+      !fields ||
+      !general ||
+      !result ||
+      !cards ||
+      !status ||
+      !context
+    )
+      return;
     let data;
-    try { data = JSON.parse(panel.dataset.peerPayload || ""); }
-    catch { return; }
-    const value = (id: string) => el<HTMLSelectElement>("peer-" + id)?.value || "";
+    try {
+      data = JSON.parse(panel.dataset.peerPayload || "");
+    } catch {
+      return;
+    }
+    const value = (id: string) =>
+      el<HTMLSelectElement>("peer-" + id)?.value || "";
     const clearResult = () => {
       result.hidden = true;
       cards.replaceChildren();
@@ -172,22 +327,28 @@ const context = [
       context.textContent = "";
     };
     const clearFields = () => {
-      fields.querySelectorAll<HTMLSelectElement>("select").forEach(s => { s.value = ""; });
+      fields.querySelectorAll<HTMLSelectElement>("select").forEach(s => {
+        s.value = "";
+      });
       clearResult();
     };
     const updateAdult = () => {
       const allowed = adult.value === "yes";
       fields.hidden = !allowed;
-      fields.querySelectorAll<HTMLFieldSetElement>("fieldset").forEach(f => { f.disabled = !allowed; });
+      fields.querySelectorAll<HTMLFieldSetElement>("fieldset").forEach(f => {
+        f.disabled = !allowed;
+      });
       general.hidden = allowed;
       if (!allowed) clearFields();
     };
     const readRatings = (attribute: string) => {
       const out: Record<string, number> = {};
-      fields.querySelectorAll<HTMLSelectElement>("[" + attribute + "]").forEach(s => {
-        const id = s.getAttribute(attribute);
-        if (id && s.value !== "") out[id] = Number(s.value);
-      });
+      fields
+        .querySelectorAll<HTMLSelectElement>("[" + attribute + "]")
+        .forEach(s => {
+          const id = s.getAttribute(attribute);
+          if (id && s.value !== "") out[id] = Number(s.value);
+        });
       return out;
     };
     const node = (tag: string, text: string, className?: string) => {
@@ -197,10 +358,16 @@ const context = [
       return n;
     };
     const skillName = (id: string): string => {
-      const q = data.method.questions.skills.options.find((s: {id: string}) => s.id === id);
+      const q = data.method.questions.skills.options.find(
+        (s: { id: string }) => s.id === id
+      );
       return q?.label?.[de ? "de" : "en"] || id;
     };
-    const appendList = (parent: HTMLElement, heading: string, items: string[]) => {
+    const appendList = (
+      parent: HTMLElement,
+      heading: string,
+      items: string[]
+    ) => {
       if (!items.length) return;
       parent.append(node("h5", heading));
       const list = document.createElement("ul");
@@ -209,70 +376,163 @@ const context = [
     };
     const render = () => {
       clearResult();
-      if (adult.value !== "yes") { updateAdult(); return; }
-      const outcome = evaluatePeer({
-        adult: true,
-        market: value("market"),
-        goal: value("goal"),
-        weeklyHours: value("weeklyHours"),
-        budget: value("budget"),
-        interests: readRatings("data-peer-interest"),
-        skills: readRatings("data-peer-skill"),
-      }, data.method);
+      if (adult.value !== "yes") {
+        updateAdult();
+        return;
+      }
+      const outcome = evaluatePeer(
+        {
+          adult: true,
+          market: value("market"),
+          goal: value("goal"),
+          weeklyHours: value("weeklyHours"),
+          budget: value("budget"),
+          interests: readRatings("data-peer-interest"),
+          skills: readRatings("data-peer-skill"),
+        },
+        data.method
+      );
       result.hidden = false;
       if (outcome.status === "insufficient-interest-information") {
-        status.textContent = t("Please answer at least four interest questions.", "Bitte beantworten Sie mindestens vier Interessenfragen.");
+        status.textContent = t(
+          "Please answer at least four interest questions.",
+          "Bitte beantworten Sie mindestens vier Interessenfragen."
+        );
       } else if (outcome.status !== "explore-options") {
-        status.textContent = t("No pathway could be compared from these answers. You can explore broadly or answer more interest questions; this is not a negative aptitude result.", "Aus diesen Antworten konnte kein Lernweg verglichen werden. Erkunden Sie weitere Möglichkeiten oder beantworten Sie mehr Interessenfragen; dies ist kein negatives Eignungsergebnis.");
+        status.textContent = t(
+          "No pathway could be compared from these answers. You can explore broadly or answer more interest questions; this is not a negative aptitude result.",
+          "Aus diesen Antworten konnte kein Lernweg verglichen werden. Erkunden Sie weitere Möglichkeiten oder beantworten Sie mehr Interessenfragen; dies ist kein negatives Eignungsergebnis."
+        );
       } else {
-        status.textContent = t("These are interest-based options to explore, not a prediction. Equal interest results share the same rank. Unanswered interests are not treated as low interest.", "Dies sind interessenbasierte Möglichkeiten, keine Prognose. Gleiche Interessenergebnisse teilen denselben Rang. Unbeantwortete Interessen gelten nicht als geringes Interesse.");
+        status.textContent = t(
+          "These are interest-based options to explore, not a prediction. Equal interest results share the same rank. Unanswered interests are not treated as low interest.",
+          "Dies sind interessenbasierte Möglichkeiten, keine Prognose. Gleiche Interessenergebnisse teilen denselben Rang. Unbeantwortete Interessen gelten nicht als geringes Interesse."
+        );
         (outcome.ranked as ResultRow[]).forEach(row => {
-          const p = (data.profiles as Profile[]).find(profile => profile.id === row.pathwayId);
+          const p = (data.profiles as Profile[]).find(
+            profile => profile.id === row.pathwayId
+          );
           if (!p) return;
           const card = document.createElement("article");
           card.className = "peer-card";
-          card.append(node("p", t("Interest group ", "Interessengruppe ") + row.rank, "peer-rank"));
+          card.append(
+            node(
+              "p",
+              t("Interest group ", "Interessengruppe ") + row.rank,
+              "peer-rank"
+            )
+          );
           card.append(node("h4", p.title), node("p", p.summary));
           appendList(card, t("Foundations", "Grundlagen"), p.foundations);
-          appendList(card, t("Possible learning needs", "Möglicher Lernbedarf"), row.learningNeeds.map(skillName));
-          appendList(card, t("Skills not yet assessed", "Noch nicht eingeschätzte Kompetenzen"), row.unknownSkills.map(skillName));
-          card.append(node("h5", t("First practice project", "Erstes Übungsprojekt")), node("p", p.firstProject));
-          card.append(node("h5", t("Possible progression", "Mögliche Weiterentwicklung")), node("p", p.possibleProgression));
+          appendList(
+            card,
+            t("Possible learning needs", "Möglicher Lernbedarf"),
+            row.learningNeeds.map(skillName)
+          );
+          appendList(
+            card,
+            t(
+              "Skills not yet assessed",
+              "Noch nicht eingeschätzte Kompetenzen"
+            ),
+            row.unknownSkills.map(skillName)
+          );
+          card.append(
+            node("h5", t("First practice project", "Erstes Übungsprojekt")),
+            node("p", p.firstProject)
+          );
+          card.append(
+            node("h5", t("Possible progression", "Mögliche Weiterentwicklung")),
+            node("p", p.possibleProgression)
+          );
           const links = document.createElement("ul");
           row.topicKeys.forEach(key => {
             const [area, category, issue] = key.split("/");
             const title = data.topicTitles[key];
             if (!area || !category || !issue || !title) return;
-            const url = new URL(panel.dataset.peerStep5 || "/guides/step-5/", window.location.origin);
+            const url = new URL(
+              panel.dataset.peerStep5 || "/guides/step-5/",
+              window.location.origin
+            );
             if (url.origin !== window.location.origin) return;
-            url.search = new URLSearchParams({ zone: "build-skills", area, category, issue }).toString();
+            url.search = new URLSearchParams({
+              zone: "build-skills",
+              area,
+              category,
+              issue,
+            }).toString();
             const a = document.createElement("a");
             a.href = url.pathname + url.search;
             a.dataset.astroReload = "";
-            a.textContent = title + t(" (planned training)", " (geplante Schulung)");
+            a.textContent =
+              title + t(" (planned training)", " (geplante Schulung)");
             const li = document.createElement("li");
-            li.append(a); links.append(li);
+            li.append(a);
+            links.append(li);
           });
-          if (links.childElementCount) card.append(node("h5", t("Build My Skills — preview pathway", "Kompetenzen aufbauen – Lernwegvorschau")), links);
+          if (links.childElementCount)
+            card.append(
+              node(
+                "h5",
+                t(
+                  "Build My Skills — preview pathway",
+                  "Kompetenzen aufbauen – Lernwegvorschau"
+                )
+              ),
+              links
+            );
           cards.append(card);
         });
-        const time = outcome.studySuggestion === "short-sessions"
-          ? t("Try short study sessions.", "Versuchen Sie kurze Lerneinheiten.")
-          : outcome.studySuggestion === "regular-weekly-practice"
-            ? t("Plan regular weekly practice.", "Planen Sie regelmäßige wöchentliche Übungen.")
-            : outcome.studySuggestion === "extended-practice"
-              ? t("Allow time for practice and review.", "Planen Sie Zeit für Übungen und Wiederholung ein.")
-              : t("Choose a realistic study schedule.", "Wählen Sie einen realistischen Lernplan.");
-        const budget = outcome.budgetSuggestion === "free-resources-first"
-          ? t("Start with free learning resources.", "Beginnen Sie mit kostenlosen Lernangeboten.")
-          : t("Compare verified total costs before enrolment.", "Vergleichen Sie geprüfte Gesamtkosten vor einer Anmeldung.");
-        const regional = outcome.market === "US"
-          ? t("For the US, verify local entry requirements and issuer recognition.", "Für die USA örtliche Zugangsvoraussetzungen und Anerkennung prüfen.")
-          : outcome.market === "UK"
-            ? t("UK routes vary by nation; confirm the relevant local requirements.", "Die Wege im Vereinigten Königreich unterscheiden sich je Landesteil; prüfen Sie die örtlichen Voraussetzungen.")
-            : outcome.market === "DE"
-              ? t("In Germany, distinguish formal vocational training from vendor certificates.", "In Deutschland formale Berufsausbildung von Herstellerzertifikaten unterscheiden.")
-              : t("Verify requirements in the country where you plan to study or work.", "Prüfen Sie Voraussetzungen im Land, in dem Sie lernen oder arbeiten möchten.");
+        const time =
+          outcome.studySuggestion === "short-sessions"
+            ? t(
+                "Try short study sessions.",
+                "Versuchen Sie kurze Lerneinheiten."
+              )
+            : outcome.studySuggestion === "regular-weekly-practice"
+              ? t(
+                  "Plan regular weekly practice.",
+                  "Planen Sie regelmäßige wöchentliche Übungen."
+                )
+              : outcome.studySuggestion === "extended-practice"
+                ? t(
+                    "Allow time for practice and review.",
+                    "Planen Sie Zeit für Übungen und Wiederholung ein."
+                  )
+                : t(
+                    "Choose a realistic study schedule.",
+                    "Wählen Sie einen realistischen Lernplan."
+                  );
+        const budget =
+          outcome.budgetSuggestion === "free-resources-first"
+            ? t(
+                "Start with free learning resources.",
+                "Beginnen Sie mit kostenlosen Lernangeboten."
+              )
+            : t(
+                "Compare verified total costs before enrolment.",
+                "Vergleichen Sie geprüfte Gesamtkosten vor einer Anmeldung."
+              );
+        const regional =
+          outcome.market === "US"
+            ? t(
+                "For the US, verify local entry requirements and issuer recognition.",
+                "Für die USA örtliche Zugangsvoraussetzungen und Anerkennung prüfen."
+              )
+            : outcome.market === "UK"
+              ? t(
+                  "UK routes vary by nation; confirm the relevant local requirements.",
+                  "Die Wege im Vereinigten Königreich unterscheiden sich je Landesteil; prüfen Sie die örtlichen Voraussetzungen."
+                )
+              : outcome.market === "DE"
+                ? t(
+                    "In Germany, distinguish formal vocational training from vendor certificates.",
+                    "In Deutschland formale Berufsausbildung von Herstellerzertifikaten unterscheiden."
+                  )
+                : t(
+                    "Verify requirements in the country where you plan to study or work.",
+                    "Prüfen Sie Voraussetzungen im Land, in dem Sie lernen oder arbeiten möchten."
+                  );
         context.textContent = [time, budget, regional].join(" ");
       }
       el<HTMLElement>("peer-result-heading")?.focus();
@@ -281,11 +541,20 @@ const context = [
     fields.addEventListener("change", clearResult);
     el<HTMLButtonElement>("peer-evaluate")?.addEventListener("click", render);
     el<HTMLButtonElement>("peer-clear")?.addEventListener("click", () => {
-      clearFields(); adult.value = ""; updateAdult(); adult.focus();
+      clearFields();
+      adult.value = "";
+      updateAdult();
+      adult.focus();
     });
-    const reset = () => { clearFields(); adult.value = ""; updateAdult(); };
+    const reset = () => {
+      clearFields();
+      adult.value = "";
+      updateAdult();
+    };
     reset();
-    window.addEventListener("pageshow", event => { if (event.persisted && panel.isConnected) reset(); });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && panel.isConnected) reset();
+    });
   };
   initPeer();
   document.addEventListener("astro:page-load", initPeer);
@@ -298,8 +567,14 @@ const context = [
     font-size: 1rem;
     margin: 1rem 0;
   }
-  .peer-explorer [hidden], .peer-explorer[hidden] { display: none !important; }
-  .peer-explorer-intro, .peer-fieldset, .peer-card, .peer-result {
+  .peer-explorer [hidden],
+  .peer-explorer[hidden] {
+    display: none !important;
+  }
+  .peer-explorer-intro,
+  .peer-fieldset,
+  .peer-card,
+  .peer-result {
     border: 1px solid var(--dg-line, #849488);
     border-radius: 0.8rem;
     padding: 1rem;
@@ -307,29 +582,118 @@ const context = [
     background: var(--dg-surface, transparent);
     min-width: 0;
   }
-  .peer-kicker, .peer-rank { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
-  .peer-explorer h3 { font: 700 clamp(1.45rem, 2.8vw, 2rem)/1.25 Georgia, serif; }
-  .peer-explorer h4 { font-size: 1.15rem; font-weight: 700; }
-  .peer-explorer h5 { font-size: 1rem; font-weight: 700; margin: 0.8rem 0 0.25rem; }
-  .peer-explorer p { margin: 0.45rem 0; }
-  .peer-note { font-size: 0.9rem; }
-  .peer-fieldset legend { font-weight: 700; padding: 0 0.4rem; }
-  .peer-context, .peer-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.8rem; }
-  .peer-question { display: grid; gap: 0.4rem; min-width: 0; padding: 0.4rem 0; }
-  .peer-rating { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: center; border-bottom: 1px solid var(--dg-line, #849488); }
-  .peer-explorer label { font-weight: 600; }
-  .peer-explorer select { width: 100%; border: 1px solid var(--dg-line, #849488); border-radius: 0.45rem; padding: 0.6rem; background: var(--dg-raised, transparent); color: inherit; font: inherit; }
-  .peer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .peer-actions button { cursor: pointer; padding: 0.75rem 1rem; border: 1px solid #9cae9d; border-radius: 0.5rem; font-weight: 700; }
-  .peer-primary { background: #234b38; color: #fff; }
-  .peer-secondary { color: inherit; background: var(--dg-raised, transparent); }
-  .peer-explorer :is(button, select, a):focus-visible { outline: 3px solid #b49a61; outline-offset: 3px; }
-  .peer-cards :global(.peer-card) { border: 1px solid var(--dg-line, #849488); border-radius: 0.8rem; padding: 1rem; overflow-wrap: anywhere; background: var(--dg-surface, transparent); }
-  .peer-cards :global(h4), .peer-cards :global(h5) { font-weight: 700; margin: 0.65rem 0 0.25rem; }
-  .peer-cards :global(ul) { padding-inline-start: 1.2rem; list-style: disc; }
-  .peer-cards :global(a) { text-decoration: underline; text-underline-offset: 0.2em; }
-  .peer-cards :global(.peer-rank) { font-size: 0.8rem; font-weight: 700; }
+  .peer-kicker,
+  .peer-rank {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .peer-explorer h3 {
+    font:
+      700 clamp(1.45rem, 2.8vw, 2rem)/1.25 Georgia,
+      serif;
+  }
+  .peer-explorer h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .peer-explorer h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0.8rem 0 0.25rem;
+  }
+  .peer-explorer p {
+    margin: 0.45rem 0;
+  }
+  .peer-note {
+    font-size: 0.9rem;
+  }
+  .peer-fieldset legend {
+    font-weight: 700;
+    padding: 0 0.4rem;
+  }
+  .peer-context,
+  .peer-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .peer-question {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.4rem 0;
+  }
+  .peer-rating {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    border-bottom: 1px solid var(--dg-line, #849488);
+  }
+  .peer-explorer label {
+    font-weight: 600;
+  }
+  .peer-explorer select {
+    width: 100%;
+    border: 1px solid var(--dg-line, #849488);
+    border-radius: 0.45rem;
+    padding: 0.6rem;
+    background: var(--dg-raised, transparent);
+    color: inherit;
+    font: inherit;
+  }
+  .peer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .peer-actions button {
+    cursor: pointer;
+    padding: 0.75rem 1rem;
+    border: 1px solid #9cae9d;
+    border-radius: 0.5rem;
+    font-weight: 700;
+  }
+  .peer-primary {
+    background: #234b38;
+    color: #fff;
+  }
+  .peer-secondary {
+    color: inherit;
+    background: var(--dg-raised, transparent);
+  }
+  .peer-explorer :is(button, select, a):focus-visible {
+    outline: 3px solid #b49a61;
+    outline-offset: 3px;
+  }
+  .peer-cards :global(.peer-card) {
+    border: 1px solid var(--dg-line, #849488);
+    border-radius: 0.8rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+    background: var(--dg-surface, transparent);
+  }
+  .peer-cards :global(h4),
+  .peer-cards :global(h5) {
+    font-weight: 700;
+    margin: 0.65rem 0 0.25rem;
+  }
+  .peer-cards :global(ul) {
+    padding-inline-start: 1.2rem;
+    list-style: disc;
+  }
+  .peer-cards :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .peer-cards :global(.peer-rank) {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
   @media (max-width: 720px) {
-    .peer-context, .peer-cards, .peer-rating { grid-template-columns: 1fr; }
+    .peer-context,
+    .peer-cards,
+    .peer-rating {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -1,0 +1,56 @@
+---
+interface Props {
+  id: string;
+  zone: string;
+  anchor: string;
+  format: "horizontal" | "vertical";
+  isGerman: boolean;
+}
+const { id, zone, anchor, format, isGerman } = Astro.props;
+const t = (en: string, de: string) => isGerman ? de : en;
+---
+
+<aside
+  class:list={["institutional-reserve", "institutional-reserve--" + format]}
+  data-dg-institutional-reserve={id}
+  data-reservation-zone={zone}
+  data-reservation-anchor={anchor}
+  data-reservation-state="disabled"
+  aria-label={t("Inactive institutional advertising reservation", "Inaktive institutionelle Werbefläche")}
+  hidden
+>
+  <span class="reserve-kicker">{t("Reserved institutional advertising", "Reservierte institutionelle Werbefläche")}</span>
+  <strong class="reserve-id">{id}</strong>
+  <span class="reserve-copy">{t("Layout preview only · no advertising active", "Nur Layoutvorschau · keine Werbung aktiv")}</span>
+</aside>
+
+<style>
+  .institutional-reserve {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0.75rem 0;
+    padding: 0.8rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border: 1px dashed var(--dg-line, #849488);
+    border-radius: 0.65rem;
+    color: var(--dg-ink, inherit);
+    background: var(--dg-surface, transparent);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .institutional-reserve[hidden] { display: none !important; }
+  .institutional-reserve--horizontal { min-height: 100px; }
+  .institutional-reserve--vertical { width: 160px; min-height: 300px; margin: 0; }
+  .reserve-kicker { font-weight: 700; letter-spacing: 0.025em; }
+  .reserve-id { font-size: 1rem; }
+  .reserve-copy { font-size: 0.75rem; }
+  @media (max-width: 1099px) {
+    .institutional-reserve--vertical { display: none !important; }
+  }
+</style>
