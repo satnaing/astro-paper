@@ -765,10 +765,12 @@
       "digital-skills-ai",
       "it-support",
       "networking-wifi",
-      "cybersecurity"
+      "cybersecurity",
+      "robotics"
     ]
   },
   "areas": {
+    "robotics": ["robotics-foundations"],
     "phones": ["ios", "android"],
     "tablets": [
       "ipad",
@@ -864,6 +866,74 @@
     ]
   },
   "topicRecords": [
+    {
+      "key": "robotics/robotics-foundations/robotics-basics",
+      "area": "robotics",
+      "category": "robotics-foundations",
+      "issue": "robotics-basics",
+      "title": {
+        "en": "Robots, automation and physical AI",
+        "de": "Roboter, Automatisierung und physische KI"
+      },
+      "routes": ["build-skills"],
+      "status": "draft-review-required",
+      "resourceCandidates": [],
+      "knowledgeCandidates": [],
+      "videoIds": [],
+      "packId": null,
+      "courseId": "BMS:robotics/robotics-foundations/robotics-basics"
+    },
+    {
+      "key": "robotics/robotics-foundations/sensing-feedback",
+      "area": "robotics",
+      "category": "robotics-foundations",
+      "issue": "sensing-feedback",
+      "title": {
+        "en": "Sensors, actuators and feedback",
+        "de": "Sensoren, Aktoren und Rückkopplung"
+      },
+      "routes": ["build-skills"],
+      "status": "draft-review-required",
+      "resourceCandidates": [],
+      "knowledgeCandidates": [],
+      "videoIds": [],
+      "packId": null,
+      "courseId": "BMS:robotics/robotics-foundations/sensing-feedback"
+    },
+    {
+      "key": "robotics/robotics-foundations/simulation-logic",
+      "area": "robotics",
+      "category": "robotics-foundations",
+      "issue": "simulation-logic",
+      "title": {
+        "en": "Programming logic and simulated movement",
+        "de": "Programmierlogik und simulierte Bewegung"
+      },
+      "routes": ["build-skills"],
+      "status": "draft-review-required",
+      "resourceCandidates": [],
+      "knowledgeCandidates": [],
+      "videoIds": [],
+      "packId": null,
+      "courseId": "BMS:robotics/robotics-foundations/simulation-logic"
+    },
+    {
+      "key": "robotics/robotics-foundations/safety-careers",
+      "area": "robotics",
+      "category": "robotics-foundations",
+      "issue": "safety-careers",
+      "title": {
+        "en": "Industrial safety and further learning",
+        "de": "Industrielle Sicherheit und weiteres Lernen"
+      },
+      "routes": ["build-skills"],
+      "status": "draft-review-required",
+      "resourceCandidates": [],
+      "knowledgeCandidates": [],
+      "videoIds": [],
+      "packId": null,
+      "courseId": "BMS:robotics/robotics-foundations/safety-careers"
+    },
     {
       "key": "phones/ios/setup-transfer",
       "area": "phones",
@@ -9773,6 +9843,38 @@
     "smartphone-troubleshooting-master-matrix"
   ],
   "courses": [
+    {
+      "id": "BMS:robotics/robotics-foundations/robotics-basics",
+      "topicKey": "robotics/robotics-foundations/robotics-basics",
+      "status": "planned",
+      "lessonIds": ["BMS-RB-INTRO"],
+      "assessmentIds": ["BMS-RB-Q-INTRO"],
+      "publicationAllowed": false
+    },
+    {
+      "id": "BMS:robotics/robotics-foundations/sensing-feedback",
+      "topicKey": "robotics/robotics-foundations/sensing-feedback",
+      "status": "planned",
+      "lessonIds": ["BMS-RB-SENSORS"],
+      "assessmentIds": ["BMS-RB-Q-SENSORS"],
+      "publicationAllowed": false
+    },
+    {
+      "id": "BMS:robotics/robotics-foundations/simulation-logic",
+      "topicKey": "robotics/robotics-foundations/simulation-logic",
+      "status": "planned",
+      "lessonIds": ["BMS-RB-LOGIC"],
+      "assessmentIds": ["BMS-RB-Q-LOGIC"],
+      "publicationAllowed": false
+    },
+    {
+      "id": "BMS:robotics/robotics-foundations/safety-careers",
+      "topicKey": "robotics/robotics-foundations/safety-careers",
+      "status": "planned",
+      "lessonIds": ["BMS-RB-CAREERS"],
+      "assessmentIds": ["BMS-RB-Q-CAREERS"],
+      "publicationAllowed": false
+    },
     {
       "id": "BMS:digital-skills-ai/digital-foundations/devices-basics",
       "topicKey": "digital-skills-ai/digital-foundations/devices-basics",

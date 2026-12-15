@@ -16,7 +16,7 @@
       "DE"
     ],
     "access": "planned-free",
-    "taxonomyStatus": "proposed-not-connected"
+    "taxonomyStatus": "connected-draft-review-required"
   },
   "policy": {
     "safety": "Paper-based conceptual activities only; no physical equipment operation or bypassing safeguards.",
@@ -80,7 +80,9 @@
       "id": "BMS-RB-INTRO",
       "foundationModuleId": "RB-F01",
       "proposedTopicKey": "robotics/robotics-foundations/robotics-basics",
-      "topicKeys": [],
+      "topicKeys": [
+        "robotics/robotics-foundations/robotics-basics"
+      ],
       "title": {
         "en": "Robots, automation and physical AI",
         "de": "Roboter, Automatisierung und physische KI"
@@ -153,7 +155,9 @@
       "id": "BMS-RB-SENSORS",
       "foundationModuleId": "RB-F02",
       "proposedTopicKey": "robotics/robotics-foundations/sensing-feedback",
-      "topicKeys": [],
+      "topicKeys": [
+        "robotics/robotics-foundations/sensing-feedback"
+      ],
       "title": {
         "en": "Sensors, actuators and feedback",
         "de": "Sensoren, Aktoren und Rückkopplung"
@@ -225,7 +229,9 @@
       "id": "BMS-RB-LOGIC",
       "foundationModuleId": "RB-F03",
       "proposedTopicKey": "robotics/robotics-foundations/simulation-logic",
-      "topicKeys": [],
+      "topicKeys": [
+        "robotics/robotics-foundations/simulation-logic"
+      ],
       "title": {
         "en": "Programming logic and simulated movement",
         "de": "Programmierlogik und simulierte Bewegung"
@@ -299,7 +305,9 @@
       "id": "BMS-RB-CAREERS",
       "foundationModuleId": "RB-F04",
       "proposedTopicKey": "robotics/robotics-foundations/safety-careers",
-      "topicKeys": [],
+      "topicKeys": [
+        "robotics/robotics-foundations/safety-careers"
+      ],
       "title": {
         "en": "Industrial safety and further learning",
         "de": "Industrielle Sicherheit und weiteres Lernen"
@@ -370,12 +378,45 @@
       "requiresAccount": false
     }
   ],
-  "mappings": [],
+  "mappings": [
+    {
+      "topicKey": "robotics/robotics-foundations/robotics-basics",
+      "courseId": "BMS:robotics/robotics-foundations/robotics-basics",
+      "lessonId": "BMS-RB-INTRO",
+      "assessmentId": "BMS-RB-Q-INTRO",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "robotics/robotics-foundations/sensing-feedback",
+      "courseId": "BMS:robotics/robotics-foundations/sensing-feedback",
+      "lessonId": "BMS-RB-SENSORS",
+      "assessmentId": "BMS-RB-Q-SENSORS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "robotics/robotics-foundations/simulation-logic",
+      "courseId": "BMS:robotics/robotics-foundations/simulation-logic",
+      "lessonId": "BMS-RB-LOGIC",
+      "assessmentId": "BMS-RB-Q-LOGIC",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    },
+    {
+      "topicKey": "robotics/robotics-foundations/safety-careers",
+      "courseId": "BMS:robotics/robotics-foundations/safety-careers",
+      "lessonId": "BMS-RB-CAREERS",
+      "assessmentId": "BMS-RB-Q-CAREERS",
+      "status": "draft-review-required",
+      "publicationAllowed": false
+    }
+  ],
   "releaseGates": {
     "publicationAllowed": false,
     "independentReviewRequired": true,
     "translationReviewRequired": true,
-    "taxonomyIntegrationRequired": true,
+    "taxonomyIntegrationRequired": false,
     "videoReviewRequired": true
   }
 }

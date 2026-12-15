@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { buildEditorialInventory, buildOperationalControls, buildEaiHandoff, buildBmsFocus, buildPlatformScope, onRequest } from "../functions/admin/diagnosticsguides.js";
 
 const rows = buildEditorialInventory();
-assert.equal(rows.length, 376);
+assert.equal(rows.length, 380);
 assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
 assert.ok(rows.every((r) => r.gate === "Held"));
 assert.equal(rows.filter((r) => r.kind === "Video").length, 81);
 assert.equal(rows.filter((r) => r.kind === "Lesson").length, 61);
-assert.equal(rows.filter((r) => r.kind === "Course").length, 65);
+assert.equal(rows.filter((r) => r.kind === "Course").length, 69);
 assert.ok(rows.every((r) => !("url" in r) && !("assessment" in r)));
 const origin = "https://onocra.com/admin/diagnosticsguides";
 const token = "a".repeat(64);
@@ -29,7 +29,7 @@ const call = (url, options, e = env) => onRequest({ request: new Request(url, op
 const anon = await call(origin);
 assert.equal(anon.status, 401);
 assert.equal(dbReads, 0);
-assert.doesNotMatch(await anon.text(), /376|Editorial queue/);
+assert.doesNotMatch(await anon.text(), /380|Editorial queue/);
 assert.equal((await call(origin, { method: "POST", headers })).status, 405);
 assert.equal((await call("https://preview.pages.dev/admin/diagnosticsguides", { headers })).status, 404);
 assert.equal((await call(origin, { headers }, {})).status, 401);
@@ -132,7 +132,7 @@ for(const r of robotics.filter(r=>r.kind==="Lesson")){
   assert.equal(l.requiresAccount,false);
   assert.equal(l.practice.submission,"none");
   assert.equal(l.credit,"none");
-  assert.equal(l.topicKeys.length,0);
+  assert.deepEqual(l.topicKeys,[l.proposedTopicKey]);
   assert.ok(l.proposedTopicKey.startsWith("robotics/robotics-foundations/"));
   assert.ok(l.assessment.options.some(o=>o.id===l.assessment.correctOptionId));
   for(const field of [l.title,l.learn,l.practice.instructions,l.practice.selfCheck,l.assessment.question,l.assessment.explanation])assert.ok(field.en.trim()&&field.de.trim());
