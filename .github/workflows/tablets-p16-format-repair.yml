@@ -26,25 +26,40 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Format only P16 components
+      - name: Format affected source files until stable
         run: |
           set -euo pipefail
-          files=(src/components/Tablets/TabletComparisonJourney.astro src/components/Tablets/TabletsGalleryV1.astro)
-          pnpm exec prettier --write "${files[@]}"
+          files=(
+            src/components/Tablets/TabletComparisonJourney.astro
+            src/components/Tablets/TabletCriticalSpecs.astro
+            src/components/Tablets/TabletsGalleryV1.astro
+            src/data/appleRegionalData.ts
+            src/data/tablets/cts-v2-preview.json
+          )
+          for attempt in 1 2 3 4 5; do
+            echo "Formatting pass $attempt"
+            pnpm exec prettier --write "${files[@]}"
+            if pnpm exec prettier --check "${files[@]}"; then break; fi
+          done
           pnpm exec prettier --check "${files[@]}"
           git diff --check
+          git diff --stat
           git add -- "${files[@]}"
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "P16: format native tablet gallery and comparison components"
+            git commit -m "P16-F2: stabilize formatting of affected source files"
             git push origin HEAD:refs/heads/onocra/tablets-p16-native-journey
           fi
-      - name: Verify lint and full build
-        run: |
-          set -euo pipefail
-          pnpm run lint
-          pnpm run build
-      - name: Check repository formatting baseline
+      - name: Check full repository formatting
         if: always()
         run: pnpm run format:check
+      - name: Verify lint
+        if: always()
+        run: pnpm run lint
+      - name: Run full Astro build
+        if: always()
+        run: pnpm run build
+      - name: Verify SEO generated output
+        if: success()
+        run: node scripts/validate-seo-v1.mjs
