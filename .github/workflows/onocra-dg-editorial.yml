@@ -11,6 +11,9 @@ on:
       - "functions/admin/diagnosticsguides-quality.js"
       - "scripts/test-dg-editorial-quality.mjs"
       - "scripts/sql/dg-editorial-quality-v1.sql"
+      - "functions/admin/diagnosticsguides-release.js"
+      - "scripts/test-dg-editorial-release.mjs"
+      - "scripts/sql/dg-editorial-release-v1.sql"
       - "src/data/diagnosticsguides/**"
       - ".github/workflows/onocra-dg-editorial.yml"
   workflow_dispatch:
@@ -29,3 +32,4 @@ jobs:
       - run: node scripts/test-dg-editorial-inventory.mjs
       - run: node scripts/test-dg-editorial-audit.mjs
       - run: node scripts/test-dg-editorial-quality.mjs
+      - run: node scripts/test-dg-editorial-release.mjs
