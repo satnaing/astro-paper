@@ -60,6 +60,72 @@ async function checkContrast(locator, title) {
   process.stdout.write(title + ": " + results.length + " readable samples\n");
 }
 
+async function verifyCompactRail(page, selector, width, tag) {
+  const rail = page.locator("#oc-site-rail");
+  await rail.waitFor();
+  const metrics = await page.evaluate(selector => {
+    const rail = document.querySelector("#oc-site-rail");
+    const bounds = rail.getBoundingClientRect();
+    const visible = el => el.getClientRects().length > 0;
+    const buttons = [...rail.querySelectorAll("a, button")].filter(visible);
+    const overflow = buttons.flatMap(button => {
+      const box = button.getBoundingClientRect();
+      return [...button.querySelectorAll("img, svg, span")]
+        .filter(visible)
+        .filter(child => {
+          const b = child.getBoundingClientRect();
+          return b.left < box.left - 0.5 || b.right > box.right + 0.5;
+        })
+        .map(child => child.outerHTML.slice(0, 150));
+    });
+    const content = [...document.querySelectorAll(selector)].filter(visible);
+    return {
+      width: bounds.width,
+      gap: bounds.left - Math.max(...content.map(el => el.getBoundingClientRect().right)),
+      count: content.length,
+      overflow,
+      waTextVisible: visible(rail.querySelector("[data-oc-wa] span")),
+      askNamed: !!rail.querySelector("[data-oc-ask]").getAttribute("aria-label"),
+    };
+  }, selector);
+  assert.ok(metrics.count > 0, tag + " content boxes missing");
+  assert.ok(metrics.width <= (width < 900 ? 24 : 26) + 0.5, tag + " rail too wide");
+  assert.ok(metrics.gap >= 1, tag + " rail overlaps content: " + JSON.stringify(metrics));
+  assert.deepEqual(metrics.overflow, [], tag + " rail icon or label overflows");
+  assert.equal(metrics.waTextVisible, false, tag + " WhatsApp label visible");
+  assert.equal(metrics.askNamed, true, tag + " Ask accessible name missing");
+  process.stdout.write(tag + " rail width " + metrics.width + "px; clearance " + metrics.gap + "px\n");
+}
+
+async function verifyGalleryCards(page, tag) {
+  const apple = page.locator('[data-brand-section="Apple"] [data-shelf][data-track="refurbished"]');
+  await apple.locator("[data-card]:visible").first().waitFor();
+  const result = await apple.locator("[data-card]:visible").evaluateAll(cards => {
+    const rows = new Map();
+    const capacityLabels = [];
+    for (const card of cards) {
+      const rect = card.getBoundingClientRect();
+      const key = Math.round(rect.top);
+      const values = rows.get(key) || [];
+      values.push(rect.height);
+      rows.set(key, values);
+      const label = card.querySelector("[data-price-label]");
+      if (label && !label.hidden && /\b(?:GB|TB)\b/i.test(label.textContent)) {
+        capacityLabels.push(label.textContent.trim());
+      }
+    }
+    return { rows: [...rows.values()], capacityLabels, cards: cards.length };
+  });
+  assert.ok(result.cards >= 2, tag + " Apple refurbished shelf did not load");
+  assert.deepEqual(result.capacityLabels, [], tag + " card capacity still visible");
+  for (const row of result.rows) {
+    assert.ok(Math.max(...row) - Math.min(...row) <= 1, tag + " unequal card heights: " + row.join(", "));
+  }
+  process.stdout.write(tag + " Apple refurbished cards: " + result.cards + " aligned; no capacity in condition labels\n");
+  await apple.locator("[data-card]:visible").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(output, tag + "-apple-refurbished.png") });
+}
+
 async function verifyStep(page, expected, tag) {
   const root = page.locator("[data-tablet-journey]");
   const progress = root.locator(".flow-crumbs");
@@ -110,6 +176,8 @@ async function verifyStep(page, expected, tag) {
       await page.locator("[data-tablet-gallery]").waitFor();
       await setTheme(page, theme);
       const gallery = page.locator("[data-tablet-gallery]");
+      await verifyGalleryCards(page, tag);
+      await verifyCompactRail(page, "[data-tablet-gallery] .pg-card[data-card]", width, tag + " gallery");
       const card = gallery.locator("[data-card]:visible").first();
       await card.locator("details[data-spec-box] > summary").click();
       const reader = gallery.locator(".pg-reader-dialog[open]");
@@ -131,6 +199,7 @@ async function verifyStep(page, expected, tag) {
       const journey = page.locator("[data-tablet-journey]");
       await journey.locator('[data-act="journey"]').first().waitFor();
       await setTheme(page, theme);
+      await verifyCompactRail(page, "[data-tablet-journey] .flow-crumbs", width, tag + " comparison");
       const next = journey.locator('[data-act="next"]');
       await verifyStep(page, 1, tag);
       await journey.locator('[data-act="journey"][data-value="explore"]').click();

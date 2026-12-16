@@ -396,22 +396,84 @@ html:has([data-tablet-journey]) .ph-hub-header .hb-logo img {
   transform-origin: left center;
 }
 
-/* Make the actual site communication rail slimmer on tablet pages only.
-   Keep accessible names, links, focus states and the WhatsApp icon. */
+/* Cards keep an equal-height row, including cards without a qualifying price.
+   Capacity remains in the pricing evidence rather than the condition label. */
+.pg[data-tablet-gallery] .pg-grid {
+  align-items: stretch;
+}
+.pg[data-tablet-gallery] .pg-card[data-card]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+.pg[data-tablet-gallery] .pg-card[data-card] .pg-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.pg[data-tablet-gallery] .pg-card[data-card] .pg-model-price {
+  min-height: 34px;
+  align-items: start;
+}
+.pg[data-tablet-gallery] .pg-card[data-card] .pg-condition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(12px, auto);
+  align-items: baseline;
+  gap: 2px 4px;
+}
+.pg[data-tablet-gallery] .pg-card[data-card] .pg-condition strong {
+  margin-left: 0;
+  text-align: right;
+}
+.pg[data-tablet-gallery] .pg-card[data-card] .pg-condition small {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+.pg[data-tablet-gallery] .pg-card[data-card] .pg-decision-grid {
+  margin-top: auto;
+}
+
+/* Slim page-edge rail: preserve accessible names and all existing actions.
+   Keep a content gutter wider than the rail even at narrow breakpoints. */
+html:root:has([data-tablet-gallery], [data-tablet-journey]) {
+  --tg-edge-control: 26px;
+}
 html:root:has([data-tablet-gallery], [data-tablet-journey])
   body
   #oc-site-rail:not([hidden]) {
-  width: 32px !important;
-  gap: 4px !important;
+  right: 3px !important;
+  width: var(--tg-edge-control) !important;
+  gap: 3px !important;
 }
 html:root:has([data-tablet-gallery], [data-tablet-journey])
   body
   #oc-site-rail
   :is(a, button) {
-  width: 32px !important;
-  min-width: 32px !important;
-  min-height: 32px !important;
-  padding: 3px 1px !important;
+  width: var(--tg-edge-control) !important;
+  min-width: var(--tg-edge-control) !important;
+  max-width: var(--tg-edge-control) !important;
+  min-height: 26px !important;
+  gap: 1px !important;
+  padding: 2px 0 !important;
+  border-radius: 5px !important;
+  font-size: 9px !important;
+}
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  #oc-site-rail
+  [data-oc-ask]
+  img {
+  width: 19px !important;
+  height: 22px !important;
+}
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  #oc-site-rail
+  [data-oc-ask-label] {
+  max-width: 100%;
+  font-size: 7px !important;
+  letter-spacing: -0.2px !important;
+  line-height: 1.1 !important;
 }
 html:root:has([data-tablet-gallery], [data-tablet-journey])
   body
@@ -425,27 +487,48 @@ html:root:has([data-tablet-gallery], [data-tablet-journey])
   #oc-site-rail
   [data-oc-wa]
   svg {
-  width: 22px !important;
-  height: 22px !important;
+  width: 18px !important;
+  height: 18px !important;
 }
 html:root:has([data-tablet-gallery], [data-tablet-journey])
   body
   > #onocra-vertical-scroll-top {
-  width: 28px !important;
-  min-width: 28px !important;
-  max-width: 28px !important;
-  height: 48px !important;
-  min-height: 48px !important;
-  max-height: 48px !important;
-  padding: 2px !important;
+  right: 3px !important;
+  width: var(--tg-edge-control) !important;
+  min-width: var(--tg-edge-control) !important;
+  max-width: var(--tg-edge-control) !important;
+  height: 39px !important;
+  min-height: 39px !important;
+  max-height: 39px !important;
+  gap: 1px !important;
+  padding: 1px !important;
+  border-radius: 5px !important;
+}
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  > #onocra-vertical-scroll-top
+  .onocra-rail-top-arrow {
+  width: 18px !important;
+  height: 22px !important;
+  font-size: 15px !important;
+}
+html:root:has([data-tablet-gallery], [data-tablet-journey])
+  body
+  > #onocra-vertical-scroll-top
+  .onocra-rail-top-label {
+  font-size: 7px !important;
+  letter-spacing: -0.2px !important;
 }
 @media (max-width: 899px) {
+  html:root:has([data-tablet-gallery], [data-tablet-journey]) {
+    --tg-edge-control: 24px;
+  }
+  .pg[data-tablet-gallery] .pg-side {
+    padding-right: 34px;
+  }
   html:root:has([data-tablet-gallery], [data-tablet-journey])
     body
     > #onocra-vertical-scroll-top {
-    width: 26px !important;
-    min-width: 26px !important;
-    max-width: 26px !important;
     height: 28px !important;
     min-height: 28px !important;
     max-height: 28px !important;
@@ -453,26 +536,31 @@ html:root:has([data-tablet-gallery], [data-tablet-journey])
   html:root:has([data-tablet-gallery], [data-tablet-journey])
     body
     #oc-site-rail:not([hidden]) {
-    width: 26px !important;
     gap: 2px !important;
   }
   html:root:has([data-tablet-gallery], [data-tablet-journey])
     body
     #oc-site-rail
     :is(a, button) {
-    width: 26px !important;
-    min-width: 26px !important;
-    height: 28px !important;
-    min-height: 28px !important;
-    padding: 2px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 1px 0 !important;
+  }
+  html:root:has([data-tablet-gallery], [data-tablet-journey])
+    body
+    #oc-site-rail
+    [data-oc-ask]
+    img {
+    width: 17px !important;
+    height: 19px !important;
   }
   html:root:has([data-tablet-gallery], [data-tablet-journey])
     body
     #oc-site-rail
     [data-oc-wa]
     svg {
-    width: 18px !important;
-    height: 18px !important;
+    width: 17px !important;
+    height: 17px !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
