@@ -2595,7 +2595,12 @@ const schema = {
       html:not(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
         .dp
         :is(.dp-header, .dp-sidebar) {
-        background: linear-gradient(120deg, #fffaf0 0%, #fcfaf5 45%, #fbf7ed 100%);
+        background: linear-gradient(
+          120deg,
+          #fffaf0 0%,
+          #fcfaf5 45%,
+          #fbf7ed 100%
+        );
         color: var(--ink);
       }
       html:not(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
@@ -3580,16 +3585,59 @@ const schema = {
                   }
                 </p>
                 <ul>
-                  {[
-                    ["t01", t("Understanding AI — a foundation for parents", "KI verstehen – Grundlagen für Eltern"), 25],
-                    ["t02", t("An Introduction to Ethical Boundaries", "Eine Einführung in ethische Grenzen"), 35],
-                    ["t03", t("AI, homework and independent learning", "KI, Hausaufgaben und selbstständiges Lernen"), 35],
-                    ["t04", t("AI companions, cyberbullying and wellbeing", "KI-Begleiter, Cybermobbing und Wohlbefinden"), 40],
-                  ].map(([id, title, duration]) => (
-                    <li><a href={href("guides/") + "#ethical-ai-" + id} data-astro-reload>{title}</a> · {duration} min · {t("Free", "Kostenlos")}</li>
-                  ))}
+                  {
+                    [
+                      [
+                        "t01",
+                        t(
+                          "Understanding AI — a foundation for parents",
+                          "KI verstehen – Grundlagen für Eltern"
+                        ),
+                        25,
+                      ],
+                      [
+                        "t02",
+                        t(
+                          "An Introduction to Ethical Boundaries",
+                          "Eine Einführung in ethische Grenzen"
+                        ),
+                        35,
+                      ],
+                      [
+                        "t03",
+                        t(
+                          "AI, homework and independent learning",
+                          "KI, Hausaufgaben und selbstständiges Lernen"
+                        ),
+                        35,
+                      ],
+                      [
+                        "t04",
+                        t(
+                          "AI companions, cyberbullying and wellbeing",
+                          "KI-Begleiter, Cybermobbing und Wohlbefinden"
+                        ),
+                        40,
+                      ],
+                    ].map(([id, title, duration]) => (
+                      <li>
+                        <a
+                          href={href("guides/") + "#ethical-ai-" + id}
+                          data-astro-reload
+                        >
+                          {title}
+                        </a>{" "}
+                        · {duration} min · {t("Free", "Kostenlos")}
+                      </li>
+                    ))
+                  }
                 </ul>
-                <a class="dp-raised dp-green" href={href("guides/") + "#ethical-ai-t05-preview"} data-astro-reload>{t("Preview premium training", "Premiumkurs-Vorschau")} →</a>
+                <a
+                  class="dp-raised dp-green"
+                  href={href("guides/") + "#ethical-ai-t05-preview"}
+                  data-astro-reload
+                  >{t("Preview premium training", "Premiumkurs-Vorschau")} →</a
+                >
               </div>
             </details>
             <details
@@ -3745,18 +3793,37 @@ const schema = {
             </div>
           </div>
           <div class="dp-family-service">
-            <h3>{t("One connected family development service", "Ein gemeinsames Angebot zur Familienentwicklung")}</h3>
+            <h3>
+              {
+                t(
+                  "One connected family development service",
+                  "Ein gemeinsames Angebot zur Familienentwicklung"
+                )
+              }
+            </h3>
             <p>
               <span class="dp-wordmark" data-no-translate>
                 ONOCRA.<sup>TECH</sup>
               </span>{" "}
               × Seed &amp; Sapling
-              {t(
-                " — family conversations and the Family Digital Plan work together to build trust, healthy digital habits and independent judgement.",
-                " – Familiengespräche und der Familien-Medienplan fördern gemeinsam Vertrauen, gesunde digitale Gewohnheiten und selbstständiges Urteilen."
-              )}
+              {
+                t(
+                  " — family conversations and the Family Digital Plan work together to build trust, healthy digital habits and independent judgement.",
+                  " – Familiengespräche und der Familien-Medienplan fördern gemeinsam Vertrauen, gesunde digitale Gewohnheiten und selbstständiges Urteilen."
+                )
+              }
             </p>
-            <a class="dp-raised dp-green" href={href("guides/") + "?zone=read-learn"} data-astro-reload>{t("Continue to Diagnostics & Guides", "Weiter zu Diagnose & Ratgeber")} →</a>
+            <a
+              class="dp-raised dp-green"
+              href={href("guides/") + "?zone=read-learn"}
+              data-astro-reload
+              >{
+                t(
+                  "Continue to Diagnostics & Guides",
+                  "Weiter zu Diagnose & Ratgeber"
+                )
+              } →</a
+            >
           </div>
         </section>
         <section
@@ -3790,7 +3857,12 @@ const schema = {
                   href={href("guides/") + "#digital-parenting-source-archive"}
                   data-astro-reload
                 >
-                  {t("View this archive in D&G", "Dieses Archiv in D&G ansehen")} →
+                  {
+                    t(
+                      "View this archive in D&G",
+                      "Dieses Archiv in D&G ansehen"
+                    )
+                  } →
                 </a>
               </p>
               <p class="dp-date">
