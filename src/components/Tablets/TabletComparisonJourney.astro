@@ -355,6 +355,7 @@ const data = JSON.stringify({
       journey = "",
       profile = "",
       priorities = [],
+      priorityDetails = {},
       primary = byId.has(params.get("model")) ? params.get("model") : "",
       alternatives = [],
       scope = "mixed";
@@ -383,6 +384,199 @@ const data = JSON.stringify({
       ["storage", "Storage", "Speicher"],
       ["gaming", "Gaming", "Gaming"],
     ];
+    const detailOptions = {
+      price: [
+        {
+          id: "lowest-price",
+          en: "Lowest purchase cost",
+          de: "Niedrigster Kaufpreis",
+          fields: [],
+          tests: [],
+        },
+        {
+          id: "balanced-value",
+          en: "Balanced value",
+          de: "Ausgewogenes Preis-Leistungs-Verhältnis",
+          fields: ["GL:chipset", "GL:ram", "GL:storage"],
+          tests: [],
+        },
+        {
+          id: "long-term-value",
+          en: "Long-term value",
+          de: "Langfristiger Nutzen",
+          fields: ["GL:update_support", "additional:security_update_commitment"],
+          tests: [],
+        },
+      ],
+      battery: [
+        {
+          id: "everyday-battery",
+          en: "Everyday battery life",
+          de: "Akkulaufzeit im Alltag",
+          fields: ["GL:battery_capacity", "additional:rated_battery_endurance"],
+          tests: ["browse"],
+        },
+        {
+          id: "extended-battery",
+          en: "Long sessions & travel",
+          de: "Lange Nutzung und Reisen",
+          fields: ["GL:battery_capacity", "additional:rated_battery_endurance"],
+          tests: ["browse", "video", "gaming"],
+        },
+        {
+          id: "fast-charging",
+          en: "Faster charging",
+          de: "Schnelleres Laden",
+          fields: ["GL:charging_specs"],
+          tests: ["charge"],
+        },
+      ],
+      camera: [
+        {
+          id: "family-camera",
+          en: "Video calls & family use",
+          de: "Videoanrufe und Familie",
+          fields: ["GL:camera_equipment"],
+          tests: [],
+        },
+        {
+          id: "quality-camera",
+          en: "Photos & document scanning",
+          de: "Fotos und Dokumentenscans",
+          fields: ["GL:camera_equipment"],
+          tests: [],
+        },
+        {
+          id: "advanced-camera",
+          en: "Video recording & creative work",
+          de: "Videoaufnahmen und kreative Arbeit",
+          fields: ["GL:camera_equipment", "additional:video_modes"],
+          tests: [],
+        },
+      ],
+      ecosystem: [
+        {
+          id: "familiar-brand",
+          en: "Familiar brand & software",
+          de: "Vertraute Marke und Software",
+          fields: ["GL:software_features"],
+          tests: [],
+        },
+        {
+          id: "device-compatibility",
+          en: "Stylus & keyboard support",
+          de: "Stift- und Tastaturunterstützung",
+          fields: [
+            "additional:stylus_compatibility",
+            "additional:keyboard_trackpad",
+          ],
+          tests: [],
+        },
+        {
+          id: "open-brands",
+          en: "Open to other brands & devices",
+          de: "Offen für andere Marken und Geräte",
+          fields: ["GL:software_features", "additional:external_display"],
+          tests: [],
+        },
+      ],
+      display: [
+        {
+          id: "comfortable-reading",
+          en: "Comfortable reading & screen size",
+          de: "Angenehmes Lesen und Bildschirmgröße",
+          fields: ["additional:display_size", "additional:display_resolution"],
+          tests: [],
+        },
+        {
+          id: "smooth-display",
+          en: "Smooth scrolling & entertainment",
+          de: "Flüssiges Scrollen und Unterhaltung",
+          fields: ["GL:refresh_rate"],
+          tests: [],
+        },
+        {
+          id: "premium-display",
+          en: "Premium screen & brightness",
+          de: "Hochwertiges Display und Helligkeit",
+          fields: ["GL:display_technology", "additional:display_resolution"],
+          tests: ["bright"],
+        },
+      ],
+      longevity: [
+        {
+          id: "everyday-security",
+          en: "Everyday security",
+          de: "Sicherheit im Alltag",
+          fields: ["GL:security", "additional:security_update_commitment"],
+          tests: [],
+        },
+        {
+          id: "long-support",
+          en: "Long software support",
+          de: "Lange Software-Unterstützung",
+          fields: [
+            "GL:update_support",
+            "additional:security_update_commitment",
+          ],
+          tests: [],
+        },
+        {
+          id: "future-technology",
+          en: "Hardware for future use",
+          de: "Hardware für die zukünftige Nutzung",
+          fields: ["GL:chipset", "GL:ram", "GL:update_support"],
+          tests: [],
+        },
+      ],
+      storage: [
+        {
+          id: "essential-storage",
+          en: "Essential apps & files",
+          de: "Wichtige Apps und Dateien",
+          fields: ["GL:storage"],
+          tests: [],
+        },
+        {
+          id: "family-storage",
+          en: "Family, photos & media",
+          de: "Familie, Fotos und Medien",
+          fields: ["GL:storage"],
+          tests: [],
+        },
+        {
+          id: "large-storage",
+          en: "Large files & creative projects",
+          de: "Große Dateien und kreative Projekte",
+          fields: ["GL:storage", "GL:ram"],
+          tests: [],
+        },
+      ],
+      gaming: [
+        {
+          id: "everyday-performance",
+          en: "Everyday apps & casual games",
+          de: "Alltags-Apps und Gelegenheitsspiele",
+          fields: ["GL:chipset", "GL:ram"],
+          tests: ["cpu1"],
+        },
+        {
+          id: "balanced-performance",
+          en: "Multitasking & regular gaming",
+          de: "Multitasking und regelmäßiges Gaming",
+          fields: ["GL:chipset", "GL:ram", "GL:refresh_rate"],
+          tests: ["cpu2", "gpu"],
+        },
+        {
+          id: "advanced-performance",
+          en: "Demanding games & creative work",
+          de: "Anspruchsvolle Spiele und kreative Arbeit",
+          fields: ["GL:chipset", "GL:ram", "GL:refresh_rate"],
+          tests: ["cpu2", "gpu", "sustained", "gaming"],
+        },
+      ],
+    };
+    const singleDetail = new Set(["price", "storage", "gaming"]);
     const routes = [
       {
         id: "explore",
@@ -1341,27 +1535,40 @@ const data = JSON.stringify({
       const ranked = priorities
         .map((id, i) => {
           const label = pri.find(x => x[0] === id);
+          const selected = detailOptions[id].filter(d =>
+            (priorityDetails[id] || []).includes(d.id)
+          );
+          const fields = selected.length
+            ? [...new Set(selected.flatMap(d => d.fields))]
+            : pKeys[id] || [];
+          const tests = selected.length
+            ? [...new Set(selected.flatMap(d => d.tests))]
+            : id === "battery"
+              ? ["browse", "video", "gaming", "charge"]
+              : id === "gaming"
+                ? ["gpu", "sustained", "gaming"]
+                : id === "display"
+                  ? ["bright"]
+                  : [];
           const rows =
-            id === "price"
-              ? prices(a, b)
-              : exactRows(a, b, pKeys[id] || []) +
-                pairedTests(
-                  a,
-                  b,
-                  id === "battery"
-                    ? ["browse", "video", "gaming", "charge"]
-                    : id === "gaming"
-                      ? ["gpu", "sustained", "gaming"]
-                      : id === "display"
-                        ? ["bright"]
-                        : []
-                );
+            (id === "price" ? prices(a, b) : "") +
+            exactRows(a, b, fields) +
+            pairedTests(a, b, tests);
           return (
-            "<details><summary>" +
+            (selected.length ? "<details open>" : "<details>") +
+            "<summary>" +
             (i + 1) +
             ". " +
             E(t(label[1], label[2])) +
             "</summary>" +
+            (selected.length
+              ? '<p class="tj-priority-choice" data-priority-detail-summary="' +
+                E(id) +
+                '">' +
+                E(t("Selected focus: ", "Gewählter Schwerpunkt: ")) +
+                selected.map(d => E(t(d.en, d.de))).join(" · ") +
+                "</p>"
+              : "") +
             (rows ||
               "<p>" +
                 t(
@@ -1668,7 +1875,47 @@ const data = JSON.stringify({
               )
             )
             .join("") +
-          "</div>";
+          "</div>" +
+          (priorities.length
+            ? '<section class="tj-priority-details"><h2>' +
+              t("Refine your priorities", "Prioritäten präzisieren") +
+              '</h2><p class="tj-note">' +
+              t(
+                "Optional: choose the details that matter to you. They guide the evidence in your verdict without changing the scoring weights.",
+                "Optional: Wählen Sie wichtige Details. Sie bestimmen die Belege im Fazit, ohne die Bewertungsgewichte zu verändern."
+              ) +
+              "</p>" +
+              priorities
+                .map((id, index) => {
+                  const label = pri.find(p => p[0] === id);
+                  return (
+                    '<section class="tj-panel tj-priority-group" data-priority-group="' +
+                    E(id) +
+                    '"><h3>' +
+                    (index + 1) +
+                    ". " +
+                    E(t(label[1], label[2])) +
+                    '</h3><p class="tj-note">' +
+                    (singleDetail.has(id)
+                      ? t("Choose one", "Eine Option wählen")
+                      : t("Choose any that apply", "Mehrfachauswahl möglich")) +
+                    '</p><div class="tj-options">' +
+                    detailOptions[id]
+                      .map(d =>
+                        button(
+                          t(d.en, d.de),
+                          "priority-detail",
+                          id + ":" + d.id,
+                          (priorityDetails[id] || []).includes(d.id)
+                        )
+                      )
+                      .join("") +
+                    "</div></section>"
+                  );
+                })
+                .join("") +
+              "</section>"
+            : "");
         ok = priorities.length > 0;
       }
       if (step === 4) {
@@ -1872,15 +2119,32 @@ const data = JSON.stringify({
           journey = v;
           profile = "";
           priorities = [];
+          priorityDetails = {};
         }
       }
       if (act === "profile" && profileList().some(p => p[0] === v)) profile = v;
-      if (act === "priority")
-        priorities = priorities.includes(v)
-          ? priorities.filter(x => x !== v)
-          : priorities.length < 5
-            ? [...priorities, v]
-            : priorities;
+      if (act === "priority" && pri.some(p => p[0] === v)) {
+        if (priorities.includes(v)) {
+          priorities = priorities.filter(x => x !== v);
+          delete priorityDetails[v];
+        } else if (priorities.length < 5) {
+          priorities = [...priorities, v];
+        }
+      }
+      if (act === "priority-detail") {
+        const [id, detail] = v.split(":");
+        if (
+          priorities.includes(id) &&
+          detailOptions[id].some(d => d.id === detail)
+        ) {
+          const current = priorityDetails[id] || [];
+          priorityDetails[id] = current.includes(detail)
+            ? current.filter(d => d !== detail)
+            : singleDetail.has(id)
+              ? [detail]
+              : [...current, detail];
+        }
+      }
       if (act === "primary" && byId.has(v)) {
         primary = v;
         alternatives = alternatives.filter(
@@ -1929,6 +2193,10 @@ const data = JSON.stringify({
       if (act === "edit") step = 4;
       render();
       if (["next", "back", "edit"].includes(act)) $("#flow-heading").focus();
+      if (act === "priority" || act === "priority-detail")
+        Array.from(root.querySelectorAll('[data-act="' + act + '"]'))
+          .find(control => control.dataset.value === v)
+          ?.focus({ preventScroll: true });
       if (act === "journey" || act === "profile")
         root
           .querySelector('[data-act="' + act + '"][aria-pressed="true"]')
