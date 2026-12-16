@@ -395,7 +395,7 @@ const ctsSections = [
     ],
   },
   {
-    en: "Camera & video",
+    en: "Camera & Video",
     de: "Kamera und Video",
     groups: [
       ["cameraHardware", "Camera hardware", "Kamera-Hardware"],
@@ -403,7 +403,7 @@ const ctsSections = [
     ],
   },
   {
-    en: "Battery & charging",
+    en: "Battery & Charging",
     de: "Akku und Laden",
     groups: [
       ["battery", "Battery", "Akku"],
@@ -419,7 +419,7 @@ const ctsSections = [
     ],
   },
   {
-    en: "Software & security",
+    en: "Software & Security",
     de: "Software und Sicherheit",
     groups: [
       [
@@ -431,8 +431,8 @@ const ctsSections = [
     ],
   },
   {
-    en: "Design & connectivity",
-    de: "Design und Konnektivität",
+    en: "Design, Durability & Connectivity",
+    de: "Design, Robustheit und Konnektivität",
     groups: [
       ["designDurability", "Design and durability", "Design und Robustheit"],
       ["connectivity", "Connectivity", "Konnektivität"],
@@ -2767,6 +2767,28 @@ const pgSideItems: {
                   not shown as current. A converted overseas reference is for
                   conditional comparison only and is not a local offer or buy
                   link.
+                </p>
+              </div>
+            </details>
+            <details
+              id="gallery-specifications-policy"
+              class="pg-policy-capsule"
+            >
+              <summary>
+                <span aria-hidden="true">◇</span>
+                <strong>Specifications Policy</strong>
+                <span class="pg-policy-plus" aria-hidden="true">＋</span>
+              </summary>
+              <div class="pg-policy-text">
+                <p>
+                  Technology advancement references provide general guidance.
+                  Newer technology does not necessarily mean a better choice
+                  for everyone.
+                </p>
+                <p>
+                  ONOCRA uses documented manufacturer references and identifies
+                  regional and independent test limitations. A missing value is
+                  not a zero, a score or an indication of inferior quality.
                 </p>
               </div>
             </details>
@@ -8127,9 +8149,17 @@ const pgSideItems: {
         manufacturer: "Manufacturer / further specifications ↗",
         intro:
           "Manufacturer descriptions and separately labelled test or research references. Unavailable details are omitted; check the source for regional applicability.",
-        latest: "Latest available catalogue reference",
+        heading: "Specifications & Technology Advancement",
+        introduction:
+          "Discover what this model offers and compare it with documented current technology references.",
+        specification: "Specification",
+        thisModel: "This model",
+        advancement: "Current advancement",
+        noReference: "No eligible reference",
+        policyTitle: "Our Specifications Policy",
         latestNote:
-          "Where shown, a newer same-brand model with a recorded manufacturer reference is used for context, not as a market-wide maximum or a rating.",
+          "Current advancement refers to the latest documented same-brand catalogue example available for this market, not a market-wide maximum. Newer technology is not necessarily a better choice for everyone.",
+        policyLink: "Read our Specifications Policy",
         noEvidence:
           "No source-linked specifications are available for this market.",
       },
@@ -8148,9 +8178,17 @@ const pgSideItems: {
         manufacturer: "Hersteller / weitere technische Daten ↗",
         intro:
           "Herstellerangaben sowie separat gekennzeichnete Test- und Recherchereferenzen. Fehlende Angaben werden ausgelassen; bitte die regionale Gültigkeit anhand der Quelle prüfen.",
-        latest: "Neueste verfügbare Katalogreferenz",
+        heading: "Technische Daten & technologische Entwicklung",
+        introduction:
+          "Entdecken Sie die Ausstattung dieses Modells und vergleichen Sie sie mit dokumentierten aktuellen Technologiereferenzen.",
+        specification: "Technische Daten",
+        thisModel: "Dieses Modell",
+        advancement: "Aktueller Stand",
+        noReference: "Keine geeignete Referenz",
+        policyTitle: "Unsere Richtlinie für technische Daten",
         latestNote:
-          "Ein neueres Modell derselben Marke mit dokumentierter Herstellerreferenz dient, sofern vorhanden, nur zur Orientierung, nicht als Marktmaximum oder Wertung.",
+          "Der aktuelle Stand bezieht sich auf das jüngste dokumentierte Katalogbeispiel derselben Marke für diesen Markt, nicht auf ein Marktmaximum. Neuere Technologie ist nicht für alle die bessere Wahl.",
+        policyLink: "Unsere Richtlinie für technische Daten lesen",
         noEvidence:
           "Für diesen Markt liegen keine technischen Daten mit Quellenbeleg vor.",
       },
@@ -8177,13 +8215,20 @@ const pgSideItems: {
         a.rel = "noopener noreferrer";
         return a;
       };
-      const note = make("p", "pg-cts-intro", ui.intro);
       const present = f =>
         !!f.primary || f.references.length > 0 || f.measurements.length > 0;
       const references = latestCatalogueReferences(card, region.value);
-      const blocks = [];
+      const hadSections = !!list.querySelector("details[data-cts-section]");
+      const previousOpen = new Set(
+        Array.from(list.querySelectorAll("details[open]")).map(
+          detail => detail.dataset.ctsSection
+        )
+      );
+      const blocks = [
+        make("h3", "pg-cts-heading", ui.heading),
+        make("p", "pg-cts-introduction", ui.introduction),
+      ];
       let hasFacts = false;
-      let hasLatest = false;
       function showEvidence(parent, e) {
         const item = make("div", "pg-cts-evidence");
         item.append(make("span", "pg-cts-value", e.value));
@@ -8207,60 +8252,84 @@ const pgSideItems: {
           item.append(make("small", "pg-cts-limit", ui.limit + ": " + e.limit));
         parent.append(item);
       }
-      for (const section of payload.sections) {
+      for (const [index, section] of payload.sections.entries()) {
         const groups = section.groups.filter(group =>
           group.fields.some(present)
         );
         if (!groups.length) continue;
-        const sectionEl = make("section", "pg-cts-section");
-        sectionEl.append(make("h3", "pg-cts-section-title", section[lang]));
+        const sectionEl = make("details", "pg-cts-section");
+        sectionEl.dataset.ctsSection = String(index);
+        sectionEl.open = hadSections
+          ? previousOpen.has(String(index))
+          : !hasFacts;
+        const summary = make("summary", "pg-cts-section-title", section[lang]);
+        const table = make("table", "pg-cts-table");
+        table.setAttribute("aria-label", section[lang]);
+        const header = make("thead", "");
+        const headerRow = make("tr", "");
+        for (const label of [ui.specification, ui.thisModel, ui.advancement]) {
+          const th = make("th", "", label);
+          th.scope = "col";
+          headerRow.append(th);
+        }
+        header.append(headerRow);
+        table.append(header);
         for (const group of groups) {
-          const groupEl = make("section", "pg-cts-group");
-          groupEl.dataset.ctsGroup = group.id;
-          groupEl.append(make("h4", "pg-cts-group-title", group[lang]));
-          const dl = make("dl", "pg-cts-fields");
+          const body = make("tbody", "pg-cts-group");
+          body.dataset.ctsGroup = group.id;
           for (const f of group.fields.filter(present)) {
             hasFacts = true;
-            const row = make("div", "pg-cts-field");
+            const row = make("tr", "pg-cts-field");
             row.dataset.b67Field = f.key;
-            const dt = make("dt", "", f[lang]),
-              dd = make("dd", "");
-            if (f.primary) showEvidence(dd, f.primary);
-            for (const ref of f.references) showEvidence(dd, ref);
-            for (const lab of f.measurements) showEvidence(dd, lab);
+            const th = make("th", "", f[lang]);
+            th.scope = "row";
+            const value = make("td", "pg-cts-model");
+            if (f.primary) showEvidence(value, f.primary);
+            for (const ref of f.references) showEvidence(value, ref);
+            for (const lab of f.measurements) showEvidence(value, lab);
             if (f.additional)
-              dd.append(
+              value.append(
                 make("small", "pg-cts-limit", ui.more + ": " + f.additional)
               );
-            row.append(dt, dd);
             const latest = references.get(f.key);
-            if (latest && latest.year > Number(card.dataset.year)) {
-              hasLatest = true;
-              row.dataset.hasLatest = "true";
-              const context = make("dd", "pg-cts-latest");
+            const context = make("td", "pg-cts-advancement");
+            if (latest && latest.year >= Number(card.dataset.year)) {
               context.dataset.latestModel = latest.modelId;
-              context.append(
-                make("strong", "pg-cts-latest-title", ui.latest),
+              const highlight = make("div", "pg-cts-latest");
+              showEvidence(highlight, latest);
+              highlight.append(
                 make(
                   "small",
                   "pg-cts-status",
                   latest.model + " · " + latest.year
                 )
               );
-              showEvidence(context, latest);
-              row.append(context);
+              context.append(highlight);
+            } else {
+              const unavailable = make("span", "pg-cts-unavailable", "—");
+              unavailable.setAttribute("aria-label", ui.noReference);
+              context.append(unavailable);
             }
-            dl.append(row);
+            row.append(th, value, context);
+            body.append(row);
           }
-          groupEl.append(dl);
-          sectionEl.append(groupEl);
+          table.append(body);
         }
+        sectionEl.append(summary, table);
         blocks.push(sectionEl);
       }
       if (!hasFacts) blocks.push(make("p", "pg-cts-intro", ui.noEvidence));
-      if (hasLatest) blocks.push(make("p", "pg-cts-intro", ui.latestNote));
       if (payload.source) blocks.push(link(payload.source, ui.manufacturer));
-      blocks.push(note);
+      const policy = make("section", "pg-cts-policy");
+      const policyLink = make("a", "pg-cts-source", ui.policyLink);
+      policyLink.href = "#gallery-specifications-policy";
+      policy.append(
+        make("h3", "", ui.policyTitle),
+        make("p", "", ui.latestNote),
+        make("p", "", ui.intro),
+        policyLink
+      );
+      blocks.push(policy);
       list.replaceChildren(...blocks);
       box.dataset.renderedMarket = token;
     }
@@ -9694,6 +9763,11 @@ const pgSideItems: {
       "Overseas estimate": "Auslandsschätzung",
       "Estimated overseas equivalent · conditional":
         "Umgerechneter Auslandswert · bedingt",
+      "Specifications Policy": "Richtlinie für technische Daten",
+      "Technology advancement references provide general guidance. Newer technology does not necessarily mean a better choice for everyone.":
+        "Referenzen zur technologischen Entwicklung dienen der allgemeinen Orientierung. Neuere Technologie ist nicht für alle die bessere Wahl.",
+      "ONOCRA uses documented manufacturer references and identifies regional and independent test limitations. A missing value is not a zero, a score or an indication of inferior quality.":
+        "ONOCRA verwendet dokumentierte Herstellerreferenzen und kennzeichnet regionale Einschränkungen sowie Grenzen unabhängiger Tests. Ein fehlender Wert ist weder eine Null noch eine Bewertung oder ein Hinweis auf geringere Qualität.",
       "Specifications and test references are not ratings. Check regional configurations and source limitations.":
         "Technische Daten und Testreferenzen sind keine Bewertungen. Regionale Konfigurationen und Quellenbeschränkungen prüfen.",
       "Manufacturer descriptions only. Check regional configurations and availability. No rating or performance judgement.":
@@ -10680,10 +10754,21 @@ const pgSideItems: {
     display: block;
     line-height: 1.45;
   }
+  [data-phone-gallery] .pg-cts-heading {
+    margin: 0 0 10px !important;
+    font-size: 1.15rem !important;
+    color: var(--ink) !important;
+  }
+  [data-phone-gallery] .pg-cts-introduction {
+    padding: 12px !important;
+    border: 1px solid var(--edge, #b6c4b8);
+    border-radius: 10px;
+    margin: 0 0 14px !important;
+    color: var(--ink);
+  }
   [data-phone-gallery] .pg-cts-intro {
     font-size: 0.86rem;
     color: var(--muted);
-    margin: 0 0 12px;
   }
   [data-phone-gallery] .pg-cts-section {
     border: 1px solid var(--edge, #b6c4b8);
@@ -10692,46 +10777,57 @@ const pgSideItems: {
     overflow: hidden;
     background: var(--surface);
   }
-  [data-phone-gallery] .pg-cts-section-title {
-    margin: 0 !important;
-    padding: 9px 12px;
+  [data-phone-gallery] .pg-cts-section > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 14px;
+    min-height: 44px;
     background: #234e40;
     color: #fff !important;
     font-size: 1rem !important;
-    font-weight: 750;
-  }
-  [data-phone-gallery] .pg-cts-group {
-    padding: 8px 12px;
-    border-top: 1px solid var(--edge, #b6c4b8);
-  }
-  [data-phone-gallery] .pg-cts-group-title {
-    margin: 0 0 4px !important;
-    color: var(--ink);
-    font-size: 0.92rem !important;
-    font-weight: 750;
-  }
-  [data-phone-gallery] .pg-cts-fields {
-    margin: 0;
-    padding: 0;
-  }
-  [data-phone-gallery] .pg-cts-field {
-    display: grid;
-    grid-template-columns: minmax(125px, 0.8fr) minmax(0, 1.5fr);
-    gap: 8px;
-    padding: 6px 0;
-    border-top: 1px solid var(--edge, #b6c4b8);
-  }
-  [data-phone-gallery] .pg-cts-field dt {
-    font-size: 0.85rem;
     font-weight: 650;
-    color: var(--ink);
+    cursor: pointer;
   }
-  [data-phone-gallery] .pg-cts-field dd {
-    margin: 0;
-    min-width: 0;
-    font-size: 0.88rem;
+  [data-phone-gallery] .pg-cts-section > summary::-webkit-details-marker {
+    display: none;
+  }
+  [data-phone-gallery] .pg-cts-section > summary::after {
+    content: "⌄";
+    font-size: 1.15rem;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  [data-phone-gallery] .pg-cts-section[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  [data-phone-gallery] .pg-cts-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
     color: var(--ink);
+    font-size: 0.88rem;
+  }
+  [data-phone-gallery] .pg-cts-table :is(th, td) {
+    border-bottom: 1px solid var(--edge, #b6c4b8);
+    padding: 10px 8px;
+    text-align: start;
+    vertical-align: top;
     overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  [data-phone-gallery] .pg-cts-table thead th {
+    color: var(--muted);
+    font-weight: 650;
+  }
+  [data-phone-gallery] .pg-cts-table thead th:first-child {
+    width: 30%;
+  }
+  [data-phone-gallery] .pg-cts-table tbody th {
+    font-weight: 600;
   }
   [data-phone-gallery] .pg-cts-evidence {
     display: block;
@@ -10748,17 +10844,28 @@ const pgSideItems: {
     font-size: 0.74rem;
     font-weight: 400;
   }
-  [data-phone-gallery] .pg-cts-field[data-has-latest] {
-    grid-template-columns: minmax(100px, 0.75fr) minmax(0, 1.3fr) minmax(0, 1.3fr);
-  }
   [data-phone-gallery] .pg-cts-latest {
-    padding-inline-start: 10px;
-    border-inline-start: 1px solid var(--edge, #b6c4b8);
-  }
-  [data-phone-gallery] .pg-cts-latest-title {
-    display: block;
+    padding: 8px;
+    border-radius: 8px;
+    background: color-mix(in srgb, #598563 12%, var(--surface));
     color: var(--ink);
-    font-size: 0.78rem;
+  }
+  [data-phone-gallery] .pg-reader-dialog .pg-reader-body .pg-cts-table :is(small, a) {
+    font-size: 0.74rem !important;
+    line-height: 1.4 !important;
+  }
+  [data-phone-gallery] .pg-cts-unavailable {
+    color: var(--muted);
+  }
+  [data-phone-gallery] .pg-cts-policy {
+    border-top: 1px solid var(--edge, #b6c4b8);
+    margin-top: 18px;
+    padding-top: 14px;
+    color: var(--ink);
+  }
+  [data-phone-gallery] .pg-cts-policy h3 {
+    margin: 0 0 8px !important;
+    color: var(--ink) !important;
   }
   [data-phone-gallery] .pg-cts-source {
     color: var(--teal, #176b62);
@@ -10766,18 +10873,14 @@ const pgSideItems: {
     text-decoration: underline;
   }
   @media (max-width: 650px) {
-    [data-phone-gallery] .pg-cts-field,
-    [data-phone-gallery] .pg-cts-field[data-has-latest] {
-      grid-template-columns: 1fr;
-      gap: 3px;
+    [data-phone-gallery] .pg-cts-table {
+      font-size: 0.82rem;
+    }
+    [data-phone-gallery] .pg-cts-table :is(th, td) {
+      padding: 8px 5px;
     }
     [data-phone-gallery] .pg-cts-latest {
-      padding: 6px 0 0;
-      border-inline-start: 0;
-      border-top: 1px solid var(--edge, #b6c4b8);
-    }
-    [data-phone-gallery] .pg-cts-group {
-      padding: 8px 10px;
+      padding: 5px;
     }
   }
 </style>

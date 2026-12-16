@@ -24,6 +24,10 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Gallery formatting diagnostics
+        run: |
+          pnpm exec prettier src/components/Phones/PhonesGalleryV2.astro > "$RUNNER_TEMP/gallery-formatted.astro"
+          diff -u src/components/Phones/PhonesGalleryV2.astro "$RUNNER_TEMP/gallery-formatted.astro" || true
       - run: pnpm run build
       - name: Audit all model-market payloads and representative reading panels
         shell: bash
@@ -177,11 +181,19 @@ jobs:
                   assert.equal(await panel.locator('[data-cts-group]').count(),expectedGroups.length);
                   assert.equal(await panel.locator('[data-b67-coverage]').count(),0);
                   assert.equal(await panel.locator('.pg-cts-field dt small').count(),0);
+                  assert.equal(await panel.locator('details[data-cts-section]').count(),payload.sections.filter(s=>s.groups.some(g=>g.fields.some(present))).length);
+                  assert.equal(await panel.locator('details[data-cts-section][open]').count(),1);
+                  assert.equal(await panel.locator('.pg-cts-table thead tr').first().locator('th').count(),3);
+                  assert.equal(await panel.locator('.pg-cts-policy a[href="#gallery-specifications-policy"]').count(),1);
+                  for(const section of await panel.locator('details[data-cts-section]').all()){
+                    if(!await section.getAttribute('open')&&await section.evaluate(e=>!e.open))await section.locator('summary').click();
+                    assert.equal(await section.locator('table').evaluate(t=>t.scrollWidth<=t.clientWidth+1),true);
+                  }
                   const latest=await panel.locator('[data-latest-model]').evaluateAll(es=>es.map(e=>({model:e.dataset.latestModel,field:e.closest('[data-b67-field]').dataset.b67Field})));
                   for(const ref of latest){
                     const candidate=cards.find(c=>c.id===ref.model);
                     assert.equal(candidate.brand,brand);
-                    assert.ok(candidate.year>cards.find(c=>c.id===model).year);
+                    assert.ok(candidate.year>=cards.find(c=>c.id===model).year);
                     const source=candidate.markets[market].sections.flatMap(s=>s.groups.flatMap(g=>g.fields)).find(f=>f.key===ref.field).primary;
                     assert.ok(source?.source);
                     assert.ok(source.status==='local'||(source.status==='source'&&!variant.has(ref.field)));
@@ -194,7 +206,7 @@ jobs:
                       const e=c.markets[market].sections.flatMap(s=>s.groups.flatMap(g=>g.fields)).find(x=>x.key===f.key)?.primary;
                       return !!e?.source&&(e.status==='local'||(e.status==='source'&&!variant.has(f.key)));
                     });
-                    return candidate&&candidate.year>cards.find(c=>c.id===model).year?[{model:candidate.id,field:f.key}]:[];
+                    return candidate&&candidate.year>=cards.find(c=>c.id===model).year?[{model:candidate.id,field:f.key}]:[];
                   });
                   assert.deepEqual(latest,expectedLatest);
                   const dialog=card.locator('dialog.pg-reader-dialog[open]');
