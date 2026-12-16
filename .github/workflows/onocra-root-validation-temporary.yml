@@ -1,0 +1,36 @@
+name: Root formatting and validation (temporary)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  root-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - name: Format Phones Gallery from root
+        run: |
+          for pass in 1 2 3 4; do
+            pnpm exec prettier --write src/components/Phones/PhonesGalleryV2.astro
+            if pnpm exec prettier --check src/components/Phones/PhonesGalleryV2.astro; then break; fi
+          done
+          pnpm exec prettier --check src/components/Phones/PhonesGalleryV2.astro
+          echo ROOT_FORMAT_DIFF_BEGIN
+          git diff --no-color -- src/components/Phones/PhonesGalleryV2.astro
+          echo ROOT_FORMAT_DIFF_END
+      - run: pnpm run format:check
+      - run: pnpm run lint
+      - run: pnpm run build
