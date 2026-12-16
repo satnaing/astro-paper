@@ -1593,6 +1593,12 @@ const publicDevices = devices.map(d => {
       prior.region = region;
       prior.model = primary;
       prior.compare = [...additional];
+      prior.from =
+        primary && primary === galleryRequested ? "gallery" : undefined;
+      prior.storageGB =
+        primary && primaryStorageGB ? Number(primaryStorageGB) : undefined;
+      const selected = byId.get(primary);
+      prior.priceCondition = selected ? trackFor(selected) : undefined;
       // Step 4 search filters must not overwrite Step 1 journey preferences.
       // Only explicitly selected models, region, and budget are carried forward.
       const chosenBudget = num(val("#s4-price"));
@@ -1601,13 +1607,8 @@ const publicDevices = devices.map(d => {
       const next = $<HTMLAnchorElement>("#models-next");
       next.href = stepUrl("verdict", prior);
       if (primary) {
-        const selected = byId.get(primary);
         const handoff = new URL(next.href, location.origin);
         if (selected) handoff.searchParams.set("track", trackFor(selected));
-        if (galleryRequested && primary === galleryRequested)
-          handoff.searchParams.set("from", "gallery");
-        if (primaryStorageGB)
-          handoff.searchParams.set("storageGB", primaryStorageGB);
         next.href = handoff.pathname + handoff.search;
       }
       next.setAttribute("aria-disabled", String(!primary));

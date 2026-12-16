@@ -197,6 +197,7 @@ import FlowShell from "@/components/Reviews/FlowShell.astro";
     }
     if (back) {
       const url = new URL("/phones/reviews/", window.location.origin);
+      url.search = params.toString();
       url.searchParams.set("mode", buyer ? "match" : "brands");
       if (buyer && ["new", "upgrade"].includes(params.get("purchase") || ""))
         url.searchParams.set("purchase", params.get("purchase")!);

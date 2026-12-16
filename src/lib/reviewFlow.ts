@@ -112,6 +112,12 @@ export interface FlowState {
   model: string;
   compare: string[];
   priceCondition?: "new" | "refurbished";
+  from?: "gallery";
+  storageGB?: number;
+  purchase?: "new" | "upgrade";
+  journey?: "explore" | "buy";
+  purpose?: string;
+  lang?: "en" | "de";
 }
 const has = <T extends string>(
   list: readonly { id: T }[],
@@ -125,6 +131,10 @@ export function readState(search: string): FlowState {
     intent = p.get("intent"),
     region = p.get("region");
   const budgetRaw = Number(p.get("budget"));
+  const storageRaw = p.get("storageGB") || "";
+  const purchase = p.get("purchase");
+  const journey = p.get("journey");
+  const lang = p.get("lang");
   const legacyBrand = p.get("brand");
   const brands = uniq(
     (
@@ -154,6 +164,16 @@ export function readState(search: string): FlowState {
       p.get("priceCondition") === "refurbished" ? "refurbished" : "new",
     budget: Number.isFinite(budgetRaw) && budgetRaw > 0 ? budgetRaw : null,
     model: (p.get("model") || "").slice(0, 120),
+    from: p.get("from") === "gallery" ? "gallery" : undefined,
+    storageGB:
+      /^\d{1,5}$/.test(storageRaw) && Number(storageRaw) > 0
+        ? Number(storageRaw)
+        : undefined,
+    purchase:
+      purchase === "new" || purchase === "upgrade" ? purchase : undefined,
+    journey: journey === "explore" || journey === "buy" ? journey : undefined,
+    purpose: (p.get("purpose") || "").slice(0, 140),
+    lang: lang === "en" || lang === "de" ? lang : undefined,
     compare: uniq((p.get("compare") || "").split(",").filter(Boolean)).slice(
       0,
       2
@@ -174,7 +194,21 @@ export function toQuery(s: Partial<FlowState>): string {
   if (s.priceCondition === "refurbished")
     p.set("priceCondition", "refurbished");
   if (s.budget != null && s.budget > 0) p.set("budget", String(s.budget));
-  if (s.model) p.set("model", s.model);
+  if (s.model) {
+    p.set("model", s.model);
+    if (s.from === "gallery") p.set("from", s.from);
+    if (
+      typeof s.storageGB === "number" &&
+      Number.isInteger(s.storageGB) &&
+      s.storageGB > 0 &&
+      s.storageGB <= 99999
+    )
+      p.set("storageGB", String(s.storageGB));
+  }
+  if (s.purchase) p.set("purchase", s.purchase);
+  if (s.journey) p.set("journey", s.journey);
+  if (s.purpose) p.set("purpose", s.purpose.slice(0, 140));
+  if (s.lang) p.set("lang", s.lang);
   if (s.compare?.length)
     p.set(
       "compare",

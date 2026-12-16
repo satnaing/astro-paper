@@ -154,7 +154,14 @@ import PricingPolicy from "@/components/PricingPolicy.astro";
       who: "" as const,
       prio: [],
       cat: "phones",
-      model: "",
+      // A card entry carries a model hint, never a selected journey.
+      model: current.from === "gallery" ? current.model : "",
+      storageGB: current.from === "gallery" ? current.storageGB : undefined,
+      from: current.from === "gallery" ? current.from : undefined,
+      compare: [],
+      journey: isBuyer ? ("buy" as const) : ("explore" as const),
+      purchase:
+        selection === "new" || selection === "upgrade" ? selection : undefined,
     };
     const url = new URL(stepUrl("who", nextState), window.location.origin);
     // Preserve purchase choice separately from the comparison journey.

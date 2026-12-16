@@ -136,8 +136,17 @@ const kindLabel = (r: Row) =>
       ? "Single seller · indicative"
       : "Estimated overseas equivalent · conditional";
 const country = (id: Market) => markets.find(m => m.id === id)?.label ?? id;
-// Start with profiling and preferences; do not preselect a Step 4 route or model.
+// Start with profiling and preferences; a card may carry its exact model context.
 const comparisonLink = "/phones/reviews/";
+const comparisonCardLink = (d: Device) => {
+  const query = new URLSearchParams({
+    from: "gallery",
+    model: resolvePhoneId(d.id),
+    region: "US",
+    priceCondition: trackFor(d),
+  });
+  return comparisonLink + "?" + query.toString();
+};
 
 const root = resolve(process.cwd(), "public");
 const isImage = (s: unknown): s is string =>
@@ -2506,7 +2515,7 @@ const pgSideItems: {
                                     class="pg-action pg-comparison"
                                     data-compare
                                     data-onocra-comparison-entry
-                                    href={comparisonLink}
+                                    href={comparisonCardLink(d)}
                                     data-astro-reload
                                   >
                                     Go to Comparison &amp; Reviews
@@ -8253,7 +8262,18 @@ const pgSideItems: {
           }
         }
         const storage = select?.value || "";
-        // The comparison link always opens Step 1, independently of purchase filters.
+        // Start at Step 1 with the card identity and the currently displayed configuration.
+        // Prices and specifications are re-read from the shared evidence sources in Step 4/5.
+        const comparison = card.querySelector("a[data-compare]");
+        if (comparison) {
+          const url = new URL(comparison.href, location.href);
+          url.searchParams.set("region", market);
+          url.searchParams.set("priceCondition", card.dataset.track);
+          if (/^\d{1,5}$/.test(storage) && Number(storage) > 0)
+            url.searchParams.set("storageGB", storage);
+          else url.searchParams.delete("storageGB");
+          comparison.href = url.pathname + url.search;
+        }
         const box = card.querySelector(
           '.pg-market-price[data-market="' + market + '"] [data-price-box]'
         );
