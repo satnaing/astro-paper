@@ -1,0 +1,44 @@
+name: ONOCRA - DB02 Gallery data coverage
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/audit-phone-gallery.py"
+      - ".github/workflows/onocra-db02-gallery-data-audit.yml"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - name: Audit actual generated gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/audit-phone-gallery.py --out "$RUNNER_TEMP/db02-gallery"
+          {
+            echo '## DB02 data coverage'
+            echo "Commit: $GITHUB_SHA"
+            echo 'Candidate research is not publication approval. Missing price references are not live-stock tests.'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/db02-gallery/summary.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload field and price audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: DB02-gallery-data-audit
+          path: ${{ runner.temp }}/db02-gallery/
+          if-no-files-found: error
+          retention-days: 14
