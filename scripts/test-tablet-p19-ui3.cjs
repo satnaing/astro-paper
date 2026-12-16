@@ -126,6 +126,56 @@ async function verifyGalleryCards(page, tag) {
   await page.screenshot({ path: path.join(output, tag + "-apple-refurbished.png") });
 }
 
+async function verifyRouteChoices(page, tag, width) {
+  const root = page.locator("[data-tablet-journey]");
+  const next = root.locator('[data-act="next"]');
+  const back = root.locator('[data-act="back"]');
+  const cards = root.locator('button.tj-route-card[data-act="journey"]');
+  const routes = [
+    ["explore", ["student", "professional", "creator", "enthusiast", "other"]],
+    ["new", ["under13", "teen", "young", "adult"]],
+    ["upgrade", ["upgrade-performance", "upgrade-battery", "upgrade-storage", "upgrade-support", "upgrade-form", "upgrade-other"]],
+  ];
+  assert.equal(await cards.count(), 3, tag + " three route cards");
+  assert.ok(await next.isDisabled(), tag + " must select a route");
+  const geometry = await cards.evaluateAll(nodes => nodes.map(node => {
+    const r = node.getBoundingClientRect();
+    return { top: r.top, width: r.width, height: r.height, left: r.left, right: r.right };
+  }));
+  if (width > 1000) {
+    assert.ok(geometry.every(r => Math.abs(r.top - geometry[0].top) < 1), tag + " routes must be in one row");
+    assert.ok(geometry.every(r => Math.abs(r.height - geometry[0].height) < 1), tag + " equal route card heights");
+  } else {
+    assert.ok(geometry[0].top < geometry[1].top && geometry[1].top < geometry[2].top, tag + " stacked mobile routes");
+  }
+  assert.ok(geometry.every(r => r.left >= 0 && r.right <= width), tag + " route cards within viewport");
+  for (const [id, expected] of routes) {
+    const card = root.locator('button.tj-route-card[data-value="' + id + '"]');
+    await card.click();
+    assert.equal(await card.getAttribute("aria-pressed"), "true");
+    assert.equal(await root.locator('[data-act="journey"][aria-pressed="true"]').count(), 1);
+    assert.ok(await next.isEnabled());
+    await checkContrast(root.locator(".tj-route-title, .tj-route-copy, .tj-route-cta"), tag + " route " + id);
+    await next.click();
+    const profiles = root.locator('[data-act="profile"]');
+    assert.deepEqual(await profiles.evaluateAll(nodes => nodes.map(n => n.dataset.value)), expected, tag + " " + id + " profile choices");
+    assert.ok(await next.isDisabled(), tag + " new route must not inherit a profile");
+    await profiles.first().click();
+    assert.ok(await next.isEnabled());
+    await next.click();
+    await root.locator('[data-act="priority"]').first().click();
+    await back.click();
+    assert.equal(await profiles.first().getAttribute("aria-pressed"), "true", tag + " profile retained on back");
+    await back.click();
+    assert.equal(await card.getAttribute("aria-pressed"), "true", tag + " route retained on back");
+  }
+  await root.locator('button.tj-route-card[data-value="explore"]').click();
+  await next.click();
+  assert.ok(await next.isDisabled(), tag + " switching route clears previous profile");
+  await back.click();
+  process.stdout.write(tag + " all three independent routes and route-specific profiles verified\n");
+}
+
 async function verifyStep(page, expected, tag) {
   const root = page.locator("[data-tablet-journey]");
   const progress = root.locator(".flow-crumbs");
@@ -202,6 +252,7 @@ async function verifyStep(page, expected, tag) {
       await verifyCompactRail(page, "[data-tablet-journey] .flow-crumbs", width, tag + " comparison");
       const next = journey.locator('[data-act="next"]');
       await verifyStep(page, 1, tag);
+      await verifyRouteChoices(page, tag, width);
       await journey.locator('[data-act="journey"][data-value="explore"]').click();
       await next.click();
       await verifyStep(page, 2, tag);
