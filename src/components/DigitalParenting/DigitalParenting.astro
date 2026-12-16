@@ -392,11 +392,11 @@ const schema = {
         min-width: 0;
       }
       .dp {
-        --ink: #153c34;
-        --muted: #514b3e;
-        --surface: #e9e1ce;
-        --panel: #e5dbc5;
-        --edge: #b9ad94;
+        --ink: #173a2f;
+        --muted: #36574c;
+        --surface: #fff9ef;
+        --panel: #f3ead9;
+        --edge: #ded6c7;
         --teal: #0d5c63;
         --gold: #a36e22;
         --button: #fff;
@@ -2417,8 +2417,8 @@ const schema = {
         .dp
         :is(.dp-top-nav, .dp-header-tools, .dp-sidebar nav)
         .dp-raised:not(.dp-green) {
-        background: linear-gradient(180deg, #eee6d3, #dfd4bb);
-        border-color: #c9bb9b;
+        background: linear-gradient(180deg, #fffaf0, #f8eedc);
+        border-color: #ded6c7;
         color: #153c34 !important;
       }
       .dp-partner {
@@ -2590,6 +2590,46 @@ const schema = {
           #oc-site-rail:not([hidden]) {
           top: auto !important;
         }
+      }
+      /* DP-HUB V2.1 — shared ivory canvas, soft cards, stronger inner actions. */
+      html:not(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp
+        :is(.dp-header, .dp-sidebar) {
+        background: linear-gradient(120deg, #fffaf0 0%, #fcfaf5 45%, #fbf7ed 100%);
+        color: var(--ink);
+      }
+      html:not(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp
+        :is(.dp-section, .dp-growing, .dp-hero, .dp-dialog) {
+        background: var(--surface);
+      }
+      html:not(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp
+        :is(.dp-section, .dp-growing, .dp-dialog-scroll)
+        .dp-raised:not(.dp-green) {
+        background: linear-gradient(180deg, #f3ead9, #e9e1ce);
+        border-color: #c9bb9b;
+        color: var(--ink) !important;
+      }
+      .dp-dialog-scroll {
+        --eai-ink: var(--ink);
+        --eai-muted: var(--muted);
+        --eai-surface: var(--surface);
+        --eai-panel: var(--panel);
+        --eai-edge: var(--edge);
+      }
+      .dp-growing-logo {
+        display: block;
+        width: min(145px, 44%);
+        max-height: 100px;
+        object-fit: contain;
+        margin: 0 0 14px;
+      }
+      .dp-brand-text sup,
+      .dp-wordmark sup {
+        font-size: 0.35em;
+        line-height: 0;
+        vertical-align: super;
       }
     </style>
     <meta property="og:locale" content={page.ogLocale} />
@@ -3610,6 +3650,19 @@ const schema = {
             }
           </div>
           <div class="dp-growing-copy">
+            {
+              partnerImage && (
+                <img
+                  class="dp-growing-logo"
+                  src={partnerImage}
+                  width="176"
+                  height="100"
+                  alt="Seed & Sapling"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )
+            }
             <h2 id="dp-growing-title">
               {t("Growing Together", "Gemeinsam wachsen")} — Seed &amp; Sapling
             </h2><p>
@@ -3693,7 +3746,16 @@ const schema = {
           </div>
           <div class="dp-family-service">
             <h3>{t("One connected family development service", "Ein gemeinsames Angebot zur Familienentwicklung")}</h3>
-            <p>{t("ONOCRA × Seed & Sapling — family conversations and the Family Digital Plan work together to build trust, healthy digital habits and independent judgement.", "ONOCRA × Seed & Sapling – Familiengespräche und der Familien-Medienplan fördern gemeinsam Vertrauen, gesunde digitale Gewohnheiten und selbstständiges Urteilen.")}</p>
+            <p>
+              <span class="dp-wordmark" data-no-translate>
+                ONOCRA.<sup>TECH</sup>
+              </span>{" "}
+              × Seed &amp; Sapling
+              {t(
+                " — family conversations and the Family Digital Plan work together to build trust, healthy digital habits and independent judgement.",
+                " – Familiengespräche und der Familien-Medienplan fördern gemeinsam Vertrauen, gesunde digitale Gewohnheiten und selbstständiges Urteilen."
+              )}
+            </p>
             <a class="dp-raised dp-green" href={href("guides/") + "?zone=read-learn"} data-astro-reload>{t("Continue to Diagnostics & Guides", "Weiter zu Diagnose & Ratgeber")} →</a>
           </div>
         </section>
@@ -3722,14 +3784,15 @@ const schema = {
               } ›</summary
             >
             <div class="dp-reading-content dp-source-directory">
-              <ResearchArchive
-                sources={[
-                  ...Object.values(ss),
-                  ...Object.values(sp),
-                  ...Object.values(sk),
-                ]}
-                lang={lang}
-              />
+              <ResearchArchive lang={lang} />
+              <p>
+                <a
+                  href={href("guides/") + "#digital-parenting-source-archive"}
+                  data-astro-reload
+                >
+                  {t("View this archive in D&G", "Dieses Archiv in D&G ansehen")} →
+                </a>
+              </p>
               <p class="dp-date">
                 {t("Dataset verification", "Datenprüfung")}: {
                   knowledge.verifiedOn
