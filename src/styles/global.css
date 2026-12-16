@@ -88,3 +88,80 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+/* D&G: reserve a slim right gutter for the single persistent help control. */
+html:root:has(#main-content.dg-step-page) #main-content.dg-step-page {
+  padding-right: 38px !important;
+}
+html:root:has(#main-content.dg-step-page) body #oc-site-rail:not([hidden]) {
+  width: 28px !important;
+  right: 3px !important;
+  gap: 4px !important;
+}
+html:root:has(#main-content.dg-step-page)
+  body
+  #oc-site-rail
+  :is([data-oc-language], [data-oc-wa]),
+html:root:has(#main-content.dg-step-page) body > #onocra-vertical-scroll-top {
+  display: none !important;
+}
+html:root:has(#main-content.dg-step-page) body #oc-site-rail [data-oc-ask] {
+  width: 28px !important;
+  min-width: 28px !important;
+  min-height: 44px !important;
+  padding: 3px 1px !important;
+  gap: 2px !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+html:root:has(#main-content.dg-step-page) body #oc-site-rail [data-oc-ask] img {
+  width: 20px !important;
+  height: 22px !important;
+}
+html:root:has(#main-content.dg-step-page)
+  body
+  #oc-site-rail
+  [data-oc-ask-label] {
+  font-size: 7px !important;
+  letter-spacing: -0.3px !important;
+}
+html:root:has(#main-content.dg-step-page) body #oc-site-rail::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 64px;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, currentColor, transparent);
+  opacity: 0.15;
+  pointer-events: none;
+}
+html:root:has(#main-content.dg-step-page) .onocra-sidebar {
+  border-right-color: rgba(57, 82, 69, 0.12) !important;
+}
+html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+    #main-content.dg-step-page
+  )
+  .onocra-sidebar {
+  border-right-color: rgba(214, 232, 219, 0.16) !important;
+}
+
+/* Clear, theme-aware native scrollbars on the D&G journey and its reader. */
+html:root:has(#main-content.dg-step-page),
+#main-content.dg-step-page,
+#main-content.dg-step-page *,
+#ph12-guides .ph12-reader-body {
+  scrollbar-width: thin;
+  scrollbar-color: #52685d transparent;
+}
+html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]):has(
+    #main-content.dg-step-page
+  ),
+html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+  #main-content.dg-step-page,
+html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+  #main-content.dg-step-page *,
+html:root:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+  #ph12-guides
+  .ph12-reader-body {
+  scrollbar-color: #b7d2c2 transparent;
+}
