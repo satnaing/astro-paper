@@ -32,7 +32,8 @@ interface Props {
   standalone?: boolean;
   lang: Lang;
 }
-const { sources = parentingSources, lang, standalone = false } = Astro.props;
+const { lang, standalone = false } = Astro.props;
+const sources: Source[] = Astro.props.sources ?? parentingSources;
 const t = (en: string, de: string) => (lang === "de" ? de : en);
 const categories: { id: Category; title: string; description: string }[] = [
   {
@@ -375,7 +376,10 @@ const rows = [...map.values()].sort((a, b) => {
         "[data-dp-source-category]"
       );
       const norm = (value: string) =>
-        value.normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+        value
+          .normalize("NFKD")
+          .replace(/\p{Diacritic}/gu, "")
+          .toLowerCase();
       const apply = () => {
         let visible = 0;
         for (const group of groups) {
@@ -392,12 +396,16 @@ const rows = [...map.values()].sort((a, b) => {
               order.value === "oldest"
                 ? ad.localeCompare(bd)
                 : bd.localeCompare(ad);
-            return diff || (a.dataset.title ?? "").localeCompare(b.dataset.title ?? "");
+            return (
+              diff ||
+              (a.dataset.title ?? "").localeCompare(b.dataset.title ?? "")
+            );
           });
           let n = 0;
           for (const row of rows) {
             row.hidden = Boolean(
-              (category.value && category.value !== group.dataset.dpSourceCategory) ||
+              (category.value &&
+                category.value !== group.dataset.dpSourceCategory) ||
               (kind.value && kind.value !== row.dataset.kind) ||
               (dated.value === "dated" && !row.dataset.date) ||
               (dated.value === "undated" && row.dataset.date) ||

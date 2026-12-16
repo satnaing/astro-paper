@@ -24,8 +24,14 @@ const catalogueAsset = (id: string, kind: "cover" | "preview") => {
 const products = [
   {
     id: "EAI-P01",
-    objective: t("Guide parents in responsible AI use.", "Eltern bei verantwortungsvoller KI-Nutzung begleiten."),
-    outcome: t("Clearer family conversations and learning boundaries.", "Klarere Familiengespräche und Lernregeln."),
+    objective: t(
+      "Guide parents in responsible AI use.",
+      "Eltern bei verantwortungsvoller KI-Nutzung begleiten."
+    ),
+    outcome: t(
+      "Clearer family conversations and learning boundaries.",
+      "Klarere Familiengespräche und Lernregeln."
+    ),
     pages: 12,
     fields: 24,
     type: t("Parent & carer guide", "Ratgeber für Eltern"),
@@ -45,8 +51,14 @@ const products = [
   },
   {
     id: "EAI-P02",
-    objective: t("Practise ethical choices through fictional scenarios.", "Ethische Entscheidungen anhand fiktiver Situationen üben."),
-    outcome: t("Greater awareness of harm and respectful responses.", "Mehr Bewusstsein für Schäden und respektvolle Reaktionen."),
+    objective: t(
+      "Practise ethical choices through fictional scenarios.",
+      "Ethische Entscheidungen anhand fiktiver Situationen üben."
+    ),
+    outcome: t(
+      "Greater awareness of harm and respectful responses.",
+      "Mehr Bewusstsein für Schäden und respektvolle Reaktionen."
+    ),
     pages: 10,
     fields: 27,
     type: t("Activity workbook", "Aktivitätsheft"),
@@ -63,8 +75,14 @@ const products = [
   },
   {
     id: "EAI-P03",
-    objective: t("Agree shared family rules for AI.", "Gemeinsame Familienregeln für KI vereinbaren."),
-    outcome: t("A shared agreement and regular family check-ins.", "Eine gemeinsame Vereinbarung und regelmäßige Familiengespräche."),
+    objective: t(
+      "Agree shared family rules for AI.",
+      "Gemeinsame Familienregeln für KI vereinbaren."
+    ),
+    outcome: t(
+      "A shared agreement and regular family check-ins.",
+      "Eine gemeinsame Vereinbarung und regelmäßige Familiengespräche."
+    ),
     pages: 6,
     fields: 30,
     type: t(
@@ -127,7 +145,10 @@ const freeResources = [
   },
   {
     id: "f03",
-    title: t("Five questions before creating or sharing", "Fünf Fragen vor dem Erstellen oder Teilen"),
+    title: t(
+      "Five questions before creating or sharing",
+      "Fünf Fragen vor dem Erstellen oder Teilen"
+    ),
     desc: t(
       "Check dignity, permission, fairness, harm and responsibility.",
       "Prüfe Würde, Erlaubnis, Fairness, möglichen Schaden und Verantwortung."
@@ -413,7 +434,6 @@ const courseAnchor = (id: string) =>
   `ethical-ai-${id.toLowerCase().replace(/^eai-/, "")}`;
 const courseReflection = (id: string) =>
   additionalCourses.find(course => course.id === id)?.reflection;
-
 ---
 
 {
@@ -441,10 +461,27 @@ const courseReflection = (id: string) =>
           "Helfen Sie Ihrer Familie, KI zum Lernen und Gestalten zu nutzen, ohne anderen zu schaden oder selbstständiges Urteilen aufzugeben."
         )}
       </p>
-      <details class="dp-reading eai-window" data-dp-reading data-dp-title={t("Five questions before creating or sharing", "Fünf Fragen vor dem Erstellen oder Teilen")}>
-        <summary class="dp-raised">{t("Five questions before creating or sharing · Free", "Fünf Fragen vor dem Erstellen oder Teilen · Kostenlos")} →</summary>
+      <details
+        class="dp-reading eai-window"
+        data-dp-reading
+        data-dp-title={t(
+          "Five questions before creating or sharing",
+          "Fünf Fragen vor dem Erstellen oder Teilen"
+        )}
+      >
+        <summary class="dp-raised">
+          {t(
+            "Five questions before creating or sharing · Free",
+            "Fünf Fragen vor dem Erstellen oder Teilen · Kostenlos"
+          )}{" "}
+          →
+        </summary>
         <div class="dp-reading-content">
-          <ol>{ethical.map(q => <li>{q}</li>)}</ol>
+          <ol>
+            {ethical.map(q => (
+              <li>{q}</li>
+            ))}
+          </ol>
         </div>
       </details>
       <EthicalRedLine lang={lang} {principles} {ethical} />
@@ -473,60 +510,78 @@ const courseReflection = (id: string) =>
         <h3 id="eai-free-title">
           {t("ONOCRA Complimentary Products", "Kostenlose ONOCRA-Produkte")}
         </h3>
-        <details class="dp-reading eai-window" data-dp-reading data-dp-title={t("ONOCRA Complimentary Products", "Kostenlose ONOCRA-Produkte")}>
-          <summary class="dp-raised">{t("Explore complimentary products", "Kostenlose Produkte entdecken")} →</summary>
+        <details
+          class="dp-reading eai-window"
+          data-dp-reading
+          data-dp-title={t(
+            "ONOCRA Complimentary Products",
+            "Kostenlose ONOCRA-Produkte"
+          )}
+        >
+          <summary class="dp-raised">
+            {t(
+              "Explore complimentary products",
+              "Kostenlose Produkte entdecken"
+            )}{" "}
+            →
+          </summary>
           <div class="dp-reading-content">
-        <p>
-          {t(
-            "Printable guidance for parents, carers and children. No registration, payment or personal information required. These PDF editions are marked for editorial review; the essential safety guidance above is always freely accessible.",
-            "Druckbare Hilfen für Eltern, Betreuungspersonen und Kinder. Keine Registrierung, Zahlung oder persönlichen Angaben nötig. Diese PDF-Ausgaben sind zur redaktionellen Prüfung gekennzeichnet; die wichtigen Sicherheitshinweise oben bleiben stets frei zugänglich."
-          )}
-        </p>
-        <div class="eai-grid eai-two">
-          {freeResources.map(r => (
-            <article class="eai-free-resource">
-              <p class="eai-kicker">
-                {r.id === "toolkit" ? "ONOCRA" : "EAI-" + r.id.toUpperCase()} ·{" "}
-                {t("Free", "Kostenlos")}
-              </p>
-              <h4>{r.title}</h4>
-              <p>{r.desc}</p>
-              <p class="eai-small">
-                PDF · {r.pages}{" "}
-                {r.pages === 1 ? t("page", "Seite") : t("pages", "Seiten")} ·{" "}
-                {t("Review edition", "Prüffassung")}
-              </p>
-              <div class="eai-free-links">
-                {r.a4 ? (
-                  <a href={r.a4} download>
-                    {t("Download A4", "A4 herunterladen")}
-                  </a>
-                ) : (
-                  <span>{t("A4 pending", "A4 in Vorbereitung")}</span>
-                )}
-                {r.letter ? (
-                  <a href={r.letter} download>
-                    {t("Download US Letter", "US Letter herunterladen")}
-                  </a>
-                ) : (
-                  <span>
-                    {t("US Letter pending", "US Letter in Vorbereitung")}
-                  </span>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-        <p class="eai-small">
-          {t(
-            "Choose the English or German site language to see the corresponding editions. PDFs are optional companions to the guidance on this page.",
-            "Wählen Sie Englisch oder Deutsch als Seitensprache, um die passenden Ausgaben zu sehen. Die PDFs ergänzen die Hinweise auf dieser Seite."
-          )}
-        </p>
+            <p>
+              {t(
+                "Printable guidance for parents, carers and children. No registration, payment or personal information required. These PDF editions are marked for editorial review; the essential safety guidance above is always freely accessible.",
+                "Druckbare Hilfen für Eltern, Betreuungspersonen und Kinder. Keine Registrierung, Zahlung oder persönlichen Angaben nötig. Diese PDF-Ausgaben sind zur redaktionellen Prüfung gekennzeichnet; die wichtigen Sicherheitshinweise oben bleiben stets frei zugänglich."
+              )}
+            </p>
+            <div class="eai-grid eai-two">
+              {freeResources.map(r => (
+                <article class="eai-free-resource">
+                  <p class="eai-kicker">
+                    {r.id === "toolkit"
+                      ? "ONOCRA"
+                      : "EAI-" + r.id.toUpperCase()}{" "}
+                    · {t("Free", "Kostenlos")}
+                  </p>
+                  <h4>{r.title}</h4>
+                  <p>{r.desc}</p>
+                  <p class="eai-small">
+                    PDF · {r.pages}{" "}
+                    {r.pages === 1 ? t("page", "Seite") : t("pages", "Seiten")}{" "}
+                    · {t("Review edition", "Prüffassung")}
+                  </p>
+                  <div class="eai-free-links">
+                    {r.a4 ? (
+                      <a href={r.a4} download>
+                        {t("Download A4", "A4 herunterladen")}
+                      </a>
+                    ) : (
+                      <span>{t("A4 pending", "A4 in Vorbereitung")}</span>
+                    )}
+                    {r.letter ? (
+                      <a href={r.letter} download>
+                        {t("Download US Letter", "US Letter herunterladen")}
+                      </a>
+                    ) : (
+                      <span>
+                        {t("US Letter pending", "US Letter in Vorbereitung")}
+                      </span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p class="eai-small">
+              {t(
+                "Choose the English or German site language to see the corresponding editions. PDFs are optional companions to the guidance on this page.",
+                "Wählen Sie Englisch oder Deutsch als Seitensprache, um die passenden Ausgaben zu sehen. Die PDFs ergänzen die Hinweise auf dieser Seite."
+              )}
+            </p>
           </div>
         </details>
       </section>
-      <section id="digital-parenting-products" aria-labelledby="eai-premium-title">
+      <section
+        id="digital-parenting-products"
+        aria-labelledby="eai-premium-title"
+      >
         <>
           <h3 id="eai-premium-title">
             {t(
@@ -563,7 +618,9 @@ const courseReflection = (id: string) =>
                     <span>{p.desc}</span>
                   </p>
                   <p>
-                    <strong>{t("Expected outcome", "Erwartetes Ergebnis")}</strong>
+                    <strong>
+                      {t("Expected outcome", "Erwartetes Ergebnis")}
+                    </strong>
                     <span>{p.outcome}</span>
                   </p>
                 </div>
@@ -581,52 +638,59 @@ const courseReflection = (id: string) =>
                   <small>{t("Indicative price", "Vorläufiger Preis")}</small>
                   <strong>{p.price}</strong>
                 </p>
-                <details class="dp-reading" data-dp-reading data-dp-title={p.title}>
-                  <summary class="dp-raised">{t("Preview product", "Produktvorschau")} →</summary>
+                <details
+                  class="dp-reading"
+                  data-dp-reading
+                  data-dp-title={p.title}
+                >
+                  <summary class="dp-raised">
+                    {t("Preview product", "Produktvorschau")} →
+                  </summary>
                   <div class="dp-reading-content">
-                <div class="eai-cover">
-                  {p.cover ? (
-                    <img
-                      src={p.cover}
-                      alt={
-                        t("Cover preview: ", "Titelblattvorschau: ") + p.title
-                      }
-                      width="636"
-                      height="934"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <div class="eai-cover-fallback">
-                      <span class="eai-wordmark" data-no-translate>
-                        ONOCRA.<sup>TECH</sup>
-                      </span>
-                      <small>{p.type}</small>
-                      <strong>{p.title}</strong>
-                      <small>
-                        {t("Editorial preview", "Redaktionelle Vorschau")}
-                      </small>
+                    <div class="eai-cover">
+                      {p.cover ? (
+                        <img
+                          src={p.cover}
+                          alt={
+                            t("Cover preview: ", "Titelblattvorschau: ") +
+                            p.title
+                          }
+                          width="636"
+                          height="934"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div class="eai-cover-fallback">
+                          <span class="eai-wordmark" data-no-translate>
+                            ONOCRA.<sup>TECH</sup>
+                          </span>
+                          <small>{p.type}</small>
+                          <strong>{p.title}</strong>
+                          <small>
+                            {t("Editorial preview", "Redaktionelle Vorschau")}
+                          </small>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
 
-                  {p.preview && (
-                    <img
-                      class="eai-preview-image"
-                      src={p.preview}
-                      alt={
-                        t(
-                          "Cropped sample page: ",
-                          "Ausschnitt einer Musterseite: "
-                        ) + p.title
-                      }
-                      width="636"
-                      height="421"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                  <p>{p.sample}</p>
+                    {p.preview && (
+                      <img
+                        class="eai-preview-image"
+                        src={p.preview}
+                        alt={
+                          t(
+                            "Cropped sample page: ",
+                            "Ausschnitt einer Musterseite: "
+                          ) + p.title
+                        }
+                        width="636"
+                        height="421"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    <p>{p.sample}</p>
                   </div>
                 </details>
                 <p class="eai-small eai-product-status">
@@ -665,8 +729,18 @@ const courseReflection = (id: string) =>
             )}
           </p>
           <p>
-            <a href={getRelativeLocaleUrl(lang, "guides/") + "#digital-parenting-source-archive"} data-astro-reload>
-              {t("View trusted sources and dates in D&G", "Quellen und Datumsangaben in D&G ansehen")} →
+            <a
+              href={
+                getRelativeLocaleUrl(lang, "guides/") +
+                "#digital-parenting-source-archive"
+              }
+              data-astro-reload
+            >
+              {t(
+                "View trusted sources and dates in D&G",
+                "Quellen und Datumsangaben in D&G ansehen"
+              )}{" "}
+              →
             </a>
           </p>
         </div>
@@ -858,7 +932,11 @@ const courseReflection = (id: string) =>
           </ul>
           <p>
             <a href="#digital-parenting-source-archive">
-              {t("View sources and review dates in the D&G knowledge archive", "Quellen und Prüfdaten im D&G-Wissensarchiv ansehen")} →
+              {t(
+                "View sources and review dates in the D&G knowledge archive",
+                "Quellen und Prüfdaten im D&G-Wissensarchiv ansehen"
+              )}{" "}
+              →
             </a>
           </p>
         </details>
@@ -994,13 +1072,17 @@ const courseReflection = (id: string) =>
     border: 1px solid var(--eai-depth);
     border-radius: 12px;
     padding: 16px;
-    box-shadow: 0 4px 0 var(--eai-depth), 0 7px 15px #142e261a;
+    box-shadow:
+      0 4px 0 var(--eai-depth),
+      0 7px 15px #142e261a;
     margin: 8px 0 18px;
     flex: 1;
   }
   .eai-shell .eai-synopsis p {
     color: inherit;
-    font-family: "Lucida Handwriting", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-family:
+      "Lucida Handwriting", "Segoe Print", "Bradley Hand", "Comic Sans MS",
+      cursive;
     font-size: 0.95rem;
     line-height: 1.65;
     margin: 0;
