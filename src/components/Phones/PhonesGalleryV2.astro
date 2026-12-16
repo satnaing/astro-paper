@@ -1686,7 +1686,7 @@ const pgSideItems: {
                     brandMovies.map(m => (
                       <option
                         value={m.brand}
-                        data-video={m.available ? m.path : ""}
+                        data-video={m.path}
                         data-poster={m.poster || ""}
                         selected={m.brand === motionInitial.brand}
                       >
@@ -1710,17 +1710,10 @@ const pgSideItems: {
                 class="pg-cinema-start"
                 data-motion-start
                 aria-label="Play selected brand video"
-                disabled={!motionInitial.available}
                 ><span class="pg-cinema-mark">ONOCRA<span>.TECH</span></span
                 ><span class="pg-cinema-play">▶</span><strong data-motion-title
                   >{motionInitial.brand} in Motion</strong
-                ><small
-                  >{
-                    motionInitial.available
-                      ? "Watch ONOCRA feature"
-                      : "Video coming soon"
-                  }</small
-                ></button
+                ><small>Watch ONOCRA feature</small></button
               >
             </div>
             <p class="pg-motion-status" role="status" data-motion-status>
@@ -9128,7 +9121,7 @@ const pgSideItems: {
     motion.addEventListener("error", () => {
       motionStart.hidden = false;
       motionStatus.textContent =
-        "The video could not be loaded. Select the brand again to retry.";
+        "This brand video is not available or could not be played. Select another brand or retry.";
     });
     document.addEventListener(
       "astro:before-swap",
