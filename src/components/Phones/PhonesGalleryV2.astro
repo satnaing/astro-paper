@@ -21,6 +21,7 @@ import {
 } from "@/lib/criticalSpecsCTS";
 // ONOCRA_B58_CTS_GROUPED — descriptive reading panel only; no score or price changes.
 import { resolvePhoneId } from "@/data/phoneSelectionV19";
+import { gallerySavedEvidenceDB03 } from "@/lib/gallerySavedEvidenceDB03";
 import { B52_GL_SCHEMA, B52_VM_SCHEMA } from "@/lib/scoreAssessmentB52";
 import { samsungReference, samsungField } from "@/lib/samsungEvidenceBridge";
 import { applePhones } from "@/data/applePhones";
@@ -725,6 +726,24 @@ function ctsReadingData(d: Device) {
                     recoveredB6703: true,
                   });
                 }
+              }
+              // DB03-A: only fill a genuinely empty descriptive gallery cell.
+              // Keep the original CTS evidence, local/variant gates and scores intact.
+              if (
+                !primary &&
+                !references.length &&
+                !measurements.length &&
+                !ctsMeasured.has(key)
+              ) {
+                references.push(
+                  ...gallerySavedEvidenceDB03(
+                    d.id,
+                    d.brand,
+                    m.id,
+                    key,
+                    f.candidates || []
+                  )
+                );
               }
               return {
                 key,
@@ -8894,6 +8913,10 @@ const pgSideItems: {
         sourceMarket: "Manufacturer reference · check regional applicability",
         price: "Published price-configuration reference",
         research: "Research reference · not publication-validated",
+        savedManufacturer:
+          "Saved manufacturer reference · local applicability unconfirmed",
+        savedSecondary:
+          "Saved secondary reference · local applicability unconfirmed",
         lab: "Independent test observation · test unit only",
         labResearch:
           "Independent research candidate · test unit only · not approved",
@@ -8925,6 +8948,10 @@ const pgSideItems: {
         sourceMarket: "Herstellerreferenz · regionale Gültigkeit prüfen",
         price: "Veröffentlichte Preiskonfiguration",
         research: "Recherchereferenz · nicht zur Veröffentlichung validiert",
+        savedManufacturer:
+          "Gespeicherte Herstellerreferenz · regionale Gültigkeit unbestätigt",
+        savedSecondary:
+          "Gespeicherte Sekundärreferenz · regionale Gültigkeit unbestätigt",
         lab: "Unabhängiger Testwert · nur Testgerät",
         labResearch:
           "Unabhängiger Recherchekandidat · nur Testgerät · nicht freigegeben",
@@ -9255,13 +9282,30 @@ const pgSideItems: {
             make(
               "small",
               "pg-cts-status",
-              e.status === "research"
-                ? ui.research
-                : e.recoveredB6703
-                  ? ui.labResearch
-                  : ui.lab
+              e.db03Recovered
+                ? e.db03Kind === "manufacturer"
+                  ? ui.savedManufacturer
+                  : ui.savedSecondary
+                : e.status === "research"
+                  ? ui.research
+                  : e.recoveredB6703
+                    ? ui.labResearch
+                    : ui.lab
             )
           );
+          if (e.db03Recovered) {
+            item.dataset.db03Recovered = "";
+            item.append(
+              make(
+                "small",
+                "pg-cts-limit",
+                ui.scope +
+                  ": " +
+                  e.scope +
+                  (e.db03CheckedOn ? " · " + e.db03CheckedOn : "")
+              )
+            );
+          }
           if (e.limit) item.append(make("small", "pg-cts-limit", e.limit));
         }
         rememberSource(e, label);
