@@ -17,4 +17,3 @@ assert.equal(readState("?storageGB=123456").storageGB,undefined);
 assert.equal(readState("?from=external").from,undefined);
 assert.equal(toQuery({...v,model:"",compare:[]}).includes("storageGB"),false);
 assert.equal(toQuery({...v,model:"",compare:[]}).includes("from=gallery"),false);
-console.log("Gallery journey round-trip and invalid storage tests passed");
