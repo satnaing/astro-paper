@@ -754,8 +754,8 @@ const sources = [
       </>
       <p>
         {t(
-          "Self-paced reading, family activities and knowledge checks. Editorial course previews; no certification or registration. Suggested study times include practical exercises.",
-          "Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Kursvorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
+          "Four free foundation courses and an outline of advanced training. Self-paced reading, family activities and knowledge checks. Editorial previews; no certification or registration. Suggested study times include practical exercises.",
+          "Vier kostenlose Grundkurse und eine Übersicht zur Vertiefung. Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Vorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
         )}
       </p>
       {courses.map(c => (
@@ -788,6 +788,21 @@ const sources = [
           </p>
         </article>
       ))}
+      <article class="eai-course">
+        <h3>{t("Ethical AI learning pathway", "Lernpfad zur KI-Ethik")}</h3>
+        <p>
+          {t(
+            "T02 remains free: An Introduction to Ethical Boundaries. Intermediate and advanced training may carry a modest fee in the future. Essential safety guidance stays free.",
+            "T02 bleibt kostenlos: Einführung in ethische Grenzen. Aufbau- und Vertiefungskurse können künftig eine geringe Gebühr kosten. Grundlegende Sicherheitshinweise bleiben kostenlos."
+          )}
+        </p>
+        <p>
+          {t(
+            "Planned intermediate course: applying ethical boundaries in everyday life through family exercises and fictional case studies.",
+            "Geplanter Aufbaukurs: ethische Grenzen im Alltag anhand von Familienübungen und erfundenen Fallbeispielen anwenden."
+          )}
+        </p>
+      </article>
       <article
         class="eai-course"
         id="ethical-ai-t05-preview"
@@ -852,8 +867,8 @@ const sources = [
         </p>
         <p class="eai-small">
           {t(
-            "Editorial preview only. No certification claimed. Essential safety guidance and the four foundation courses remain free.",
-            "Nur redaktionelle Vorschau. Keine Zertifizierung. Wichtige Sicherheitshinweise und die vier Grundkurse bleiben kostenlos."
+            "Editorial preview only. Full materials, translations, safeguarding review and secure delivery are pending. No registration or certification. Essential safety guidance and the four foundation courses remain free.",
+            "Nur redaktionelle Vorschau. Vollständige Materialien, Übersetzungen, Kinderschutzprüfung und sichere Bereitstellung stehen noch aus. Keine Anmeldung oder Zertifizierung. Wichtige Sicherheitshinweise und die vier Grundkurse bleiben kostenlos."
           )}{" "}
           <a href={hub + "#ethical-ai-free-resources"}>
             {t("Free family resources", "Kostenlose Familienmaterialien")}
