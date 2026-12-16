@@ -39,12 +39,12 @@ const headings = {
         </strong>
         <p data-no-translate>
           <span class="pref-en">
-            Tell us what you need. We will help you find the right
-            technology without unnecessary expense.
+            Tell us what you need. We will help you find the right technology
+            without unnecessary expense.
           </span>
           <span class="pref-de">
-            Sagen Sie uns, was Sie benötigen. Wir helfen Ihnen,
-            die passende Technik ohne unnötige Ausgaben zu finden.
+            Sagen Sie uns, was Sie benötigen. Wir helfen Ihnen, die passende
+            Technik ohne unnötige Ausgaben zu finden.
           </span>
         </p>
       </div>
@@ -64,12 +64,12 @@ const headings = {
 
     <p class="selection-help" data-no-translate>
       <span class="pref-en">
-        Select a priority to reveal three additional preferences.
-        These details are optional.
+        Select a priority to reveal three additional preferences. These details
+        are optional.
       </span>
       <span class="pref-de">
-        Wählen Sie eine Priorität, um drei zusätzliche Optionen
-        anzuzeigen. Diese Angaben sind freiwillig.
+        Wählen Sie eine Priorität, um drei zusätzliche Optionen anzuzeigen.
+        Diese Angaben sind freiwillig.
       </span>
     </p>
 
@@ -95,7 +95,9 @@ const headings = {
               </strong>
 
               <span class="rank-number" hidden />
-              <span class="expand-symbol" aria-hidden="true">+</span>
+              <span class="expand-symbol" aria-hidden="true">
+                +
+              </span>
             </button>
 
             <div
@@ -106,9 +108,7 @@ const headings = {
               <fieldset>
                 <legend data-no-translate>
                   <span class="pref-en">Tell us a little more</span>
-                  <span class="pref-de">
-                    Erzählen Sie uns etwas mehr
-                  </span>
+                  <span class="pref-de">Erzählen Sie uns etwas mehr</span>
                 </legend>
 
                 {PRIORITY_DETAILS[p.id].map(option => (
@@ -187,17 +187,17 @@ const headings = {
             A little extra guidance for parents
           </strong>
           <p>
-            For children under 13, a parent or guardian makes
-            the buying decision. ONOCRA considers safety,
-            age-appropriate features, parental controls and durability.
+            For children under 13, a parent or guardian makes the buying
+            decision. ONOCRA considers safety, age-appropriate features,
+            parental controls and durability.
           </p>
         </div>
       </div>
 
       <p>
-        For more help with first phones, screen time and online
-        safety, explore ONOCRA's Digital Parenting resources
-        and Seed &amp; Sapling collaboration.
+        For more help with first phones, screen time and online safety, explore
+        ONOCRA's Digital Parenting resources and Seed &amp; Sapling
+        collaboration.
       </p>
 
       <a
@@ -216,27 +216,15 @@ const headings = {
       </small>
     </aside>
 
-    <p
-      id="priority-status"
-      class="status"
-      aria-live="polite"
-      data-no-translate
-    ></p>
+    <p id="priority-status" class="status" aria-live="polite" data-no-translate>
+    </p>
   </div>
 
   <div slot="nav">
-    <a
-      class="btn ghost"
-      id="priority-back"
-      href={stepUrl("who", initial)}
-    >
+    <a class="btn ghost" id="priority-back" href={stepUrl("who", initial)}>
       ← Back
     </a>
-    <a
-      class="btn"
-      id="priority-next"
-      href={stepUrl("models", initial)}
-    >
+    <a class="btn" id="priority-next" href={stepUrl("models", initial)}>
       Next →
     </a>
   </div>
@@ -276,34 +264,23 @@ const headings = {
     "#selection-progress-fill"
   );
 
-  const summary = document.querySelector<HTMLElement>(
-    "#priority-summary"
-  );
+  const summary = document.querySelector<HTMLElement>("#priority-summary");
 
   const summaryList = document.querySelector<HTMLOListElement>(
     "#priority-summary-list"
   );
 
-  const next = document.querySelector<HTMLAnchorElement>(
-    "#priority-next"
-  );
+  const next = document.querySelector<HTMLAnchorElement>("#priority-next");
 
-  const back = document.querySelector<HTMLAnchorElement>(
-    "#priority-back"
-  );
+  const back = document.querySelector<HTMLAnchorElement>("#priority-back");
 
-  const parentGuide = document.querySelector<HTMLElement>(
-    "#parent-guide"
-  );
+  const parentGuide = document.querySelector<HTMLElement>("#parent-guide");
 
-  const parentingLink = document.querySelector<HTMLAnchorElement>(
-    "#parent-guide-link"
-  );
+  const parentingLink =
+    document.querySelector<HTMLAnchorElement>("#parent-guide-link");
 
   function locale(): "en" | "de" {
-    const shell = root?.closest<HTMLElement>(
-      "[data-phone-review-locale]"
-    );
+    const shell = root?.closest<HTMLElement>("[data-phone-review-locale]");
 
     const current =
       shell?.dataset.phoneReviewLocale ||
@@ -388,9 +365,7 @@ const headings = {
 
       const heading = document.createElement("strong");
 
-      const source = root?.querySelector(
-        `[data-prio="${id}"] .pref-${lang}`
-      );
+      const source = root?.querySelector(`[data-prio="${id}"] .pref-${lang}`);
 
       heading.textContent = source?.textContent?.trim() || id;
       item.append(heading);
@@ -430,16 +405,13 @@ const headings = {
       tile.setAttribute("aria-pressed", String(selected));
       tile.setAttribute("aria-expanded", String(selected));
 
-      tile.disabled =
-        !selected && ranked.length >= MAX_PRIORITIES;
+      tile.disabled = !selected && ranked.length >= MAX_PRIORITIES;
 
       const card = tile.closest<HTMLElement>(".priority-card");
 
       card?.classList.toggle("is-selected", selected);
 
-      const panel = card?.querySelector<HTMLElement>(
-        ".priority-details"
-      );
+      const panel = card?.querySelector<HTMLElement>(".priority-details");
 
       if (panel) panel.hidden = !selected;
 
@@ -450,9 +422,7 @@ const headings = {
         badge.textContent = selected ? String(rank + 1) : "";
       }
 
-      const symbol = tile.querySelector<HTMLElement>(
-        ".expand-symbol"
-      );
+      const symbol = tile.querySelector<HTMLElement>(".expand-symbol");
 
       if (symbol) symbol.hidden = selected;
     });
@@ -460,9 +430,7 @@ const headings = {
     inputs.forEach(input => {
       input.checked = details.includes(input.value);
 
-      input.disabled = !ranked.includes(
-        input.dataset.parent as PriorityId
-      );
+      input.disabled = !ranked.includes(input.dataset.parent as PriorityId);
     });
 
     if (count) count.textContent = `${ranked.length} / 5`;
@@ -513,13 +481,9 @@ const headings = {
       if (!ranked.includes(parent)) return;
 
       if (SINGLE_CHOICE_PRIORITIES.includes(parent)) {
-        const siblings = PRIORITY_DETAILS[parent].map(
-          option => option.id
-        );
+        const siblings = PRIORITY_DETAILS[parent].map(option => option.id);
 
-        details = details.filter(
-          value => !siblings.some(id => id === value)
-        );
+        details = details.filter(value => !siblings.some(id => id === value));
       }
 
       if (input.checked) {
@@ -539,13 +503,9 @@ const headings = {
       button.addEventListener("click", () => {
         const parent = button.dataset.clear as PriorityId;
 
-        const siblings = PRIORITY_DETAILS[parent].map(
-          option => option.id
-        );
+        const siblings = PRIORITY_DETAILS[parent].map(option => option.id);
 
-        details = details.filter(
-          value => !siblings.some(id => id === value)
-        );
+        details = details.filter(value => !siblings.some(id => id === value));
 
         render();
         persistSelection();

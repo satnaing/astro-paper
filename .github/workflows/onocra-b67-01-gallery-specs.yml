@@ -24,13 +24,6 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Exact formatting diagnostics
-        run: |
-          for source in src/components/Phones/PhonesGalleryV2.astro src/lib/reviewFlow.ts src/pages/phones/reviews/priorities/index.astro; do
-            target="$RUNNER_TEMP/${source//\//_}.formatted"
-            pnpm exec prettier "$source" > "$target"
-            diff -u --label "a/$source" --label "b/$source" "$source" "$target" || true
-          done
       - run: pnpm run build
       - name: Audit all model-market payloads and representative reading panels
         shell: bash
