@@ -199,9 +199,92 @@ html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
   opacity: 1;
   cursor: not-allowed;
 }
-[data-tablet-journey] .tj-route-card.is-selected {
+/* Step 1: three independently selectable native-button cards. */
+[data-tablet-journey] .tj-grid.tj-route-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+[data-tablet-journey].tablet-journey button.tj-route-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  text-align: start;
+  border-radius: 12px;
+  background: var(--tg-paper);
+  color: var(--tg-text);
+}
+[data-tablet-journey] .tj-route-card > * + * {
+  margin-top: 0;
+}
+[data-tablet-journey] .tj-route-card .tj-route-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 180px;
+  object-fit: contain;
+}
+[data-tablet-journey] .tj-route-body {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+[data-tablet-journey] .tj-route-title {
+  font: 700 clamp(20px, 2vw, 25px) / 1.3 var(--tg-heading-font);
+  color: var(--tg-heading);
+}
+[data-tablet-journey] .tj-route-copy {
+  font: 400 var(--tg-body-size) / 1.5 var(--tg-font);
+  color: var(--tg-text);
+}
+[data-tablet-journey] .tj-route-cta {
+  display: block;
+  padding: 8px 10px;
+  border: 1px solid var(--tg-action);
+  border-radius: 8px;
+  color: var(--tg-heading);
+  font-size: var(--tg-note-size);
+  text-align: center;
+}
+[data-tablet-journey].tablet-journey
+  button.tj-route-card[aria-pressed="true"] {
+  background: var(--tg-panel);
+  color: var(--tg-text);
   border-color: var(--tg-action);
-  outline-color: var(--tg-focus);
+  outline: 2px solid var(--tg-focus);
+  outline-offset: 1px;
+}
+[data-tablet-journey] .tj-route-card[aria-pressed="true"] .tj-route-cta {
+  background: var(--tg-action);
+  color: var(--tg-action-text);
+}
+[data-tablet-journey] .tj-route-card:hover .tj-route-cta {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 1000px) {
+  [data-tablet-journey] .tj-grid.tj-route-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-tablet-journey].tablet-journey button.tj-route-card {
+    display: grid;
+    grid-template-columns: minmax(70px, 28%) minmax(0, 1fr);
+    align-items: start;
+  }
+  [data-tablet-journey] .tj-route-card .tj-route-image {
+    grid-row: 1 / span 2;
+    align-self: center;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  [data-tablet-journey] .tj-route-cta {
+    grid-column: 2;
+  }
 }
 [data-tablet-journey] .flow-nav {
   display: flex;
