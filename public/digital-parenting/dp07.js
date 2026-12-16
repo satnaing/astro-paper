@@ -104,9 +104,9 @@
       if (match) count++;
     }
     for (const d of domains) {
-      const matches = Array.from(d.querySelectorAll("[data-dp-question]")).filter(
-        q => !q.hidden
-      ).length;
+      const matches = Array.from(
+        d.querySelectorAll("[data-dp-question]")
+      ).filter(q => !q.hidden).length;
       d.hidden = matches === 0;
       const domainCount = d.querySelector("[data-dp-domain-count]");
       if (domainCount)

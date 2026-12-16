@@ -712,8 +712,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     if (!Object.prototype.hasOwnProperty.call(ZONE_CONFIG, zone))
       zone = "quick-help";
     const config = ZONE_CONFIG[zone];
-    const familyLearning =
-      page.querySelector<HTMLElement>("#dg-family-learning");
+    const familyLearning = page.querySelector<HTMLElement>(
+      "#dg-family-learning"
+    );
     if (familyLearning) familyLearning.hidden = zone !== "build-skills";
     // Reservations are only neutral layout previews on explicit Step 2 landing routes.
     // Never infer an advertising context from persisted answers or a later selection.

@@ -443,7 +443,10 @@ const sources = [
       aria-labelledby="eai-title"
     >
       <p class="eai-kicker">
-        <span class="eai-wordmark" data-no-translate>ONOCRA.<sup>TECH</sup></span> · {t("Growing Up with AI", "Aufwachsen mit KI")}
+        <span class="eai-wordmark" data-no-translate>
+          ONOCRA.<sup>TECH</sup>
+        </span>{" "}
+        · {t("Growing Up with AI", "Aufwachsen mit KI")}
       </p>
       <h2 id="eai-title">
         {t(
@@ -621,7 +624,9 @@ const sources = [
                     />
                   ) : (
                     <div class="eai-cover-fallback">
-                      <span class="eai-wordmark" data-no-translate>ONOCRA.<sup>TECH</sup></span>
+                      <span class="eai-wordmark" data-no-translate>
+                        ONOCRA.<sup>TECH</sup>
+                      </span>
                       <small>{p.type}</small>
                       <strong>{p.title}</strong>
                       <small>
@@ -1049,7 +1054,9 @@ const sources = [
     padding-top: 8px;
   }
   .eai-wordmark {
-    font: 700 1em Georgia, serif;
+    font:
+      700 1em Georgia,
+      serif;
     color: var(--eai-ink);
     letter-spacing: -0.025em;
     white-space: nowrap;
@@ -1059,7 +1066,11 @@ const sources = [
     vertical-align: super;
     color: #a36e22;
   }
-  :global(html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])) .eai-wordmark sup {
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .eai-wordmark
+    sup {
     color: #f2cb80;
   }
   .eai-kicker,

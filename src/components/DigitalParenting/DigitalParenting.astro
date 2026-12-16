@@ -2372,7 +2372,10 @@ const schema = {
       }
       /* DP09 — page-only compact navigation, branded text and popup cards. */
       .dp-header {
-        grid-template-columns: minmax(258.5px, clamp(258.5px, 29.7vw, 484px)) minmax(0, 1fr);
+        grid-template-columns: minmax(
+            258.5px,
+            clamp(258.5px, 29.7vw, 484px)
+          ) minmax(0, 1fr);
       }
       .dp-brand img {
         max-height: 132px;
@@ -2405,7 +2408,8 @@ const schema = {
         font-size: 16.2px;
       }
       html:not(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
-        .dp :is(.dp-top-nav, .dp-header-tools, .dp-sidebar nav)
+        .dp
+        :is(.dp-top-nav, .dp-header-tools, .dp-sidebar nav)
         .dp-raised:not(.dp-green) {
         background: linear-gradient(180deg, #eee6d3, #dfd4bb);
         border-color: #c9bb9b;
@@ -2423,7 +2427,9 @@ const schema = {
         font-weight: 700;
         letter-spacing: -0.025em;
         white-space: nowrap;
-        text-shadow: 0 1px 0 #216568, 0 2px 2px #032a2c33;
+        text-shadow:
+          0 1px 0 #216568,
+          0 2px 2px #032a2c33;
       }
       .dp-wordmark sup {
         color: #986018 !important;
@@ -2432,11 +2438,14 @@ const schema = {
         letter-spacing: 0.03em;
         vertical-align: super;
       }
-      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]) .dp-wordmark {
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp-wordmark {
         color: #e8f2e6 !important;
         text-shadow: none;
       }
-      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]) .dp-wordmark sup {
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+        .dp-wordmark
+        sup {
         color: #f2cb80 !important;
       }
       .dp-domain-reading {
@@ -2451,11 +2460,15 @@ const schema = {
       }
       .dp-domain-trigger:hover .dp-domain-open,
       .dp-domain-trigger:focus-visible .dp-domain-open {
-        box-shadow: 0 3px 0 #0d3b3e, 0 6px 16px #123e3340;
+        box-shadow:
+          0 3px 0 #0d3b3e,
+          0 6px 16px #123e3340;
       }
       .dp-domain-trigger .dp-domain-title {
         color: var(--ink);
-        font: 700 21px/1.3 Georgia, serif;
+        font:
+          700 21px/1.3 Georgia,
+          serif;
       }
       .dp-domain-trigger .dp-domain-intro {
         color: var(--muted);
@@ -2503,11 +2516,18 @@ const schema = {
         width: 37.62px !important;
         top: calc(var(--onocra-header-height, 116px) + 54px) !important;
       }
-      html:root:has([data-digital-parenting]) body #oc-site-rail :is(a, button) {
+      html:root:has([data-digital-parenting])
+        body
+        #oc-site-rail
+        :is(a, button) {
         width: 37.62px !important;
         min-width: 37.62px !important;
       }
-      html:root:has([data-digital-parenting]) body #oc-site-rail [data-oc-wa] span {
+      html:root:has([data-digital-parenting])
+        body
+        #oc-site-rail
+        [data-oc-wa]
+        span {
         display: none !important;
       }
       @media (min-width: 741px) and (max-width: 1100px) {
@@ -2544,17 +2564,24 @@ const schema = {
         }
       }
       @media (max-width: 560px) {
-        html:root:has([data-digital-parenting]) body #oc-site-rail:not([hidden]) {
+        html:root:has([data-digital-parenting])
+          body
+          #oc-site-rail:not([hidden]) {
           width: 33.66px !important;
           top: calc(var(--onocra-header-height, 140px) + 47px) !important;
         }
-        html:root:has([data-digital-parenting]) body #oc-site-rail :is(a, button) {
+        html:root:has([data-digital-parenting])
+          body
+          #oc-site-rail
+          :is(a, button) {
           width: 33.66px !important;
           min-width: 33.66px !important;
         }
       }
       @media (max-height: 430px) {
-        html:root:has([data-digital-parenting]) body #oc-site-rail:not([hidden]) {
+        html:root:has([data-digital-parenting])
+          body
+          #oc-site-rail:not([hidden]) {
           top: auto !important;
         }
       }
@@ -2761,13 +2788,17 @@ const schema = {
                 </strong>
                 <small>
                   {slot === "training-partners"
-                    ? t("Reserved for future institutions and learning resource creators. No partner appointed.", "Reserviert für künftige Bildungseinrichtungen und Lernmaterial-Anbieter. Noch keine Partnerschaft.")
+                    ? t(
+                        "Reserved for future institutions and learning resource creators. No partner appointed.",
+                        "Reserviert für künftige Bildungseinrichtungen und Lernmaterial-Anbieter. Noch keine Partnerschaft."
+                      )
                     : t("Reserved space", "Reservierte Fläche")}
                 </small>
                 <a href={href("contact/")} data-astro-reload>
                   {slot === "training-partners"
                     ? t("Partnership enquiries", "Partnerschaftsanfragen")
-                    : t("Advertising enquiries", "Werbeanfragen")} ↗
+                    : t("Advertising enquiries", "Werbeanfragen")}{" "}
+                  ↗
                 </a>
               </>
             </aside>
@@ -3216,10 +3247,7 @@ const schema = {
                         ...(tpById[id]?.searchIntent.US ?? []),
                       ];
                 return (
-                  <article
-                    class="dp-domain-card"
-                    data-dp-domain-card={d}
-                  >
+                  <article class="dp-domain-card" data-dp-domain-card={d}>
                     <details
                       class="dp-domain-reading dp-reading"
                       id={seo.domains[d].anchor}
@@ -3252,8 +3280,17 @@ const schema = {
                           </span>
                         </span>
                         <span class="dp-domain-open">
-                          {t("Explore questions & answers", "Fragen & Antworten entdecken")} →
-                          <small data-dp-domain-count data-label={t("guides", "Ratgeber")}>{rows.length} {t("guides", "Ratgeber")}</small>
+                          {t(
+                            "Explore questions & answers",
+                            "Fragen & Antworten entdecken"
+                          )}{" "}
+                          →
+                          <small
+                            data-dp-domain-count
+                            data-label={t("guides", "Ratgeber")}
+                          >
+                            {rows.length} {t("guides", "Ratgeber")}
+                          </small>
                         </span>
                       </summary>
                       <div class="dp-reading-content dp-domain-questions">
@@ -3578,28 +3615,87 @@ const schema = {
                 }
               </p><span>{t("Read & Learn", "Lesen & Lernen")} →</span></a
             >
-            <details class="dp-path-card dp-reading dp-path-preview" data-dp-reading data-dp-title={t("Family training", "Familienkurse")}>
+            <details
+              class="dp-path-card dp-reading dp-path-preview"
+              data-dp-reading
+              data-dp-title={t("Family training", "Familienkurse")}
+            >
               <summary>
                 <strong>{t("Family training", "Familienkurse")}</strong>
-                <p>{t("Explore four free Ethical AI foundation course previews.", "Entdecken Sie vier kostenlose KI-Ethik-Grundkursvorschauen.")}</p>
-                <span class="dp-coming-soon">{t("Full course release coming soon", "Vollständige Kursfreigabe folgt")}</span>
+                <p>
+                  {
+                    t(
+                      "Explore four free Ethical AI foundation course previews.",
+                      "Entdecken Sie vier kostenlose KI-Ethik-Grundkursvorschauen."
+                    )
+                  }
+                </p>
+                <span class="dp-coming-soon"
+                  >{
+                    t(
+                      "Full course release coming soon",
+                      "Vollständige Kursfreigabe folgt"
+                    )
+                  }</span
+                >
               </summary>
               <div class="dp-reading-content">
-                <h3>{t("Free training previews", "Kostenlose Kursvorschauen")}</h3>
-                <p>{t("The foundation course previews are available in D&G. Full editorial release and advanced training are coming soon; no registration, certification or payment is available yet.", "Die Grundkursvorschauen sind in D&G verfügbar. Die vollständige redaktionelle Freigabe und Aufbaukurse folgen; Anmeldung, Zertifizierung und Zahlung sind noch nicht verfügbar.")}</p>
-                <a href={href("guides/") + "#ethical-ai-training"} class="dp-raised dp-green" data-astro-reload>{t("Explore D&G training previews", "D&G-Kursvorschauen entdecken")} →</a>
+                <h3>
+                  {t("Free training previews", "Kostenlose Kursvorschauen")}
+                </h3>
+                <p>
+                  {
+                    t(
+                      "The foundation course previews are available in D&G. Full editorial release and advanced training are coming soon; no registration, certification or payment is available yet.",
+                      "Die Grundkursvorschauen sind in D&G verfügbar. Die vollständige redaktionelle Freigabe und Aufbaukurse folgen; Anmeldung, Zertifizierung und Zahlung sind noch nicht verfügbar."
+                    )
+                  }
+                </p>
+                <a
+                  href={href("guides/") + "#ethical-ai-training"}
+                  class="dp-raised dp-green"
+                  data-astro-reload
+                  >{
+                    t(
+                      "Explore D&G training previews",
+                      "D&G-Kursvorschauen entdecken"
+                    )
+                  } →</a
+                >
               </div>
             </details>
-            <details class="dp-path-card dp-reading dp-path-preview" data-dp-reading data-dp-title={t("Peer Guidance", "Beratung & Austausch")}>
+            <details
+              class="dp-path-card dp-reading dp-path-preview"
+              data-dp-reading
+              data-dp-title={t("Peer Guidance", "Beratung & Austausch")}
+            >
               <summary>
                 <strong>{t("Peer Guidance", "Beratung & Austausch")}</strong>
-                <p>{t("Future parent initiatives and peer learning.", "Künftige Elterninitiativen und gemeinsames Lernen.")}</p>
-                <span class="dp-coming-soon">{t("Coming soon", "Demnächst")}</span>
+                <p>
+                  {
+                    t(
+                      "Future parent initiatives and peer learning.",
+                      "Künftige Elterninitiativen und gemeinsames Lernen."
+                    )
+                  }
+                </p>
+                <span class="dp-coming-soon"
+                  >{t("Coming soon", "Demnächst")}</span
+                >
               </summary>
               <div class="dp-reading-content">
                 <h3>{t("Coming soon", "Demnächst")}</h3>
-                <p>{t("Parent-focused peer guidance is not yet available. Until then, explore the free guidance and educational previews on ONOCRA.", "Elternbezogene Beratung ist noch nicht verfügbar. Bis dahin können Sie die kostenlosen Hinweise und Lernvorschauen auf ONOCRA nutzen.")}</p>
-                <a href={href("guides/")} class="dp-raised" data-astro-reload>{t("Explore D&G", "D&G entdecken")} →</a>
+                <p>
+                  {
+                    t(
+                      "Parent-focused peer guidance is not yet available. Until then, explore the free guidance and educational previews on ONOCRA.",
+                      "Elternbezogene Beratung ist noch nicht verfügbar. Bis dahin können Sie die kostenlosen Hinweise und Lernvorschauen auf ONOCRA nutzen."
+                    )
+                  }
+                </p>
+                <a href={href("guides/")} class="dp-raised" data-astro-reload
+                  >{t("Explore D&G", "D&G entdecken")} →</a
+                >
               </div>
             </details>
             <a class="dp-path-card" href="#digital-parenting-products">
@@ -3619,7 +3715,14 @@ const schema = {
                   )
                 }
               </p>
-              <span class="dp-coming-soon">{t("Product previews · sales coming soon", "Produktvorschauen · Verkauf folgt")} →</span>
+              <span class="dp-coming-soon"
+                >{
+                  t(
+                    "Product previews · sales coming soon",
+                    "Produktvorschauen · Verkauf folgt"
+                  )
+                } →</span
+              >
             </a>
           </div>
         </section>
@@ -3680,10 +3783,10 @@ const schema = {
           <div class="dp-section-head">
             <div>
               <p class="dp-kicker">
-                <span class="dp-wordmark" data-no-translate>ONOCRA.<sup>TECH</sup></span> × Seed &amp; Sapling
-              </p><h2
-                id="dp-calendar-title"
-              >
+                <span class="dp-wordmark" data-no-translate
+                  >ONOCRA.<sup>TECH</sup></span
+                > × Seed &amp; Sapling
+              </p><h2 id="dp-calendar-title">
                 {t("Calendar & Reminders", "Kalender & Erinnerungen")}
               </h2>
             </div><span class="dp-badge"
