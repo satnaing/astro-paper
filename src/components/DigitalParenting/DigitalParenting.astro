@@ -2372,10 +2372,9 @@ const schema = {
       }
       /* DP09 — page-only compact navigation, branded text and popup cards. */
       .dp-header {
-        grid-template-columns: minmax(
-            258.5px,
-            clamp(258.5px, 29.7vw, 484px)
-          ) minmax(0, 1fr);
+        grid-template-columns:
+          minmax(258.5px, clamp(258.5px, 29.7vw, 484px))
+          minmax(0, 1fr);
       }
       .dp-brand img {
         max-height: 132px;
