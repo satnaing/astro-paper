@@ -393,10 +393,10 @@ const schema = {
       }
       .dp {
         --ink: #153c34;
-        --muted: #536b60;
-        --surface: #fffdf7;
-        --panel: #f0f5e9;
-        --edge: #c4d3c2;
+        --muted: #514b3e;
+        --surface: #e9e1ce;
+        --panel: #e5dbc5;
+        --edge: #b9ad94;
         --teal: #0d5c63;
         --gold: #a36e22;
         --button: #fff;
@@ -422,6 +422,13 @@ const schema = {
         --gold: #f2cb80;
         --button: #142d26;
         --shadow: 0 3px 0 #10251e, 0 5px 12px #0004;
+      }
+      .dp-family-service {
+        grid-column: 1 / -1;
+        padding: 20px;
+        background: var(--panel);
+        border-top: 1px solid var(--edge);
+        text-align: center;
       }
       .dp * {
         box-sizing: border-box;
@@ -3485,6 +3492,102 @@ const schema = {
           </details>
         </section>
         <EthicalAIPhase1 lang={lang} mode="hub" />
+        <section class="dp-section dp-dg" id="dg-pathways">
+          <div class="dp-section-head">
+            <h2>
+              {
+                t(
+                  "Go further with Diagnostics & Guides",
+                  "Weiter mit Diagnose & Ratgeber"
+                )
+              }
+            </h2>
+          </div><div class="dp-dg-grid">
+            <details
+              class="dp-path-card dp-reading dp-path-preview"
+              data-dp-reading
+              data-dp-title={t("Family training", "Familienkurse")}
+            >
+              <summary>
+                <strong>{t("Family training", "Familienkurse")}</strong>
+                <p>
+                  {
+                    t(
+                      "Explore four free Ethical AI foundation course previews.",
+                      "Entdecken Sie vier kostenlose KI-Ethik-Grundkursvorschauen."
+                    )
+                  }
+                </p>
+                <span class="dp-coming-soon"
+                  >{
+                    t(
+                      "Full course release coming soon",
+                      "Vollständige Kursfreigabe folgt"
+                    )
+                  }</span
+                >
+              </summary>
+              <div class="dp-reading-content">
+                <h3>
+                  {t("Free training previews", "Kostenlose Kursvorschauen")}
+                </h3>
+                <p>
+                  {
+                    t(
+                      "The foundation course previews are available in D&G. Full editorial release and advanced training are coming soon; no registration, certification or payment is available yet.",
+                      "Die Grundkursvorschauen sind in D&G verfügbar. Die vollständige redaktionelle Freigabe und Aufbaukurse folgen; Anmeldung, Zertifizierung und Zahlung sind noch nicht verfügbar."
+                    )
+                  }
+                </p>
+                <ul>
+                  {[
+                    ["t01", t("Understanding AI — a foundation for parents", "KI verstehen – Grundlagen für Eltern"), 25],
+                    ["t02", t("An Introduction to Ethical Boundaries", "Eine Einführung in ethische Grenzen"), 35],
+                    ["t03", t("AI, homework and independent learning", "KI, Hausaufgaben und selbstständiges Lernen"), 35],
+                    ["t04", t("AI companions, cyberbullying and wellbeing", "KI-Begleiter, Cybermobbing und Wohlbefinden"), 40],
+                  ].map(([id, title, duration]) => (
+                    <li><a href={href("guides/") + "#ethical-ai-" + id} data-astro-reload>{title}</a> · {duration} min · {t("Free", "Kostenlos")}</li>
+                  ))}
+                </ul>
+                <a class="dp-raised dp-green" href={href("guides/") + "#ethical-ai-t05-preview"} data-astro-reload>{t("Preview premium training", "Premiumkurs-Vorschau")} →</a>
+              </div>
+            </details>
+            <details
+              class="dp-path-card dp-reading dp-path-preview"
+              data-dp-reading
+              data-dp-title={t("Peer Guidance", "Beratung & Austausch")}
+            >
+              <summary>
+                <strong>{t("Peer Guidance", "Beratung & Austausch")}</strong>
+                <p>
+                  {
+                    t(
+                      "Future parent initiatives and peer learning.",
+                      "Künftige Elterninitiativen und gemeinsames Lernen."
+                    )
+                  }
+                </p>
+                <span class="dp-coming-soon"
+                  >{t("Coming soon", "Demnächst")}</span
+                >
+              </summary>
+              <div class="dp-reading-content">
+                <h3>{t("Coming soon", "Demnächst")}</h3>
+                <p>
+                  {
+                    t(
+                      "Parent-focused peer guidance is not yet available. Until then, explore the free guidance and educational previews on ONOCRA.",
+                      "Elternbezogene Beratung ist noch nicht verfügbar. Bis dahin können Sie die kostenlosen Hinweise und Lernvorschauen auf ONOCRA nutzen."
+                    )
+                  }
+                </p>
+                <a href={href("guides/")} class="dp-raised" data-astro-reload
+                  >{t("Explore D&G", "D&G entdecken")} →</a
+                >
+              </div>
+            </details>
+          </div>
+        </section>
         <section
           class="dp-growing"
           id="family-check-in"
@@ -3588,141 +3691,10 @@ const schema = {
               >
             </div>
           </div>
-        </section>
-        <section class="dp-section dp-dg" id="dg-pathways">
-          <div class="dp-section-head">
-            <h2>
-              {
-                t(
-                  "Go further with Diagnostics & Guides",
-                  "Weiter mit Diagnose & Ratgeber"
-                )
-              }
-            </h2>
-          </div><div class="dp-dg-grid">
-            <a
-              class="dp-path-card"
-              href={href("guides/") + "?zone=read-learn"}
-              data-astro-reload
-              ><strong>{t("Family Digital Plan", "Familien-Medienplan")}</strong
-              ><p>
-                {
-                  t(
-                    "Family agreements, practical learning and future digital resources.",
-                    "Familienvereinbarungen, praktisches Lernen und künftige digitale Ressourcen."
-                  )
-                }
-              </p><span>{t("Read & Learn", "Lesen & Lernen")} →</span></a
-            >
-            <details
-              class="dp-path-card dp-reading dp-path-preview"
-              data-dp-reading
-              data-dp-title={t("Family training", "Familienkurse")}
-            >
-              <summary>
-                <strong>{t("Family training", "Familienkurse")}</strong>
-                <p>
-                  {
-                    t(
-                      "Explore four free Ethical AI foundation course previews.",
-                      "Entdecken Sie vier kostenlose KI-Ethik-Grundkursvorschauen."
-                    )
-                  }
-                </p>
-                <span class="dp-coming-soon"
-                  >{
-                    t(
-                      "Full course release coming soon",
-                      "Vollständige Kursfreigabe folgt"
-                    )
-                  }</span
-                >
-              </summary>
-              <div class="dp-reading-content">
-                <h3>
-                  {t("Free training previews", "Kostenlose Kursvorschauen")}
-                </h3>
-                <p>
-                  {
-                    t(
-                      "The foundation course previews are available in D&G. Full editorial release and advanced training are coming soon; no registration, certification or payment is available yet.",
-                      "Die Grundkursvorschauen sind in D&G verfügbar. Die vollständige redaktionelle Freigabe und Aufbaukurse folgen; Anmeldung, Zertifizierung und Zahlung sind noch nicht verfügbar."
-                    )
-                  }
-                </p>
-                <a
-                  href={href("guides/") + "#ethical-ai-training"}
-                  class="dp-raised dp-green"
-                  data-astro-reload
-                  >{
-                    t(
-                      "Explore D&G training previews",
-                      "D&G-Kursvorschauen entdecken"
-                    )
-                  } →</a
-                >
-              </div>
-            </details>
-            <details
-              class="dp-path-card dp-reading dp-path-preview"
-              data-dp-reading
-              data-dp-title={t("Peer Guidance", "Beratung & Austausch")}
-            >
-              <summary>
-                <strong>{t("Peer Guidance", "Beratung & Austausch")}</strong>
-                <p>
-                  {
-                    t(
-                      "Future parent initiatives and peer learning.",
-                      "Künftige Elterninitiativen und gemeinsames Lernen."
-                    )
-                  }
-                </p>
-                <span class="dp-coming-soon"
-                  >{t("Coming soon", "Demnächst")}</span
-                >
-              </summary>
-              <div class="dp-reading-content">
-                <h3>{t("Coming soon", "Demnächst")}</h3>
-                <p>
-                  {
-                    t(
-                      "Parent-focused peer guidance is not yet available. Until then, explore the free guidance and educational previews on ONOCRA.",
-                      "Elternbezogene Beratung ist noch nicht verfügbar. Bis dahin können Sie die kostenlosen Hinweise und Lernvorschauen auf ONOCRA nutzen."
-                    )
-                  }
-                </p>
-                <a href={href("guides/")} class="dp-raised" data-astro-reload
-                  >{t("Explore D&G", "D&G entdecken")} →</a
-                >
-              </div>
-            </details>
-            <a class="dp-path-card" href="#digital-parenting-products">
-              <strong
-                >{
-                  t(
-                    "Digital Parenting Products",
-                    "Produkte für digitale Medienerziehung"
-                  )
-                }</strong
-              >
-              <p>
-                {
-                  t(
-                    "Explore the first ethical AI family resource previews.",
-                    "Entdecken Sie die ersten Vorschauen der Familienmaterialien zur ethischen KI-Nutzung."
-                  )
-                }
-              </p>
-              <span class="dp-coming-soon"
-                >{
-                  t(
-                    "Product previews · sales coming soon",
-                    "Produktvorschauen · Verkauf folgt"
-                  )
-                } →</span
-              >
-            </a>
+          <div class="dp-family-service">
+            <h3>{t("One connected family development service", "Ein gemeinsames Angebot zur Familienentwicklung")}</h3>
+            <p>{t("ONOCRA × Seed & Sapling — family conversations and the Family Digital Plan work together to build trust, healthy digital habits and independent judgement.", "ONOCRA × Seed & Sapling – Familiengespräche und der Familien-Medienplan fördern gemeinsam Vertrauen, gesunde digitale Gewohnheiten und selbstständiges Urteilen.")}</p>
+            <a class="dp-raised dp-green" href={href("guides/") + "?zone=read-learn"} data-astro-reload>{t("Continue to Diagnostics & Guides", "Weiter zu Diagnose & Ratgeber")} →</a>
           </div>
         </section>
         <section
