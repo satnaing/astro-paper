@@ -103,7 +103,7 @@ jobs:
                 await page.addInitScript(l=>localStorage.setItem('onocra.site.language.v1',l),lang);
                 const response=await page.goto('http://127.0.0.1:4173'+(lang==='de'?'/de':'')+'/phones/gallery/?lang='+lang,{waitUntil:'domcontentloaded'});
                 assert.ok(response?.ok());
-                const cards=await page.locator('[data-card][data-cts-reading]').evaluateAll(xs=>xs.map(x=>({id:x.dataset.model,brand:x.dataset.brand,markets:JSON.parse(x.dataset.ctsReading)})));
+                const cards=await page.locator('[data-card][data-cts-reading]').evaluateAll(xs=>xs.map(x=>({id:x.dataset.model,brand:x.dataset.brand,year:Number(x.dataset.year),markets:JSON.parse(x.dataset.ctsReading)})));
                 assert.equal(cards.length,147);
                 assert.equal(new Set(cards.map(c=>c.id)).size,147);
                 const counts={},audit=[],review=[],recovered=[];
@@ -161,14 +161,42 @@ jobs:
                 fs.writeFileSync(path.join(out,lang+'-candidate-recovery.json'),JSON.stringify({recoveredFields:recovered.length,remainingFields:review.length,recovered,review},null,2));
                 assert.equal(review.length+audit.reduce((n,r)=>n+r.referenceFields,0),147*3*26);
                 for(const brand of Object.keys(expected)){
-                  const card=page.locator('[data-card][data-brand="'+brand+'"]:visible').first();
+                  const older=page.locator('[data-card][data-brand="'+brand+'"][data-track="refurbished"]:visible').first();
+                  const card=await older.count()?older:page.locator('[data-card][data-brand="'+brand+'"]:visible').first();
                   await card.locator('[data-spec-box] > summary').click();
                   const panel=card.locator('[data-spec-list]');
-                  await panel.locator('[data-b67-coverage]').waitFor({state:'visible'});
-                  assert.equal(await panel.locator('[data-b67-field]').count(),26);
-                  assert.equal(await panel.locator('[data-cts-group]').count(),14);
-                  assert.ok((await panel.locator('[data-b67-coverage]').innerText()).includes('24/24'));
-                  assert.ok((await panel.locator('[data-b67-coverage]').innerText()).includes('11/11'));
+                  const model=await card.getAttribute('data-model');
+                  const market=await page.locator('[data-region]').inputValue();
+                  const payload=cards.find(c=>c.id===model).markets[market];
+                  const present=f=>!!f.primary||f.references.length>0||f.measurements.length>0;
+                  const expectedGroups=payload.sections.flatMap(s=>s.groups).filter(g=>g.fields.some(present));
+                  const expectedFields=expectedGroups.flatMap(g=>g.fields.filter(present));
+                  await panel.locator('[data-b67-field]').first().waitFor({state:'visible'});
+                  const actualFields=await panel.locator('[data-b67-field]').evaluateAll(es=>es.map(e=>e.dataset.b67Field));
+                  assert.deepEqual(actualFields,expectedFields.map(f=>f.key));
+                  assert.equal(await panel.locator('[data-cts-group]').count(),expectedGroups.length);
+                  assert.equal(await panel.locator('[data-b67-coverage]').count(),0);
+                  assert.equal(await panel.locator('.pg-cts-field dt small').count(),0);
+                  const latest=await panel.locator('[data-latest-model]').evaluateAll(es=>es.map(e=>({model:e.dataset.latestModel,field:e.closest('[data-b67-field]').dataset.b67Field})));
+                  for(const ref of latest){
+                    const candidate=cards.find(c=>c.id===ref.model);
+                    assert.equal(candidate.brand,brand);
+                    assert.ok(candidate.year>cards.find(c=>c.id===model).year);
+                    const source=candidate.markets[market].sections.flatMap(s=>s.groups.flatMap(g=>g.fields)).find(f=>f.key===ref.field).primary;
+                    assert.ok(source?.source);
+                    assert.ok(source.status==='local'||(source.status==='source'&&!variant.has(ref.field)));
+                    assert.ok(!measured.has(ref.field));
+                  }
+                  const ordered=cards.filter(c=>c.brand===brand).sort((a,b)=>b.year-a.year||a.id.localeCompare(b.id));
+                  const expectedLatest=expectedFields.flatMap(f=>{
+                    if(measured.has(f.key))return [];
+                    const candidate=ordered.find(c=>{
+                      const e=c.markets[market].sections.flatMap(s=>s.groups.flatMap(g=>g.fields)).find(x=>x.key===f.key)?.primary;
+                      return !!e?.source&&(e.status==='local'||(e.status==='source'&&!variant.has(f.key)));
+                    });
+                    return candidate&&candidate.year>cards.find(c=>c.id===model).year?[{model:candidate.id,field:f.key}]:[];
+                  });
+                  assert.deepEqual(latest,expectedLatest);
                   const dialog=card.locator('dialog.pg-reader-dialog[open]');
                   await dialog.waitFor({state:'visible'});
                   await dialog.screenshot({path:path.join(out,lang+'-'+brand+'.png')});

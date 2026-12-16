@@ -468,7 +468,7 @@ const ctsLabels: Record<string, [string, string]> = {
   sim: ["SIM / eSIM", "SIM / eSIM"],
   network: ["Network / 5G", "Mobilfunk / 5G"],
 };
-// B67.01: reading relevance only. These links do not establish scoring eligibility.
+// B67.01: retain internal mapping for the audit; never display as a public score.
 const ctsVMFields: Record<string, string[]> = {
   chipset: ["processor"],
   cpuTest: ["cpu"],
@@ -8054,9 +8054,65 @@ const pgSideItems: {
       next();
     }
     const ctsCache = new WeakMap();
+    const ctsLatestCache = new Map();
+    const ctsVariantKeys = new Set([
+      "chipset",
+      "ram",
+      "storage",
+      "sim",
+      "network",
+    ]);
+    const ctsTestKeys = new Set([
+      "cpuTest",
+      "gpuTest",
+      "sustained",
+      "cameraTest",
+      "videoTest",
+      "enduranceTest",
+      "fullChargeTest",
+    ]);
+    // Latest means the newest recorded model year for this brand and market.
+    // Never use a lab, price-derived, or unconfirmed regional variant as the reference.
+    function latestCatalogueReferences(card, market) {
+      const cacheKey = card.dataset.brand + ":" + market;
+      if (ctsLatestCache.has(cacheKey)) return ctsLatestCache.get(cacheKey);
+      const references = new Map();
+      const models = cards
+        .filter(c => c.dataset.brand === card.dataset.brand)
+        .sort(
+          (a, b) =>
+            Number(b.dataset.year) - Number(a.dataset.year) ||
+            a.dataset.model.localeCompare(b.dataset.model)
+        );
+      for (const model of models) {
+        const payload = jsonData(model, "ctsReading", ctsCache)[market];
+        for (const section of payload?.sections || []) {
+          for (const group of section.groups) {
+            for (const field of group.fields) {
+              const e = field.primary;
+              if (
+                references.has(field.key) ||
+                ctsTestKeys.has(field.key) ||
+                !e?.source ||
+                (e.status !== "local" &&
+                  (e.status !== "source" || ctsVariantKeys.has(field.key)))
+              )
+                continue;
+              references.set(field.key, {
+                ...e,
+                model: model.dataset.name,
+                modelId: model.dataset.model,
+                year: Number(model.dataset.year),
+              });
+            }
+          }
+        }
+      }
+      ctsLatestCache.set(cacheKey, references);
+      return references;
+    }
     const ctsUI = {
       en: {
-        missing: "Not verified",
         source: "Source ↗",
         local: "Local source description",
         sourceMarket: "Manufacturer reference · check regional applicability",
@@ -8070,18 +8126,14 @@ const pgSideItems: {
         more: "Further research references retained in database",
         manufacturer: "Manufacturer / further specifications ↗",
         intro:
-          "Six sections · 14 critical groups. Research references and independent observations are not verified local specifications or scores.",
-        coverage: "Fields with a displayed reference or observation",
-        gl: "GL criteria represented",
-        vm: "VM non-price criteria linked",
-        priceMethod:
-          "VM price criteria use the separate price evidence and comparison engine; indicative references are not approved price scores.",
-        evidenceOnly:
-          "Reference coverage, not verified completeness or a rating.",
-        noPrimary: "Verified local specification not established",
+          "Manufacturer descriptions and separately labelled test or research references. Unavailable details are omitted; check the source for regional applicability.",
+        latest: "Latest available catalogue reference",
+        latestNote:
+          "Where shown, a newer same-brand model with a recorded manufacturer reference is used for context, not as a market-wide maximum or a rating.",
+        noEvidence:
+          "No source-linked specifications are available for this market.",
       },
       de: {
-        missing: "Nicht verifiziert",
         source: "Quelle ↗",
         local: "Beschreibung aus lokaler Quelle",
         sourceMarket: "Herstellerreferenz · regionale Gültigkeit prüfen",
@@ -8095,15 +8147,12 @@ const pgSideItems: {
         more: "Weitere Recherchereferenzen in der Datenbank",
         manufacturer: "Hersteller / weitere technische Daten ↗",
         intro:
-          "Sechs Bereiche · 14 Kerngruppen. Recherchereferenzen und unabhängige Tests sind keine geprüften lokalen Spezifikationen oder Bewertungen.",
-        coverage: "Felder mit angezeigter Referenz oder Beobachtung",
-        gl: "Abgebildete GL-Kriterien",
-        vm: "Verknüpfte VM-Kriterien ohne Preis",
-        priceMethod:
-          "VM-Preiskriterien nutzen separate Preisnachweise und die Vergleichslogik; Richtpreise sind keine genehmigten Preiswertungen.",
-        evidenceOnly:
-          "Referenzabdeckung, keine bestätigte Vollständigkeit oder Wertung.",
-        noPrimary: "Geprüfte lokale Spezifikation nicht nachgewiesen",
+          "Herstellerangaben sowie separat gekennzeichnete Test- und Recherchereferenzen. Fehlende Angaben werden ausgelassen; bitte die regionale Gültigkeit anhand der Quelle prüfen.",
+        latest: "Neueste verfügbare Katalogreferenz",
+        latestNote:
+          "Ein neueres Modell derselben Marke mit dokumentierter Herstellerreferenz dient, sofern vorhanden, nur zur Orientierung, nicht als Marktmaximum oder Wertung.",
+        noEvidence:
+          "Für diesen Markt liegen keine technischen Daten mit Quellenbeleg vor.",
       },
     };
     function renderSpec(card) {
@@ -8129,41 +8178,12 @@ const pgSideItems: {
         return a;
       };
       const note = make("p", "pg-cts-intro", ui.intro);
-      const fields = payload.sections.flatMap(section =>
-        section.groups.flatMap(group => group.fields)
-      );
       const present = f =>
         !!f.primary || f.references.length > 0 || f.measurements.length > 0;
-      const coverage = make("div", "pg-cts-intro");
-      coverage.dataset.b67Coverage = "";
-      coverage.append(
-        make(
-          "strong",
-          "",
-          region.value +
-            " · " +
-            ui.coverage +
-            ": " +
-            fields.filter(present).length +
-            "/" +
-            fields.length
-        ),
-        make(
-          "p",
-          "",
-          ui.gl +
-            ": " +
-            fields.filter(f => f.gl).length +
-            "/24 · " +
-            ui.vm +
-            ": " +
-            new Set(fields.flatMap(f => f.vm)).size +
-            "/11"
-        ),
-        make("small", "", ui.evidenceOnly),
-        make("p", "", ui.priceMethod)
-      );
-      const blocks = [note, coverage];
+      const references = latestCatalogueReferences(card, region.value);
+      const blocks = [];
+      let hasFacts = false;
+      let hasLatest = false;
       function showEvidence(parent, e) {
         const item = make("div", "pg-cts-evidence");
         item.append(make("span", "pg-cts-value", e.value));
@@ -8188,26 +8208,24 @@ const pgSideItems: {
         parent.append(item);
       }
       for (const section of payload.sections) {
+        const groups = section.groups.filter(group =>
+          group.fields.some(present)
+        );
+        if (!groups.length) continue;
         const sectionEl = make("section", "pg-cts-section");
         sectionEl.append(make("h3", "pg-cts-section-title", section[lang]));
-        for (const group of section.groups) {
+        for (const group of groups) {
           const groupEl = make("section", "pg-cts-group");
           groupEl.dataset.ctsGroup = group.id;
           groupEl.append(make("h4", "pg-cts-group-title", group[lang]));
           const dl = make("dl", "pg-cts-fields");
-          for (const f of group.fields) {
+          for (const f of group.fields.filter(present)) {
+            hasFacts = true;
             const row = make("div", "pg-cts-field");
             row.dataset.b67Field = f.key;
             const dt = make("dt", "", f[lang]),
               dd = make("dd", "");
-            const methods = [f.gl ? "GL" : "", f.vm.length ? "VM" : ""]
-              .filter(Boolean)
-              .join(" · ");
-            if (methods) dt.append(make("small", "pg-cts-status", methods));
             if (f.primary) showEvidence(dd, f.primary);
-            else if (!present(f))
-              dd.append(make("span", "pg-cts-missing", ui.missing));
-            else dd.append(make("small", "pg-cts-status", ui.noPrimary));
             for (const ref of f.references) showEvidence(dd, ref);
             for (const lab of f.measurements) showEvidence(dd, lab);
             if (f.additional)
@@ -8215,6 +8233,23 @@ const pgSideItems: {
                 make("small", "pg-cts-limit", ui.more + ": " + f.additional)
               );
             row.append(dt, dd);
+            const latest = references.get(f.key);
+            if (latest && latest.year > Number(card.dataset.year)) {
+              hasLatest = true;
+              row.dataset.hasLatest = "true";
+              const context = make("dd", "pg-cts-latest");
+              context.dataset.latestModel = latest.modelId;
+              context.append(
+                make("strong", "pg-cts-latest-title", ui.latest),
+                make(
+                  "small",
+                  "pg-cts-status",
+                  latest.model + " · " + latest.year
+                )
+              );
+              showEvidence(context, latest);
+              row.append(context);
+            }
             dl.append(row);
           }
           groupEl.append(dl);
@@ -8222,7 +8257,10 @@ const pgSideItems: {
         }
         blocks.push(sectionEl);
       }
+      if (!hasFacts) blocks.push(make("p", "pg-cts-intro", ui.noEvidence));
+      if (hasLatest) blocks.push(make("p", "pg-cts-intro", ui.latestNote));
       if (payload.source) blocks.push(link(payload.source, ui.manufacturer));
+      blocks.push(note);
       list.replaceChildren(...blocks);
       box.dataset.renderedMarket = token;
     }
@@ -8307,10 +8345,10 @@ const pgSideItems: {
             : "View price evidence in specifications";
           label.textContent = current
             ? current.dataset.referenceKind === "overseas-converted"
-              ? "Overseas estimate · " + storage + " GB"
+              ? "Overseas estimate"
               : current.dataset.referenceKind === "local-single-source"
-                ? "Indicative · " + storage + " GB"
-                : "Manufacturer · " + storage + " GB"
+                ? "Indicative"
+                : "Manufacturer"
             : "";
           label.hidden = !current;
           box.querySelector("[data-price-kind]").textContent = current
@@ -9651,6 +9689,9 @@ const pgSideItems: {
       "New · retailer browsing links": "Neu · Händler-Websites",
       "Manufacturer · dated reference": "Hersteller · datierter Referenzpreis",
       "Single seller · indicative": "Einzelhändler · Richtpreis",
+      Indicative: "Richtpreis",
+      Manufacturer: "Hersteller",
+      "Overseas estimate": "Auslandsschätzung",
       "Estimated overseas equivalent · conditional":
         "Umgerechneter Auslandswert · bedingt",
       "Specifications and test references are not ratings. Check regional configurations and source limitations.":
@@ -10707,9 +10748,17 @@ const pgSideItems: {
     font-size: 0.74rem;
     font-weight: 400;
   }
-  [data-phone-gallery] .pg-cts-missing {
-    color: var(--muted);
-    font-style: italic;
+  [data-phone-gallery] .pg-cts-field[data-has-latest] {
+    grid-template-columns: minmax(100px, 0.75fr) minmax(0, 1.3fr) minmax(0, 1.3fr);
+  }
+  [data-phone-gallery] .pg-cts-latest {
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid var(--edge, #b6c4b8);
+  }
+  [data-phone-gallery] .pg-cts-latest-title {
+    display: block;
+    color: var(--ink);
+    font-size: 0.78rem;
   }
   [data-phone-gallery] .pg-cts-source {
     color: var(--teal, #176b62);
@@ -10717,9 +10766,15 @@ const pgSideItems: {
     text-decoration: underline;
   }
   @media (max-width: 650px) {
-    [data-phone-gallery] .pg-cts-field {
+    [data-phone-gallery] .pg-cts-field,
+    [data-phone-gallery] .pg-cts-field[data-has-latest] {
       grid-template-columns: 1fr;
       gap: 3px;
+    }
+    [data-phone-gallery] .pg-cts-latest {
+      padding: 6px 0 0;
+      border-inline-start: 0;
+      border-top: 1px solid var(--edge, #b6c4b8);
     }
     [data-phone-gallery] .pg-cts-group {
       padding: 8px 10px;
