@@ -1,5 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
+import ResearchArchive from "@/components/DigitalParenting/ResearchArchive.astro";
 
 interface Props {
   lang: "en" | "de";
@@ -33,7 +34,45 @@ const training = getRelativeLocaleUrl(lang, "guides/") + "#ethical-ai-training";
   </a>
 </aside>
 
+<details class="family-source-archive" id="digital-parenting-source-archive">
+  <summary>
+    {t(
+      "D&G Knowledge Archive — Digital Parenting",
+      "D&G-Wissensarchiv – Digitale Medienerziehung"
+    )}
+    <span>
+      {t("View trusted sources and dates", "Quellen und Prüfdaten ansehen")} →
+    </span>
+  </summary>
+  <ResearchArchive lang={lang} standalone />
+</details>
+
 <style>
+  .family-source-archive {
+    color: var(--foreground);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    scroll-margin-top: 120px;
+  }
+  .family-source-archive > summary {
+    cursor: pointer;
+    color: var(--foreground);
+    font-weight: 700;
+  }
+  .family-source-archive > summary span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin-top: 5px;
+  }
+  .family-source-archive > summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .family-learning-entry {
     display: flex;
     flex-wrap: wrap;
@@ -86,3 +125,16 @@ const training = getRelativeLocaleUrl(lang, "guides/") + "#ethical-ai-training";
     color: #254b39;
   }
 </style>
+
+<script>
+  function openLinkedParentingArchive() {
+    if (window.location.hash !== "#digital-parenting-source-archive") return;
+    const archive = document.querySelector<HTMLDetailsElement>(
+      "#digital-parenting-source-archive"
+    );
+    if (archive) archive.open = true;
+  }
+  openLinkedParentingArchive();
+  window.addEventListener("hashchange", openLinkedParentingArchive);
+  document.addEventListener("astro:page-load", openLinkedParentingArchive);
+</script>
