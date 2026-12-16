@@ -24,10 +24,13 @@ jobs:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Gallery formatting diagnostics
+      - name: Exact formatting diagnostics
         run: |
-          pnpm exec prettier src/components/Phones/PhonesGalleryV2.astro > "$RUNNER_TEMP/gallery-formatted.astro"
-          diff -u src/components/Phones/PhonesGalleryV2.astro "$RUNNER_TEMP/gallery-formatted.astro" || true
+          for source in src/components/Phones/PhonesGalleryV2.astro src/lib/reviewFlow.ts src/pages/phones/reviews/priorities/index.astro; do
+            target="$RUNNER_TEMP/${source//\//_}.formatted"
+            pnpm exec prettier "$source" > "$target"
+            diff -u --label "a/$source" --label "b/$source" "$source" "$target" || true
+          done
       - run: pnpm run build
       - name: Audit all model-market payloads and representative reading panels
         shell: bash
