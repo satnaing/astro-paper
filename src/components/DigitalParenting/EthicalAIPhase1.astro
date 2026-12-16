@@ -13,7 +13,6 @@ interface Props {
 const { lang, mode } = Astro.props;
 const t = (en: string, de: string) => (lang === "de" ? de : en);
 const hub = getRelativeLocaleUrl(lang, "digital-parenting/");
-const guides = getRelativeLocaleUrl(lang, "guides/");
 const catalogueAsset = (id: string, kind: "cover" | "preview") => {
   const name = `${id.toLowerCase()}-${lang}-${kind}.webp`;
   const path = `/digital-parenting/ethical-ai/${name}`;
@@ -24,6 +23,8 @@ const catalogueAsset = (id: string, kind: "cover" | "preview") => {
 const products = [
   {
     id: "EAI-P01",
+    objective: t("Guide parents in responsible AI use.", "Eltern bei verantwortungsvoller KI-Nutzung begleiten."),
+    outcome: t("Clearer family conversations and learning boundaries.", "Klarere Familiengespräche und Lernregeln."),
     pages: 12,
     fields: 24,
     type: t("Parent & carer guide", "Ratgeber für Eltern"),
@@ -43,6 +44,8 @@ const products = [
   },
   {
     id: "EAI-P02",
+    objective: t("Practise ethical choices through fictional scenarios.", "Ethische Entscheidungen anhand fiktiver Situationen üben."),
+    outcome: t("Greater awareness of harm and respectful responses.", "Mehr Bewusstsein für Schäden und respektvolle Reaktionen."),
     pages: 10,
     fields: 27,
     type: t("Activity workbook", "Aktivitätsheft"),
@@ -59,6 +62,8 @@ const products = [
   },
   {
     id: "EAI-P03",
+    objective: t("Agree shared family rules for AI.", "Gemeinsame Familienregeln für KI vereinbaren."),
+    outcome: t("A shared agreement and regular family check-ins.", "Eine gemeinsame Vereinbarung und regelmäßige Familiengespräche."),
     pages: 6,
     fields: 30,
     type: t(
@@ -121,7 +126,7 @@ const freeResources = [
   },
   {
     id: "f03",
-    title: t("Five questions before you share", "Fünf Fragen vor dem Teilen"),
+    title: t("Five questions before creating or sharing", "Fünf Fragen vor dem Erstellen oder Teilen"),
     desc: t(
       "Check dignity, permission, fairness, harm and responsibility.",
       "Prüfe Würde, Erlaubnis, Fairness, möglichen Schaden und Verantwortung."
@@ -460,66 +465,18 @@ const sources = [
           "Helfen Sie Ihrer Familie, KI zum Lernen und Gestalten zu nutzen, ohne anderen zu schaden oder selbstständiges Urteilen aufzugeben."
         )}
       </p>
-      <div class="eai-grid eai-two">
-        <article>
-          <>
-            <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
-            <p>
-              {t(
-                "Four free foundation course previews in Diagnostics & Guides, for families worldwide. No account or child details required.",
-                "Vier kostenlose Grundkursvorschauen in Diagnose & Ratgeber für Familien weltweit. Kein Konto und keine Kinderdaten erforderlich."
-              )}
-            </p>
-            <a
-              class="dp-raised dp-green"
-              href={guides + "#ethical-ai-training"}
-            >
-              {t("Explore D&G training", "D&G-Kurse entdecken")} →
-            </a>
-            <ul class="eai-course-directory">
-              {courses.map(c => (
-                <li>
-                  <a href={guides + "#" + courseAnchor(c.id)}>{c.title}</a>
-                  <span class="eai-small"> · {c.duration} min</span>
-                </li>
-              ))}
-            </ul>
-            <p>
-              <a href={guides + "#ethical-ai-t05-preview"}>
-                {t("Preview premium training", "Premiumkurs-Vorschau")}
-              </a>
-            </p>
-          </>
-        </article>
-        <article>
-          <>
-            <h3>
-              {t(
-                "Practical family resources",
-                "Praktische Familienmaterialien"
-              )}
-            </h3>
-            <p>
-              {t(
-                "Preview our first three affordable downloadable resources. Sales are not yet open.",
-                "Entdecken Sie Vorschauen unserer ersten drei günstigen Downloads. Der Verkauf ist noch nicht geöffnet."
-              )}
-            </p>
-            <p>
-              <a href="#ethical-ai-free-resources">
-                {t(
-                  "Explore free family resources",
-                  "Kostenlose Familienhilfen"
-                )}
-              </a>
-            </p>
-            <a class="dp-raised" href="#digital-parenting-products">
-              {t("Preview products", "Produktvorschau")} →
-            </a>
-          </>
-        </article>
-      </div>
-      <EthicalRedLine lang={lang} {principles} {ethical} />
+      <details class="dp-reading eai-window" data-dp-reading data-dp-title={t("Five questions before creating or sharing", "Fünf Fragen vor dem Erstellen oder Teilen")}>
+        <summary class="dp-raised">{t("Five questions before creating or sharing · Free", "Fünf Fragen vor dem Erstellen oder Teilen · Kostenlos")} →</summary>
+        <div class="dp-reading-content">
+          <ol>{ethical.map(q => <li>{q}</li>)}</ol>
+        </div>
+      </details>
+      <details class="dp-reading eai-window" data-dp-reading data-dp-title={t("The Ethical Red Line", "Die ethische rote Linie")}>
+        <summary class="dp-raised">{t("The Ethical Red Line", "Die ethische rote Linie")} →</summary>
+        <div class="dp-reading-content">
+          <EthicalRedLine lang={lang} {principles} {ethical} />
+        </div>
+      </details>
       <h3>
         {t(
           "If AI is used to harm someone",
@@ -543,8 +500,11 @@ const sources = [
       </>
       <section id="ethical-ai-free-resources" aria-labelledby="eai-free-title">
         <h3 id="eai-free-title">
-          {t("Free family resources", "Kostenlose Familienmaterialien")}
+          {t("ONOCRA Complimentary Products", "Kostenlose ONOCRA-Produkte")}
         </h3>
+        <details class="dp-reading eai-window" data-dp-reading data-dp-title={t("ONOCRA Complimentary Products", "Kostenlose ONOCRA-Produkte")}>
+          <summary class="dp-raised">{t("Explore complimentary products", "Kostenlose Produkte entdecken")} →</summary>
+          <div class="dp-reading-content">
         <p>
           {t(
             "Printable guidance for parents, carers and children. No registration, payment or personal information required. These PDF editions are marked for editorial review; the essential safety guidance above is always freely accessible.",
@@ -592,6 +552,8 @@ const sources = [
             "Wählen Sie Englisch oder Deutsch als Seitensprache, um die passenden Ausgaben zu sehen. Die PDFs ergänzen die Hinweise auf dieser Seite."
           )}
         </p>
+          </div>
+        </details>
       </section>
       <section id="digital-parenting-products">
         <>
@@ -610,6 +572,30 @@ const sources = [
           <div class="eai-grid eai-catalogue">
             {products.map(p => (
               <article class="eai-product">
+                <p class="eai-kicker">
+                  {p.id} · {p.type}
+                </p>
+                <h4>{p.title}</h4>
+                <p><strong>{t("Product objective", "Produktziel")}: </strong>{p.objective}</p>
+                <p><strong>{t("Areas covered", "Themenbereiche")}: </strong>{p.desc}</p>
+                <p><strong>{t("Expected outcome", "Erwartetes Ergebnis")}: </strong>{p.outcome}</p>
+                <p class="eai-small">
+                  {p.pages} {t("pages", "Seiten")} · {p.fields}{" "}
+                  {t("fillable fields", "ausfüllbare Felder")}
+                </p>
+                <p class="eai-small">
+                  {t(
+                    "English / German · A4 / US Letter",
+                    "Englisch / Deutsch · A4 / US Letter"
+                  )}
+                </p>
+                <p class="eai-price">
+                  <small>{t("Indicative price", "Vorläufiger Preis")}</small>
+                  <strong>{p.price}</strong>
+                </p>
+                <details class="dp-reading" data-dp-reading data-dp-title={p.title}>
+                  <summary class="dp-raised">{t("Preview product", "Produktvorschau")} →</summary>
+                  <div class="dp-reading-content">
                 <div class="eai-cover">
                   {p.cover ? (
                     <img
@@ -635,27 +621,7 @@ const sources = [
                     </div>
                   )}
                 </div>
-                <p class="eai-kicker">
-                  {p.id} · {p.type}
-                </p>
-                <h4>{p.title}</h4>
-                <p>{p.desc}</p>
-                <p class="eai-small">
-                  {p.pages} {t("pages", "Seiten")} · {p.fields}{" "}
-                  {t("fillable fields", "ausfüllbare Felder")}
-                </p>
-                <p class="eai-small">
-                  {t(
-                    "English / German · A4 / US Letter",
-                    "Englisch / Deutsch · A4 / US Letter"
-                  )}
-                </p>
-                <p class="eai-price">
-                  <small>{t("Indicative price", "Vorläufiger Preis")}</small>
-                  <strong>{p.price}</strong>
-                </p>
-                <details>
-                  <summary>{t("Read sample", "Leseprobe")}</summary>
+
                   {p.preview && (
                     <img
                       class="eai-preview-image"
@@ -673,6 +639,7 @@ const sources = [
                     />
                   )}
                   <p>{p.sample}</p>
+                  </div>
                 </details>
                 <p class="eai-small eai-product-status">
                   {t(
@@ -855,7 +822,7 @@ const sources = [
             "Nur redaktionelle Vorschau. Vollständige Materialien, Übersetzungen, Kinderschutzprüfung und sichere Bereitstellung stehen noch aus. Keine Anmeldung oder Zertifizierung. Wichtige Sicherheitshinweise und die vier Grundkurse bleiben kostenlos."
           )}{" "}
           <a href={hub + "#ethical-ai-free-resources"}>
-            {t("Free family resources", "Kostenlose Familienmaterialien")}
+            {t("ONOCRA Complimentary Products", "Kostenlose ONOCRA-Produkte")}
           </a>
         </p>
       </article>
@@ -899,10 +866,10 @@ const sources = [
 <style>
   .eai-shell {
     --eai-ink: #254b39;
-    --eai-muted: #4c6658;
-    --eai-surface: #fffdf6;
-    --eai-panel: #f0f4e9;
-    --eai-edge: #c6d3c4;
+    --eai-muted: #514b3e;
+    --eai-surface: #e9e1ce;
+    --eai-panel: #e5dbc5;
+    --eai-edge: #b9ad94;
     color: var(--eai-ink);
     background: var(--eai-surface);
     border: 1px solid var(--eai-edge);
