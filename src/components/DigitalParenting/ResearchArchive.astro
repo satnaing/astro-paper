@@ -32,7 +32,8 @@ interface Props {
   standalone?: boolean;
   lang: Lang;
 }
-const { sources = parentingSources, lang, standalone = false } = Astro.props;
+const { lang, standalone = false } = Astro.props;
+const sources: Source[] = Astro.props.sources ?? parentingSources;
 const t = (en: string, de: string) => (lang === "de" ? de : en);
 const categories: { id: Category; title: string; description: string }[] = [
   {
