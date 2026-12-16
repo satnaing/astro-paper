@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
+import EthicalRedLine from "./EthicalRedLine.astro";
 import homeworkCourse from "@/data/diagnosticsguides/ethicalAIHomework.json";
 import wellbeingCourse from "@/data/diagnosticsguides/ethicalAIWellbeing.json";
 interface Props {
@@ -299,8 +300,8 @@ const courses = [
   {
     id: "EAI-T02",
     title: t(
-      "Raising ethical and responsible AI users",
-      "Kinder zu ethischer und verantwortungsvoller KI-Nutzung erziehen"
+      "An Introduction to Ethical Boundaries",
+      "Eine Einführung in ethische Grenzen"
     ),
     duration: "35",
     intro: t(
@@ -402,6 +403,8 @@ for (const course of additionalCourses) {
     quiz: [],
   });
 }
+const courseAnchor = (id: string) =>
+  `ethical-ai-${id.toLowerCase().replace(/^eai-/, "")}`;
 const courseReflection = (id: string) =>
   additionalCourses.find(course => course.id === id)?.reflection;
 const sources = [
@@ -440,7 +443,10 @@ const sources = [
       aria-labelledby="eai-title"
     >
       <p class="eai-kicker">
-        ONOCRA · {t("Growing Up with AI", "Aufwachsen mit KI")}
+        <span class="eai-wordmark" data-no-translate>
+          ONOCRA.<sup>TECH</sup>
+        </span>{" "}
+        · {t("Growing Up with AI", "Aufwachsen mit KI")}
       </p>
       <h2 id="eai-title">
         {t(
@@ -460,8 +466,8 @@ const sources = [
             <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
             <p>
               {t(
-                "Four free course previews and an upcoming premium course in Diagnostics & Guides. No account or child details required for the free courses.",
-                "Vier kostenlose Kursvorschauen und ein geplanter Premiumkurs in Diagnose & Ratgeber. Für die kostenlosen Kurse sind kein Konto und keine Kinderdaten erforderlich."
+                "Four free foundation course previews in Diagnostics & Guides, for families worldwide. No account or child details required.",
+                "Vier kostenlose Grundkursvorschauen in Diagnose & Ratgeber für Familien weltweit. Kein Konto und keine Kinderdaten erforderlich."
               )}
             </p>
             <a
@@ -470,6 +476,19 @@ const sources = [
             >
               {t("Explore D&G training", "D&G-Kurse entdecken")} →
             </a>
+            <ul class="eai-course-directory">
+              {courses.map(c => (
+                <li>
+                  <a href={guides + "#" + courseAnchor(c.id)}>{c.title}</a>
+                  <span class="eai-small"> · {c.duration} min</span>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <a href={guides + "#ethical-ai-t05-preview"}>
+                {t("Preview premium training", "Premiumkurs-Vorschau")}
+              </a>
+            </p>
           </>
         </article>
         <article>
@@ -500,59 +519,7 @@ const sources = [
           </>
         </article>
       </div>
-      <h3>{t("The Ethical Red Line", "Die ethische rote Linie")}</h3>
-      <div class="eai-grid eai-two">
-        <>
-          <article class="eai-positive">
-            <>
-              <strong>{t("Use AI to", "Nutze KI zum")}</strong>
-              <p>
-                {t(
-                  "Learn, create, encourage, help and solve problems.",
-                  "Lernen, Gestalten, Ermutigen, Helfen und Problemlösen."
-                )}
-              </p>
-            </>
-          </article>
-          <article class="eai-negative">
-            <>
-              <strong>{t("Never use AI to", "Nutze KI niemals zum")}</strong>
-              <p>
-                {t(
-                  "Humiliate, bully, abuse, discriminate, deceive, exploit or violate another person's dignity.",
-                  "Demütigen, Mobben, Missbrauchen, Diskriminieren, Täuschen, Ausbeuten oder Verletzen der Würde anderer."
-                )}
-              </p>
-            </>
-          </article>
-        </>
-      </div>
-      <h3>
-        {t("THINK before you use AI", "THINK – vor der KI-Nutzung nachdenken")}
-      </h3>
-      <ol class="eai-think">
-        {principles.map(([title, body], i) => (
-          <li>
-            <strong>
-              {"THINK"[i]} · {title}
-            </strong>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ol>
-      <>
-        <h3>
-          {t(
-            "Five questions before creating or sharing",
-            "Fünf Fragen vor dem Erstellen oder Teilen"
-          )}
-        </h3>
-        <ol>
-          {ethical.map(q => (
-            <li>{q}</li>
-          ))}
-        </ol>
-      </>
+      <EthicalRedLine lang={lang} {principles} {ethical} />
       <h3>
         {t(
           "If AI is used to harm someone",
@@ -657,7 +624,9 @@ const sources = [
                     />
                   ) : (
                     <div class="eai-cover-fallback">
-                      <span>ONOCRA.TECH</span>
+                      <span class="eai-wordmark" data-no-translate>
+                        ONOCRA.<sup>TECH</sup>
+                      </span>
                       <small>{p.type}</small>
                       <strong>{p.title}</strong>
                       <small>
@@ -754,12 +723,22 @@ const sources = [
       </>
       <p>
         {t(
-          "Four free foundation courses and an outline of advanced training. Self-paced reading, family activities and knowledge checks. Editorial previews; no certification or registration. Suggested study times include practical exercises.",
-          "Vier kostenlose Grundkurse und eine Übersicht zur Vertiefung. Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Vorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
+          "Four free foundation course previews for families worldwide and an outline of advanced training. Self-paced reading, family activities and knowledge checks. Editorial previews; no certification or registration. Suggested study times include practical exercises.",
+          "Vier kostenlose Grundkursvorschauen für Familien weltweit und eine Übersicht zur Vertiefung. Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Vorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
         )}
       </p>
+      <nav aria-label={t("Foundation courses", "Grundkurse")}>
+        <ul class="eai-course-directory">
+          {courses.map(c => (
+            <li>
+              <a href={"#" + courseAnchor(c.id)}>{c.title}</a>
+              <span class="eai-small"> · {c.duration} min</span>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {courses.map(c => (
-        <article class="eai-course">
+        <article class="eai-course" id={courseAnchor(c.id)}>
           <p class="eai-kicker">
             {c.id} · {c.duration} min · {t("Free", "Kostenlos")}
           </p>
@@ -788,6 +767,11 @@ const sources = [
           </p>
         </article>
       ))}
+      <p>
+        <a href={hub + "#digital-parenting-products"}>
+          {t("Preview Digital Parenting downloads", "Download-Vorschauen")}
+        </a>
+      </p>
       <article class="eai-course">
         <h3>{t("Ethical AI learning pathway", "Lernpfad zur KI-Ethik")}</h3>
         <p>
@@ -984,6 +968,10 @@ const sources = [
   }
   .eai-course {
     margin: 14px 0;
+    scroll-margin-top: 100px;
+  }
+  .eai-course-directory li {
+    margin: 6px 0;
   }
   #ethical-ai-free-resources {
     scroll-margin-top: 100px;
@@ -1064,6 +1052,26 @@ const sources = [
   .eai-product-status {
     margin-top: auto !important;
     padding-top: 8px;
+  }
+  .eai-wordmark {
+    font:
+      700 1em Georgia,
+      serif;
+    color: var(--eai-ink);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .eai-wordmark sup {
+    font-size: 0.35em;
+    vertical-align: super;
+    color: #a36e22;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .eai-wordmark
+    sup {
+    color: #f2cb80;
   }
   .eai-kicker,
   .eai-shell .eai-small {

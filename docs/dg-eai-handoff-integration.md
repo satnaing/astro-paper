@@ -15,3 +15,11 @@ The manifest pins the inspected source blob identifiers. It is a snapshot, not a
 - Target 5 January 2027 remains conditional. Existing public previews are not governed by the new release register; their publication must be addressed in the operational audit.
 
 No additional D1 migration is needed. The existing private administration and release-control migrations remain pending operational verification. All existing public routes are left unchanged.
+
+## 16 December 2026 — integrated navigation and evidence reconciliation
+
+The D&G landing page now exposes a direct family-learning entry. Step 2 shows the same entry when Build My Skills is selected. Digital Parenting lists the four free foundation previews from the existing shared course content and links directly to their D&G course anchors. D&G links back to the Hub's download previews. Existing five-step selections are unchanged; family training is a direct alternative rather than a duplicate course engine.
+
+The inventory now identifies T01–T04 as free editorial previews and T05 as a premium outline only. T02 uses the agreed introductory ethical-boundaries title. T06 remains planned. P01–P03 remain product previews; P04–P06 remain planned. The refreshed manifest pins the inspected source blobs and keeps all publication flags false. The private T05 master is not included in this change.
+
+The previous snapshot is superseded for EAI reference review. Revision-bound quality or release decisions need revalidation against the refreshed manifest. No course release, checkout, enrolment, account, payment, advertisement or protected-content access is activated.
