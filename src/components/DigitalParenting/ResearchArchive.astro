@@ -1,5 +1,6 @@
 ---
 import archive from "@/data/ONOCRA_DP07_Research_Archive_V1.json";
+import { parentingSources } from "@/data/diagnosticsguides/parentingSourceRegistry";
 type Lang = "en" | "de";
 type Category = "government" | "ngo" | "other";
 type Kind = "study" | "guidance" | "context" | "video" | "technical";
@@ -27,10 +28,11 @@ interface Row {
   supplemental: boolean;
 }
 interface Props {
-  sources: Source[];
+  sources?: Source[];
+  standalone?: boolean;
   lang: Lang;
 }
-const { sources, lang } = Astro.props;
+const { sources = parentingSources, lang, standalone = false } = Astro.props;
 const t = (en: string, de: string) => (lang === "de" ? de : en);
 const categories: { id: Category; title: string; description: string }[] = [
   {
@@ -85,7 +87,7 @@ function classify(source: Source): Category {
   const i = source.institution.toLowerCase(),
     k = (source.sourceType ?? "").toLowerCase();
   if (
-    /pew research|american academy of pediatrics|national center for missing|ncmec/.test(
+    /pew research|american academy of pediatrics|national center for missing|ncmec|nspcc/.test(
       i
     )
   )
@@ -178,7 +180,11 @@ const rows = [...map.values()].sort((a, b) => {
 });
 ---
 
-<div class="dp-research-archive" data-dp-archive>
+<div
+  class:list={["dp-research-archive", { "dg-parenting-archive": standalone }]}
+  data-dp-archive
+  data-dg-parenting-archive={standalone ? "true" : undefined}
+>
   <h3>
     {
       t(
@@ -340,3 +346,142 @@ const rows = [...map.values()].sort((a, b) => {
     })
   }
 </div>
+
+<script>
+  function initParentingArchives() {
+    for (const root of document.querySelectorAll<HTMLElement>(
+      "[data-dg-parenting-archive]"
+    )) {
+      if (root.dataset.archiveReady) continue;
+      const category = root.querySelector<HTMLSelectElement>(
+        "[data-dp-source-category-filter]"
+      );
+      const kind = root.querySelector<HTMLSelectElement>(
+        "[data-dp-source-kind-filter]"
+      );
+      const order = root.querySelector<HTMLSelectElement>(
+        "[data-dp-source-order]"
+      );
+      const dated = root.querySelector<HTMLSelectElement>(
+        "[data-dp-source-dated]"
+      );
+      const search = root.querySelector<HTMLInputElement>(
+        "[data-dp-source-search]"
+      );
+      const count = root.querySelector<HTMLElement>("[data-dp-source-count]");
+      if (!category || !kind || !order || !dated || !search || !count) continue;
+      root.dataset.archiveReady = "yes";
+      const groups = root.querySelectorAll<HTMLElement>(
+        "[data-dp-source-category]"
+      );
+      const norm = (value: string) =>
+        value.normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+      const apply = () => {
+        let visible = 0;
+        for (const group of groups) {
+          const list = group.querySelector("ul");
+          if (!list) continue;
+          const rows = [...list.querySelectorAll<HTMLElement>(":scope > li")];
+          rows.sort((a, b) => {
+            const ad = a.dataset.date ?? "";
+            const bd = b.dataset.date ?? "";
+            if (!ad || !bd) {
+              if (ad !== bd) return ad ? -1 : 1;
+            }
+            const diff =
+              order.value === "oldest"
+                ? ad.localeCompare(bd)
+                : bd.localeCompare(ad);
+            return diff || (a.dataset.title ?? "").localeCompare(b.dataset.title ?? "");
+          });
+          let n = 0;
+          for (const row of rows) {
+            row.hidden = Boolean(
+              (category.value && category.value !== group.dataset.dpSourceCategory) ||
+              (kind.value && kind.value !== row.dataset.kind) ||
+              (dated.value === "dated" && !row.dataset.date) ||
+              (dated.value === "undated" && row.dataset.date) ||
+              !norm(row.textContent ?? "").includes(norm(search.value.trim()))
+            );
+            if (!row.hidden) {
+              n++;
+              visible++;
+            }
+            list.append(row);
+          }
+          group.hidden = n === 0;
+          const badge = group.querySelector("[data-dp-category-count]");
+          if (badge) badge.textContent = String(n);
+        }
+        count.textContent = visible + " " + count.dataset.label;
+      };
+      for (const el of [category, kind, order, dated, search]) {
+        el.disabled = false;
+        el.addEventListener(el === search ? "input" : "change", apply);
+      }
+      apply();
+    }
+  }
+  initParentingArchives();
+  document.addEventListener("astro:page-load", initParentingArchives);
+</script>
+
+<style>
+  .dg-parenting-archive {
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+  }
+  .dg-parenting-archive [hidden] {
+    display: none !important;
+  }
+  .dg-parenting-archive .dp-source-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .dg-parenting-archive label {
+    display: grid;
+    gap: 5px;
+    font-weight: 600;
+  }
+  .dg-parenting-archive :is(select, input) {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  .dg-parenting-archive .dp-source-category {
+    margin: 14px 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .dg-parenting-archive ul {
+    list-style: none;
+    padding: 0;
+  }
+  .dg-parenting-archive li {
+    display: grid;
+    gap: 5px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dg-parenting-archive li:last-child {
+    border-bottom: 0;
+  }
+  .dg-parenting-archive a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .dg-parenting-archive :is(.dp-fine, .dp-date, .dp-source-meta) {
+    font-size: 0.87rem;
+  }
+  .dg-parenting-archive .dp-badge {
+    margin-inline-start: 8px;
+    font-size: 0.85em;
+  }
+</style>
