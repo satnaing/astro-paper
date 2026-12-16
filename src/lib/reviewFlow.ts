@@ -1,4 +1,3 @@
-
 export const BASE = "/phones/reviews";
 
 export type ModeId = "generations" | "brands" | "value" | "match";
