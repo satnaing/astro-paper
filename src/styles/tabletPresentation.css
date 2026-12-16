@@ -650,3 +650,19 @@ html:root:has([data-tablet-gallery], [data-tablet-journey])
     transition: none;
   }
 }
+
+/* Step 3: refinements follow the selected priority order. */
+[data-tablet-journey] .tj-priority-details {
+  margin-top: 20px;
+}
+[data-tablet-journey] .tj-priority-group {
+  margin-top: 12px;
+}
+[data-tablet-journey] .tj-priority-group .tj-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+[data-tablet-journey] .tj-priority-choice {
+  color: var(--tg-text);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
