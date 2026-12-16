@@ -866,11 +866,16 @@ const providerDirectory = (
 );
 const marketDirectory = markets.map(m => ({
   market: m,
-  providers: providerDirectory.filter((p: any, index: number, all: any[]) =>
-    p.region === m.id &&
-    all.findIndex(q => q.region === p.region &&
-      (String(q.name).trim().toLowerCase() === String(p.name).trim().toLowerCase() ||
-       safeURL(q.catalogueUrl) === safeURL(p.catalogueUrl))) === index
+  providers: providerDirectory.filter(
+    (p: any, index: number, all: any[]) =>
+      p.region === m.id &&
+      all.findIndex(
+        q =>
+          q.region === p.region &&
+          (String(q.name).trim().toLowerCase() ===
+            String(p.name).trim().toLowerCase() ||
+            safeURL(q.catalogueUrl) === safeURL(p.catalogueUrl))
+      ) === index
   ),
 }));
 const ramOptions = (d: Device, m: Market) => {
@@ -1669,13 +1674,26 @@ const pgSideItems: {
             <a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
           </OnocraAdSlot>
         </div>
-        {focusBrands.map(brand => (
-          <div class="pg-sidebar-ad" data-pg-rail-panel="brand" data-pg-ad-brand={brand} aria-label="Advertising space" hidden>
-            <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT</strong>
-            <small>Reserved space</small>
-            <a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
-          </div>
-        ))}
+        {
+          focusBrands.map(brand => (
+            <div
+              class="pg-sidebar-ad"
+              data-pg-rail-panel="brand"
+              data-pg-ad-brand={brand}
+              aria-label="Advertising space"
+              hidden
+            >
+              <>
+                <span aria-hidden="true">⚑</span>
+                <strong>ADVERTISEMENT</strong>
+              </>
+              <small>Reserved space</small>
+              <a href="/contact/" data-astro-reload>
+                Advertising enquiries ↗
+              </a>
+            </div>
+          ))
+        }
         <div
           class="pg-sidebar-ad"
           data-pg-rail-panel="sellers"
@@ -1884,7 +1902,8 @@ const pgSideItems: {
                   ></label
                 >
                 <label
-                  ><span>◇ Indicative price range</span><select data-filter="price"
+                  ><span>◇ Indicative price range</span><select
+                    data-filter="price"
                     ><option value="">Any price (unfiltered)</option></select
                   ></label
                 >
@@ -2174,7 +2193,10 @@ const pgSideItems: {
                     </div>
                     <label class="pg-brand-condition">
                       <span>Condition</span>
-                      <select data-brand-condition aria-label={brand + " condition"}>
+                      <select
+                        data-brand-condition
+                        aria-label={brand + " condition"}
+                      >
                         <option value="">All conditions</option>
                         <option value="new">New</option>
                         <option value="refurbished">Refurbished</option>
@@ -2186,411 +2208,475 @@ const pgSideItems: {
                   </>
                 </header>
                 <div class="pg-brand-content">
-                <div class="pg-brand-shelves">
-                {tracks.map(shelf => (
-                  <section
-                    class="pg-shelf"
-                    data-shelf
-                    data-track={shelf.id}
-                    aria-label={brand + " " + shelf.label}
-                  >
-                    <header class="pg-shelf-head">
-                      <div>
-                        <h3>{shelf.label}</h3>
-                        <p>{shelf.caption}</p>
-                      </div>
-                      <span data-shelf-count>{shelf.items.length} models</span>
-                    </header>
-                    <div class="pg-grid">
-                      {shelf.items.map((d, i) => {
-                        const candidates = imagePaths(d);
-                        return (
-                          <article
-                            class="pg-card"
-                            data-card
-                            data-model={d.id}
-                            data-name={d.name}
-                            data-brand={d.brand}
-                            data-track={shelf.id}
-                            data-match={(
-                              d.name +
-                              " " +
-                              d.brand +
-                              " " +
-                              d.year
-                            ).toLowerCase()}
-                            data-buy-data={JSON.stringify(buyerData(d))}
-                            data-spec-data={JSON.stringify(specData(d))}
-                            data-cts-reading={JSON.stringify(ctsReadingData(d))}
-                            data-year={d.year}
-                            hidden={i >= 4}
-                          >
-                            <div class="pg-photo">
-                              {candidates.length > 0 && (
-                                <button
-                                  class="pg-photo-zoom"
-                                  type="button"
-                                  data-zoom-photo
-                                  aria-label={
-                                    "Enlarge " + d.name + " photograph"
-                                  }
-                                  disabled
-                                >
-                                  <span aria-hidden="true">⌕ +60%</span>
-                                </button>
-                              )}
-                              {candidates.length > 0 && (
-                                <img
-                                  data-gallery-photo
-                                  data-candidates={JSON.stringify(candidates)}
-                                  data-src={candidates[0]}
-                                  alt={d.name}
-                                  width="400"
-                                  height="440"
-                                  decoding="async"
-                                  loading="lazy"
-                                />
-                              )}
-                              <div class="pg-placeholder" data-placeholder>
-                                <svg
-                                  viewBox="0 0 80 120"
-                                  width="50"
-                                  height="76"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2"
-                                  aria-hidden="true"
-                                >
-                                  <rect
-                                    x="10"
-                                    y="4"
-                                    width="60"
-                                    height="112"
-                                    rx="10"
-                                  />
-                                  <path d="M30 12h20M30 107h20" />
-                                </svg>
-                                <span>
-                                  {candidates.length
-                                    ? "Loading model image"
-                                    : "Model photograph pending"}
-                                </span>
-                              </div>
-                            </div>
-                            <p
-                              class="pg-replica-caption"
-                              data-onocra-replica-caption
-                            >
-                              ONOCRA illustrative replica · Not an official
-                              product photograph
-                            </p>
-                            <div class="pg-card-body">
-                              <div class="pg-name">
-                                <span>{d.brand}</span>
-                                <span title="Release year">{d.year}</span>
-                              </div>
-                              <div class="pg-model-price">
-                                <h4>{d.name}</h4>
-                                <button
-                                  type="button"
-                                  class="pg-card-price"
-                                  data-price-display
-                                  title={pricesFor(d, "US")[0]
-                                    ? "Indicative range: " + indicativeRange(pricesFor(d, "US")[0].amount, pricesFor(d, "US")[0].currency) + " · Midpoint used for guidance; not a live offer. Open for evidence."
-                                    : "View price evidence in specifications"}
-                                >
-                                  {pricesFor(d, "US")[0] ? (
-                                    <>
-                                      <strong data-price-mean>{money(pricesFor(d, "US")[0].amount, pricesFor(d, "US")[0].currency)}</strong>
-                                      <span class="pg-price-label">Indicative Price <span aria-hidden="true">ⓘ</span></span>
-                                    </>
-                                  ) : <strong data-price-mean>Price not verified</strong>}
-                                </button>
-                              </div>
-                              <div class="pg-condition">
-                                <span>Condition</span>
-                                <strong>
-                                  {shelf.id === "new" ? "New" : "Refurbished"}
-                                </strong>
-                                <small data-price-label hidden></small>
-                              </div>
-                              <details
-                                class="pg-fold pg-spec-fold"
-                                data-spec-box
+                  <div class="pg-brand-shelves">
+                    {tracks.map(shelf => (
+                      <section
+                        class="pg-shelf"
+                        data-shelf
+                        data-track={shelf.id}
+                        aria-label={brand + " " + shelf.label}
+                      >
+                        <header class="pg-shelf-head">
+                          <div>
+                            <h3>{shelf.label}</h3>
+                            <p>{shelf.caption}</p>
+                          </div>
+                          <span data-shelf-count>
+                            {shelf.items.length} models
+                          </span>
+                        </header>
+                        <div class="pg-grid">
+                          {shelf.items.map((d, i) => {
+                            const candidates = imagePaths(d);
+                            return (
+                              <article
+                                class="pg-card"
+                                data-card
+                                data-model={d.id}
+                                data-name={d.name}
+                                data-brand={d.brand}
+                                data-track={shelf.id}
+                                data-match={(
+                                  d.name +
+                                  " " +
+                                  d.brand +
+                                  " " +
+                                  d.year
+                                ).toLowerCase()}
+                                data-buy-data={JSON.stringify(buyerData(d))}
+                                data-spec-data={JSON.stringify(specData(d))}
+                                data-cts-reading={JSON.stringify(
+                                  ctsReadingData(d)
+                                )}
+                                data-year={d.year}
+                                hidden={i >= 4}
                               >
-                                <summary>
-                                  Specifications <span>⌄</span>
-                                </summary>
-                                <div
-                                  class="pg-specs pg-cts-reading"
-                                  data-spec-list
-                                  data-no-translate
-                                />
-                                <p class="pg-micro">
-                                  Specifications and test references are not
-                                  ratings. Check regional configurations and
-                                  source limitations.
+                                <div class="pg-photo">
+                                  {candidates.length > 0 && (
+                                    <button
+                                      class="pg-photo-zoom"
+                                      type="button"
+                                      data-zoom-photo
+                                      aria-label={
+                                        "Enlarge " + d.name + " photograph"
+                                      }
+                                      disabled
+                                    >
+                                      <span aria-hidden="true">⌕ +60%</span>
+                                    </button>
+                                  )}
+                                  {candidates.length > 0 && (
+                                    <img
+                                      data-gallery-photo
+                                      data-candidates={JSON.stringify(
+                                        candidates
+                                      )}
+                                      data-src={candidates[0]}
+                                      alt={d.name}
+                                      width="400"
+                                      height="440"
+                                      decoding="async"
+                                      loading="lazy"
+                                    />
+                                  )}
+                                  <div class="pg-placeholder" data-placeholder>
+                                    <svg
+                                      viewBox="0 0 80 120"
+                                      width="50"
+                                      height="76"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="2"
+                                      aria-hidden="true"
+                                    >
+                                      <rect
+                                        x="10"
+                                        y="4"
+                                        width="60"
+                                        height="112"
+                                        rx="10"
+                                      />
+                                      <path d="M30 12h20M30 107h20" />
+                                    </svg>
+                                    <span>
+                                      {candidates.length
+                                        ? "Loading model image"
+                                        : "Model photograph pending"}
+                                    </span>
+                                  </div>
+                                </div>
+                                <p
+                                  class="pg-replica-caption"
+                                  data-onocra-replica-caption
+                                >
+                                  ONOCRA illustrative replica · Not an official
+                                  product photograph
                                 </p>
-                                <p class="pg-micro" lang="en" data-no-translate>
-                                  Source descriptions retain their original
-                                  language.
-                                </p>
-                                <div class="pg-price-evidence">
-                                  {markets.map(m => {
-                                    const refs = pricesFor(d, m.id),
-                                      options = optionsFor(d, m.id),
-                                      first = refs[0];
-                                    const initial =
-                                      first?.storageGB ?? options[0];
-                                    return (
-                                      <div
-                                        class="pg-market-price"
-                                        data-market={m.id}
-                                        hidden={m.id !== "US"}
-                                      >
-                                        <details
-                                          class="pg-fold pg-price-fold"
-                                          data-price-box
-                                        >
-                                          <summary>
-                                            <div>
-                                              <span class="pg-micro">
-                                                {shelf.id === "new"
-                                                  ? "New · manufacturer"
-                                                  : "Refurbished · reference"}
-                                              </span>
-                                              <strong data-price-summary>
-                                                {first
-                                                  ? storage(first.storageGB) +
-                                                    (first.ramGB
+                                <div class="pg-card-body">
+                                  <div class="pg-name">
+                                    <span>{d.brand}</span>
+                                    <span title="Release year">{d.year}</span>
+                                  </div>
+                                  <div class="pg-model-price">
+                                    <h4>{d.name}</h4>
+                                    <button
+                                      type="button"
+                                      class="pg-card-price"
+                                      data-price-display
+                                      title={
+                                        pricesFor(d, "US")[0]
+                                          ? "Indicative range: " +
+                                            indicativeRange(
+                                              pricesFor(d, "US")[0].amount,
+                                              pricesFor(d, "US")[0].currency
+                                            ) +
+                                            " · Midpoint used for guidance; not a live offer. Open for evidence."
+                                          : "View price evidence in specifications"
+                                      }
+                                    >
+                                      {pricesFor(d, "US")[0] ? (
+                                        <>
+                                          <strong data-price-mean>
+                                            {money(
+                                              pricesFor(d, "US")[0].amount,
+                                              pricesFor(d, "US")[0].currency
+                                            )}
+                                          </strong>
+                                          <span class="pg-price-label">
+                                            Indicative Price{" "}
+                                            <span aria-hidden="true">ⓘ</span>
+                                          </span>
+                                        </>
+                                      ) : (
+                                        <strong data-price-mean>
+                                          Price not verified
+                                        </strong>
+                                      )}
+                                    </button>
+                                  </div>
+                                  <div class="pg-condition">
+                                    <span>Condition</span>
+                                    <strong>
+                                      {shelf.id === "new"
+                                        ? "New"
+                                        : "Refurbished"}
+                                    </strong>
+                                    <small data-price-label hidden />
+                                  </div>
+                                  <details
+                                    class="pg-fold pg-spec-fold"
+                                    data-spec-box
+                                  >
+                                    <summary>
+                                      Specifications <span>⌄</span>
+                                    </summary>
+                                    <div
+                                      class="pg-specs pg-cts-reading"
+                                      data-spec-list
+                                      data-no-translate
+                                    />
+                                    <p class="pg-micro">
+                                      Specifications and test references are not
+                                      ratings. Check regional configurations and
+                                      source limitations.
+                                    </p>
+                                    <p
+                                      class="pg-micro"
+                                      lang="en"
+                                      data-no-translate
+                                    >
+                                      Source descriptions retain their original
+                                      language.
+                                    </p>
+                                    <div class="pg-price-evidence">
+                                      {markets.map(m => {
+                                        const refs = pricesFor(d, m.id),
+                                          options = optionsFor(d, m.id),
+                                          first = refs[0];
+                                        const initial =
+                                          first?.storageGB ?? options[0];
+                                        return (
+                                          <div
+                                            class="pg-market-price"
+                                            data-market={m.id}
+                                            hidden={m.id !== "US"}
+                                          >
+                                            <details
+                                              class="pg-fold pg-price-fold"
+                                              data-price-box
+                                            >
+                                              <summary>
+                                                <div>
+                                                  <span class="pg-micro">
+                                                    {shelf.id === "new"
+                                                      ? "New · manufacturer"
+                                                      : "Refurbished · reference"}
+                                                  </span>
+                                                  <strong data-price-summary>
+                                                    {first
+                                                      ? storage(
+                                                          first.storageGB
+                                                        ) +
+                                                        (first.ramGB
+                                                          ? " / " +
+                                                            first.ramGB +
+                                                            " GB RAM"
+                                                          : "") +
+                                                        " · " +
+                                                        money(
+                                                          first.amount,
+                                                          first.currency
+                                                        )
+                                                      : "Price not verified"}
+                                                  </strong>
+                                                  <small data-price-kind>
+                                                    {first
+                                                      ? kindLabel(first)
+                                                      : m.currency +
+                                                        " · check source"}
+                                                  </small>
+                                                </div>
+                                                <span>＋</span>
+                                              </summary>
+                                              <label class="pg-storage">
+                                                Storage for price evidence
+                                                <select
+                                                  data-storage
+                                                  data-storage-market={m.id}
+                                                  aria-label={
+                                                    d.name + " storage"
+                                                  }
+                                                >
+                                                  {options.length === 0 && (
+                                                    <option value="">
+                                                      Not verified
+                                                    </option>
+                                                  )}
+                                                  {options.map(gb => (
+                                                    <option
+                                                      value={String(gb)}
+                                                      selected={gb === initial}
+                                                    >
+                                                      {storage(gb)}
+                                                    </option>
+                                                  ))}
+                                                </select>
+                                              </label>
+                                              {refs.map(r => (
+                                                <div
+                                                  class="pg-price-row"
+                                                  data-price-row
+                                                  data-storage-gb={String(
+                                                    r.storageGB
+                                                  )}
+                                                  data-observed={r.checkedOn}
+                                                  data-expires={r.validThrough}
+                                                  data-summary={
+                                                    storage(r.storageGB) +
+                                                    (r.ramGB
                                                       ? " / " +
-                                                        first.ramGB +
+                                                        r.ramGB +
                                                         " GB RAM"
                                                       : "") +
                                                     " · " +
-                                                    money(
-                                                      first.amount,
-                                                      first.currency
-                                                    )
-                                                  : "Price not verified"}
-                                              </strong>
-                                              <small data-price-kind>
-                                                {first
-                                                  ? kindLabel(first)
-                                                  : m.currency +
-                                                    " · check source"}
-                                              </small>
-                                            </div>
-                                            <span>＋</span>
-                                          </summary>
-                                          <label class="pg-storage">
-                                            Storage for price evidence
-                                            <select
-                                              data-storage
-                                              data-storage-market={m.id}
-                                              aria-label={d.name + " storage"}
-                                            >
-                                              {options.length === 0 && (
-                                                <option value="">
-                                                  Not verified
-                                                </option>
-                                              )}
-                                              {options.map(gb => (
-                                                <option
-                                                  value={String(gb)}
-                                                  selected={gb === initial}
+                                                    money(r.amount, r.currency)
+                                                  }
+                                                  data-amount={String(r.amount)}
+                                                  data-range={indicativeRange(
+                                                    r.amount,
+                                                    r.currency
+                                                  )}
+                                                  data-cash={money(
+                                                    r.amount,
+                                                    r.currency
+                                                  )}
+                                                  data-reference-kind={r.kind}
+                                                  data-kind={kindLabel(r)}
+                                                  hidden={
+                                                    r.storageGB !== initial
+                                                  }
                                                 >
-                                                  {storage(gb)}
-                                                </option>
-                                              ))}
-                                            </select>
-                                          </label>
-                                          {refs.map(r => (
-                                            <div
-                                              class="pg-price-row"
-                                              data-price-row
-                                              data-storage-gb={String(
-                                                r.storageGB
-                                              )}
-                                              data-observed={r.checkedOn}
-                                              data-expires={r.validThrough}
-                                              data-summary={
-                                                storage(r.storageGB) +
-                                                (r.ramGB
-                                                  ? " / " + r.ramGB + " GB RAM"
-                                                  : "") +
-                                                " · " +
-                                                money(r.amount, r.currency)
-                                              }
-                                              data-amount={String(r.amount)}
-                                              data-range={indicativeRange(r.amount, r.currency)}
-                                              data-cash={money(
-                                                r.amount,
-                                                r.currency
-                                              )}
-                                              data-reference-kind={r.kind}
-                                              data-kind={kindLabel(r)}
-                                              hidden={r.storageGB !== initial}
-                                            >
-                                              <strong>
-                                                {storage(r.storageGB)}
-                                                {r.ramGB
-                                                  ? " / " + r.ramGB + " GB RAM"
-                                                  : ""}{" "}
-                                                · {money(r.amount, r.currency)}
-                                              </strong>
-                                              <small>{indicativeRange(r.amount, r.currency)}</small>
-                                              <small>
-                                                {kindLabel(r)} · {r.seller} · {fresh(r) ? "Dated reference" : "Unverified after 7 days"}
-                                              </small>
-                                              <small>
-                                                {r.observedOn} (observed) ·
-                                                checked {r.checkedOn} · expires{" "}
-                                                {r.validThrough}
-                                              </small>
-                                              {r.grade && (
-                                                <small>
-                                                  {r.grade} · {r.battery} ·{" "}
-                                                  {r.warranty} warranty ·{" "}
-                                                  {r.modelCode}
-                                                </small>
-                                              )}
-                                              {r.kind ===
-                                                "overseas-converted" && (
-                                                <small>
-                                                  Original:{" "}
-                                                  {money(
-                                                    r.originalAmount!,
-                                                    r.originalCurrency!
-                                                  )}{" "}
-                                                  in {country(r.sourceMarket)}.
-                                                  ECB rate {r.fxDate}. Not a
-                                                  local price; taxes/import
-                                                  costs excluded.{" "}
+                                                  <strong>
+                                                    {storage(r.storageGB)}
+                                                    {r.ramGB
+                                                      ? " / " +
+                                                        r.ramGB +
+                                                        " GB RAM"
+                                                      : ""}{" "}
+                                                    ·{" "}
+                                                    {money(
+                                                      r.amount,
+                                                      r.currency
+                                                    )}
+                                                  </strong>
+                                                  <small>
+                                                    {indicativeRange(
+                                                      r.amount,
+                                                      r.currency
+                                                    )}
+                                                  </small>
+                                                  <small>
+                                                    {kindLabel(r)} · {r.seller}{" "}
+                                                    ·{" "}
+                                                    {fresh(r)
+                                                      ? "Dated reference"
+                                                      : "Unverified after 7 days"}
+                                                  </small>
+                                                  <small>
+                                                    {r.observedOn} (observed) ·
+                                                    checked {r.checkedOn} ·
+                                                    expires {r.validThrough}
+                                                  </small>
+                                                  {r.grade && (
+                                                    <small>
+                                                      {r.grade} · {r.battery} ·{" "}
+                                                      {r.warranty} warranty ·{" "}
+                                                      {r.modelCode}
+                                                    </small>
+                                                  )}
+                                                  {r.kind ===
+                                                    "overseas-converted" && (
+                                                    <small>
+                                                      Original:{" "}
+                                                      {money(
+                                                        r.originalAmount!,
+                                                        r.originalCurrency!
+                                                      )}{" "}
+                                                      in{" "}
+                                                      {country(r.sourceMarket)}.
+                                                      ECB rate {r.fxDate}. Not a
+                                                      local price; taxes/import
+                                                      costs excluded.{" "}
+                                                      <a
+                                                        href={r.fxSource}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                      >
+                                                        FX source ↗
+                                                      </a>
+                                                    </small>
+                                                  )}
+                                                  <small>{r.taxBasis}</small>
+                                                  <small>{r.note}</small>
+                                                  {r.policyUrl && (
+                                                    <a
+                                                      href={r.policyUrl}
+                                                      target="_blank"
+                                                      rel="noopener noreferrer"
+                                                    >
+                                                      Seller policy ↗
+                                                    </a>
+                                                  )}
                                                   <a
-                                                    href={r.fxSource}
+                                                    href={r.sourceUrl}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                   >
-                                                    FX source ↗
+                                                    {r.kind ===
+                                                    "overseas-converted"
+                                                      ? "Overseas evidence"
+                                                      : "Price source"}{" "}
+                                                    ↗
                                                   </a>
-                                                </small>
-                                              )}
-                                              <small>{r.taxBasis}</small>
-                                              <small>{r.note}</small>
-                                              {r.policyUrl && (
-                                                <a
-                                                  href={r.policyUrl}
-                                                  target="_blank"
-                                                  rel="noopener noreferrer"
-                                                >
-                                                  Seller policy ↗
-                                                </a>
-                                              )}
-                                              <a
-                                                href={r.sourceUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                                </div>
+                                              ))}
+                                              <p
+                                                class="pg-micro"
+                                                data-price-empty
+                                                hidden={!!first}
                                               >
-                                                {r.kind === "overseas-converted"
-                                                  ? "Overseas evidence"
-                                                  : "Price source"}{" "}
-                                                ↗
-                                              </a>
-                                            </div>
-                                          ))}
-                                          <p
-                                            class="pg-micro"
-                                            data-price-empty
-                                            hidden={!!first}
-                                          >
-                                            No qualifying reference for this storage and market.
-                                          </p>
-                                        </details>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              </details>
-                              <div class="pg-decision-grid">
-                                <div class="pg-decision-half">
-                                  <details class="pg-fold pg-decision-copy">
-                                    <summary>
-                                      Still unsure? <span>⌄</span>
-                                    </summary>
-                                    <p>
-                                      GL, VM, independent reviews and your
-                                      preferences help you reach a balanced
-                                      verdict with confidence.
-                                    </p>
-                                    <button
-                                      type="button"
-                                      class="pg-method-link"
-                                      data-onocra-method
-                                    >
-                                      ▶ Our methodology
-                                    </button>
+                                                No qualifying reference for this
+                                                storage and market.
+                                              </p>
+                                            </details>
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
                                   </details>
-                                  <a
-                                    class="pg-action pg-comparison"
-                                    data-compare
-                                    data-onocra-comparison-entry
-                                    href={comparisonCardLink(d)}
-                                    data-astro-reload
-                                  >
-                                    Go to Comparison &amp; Reviews
-                                  </a>
+                                  <div class="pg-decision-grid">
+                                    <div class="pg-decision-half">
+                                      <details class="pg-fold pg-decision-copy">
+                                        <summary>
+                                          Still unsure? <span>⌄</span>
+                                        </summary>
+                                        <p>
+                                          GL, VM, independent reviews and your
+                                          preferences help you reach a balanced
+                                          verdict with confidence.
+                                        </p>
+                                        <button
+                                          type="button"
+                                          class="pg-method-link"
+                                          data-onocra-method
+                                        >
+                                          ▶ Our methodology
+                                        </button>
+                                      </details>
+                                      <a
+                                        class="pg-action pg-comparison"
+                                        data-compare
+                                        data-onocra-comparison-entry
+                                        href={comparisonCardLink(d)}
+                                        data-astro-reload
+                                      >
+                                        Go to Comparison &amp; Reviews
+                                      </a>
+                                    </div>
+                                    <div class="pg-decision-half">
+                                      <details class="pg-fold pg-decision-copy">
+                                        <summary>
+                                          Ready to buy? <span>⌄</span>
+                                        </summary>
+                                        <p>
+                                          Check offers from our selected selling
+                                          platforms. Commercial arrangements, if
+                                          any, are disclosed. Seller terms
+                                          apply.
+                                        </p>
+                                        <a
+                                          class="pg-method-link"
+                                          href="#gallery-policy"
+                                        >
+                                          Our disclosure ↓
+                                        </a>
+                                      </details>
+                                      <details
+                                        class="pg-buy-menu"
+                                        data-seller-menu
+                                      >
+                                        <summary class="pg-action pg-buy-action">
+                                          Choose to Buy ⌄
+                                        </summary>
+                                        <div
+                                          class="pg-seller-dropdown"
+                                          data-seller-dropdown
+                                        />
+                                      </details>
+                                    </div>
+                                  </div>
                                 </div>
-                                <div class="pg-decision-half">
-                                  <details class="pg-fold pg-decision-copy">
-                                    <summary>
-                                      Ready to buy? <span>⌄</span>
-                                    </summary>
-                                    <p>
-                                      Check offers from our selected selling
-                                      platforms. Commercial arrangements, if
-                                      any, are disclosed. Seller terms apply.
-                                    </p>
-                                    <a
-                                      class="pg-method-link"
-                                      href="#gallery-policy"
-                                    >
-                                      Our disclosure ↓
-                                    </a>
-                                  </details>
-                                  <details class="pg-buy-menu" data-seller-menu>
-                                    <summary class="pg-action pg-buy-action">
-                                      Choose to Buy ⌄
-                                    </summary>
-                                    <div
-                                      class="pg-seller-dropdown"
-                                      data-seller-dropdown
-                                    />
-                                  </details>
-                                </div>
-                              </div>
-                            </div>
-                          </article>
-                        );
-                      })}
-                    </div>
-                    <p class="pg-empty" data-shelf-empty hidden>
-                      {shelf.items.length === 0
-                        ? "No catalogue models available in this shelf yet."
-                        : "No matching models in this shelf."}
-                    </p>
-                    <div class="pg-more">
-                      <button
-                        type="button"
-                        data-more
-                        hidden={shelf.items.length <= 4}
-                      >
-                        Show more {shelf.label.toLowerCase()} ↓
-                      </button>
-                    </div>
-                  </section>
-                ))}
-                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                        <p class="pg-empty" data-shelf-empty hidden>
+                          {shelf.items.length === 0
+                            ? "No catalogue models available in this shelf yet."
+                            : "No matching models in this shelf."}
+                        </p>
+                        <div class="pg-more">
+                          <button
+                            type="button"
+                            data-more
+                            hidden={shelf.items.length <= 4}
+                          >
+                            Show more {shelf.label.toLowerCase()} ↓
+                          </button>
+                        </div>
+                      </section>
+                    ))}
+                  </div>
                 </div>
               </section>
             ))
@@ -2785,7 +2871,14 @@ const pgSideItems: {
                 ></summary
               ><div class="pg-policy-text">
                 <p>
-                  ONOCRA is an independent comparison guide, not a seller. Our indicative range is ±15% around the recorded reference (the highlighted midpoint), not a live market average or guaranteed offer. Prices remain visible with their source and date; after seven days they are marked unverified. Confirm final price, availability, configuration and warranty with the seller. Overseas estimates are conditional comparisons, not local offers. The VM and exact-offer evidence gates remain separate.
+                  ONOCRA is an independent comparison guide, not a seller. Our
+                  indicative range is ±15% around the recorded reference (the
+                  highlighted midpoint), not a live market average or guaranteed
+                  offer. Prices remain visible with their source and date; after
+                  seven days they are marked unverified. Confirm final price,
+                  availability, configuration and warranty with the seller.
+                  Overseas estimates are conditional comparisons, not local
+                  offers. The VM and exact-offer evidence gates remain separate.
                 </p>
               </div>
             </details>
@@ -2833,18 +2926,41 @@ const pgSideItems: {
               ><span>Qualified B48 refurbished reference sources</span><span
                 >⌄</span
               ></summary
-            ><p class="pg-reference-intro">These suppliers provide documented refurbished price references and product listings. Use their catalogues to check current prices, condition, battery and warranty; not every listing qualifies.</p>
+            ><p class="pg-reference-intro">
+              These suppliers provide documented refurbished price references
+              and product listings. Use their catalogues to check current
+              prices, condition, battery and warranty; not every listing
+              qualifies.
+            </p>
             <div class="pg-reference-grid">
-              {marketDirectory.map(({ market: m, providers }) => (
-                <section class="pg-reference-country">
-                  <h3><img src={flagPaths[m.id]} alt="" width="28" height="18" /> {m.label}</h3>
-                  <ol>
-                    {providers.map((p: any) => (
-                      <li class="pg-reference-source"><a href={safeURL(p.catalogueUrl)} target="_blank" rel="noopener noreferrer">{p.name} ↗</a></li>
-                    ))}
-                  </ol>
-                </section>
-              ))}
+              {
+                marketDirectory.map(({ market: m, providers }) => (
+                  <section class="pg-reference-country">
+                    <h3>
+                      <img
+                        src={flagPaths[m.id]}
+                        alt=""
+                        width="28"
+                        height="18"
+                      />{" "}
+                      {m.label}
+                    </h3>
+                    <ol>
+                      {providers.map((p: any) => (
+                        <li class="pg-reference-source">
+                          <a
+                            href={safeURL(p.catalogueUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {p.name} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ))
+              }
             </div>
           </details>
         </section>
@@ -2994,10 +3110,17 @@ const pgSideItems: {
       <p class="pg-micro pg-disclosure-copy">
         {sellerDisclosure} ONOCRA remains independent and does not handle checkout.
       </p>
-      <div class="pg-buy-policy"><strong>Prices &amp; regional evidence</strong><p>ONOCRA provides indicative price guidance (±15%), not live offers. We do not sell phones. Check final price, stock, condition and warranty with the seller.</p><a href="#gallery-policy" data-close-dialog>ONOCRA Policy ↓</a></div>
+      <div class="pg-buy-policy">
+        <strong>Prices &amp; regional evidence</strong><p>
+          ONOCRA provides indicative price guidance (±15%), not live offers. We
+          do not sell phones. Check final price, stock, condition and warranty
+          with the seller.
+        </p><a href="#gallery-policy" data-close-dialog>ONOCRA Policy ↓</a>
+      </div>
       <div data-buy-results class="pg-buy-results"></div>
       <p class="pg-micro pg-buy-disclosure">
-        A dated reference is not an inventory or checkout guarantee. Seller terms apply.
+        A dated reference is not an inventory or checkout guarantee. Seller
+        terms apply.
       </p>
     </dialog>
     <dialog
@@ -8076,20 +8199,26 @@ const pgSideItems: {
     function capacityValues(value) {
       const values = [];
       const text = String(value || "").replace(/\b1,024\s*GB\b/gi, "1024 GB");
-      for (const match of text.matchAll(/((?:\d+(?:\.\d+)?\s*(?:[/,–-]|\band\b)\s*)*\d+(?:\.\d+)?)\s*(TB|GB)\b/gi)) {
+      for (const match of text.matchAll(
+        /((?:\d+(?:\.\d+)?\s*(?:[/,–-]|\band\b)\s*)*\d+(?:\.\d+)?)\s*(TB|GB)\b/gi
+      )) {
         const factor = match[2].toUpperCase() === "TB" ? 1024 : 1;
         for (const n of match[1].match(/\d+(?:\.\d+)?/g) || [])
           values.push(Number(n) * factor);
       }
       return values.filter(n => Number.isFinite(n) && n > 0);
     }
-    const capacityText = n => n >= 1024 && n % 1024 === 0 ? n / 1024 + " TB" : n + " GB";
+    const capacityText = n =>
+      n >= 1024 && n % 1024 === 0 ? n / 1024 + " TB" : n + " GB";
     function compactSpec(key, raw) {
       const text = String(raw || "").trim();
       if (key === "ram" || key === "storage") {
-        const values = capacityValues(text).filter(n => key !== "ram" || n <= 128);
+        const values = capacityValues(text).filter(
+          n => key !== "ram" || n <= 128
+        );
         if (values.length) {
-          const lo = Math.min(...values), hi = Math.max(...values);
+          const lo = Math.min(...values),
+            hi = Math.max(...values);
           if (lo === hi) return capacityText(hi);
           if (hi < 1024) return lo + "–" + hi + " GB";
           if (lo >= 1024 && lo % 1024 === 0 && hi % 1024 === 0)
@@ -8097,9 +8226,13 @@ const pgSideItems: {
           return capacityText(lo) + "–" + capacityText(hi);
         }
       }
-      return text.replace(/\s*[·;]\s*published options\b/gi, "")
+      return text
+        .replace(/\s*[·;]\s*published options\b/gi, "")
         .replace(/\s*\(storage-dependent\)/gi, "")
-        .replace(/^(?:Apple\s+)?video playback estimate:\s*/i, "Video playback: ");
+        .replace(
+          /^(?:Apple\s+)?video playback estimate:\s*/i,
+          "Video playback: "
+        );
     }
     function comparableMetrics(key, value) {
       const text = String(value || "").replace(/(\d),(?=\d{3}\b)/g, "$1");
@@ -8107,48 +8240,93 @@ const pgSideItems: {
       const add = (id, n, unit, label) => {
         if (Number.isFinite(n) && n > 0) results.push({ id, n, unit, label });
       };
-      const max = (pattern) => Math.max(0, ...Array.from(text.matchAll(pattern), m => Number(m[1])));
+      const max = pattern =>
+        Math.max(0, ...Array.from(text.matchAll(pattern), m => Number(m[1])));
       if (key === "ram" || key === "storage") {
-        const values = capacityValues(text).filter(n => key !== "ram" || n <= 128);
+        const values = capacityValues(text).filter(
+          n => key !== "ram" || n <= 128
+        );
         add(key, Math.max(0, ...values), "GB", key);
       } else if (key === "battery") {
         add("capacity", max(/(\d+(?:\.\d+)?)\s*mAh\b/gi), "mAh", "capacity");
         // Manufacturer playback claims are specifications, not laboratory runtime.
-        const playback = text.match(/(?:video playback(?: estimate)?|video viewing)\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\b/i) ||
-          text.match(/(?:up to\s*)?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s+(?:of\s+)?video playback\b/i);
+        const playback =
+          text.match(
+            /(?:video playback(?: estimate)?|video viewing)\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\b/i
+          ) ||
+          text.match(
+            /(?:up to\s*)?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s+(?:of\s+)?video playback\b/i
+          );
         if (playback) add("video", Number(playback[1]), "h", "video");
       } else if (key === "zoom") {
-        const optical = text.match(/(\d+(?:\.\d+)?)\s*[x×]\s*optical(?: zoom)?|optical(?: zoom)?\s*[:–-]?\s*(\d+(?:\.\d+)?)\s*[x×]/i);
-        if (optical) add("optical", Number(optical[1] || optical[2]), "×", "optical");
+        const optical = text.match(
+          /(\d+(?:\.\d+)?)\s*[x×]\s*optical(?: zoom)?|optical(?: zoom)?\s*[:–-]?\s*(\d+(?:\.\d+)?)\s*[x×]/i
+        );
+        if (optical)
+          add("optical", Number(optical[1] || optical[2]), "×", "optical");
       } else if (key === "cameras") {
-        const main = text.match(/(\d+(?:\.\d+)?)\s*MP\s*(?:main|wide main)|(?:rear main|main(?: camera)?)\s*[:–-]?\s*(\d+(?:\.\d+)?)\s*MP/i);
+        const main = text.match(
+          /(\d+(?:\.\d+)?)\s*MP\s*(?:main|wide main)|(?:rear main|main(?: camera)?)\s*[:–-]?\s*(\d+(?:\.\d+)?)\s*MP/i
+        );
         if (main) add("mainMP", Number(main[1] || main[2]), "MP", "mainMP");
       } else if (key === "videoCapability") {
-        add("4kfps", max(/\b4K\s*(?:@|at)?\s*(\d+)\s*(?:fps|frames\/s)\b/gi), "fps", "4kfps");
-        add("8kfps", max(/\b8K\s*(?:@|at)?\s*(\d+)\s*(?:fps|frames\/s)\b/gi), "fps", "8kfps");
+        add(
+          "4kfps",
+          max(/\b4K\s*(?:@|at)?\s*(\d+)\s*(?:fps|frames\/s)\b/gi),
+          "fps",
+          "4kfps"
+        );
+        add(
+          "8kfps",
+          max(/\b8K\s*(?:@|at)?\s*(\d+)\s*(?:fps|frames\/s)\b/gi),
+          "fps",
+          "8kfps"
+        );
       } else if (key === "network") {
-        if (/\b5G\b/i.test(text) && !/\b(?:no|not)\s+5G\b|5G not supported/i.test(text)) add("mobile", 5, "G", "mobile");
+        if (
+          /\b5G\b/i.test(text) &&
+          !/\b(?:no|not)\s+5G\b|5G not supported/i.test(text)
+        )
+          add("mobile", 5, "G", "mobile");
         else if (/\b(?:4G|LTE)\b/i.test(text)) add("mobile", 4, "G", "mobile");
       } else if (key === "refresh") {
         add("refresh", max(/(\d+(?:\.\d+)?)\s*Hz\b/gi), "Hz", "refresh");
       } else if (key === "charging") {
         // Only speed explicitly identified as wired or wireless; never compare mixed methods.
         for (const [id, pattern] of [
-          ["wired", /(?:^|[·;,])\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\s+wired\b|\bwired(?: charging)?\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\b/gi],
-          ["wireless", /(?:^|[·;,])\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\s+wireless\b|\bwireless(?: charging)?\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\b/gi],
+          [
+            "wired",
+            /(?:^|[·;,])\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\s+wired\b|\bwired(?: charging)?\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\b/gi,
+          ],
+          [
+            "wireless",
+            /(?:^|[·;,])\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\s+wireless\b|\bwireless(?: charging)?\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\b/gi,
+          ],
         ]) {
-          const n = Math.max(0, ...Array.from(text.matchAll(pattern), m => Number(m[1] || m[2])));
+          const n = Math.max(
+            0,
+            ...Array.from(text.matchAll(pattern), m => Number(m[1] || m[2]))
+          );
           add(id, n, "W", id);
         }
       } else if (key === "brightness") {
-        const n = text.match(/(?:peak(?: brightness)?\s*[:–-]?\s*(?:up to\s*)?(\d+)\s*nits?|(\d+)\s*nits?\s*(?:\(peak\)|peak))/i);
+        const n = text.match(
+          /(?:peak(?: brightness)?\s*[:–-]?\s*(?:up to\s*)?(\d+)\s*nits?|(\d+)\s*nits?\s*(?:\(peak\)|peak))/i
+        );
         if (n) add("peak", Number(n[1] || n[2]), "nits", "peak");
       } else if (key === "support") {
-        const n = text.match(/(\d+)\s*years?\s+(?:of\s+)?(?:OS|Android|software)\s+(?:upgrades?|updates?)/i);
+        const n = text.match(
+          /(\d+)\s*years?\s+(?:of\s+)?(?:OS|Android|software)\s+(?:upgrades?|updates?)/i
+        );
         if (n) add("osUpdates", Number(n[1]), "years", "osUpdates");
       } else if (key === "connectivity") {
         add("wifi", max(/\bWi[- ]?Fi\s*([4-7])\b/gi), "", "wifi");
-        add("bluetooth", max(/\bBluetooth\s*(\d+(?:\.\d+)?)\b/gi), "", "bluetooth");
+        add(
+          "bluetooth",
+          max(/\bBluetooth\s*(\d+(?:\.\d+)?)\b/gi),
+          "",
+          "bluetooth"
+        );
       }
       return results;
     }
@@ -8161,18 +8339,37 @@ const pgSideItems: {
           for (const group of section.groups) {
             for (const field of group.fields) {
               const e = field.primary;
-              if (!e || !["local", "source", "price"].includes(e.status)) continue;
-              if (!e.source && !(field.key === "storage" && e.status === "price")) continue;
+              if (!e || !["local", "source", "price"].includes(e.status))
+                continue;
+              if (
+                !e.source &&
+                !(field.key === "storage" && e.status === "price")
+              )
+                continue;
               if (e.status === "price" && field.key !== "storage") continue;
               // For variants, use local or explicitly common manufacturer evidence.
-              if (field.key === "ram" && e.status === "source" &&
-                  !/\bcommon\b|global|all markets/i.test(e.scope || "")) continue;
+              if (
+                field.key === "ram" &&
+                e.status === "source" &&
+                !/\bcommon\b|global|all markets/i.test(e.scope || "")
+              )
+                continue;
               for (const metric of comparableMetrics(field.key, e.value)) {
                 const key = field.key + ":" + metric.id;
                 const previous = references.get(key);
-                if (!previous || metric.n > previous.metric.n ||
-                    (metric.n === previous.metric.n && Number(model.dataset.year) > previous.year))
-                  references.set(key, { ...e, metric, model: model.dataset.name, modelId: model.dataset.model, year: Number(model.dataset.year) });
+                if (
+                  !previous ||
+                  metric.n > previous.metric.n ||
+                  (metric.n === previous.metric.n &&
+                    Number(model.dataset.year) > previous.year)
+                )
+                  references.set(key, {
+                    ...e,
+                    metric,
+                    model: model.dataset.name,
+                    modelId: model.dataset.model,
+                    year: Number(model.dataset.year),
+                  });
               }
             }
           }
@@ -8187,8 +8384,10 @@ const pgSideItems: {
       if (metric.id === "wifi") return "Wi-Fi " + metric.n;
       if (metric.id === "bluetooth") return "Bluetooth " + metric.n;
       if (metric.id === "mobile") return metric.n + "G";
-      if (metric.id === "optical") return metric.n + "× " + (de ? "optisch" : "optical");
-      if (metric.id === "mainMP") return metric.n + " MP " + (de ? "Hauptkamera" : "main camera");
+      if (metric.id === "optical")
+        return metric.n + "× " + (de ? "optisch" : "optical");
+      if (metric.id === "mainMP")
+        return metric.n + " MP " + (de ? "Hauptkamera" : "main camera");
       if (metric.id === "4kfps" || metric.id === "8kfps")
         return metric.id.slice(0, 2).toUpperCase() + " / " + metric.n + " fps";
       const suffix = {
@@ -8299,32 +8498,65 @@ const pgSideItems: {
       const modelHead = make("div", "pg-cts-model-head");
       const photo = card.querySelector("[data-gallery-photo]:not([hidden])");
       const description = make("div", "pg-cts-model-description");
-      description.append(make("h3", "pg-cts-heading", card.dataset.name),
-        make("small", "", card.dataset.brand + " · " + card.dataset.year + " · " + region.value),
-        make("small", "", card.dataset.track === "new" ? (lang === "de" ? "Neu" : "New") : (lang === "de" ? "Generalüberholt" : "Refurbished")));
+      description.append(
+        make("h3", "pg-cts-heading", card.dataset.name),
+        make(
+          "small",
+          "",
+          card.dataset.brand + " · " + card.dataset.year + " · " + region.value
+        ),
+        make(
+          "small",
+          "",
+          card.dataset.track === "new"
+            ? lang === "de"
+              ? "Neu"
+              : "New"
+            : lang === "de"
+              ? "Generalüberholt"
+              : "Refurbished"
+        )
+      );
       modelHead.append(description);
       if (photo) {
         const image = make("img", "pg-cts-model-image");
-        image.src = photo.currentSrc || photo.getAttribute("data-src") || photo.src;
+        image.src =
+          photo.currentSrc || photo.getAttribute("data-src") || photo.src;
         image.alt = card.dataset.name;
-        image.addEventListener("error", () => image.hidden = true, { once: true });
+        image.addEventListener("error", () => (image.hidden = true), {
+          once: true,
+        });
         modelHead.append(image);
-        description.append(make("small", "pg-cts-image-disclosure", lang === "de" ? "ONOCRA Illustration · Kein offizielles Produktfoto" : "ONOCRA illustrative replica · Not an official product photograph"));
+        description.append(
+          make(
+            "small",
+            "pg-cts-image-disclosure",
+            lang === "de"
+              ? "ONOCRA Illustration · Kein offizielles Produktfoto"
+              : "ONOCRA illustrative replica · Not an official product photograph"
+          )
+        );
       }
       const nav = make("nav", "pg-cts-nav");
       nav.setAttribute("aria-label", ui.heading);
       const toggleLabel = make("label", "pg-cts-toggle");
       const toggle = make("input", "");
       toggle.type = "checkbox";
-      toggle.checked = list.querySelector(".pg-cts-toggle input")?.checked || false;
+      toggle.checked =
+        list.querySelector(".pg-cts-toggle input")?.checked || false;
       list.classList.toggle("pg-show-supplement", toggle.checked);
       toggle.addEventListener("change", () => {
         list.classList.toggle("pg-show-supplement", toggle.checked);
         for (const section of list.querySelectorAll(".pg-cts-section")) {
-          section.hidden = !toggle.checked && !section.querySelector(".pg-cts-field:not(.pg-cts-supplement)");
+          section.hidden =
+            !toggle.checked &&
+            !section.querySelector(".pg-cts-field:not(.pg-cts-supplement)");
         }
         for (const button of nav.querySelectorAll("button")) {
-          button.hidden = list.querySelector('[data-cts-section="' + button.dataset.section + '"]')?.hidden === true;
+          button.hidden =
+            list.querySelector(
+              '[data-cts-section="' + button.dataset.section + '"]'
+            )?.hidden === true;
         }
         if (!nav.querySelector('button[aria-pressed="true"]:not([hidden])')) {
           const available = nav.querySelector("button:not([hidden])");
@@ -8337,37 +8569,194 @@ const pgSideItems: {
       const blocks = [fixed];
       const sourceList = new Map();
       function rememberSource(e, name) {
-        if (e?.source && !sourceList.has(e.source)) sourceList.set(e.source, name);
+        if (e?.source && !sourceList.has(e.source))
+          sourceList.set(e.source, name);
       }
       function markActive(index) {
         for (const button of nav.querySelectorAll("button"))
-          button.setAttribute("aria-pressed", String(button.dataset.section === String(index)));
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.section === String(index))
+          );
       }
       const meanings = {
-        chipset: [["Responsive calls and apps", "Smooth learning apps", "Everyday multitasking"], ["Flüssige Anrufe und Apps", "Flüssige Lern-Apps", "Alltags-Multitasking"]],
-        ram: [["Stable app switching", "Learning and games", "Multiple apps open"], ["Stabiler App-Wechsel", "Lernen und Spiele", "Mehrere Apps offen"]],
-        storage: [["Keep photos and contacts", "Room for learning media", "Family photos and backups"], ["Fotos und Kontakte speichern", "Platz für Lernmedien", "Familienfotos und Backups"]],
-        cameras: [["Clear family memories", "Creative learning", "Family photos and video"], ["Klare Familienerinnerungen", "Kreatives Lernen", "Familienfotos und Videos"]],
-        zoom: [["Capture distant details", "Explore nature", "Events and travel"], ["Entfernte Details erfassen", "Natur erkunden", "Veranstaltungen und Reisen"]],
-        videoCapability: [["Record family moments", "Creative projects", "Home videos"], ["Familienmomente aufnehmen", "Kreative Projekte", "Heimvideos"]],
-        battery: [["Reliable contact on outings", "School-day use", "Less frequent charging"], ["Erreichbarkeit unterwegs", "Nutzung am Schultag", "Seltener laden"]],
-        charging: [["Simple charging routine", "Safe compatible charger", "Shared charger convenience"], ["Einfache Laderoutine", "Passendes Ladegerät", "Gemeinsames Laden"]],
-        display: [["Readable text and icons", "Clear learning content", "Comfortable viewing"], ["Lesbare Schrift und Symbole", "Klare Lerninhalte", "Angenehmes Betrachten"]],
-        refresh: [["Smoother scrolling", "Smooth games and lessons", "Comfortable navigation"], ["Flüssiger scrollen", "Flüssige Spiele und Lektionen", "Angenehme Bedienung"]],
-        brightness: [["Read outdoors", "Visibility during travel", "Outdoor use"], ["Draußen lesen", "Sichtbarkeit unterwegs", "Nutzung im Freien"]],
-        software: [["Familiar controls", "Compatible learning apps", "App compatibility"], ["Vertraute Bedienung", "Kompatible Lern-Apps", "App-Kompatibilität"]],
-        support: [["Security over time", "Safer long-term use", "Longer useful device life"], ["Langfristige Sicherheit", "Sicherere Langzeitnutzung", "Längere Nutzungsdauer"]],
-        security: [["Simple secure unlocking", "Privacy and parental settings", "Protect family accounts"], ["Einfach sicher entsperren", "Privatsphäre und Elternkontrolle", "Familienkonten schützen"]],
-        dimensions: [["Comfortable grip", "Manageable size", "Pocket and travel fit"], ["Bequemer Griff", "Handliche Größe", "Taschen- und Reisekomfort"]],
-        ipRating: [["Protection from spills", "Everyday durability", "Check rated conditions"], ["Schutz vor Spritzern", "Robustheit im Alltag", "Schutzklasse beachten"]],
-        connectivity: [["Connect accessories", "Learning and sharing", "Home network compatibility"], ["Zubehör verbinden", "Lernen und Teilen", "Heimnetz-Kompatibilität"]],
-        sim: [["Stay reachable", "Family contact plan", "Flexible travel SIM"], ["Erreichbar bleiben", "Familien-Kontakttarif", "Flexible Reise-SIM"]],
-        network: [["Reliable calls where covered", "Family contact on the move", "Check local coverage"], ["Anrufe bei Netzabdeckung", "Familienkontakt unterwegs", "Lokale Abdeckung prüfen"]],
+        chipset: [
+          [
+            "Responsive calls and apps",
+            "Smooth learning apps",
+            "Everyday multitasking",
+          ],
+          [
+            "Flüssige Anrufe und Apps",
+            "Flüssige Lern-Apps",
+            "Alltags-Multitasking",
+          ],
+        ],
+        ram: [
+          ["Stable app switching", "Learning and games", "Multiple apps open"],
+          ["Stabiler App-Wechsel", "Lernen und Spiele", "Mehrere Apps offen"],
+        ],
+        storage: [
+          [
+            "Keep photos and contacts",
+            "Room for learning media",
+            "Family photos and backups",
+          ],
+          [
+            "Fotos und Kontakte speichern",
+            "Platz für Lernmedien",
+            "Familienfotos und Backups",
+          ],
+        ],
+        cameras: [
+          [
+            "Clear family memories",
+            "Creative learning",
+            "Family photos and video",
+          ],
+          [
+            "Klare Familienerinnerungen",
+            "Kreatives Lernen",
+            "Familienfotos und Videos",
+          ],
+        ],
+        zoom: [
+          ["Capture distant details", "Explore nature", "Events and travel"],
+          [
+            "Entfernte Details erfassen",
+            "Natur erkunden",
+            "Veranstaltungen und Reisen",
+          ],
+        ],
+        videoCapability: [
+          ["Record family moments", "Creative projects", "Home videos"],
+          ["Familienmomente aufnehmen", "Kreative Projekte", "Heimvideos"],
+        ],
+        battery: [
+          [
+            "Reliable contact on outings",
+            "School-day use",
+            "Less frequent charging",
+          ],
+          ["Erreichbarkeit unterwegs", "Nutzung am Schultag", "Seltener laden"],
+        ],
+        charging: [
+          [
+            "Simple charging routine",
+            "Safe compatible charger",
+            "Shared charger convenience",
+          ],
+          ["Einfache Laderoutine", "Passendes Ladegerät", "Gemeinsames Laden"],
+        ],
+        display: [
+          [
+            "Readable text and icons",
+            "Clear learning content",
+            "Comfortable viewing",
+          ],
+          [
+            "Lesbare Schrift und Symbole",
+            "Klare Lerninhalte",
+            "Angenehmes Betrachten",
+          ],
+        ],
+        refresh: [
+          [
+            "Smoother scrolling",
+            "Smooth games and lessons",
+            "Comfortable navigation",
+          ],
+          [
+            "Flüssiger scrollen",
+            "Flüssige Spiele und Lektionen",
+            "Angenehme Bedienung",
+          ],
+        ],
+        brightness: [
+          ["Read outdoors", "Visibility during travel", "Outdoor use"],
+          ["Draußen lesen", "Sichtbarkeit unterwegs", "Nutzung im Freien"],
+        ],
+        software: [
+          [
+            "Familiar controls",
+            "Compatible learning apps",
+            "App compatibility",
+          ],
+          ["Vertraute Bedienung", "Kompatible Lern-Apps", "App-Kompatibilität"],
+        ],
+        support: [
+          [
+            "Security over time",
+            "Safer long-term use",
+            "Longer useful device life",
+          ],
+          [
+            "Langfristige Sicherheit",
+            "Sicherere Langzeitnutzung",
+            "Längere Nutzungsdauer",
+          ],
+        ],
+        security: [
+          [
+            "Simple secure unlocking",
+            "Privacy and parental settings",
+            "Protect family accounts",
+          ],
+          [
+            "Einfach sicher entsperren",
+            "Privatsphäre und Elternkontrolle",
+            "Familienkonten schützen",
+          ],
+        ],
+        dimensions: [
+          ["Comfortable grip", "Manageable size", "Pocket and travel fit"],
+          ["Bequemer Griff", "Handliche Größe", "Taschen- und Reisekomfort"],
+        ],
+        ipRating: [
+          [
+            "Protection from spills",
+            "Everyday durability",
+            "Check rated conditions",
+          ],
+          [
+            "Schutz vor Spritzern",
+            "Robustheit im Alltag",
+            "Schutzklasse beachten",
+          ],
+        ],
+        connectivity: [
+          [
+            "Connect accessories",
+            "Learning and sharing",
+            "Home network compatibility",
+          ],
+          ["Zubehör verbinden", "Lernen und Teilen", "Heimnetz-Kompatibilität"],
+        ],
+        sim: [
+          ["Stay reachable", "Family contact plan", "Flexible travel SIM"],
+          ["Erreichbar bleiben", "Familien-Kontakttarif", "Flexible Reise-SIM"],
+        ],
+        network: [
+          [
+            "Reliable calls where covered",
+            "Family contact on the move",
+            "Check local coverage",
+          ],
+          [
+            "Anrufe bei Netzabdeckung",
+            "Familienkontakt unterwegs",
+            "Lokale Abdeckung prüfen",
+          ],
+        ],
       };
       const guidanceFallback = {
-        cpuTest: "chipset", gpuTest: "chipset", sustained: "chipset",
-        cameraTest: "cameras", videoTest: "videoCapability",
-        enduranceTest: "battery", fullChargeTest: "charging",
+        cpuTest: "chipset",
+        gpuTest: "chipset",
+        sustained: "chipset",
+        cameraTest: "cameras",
+        videoTest: "videoCapability",
+        enduranceTest: "battery",
+        fullChargeTest: "charging",
       };
       let hasFacts = false;
       function showEvidence(parent, e, key, label) {
@@ -8376,7 +8765,17 @@ const pgSideItems: {
         if (supplementary) item.classList.add("pg-cts-supplement");
         item.append(make("span", "pg-cts-value", compactSpec(key, e.value)));
         if (supplementary) {
-          item.append(make("small", "pg-cts-status", e.status === "research" ? ui.research : e.recoveredB6703 ? ui.labResearch : ui.lab));
+          item.append(
+            make(
+              "small",
+              "pg-cts-status",
+              e.status === "research"
+                ? ui.research
+                : e.recoveredB6703
+                  ? ui.labResearch
+                  : ui.lab
+            )
+          );
           if (e.limit) item.append(make("small", "pg-cts-limit", e.limit));
         }
         rememberSource(e, label);
@@ -8396,12 +8795,16 @@ const pgSideItems: {
         jump.type = "button";
         jump.dataset.section = String(index);
         jump.setAttribute("aria-pressed", "false");
-        
+
         jump.addEventListener("click", () => {
           sectionEl.open = true;
           markActive(index);
           const scroller = list.closest(".pg-reader-body");
-          if (scroller) scroller.scrollTop += sectionEl.getBoundingClientRect().top - fixed.getBoundingClientRect().bottom - 6;
+          if (scroller)
+            scroller.scrollTop +=
+              sectionEl.getBoundingClientRect().top -
+              fixed.getBoundingClientRect().bottom -
+              6;
           else sectionEl.scrollIntoView({ block: "start" });
         });
         nav.append(jump);
@@ -8430,32 +8833,63 @@ const pgSideItems: {
             const value = make("td", "pg-cts-model");
             value.dataset.columnLabel = ui.thisModel;
             if (f.primary) showEvidence(value, f.primary, f.key, f[lang]);
-            for (const ref of f.references) showEvidence(value, ref, f.key, f[lang]);
-            for (const lab of f.measurements) showEvidence(value, lab, f.key, f[lang]);
+            for (const ref of f.references)
+              showEvidence(value, ref, f.key, f[lang]);
+            for (const lab of f.measurements)
+              showEvidence(value, lab, f.key, f[lang]);
             const context = make("td", "pg-cts-advancement");
             context.dataset.columnLabel = ui.advancement;
-            const ownMetrics = f.primary ? comparableMetrics(f.key, f.primary.value) : [];
+            const ownMetrics = f.primary
+              ? comparableMetrics(f.key, f.primary.value)
+              : [];
             let matched = false;
             for (const own of ownMetrics) {
               const latest = references.get(f.key + ":" + own.id);
               if (!latest || latest.metric.n < own.n) continue;
               matched = true;
               const highlight = make("div", "pg-cts-latest");
-              highlight.append(make("strong", "pg-cts-value", metricText(latest.metric, lang)));
-              highlight.append(make("small", "pg-cts-status",
-                own.n === latest.metric.n ? (lang === "de" ? "Katalog-Spitzenwert" : "Catalogue frontier") : latest.model));
+              highlight.append(
+                make("strong", "pg-cts-value", metricText(latest.metric, lang))
+              );
+              highlight.append(
+                make(
+                  "small",
+                  "pg-cts-status",
+                  own.n === latest.metric.n
+                    ? lang === "de"
+                      ? "Katalog-Spitzenwert"
+                      : "Catalogue frontier"
+                    : latest.model
+                )
+              );
               rememberSource(latest, latest.model + " · " + f[lang]);
               context.append(highlight);
             }
-            if (!matched) context.append(make("small", "pg-cts-unavailable", lang === "de" ? "Kein vergleichbarer Richtwert" : "Comparable benchmark not established"));
+            if (!matched)
+              context.append(
+                make(
+                  "small",
+                  "pg-cts-unavailable",
+                  lang === "de"
+                    ? "Kein vergleichbarer Richtwert"
+                    : "Comparable benchmark not established"
+                )
+              );
             const significance = make("td", "pg-cts-practical");
-            const guidance = meanings[f.key] || meanings[guidanceFallback[f.key]];
+            const guidance =
+              meanings[f.key] || meanings[guidanceFallback[f.key]];
             if (guidance) {
               const bullets = make("ul", "pg-cts-care");
-              const labels = lang === "de" ? ["Senioren", "Kinder", "Haushalt"] : ["Seniors", "Children", "Household"];
+              const labels =
+                lang === "de"
+                  ? ["Senioren", "Kinder", "Haushalt"]
+                  : ["Seniors", "Children", "Household"];
               guidance[lang === "de" ? 1 : 0].forEach((point, i) => {
                 const li = make("li", "");
-                li.append(make("strong", "", labels[i] + ": "), document.createTextNode(point));
+                li.append(
+                  make("strong", "", labels[i] + ": "),
+                  document.createTextNode(point)
+                );
                 bullets.append(li);
               });
               significance.append(bullets);
@@ -8470,10 +8904,17 @@ const pgSideItems: {
         blocks.push(sectionEl);
       }
       if (!hasFacts) blocks.push(make("p", "pg-cts-intro", ui.noEvidence));
-      if (payload.source) rememberSource({ source: payload.source }, ui.manufacturer);
+      if (payload.source)
+        rememberSource({ source: payload.source }, ui.manufacturer);
       if (sourceList.size) {
         const evidence = make("details", "pg-cts-sources");
-        evidence.append(make("summary", "", lang === "de" ? "Quellen und Nachweise" : "Sources and evidence"));
+        evidence.append(
+          make(
+            "summary",
+            "",
+            lang === "de" ? "Quellen und Nachweise" : "Sources and evidence"
+          )
+        );
         const links = make("ul", "");
         for (const [url, name] of sourceList) {
           const li = make("li", "");
@@ -8494,7 +8935,11 @@ const pgSideItems: {
       );
       blocks.push(policy);
       list.replaceChildren(...blocks);
-      if (!list.querySelector(".pg-cts-field:not(.pg-cts-supplement)") && hasFacts) toggle.checked = true;
+      if (
+        !list.querySelector(".pg-cts-field:not(.pg-cts-supplement)") &&
+        hasFacts
+      )
+        toggle.checked = true;
       toggle.dispatchEvent(new Event("change"));
       const first = nav.querySelector("button:not([hidden])");
       if (first) markActive(first.dataset.section);
@@ -8568,7 +9013,11 @@ const pgSideItems: {
             : status;
           const display = card.querySelector("[data-price-display]"),
             label = card.querySelector("[data-price-label]");
-          const mean = element("strong", "pg-price-mean", current ? current.dataset.cash : status);
+          const mean = element(
+            "strong",
+            "pg-price-mean",
+            current ? current.dataset.cash : status
+          );
           mean.dataset.priceMean = "";
           display.replaceChildren();
           display.append(mean);
@@ -8580,20 +9029,28 @@ const pgSideItems: {
             display.append(info);
           }
           const priceHelp = current
-            ? "Indicative range: " + current.dataset.range +
+            ? "Indicative range: " +
+              current.dataset.range +
               " · Midpoint used for guidance; not a live offer. Open for evidence." +
-              (current.dataset.referenceKind === "overseas-converted" ? " · Converted overseas reference" : "")
+              (current.dataset.referenceKind === "overseas-converted"
+                ? " · Converted overseas reference"
+                : "")
             : "View price evidence in specifications";
           display.title = priceHelp;
-          display.setAttribute("aria-label", (current ? current.dataset.cash + " · " : "") + priceHelp);
+          display.setAttribute(
+            "aria-label",
+            (current ? current.dataset.cash + " · " : "") + priceHelp
+          );
           label.textContent = "";
           label.hidden = true;
           box.querySelector("[data-price-kind]").textContent = current
-            ? current.dataset.kind + (fresh(current) ? "" : " · unverified after 7 days")
+            ? current.dataset.kind +
+              (fresh(current) ? "" : " · unverified after 7 days")
             : "Check source";
           const empty = box.querySelector("[data-price-empty]");
           empty.hidden = !!current;
-          empty.textContent = "No qualifying reference for this storage and market.";
+          empty.textContent =
+            "No qualifying reference for this storage and market.";
         }
       });
     }
@@ -8613,7 +9070,10 @@ const pgSideItems: {
           !!brand.value &&
           shelf.closest("[data-brand-section]").dataset.brandSection !==
             brand.value;
-        const localTrack = shelf.closest("[data-brand-section]").querySelector("[data-brand-condition]")?.value || "";
+        const localTrack =
+          shelf
+            .closest("[data-brand-section]")
+            .querySelector("[data-brand-condition]")?.value || "";
         const selectedTrack = track.value || localTrack;
         shelf.hidden = !!selectedTrack && selectedTrack !== shelf.dataset.track;
         let matches = 0,
@@ -9103,7 +9563,11 @@ const pgSideItems: {
       policyLink.href = "#gallery-policy";
       policy.append(
         element("strong", "", "Prices & regional evidence"),
-        element("p", "", "ONOCRA provides indicative price guidance (±15%), not live offers. We do not sell phones. Check final price, stock, condition and warranty with the seller."),
+        element(
+          "p",
+          "",
+          "ONOCRA provides indicative price guidance (±15%), not live offers. We do not sell phones. Check final price, stock, condition and warranty with the seller."
+        ),
         element("p", "", "General catalogue · non-commission link."),
         policyLink
       );
@@ -9112,7 +9576,10 @@ const pgSideItems: {
       const sellers = data.menuVendors || [];
       for (const vendor of sellers) {
         const link = element("a", "pg-seller-row");
-        if (card.dataset.track === "new" && vendor.seller === card.dataset.brand)
+        if (
+          card.dataset.track === "new" &&
+          vendor.seller === card.dataset.brand
+        )
           link.classList.add("pg-manufacturer-choice");
         link.href = vendor.url;
         link.target = "_blank";
@@ -10121,14 +10588,20 @@ const pgSideItems: {
       ADVERTISEMENT: "WERBUNG",
       "Reserved space": "Reservierter Platz",
       "Model Phone of the Month": "Smartphone des Monats",
-      "ONOCRA is an independent comparison guide, not a seller. Our indicative range is ±15% around the recorded reference (the highlighted midpoint), not a live market average or guaranteed offer. Prices remain visible with their source and date; after seven days they are marked unverified. Confirm final price, availability, configuration and warranty with the seller. Overseas estimates are conditional comparisons, not local offers. The VM and exact-offer evidence gates remain separate.": "ONOCRA ist ein unabhängiger Vergleichsratgeber, kein Verkäufer. Der Richtpreisbereich liegt ±15 % um die dokumentierte Referenz (hervorgehobener Mittelwert), nicht um einen Live-Marktdurchschnitt. Preise bleiben mit Quelle und Datum sichtbar; nach sieben Tagen gelten sie als ungeprüft. Prüfen Sie Endpreis, Verfügbarkeit, Konfiguration und Garantie beim Verkäufer. Auslandswerte dienen nur als bedingte Vergleichswerte, nicht als lokale Angebote. Die Nachweisregeln für VM und konkrete Angebote bleiben getrennt.",
-      "ONOCRA provides indicative price guidance (±15%), not live offers. We do not sell phones. Check final price, stock, condition and warranty with the seller.": "ONOCRA bietet Richtpreise (±15 %), keine Live-Angebote. Wir verkaufen keine Smartphones. Prüfen Sie Endpreis, Bestand, Zustand und Garantie beim Händler.",
-      "These suppliers provide documented refurbished price references and product listings. Use their catalogues to check current prices, condition, battery and warranty; not every listing qualifies.": "Diese Anbieter liefern dokumentierte Preisreferenzen und Angebote für aufbereitete Geräte. Prüfen Sie aktuelle Preise, Zustand, Akku und Garantie; nicht jedes Angebot erfüllt die Kriterien.",
-      "No qualifying reference for this storage and market.": "Keine geeignete Referenz für diesen Speicher und Markt.",
+      "ONOCRA is an independent comparison guide, not a seller. Our indicative range is ±15% around the recorded reference (the highlighted midpoint), not a live market average or guaranteed offer. Prices remain visible with their source and date; after seven days they are marked unverified. Confirm final price, availability, configuration and warranty with the seller. Overseas estimates are conditional comparisons, not local offers. The VM and exact-offer evidence gates remain separate.":
+        "ONOCRA ist ein unabhängiger Vergleichsratgeber, kein Verkäufer. Der Richtpreisbereich liegt ±15 % um die dokumentierte Referenz (hervorgehobener Mittelwert), nicht um einen Live-Marktdurchschnitt. Preise bleiben mit Quelle und Datum sichtbar; nach sieben Tagen gelten sie als ungeprüft. Prüfen Sie Endpreis, Verfügbarkeit, Konfiguration und Garantie beim Verkäufer. Auslandswerte dienen nur als bedingte Vergleichswerte, nicht als lokale Angebote. Die Nachweisregeln für VM und konkrete Angebote bleiben getrennt.",
+      "ONOCRA provides indicative price guidance (±15%), not live offers. We do not sell phones. Check final price, stock, condition and warranty with the seller.":
+        "ONOCRA bietet Richtpreise (±15 %), keine Live-Angebote. Wir verkaufen keine Smartphones. Prüfen Sie Endpreis, Bestand, Zustand und Garantie beim Händler.",
+      "These suppliers provide documented refurbished price references and product listings. Use their catalogues to check current prices, condition, battery and warranty; not every listing qualifies.":
+        "Diese Anbieter liefern dokumentierte Preisreferenzen und Angebote für aufbereitete Geräte. Prüfen Sie aktuelle Preise, Zustand, Akku und Garantie; nicht jedes Angebot erfüllt die Kriterien.",
+      "No qualifying reference for this storage and market.":
+        "Keine geeignete Referenz für diesen Speicher und Markt.",
       "Indicative Price": "Richtpreis",
       "Indicative midpoint": "Richtpreis-Mittelwert",
-      "Indicative · unverified after 7 days": "Richtpreis · nach 7 Tagen ungeprüft",
-      "Overseas estimate · unverified after 7 days": "Auslandsschätzung · nach 7 Tagen ungeprüft",
+      "Indicative · unverified after 7 days":
+        "Richtpreis · nach 7 Tagen ungeprüft",
+      "Overseas estimate · unverified after 7 days":
+        "Auslandsschätzung · nach 7 Tagen ungeprüft",
       "Unverified after 7 days": "Nach 7 Tagen ungeprüft",
       "Dated reference": "Datierte Referenz",
       "Top 10 by Hits": "Top 10 nach Aufrufen",
@@ -10158,14 +10631,24 @@ const pgSideItems: {
       const key = value.trim(),
         exact = german[key];
       if (exact) return value.replace(key, exact);
-      if (key.includes("Indicative range: ")) return value
-        .replace("Indicative range: ", "Richtpreisbereich: ")
-        .replace("Midpoint used for guidance; not a live offer. Open for evidence.", "Mittelwert dient zur Orientierung, kein Live-Angebot. Belege öffnen.")
-        .replace("Converted overseas reference", "Umgerechnete Auslandsreferenz");
+      if (key.includes("Indicative range: "))
+        return value
+          .replace("Indicative range: ", "Richtpreisbereich: ")
+          .replace(
+            "Midpoint used for guidance; not a live offer. Open for evidence.",
+            "Mittelwert dient zur Orientierung, kein Live-Angebot. Belege öffnen."
+          )
+          .replace(
+            "Converted overseas reference",
+            "Umgerechnete Auslandsreferenz"
+          );
       const staleSuffix = " · unverified after 7 days";
       if (key.endsWith(staleSuffix)) {
         const base = key.slice(0, -staleSuffix.length);
-        return value.replace(key, (german[base] || base) + " · nach 7 Tagen ungeprüft");
+        return value.replace(
+          key,
+          (german[base] || base) + " · nach 7 Tagen ungeprüft"
+        );
       }
       let m;
       if ((m = key.match(/^Up to (.+)$/)))
@@ -10339,11 +10822,19 @@ const pgSideItems: {
       );
       const adAnchor = apple || modelSections[0];
       for (const panel of all("[data-pg-ad-brand]")) {
-        const anchor = modelSections.find(el => el.dataset.brandSection === panel.dataset.pgAdBrand);
+        const anchor = modelSections.find(
+          el => el.dataset.brandSection === panel.dataset.pgAdBrand
+        );
         panel.hidden = !anchor || anchor === adAnchor;
         if (!panel.hidden) {
-          panel.style.top = Math.max(0, Math.round(anchor.getBoundingClientRect().top - sideTop)) + "px";
-          panel.style.maxHeight = Math.max(0, Math.floor(anchor.getBoundingClientRect().height - 8)) + "px";
+          panel.style.top =
+            Math.max(
+              0,
+              Math.round(anchor.getBoundingClientRect().top - sideTop)
+            ) + "px";
+          panel.style.maxHeight =
+            Math.max(0, Math.floor(anchor.getBoundingClientRect().height - 8)) +
+            "px";
         }
       }
       const anchors = {
@@ -10845,7 +11336,9 @@ const pgSideItems: {
         .replace(/\s+/g, " ")
         .trim();
       const title =
-        (card?.dataset.name && !detail.matches("[data-spec-box]") ? card.dataset.name + " · " : "") + heading;
+        (card?.dataset.name && !detail.matches("[data-spec-box]")
+          ? card.dataset.name + " · "
+          : "") + heading;
       const focused = document.activeElement;
       const trigger =
         focused &&
@@ -10893,16 +11386,30 @@ const pgSideItems: {
       detail.append(dialog);
       contents.forEach(n => body.append(n));
       if (detail.matches("[data-spec-box]")) {
-        body.addEventListener("scroll", () => {
-          const fixed = body.querySelector(".pg-cts-fixed");
-          if (!fixed) return;
-          const sections = Array.from(body.querySelectorAll(".pg-cts-section:not([hidden])"));
-          const threshold = fixed.getBoundingClientRect().bottom + 14;
-          const current = sections.filter(section => section.getBoundingClientRect().top <= threshold).pop() || sections[0];
-          if (!current) return;
-          for (const button of fixed.querySelectorAll("[data-section]"))
-            button.setAttribute("aria-pressed", String(button.dataset.section === current.dataset.ctsSection));
-        }, { passive: true });
+        body.addEventListener(
+          "scroll",
+          () => {
+            const fixed = body.querySelector(".pg-cts-fixed");
+            if (!fixed) return;
+            const sections = Array.from(
+              body.querySelectorAll(".pg-cts-section:not([hidden])")
+            );
+            const threshold = fixed.getBoundingClientRect().bottom + 14;
+            const current =
+              sections
+                .filter(
+                  section => section.getBoundingClientRect().top <= threshold
+                )
+                .pop() || sections[0];
+            if (!current) return;
+            for (const button of fixed.querySelectorAll("[data-section]"))
+              button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.section === current.dataset.ctsSection)
+              );
+          },
+          { passive: true }
+        );
       }
       const record = { dialog, body, summary, trigger };
       active.set(detail, record);
@@ -11183,7 +11690,9 @@ const pgSideItems: {
     border-radius: 13px;
     padding: 5px;
     background: linear-gradient(155deg, var(--surface), var(--rise));
-    box-shadow: 0 5px 10px #0002, inset 0 1px 0 #ffffff20;
+    box-shadow:
+      0 5px 10px #0002,
+      inset 0 1px 0 #ffffff20;
   }
   [data-phone-gallery] .pg-card .pg-card-body {
     padding: 7px;
@@ -11222,7 +11731,9 @@ const pgSideItems: {
     font-weight: 600;
   }
   [data-phone-gallery] .pg-card .pg-replica-caption {
-    font: italic 9px/1.3 Georgia, serif !important;
+    font:
+      italic 9px/1.3 Georgia,
+      serif !important;
     color: var(--muted);
   }
   [data-phone-gallery] .pg-card .pg-decision-grid .pg-action {
@@ -11230,7 +11741,10 @@ const pgSideItems: {
     min-height: 42px;
     padding: 7px 5px;
     font-weight: 800;
-    box-shadow: inset 0 1px 1px #fff5, 0 3px 0 #0004, 0 5px 7px #0002;
+    box-shadow:
+      inset 0 1px 1px #fff5,
+      0 3px 0 #0004,
+      0 5px 7px #0002;
     text-align: center;
     line-height: 1.25;
   }
@@ -11285,7 +11799,9 @@ const pgSideItems: {
     gap: 7px;
     padding: 9px 0;
   }
-  [data-phone-gallery] .pg-cts-reading:not(.pg-show-supplement) .pg-cts-supplement {
+  [data-phone-gallery]
+    .pg-cts-reading:not(.pg-show-supplement)
+    .pg-cts-supplement {
     display: none;
   }
   [data-phone-gallery] .pg-cts-section[hidden],
@@ -11308,7 +11824,10 @@ const pgSideItems: {
     color: var(--ink);
     font-size: 0.82rem;
   }
-  [data-phone-gallery] .pg-reader-dialog .pg-reader-body :is(.pg-cts-intro, .pg-cts-toggle, .pg-cts-model-head small) {
+  [data-phone-gallery]
+    .pg-reader-dialog
+    .pg-reader-body
+    :is(.pg-cts-intro, .pg-cts-toggle, .pg-cts-model-head small) {
     font-size: 13px !important;
     line-height: 1.4 !important;
   }
@@ -11368,7 +11887,10 @@ const pgSideItems: {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
-  [data-phone-gallery] .pg-reader-dialog .pg-seller-dropdown > :not(.pg-seller-row),
+  [data-phone-gallery]
+    .pg-reader-dialog
+    .pg-seller-dropdown
+    > :not(.pg-seller-row),
   [data-phone-gallery] .pg-buy-results > :not(.pg-buy-offer, .pg-browse-link),
   [data-phone-gallery] .pg-manufacturer-choice {
     grid-column: 1 / -1;
@@ -11428,7 +11950,9 @@ const pgSideItems: {
       border-bottom: 1px solid var(--edge);
       padding: 6px;
     }
-    [data-phone-gallery] .pg-cts-reading:not(.pg-show-supplement) .pg-cts-supplement {
+    [data-phone-gallery]
+      .pg-cts-reading:not(.pg-show-supplement)
+      .pg-cts-supplement {
       display: none;
     }
     [data-phone-gallery] .pg-brand-condition {
@@ -11532,7 +12056,9 @@ const pgSideItems: {
     height: min(88dvh, 850px);
     max-height: calc(100dvh - 20px);
   }
-  [data-phone-gallery] .pg-reader-dialog:has(.pg-cts-reading) :is(.pg-reader-head, .pg-reader-foot) {
+  [data-phone-gallery]
+    .pg-reader-dialog:has(.pg-cts-reading)
+    :is(.pg-reader-head, .pg-reader-foot) {
     flex: 0 0 auto;
     position: static;
     padding: 8px 16px;
