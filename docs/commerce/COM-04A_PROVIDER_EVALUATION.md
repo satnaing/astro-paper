@@ -40,6 +40,21 @@ Paddle documentation describes monthly payouts when the configured threshold is 
 
 Gumroad documents PKR payouts and an account review process; confirm timing, threshold, exchange basis, remittance evidence, report fields and refund handling before choosing the alternative.
 
+## Pakistan settlement rail — Payoneer and NayaPay Business
+
+Separate the customer purchase from ONOCRA's receipt of its own proceeds. Payoneer and NayaPay are useful possible rails, not interchangeable with a consumer merchant-of-record checkout.
+
+| Rail | Documented capability | ONOCRA gate |
+| --- | --- | --- |
+| Paddle to Payoneer to Pakistan bank | Paddle explicitly offers Payoneer payouts; Payoneer describes marketplace receipts and withdrawal to Pakistani local banks. | Preferred settlement candidate, contingent on acceptance of ONOCRA's exact entity, matching account ownership, correct business-purpose receipts, supported balance/payout currencies and actual fees/FX/holds/evidence. |
+| Paddle wire to eligible bank in Pakistan | Paddle offers international wire transfers; possible SWIFT/intermediary and bank costs. | Compare actual net receipt, account currency, threshold, bank documentation and settlement timeline. |
+| NayaPay Business | NayaPay advertises receipt of overseas business payments via remittance partners and international invoice payments subject to settings and applicable fees. The SBP lists NayaPay as an electronic money institution (EMI), not a conventional bank. | Verify whether a specific provider's commercial marketplace payouts or Payoneer withdrawals can be accepted into the intended business wallet/account, permitted purpose, caps, currencies, statement references, fees, FX and remittance documentation. This connection is not verified by general international acceptance. If unsupported, keep the bank payout route separate. |
+| Payoneer payment requests | General business billing features exist. The published Payoneer terms for billing solutions prohibit consumer sales through those tools. | Do not use personal payment links or business invoices as a consumer checkout substitute for ONOCRA courses and downloads. A distinct approved consumer checkout product would need separate eligibility/contract review. |
+
+Desired first route, conditional on written approvals, is buyer -> approved MoR checkout (USD/GBP/EUR) -> provider settlement -> Payoneer business-purpose balance -> eligible bank account in Pakistan. NayaPay Business is a potential alternative receiving endpoint only after the exact transfer path and commercial eligibility are confirmed. Do not assume Payoneer-to-NayaPay or Paddle-to-NayaPay direct interoperability, nor present the ability to pay foreign merchants with a card as proof of merchant payout eligibility.
+
+Finance reconciliation must retain the payout ID, order/event mapping, gross/currency, fees and tax, provider settlement amount, Payoneer receipt/withdrawal references and fee/FX evidence, final PKR or eligible account-currency credit and local statement evidence. Do not treat a transfer between ONOCRA's own accounts as a second sale, silently merge unlike currencies, or invent an exchange rate. Obtain the bank/EMI's advice on applicable commercial inward-remittance reporting and supporting documents. No credentials, account numbers, customer data, or financial transfers are requested here.
+
 ## Provider inquiry (draft only; no message sent)
 
 Subject: Merchant of record prequalification — ONOCRA digital education and low-value products
@@ -52,7 +67,7 @@ Please confirm in writing:
 2. Whether the exact original family digital-literacy/self-paced course and downloadable workbook product categories are permitted, including family online-safety education; no actual premium file or private manuscript will be shared until appropriately reviewed.
 3. Your binding fee schedule for one-time transaction amounts below USD 10 and equivalent independently approved GBP/EUR price points, including fixed/percentage charges, card-country uplifts, minimum prices, tax base, refunds/reversals, chargebacks, reserves, conversion and payout costs. Provide an illustrative statement showing gross, tax, provider margin, net, FX, payout and any fees.
 4. Exact support for fixed US/USD, UK/GBP, DE/EUR prices without automatic FX overrides, customer country validation, and English/German checkout, receipts and support. Confirm seller-of-record identity, tax handling and pre-purchase disclosure/consent options.
-5. Pakistan payout method, eligible account ownership, settlement currency, currency conversion, minimum payout, settlement calendar, holds and documentary evidence acceptable for reconciliation.
+5. Pakistan payout method, eligible account ownership, settlement currency, currency conversion, minimum payout, settlement calendar, holds and documentary evidence acceptable for reconciliation. Specifically confirm Payoneer and eligible Pakistan bank routes, and whether NayaPay Business can receive this provider's commercial payouts directly or through a documented partner.
 6. Hosted checkout sandbox, test account eligibility, webhook signature and event replay controls, API confirmation, refunds/disputes, line-level settlement export and privacy/data handling; no real card charges in test mode.
 7. Contract termination, asset/data export, portability, support and escalation process.
 
@@ -90,6 +105,15 @@ Gumroad:
 - https://gumroad.com/help/article/13-getting-paid
 - https://gumroad.com/help/article/46-what-currency-does-gumroad-use
 - https://gumroad.com/help/article/74-the-analytics-dashboard
+
+Pakistan receiving routes:
+- https://www.paddle.com/help/manage/get-paid/is-there-a-fee-taken-for-payouts
+- https://pages.payoneer.com/get-paid-pakistan/
+- https://pubs.payoneer.com/legal/PayoneerTermsAndConditionsINC_Aug2026.htm
+- https://www.nayapay.com/business
+- https://help.nayapay.com/article/327-can-i-accept-international-payments-for-my-invoices
+- https://www.sbp.org.pk/PS/PDF/List-of-EMIs.pdf
+- https://www.sbp.org.pk/our-operations/payments-ecosystem-and-infrastructure/emis-and-pso-psps
 
 Other candidates:
 - https://developer.fastspring.com/docs/welcome-to-fastspring
