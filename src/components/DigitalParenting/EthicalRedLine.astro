@@ -1,0 +1,249 @@
+---
+interface Props {
+  lang: "en" | "de";
+  principles: string[][];
+  ethical: string[];
+}
+const { lang, principles, ethical } = Astro.props;
+const t = (en: string, de: string) => (lang === "de" ? de : en);
+const title = t("The Ethical Red Line", "Die ethische rote Linie");
+---
+
+<details
+  class="dp-reading eai-red-line"
+  data-dp-reading
+  data-dp-title={title}
+  id="ethical-red-line"
+>
+  <summary class="red-line-launch">
+    <span class="red-line-symbol" aria-hidden="true">T</span>
+    <span>
+      <strong>{title}</strong>
+      <small>{t("Explore the five THINK principles", "Die fünf THINK-Grundsätze entdecken")}</small>
+    </span>
+    <span aria-hidden="true">→</span>
+  </summary>
+  <div class="dp-reading-content red-line-content">
+    <div class="red-line-boundaries">
+      <article>
+        <h3>{t("Use AI to", "Nutze KI zum")}</h3>
+        <p>{t("Learn, create, encourage, help and solve problems.", "Lernen, Gestalten, Ermutigen, Helfen und Problemlösen.")}</p>
+      </article>
+      <article class="red-line-negative">
+        <h3>{t("Never use AI to", "Nutze KI niemals zum")}</h3>
+        <p>{t("Humiliate, bully, abuse, discriminate, deceive, exploit or violate another person's dignity.", "Demütigen, Mobben, Missbrauchen, Diskriminieren, Täuschen, Ausbeuten oder Verletzen der Würde anderer.")}</p>
+      </article>
+    </div>
+    <h3>{t("THINK before you use AI", "THINK – vor der KI-Nutzung nachdenken")}</h3>
+    <p>{t("Select a letter to reveal the principle and its practical action.", "Wähle einen Buchstaben, um den Grundsatz und die praktische Handlung zu entdecken.")}</p>
+    <div class="think-interactive">
+      {principles.map(([name, action], i) => (
+        <details class="think-card">
+          <summary aria-label={name}>
+            <span class="think-orb" aria-hidden="true">{"THINK"[i]}</span>
+            <span class="think-title">{name}</span>
+            <span class="think-expand" aria-hidden="true">+</span>
+          </summary>
+          <div class="think-action">
+            <span class="think-arrow" aria-hidden="true">↓</span>
+            <p>{action}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+    <h3>{t("Five questions before creating or sharing", "Fünf Fragen vor dem Erstellen oder Teilen")}</h3>
+    <ol>{ethical.map(question => <li>{question}</li>)}</ol>
+  </div>
+</details>
+
+<style>
+  .eai-red-line {
+    margin: 20px 0;
+  }
+  .red-line-launch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    color: #fffdf7;
+    background: linear-gradient(135deg, #0c3930, #286350);
+    box-shadow: 0 5px 0 #09271f, 0 8px 20px #0d3d302c;
+    border-radius: 14px;
+    border: 1px solid #a78a4c;
+    cursor: pointer;
+    list-style: none;
+  }
+  .red-line-launch strong,
+  .red-line-launch small {
+    display: block;
+    color: #fffdf7;
+  }
+  .red-line-launch strong {
+    font: 700 clamp(20px, 2vw, 25px)/1.2 Georgia, serif;
+  }
+  .red-line-launch > span:last-child {
+    margin-left: auto;
+    font-size: 24px;
+  }
+  .red-line-symbol {
+    display: grid;
+    place-items: center;
+    flex: 0 0 56px;
+    aspect-ratio: 1;
+    border: 2px solid #f9e1a0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #ffe4a0, #b87c27 72%);
+    box-shadow: 0 4px 0 #765020;
+    color: #183b30;
+    font: 800 30px Georgia, serif;
+  }
+  .red-line-content {
+    color: var(--ink, #153c34);
+  }
+  .red-line-boundaries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .red-line-boundaries article {
+    border: 1px solid var(--edge, #c4d3c2);
+    border-left: 5px solid #398253;
+    border-radius: 12px;
+    background: var(--panel, #f0f5e9);
+    padding: 16px;
+  }
+  .red-line-boundaries .red-line-negative {
+    border-left-color: #bf5353;
+  }
+  .think-interactive {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0 28px;
+  }
+  .think-card {
+    --orb-light: #6db58d;
+    --orb-dark: #205b47;
+    border: 1px solid var(--edge, #c4d3c2);
+    border-radius: 16px;
+    background: var(--panel, #f0f5e9);
+    box-shadow: 0 3px 0 var(--edge, #c4d3c2), 0 9px 18px #173c3420;
+    padding: 12px;
+  }
+  .think-card:nth-child(2) {
+    --orb-light: #70abcd;
+    --orb-dark: #155478;
+  }
+  .think-card:nth-child(3) {
+    --orb-light: #f5cd84;
+    --orb-dark: #89531d;
+  }
+  .think-card:nth-child(4) {
+    --orb-light: #c4a2da;
+    --orb-dark: #67428b;
+  }
+  .think-card:nth-child(5) {
+    --orb-light: #f3a594;
+    --orb-dark: #9a4238;
+  }
+  .think-card summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .think-card summary::-webkit-details-marker,
+  .red-line-launch::-webkit-details-marker {
+    display: none;
+  }
+  .think-orb {
+    display: grid;
+    place-items: center;
+    flex: 0 0 68px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 26% 20%, var(--orb-light), var(--orb-dark) 76%);
+    box-shadow: inset 0 2px 3px #fff8, 0 5px 0 var(--orb-dark), 0 8px 14px #10251e40;
+    color: #fff;
+    font: 800 35px Georgia, serif;
+    text-shadow: 0 2px 2px #10251e;
+    transition: transform 0.35s;
+  }
+  .think-title {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: var(--ink, #153c34);
+    font: 700 clamp(19px, 3vw, 29px)/1.2 Georgia, serif;
+    transition: max-width 0.45s, opacity 0.4s;
+  }
+  .think-expand {
+    color: var(--ink, #153c34);
+    margin-left: auto;
+    font-size: 23px;
+  }
+  .think-card[open] .think-orb {
+    transform: rotateY(360deg);
+  }
+  .think-card[open] .think-title {
+    max-width: 100%;
+    opacity: 1;
+  }
+  .think-card[open] .think-expand {
+    transform: rotate(45deg);
+  }
+  .think-action {
+    display: grid;
+    justify-items: center;
+    padding: 7px 6px 4px;
+  }
+  .think-arrow {
+    color: var(--ink, #153c34);
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .think-action p {
+    padding: 14px 18px;
+    width: min(100%, 600px);
+    border: 2px solid var(--orb-light);
+    border-radius: 11px;
+    background: var(--orb-dark);
+    color: #fff !important;
+    text-align: center;
+    font-weight: 700;
+    box-shadow: 0 5px 0 #10251e66;
+  }
+  .think-card[open] .think-action p {
+    animation: think-reveal 1.4s ease-in-out 2;
+  }
+  @keyframes think-reveal {
+    0%, 100% {
+      box-shadow: 0 5px 0 #10251e66;
+    }
+    50% {
+      box-shadow: 0 5px 0 #10251e66, 0 0 18px var(--orb-light);
+    }
+  }
+  .red-line-content ol {
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+  @media (max-width: 620px) {
+    .red-line-boundaries {
+      grid-template-columns: 1fr;
+    }
+    .think-orb {
+      flex-basis: 56px;
+      font-size: 28px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .think-orb,
+    .think-title,
+    .think-action p {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

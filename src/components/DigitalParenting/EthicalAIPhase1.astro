@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
+import EthicalRedLine from "./EthicalRedLine.astro";
 import homeworkCourse from "@/data/diagnosticsguides/ethicalAIHomework.json";
 import wellbeingCourse from "@/data/diagnosticsguides/ethicalAIWellbeing.json";
 interface Props {
@@ -442,7 +443,7 @@ const sources = [
       aria-labelledby="eai-title"
     >
       <p class="eai-kicker">
-        ONOCRA · {t("Growing Up with AI", "Aufwachsen mit KI")}
+        <span class="eai-wordmark" data-no-translate>ONOCRA.<sup>TECH</sup></span> · {t("Growing Up with AI", "Aufwachsen mit KI")}
       </p>
       <h2 id="eai-title">
         {t(
@@ -515,59 +516,7 @@ const sources = [
           </>
         </article>
       </div>
-      <h3>{t("The Ethical Red Line", "Die ethische rote Linie")}</h3>
-      <div class="eai-grid eai-two">
-        <>
-          <article class="eai-positive">
-            <>
-              <strong>{t("Use AI to", "Nutze KI zum")}</strong>
-              <p>
-                {t(
-                  "Learn, create, encourage, help and solve problems.",
-                  "Lernen, Gestalten, Ermutigen, Helfen und Problemlösen."
-                )}
-              </p>
-            </>
-          </article>
-          <article class="eai-negative">
-            <>
-              <strong>{t("Never use AI to", "Nutze KI niemals zum")}</strong>
-              <p>
-                {t(
-                  "Humiliate, bully, abuse, discriminate, deceive, exploit or violate another person's dignity.",
-                  "Demütigen, Mobben, Missbrauchen, Diskriminieren, Täuschen, Ausbeuten oder Verletzen der Würde anderer."
-                )}
-              </p>
-            </>
-          </article>
-        </>
-      </div>
-      <h3>
-        {t("THINK before you use AI", "THINK – vor der KI-Nutzung nachdenken")}
-      </h3>
-      <ol class="eai-think">
-        {principles.map(([title, body], i) => (
-          <li>
-            <strong>
-              {"THINK"[i]} · {title}
-            </strong>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ol>
-      <>
-        <h3>
-          {t(
-            "Five questions before creating or sharing",
-            "Fünf Fragen vor dem Erstellen oder Teilen"
-          )}
-        </h3>
-        <ol>
-          {ethical.map(q => (
-            <li>{q}</li>
-          ))}
-        </ol>
-      </>
+      <EthicalRedLine lang={lang} {principles} {ethical} />
       <h3>
         {t(
           "If AI is used to harm someone",
@@ -672,7 +621,7 @@ const sources = [
                     />
                   ) : (
                     <div class="eai-cover-fallback">
-                      <span>ONOCRA.TECH</span>
+                      <span class="eai-wordmark" data-no-translate>ONOCRA.<sup>TECH</sup></span>
                       <small>{p.type}</small>
                       <strong>{p.title}</strong>
                       <small>
@@ -1098,6 +1047,20 @@ const sources = [
   .eai-product-status {
     margin-top: auto !important;
     padding-top: 8px;
+  }
+  .eai-wordmark {
+    font: 700 1em Georgia, serif;
+    color: var(--eai-ink);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .eai-wordmark sup {
+    font-size: 0.35em;
+    vertical-align: super;
+    color: #a36e22;
+  }
+  :global(html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])) .eai-wordmark sup {
+    color: #f2cb80;
   }
   .eai-kicker,
   .eai-shell .eai-small {

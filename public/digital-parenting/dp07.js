@@ -1,4 +1,4 @@
-/* DP07 V3: page-only interaction. Only an explicitly saved calendar date is stored locally; no tracking. */
+/* DP09 V1: page-only interaction. Only an explicitly saved calendar date is stored locally; no tracking. */
 (() => {
   const root = document.querySelector("[data-digital-parenting]");
   if (!root || root.dataset.dpReady) return;
@@ -45,7 +45,7 @@
         y: window.scrollY,
       };
     if (active) close(false);
-    title.textContent = summary.textContent.trim();
+    title.textContent = details.dataset.dpTitle || summary.textContent.trim();
     active = { details, content, origin };
     root.querySelectorAll("video").forEach(video => video.pause());
     details.open = true;
@@ -104,9 +104,13 @@
       if (match) count++;
     }
     for (const d of domains) {
-      d.hidden = !Array.from(d.querySelectorAll("[data-dp-question]")).some(
+      const matches = Array.from(d.querySelectorAll("[data-dp-question]")).filter(
         q => !q.hidden
-      );
+      ).length;
+      d.hidden = matches === 0;
+      const domainCount = d.querySelector("[data-dp-domain-count]");
+      if (domainCount)
+        domainCount.textContent = matches + " " + domainCount.dataset.label;
       const more = d.querySelector("[data-dp-more]");
       if (more) {
         const has = Array.from(
@@ -221,6 +225,13 @@
       el = el.parentElement
     )
       if (el.tagName === "DETAILS") el.open = true;
+    const domainReading = target.closest("[data-dp-domain-reading]");
+    const question = target.closest("[data-dp-question]");
+    if (domainReading && question) {
+      question.open = true;
+      if (openReading(domainReading, trigger, target, inheritedOrigin))
+        return true;
+    }
     const reading = target.closest("details[data-dp-reading]");
     if (reading && openReading(reading, trigger, target, inheritedOrigin))
       return true;
@@ -239,6 +250,13 @@
     )
       return;
     const summary = e.target.closest("summary");
+    // Keep question answers inline within the open domain dialog.
+    if (
+      summary &&
+      active?.details.matches("[data-dp-domain-reading]") &&
+      body.contains(summary)
+    )
+      return;
     if (
       summary?.parentElement?.matches("details[data-dp-reading]") &&
       openReading(summary.parentElement, summary)

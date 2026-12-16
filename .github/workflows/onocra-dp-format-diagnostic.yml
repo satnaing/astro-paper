@@ -1,0 +1,28 @@
+name: DP09 format diagnostic (temporary)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  format-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "11.3.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - name: Produce formatter diff without pushing
+        run: |
+          pnpm exec prettier --write src/components/DigitalParenting/DigitalParenting.astro src/components/DigitalParenting/EthicalAIPhase1.astro src/components/DigitalParenting/EthicalRedLine.astro public/digital-parenting/dp07.js src/components/DiagnosticsGuides/FamilyLearningEntry.astro src/pages/guides/step-2.astro
+          echo DP_FORMAT_DIFF_BEGIN
+          git diff --no-color -- src/components/DigitalParenting/DigitalParenting.astro src/components/DigitalParenting/EthicalAIPhase1.astro src/components/DigitalParenting/EthicalRedLine.astro public/digital-parenting/dp07.js src/components/DiagnosticsGuides/FamilyLearningEntry.astro src/pages/guides/step-2.astro
+          echo DP_FORMAT_DIFF_END
