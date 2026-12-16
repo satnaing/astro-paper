@@ -1845,9 +1845,7 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
                             <span class="ph15-step-number">1</span><div>
                               <strong
                                 >{
-                                  isGerman
-                                    ? "Wählen Sie Ihr Anliegen"
-                                    : "Choose your purpose"
+                                  isGerman ? "Hauptanliegen" : "Main purpose"
                                 }</strong
                               ><p class="ph15-paragraph">
                                 {
@@ -1862,14 +1860,14 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
                               <strong
                                 >{
                                   isGerman
-                                    ? "Technologiebereich wählen"
-                                    : "Select the technology area"
+                                    ? "Wählen Sie Ihren Bereich"
+                                    : "Choose your area"
                                 }</strong
                               ><p class="ph15-paragraph">
                                 {
                                   isGerman
-                                    ? "Wählen Sie den Bereich, der zu Ihrem Problem oder Lernziel passt, etwa Smartphones & Tablets."
-                                    : "Choose the area that fits your issue or learning goal, such as Phones & Tablets."
+                                    ? "Wählen Sie den Technologiebereich, der zu Ihrem Anliegen passt, etwa Smartphones, Tablets oder Computer. So finden Sie gezielt passende Hilfe oder Lernangebote."
+                                    : "Choose the technology area that matches your purpose, such as phones, tablets or computers. This helps us direct you to relevant guidance or learning resources."
                                 }
                               </p>
                             </div>
@@ -1884,8 +1882,8 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
                               ><p class="ph15-paragraph">
                                 {
                                   isGerman
-                                    ? "Grenzen Sie das Thema auf die passende Kategorie ein."
-                                    : "Narrow the subject to the relevant category."
+                                    ? "Grenzen Sie den gewählten Bereich weiter ein, etwa auf Akku, Verbindung oder Sicherheit. So konzentrieren Sie sich auf die Kategorie, die Sie wirklich benötigen."
+                                    : "Narrow your chosen area to a more specific category, such as battery, connectivity or security, so you can focus on the subject that matters to you."
                                 }
                               </p>
                             </div>
@@ -1894,14 +1892,14 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
                               <strong
                                 >{
                                   isGerman
-                                    ? "Problem oder Lernthema wählen"
-                                    : "Select the issue or learning topic"
+                                    ? "Anliegen präzisieren"
+                                    : "Refine your need"
                                 }</strong
                               ><p class="ph15-paragraph">
                                 {
                                   isGerman
-                                    ? "Wählen Sie die konkrete Frage oder das Thema, das am besten zu Ihrem Anliegen passt."
-                                    : "Identify the specific question or topic that best matches your needs."
+                                    ? "Wählen Sie die konkrete Frage, das Problem oder das Lernthema, das zu Ihrer Situation passt. Dadurch können Sie die allgemeine Kategorie in ein klares Anliegen verwandeln."
+                                    : "Select the exact question, issue or learning topic that best describes your situation. This turns a broad category into a clearly defined need."
                                 }
                               </p>
                             </div>
@@ -1910,29 +1908,31 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
                               <strong
                                 >{
                                   isGerman
-                                    ? "Passende Hilfe finden"
-                                    : "Reach relevant guidance"
+                                    ? "Ihre ONOCRA-Plattform"
+                                    : "Your ONOCRA platform"
                                 }</strong
                               ><p class="ph15-paragraph">
                                 {
                                   isGerman
-                                    ? "Nutzen Sie die passende Soforthilfe-Matrix oder Lernressourcen für Ihren gewählten Weg."
-                                    : "Follow the relevant Quick Help Matrix or learning resources for your selected pathway."
+                                    ? "Sie gelangen zur passenden ONOCRA-Interaktion: Soforthilfe, Lese- oder Videoinhalte, Peer Guidance oder Kompetenzaufbau, je nach Ihrer Auswahl und Verfügbarkeit."
+                                    : "Reach the ONOCRA interaction that matches your choices: practical help, reading or video learning, peer guidance, or skills development, where available."
                                 }
                               </p>
                             </div>
                           </li>
                         </ol>
                       </div>
-                      <img
-                        class="oc-dg-portrait"
-                        src="/dg/knowledge-journey.webp"
-                        alt=""
-                        width="400"
-                        height="500"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <div class="oc-dg-journey-art">
+                        <img
+                          class="oc-dg-portrait"
+                          src="/dg/knowledge-journey.webp"
+                          alt=""
+                          width="600"
+                          height="900"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
                     </div>
                     <h3>
                       {
@@ -27971,6 +27971,37 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
     color: #f2d28a !important;
     -webkit-text-fill-color: #f2d28a !important;
   }
+  /* Let the text set the first row height and keep the entire artwork visible. */
+  #main-content.phones-hub.internet-hub.phones-internet-parity
+    #ph12-guides
+    .oc-dg-journey-art {
+    grid-area: art;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    align-self: stretch;
+    overflow: hidden;
+    border-radius: 9px;
+  }
+  @media (min-width: 701px) {
+    #main-content.phones-hub.internet-hub.phones-internet-parity
+      #ph12-guides
+      .oc-dg-journey {
+      align-items: stretch;
+    }
+    #main-content.phones-hub.internet-hub.phones-internet-parity
+      #ph12-guides
+      .oc-dg-journey-art
+      > .oc-dg-portrait {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      aspect-ratio: auto;
+      object-fit: fill;
+    }
+  }
   @media (max-width: 700px) {
     #main-content.phones-hub.internet-hub.phones-internet-parity
       #ph12-guides
@@ -27987,6 +28018,19 @@ const chooseGalleryTabletsUrl = getRelativeLocaleUrl(
       .oc-dg-portrait {
       width: min(100%, 300px) !important;
       justify-self: center;
+    }
+    #main-content.phones-hub.internet-hub.phones-internet-parity
+      #ph12-guides
+      .oc-dg-journey-art {
+      width: min(100%, 300px);
+      justify-self: center;
+    }
+    #main-content.phones-hub.internet-hub.phones-internet-parity
+      #ph12-guides
+      .oc-dg-journey-art
+      > .oc-dg-portrait {
+      width: 100% !important;
+      aspect-ratio: 2 / 3;
     }
   }
 </style>
