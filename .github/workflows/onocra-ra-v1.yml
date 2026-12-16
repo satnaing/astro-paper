@@ -1,0 +1,25 @@
+name: RA-V1.0 Content Analytics
+
+on:
+  pull_request:
+    paths:
+      - "functions/_lib/content-analytics.js"
+      - "functions/api/content-analytics.js"
+      - "functions/admin/content-analytics.js"
+      - "scripts/sql/content-analytics-v1.sql"
+      - "scripts/test-content-analytics.mjs"
+      - ".github/workflows/onocra-ra-v1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node scripts/test-content-analytics.mjs
