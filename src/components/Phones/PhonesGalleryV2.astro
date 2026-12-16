@@ -1110,17 +1110,24 @@ const hasAffiliate =
 const sellerDisclosure = hasAffiliate
   ? "Some approved seller links may earn ONOCRA a commission. Any such link is expressly labelled before you follow it. Other links are provided without commission, for your convenience."
   : "At present, ONOCRA has no commission or affiliate arrangements with the selected selling platforms. We provide these links for the convenience of our valued visitors. If any commercial or commission arrangement materialises in the future, we will transparently disclose it before you follow the relevant links.";
-const brandMovies = focusBrands
-  .map(b => ({
-    brand: b,
-    path: "/phones/onocra-" + b.toLowerCase() + "-motion.mp4",
-    poster: "/phones/onocra-" + b.toLowerCase() + "-motion-poster.webp",
-  }))
-  .map(m => ({
-    ...m,
-    available: exists(m.path),
-    poster: exists(m.poster) ? m.poster : undefined,
-  }));
+// V5.9: prefer brand-specific media folders; Samsung's canonical
+// film is in /phones/samsung/ and must never fall back to the old root film.
+const brandMovies = focusBrands.map(brand => {
+  const slug = brand.toLowerCase();
+  const name = "onocra-" + slug + "-motion";
+  const nestedPath = "/phones/" + slug + "/" + name + ".mp4";
+  const flatPath = "/phones/" + name + ".mp4";
+  const path =
+    brand === "Samsung" || exists(nestedPath) ? nestedPath : flatPath;
+  const posterPath = path.replace(/\.mp4$/, "-poster.webp");
+  const flatPoster = "/phones/" + name + "-poster.webp";
+  const poster = exists(posterPath)
+    ? posterPath
+    : brand !== "Samsung" && exists(flatPoster)
+      ? flatPoster
+      : undefined;
+  return { brand, path, available: exists(path), poster };
+});
 const motionInitial = brandMovies.find(m => m.available) ?? brandMovies[0];
 const shelves = focusBrands.map(brand => ({
   brand,
@@ -1701,7 +1708,8 @@ const pgSideItems: {
               <video
                 controls
                 playsinline
-                preload="none"
+                preload="metadata"
+                src={motionInitial.path}
                 poster={motionInitial.poster}
                 data-motion-video
                 aria-label="ONOCRA brand feature"></video>
@@ -1709,6 +1717,7 @@ const pgSideItems: {
                 type="button"
                 class="pg-cinema-start"
                 data-motion-start
+                hidden
                 aria-label="Play selected brand video"
                 ><span class="pg-cinema-mark">ONOCRA<span>.TECH</span></span
                 ><span class="pg-cinema-play">▶</span><strong data-motion-title
@@ -7498,6 +7507,161 @@ const pgSideItems: {
 
 <script is:inline data-astro-rerun>
   (() => {
+    // V5.9: independent player initialization; never gate playback on gallery JS.
+    const root = document.querySelector("[data-phone-gallery]");
+    const select = root?.querySelector("[data-motion-brand]");
+    const video = root?.querySelector("[data-motion-video]");
+    const button = root?.querySelector("[data-motion-start]");
+    const status = root?.querySelector("[data-motion-status]");
+    if (!select || !video || !button || !status || video.dataset.motionReady)
+      return;
+    video.dataset.motionReady = "yes";
+    const title = root.querySelector("[data-motion-title]");
+    const hint = button.querySelector("small");
+    const covers = new Map();
+    const controller = new AbortController();
+    const signal = controller.signal;
+    let generation = 0;
+    let captured = false;
+    const option = () => select.options[select.selectedIndex];
+    const cover = opt => covers.get(opt.dataset.video) || opt.dataset.poster;
+    function setCover(opt) {
+      const url = cover(opt);
+      if (url) video.poster = url;
+      else video.removeAttribute("poster");
+    }
+    function showButton(message) {
+      button.hidden = false;
+      button.disabled = false;
+      hint.textContent = message;
+    }
+    function captureClosingScene() {
+      const opt = option();
+      if (cover(opt) || captured || !video.videoWidth) return;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.min(video.videoWidth, 1280);
+        canvas.height = Math.round(
+          (canvas.width * video.videoHeight) / video.videoWidth
+        );
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        covers.set(opt.dataset.video, canvas.toDataURL("image/webp", 0.9));
+        captured = true;
+      } catch {
+        // Native video playback remains available if frame capture fails.
+      }
+    }
+    function onError() {
+      const opt = option();
+      const code = video.error?.code;
+      const message =
+        code === 2
+          ? "Network error while loading the video."
+          : code === 3
+            ? "The browser could not decode this video."
+            : "The video is unavailable or its format is not supported.";
+      status.textContent = opt.value + " · " + message;
+      showButton("Retry video");
+    }
+    function playSelected(reset) {
+      const opt = option();
+      const revision = ++generation;
+      const path = opt.dataset.video;
+      title.textContent = opt.value + " in Motion";
+      status.textContent = "Loading " + opt.value + " video…";
+      button.hidden = true;
+      if (reset || video.getAttribute("src") !== path || video.error) {
+        video.pause();
+        captured = false;
+        setCover(opt);
+        video.src = path;
+        video.load();
+      } else if (video.ended) {
+        video.currentTime = 0;
+      }
+      video.play().catch(error => {
+        if (revision !== generation || signal.aborted) return;
+        if (video.error) onError();
+        else {
+          status.textContent =
+            opt.value +
+            (error.name === "NotAllowedError"
+              ? " · Press play to begin."
+              : " · Playback paused. Press play to retry.");
+          showButton("Play video");
+        }
+      });
+    }
+    button.addEventListener("click", () => playSelected(false), { signal });
+    select.addEventListener("change", () => playSelected(true), { signal });
+    video.addEventListener(
+      "playing",
+      () => {
+        button.hidden = true;
+        status.textContent = "ONOCRA · " + option().value + " in Motion";
+      },
+      { signal }
+    );
+    video.addEventListener(
+      "timeupdate",
+      () => {
+        if (
+          Number.isFinite(video.duration) &&
+          video.currentTime >= Math.max(0, video.duration - 1.5)
+        )
+          captureClosingScene();
+      },
+      { signal }
+    );
+    video.addEventListener(
+      "ended",
+      () => {
+        captureClosingScene();
+        setCover(option());
+        video.removeAttribute("src");
+        video.load();
+        status.textContent = option().value + " · Watch again";
+        showButton("Watch again");
+      },
+      { signal }
+    );
+    video.addEventListener(
+      "error",
+      () => {
+        if (video.getAttribute("src")) onError();
+      },
+      { signal }
+    );
+    document.addEventListener(
+      "click",
+      e => {
+        if (
+          e.target.closest?.(
+            "[data-onocra-method],[data-onocra-comparison-entry],[data-rank-insights],[data-choose],[data-zoom-photo]"
+          )
+        )
+          video.pause();
+      },
+      { signal }
+    );
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        generation++;
+        controller.abort();
+        video.pause();
+      },
+      { once: true, signal }
+    );
+    setCover(option());
+    showButton("Watch ONOCRA feature");
+  })();
+</script>
+
+<script is:inline data-astro-rerun>
+  (() => {
     const root = document.querySelector("[data-phone-gallery]");
     if (!root || root.dataset.ready === "yes") return;
     root.dataset.ready = "yes";
@@ -9002,166 +9166,6 @@ const pgSideItems: {
         }
       },
       true
-    );
-    // V5.6: brand-specific final-frame covers, with lazy video loading.
-    const motionBrand = $("[data-motion-brand]"),
-      motion = $("[data-motion-video]"),
-      motionStart = $("[data-motion-start]"),
-      motionStatus = $("[data-motion-status]");
-    const motionCovers = new Map();
-    let motionRevision = 0;
-    let coverReader;
-    function selectedMotion() {
-      return motionBrand.options[motionBrand.selectedIndex];
-    }
-    function prepareMotionCover() {
-      const opt = selectedMotion();
-      const revision = ++motionRevision;
-      if (coverReader) {
-        coverReader.removeAttribute("src");
-        coverReader.load();
-        coverReader = undefined;
-      }
-      const path = opt.dataset.video;
-      const fallback = motionCovers.get(path) || opt.dataset.poster;
-      if (fallback) motion.poster = fallback;
-      else motion.removeAttribute("poster");
-      if (!path || motionCovers.has(path)) return;
-      // Read the closing frame without playing audio or moving the main player.
-      const reader = document.createElement("video");
-      coverReader = reader;
-      reader.muted = true;
-      reader.playsInline = true;
-      reader.preload = "metadata";
-      const release = () => {
-        reader.removeAttribute("src");
-        reader.load();
-        if (coverReader === reader) coverReader = undefined;
-      };
-      reader.addEventListener(
-        "loadedmetadata",
-        () => {
-          if (Number.isFinite(reader.duration) && reader.duration > 0)
-            reader.currentTime = Math.max(0, reader.duration - 0.05);
-          else release();
-        },
-        { once: true }
-      );
-      reader.addEventListener(
-        "seeked",
-        () => {
-          try {
-            if (revision !== motionRevision || !reader.videoWidth) return;
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.min(reader.videoWidth, 1280);
-            canvas.height = Math.round(
-              (canvas.width * reader.videoHeight) / reader.videoWidth
-            );
-            const context = canvas.getContext("2d");
-            if (!context) return;
-            context.drawImage(reader, 0, 0, canvas.width, canvas.height);
-            const cover = canvas.toDataURL("image/webp", 0.85);
-            motionCovers.set(path, cover);
-            motion.poster = cover;
-          } catch {
-            // Keep the uploaded poster or branded fallback if extraction fails.
-          } finally {
-            release();
-          }
-        },
-        { once: true }
-      );
-      reader.addEventListener("error", release, { once: true });
-      reader.src = path;
-    }
-    function playMotion() {
-      const opt = selectedMotion();
-      const revision = motionRevision;
-      motion.pause();
-      $("[data-motion-title]").textContent = opt.value + " in Motion";
-      if (!opt.dataset.video) {
-        motion.removeAttribute("src");
-        motion.load();
-        motionStart.hidden = false;
-        motionStart.disabled = true;
-        motionStart.querySelector("small").textContent = "Video coming soon";
-        motionStatus.textContent = "This brand feature is coming soon.";
-        return;
-      }
-      motionStart.disabled = false;
-      motionStart.hidden = true;
-      if (motion.getAttribute("src") !== opt.dataset.video) {
-        motion.src = opt.dataset.video;
-        motion.load();
-      } else if (motion.ended) {
-        motion.currentTime = 0;
-      }
-      motionStatus.textContent = "ONOCRA · " + opt.value + " in Motion";
-      motion.play().catch(() => {
-        if (revision !== motionRevision) return;
-        motionStart.hidden = false;
-        motionStart.querySelector("small").textContent = "Press play to watch";
-      });
-    }
-    prepareMotionCover();
-    motionStart.addEventListener("click", playMotion);
-    motionBrand.addEventListener("change", () => {
-      prepareMotionCover();
-      playMotion();
-    });
-    motion.addEventListener("play", () => {
-      motionStart.hidden = true;
-    });
-    motion.addEventListener("ended", () => {
-      motion.removeAttribute("src");
-      motion.load();
-      motionStart.hidden = false;
-      motionStart.querySelector("small").textContent = "Watch again";
-    });
-    motion.addEventListener("error", () => {
-      motionStart.hidden = false;
-      motionStatus.textContent =
-        "This brand video is not available or could not be played. Select another brand or retry.";
-    });
-    document.addEventListener(
-      "astro:before-swap",
-      () => {
-        motionRevision++;
-        if (coverReader) {
-          coverReader.removeAttribute("src");
-          coverReader.load();
-          coverReader = undefined;
-        }
-      },
-      { once: true }
-    );
-    document.addEventListener(
-      "astro:before-swap",
-      () => {
-        motion.pause();
-      },
-      { once: true }
-    );
-    // All native modals appear above video and shared floating site widgets.
-    document.addEventListener(
-      "click",
-      e => {
-        if (
-          e.target.closest?.(
-            "[data-onocra-method],[data-onocra-comparison-entry],[data-rank-insights],[data-choose],[data-zoom-photo]"
-          )
-        )
-          motion.pause();
-      },
-      {
-        signal: (() => {
-          const c = new AbortController();
-          document.addEventListener("astro:before-swap", () => c.abort(), {
-            once: true,
-          });
-          return c.signal;
-        })(),
-      }
     );
     const insights = $("[data-insights-dialog]"),
       chart = $("[data-insights-chart]"),
