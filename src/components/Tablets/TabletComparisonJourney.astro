@@ -301,33 +301,6 @@ const data = JSON.stringify({
     display: block;
     margin-bottom: 4px;
   }
-  .tablet-journey .tj-route-choices {
-    align-items: stretch;
-  }
-  .tablet-journey .tj-route-card {
-    display: flex;
-    flex-direction: column;
-  }
-  .tablet-journey .tj-route-card.is-selected {
-    border-color: #28684d;
-    outline: 2px solid #28684d;
-  }
-  .tablet-journey .tj-route-body {
-    flex: 1;
-  }
-  .tablet-journey .tj-route-body ul {
-    list-style: disc;
-    padding-inline-start: 1.3rem;
-    line-height: 1.6;
-  }
-  .tablet-journey .tj-route-actions {
-    display: grid;
-    gap: 8px;
-  }
-  .tablet-journey .tj-route-actions button {
-    width: 100%;
-    text-align: left;
-  }
   .tablet-journey .tj-route-hint {
     margin: 14px 0 0;
   }
@@ -410,33 +383,112 @@ const data = JSON.stringify({
       ["storage", "Storage", "Speicher"],
       ["gaming", "Gaming", "Gaming"],
     ];
-    const profileList = () =>
-      journey === "explore"
-        ? [
-            ["student", "Student", "Studierende"],
-            [
-              "professional",
-              "Technology professional or business owner",
-              "IT-Fachkraft oder Unternehmer",
-            ],
-            [
-              "creator",
-              "Journalist, reviewer or creator",
-              "Journalist, Tester oder Kreative",
-            ],
-            ["enthusiast", "Technology enthusiast", "Technikbegeisterte"],
-            ["other", "Other", "Andere"],
-          ]
-        : [
-            [
-              "under13",
-              "Parent or guardian buying for a child under 13",
-              "Eltern: Kind unter 13",
-            ],
-            ["teen", "Teenager, 13–17", "Jugendliche, 13–17"],
-            ["young", "Young adult, 18–25", "Junge Erwachsene, 18–25"],
-            ["adult", "Adult, 26 or over", "Erwachsene ab 26"],
-          ];
+    const routes = [
+      {
+        id: "explore",
+        title: ["Explore & Compare", "Entdecken und vergleichen"],
+        image: "/images/reviews/explore-compare.png",
+        copy: [
+          "Discover technology, compare generations and understand differences between models and brands.",
+          "Technologien entdecken, Generationen vergleichen und Unterschiede zwischen Modellen und Marken verstehen.",
+        ],
+        question: ["What brings you here?", "Was führt Sie hierher?"],
+        lead: [
+          "Tell us about your interest in exploring and comparing tablets.",
+          "Teilen Sie uns mit, warum Sie Tablets entdecken und vergleichen möchten.",
+        ],
+        profiles: [
+          ["student", "Student", "Studierende"],
+          [
+            "professional",
+            "Technology professional or business owner",
+            "IT-Fachkraft oder Unternehmer",
+          ],
+          [
+            "creator",
+            "Journalist, reviewer or creator",
+            "Journalist, Tester oder Kreative",
+          ],
+          ["enthusiast", "Technology enthusiast", "Technikbegeisterte"],
+          ["other", "Other", "Andere"],
+        ],
+      },
+      {
+        id: "new",
+        title: ["Buy a New Tablet", "Neues Tablet kaufen"],
+        image: "/images/reviews/help-me-choose.png",
+        copy: [
+          "Find a new tablet that fits the intended user, priorities and budget.",
+          "Ein neues Tablet finden, das zum Nutzer, zu den Prioritäten und zum Budget passt.",
+        ],
+        question: ["Who will use the tablet?", "Wer wird das Tablet nutzen?"],
+        lead: [
+          "Choose the intended user's age group so we can focus on their needs.",
+          "Wählen Sie die Altersgruppe des vorgesehenen Nutzers, damit wir seine Bedürfnisse berücksichtigen können.",
+        ],
+        profiles: [
+          [
+            "under13",
+            "Parent or guardian buying for a child under 13",
+            "Eltern: Kind unter 13",
+          ],
+          ["teen", "Teenager, 13–17", "Jugendliche, 13–17"],
+          ["young", "Young adult, 18–25", "Junge Erwachsene, 18–25"],
+          ["adult", "Adult, 26 or over", "Erwachsene ab 26"],
+        ],
+      },
+      {
+        id: "upgrade",
+        title: ["Upgrade My Tablet", "Mein Tablet aufrüsten"],
+        image: "/images/reviews/help-me-choose.png",
+        copy: [
+          "Compare your current tablet with potential replacements before deciding whether to switch.",
+          "Vergleichen Sie Ihr aktuelles Tablet mit möglichen Nachfolgern, bevor Sie über einen Wechsel entscheiden.",
+        ],
+        question: [
+          "Why are you considering an upgrade?",
+          "Warum erwägen Sie einen Wechsel?",
+        ],
+        lead: [
+          "Choose the main reason you may replace your current tablet. You can compare models in Step 4.",
+          "Wählen Sie den Hauptgrund, warum Sie Ihr aktuelles Tablet ersetzen möchten. In Schritt 4 können Sie Modelle vergleichen.",
+        ],
+        profiles: [
+          [
+            "upgrade-performance",
+            "Performance is too slow",
+            "Zu geringe Leistung",
+          ],
+          [
+            "upgrade-battery",
+            "Battery life no longer meets my needs",
+            "Akkulaufzeit reicht nicht mehr",
+          ],
+          [
+            "upgrade-storage",
+            "I need more memory or storage",
+            "Mehr Arbeits- oder Gerätespeicher nötig",
+          ],
+          [
+            "upgrade-support",
+            "Software or security support",
+            "Software- oder Sicherheitsupdates",
+          ],
+          [
+            "upgrade-form",
+            "Better screen, portability or accessories",
+            "Besseres Display, Mobilität oder Zubehör",
+          ],
+          [
+            "upgrade-other",
+            "Other / not sure yet",
+            "Anderer Grund / noch unsicher",
+          ],
+        ],
+      },
+    ];
+    const currentRoute = () => routes.find(route => route.id === journey);
+    const profileList = () => currentRoute()?.profiles || [];
     const categories = [
       [
         "Performance",
@@ -1165,6 +1217,29 @@ const data = JSON.stringify({
           "GL:refresh_rate",
           "additional:memory_bandwidth",
         ],
+        "upgrade-performance": [
+          "GL:chipset",
+          "GL:ram",
+          "additional:memory_bandwidth",
+        ],
+        "upgrade-battery": [
+          "GL:battery_capacity",
+          "additional:rated_battery_endurance",
+          "GL:charging_specs",
+        ],
+        "upgrade-storage": ["GL:ram", "GL:storage"],
+        "upgrade-support": [
+          "GL:update_support",
+          "additional:security_update_commitment",
+          "GL:security",
+        ],
+        "upgrade-form": [
+          "additional:display_size",
+          "GL:display_technology",
+          "additional:weight",
+          "additional:stylus_compatibility",
+          "additional:keyboard_trackpad",
+        ],
       };
       const rows = exactRows(a, b, topics[profile] || []);
       return (
@@ -1515,65 +1590,55 @@ const data = JSON.stringify({
             "I’ll help you explore the differences or find what fits. Your priorities help me focus on what matters to you.",
             "Ich helfe Ihnen, Unterschiede zu entdecken oder das passende Tablet zu finden. Ihre Prioritäten zeigen mir, was Ihnen wichtig ist."
           ) +
-          '</p><div class="tj-grid tj-route-choices"><section class="tj-card tj-route-card' +
-          (journey === "explore" ? " is-selected" : "") +
-          '"><img class="tj-route-image" src="/images/reviews/explore-compare.png" alt=""><div class="tj-route-body"><h2>' +
-          t("Explore & Compare", "Entdecken und vergleichen") +
-          "</h2><ul><li>" +
-          t("Exploring new technology", "Neue Technologien entdecken") +
-          "</li><li>" +
+          '</p><div class="tj-grid tj-route-choices">' +
+          routes
+            .map(route => {
+              const selected = journey === route.id;
+              return (
+                '<button type="button" class="tj-card tj-route-card' +
+                (selected ? " is-selected" : "") +
+                '" data-act="journey" data-value="' +
+                E(route.id) +
+                '" aria-pressed="' +
+                String(selected) +
+                '" aria-labelledby="tj-route-title-' +
+                E(route.id) +
+                '" aria-describedby="tj-route-copy-' +
+                E(route.id) +
+                '"><img class="tj-route-image" src="' +
+                E(route.image) +
+                '" alt=""><span class="tj-route-body"><span class="tj-route-title" id="tj-route-title-' +
+                E(route.id) +
+                '">' +
+                E(t(...route.title)) +
+                '</span><span class="tj-route-copy" id="tj-route-copy-' +
+                E(route.id) +
+                '">' +
+                E(t(...route.copy)) +
+                '</span></span><span class="tj-route-cta" aria-hidden="true">' +
+                E(
+                  selected
+                    ? t("Selected ✓", "Ausgewählt ✓")
+                    : t("Select this route", "Diesen Weg wählen")
+                ) +
+                '</span></button>'
+              );
+            })
+            .join("") +
+          '</div><p class="tj-route-hint">' +
           t(
-            "Exploring comparisons among generations",
-            "Generationen vergleichen"
-          ) +
-          "</li><li>" +
-          t(
-            "Comparing models within and across brands",
-            "Modelle innerhalb und zwischen Marken vergleichen"
-          ) +
-          '</li></ul></div><div class="tj-route-actions">' +
-          button(
-            t("Explore & Compare", "Entdecken und vergleichen"),
-            "journey",
-            "explore",
-            journey === "explore"
-          ) +
-          '</div></section><section class="tj-card tj-route-card' +
-          (journey === "new" || journey === "upgrade" ? " is-selected" : "") +
-          '"><img class="tj-route-image" src="/images/reviews/help-me-choose.png" alt=""><div class="tj-route-body"><h2>' +
-          t("Help Me Choose", "Kaufberatung") +
-          "</h2><p>" +
-          t(
-            "Find the right tablet for your needs and budget.",
-            "Finden Sie das passende Tablet für Ihre Bedürfnisse und Ihr Budget."
-          ) +
-          '</p></div><div class="tj-route-actions"><strong>' +
-          t("What are you planning to do?", "Was haben Sie vor?") +
-          "</strong>" +
-          button(
-            t("Buy a new tablet", "Neues Tablet kaufen"),
-            "journey",
-            "new",
-            journey === "new"
-          ) +
-          button(
-            t(
-              "Upgrade — sell my current tablet to buy a new one",
-              "Wechseln — mein aktuelles Tablet verkaufen und ein neues kaufen"
-            ),
-            "journey",
-            "upgrade",
-            journey === "upgrade"
-          ) +
-          '</div></section></div><p class="tj-route-hint">' +
-          t(
-            "You can change your choice later.",
-            "Sie können Ihre Auswahl später ändern."
+            "Select one route, then continue to your profile. You can change your choice later.",
+            "Wählen Sie einen Weg und fahren Sie mit Ihrem Profil fort. Sie können Ihre Auswahl später ändern."
           ) +
           "</p>";
         ok = !!journey;
       }
       if (step === 2) {
+        const route = currentRoute();
+        if (route) {
+          $("#flow-heading").textContent = t(...route.question);
+          $("[data-lead]").textContent = t(...route.lead);
+        }
         h =
           '<div class="tj-options">' +
           profileList()
@@ -1607,6 +1672,12 @@ const data = JSON.stringify({
         ok = priorities.length > 0;
       }
       if (step === 4) {
+        if (journey === "upgrade") {
+          $("[data-lead]").textContent = t(
+            "Where your current model is listed, select it as the primary reference and add up to two possible replacements. Otherwise compare candidates without assuming an upgrade benefit.",
+            "Wenn Ihr aktuelles Modell aufgeführt ist, wählen Sie es als Hauptreferenz und fügen Sie bis zu zwei mögliche Nachfolger hinzu. Andernfalls vergleichen Sie Kandidaten, ohne einen Upgrade-Vorteil anzunehmen."
+          );
+        }
         const knownYears = [
             ...new Set(models.map(m => m.year).filter(Boolean)),
           ].sort((a, b) => b - a),
@@ -1796,11 +1867,15 @@ const data = JSON.stringify({
         specDialog.showModal();
         return;
       }
-      if (act === "journey") {
-        journey = v;
-        profile = "";
+      if (act === "journey" && routes.some(route => route.id === v)) {
+        if (journey !== v) {
+          journey = v;
+          profile = "";
+          priorities = [];
+        }
       }
-      if (act === "profile") profile = v;
+      if (act === "profile" && profileList().some(p => p[0] === v))
+        profile = v;
       if (act === "priority")
         priorities = priorities.includes(v)
           ? priorities.filter(x => x !== v)
@@ -1855,6 +1930,10 @@ const data = JSON.stringify({
       if (act === "edit") step = 4;
       render();
       if (["next", "back", "edit"].includes(act)) $("#flow-heading").focus();
+      if (act === "journey" || act === "profile")
+        root
+          .querySelector('[data-act="' + act + '"][aria-pressed="true"]')
+          ?.focus({ preventScroll: true });
     });
     root.addEventListener("change", e => {
       const k = e.target.dataset.filter;
