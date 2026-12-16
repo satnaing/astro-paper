@@ -138,6 +138,15 @@ const kindLabel = (r: Row) =>
 const country = (id: Market) => markets.find(m => m.id === id)?.label ?? id;
 // Start with profiling and preferences; a card may carry its exact model context.
 const comparisonLink = "/phones/reviews/";
+const comparisonCardLink = (d: Device) => {
+  const query = new URLSearchParams({
+    from: "gallery",
+    model: resolvePhoneId(d.id),
+    region: "US",
+    priceCondition: trackFor(d),
+  });
+  return comparisonLink + "?" + query.toString();
+};
 
 const root = resolve(process.cwd(), "public");
 const isImage = (s: unknown): s is string =>
@@ -2506,12 +2515,7 @@ const pgSideItems: {
                                     class="pg-action pg-comparison"
                                     data-compare
                                     data-onocra-comparison-entry
-                                    href={`${comparisonLink}?${new URLSearchParams({
-                                      from: "gallery",
-                                      model: resolvePhoneId(d.id),
-                                      region: "US",
-                                      priceCondition: shelf.id,
-                                    })}`}
+                                    href={comparisonCardLink(d)}
                                     data-astro-reload
                                   >
                                     Go to Comparison &amp; Reviews
