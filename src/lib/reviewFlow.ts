@@ -3,11 +3,7 @@ export const BASE = "/phones/reviews";
 export type ModeId = "generations" | "brands" | "value" | "match";
 
 export type ExplorerProfileId =
-  | "student"
-  | "professional"
-  | "creator"
-  | "enthusiast"
-  | "other";
+  "student" | "professional" | "creator" | "enthusiast" | "other";
 
 export type WhoId = "adult" | "under13" | "teen" | "young";
 
@@ -23,11 +19,7 @@ export type PriorityId =
 
 export type RegionId = "US" | "UK" | "DE" | "FR" | "IT" | "ES";
 
-export type FitLevel =
-  | "strong"
-  | "adequate"
-  | "limited"
-  | "unverified";
+export type FitLevel = "strong" | "adequate" | "limited" | "unverified";
 
 export const MODES = [
   {
@@ -287,9 +279,7 @@ export function priorityDetailLabel(
   lang: "en" | "de" = "en"
 ): string {
   for (const priority of PRIORITIES) {
-    const option = PRIORITY_DETAILS[priority.id].find(
-      item => item.id === id
-    );
+    const option = PRIORITY_DETAILS[priority.id].find(item => item.id === id);
 
     if (option) return option[lang];
   }
@@ -307,10 +297,7 @@ export function rankedPriorityProfile(
     .filter(id => PRIORITIES.some(priority => priority.id === id))
     .slice(0, MAX_PRIORITIES);
 
-  const details = normalizePriorityDetails(
-    state.prioDetails ?? [],
-    priorities
-  );
+  const details = normalizePriorityDetails(state.prioDetails ?? [], priorities);
 
   return priorities.map((id, index) => ({
     id,
@@ -494,10 +481,7 @@ export function toQuery(s: Partial<FlowState>): string {
 
   // PREF-V2-P01: Preserve detailed preferences across comparison steps.
 
-  const details = normalizePriorityDetails(
-    s.prioDetails ?? [],
-    priorities
-  );
+  const details = normalizePriorityDetails(s.prioDetails ?? [], priorities);
 
   if (details.length) {
     p.set("prioDetails", details.join(","));
@@ -513,8 +497,7 @@ export function toQuery(s: Partial<FlowState>): string {
   if (s.priceCondition === "refurbished")
     p.set("priceCondition", "refurbished");
 
-  if (s.budget != null && s.budget > 0)
-    p.set("budget", String(s.budget));
+  if (s.budget != null && s.budget > 0) p.set("budget", String(s.budget));
 
   if (s.model) {
     p.set("model", s.model);
@@ -575,11 +558,7 @@ const LEVEL_VALUE: Record<FitLevel, number> = {
   unverified: 0,
 };
 
-export type FitBand =
-  | "strong"
-  | "partial"
-  | "weak"
-  | "insufficient";
+export type FitBand = "strong" | "partial" | "weak" | "insufficient";
 
 export interface FitResult {
   band: FitBand;
