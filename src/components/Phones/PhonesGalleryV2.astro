@@ -1,4 +1,5 @@
 ---
+// PH-F01-R2: compact specifications, cross-brand advancement and caring guidance.
 // PH-F01: compact gallery, descriptive CTS panel and indicative historical pricing.
 // V5.6: six-brand cinema with final-frame covers and replay.
 // V5.5: direct regional mobile-phone seller destinations.
@@ -578,6 +579,11 @@ function ctsReadingData(d: Device) {
                       status: old.source ? "source" : "price",
                     }
                   : null;
+              if (key === "storage") {
+                const published = optionsFor(d, m.id);
+                if (primary && published.length)
+                  primary.value = published.map(storage).join(" / ");
+              }
               const references: any[] = [];
               const seen = new Set<string>();
               if (!primary) {
@@ -1663,6 +1669,13 @@ const pgSideItems: {
             <a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
           </OnocraAdSlot>
         </div>
+        {focusBrands.map(brand => (
+          <div class="pg-sidebar-ad" data-pg-rail-panel="brand" data-pg-ad-brand={brand} aria-label="Advertising space" hidden>
+            <span aria-hidden="true">⚑</span><strong>ADVERTISEMENT</strong>
+            <small>Reserved space</small>
+            <a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
+          </div>
+        ))}
         <div
           class="pg-sidebar-ad"
           data-pg-rail-panel="sellers"
@@ -2282,12 +2295,14 @@ const pgSideItems: {
                                   type="button"
                                   class="pg-card-price"
                                   data-price-display
-                                  title="View price evidence in specifications"
+                                  title={pricesFor(d, "US")[0]
+                                    ? "Indicative range: " + indicativeRange(pricesFor(d, "US")[0].amount, pricesFor(d, "US")[0].currency) + " · Midpoint used for guidance; not a live offer. Open for evidence."
+                                    : "View price evidence in specifications"}
                                 >
                                   {pricesFor(d, "US")[0] ? (
                                     <>
-                                      <span class="pg-price-label">Indicative midpoint</span><strong data-price-mean>{money(pricesFor(d, "US")[0].amount, pricesFor(d, "US")[0].currency)}</strong>
-                                      <small data-price-range>{indicativeRange(pricesFor(d, "US")[0].amount, pricesFor(d, "US")[0].currency)}</small>
+                                      <strong data-price-mean>{money(pricesFor(d, "US")[0].amount, pricesFor(d, "US")[0].currency)}</strong>
+                                      <span class="pg-price-label">Indicative Price <span aria-hidden="true">ⓘ</span></span>
                                     </>
                                   ) : <strong data-price-mean>Price not verified</strong>}
                                 </button>
@@ -2297,9 +2312,7 @@ const pgSideItems: {
                                 <strong>
                                   {shelf.id === "new" ? "New" : "Refurbished"}
                                 </strong>
-                                <small data-price-label>
-                                  {pricesFor(d, "US")[0] ? (fresh(pricesFor(d, "US")[0]) ? "Indicative" : "Indicative · unverified after 7 days") : ""}
-                                </small>
+                                <small data-price-label hidden></small>
                               </div>
                               <details
                                 class="pg-fold pg-spec-fold"
@@ -2426,6 +2439,7 @@ const pgSideItems: {
                                                   : ""}{" "}
                                                 · {money(r.amount, r.currency)}
                                               </strong>
+                                              <small>{indicativeRange(r.amount, r.currency)}</small>
                                               <small>
                                                 {kindLabel(r)} · {r.seller} · {fresh(r) ? "Dated reference" : "Unverified after 7 days"}
                                               </small>
@@ -2577,10 +2591,6 @@ const pgSideItems: {
                   </section>
                 ))}
                 </div>
-                <aside class="pg-brand-ad" aria-label="Advertising space">
-                  <strong>ADVERTISEMENT · RESERVED SPACE</strong>
-                  <a href="/contact/" data-astro-reload>Advertising enquiries ↗</a>
-                </aside>
                 </div>
               </section>
             ))
@@ -8061,61 +8071,135 @@ const pgSideItems: {
     }
     const ctsCache = new WeakMap();
     const ctsLatestCache = new Map();
-    const ctsVariantKeys = new Set([
-      "chipset",
-      "ram",
-      "storage",
-      "sim",
-      "network",
-    ]);
-    const ctsTestKeys = new Set([
-      "cpuTest",
-      "gpuTest",
-      "sustained",
-      "cameraTest",
-      "videoTest",
-      "enduranceTest",
-      "fullChargeTest",
-    ]);
-    // Latest means the newest recorded model year for this brand and market.
-    // Never use a lab, price-derived, or unconfirmed regional variant as the reference.
-    function latestCatalogueReferences(card, market) {
-      const cacheKey = card.dataset.brand + ":" + market;
-      if (ctsLatestCache.has(cacheKey)) return ctsLatestCache.get(cacheKey);
+    // PH-F01-R2: comparable, documented maxima across the entire six-brand
+    // catalogue for the selected market. No model-age or brand proxy for advancement.
+    function capacityValues(value) {
+      const values = [];
+      const text = String(value || "").replace(/\b1,024\s*GB\b/gi, "1024 GB");
+      for (const match of text.matchAll(/((?:\d+(?:\.\d+)?\s*(?:[/,–-]|\band\b)\s*)*\d+(?:\.\d+)?)\s*(TB|GB)\b/gi)) {
+        const factor = match[2].toUpperCase() === "TB" ? 1024 : 1;
+        for (const n of match[1].match(/\d+(?:\.\d+)?/g) || [])
+          values.push(Number(n) * factor);
+      }
+      return values.filter(n => Number.isFinite(n) && n > 0);
+    }
+    const capacityText = n => n >= 1024 && n % 1024 === 0 ? n / 1024 + " TB" : n + " GB";
+    function compactSpec(key, raw) {
+      const text = String(raw || "").trim();
+      if (key === "ram" || key === "storage") {
+        const values = capacityValues(text).filter(n => key !== "ram" || n <= 128);
+        if (values.length) {
+          const lo = Math.min(...values), hi = Math.max(...values);
+          if (lo === hi) return capacityText(hi);
+          if (hi < 1024) return lo + "–" + hi + " GB";
+          if (lo >= 1024 && lo % 1024 === 0 && hi % 1024 === 0)
+            return lo / 1024 + "–" + hi / 1024 + " TB";
+          return capacityText(lo) + "–" + capacityText(hi);
+        }
+      }
+      return text.replace(/\s*[·;]\s*published options\b/gi, "")
+        .replace(/\s*\(storage-dependent\)/gi, "")
+        .replace(/^(?:Apple\s+)?video playback estimate:\s*/i, "Video playback: ");
+    }
+    function comparableMetrics(key, value) {
+      const text = String(value || "").replace(/(\d),(?=\d{3}\b)/g, "$1");
+      const results = [];
+      const add = (id, n, unit, label) => {
+        if (Number.isFinite(n) && n > 0) results.push({ id, n, unit, label });
+      };
+      const max = (pattern) => Math.max(0, ...Array.from(text.matchAll(pattern), m => Number(m[1])));
+      if (key === "ram" || key === "storage") {
+        const values = capacityValues(text).filter(n => key !== "ram" || n <= 128);
+        add(key, Math.max(0, ...values), "GB", key);
+      } else if (key === "battery") {
+        add("capacity", max(/(\d+(?:\.\d+)?)\s*mAh\b/gi), "mAh", "capacity");
+        // Manufacturer playback claims are specifications, not laboratory runtime.
+        const playback = text.match(/(?:video playback(?: estimate)?|video viewing)\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\b/i) ||
+          text.match(/(?:up to\s*)?(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\s+(?:of\s+)?video playback\b/i);
+        if (playback) add("video", Number(playback[1]), "h", "video");
+      } else if (key === "zoom") {
+        const optical = text.match(/(\d+(?:\.\d+)?)\s*[x×]\s*optical(?: zoom)?|optical(?: zoom)?\s*[:–-]?\s*(\d+(?:\.\d+)?)\s*[x×]/i);
+        if (optical) add("optical", Number(optical[1] || optical[2]), "×", "optical");
+      } else if (key === "cameras") {
+        const main = text.match(/(\d+(?:\.\d+)?)\s*MP\s*(?:main|wide main)|(?:rear main|main(?: camera)?)\s*[:–-]?\s*(\d+(?:\.\d+)?)\s*MP/i);
+        if (main) add("mainMP", Number(main[1] || main[2]), "MP", "mainMP");
+      } else if (key === "videoCapability") {
+        add("4kfps", max(/\b4K\s*(?:@|at)?\s*(\d+)\s*(?:fps|frames\/s)\b/gi), "fps", "4kfps");
+        add("8kfps", max(/\b8K\s*(?:@|at)?\s*(\d+)\s*(?:fps|frames\/s)\b/gi), "fps", "8kfps");
+      } else if (key === "network") {
+        if (/\b5G\b/i.test(text) && !/\b(?:no|not)\s+5G\b|5G not supported/i.test(text)) add("mobile", 5, "G", "mobile");
+        else if (/\b(?:4G|LTE)\b/i.test(text)) add("mobile", 4, "G", "mobile");
+      } else if (key === "refresh") {
+        add("refresh", max(/(\d+(?:\.\d+)?)\s*Hz\b/gi), "Hz", "refresh");
+      } else if (key === "charging") {
+        // Only speed explicitly identified as wired or wireless; never compare mixed methods.
+        for (const [id, pattern] of [
+          ["wired", /(?:^|[·;,])\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\s+wired\b|\bwired(?: charging)?\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\b/gi],
+          ["wireless", /(?:^|[·;,])\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\s+wireless\b|\bwireless(?: charging)?\s*[:–-]?\s*(?:up to\s*)?(\d+(?:\.\d+)?)\s*W\b/gi],
+        ]) {
+          const n = Math.max(0, ...Array.from(text.matchAll(pattern), m => Number(m[1] || m[2])));
+          add(id, n, "W", id);
+        }
+      } else if (key === "brightness") {
+        const n = text.match(/(?:peak(?: brightness)?\s*[:–-]?\s*(?:up to\s*)?(\d+)\s*nits?|(\d+)\s*nits?\s*(?:\(peak\)|peak))/i);
+        if (n) add("peak", Number(n[1] || n[2]), "nits", "peak");
+      } else if (key === "support") {
+        const n = text.match(/(\d+)\s*years?\s+(?:of\s+)?(?:OS|Android|software)\s+(?:upgrades?|updates?)/i);
+        if (n) add("osUpdates", Number(n[1]), "years", "osUpdates");
+      } else if (key === "connectivity") {
+        add("wifi", max(/\bWi[- ]?Fi\s*([4-7])\b/gi), "", "wifi");
+        add("bluetooth", max(/\bBluetooth\s*(\d+(?:\.\d+)?)\b/gi), "", "bluetooth");
+      }
+      return results;
+    }
+    function latestCatalogueReferences(market) {
+      if (ctsLatestCache.has(market)) return ctsLatestCache.get(market);
       const references = new Map();
-      const models = cards
-        .filter(c => c.dataset.brand === card.dataset.brand)
-        .sort(
-          (a, b) =>
-            Number(b.dataset.year) - Number(a.dataset.year) ||
-            a.dataset.model.localeCompare(b.dataset.model)
-        );
-      for (const model of models) {
+      for (const model of cards) {
         const payload = jsonData(model, "ctsReading", ctsCache)[market];
         for (const section of payload?.sections || []) {
           for (const group of section.groups) {
             for (const field of group.fields) {
               const e = field.primary;
-              if (
-                references.has(field.key) ||
-                ctsTestKeys.has(field.key) ||
-                !e?.source ||
-                (e.status !== "local" &&
-                  (e.status !== "source" || ctsVariantKeys.has(field.key)))
-              )
-                continue;
-              references.set(field.key, {
-                ...e,
-                model: model.dataset.name,
-                modelId: model.dataset.model,
-                year: Number(model.dataset.year),
-              });
+              if (!e || !["local", "source", "price"].includes(e.status)) continue;
+              if (!e.source && !(field.key === "storage" && e.status === "price")) continue;
+              if (e.status === "price" && field.key !== "storage") continue;
+              // For variants, use local or explicitly common manufacturer evidence.
+              if (field.key === "ram" && e.status === "source" &&
+                  !/\bcommon\b|global|all markets/i.test(e.scope || "")) continue;
+              for (const metric of comparableMetrics(field.key, e.value)) {
+                const key = field.key + ":" + metric.id;
+                const previous = references.get(key);
+                if (!previous || metric.n > previous.metric.n ||
+                    (metric.n === previous.metric.n && Number(model.dataset.year) > previous.year))
+                  references.set(key, { ...e, metric, model: model.dataset.name, modelId: model.dataset.model, year: Number(model.dataset.year) });
+              }
             }
           }
         }
       }
-      ctsLatestCache.set(cacheKey, references);
+      ctsLatestCache.set(market, references);
       return references;
+    }
+    function metricText(metric, lang) {
+      const de = lang === "de";
+      if (["ram", "storage"].includes(metric.id)) return capacityText(metric.n);
+      if (metric.id === "wifi") return "Wi-Fi " + metric.n;
+      if (metric.id === "bluetooth") return "Bluetooth " + metric.n;
+      if (metric.id === "mobile") return metric.n + "G";
+      if (metric.id === "optical") return metric.n + "× " + (de ? "optisch" : "optical");
+      if (metric.id === "mainMP") return metric.n + " MP " + (de ? "Hauptkamera" : "main camera");
+      if (metric.id === "4kfps" || metric.id === "8kfps")
+        return metric.id.slice(0, 2).toUpperCase() + " / " + metric.n + " fps";
+      const suffix = {
+        video: de ? " Video (Herstellerangabe)" : " video (manufacturer claim)",
+        wired: de ? " kabelgebunden" : " wired",
+        wireless: de ? " kabellos" : " wireless",
+        peak: de ? " Spitze" : " peak",
+        osUpdates: de ? " Jahre OS-Updates" : " years OS updates",
+      };
+      if (metric.id === "osUpdates") return metric.n + suffix.osUpdates;
+      return metric.n + " " + metric.unit + (suffix[metric.id] || "");
     }
     const ctsUI = {
       en: {
@@ -8132,19 +8216,19 @@ const pgSideItems: {
         more: "Further research references retained in database",
         manufacturer: "Manufacturer / further specifications ↗",
         intro:
-          "Manufacturer descriptions and separately labelled test or research references. Unavailable details are omitted; check the source for regional applicability.",
+          "Specifications summarise documented configurations; variants can differ by market. Supplementary test/research evidence is separate. Check sources below.",
         heading: "Specifications & Technology Advancement",
         introduction:
           "Discover what this model offers and compare it with documented current technology references.",
-        specification: "Specification",
-        thisModel: "This model",
-        advancement: "Latest available (same brand)",
-        practical: "Practical significance",
+        specification: "Parameter",
+        thisModel: "This Model",
+        advancement: "Technology Advancement",
+        practical: "ONOCRA Caring Guidance",
         supplementary: "Show supplementary test and research details",
         noReference: "No eligible reference",
         policyTitle: "Our Specifications Policy",
         latestNote:
-          "Current advancement refers to the latest documented same-brand catalogue example available for this market, not a market-wide maximum. Newer technology is not necessarily a better choice for everyone.",
+          "Advancement shows the highest documented comparable specification across all six catalogue brands in this market, not a global market maximum. Manufacturer playback claims are not comparable lab tests. Missing or non-comparable benchmarks are not ranked. More is not always better.",
         policyLink: "Read our Specifications Policy",
         noEvidence:
           "No source-linked specifications are available for this market.",
@@ -8163,19 +8247,19 @@ const pgSideItems: {
         more: "Weitere Recherchereferenzen in der Datenbank",
         manufacturer: "Hersteller / weitere technische Daten ↗",
         intro:
-          "Herstellerangaben sowie separat gekennzeichnete Test- und Recherchereferenzen. Fehlende Angaben werden ausgelassen; bitte die regionale Gültigkeit anhand der Quelle prüfen.",
+          "Technische Daten fassen dokumentierte Konfigurationen zusammen; regionale Varianten können abweichen. Test- und Recherchenachweise sind getrennt. Quellen siehe unten.",
         heading: "Technische Daten & technologische Entwicklung",
         introduction:
           "Entdecken Sie die Ausstattung dieses Modells und vergleichen Sie sie mit dokumentierten aktuellen Technologiereferenzen.",
-        specification: "Technische Daten",
+        specification: "Parameter",
         thisModel: "Dieses Modell",
-        advancement: "Aktueller Stand (gleiche Marke)",
-        practical: "Praktische Bedeutung",
+        advancement: "Technologischer Fortschritt",
+        practical: "ONOCRA Fürsorge-Ratgeber",
         supplementary: "Zusätzliche Test- und Recherchedetails anzeigen",
         noReference: "Keine geeignete Referenz",
         policyTitle: "Unsere Richtlinie für technische Daten",
         latestNote:
-          "Der aktuelle Stand bezieht sich auf das jüngste dokumentierte Katalogbeispiel derselben Marke für diesen Markt, nicht auf ein Marktmaximum. Neuere Technologie ist nicht für alle die bessere Wahl.",
+          "Der technologische Fortschritt zeigt den höchsten dokumentierten vergleichbaren Wert aller sechs Katalogmarken in diesem Markt, kein weltweites Maximum. Herstellerangaben zur Videowiedergabe sind keine vergleichbaren Labortests. Nicht vergleichbare Werte werden nicht bewertet. Mehr ist nicht immer besser.",
         policyLink: "Unsere Richtlinie für technische Daten lesen",
         noEvidence:
           "Für diesen Markt liegen keine technischen Daten mit Quellenbeleg vor.",
@@ -8205,7 +8289,7 @@ const pgSideItems: {
       };
       const present = f =>
         !!f.primary || f.references.length > 0 || f.measurements.length > 0;
-      const references = latestCatalogueReferences(card, region.value);
+      const references = latestCatalogueReferences(region.value);
       const hadSections = !!list.querySelector("details[data-cts-section]");
       const previousOpen = new Set(
         Array.from(list.querySelectorAll("details[open]")).map(
@@ -8213,18 +8297,20 @@ const pgSideItems: {
         )
       );
       const modelHead = make("div", "pg-cts-model-head");
-      const photo = card.querySelector("[data-gallery-photo][data-loaded=yes]:not([hidden])");
+      const photo = card.querySelector("[data-gallery-photo]:not([hidden])");
+      const description = make("div", "pg-cts-model-description");
+      description.append(make("h3", "pg-cts-heading", card.dataset.name),
+        make("small", "", card.dataset.brand + " · " + card.dataset.year + " · " + region.value),
+        make("small", "", card.dataset.track === "new" ? (lang === "de" ? "Neu" : "New") : (lang === "de" ? "Generalüberholt" : "Refurbished")));
+      modelHead.append(description);
       if (photo) {
         const image = make("img", "pg-cts-model-image");
-        image.src = photo.currentSrc || photo.src;
+        image.src = photo.currentSrc || photo.getAttribute("data-src") || photo.src;
         image.alt = card.dataset.name;
+        image.addEventListener("error", () => image.hidden = true, { once: true });
         modelHead.append(image);
+        description.append(make("small", "pg-cts-image-disclosure", lang === "de" ? "ONOCRA Illustration · Kein offizielles Produktfoto" : "ONOCRA illustrative replica · Not an official product photograph"));
       }
-      const description = make("div", "");
-      description.append(make("h3", "pg-cts-heading", card.dataset.name),
-        make("small", "", card.dataset.brand + " · " + card.dataset.year + " · " + region.value));
-      if (photo) description.append(make("small", "pg-cts-image-disclosure", lang === "de" ? "ONOCRA Illustration · Kein offizielles Produktfoto" : "ONOCRA illustrative replica · Not an official product photograph"));
-      modelHead.append(description);
       const nav = make("nav", "pg-cts-nav");
       nav.setAttribute("aria-label", ui.heading);
       const toggleLabel = make("label", "pg-cts-toggle");
@@ -8240,53 +8326,60 @@ const pgSideItems: {
         for (const button of nav.querySelectorAll("button")) {
           button.hidden = list.querySelector('[data-cts-section="' + button.dataset.section + '"]')?.hidden === true;
         }
+        if (!nav.querySelector('button[aria-pressed="true"]:not([hidden])')) {
+          const available = nav.querySelector("button:not([hidden])");
+          if (available) markActive(available.dataset.section);
+        }
       });
       toggleLabel.append(toggle, document.createTextNode(ui.supplementary));
-      const blocks = [modelHead, toggleLabel, nav];
+      const fixed = make("div", "pg-cts-fixed");
+      fixed.append(modelHead, toggleLabel, nav);
+      const blocks = [fixed];
+      const sourceList = new Map();
+      function rememberSource(e, name) {
+        if (e?.source && !sourceList.has(e.source)) sourceList.set(e.source, name);
+      }
+      function markActive(index) {
+        for (const button of nav.querySelectorAll("button"))
+          button.setAttribute("aria-pressed", String(button.dataset.section === String(index)));
+      }
       const meanings = {
-        chipset: ["App responsiveness and processing headroom", "App-Reaktion und Leistungsreserven"],
-        ram: ["Multitasking and keeping apps open", "Multitasking und geöffnete Apps"],
-        storage: ["Space for apps, photos and videos", "Platz für Apps, Fotos und Videos"],
-        cameras: ["Photo detail and shooting flexibility", "Fotodetails und Aufnahmeflexibilität"],
-        zoom: ["Capturing distant subjects", "Entfernte Motive aufnehmen"],
-        videoCapability: ["Recording quality and motion detail", "Aufnahmequalität und Bewegungsdetails"],
-        battery: ["Battery capacity; runtime also depends on use", "Akkukapazität; Laufzeit hängt auch von Nutzung ab"],
-        charging: ["Charging convenience and compatibility", "Ladekomfort und Kompatibilität"],
-        display: ["Reading, viewing and screen clarity", "Lesen, Anzeigen und Bildschärfe"],
-        refresh: ["Scrolling and motion smoothness", "Flüssiges Scrollen und Bewegungen"],
-        brightness: ["Readability in bright surroundings", "Lesbarkeit bei hellem Umgebungslicht"],
-        software: ["App compatibility at launch", "App-Kompatibilität bei Markteinführung"],
-        support: ["Long-term updates and security", "Langfristige Updates und Sicherheit"],
-        security: ["Device access and data protection", "Gerätezugriff und Datenschutz"],
-        dimensions: ["Handling, pocket fit and weight", "Handhabung, Taschengröße und Gewicht"],
-        ipRating: ["Resistance to dust and water under rated conditions", "Staub- und Wasserschutz gemäß Schutzklasse"],
-        connectivity: ["Connecting accessories and networks", "Zubehör und Netzwerke verbinden"],
-        sim: ["SIM flexibility and travel", "SIM-Flexibilität und Reisen"],
-        network: ["Mobile network compatibility", "Mobilfunk-Kompatibilität"]
+        chipset: [["Responsive calls and apps", "Smooth learning apps", "Everyday multitasking"], ["Flüssige Anrufe und Apps", "Flüssige Lern-Apps", "Alltags-Multitasking"]],
+        ram: [["Stable app switching", "Learning and games", "Multiple apps open"], ["Stabiler App-Wechsel", "Lernen und Spiele", "Mehrere Apps offen"]],
+        storage: [["Keep photos and contacts", "Room for learning media", "Family photos and backups"], ["Fotos und Kontakte speichern", "Platz für Lernmedien", "Familienfotos und Backups"]],
+        cameras: [["Clear family memories", "Creative learning", "Family photos and video"], ["Klare Familienerinnerungen", "Kreatives Lernen", "Familienfotos und Videos"]],
+        zoom: [["Capture distant details", "Explore nature", "Events and travel"], ["Entfernte Details erfassen", "Natur erkunden", "Veranstaltungen und Reisen"]],
+        videoCapability: [["Record family moments", "Creative projects", "Home videos"], ["Familienmomente aufnehmen", "Kreative Projekte", "Heimvideos"]],
+        battery: [["Reliable contact on outings", "School-day use", "Less frequent charging"], ["Erreichbarkeit unterwegs", "Nutzung am Schultag", "Seltener laden"]],
+        charging: [["Simple charging routine", "Safe compatible charger", "Shared charger convenience"], ["Einfache Laderoutine", "Passendes Ladegerät", "Gemeinsames Laden"]],
+        display: [["Readable text and icons", "Clear learning content", "Comfortable viewing"], ["Lesbare Schrift und Symbole", "Klare Lerninhalte", "Angenehmes Betrachten"]],
+        refresh: [["Smoother scrolling", "Smooth games and lessons", "Comfortable navigation"], ["Flüssiger scrollen", "Flüssige Spiele und Lektionen", "Angenehme Bedienung"]],
+        brightness: [["Read outdoors", "Visibility during travel", "Outdoor use"], ["Draußen lesen", "Sichtbarkeit unterwegs", "Nutzung im Freien"]],
+        software: [["Familiar controls", "Compatible learning apps", "App compatibility"], ["Vertraute Bedienung", "Kompatible Lern-Apps", "App-Kompatibilität"]],
+        support: [["Security over time", "Safer long-term use", "Longer useful device life"], ["Langfristige Sicherheit", "Sicherere Langzeitnutzung", "Längere Nutzungsdauer"]],
+        security: [["Simple secure unlocking", "Privacy and parental settings", "Protect family accounts"], ["Einfach sicher entsperren", "Privatsphäre und Elternkontrolle", "Familienkonten schützen"]],
+        dimensions: [["Comfortable grip", "Manageable size", "Pocket and travel fit"], ["Bequemer Griff", "Handliche Größe", "Taschen- und Reisekomfort"]],
+        ipRating: [["Protection from spills", "Everyday durability", "Check rated conditions"], ["Schutz vor Spritzern", "Robustheit im Alltag", "Schutzklasse beachten"]],
+        connectivity: [["Connect accessories", "Learning and sharing", "Home network compatibility"], ["Zubehör verbinden", "Lernen und Teilen", "Heimnetz-Kompatibilität"]],
+        sim: [["Stay reachable", "Family contact plan", "Flexible travel SIM"], ["Erreichbar bleiben", "Familien-Kontakttarif", "Flexible Reise-SIM"]],
+        network: [["Reliable calls where covered", "Family contact on the move", "Check local coverage"], ["Anrufe bei Netzabdeckung", "Familienkontakt unterwegs", "Lokale Abdeckung prüfen"]],
+      };
+      const guidanceFallback = {
+        cpuTest: "chipset", gpuTest: "chipset", sustained: "chipset",
+        cameraTest: "cameras", videoTest: "videoCapability",
+        enduranceTest: "battery", fullChargeTest: "charging",
       };
       let hasFacts = false;
-      function showEvidence(parent, e) {
+      function showEvidence(parent, e, key, label) {
         const item = make("div", "pg-cts-evidence");
-        if (["research", "lab"].includes(e.status)) item.classList.add("pg-cts-supplement");
-        item.append(make("span", "pg-cts-value", e.value));
-        const status =
-          e.status === "local"
-            ? ui.local
-            : e.status === "price"
-              ? ui.price
-              : e.status === "research"
-                ? ui.research
-                : e.status === "lab"
-                  ? e.recoveredB6703
-                    ? ui.labResearch
-                    : ui.lab
-                  : ui.sourceMarket;
-        const meta = make("small", "pg-cts-status", status);
-        if (e.scope) meta.append(" · " + e.scope);
-        if (e.source) meta.append(" ", link(e.source, ui.source));
-        item.append(meta);
-        if (e.limit)
-          item.append(make("small", "pg-cts-limit", ui.limit + ": " + e.limit));
+        const supplementary = ["research", "lab"].includes(e.status);
+        if (supplementary) item.classList.add("pg-cts-supplement");
+        item.append(make("span", "pg-cts-value", compactSpec(key, e.value)));
+        if (supplementary) {
+          item.append(make("small", "pg-cts-status", e.status === "research" ? ui.research : e.recoveredB6703 ? ui.labResearch : ui.lab));
+          if (e.limit) item.append(make("small", "pg-cts-limit", e.limit));
+        }
+        rememberSource(e, label);
         parent.append(item);
       }
       for (const [index, section] of payload.sections.entries()) {
@@ -8296,25 +8389,30 @@ const pgSideItems: {
         if (!groups.length) continue;
         const sectionEl = make("details", "pg-cts-section");
         sectionEl.dataset.ctsSection = String(index);
-        sectionEl.open = hadSections
-          ? previousOpen.has(String(index))
-          : !hasFacts;
+        sectionEl.open = hadSections ? previousOpen.has(String(index)) : true;
         const summary = make("summary", "pg-cts-section-title", section[lang]);
+        summary.addEventListener("click", () => markActive(index));
         const jump = make("button", "", section[lang]);
         jump.type = "button";
         jump.dataset.section = String(index);
+        jump.setAttribute("aria-pressed", "false");
+        
         jump.addEventListener("click", () => {
           sectionEl.open = true;
-          sectionEl.scrollIntoView({ block: "start" });
+          markActive(index);
+          const scroller = list.closest(".pg-reader-body");
+          if (scroller) scroller.scrollTop += sectionEl.getBoundingClientRect().top - fixed.getBoundingClientRect().bottom - 6;
+          else sectionEl.scrollIntoView({ block: "start" });
         });
         nav.append(jump);
         const table = make("table", "pg-cts-table");
         table.setAttribute("aria-label", section[lang]);
         const header = make("thead", "");
         const headerRow = make("tr", "");
-        for (const label of [ui.specification, ui.thisModel, ui.advancement, ui.practical]) {
+        for (const label of ["", ui.thisModel, ui.advancement, ui.practical]) {
           const th = make("th", "", label);
           th.scope = "col";
+          if (!label) th.setAttribute("aria-label", ui.specification);
           headerRow.append(th);
         }
         header.append(headerRow);
@@ -8331,34 +8429,37 @@ const pgSideItems: {
             th.scope = "row";
             const value = make("td", "pg-cts-model");
             value.dataset.columnLabel = ui.thisModel;
-            if (f.primary) showEvidence(value, f.primary);
-            for (const ref of f.references) showEvidence(value, ref);
-            for (const lab of f.measurements) showEvidence(value, lab);
-            if (f.additional)
-              value.append(
-                make("small", "pg-cts-limit", ui.more + ": " + f.additional)
-              );
-            const latest = references.get(f.key);
+            if (f.primary) showEvidence(value, f.primary, f.key, f[lang]);
+            for (const ref of f.references) showEvidence(value, ref, f.key, f[lang]);
+            for (const lab of f.measurements) showEvidence(value, lab, f.key, f[lang]);
             const context = make("td", "pg-cts-advancement");
             context.dataset.columnLabel = ui.advancement;
-            if (latest && latest.year >= Number(card.dataset.year)) {
-              context.dataset.latestModel = latest.modelId;
+            const ownMetrics = f.primary ? comparableMetrics(f.key, f.primary.value) : [];
+            let matched = false;
+            for (const own of ownMetrics) {
+              const latest = references.get(f.key + ":" + own.id);
+              if (!latest || latest.metric.n < own.n) continue;
+              matched = true;
               const highlight = make("div", "pg-cts-latest");
-              showEvidence(highlight, latest);
-              highlight.append(
-                make(
-                  "small",
-                  "pg-cts-status",
-                  latest.model + " · " + latest.year
-                )
-              );
+              highlight.append(make("strong", "pg-cts-value", metricText(latest.metric, lang)));
+              highlight.append(make("small", "pg-cts-status",
+                own.n === latest.metric.n ? (lang === "de" ? "Katalog-Spitzenwert" : "Catalogue frontier") : latest.model));
+              rememberSource(latest, latest.model + " · " + f[lang]);
               context.append(highlight);
-            } else {
-              const unavailable = make("span", "pg-cts-unavailable", "—");
-              unavailable.setAttribute("aria-label", ui.noReference);
-              context.append(unavailable);
             }
-            const significance = make("td", "pg-cts-practical", meanings[f.key]?.[lang === "de" ? 1 : 0] || "—");
+            if (!matched) context.append(make("small", "pg-cts-unavailable", lang === "de" ? "Kein vergleichbarer Richtwert" : "Comparable benchmark not established"));
+            const significance = make("td", "pg-cts-practical");
+            const guidance = meanings[f.key] || meanings[guidanceFallback[f.key]];
+            if (guidance) {
+              const bullets = make("ul", "pg-cts-care");
+              const labels = lang === "de" ? ["Senioren", "Kinder", "Haushalt"] : ["Seniors", "Children", "Household"];
+              guidance[lang === "de" ? 1 : 0].forEach((point, i) => {
+                const li = make("li", "");
+                li.append(make("strong", "", labels[i] + ": "), document.createTextNode(point));
+                bullets.append(li);
+              });
+              significance.append(bullets);
+            }
             significance.dataset.columnLabel = ui.practical;
             row.append(th, value, context, significance);
             body.append(row);
@@ -8369,7 +8470,19 @@ const pgSideItems: {
         blocks.push(sectionEl);
       }
       if (!hasFacts) blocks.push(make("p", "pg-cts-intro", ui.noEvidence));
-      if (payload.source) blocks.push(link(payload.source, ui.manufacturer));
+      if (payload.source) rememberSource({ source: payload.source }, ui.manufacturer);
+      if (sourceList.size) {
+        const evidence = make("details", "pg-cts-sources");
+        evidence.append(make("summary", "", lang === "de" ? "Quellen und Nachweise" : "Sources and evidence"));
+        const links = make("ul", "");
+        for (const [url, name] of sourceList) {
+          const li = make("li", "");
+          li.append(link(url, name + " ↗"));
+          links.append(li);
+        }
+        evidence.append(links);
+        blocks.push(evidence);
+      }
       const policy = make("section", "pg-cts-policy");
       const policyLink = make("a", "pg-cts-source", ui.policyLink);
       policyLink.href = "#gallery-specifications-policy";
@@ -8383,6 +8496,8 @@ const pgSideItems: {
       list.replaceChildren(...blocks);
       if (!list.querySelector(".pg-cts-field:not(.pg-cts-supplement)") && hasFacts) toggle.checked = true;
       toggle.dispatchEvent(new Event("change"));
+      const first = nav.querySelector("button:not([hidden])");
+      if (first) markActive(first.dataset.section);
       box.dataset.renderedMarket = token;
     }
     function prices() {
@@ -8456,21 +8571,23 @@ const pgSideItems: {
           const mean = element("strong", "pg-price-mean", current ? current.dataset.cash : status);
           mean.dataset.priceMean = "";
           display.replaceChildren();
-          if (current) display.append(element("span", "pg-price-label", "Indicative midpoint"));
           display.append(mean);
           if (current) {
-            const range = element("small", "pg-price-range", current.dataset.range);
-            range.dataset.priceRange = "";
-            display.append(range);
+            const info = element("span", "pg-price-label", "Indicative Price");
+            const icon = element("span", "pg-price-info", " ⓘ");
+            icon.setAttribute("aria-hidden", "true");
+            info.append(icon);
+            display.append(info);
           }
-          display.title = current
-            ? current.dataset.summary + " · " + current.dataset.kind + (fresh(current) ? "" : " · unverified after 7 days")
+          const priceHelp = current
+            ? "Indicative range: " + current.dataset.range +
+              " · Midpoint used for guidance; not a live offer. Open for evidence." +
+              (current.dataset.referenceKind === "overseas-converted" ? " · Converted overseas reference" : "")
             : "View price evidence in specifications";
-          label.textContent = current
-            ? (current.dataset.referenceKind === "overseas-converted" ? "Overseas estimate" : "Indicative") +
-              (fresh(current) ? "" : " · unverified after 7 days")
-            : "";
-          label.hidden = !current;
+          display.title = priceHelp;
+          display.setAttribute("aria-label", (current ? current.dataset.cash + " · " : "") + priceHelp);
+          label.textContent = "";
+          label.hidden = true;
           box.querySelector("[data-price-kind]").textContent = current
             ? current.dataset.kind + (fresh(current) ? "" : " · unverified after 7 days")
             : "Check source";
@@ -10008,6 +10125,7 @@ const pgSideItems: {
       "ONOCRA provides indicative price guidance (±15%), not live offers. We do not sell phones. Check final price, stock, condition and warranty with the seller.": "ONOCRA bietet Richtpreise (±15 %), keine Live-Angebote. Wir verkaufen keine Smartphones. Prüfen Sie Endpreis, Bestand, Zustand und Garantie beim Händler.",
       "These suppliers provide documented refurbished price references and product listings. Use their catalogues to check current prices, condition, battery and warranty; not every listing qualifies.": "Diese Anbieter liefern dokumentierte Preisreferenzen und Angebote für aufbereitete Geräte. Prüfen Sie aktuelle Preise, Zustand, Akku und Garantie; nicht jedes Angebot erfüllt die Kriterien.",
       "No qualifying reference for this storage and market.": "Keine geeignete Referenz für diesen Speicher und Markt.",
+      "Indicative Price": "Richtpreis",
       "Indicative midpoint": "Richtpreis-Mittelwert",
       "Indicative · unverified after 7 days": "Richtpreis · nach 7 Tagen ungeprüft",
       "Overseas estimate · unverified after 7 days": "Auslandsschätzung · nach 7 Tagen ungeprüft",
@@ -10040,6 +10158,10 @@ const pgSideItems: {
       const key = value.trim(),
         exact = german[key];
       if (exact) return value.replace(key, exact);
+      if (key.includes("Indicative range: ")) return value
+        .replace("Indicative range: ", "Richtpreisbereich: ")
+        .replace("Midpoint used for guidance; not a live offer. Open for evidence.", "Mittelwert dient zur Orientierung, kein Live-Angebot. Belege öffnen.")
+        .replace("Converted overseas reference", "Umgerechnete Auslandsreferenz");
       const staleSuffix = " · unverified after 7 days";
       if (key.endsWith(staleSuffix)) {
         const base = key.slice(0, -staleSuffix.length);
@@ -10198,6 +10320,7 @@ const pgSideItems: {
         // Same featured panel, not a duplicate; show above the filters on smaller screens.
         if (models && railMonth.parentElement !== railContent)
           railContent.insertBefore(railMonth, models);
+        all("[data-pg-ad-brand]").forEach(panel => (panel.hidden = true));
         railSide.removeAttribute("data-rail-ready");
         return;
       }
@@ -10215,6 +10338,14 @@ const pgSideItems: {
         el => el.dataset.brandSection === "Apple"
       );
       const adAnchor = apple || modelSections[0];
+      for (const panel of all("[data-pg-ad-brand]")) {
+        const anchor = modelSections.find(el => el.dataset.brandSection === panel.dataset.pgAdBrand);
+        panel.hidden = !anchor || anchor === adAnchor;
+        if (!panel.hidden) {
+          panel.style.top = Math.max(0, Math.round(anchor.getBoundingClientRect().top - sideTop)) + "px";
+          panel.style.maxHeight = Math.max(0, Math.floor(anchor.getBoundingClientRect().height - 8)) + "px";
+        }
+      }
       const anchors = {
         month: monthAnchor,
         models: adAnchor,
@@ -10714,7 +10845,7 @@ const pgSideItems: {
         .replace(/\s+/g, " ")
         .trim();
       const title =
-        (card?.dataset.name ? card.dataset.name + " · " : "") + heading;
+        (card?.dataset.name && !detail.matches("[data-spec-box]") ? card.dataset.name + " · " : "") + heading;
       const focused = document.activeElement;
       const trigger =
         focused &&
@@ -10761,6 +10892,18 @@ const pgSideItems: {
       // closest(), delegated click/toggle listeners and regional price updates remain valid.
       detail.append(dialog);
       contents.forEach(n => body.append(n));
+      if (detail.matches("[data-spec-box]")) {
+        body.addEventListener("scroll", () => {
+          const fixed = body.querySelector(".pg-cts-fixed");
+          if (!fixed) return;
+          const sections = Array.from(body.querySelectorAll(".pg-cts-section:not([hidden])"));
+          const threshold = fixed.getBoundingClientRect().bottom + 14;
+          const current = sections.filter(section => section.getBoundingClientRect().top <= threshold).pop() || sections[0];
+          if (!current) return;
+          for (const button of fixed.querySelectorAll("[data-section]"))
+            button.setAttribute("aria-pressed", String(button.dataset.section === current.dataset.ctsSection));
+        }, { passive: true });
+      }
       const record = { dialog, body, summary, trigger };
       active.set(detail, record);
       const dismiss = () => restore(detail, record);
@@ -11031,38 +11174,6 @@ const pgSideItems: {
   [data-phone-gallery] .pg-brand-shelves {
     min-width: 0;
   }
-  [data-phone-gallery] .pg-brand-ad {
-    display: none;
-  }
-  @media (min-width: 1200px) {
-    [data-phone-gallery] .pg-brand-content {
-      grid-template-columns: minmax(0, 1fr) 116px;
-      align-items: start;
-    }
-    [data-phone-gallery] .pg-brand-ad {
-      display: grid;
-      align-content: center;
-      text-align: center;
-      gap: 12px;
-      padding: 12px 7px;
-      min-height: 440px;
-      border: 1px dashed var(--edge);
-      border-radius: 12px;
-      color: var(--muted);
-      background: var(--rise);
-      font-size: 10px;
-      overflow-wrap: anywhere;
-    }
-    [data-phone-gallery] .pg-brand-ad a {
-      color: var(--teal);
-      text-decoration: underline;
-    }
-  }
-  @media (min-width: 1200px) and (max-width: 1449px) {
-    [data-phone-gallery] {
-      --pg-row-size: 3;
-    }
-  }
   [data-phone-gallery] .pg-grid {
     align-items: stretch !important;
     gap: 10px;
@@ -11082,10 +11193,10 @@ const pgSideItems: {
     flex-direction: column;
     align-items: stretch;
     gap: 5px;
-    min-height: 95px;
+    min-height: 58px;
   }
   [data-phone-gallery] .pg-card .pg-model-price h4 {
-    font-size: clamp(14px, 1.05vw, 17px) !important;
+    font-size: 13px !important;
     line-height: 1.25;
     font-weight: 800;
   }
@@ -11101,9 +11212,9 @@ const pgSideItems: {
     text-decoration: none;
   }
   [data-phone-gallery] .pg-card-price strong {
-    font-size: 16px;
+    font-size: 12px;
     color: var(--teal);
-    font-weight: 850;
+    font-weight: 800;
   }
   [data-phone-gallery] .pg-card-price small {
     font-size: 10px;
@@ -11324,7 +11435,7 @@ const pgSideItems: {
       margin-left: 0;
     }
     [data-phone-gallery] .pg-card .pg-model-price {
-      min-height: 105px;
+      min-height: 65px;
     }
   }
   @media (max-width: 370px) {
@@ -11340,5 +11451,230 @@ const pgSideItems: {
     font-size: 10px;
     font-weight: 600;
     color: var(--muted);
+  }
+</style>
+
+<!-- PH-F01-R2: apply only to Phones Gallery; the shared communication rail is active. -->
+<style is:global>
+  html:root:has(main[data-phone-gallery]) body #oc-site-rail:not([hidden]),
+  html:root:has(main[data-phone-gallery]) body #oc-site-rail :is(a, button) {
+    width: 34.2px !important;
+    min-width: 34.2px !important;
+    max-width: 34.2px !important;
+    box-sizing: border-box !important;
+  }
+  html:root:has(main[data-phone-gallery]) body #oc-site-rail [data-oc-wa] span {
+    display: none !important;
+  }
+  html:root:has(main[data-phone-gallery]) body #oc-site-rail [data-oc-wa] svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  @media (max-width: 560px) {
+    html:root:has(main[data-phone-gallery]) body #oc-site-rail:not([hidden]),
+    html:root:has(main[data-phone-gallery]) body #oc-site-rail :is(a, button) {
+      width: 30.6px !important;
+      min-width: 30.6px !important;
+      max-width: 30.6px !important;
+    }
+  }
+  [data-phone-gallery] .pg-header-logo :is(.pg-logo-light, .pg-logo-dark) {
+    transform: scale(1.1) !important;
+    transform-origin: left center;
+  }
+  [data-phone-gallery] .pg-brand-content {
+    display: block;
+  }
+  [data-phone-gallery] [data-pg-ad-brand][hidden] {
+    display: none !important;
+  }
+  [data-phone-gallery] .pg-card .pg-model-price {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 44px;
+  }
+  [data-phone-gallery] .pg-card .pg-model-price h4 {
+    font-size: 13px !important;
+    font-weight: 800;
+    flex: 1 1 auto;
+  }
+  [data-phone-gallery] .pg-card .pg-card-price {
+    flex: 0 0 auto;
+    max-width: 52%;
+    border: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-align: right;
+    font-weight: 800;
+  }
+  [data-phone-gallery] .pg-card .pg-card-price strong {
+    font-size: 12px;
+    font-weight: 800;
+  }
+  [data-phone-gallery] .pg-card-price .pg-price-label {
+    font-size: 9px;
+    font-weight: 650;
+    white-space: normal;
+  }
+  [data-phone-gallery] .pg-price-info {
+    color: var(--teal);
+    font-size: 10px;
+  }
+  [data-phone-gallery] .pg-condition [data-price-label] {
+    display: none !important;
+  }
+  [data-phone-gallery] .pg-reader-dialog[open]:has(.pg-cts-reading) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: min(88dvh, 850px);
+    max-height: calc(100dvh - 20px);
+  }
+  [data-phone-gallery] .pg-reader-dialog:has(.pg-cts-reading) :is(.pg-reader-head, .pg-reader-foot) {
+    flex: 0 0 auto;
+    position: static;
+    padding: 8px 16px;
+  }
+  [data-phone-gallery] .pg-reader-dialog:has(.pg-cts-reading) .pg-reader-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  [data-phone-gallery] .pg-cts-reading .pg-cts-fixed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--surface);
+    padding: 7px 0 8px;
+    border-bottom: 1px solid var(--edge);
+    box-shadow: 0 4px 6px #0001;
+  }
+  [data-phone-gallery] .pg-cts-fixed .pg-cts-model-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+  }
+  [data-phone-gallery] .pg-cts-model-description {
+    min-width: 0;
+  }
+  [data-phone-gallery] .pg-cts-model-description small {
+    display: block;
+  }
+  [data-phone-gallery] .pg-cts-fixed .pg-cts-model-image {
+    width: 90px;
+    height: 108px;
+    object-fit: contain;
+    justify-self: end;
+  }
+  [data-phone-gallery] .pg-cts-fixed .pg-cts-nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 4px 0 0;
+    gap: 5px;
+  }
+  [data-phone-gallery] .pg-cts-fixed .pg-cts-nav button {
+    flex: 1 1 auto;
+    min-height: 34px;
+    text-align: center;
+    color: var(--ink);
+    font-weight: 650;
+  }
+  [data-phone-gallery] .pg-cts-fixed .pg-cts-nav button[aria-pressed="true"] {
+    background: #1c6653;
+    color: #fff;
+    border-color: #b9a05c;
+    box-shadow: inset 0 0 0 1px #b9a05c;
+  }
+  [data-phone-gallery] .pg-cts-fixed .pg-cts-toggle {
+    padding: 4px 0;
+    font-size: 12px !important;
+  }
+  [data-phone-gallery] .pg-cts-table .pg-cts-value {
+    color: var(--ink);
+  }
+  [data-phone-gallery] .pg-cts-table .pg-cts-latest .pg-cts-value {
+    color: var(--teal);
+  }
+  [data-phone-gallery] .pg-cts-table .pg-cts-evidence {
+    margin-bottom: 2px;
+  }
+  [data-phone-gallery] .pg-cts-table thead th:first-child {
+    width: 18%;
+  }
+  [data-phone-gallery] .pg-cts-table thead th:nth-child(2) {
+    width: 27%;
+  }
+  [data-phone-gallery] .pg-cts-table thead th:nth-child(3) {
+    width: 25%;
+  }
+  [data-phone-gallery] .pg-cts-care {
+    padding: 0 0 0 12px;
+    margin: 0;
+    list-style: disc;
+  }
+  [data-phone-gallery] .pg-reader-dialog .pg-reader-body .pg-cts-care li {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 3px;
+  }
+  [data-phone-gallery] .pg-cts-care strong {
+    color: var(--teal);
+  }
+  [data-phone-gallery] .pg-cts-sources {
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    padding: 9px;
+    margin-top: 10px;
+  }
+  @media (max-width: 650px) {
+    [data-phone-gallery] .pg-card .pg-model-price h4 {
+      font-size: 12.5px !important;
+    }
+    [data-phone-gallery] .pg-card .pg-card-price strong {
+      font-size: 11px;
+    }
+    [data-phone-gallery] .pg-cts-fixed .pg-cts-model-head {
+      grid-template-columns: minmax(0, 1fr) 60px;
+      gap: 7px;
+    }
+    [data-phone-gallery] .pg-cts-fixed .pg-cts-model-image {
+      width: 56px;
+      height: 70px;
+    }
+    [data-phone-gallery] .pg-cts-fixed .pg-cts-nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    [data-phone-gallery] .pg-cts-fixed .pg-cts-nav button {
+      flex: 0 0 auto;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<style is:global>
+  html:root:has(main[data-phone-gallery]) body > #onocra-vertical-scroll-top {
+    width: 34.2px !important;
+    min-width: 34.2px !important;
+    max-width: 34.2px !important;
+  }
+  @media (max-width: 560px) {
+    html:root:has(main[data-phone-gallery]) body > #onocra-vertical-scroll-top {
+      width: 30.6px !important;
+      min-width: 30.6px !important;
+      max-width: 30.6px !important;
+    }
   }
 </style>
