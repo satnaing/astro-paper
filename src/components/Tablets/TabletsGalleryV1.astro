@@ -723,6 +723,13 @@ const kindLabel = (r: Row) =>
     : r.kind === "local-single-source"
       ? "Indicative refurbished price"
       : "Estimated overseas equivalent · conditional";
+// Short card labels distinguish evidence types; capacities remain in the evidence dialog.
+const cardKindLabel = (r: Row) =>
+  r.kind === "manufacturer-new"
+    ? "Manufacturer"
+    : r.kind === "local-single-source"
+      ? "Indicative"
+      : "Overseas estimate";
 const country = (id: Market) => markets.find(m => m.id === id)?.label ?? id;
 const comparisonLink = "/tablets/reviews/";
 
@@ -2012,7 +2019,7 @@ const pgSideItems: {
                                 </strong>
                                 <small data-price-label>
                                   {pricesFor(d, "US").find(fresh)
-                                    ? kindLabel(pricesFor(d, "US").find(fresh)!)
+                                    ? cardKindLabel(pricesFor(d, "US").find(fresh)!)
                                     : ""}
                                 </small>
                               </div>
@@ -2137,6 +2144,7 @@ const pgSideItems: {
                                                 r.currency
                                               )}
                                               data-reference-kind={r.kind}
+                                              data-card-kind={cardKindLabel(r)}
                                               data-kind={kindLabel(r)}
                                               hidden={!fresh(r)}
                                             >
@@ -7181,13 +7189,7 @@ const pgSideItems: {
           display.title = current
             ? current.dataset.summary + " · " + current.dataset.kind
             : "View indicative price";
-          label.textContent = current
-            ? current.dataset.referenceKind === "overseas-converted"
-              ? "Overseas estimate · " + storage + " GB"
-              : current.dataset.referenceKind === "local-single-source"
-                ? "Indicative · " + storage + " GB"
-                : "Manufacturer · " + storage + " GB"
-            : "";
+          label.textContent = current ? current.dataset.cardKind : "";
           label.hidden = !current;
           box.querySelector("[data-price-kind]").textContent = current
             ? current.dataset.kind
@@ -8672,6 +8674,9 @@ const pgSideItems: {
       "Models in current production": "Modelle in laufender Produktion",
       "Discontinued models · refurbished buying options":
         "Eingestellte Modelle · generalüberholte Geräte",
+      Indicative: "Richtpreis",
+      Manufacturer: "Hersteller",
+      "Overseas estimate": "Auslandswert",
       "Indicative manufacturer price": "Unverbindlicher Herstellerpreis",
       "Indicative refurbished price": "Richtpreis für generalüberholte Geräte",
       "Indicative price. Confirm the final price with the seller.":
