@@ -1621,7 +1621,7 @@ const data = JSON.stringify({
                     ? t("Selected ✓", "Ausgewählt ✓")
                     : t("Select this route", "Diesen Weg wählen")
                 ) +
-                '</span></button>'
+                "</span></button>"
               );
             })
             .join("") +
@@ -1874,8 +1874,7 @@ const data = JSON.stringify({
           priorities = [];
         }
       }
-      if (act === "profile" && profileList().some(p => p[0] === v))
-        profile = v;
+      if (act === "profile" && profileList().some(p => p[0] === v)) profile = v;
       if (act === "priority")
         priorities = priorities.includes(v)
           ? priorities.filter(x => x !== v)
