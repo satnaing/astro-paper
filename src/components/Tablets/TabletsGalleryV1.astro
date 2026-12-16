@@ -2019,7 +2019,9 @@ const pgSideItems: {
                                 </strong>
                                 <small data-price-label>
                                   {pricesFor(d, "US").find(fresh)
-                                    ? cardKindLabel(pricesFor(d, "US").find(fresh)!)
+                                    ? cardKindLabel(
+                                        pricesFor(d, "US").find(fresh)!
+                                      )
                                     : ""}
                                 </small>
                               </div>
