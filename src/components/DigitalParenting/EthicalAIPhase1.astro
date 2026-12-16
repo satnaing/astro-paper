@@ -299,8 +299,8 @@ const courses = [
   {
     id: "EAI-T02",
     title: t(
-      "Raising ethical and responsible AI users",
-      "Kinder zu ethischer und verantwortungsvoller KI-Nutzung erziehen"
+      "An Introduction to Ethical Boundaries",
+      "Eine Einführung in ethische Grenzen"
     ),
     duration: "35",
     intro: t(
@@ -402,6 +402,8 @@ for (const course of additionalCourses) {
     quiz: [],
   });
 }
+const courseAnchor = (id: string) =>
+  `ethical-ai-${id.toLowerCase().replace(/^eai-/, "")}`;
 const courseReflection = (id: string) =>
   additionalCourses.find(course => course.id === id)?.reflection;
 const sources = [
@@ -460,8 +462,8 @@ const sources = [
             <h3>{t("Learn & develop", "Lernen und entwickeln")}</h3>
             <p>
               {t(
-                "Four free course previews and an upcoming premium course in Diagnostics & Guides. No account or child details required for the free courses.",
-                "Vier kostenlose Kursvorschauen und ein geplanter Premiumkurs in Diagnose & Ratgeber. Für die kostenlosen Kurse sind kein Konto und keine Kinderdaten erforderlich."
+                "Four free foundation course previews in Diagnostics & Guides, for families worldwide. No account or child details required.",
+                "Vier kostenlose Grundkursvorschauen in Diagnose & Ratgeber für Familien weltweit. Kein Konto und keine Kinderdaten erforderlich."
               )}
             </p>
             <a
@@ -470,6 +472,19 @@ const sources = [
             >
               {t("Explore D&G training", "D&G-Kurse entdecken")} →
             </a>
+            <ul class="eai-course-directory">
+              {courses.map(c => (
+                <li>
+                  <a href={guides + "#" + courseAnchor(c.id)}>{c.title}</a>
+                  <span class="eai-small"> · {c.duration} min</span>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <a href={guides + "#ethical-ai-t05-preview"}>
+                {t("Preview premium training", "Premiumkurs-Vorschau")}
+              </a>
+            </p>
           </>
         </article>
         <article>
@@ -754,12 +769,22 @@ const sources = [
       </>
       <p>
         {t(
-          "Four free foundation courses and an outline of advanced training. Self-paced reading, family activities and knowledge checks. Editorial previews; no certification or registration. Suggested study times include practical exercises.",
-          "Vier kostenlose Grundkurse und eine Übersicht zur Vertiefung. Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Vorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
+          "Four free foundation course previews for families worldwide and an outline of advanced training. Self-paced reading, family activities and knowledge checks. Editorial previews; no certification or registration. Suggested study times include practical exercises.",
+          "Vier kostenlose Grundkursvorschauen für Familien weltweit und eine Übersicht zur Vertiefung. Selbstständiges Lesen, Familienübungen und Wissensfragen. Redaktionelle Vorschauen; keine Zertifizierung oder Anmeldung. Die Lernzeiten enthalten praktische Übungen."
         )}
       </p>
+      <nav aria-label={t("Foundation courses", "Grundkurse")}>
+        <ul class="eai-course-directory">
+          {courses.map(c => (
+            <li>
+              <a href={"#" + courseAnchor(c.id)}>{c.title}</a>
+              <span class="eai-small"> · {c.duration} min</span>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {courses.map(c => (
-        <article class="eai-course">
+        <article class="eai-course" id={courseAnchor(c.id)}>
           <p class="eai-kicker">
             {c.id} · {c.duration} min · {t("Free", "Kostenlos")}
           </p>
@@ -788,6 +813,11 @@ const sources = [
           </p>
         </article>
       ))}
+      <p>
+        <a href={hub + "#digital-parenting-products"}>
+          {t("Preview Digital Parenting downloads", "Download-Vorschauen")}
+        </a>
+      </p>
       <article class="eai-course">
         <h3>{t("Ethical AI learning pathway", "Lernpfad zur KI-Ethik")}</h3>
         <p>
@@ -984,6 +1014,10 @@ const sources = [
   }
   .eai-course {
     margin: 14px 0;
+    scroll-margin-top: 100px;
+  }
+  .eai-course-directory li {
+    margin: 6px 0;
   }
   #ethical-ai-free-resources {
     scroll-margin-top: 100px;

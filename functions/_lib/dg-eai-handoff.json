@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "programmeId": "EAI",
-  "snapshotDate": "2026-12-15",
+  "snapshotDate": "2026-12-16",
   "targetDate": "2027-01-05",
   "targetConditional": true,
-  "owner": "Parallel Ethical AI / Digital Parenting workstream",
-  "policy": "References only. Phase 2/3 titles are working labels derived from the manuscript; German working labels are not reviewed translations. No prices, course bodies, product files or commercial authorizations duplicated. Source blob identifiers pin the inspected snapshot, not a claim about later revisions.",
+  "owner": "Integrated Diagnostics & Guides / Digital Parenting workstream",
+  "policy": "References only. Existing T01–T04 free previews and T05 premium outline are identified, not approved; T06 and P04–P06 titles remain working labels. No prices, course bodies, product files or commercial authorizations duplicated. Source blob identifiers pin the inspected snapshot, not a claim about later revisions.",
   "sources": {
     "phase1": {
       "path": "src/components/DigitalParenting/EthicalAIPhase1.astro",
-      "blob": "9576927bd9baf3baa1a7120e481a41fb66f8b31d"
+      "blob": "1e37c902814da7a6745eec5f9d88df059b649491"
     },
     "practice": {
       "path": "src/components/DigitalParenting/EthicalAITrainingPractice.astro",
-      "blob": "d5ab75931c17d6adc8c4d660d1acbe24581a6179"
+      "blob": "8cd6cb34e8d5bc85ec5b20e630cb0add0ed97f73"
     },
     "manuscript": {
       "path": "docs/ethical-ai/EAI_Phase1_Working_Manuscript.md",
@@ -21,11 +21,31 @@
     },
     "trainingRoute": {
       "path": "src/pages/guides/index.astro",
-      "blob": "5f1c35c6b07ec692d507be13f446a5c117733a3a"
+      "blob": "bdc582adcb4a1a8881c21c3ceade6fbe808e187f"
     },
     "hubRoute": {
       "path": "src/components/DigitalParenting/DigitalParenting.astro",
-      "blob": "adc4fdfba03be0ffe834ed3795ed47adf05d7221"
+      "blob": "626661a21ca8dfce6760f3f2ab3dfbc4eec5c26c"
+    },
+    "homework": {
+      "path": "src/data/diagnosticsguides/ethicalAIHomework.json",
+      "blob": "d05975c0810e92bcd160ed82bb67a5065ccd72e0"
+    },
+    "wellbeing": {
+      "path": "src/data/diagnosticsguides/ethicalAIWellbeing.json",
+      "blob": "8ab76dfa035a33099a772fb8e526746738019e7f"
+    },
+    "premiumReview": {
+      "path": "docs/ethical-ai/EAI_T05_Editorial_Review_Gate.md",
+      "blob": "97fe03c7025fb30ff7a47275c99bdf518c75dab2"
+    },
+    "entry": {
+      "path": "src/components/DiagnosticsGuides/FamilyLearningEntry.astro",
+      "blob": "42c86981e6bfbbb84521f020cb9963f613ecd744"
+    },
+    "skillsRoute": {
+      "path": "src/pages/guides/step-2.astro",
+      "blob": "580020e14ba2ede48e1ff0100b1ec20deb5eab93"
     }
   },
   "courses": [
@@ -43,15 +63,17 @@
         "phase1",
         "practice",
         "manuscript",
-        "trainingRoute"
+        "trainingRoute",
+        "entry",
+        "skillsRoute"
       ],
       "publicationAllowed": false
     },
     {
       "id": "EAI-T02",
       "title": {
-        "en": "Raising ethical and responsible AI users",
-        "de": "Kinder zu ethischer und verantwortungsvoller KI-Nutzung erziehen"
+        "en": "An Introduction to Ethical Boundaries",
+        "de": "Eine Einführung in ethische Grenzen"
       },
       "plannedAccess": "free",
       "phase": 1,
@@ -61,52 +83,68 @@
         "phase1",
         "practice",
         "manuscript",
-        "trainingRoute"
+        "trainingRoute",
+        "entry",
+        "skillsRoute"
       ],
       "publicationAllowed": false
     },
     {
       "id": "EAI-T03",
       "title": {
-        "en": "AI and homework (working title)",
-        "de": "KI und Hausaufgaben (Arbeitstitel)"
+        "en": "AI, homework and independent learning",
+        "de": "KI, Hausaufgaben und selbstständiges Lernen"
       },
       "plannedAccess": "free",
       "phase": 2,
-      "status": "planned-material-not-handed-over",
-      "previewMaterialIdentified": false,
+      "status": "existing-preview-review-required",
+      "previewMaterialIdentified": true,
       "sourceRefs": [
-        "manuscript"
+        "phase1",
+        "practice",
+        "homework",
+        "trainingRoute",
+        "entry",
+        "skillsRoute"
       ],
       "publicationAllowed": false
     },
     {
       "id": "EAI-T04",
       "title": {
-        "en": "AI companions and wellbeing (working title)",
-        "de": "KI-Begleiter und Wohlbefinden (Arbeitstitel)"
+        "en": "AI companions, cyberbullying and wellbeing",
+        "de": "KI-Begleiter, Cybermobbing und Wohlbefinden"
       },
       "plannedAccess": "free",
       "phase": 2,
-      "status": "planned-material-not-handed-over",
-      "previewMaterialIdentified": false,
+      "status": "existing-preview-review-required",
+      "previewMaterialIdentified": true,
       "sourceRefs": [
-        "manuscript"
+        "phase1",
+        "practice",
+        "wellbeing",
+        "trainingRoute",
+        "entry",
+        "skillsRoute"
       ],
       "publicationAllowed": false
     },
     {
       "id": "EAI-T05",
       "title": {
-        "en": "Ethical parenting in practice (working title)",
-        "de": "Ethische Medienerziehung in der Praxis (Arbeitstitel)"
+        "en": "Ethical AI Parenting in Practice",
+        "de": "Ethische KI-Medienerziehung in der Praxis"
       },
       "plannedAccess": "paid",
       "phase": 2,
-      "status": "planned-material-not-handed-over",
-      "previewMaterialIdentified": false,
+      "status": "existing-premium-outline-review-required",
+      "previewMaterialIdentified": true,
       "sourceRefs": [
-        "manuscript"
+        "phase1",
+        "premiumReview",
+        "trainingRoute",
+        "entry",
+        "skillsRoute"
       ],
       "publicationAllowed": false
     },

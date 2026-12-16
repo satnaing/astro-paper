@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.astro";
 import config from "@/config";
 import { env } from "node:process";
 import InstitutionalReserve from "@/components/DiagnosticsGuides/InstitutionalReserve.astro";
+import FamilyLearningEntry from "@/components/DiagnosticsGuides/FamilyLearningEntry.astro";
 import institutionalLibrary from "@/data/diagnosticsguides/library.json";
 import {
   reservationInventory,
@@ -309,6 +310,10 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
           >
         </div>
       </nav>
+
+      <div id="dg-family-learning" hidden>
+        <FamilyLearningEntry lang={isGerman ? "de" : "en"} />
+      </div>
 
       <!-- Keep Step 1 form styling hook intentionally. -->
       <form
@@ -707,6 +712,9 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     if (!Object.prototype.hasOwnProperty.call(ZONE_CONFIG, zone))
       zone = "quick-help";
     const config = ZONE_CONFIG[zone];
+    const familyLearning =
+      page.querySelector<HTMLElement>("#dg-family-learning");
+    if (familyLearning) familyLearning.hidden = zone !== "build-skills";
     // Reservations are only neutral layout previews on explicit Step 2 landing routes.
     // Never infer an advertising context from persisted answers or a later selection.
     if (page.dataset.institutionalPreview) {

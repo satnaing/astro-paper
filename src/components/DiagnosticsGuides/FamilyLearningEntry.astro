@@ -1,0 +1,87 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+interface Props {
+  lang: "en" | "de";
+}
+const { lang } = Astro.props;
+const t = (en: string, de: string) => (lang === "de" ? de : en);
+const training = getRelativeLocaleUrl(lang, "guides/") + "#ethical-ai-training";
+---
+
+<aside class="family-learning-entry">
+  <div>
+    <strong>
+      {
+        t(
+          "Digital Parenting & Ethical AI",
+          "Digitale Medienerziehung & KI-Ethik"
+        )
+      }
+    </strong>
+    <p>
+      {
+        t(
+          "Family learning for parents and carers worldwide. Explore free foundation course previews without an account.",
+          "Familienlernen für Eltern und Betreuungspersonen weltweit. Kostenlose Grundkursvorschauen ohne Konto entdecken."
+        )
+      }
+    </p>
+  </div>
+  <a href={training}>
+    {t("Explore family training", "Familienkurse entdecken")} →
+  </a>
+</aside>
+
+<style>
+  .family-learning-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 16px;
+    border: 1px solid #c6d3c4;
+    border-radius: 12px;
+    background: #f0f4e9;
+    color: #254b39;
+  }
+  .family-learning-entry > div {
+    flex: 1 1 280px;
+  }
+  .family-learning-entry strong {
+    font-size: 1.1rem;
+  }
+  .family-learning-entry p {
+    margin: 4px 0 0;
+    line-height: 1.5;
+  }
+  .family-learning-entry a {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #254b39;
+    color: #fffdf6;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .family-learning-entry a:focus-visible {
+    outline: 3px solid #c6a25d;
+    outline-offset: 3px;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .family-learning-entry {
+    border-color: #486658;
+    background: #243e32;
+    color: #e8f2e6;
+  }
+  :global(
+      html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    )
+    .family-learning-entry a {
+    background: #e8f2e6;
+    color: #254b39;
+  }
+</style>
