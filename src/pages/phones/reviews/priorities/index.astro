@@ -1,7 +1,25 @@
 ---
 import FlowShell from "@/components/Reviews/FlowShell.astro";
-import { PRIORITIES, readState, stepUrl } from "@/lib/reviewFlow";
+import {
+  PRIORITIES,
+  PRIORITY_DETAILS,
+  SINGLE_CHOICE_PRIORITIES,
+  readState,
+  stepUrl,
+} from "@/lib/reviewFlow";
+
 const initial = readState(Astro.url.search);
+
+const headings = {
+  price: ["Price & value", "Preis & Leistung"],
+  battery: ["Battery & charging", "Akku & Laden"],
+  camera: ["Camera & video", "Kamera & Video"],
+  ecosystem: ["Brand & ecosystem", "Marke & Ökosystem"],
+  display: ["Display", "Display"],
+  longevity: ["Longevity & updates", "Langlebigkeit & Updates"],
+  storage: ["Storage", "Speicher"],
+  gaming: ["Gaming & performance", "Gaming & Leistung"],
+} as const;
 ---
 
 <FlowShell
@@ -11,82 +29,224 @@ const initial = readState(Astro.url.search);
   lead="Tap your most important factor first. Choose from one to five; your tap order sets the ranking."
   kicker="choose 1–5"
 >
-  <p class="guide-strip">
-    🪶 <strong>Your pelican guide:</strong> “I'll focus our comparison on your priorities.
-    ONOCRA's independent editorial findings stay the same.”
-  </p>
-
-  <div class="tiles" id="priority-tiles">
-    {
-      PRIORITIES.map(p => (
-        <button
-          class="tile"
-          type="button"
-          data-prio={p.id}
-          aria-pressed={initial.prio.includes(p.id)}
-        >
-          <span class="ico">{p.icon}</span>
-          <strong>{p.label}</strong>
-          <span class="badge" hidden />
-        </button>
-      ))
-    }
-  </div>
-
-  <!-- Shown only when the buyer selected parent/guardian of a child under 13. -->
-  <aside
-    class="parent-guide"
-    id="parent-guide"
-    aria-labelledby="parent-guide-title"
-    hidden
-  >
-    <div class="parent-guide-head">
-      <span class="parent-guide-symbol" aria-hidden="true">🛡️</span>
+  <div class="pref-v2" id="pref-v2">
+    <div class="guide-strip">
+      <span class="guide-icon" aria-hidden="true">🪶</span>
       <div>
-        <strong id="parent-guide-title"
-          >A little extra guidance for parents</strong
-        >
-        <p>
-          For children under 13, a parent or guardian makes the buying decision.
-          ONOCRA considers safety, age-appropriate features, parental controls
-          and durability.
+        <strong>
+          <span class="pref-en" data-no-translate>Your Pelican Guide</span>
+          <span class="pref-de" data-no-translate>Ihr Pelikan-Ratgeber</span>
+        </strong>
+        <p data-no-translate>
+          <span class="pref-en">
+            Tell us what you need. We will help you find the right
+            technology without unnecessary expense.
+          </span>
+          <span class="pref-de">
+            Sagen Sie uns, was Sie benötigen. Wir helfen Ihnen,
+            die passende Technik ohne unnötige Ausgaben zu finden.
+          </span>
         </p>
       </div>
     </div>
-    <p>
-      For more help with first phones, screen time and online safety, explore
-      ONOCRA's Digital Parenting resources and Seed &amp; Sapling collaboration.
-    </p>
-    <a
-      id="parent-guide-link"
-      class="parent-guide-link"
-      href="/#digital-parenting"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Explore Digital Parenting and Seed & Sapling in a separate window"
-    >
-      Explore Digital Parenting &amp; Seed &amp; Sapling <span
-        aria-hidden="true">↗</span
-      >
-    </a>
-    <small
-      >The comparison stays open, with your selected priorities unchanged.</small
-    >
-  </aside>
 
-  <p id="priority-status" class="status" aria-live="polite"></p>
+    <div class="selection-head" data-no-translate>
+      <strong>
+        <span class="pref-en">Choose your priorities</span>
+        <span class="pref-de">Wählen Sie Ihre Prioritäten</span>
+      </strong>
+      <span id="selection-count">0 / 5</span>
+    </div>
+
+    <div class="selection-progress" aria-hidden="true">
+      <div id="selection-progress-fill"></div>
+    </div>
+
+    <p class="selection-help" data-no-translate>
+      <span class="pref-en">
+        Select a priority to reveal three additional preferences.
+        These details are optional.
+      </span>
+      <span class="pref-de">
+        Wählen Sie eine Priorität, um drei zusätzliche Optionen
+        anzuzeigen. Diese Angaben sind freiwillig.
+      </span>
+    </p>
+
+    <div class="priority-grid" id="priority-tiles">
+      {
+        PRIORITIES.map(p => (
+          <article class="priority-card" data-card={p.id}>
+            <button
+              class="priority-heading"
+              type="button"
+              data-prio={p.id}
+              aria-pressed={initial.prio.includes(p.id)}
+              aria-expanded={initial.prio.includes(p.id)}
+              aria-controls={`details-${p.id}`}
+            >
+              <span class="priority-icon" aria-hidden="true">
+                {p.icon}
+              </span>
+
+              <strong data-no-translate>
+                <span class="pref-en">{headings[p.id][0]}</span>
+                <span class="pref-de">{headings[p.id][1]}</span>
+              </strong>
+
+              <span class="rank-number" hidden />
+              <span class="expand-symbol" aria-hidden="true">+</span>
+            </button>
+
+            <div
+              class="priority-details"
+              id={`details-${p.id}`}
+              hidden={!initial.prio.includes(p.id)}
+            >
+              <fieldset>
+                <legend data-no-translate>
+                  <span class="pref-en">Tell us a little more</span>
+                  <span class="pref-de">
+                    Erzählen Sie uns etwas mehr
+                  </span>
+                </legend>
+
+                {PRIORITY_DETAILS[p.id].map(option => (
+                  <label class="detail-option">
+                    <input
+                      type={
+                        SINGLE_CHOICE_PRIORITIES.includes(p.id)
+                          ? "radio"
+                          : "checkbox"
+                      }
+                      name={`preference-${p.id}`}
+                      value={option.id}
+                      data-detail={option.id}
+                      data-parent={p.id}
+                      checked={initial.prioDetails?.includes(option.id)}
+                    />
+                    <span data-no-translate>
+                      <span class="pref-en">{option.en}</span>
+                      <span class="pref-de">{option.de}</span>
+                    </span>
+                  </label>
+                ))}
+
+                <button
+                  class="clear-details"
+                  type="button"
+                  data-clear={p.id}
+                  data-no-translate
+                >
+                  <span class="pref-en">Clear these preferences</span>
+                  <span class="pref-de">Diese Auswahl zurücksetzen</span>
+                </button>
+              </fieldset>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <section
+      class="priority-summary"
+      id="priority-summary"
+      aria-labelledby="summary-heading"
+      hidden
+    >
+      <div class="summary-heading">
+        <strong id="summary-heading" data-no-translate>
+          <span class="pref-en">Your selected priorities</span>
+          <span class="pref-de">Ihre gewählten Prioritäten</span>
+        </strong>
+
+        <button
+          type="button"
+          id="reset-priorities"
+          class="reset-button"
+          data-no-translate
+        >
+          <span class="pref-en">Reset</span>
+          <span class="pref-de">Zurücksetzen</span>
+        </button>
+      </div>
+
+      <ol id="priority-summary-list" data-no-translate></ol>
+    </section>
+
+    <aside
+      class="parent-guide"
+      id="parent-guide"
+      aria-labelledby="parent-guide-title"
+      hidden
+    >
+      <div class="parent-guide-head">
+        <span class="parent-guide-symbol" aria-hidden="true">🛡️</span>
+        <div>
+          <strong id="parent-guide-title">
+            A little extra guidance for parents
+          </strong>
+          <p>
+            For children under 13, a parent or guardian makes
+            the buying decision. ONOCRA considers safety,
+            age-appropriate features, parental controls and durability.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        For more help with first phones, screen time and online
+        safety, explore ONOCRA's Digital Parenting resources
+        and Seed &amp; Sapling collaboration.
+      </p>
+
+      <a
+        id="parent-guide-link"
+        class="parent-guide-link"
+        href="/#digital-parenting"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Explore Digital Parenting and Seed & Sapling in a separate window"
+      >
+        Explore Digital Parenting &amp; Seed &amp; Sapling ↗
+      </a>
+
+      <small>
+        The comparison stays open, with your selected priorities unchanged.
+      </small>
+    </aside>
+
+    <p
+      id="priority-status"
+      class="status"
+      aria-live="polite"
+      data-no-translate
+    ></p>
+  </div>
+
   <div slot="nav">
-    <a class="btn ghost" id="priority-back" href={stepUrl("who", initial)}
-      >← Back</a
+    <a
+      class="btn ghost"
+      id="priority-back"
+      href={stepUrl("who", initial)}
     >
-    <a class="btn" id="priority-next" href={stepUrl("models", initial)}
-      >Next →</a
+      ← Back
+    </a>
+    <a
+      class="btn"
+      id="priority-next"
+      href={stepUrl("models", initial)}
     >
+      Next →
+    </a>
   </div>
 </FlowShell>
 
 <script>
   import {
+    PRIORITY_DETAILS,
+    SINGLE_CHOICE_PRIORITIES,
+    normalizePriorityDetails,
     readState,
     stepUrl,
     MAX_PRIORITIES,
@@ -94,32 +254,79 @@ const initial = readState(Astro.url.search);
   } from "@/lib/reviewFlow";
 
   const s = readState(location.search);
+
   let ranked = [...s.prio];
+  let details = [...(s.prioDetails ?? [])];
+
+  const root = document.querySelector<HTMLElement>("#pref-v2");
+
   const tiles = [
     ...document.querySelectorAll<HTMLButtonElement>("[data-prio]"),
   ];
+
+  const inputs = [
+    ...document.querySelectorAll<HTMLInputElement>("[data-detail]"),
+  ];
+
   const status = document.querySelector<HTMLElement>("#priority-status");
-  const next = document.querySelector<HTMLAnchorElement>("#priority-next");
-  const back = document.querySelector<HTMLAnchorElement>("#priority-back");
-  const parentGuide = document.querySelector<HTMLElement>("#parent-guide");
-  const parentingLink =
-    document.querySelector<HTMLAnchorElement>("#parent-guide-link");
 
-  // Only the under-13 buyer sees the parent guidance. Never infer this from
-  // Explorer profiles, which have their own separate route.
-  if (parentGuide)
+  const count = document.querySelector<HTMLElement>("#selection-count");
+
+  const progress = document.querySelector<HTMLElement>(
+    "#selection-progress-fill"
+  );
+
+  const summary = document.querySelector<HTMLElement>(
+    "#priority-summary"
+  );
+
+  const summaryList = document.querySelector<HTMLOListElement>(
+    "#priority-summary-list"
+  );
+
+  const next = document.querySelector<HTMLAnchorElement>(
+    "#priority-next"
+  );
+
+  const back = document.querySelector<HTMLAnchorElement>(
+    "#priority-back"
+  );
+
+  const parentGuide = document.querySelector<HTMLElement>(
+    "#parent-guide"
+  );
+
+  const parentingLink = document.querySelector<HTMLAnchorElement>(
+    "#parent-guide-link"
+  );
+
+  function locale(): "en" | "de" {
+    const shell = root?.closest<HTMLElement>(
+      "[data-phone-review-locale]"
+    );
+
+    const current =
+      shell?.dataset.phoneReviewLocale ||
+      new URLSearchParams(location.search).get("lang") ||
+      document.documentElement.lang;
+
+    return current?.toLowerCase().startsWith("de") ? "de" : "en";
+  }
+
+  if (parentGuide) {
     parentGuide.hidden = !(s.mode === "match" && s.who === "under13");
+  }
 
-  // Use an actual browser popup where allowed; fall back to the anchor's new tab.
-  // The visitor's comparison remains open and no state is modified here.
   parentingLink?.addEventListener("click", event => {
     const opened = window.open(
       parentingLink.href,
       "onocraDigitalParenting",
       "popup=yes,width=840,height=680,scrollbars=yes,resizable=yes"
     );
+
     if (opened) {
       event.preventDefault();
+
       try {
         opened.opener = null;
         opened.focus();
@@ -129,91 +336,555 @@ const initial = readState(Astro.url.search);
     }
   });
 
-  // Keep the buying path and Explorer profile when navigating between steps.
-  // These fields are URL additions, separate from reviewFlow's core state.
-  const journeyUrl = (step: "who" | "models") => {
-    const url = new URL(stepUrl(step, { ...s, prio: ranked }), location.origin);
+  function journeyUrl(step: "who" | "models") {
+    const url = new URL(
+      stepUrl(step, {
+        ...s,
+        prio: ranked,
+        prioDetails: details,
+        lang: locale(),
+      }),
+      location.origin
+    );
+
     const incoming = new URLSearchParams(location.search);
+
     for (const key of ["purchase", "journey", "explorer", "purpose"]) {
       const value = incoming.get(key);
       if (value) url.searchParams.set(key, value);
     }
+
     return url.pathname + url.search;
-  };
+  }
+
+  function persistSelection() {
+    const url = new URL(location.href);
+
+    if (ranked.length) {
+      url.searchParams.set("prio", ranked.join(","));
+    } else {
+      url.searchParams.delete("prio");
+    }
+
+    if (details.length) {
+      url.searchParams.set("prioDetails", details.join(","));
+    } else {
+      url.searchParams.delete("prioDetails");
+    }
+
+    history.replaceState(history.state, "", url);
+  }
+
+  function renderSummary() {
+    if (!summary || !summaryList) return;
+
+    summary.hidden = ranked.length === 0;
+    summaryList.replaceChildren();
+
+    const lang = locale();
+
+    ranked.forEach(id => {
+      const item = document.createElement("li");
+
+      const heading = document.createElement("strong");
+
+      const source = root?.querySelector(
+        `[data-prio="${id}"] .pref-${lang}`
+      );
+
+      heading.textContent = source?.textContent?.trim() || id;
+      item.append(heading);
+
+      const selected = PRIORITY_DETAILS[id].filter(option =>
+        details.includes(option.id)
+      );
+
+      if (selected.length) {
+        const list = document.createElement("ul");
+
+        selected.forEach(option => {
+          const line = document.createElement("li");
+          line.textContent = option[lang];
+          list.append(line);
+        });
+
+        item.append(list);
+      }
+
+      summaryList.append(item);
+    });
+  }
 
   function render() {
-    tiles.forEach(t => {
-      const id = t.dataset.prio as PriorityId;
-      const n = ranked.indexOf(id);
-      t.setAttribute("aria-pressed", String(n >= 0));
-      t.disabled = n < 0 && ranked.length >= MAX_PRIORITIES;
-      const badge = t.querySelector<HTMLElement>(".badge");
+    details = normalizePriorityDetails(details, ranked);
+
+    const lang = locale();
+
+    if (root) root.dataset.prefLocale = lang;
+
+    tiles.forEach(tile => {
+      const id = tile.dataset.prio as PriorityId;
+      const rank = ranked.indexOf(id);
+      const selected = rank >= 0;
+
+      tile.setAttribute("aria-pressed", String(selected));
+      tile.setAttribute("aria-expanded", String(selected));
+
+      tile.disabled =
+        !selected && ranked.length >= MAX_PRIORITIES;
+
+      const card = tile.closest<HTMLElement>(".priority-card");
+
+      card?.classList.toggle("is-selected", selected);
+
+      const panel = card?.querySelector<HTMLElement>(
+        ".priority-details"
+      );
+
+      if (panel) panel.hidden = !selected;
+
+      const badge = tile.querySelector<HTMLElement>(".rank-number");
+
       if (badge) {
-        badge.hidden = n < 0;
-        badge.textContent = n < 0 ? "" : String(n + 1);
+        badge.hidden = !selected;
+        badge.textContent = selected ? String(rank + 1) : "";
       }
+
+      const symbol = tile.querySelector<HTMLElement>(
+        ".expand-symbol"
+      );
+
+      if (symbol) symbol.hidden = selected;
     });
-    if (status)
+
+    inputs.forEach(input => {
+      input.checked = details.includes(input.value);
+
+      input.disabled = !ranked.includes(
+        input.dataset.parent as PriorityId
+      );
+    });
+
+    if (count) count.textContent = `${ranked.length} / 5`;
+
+    if (progress) {
+      progress.style.width = `${ranked.length * 20}%`;
+    }
+
+    if (status) {
       status.textContent = ranked.length
-        ? `${ranked.length} of 5 selected, ranked by tap order. Tap again to remove.`
-        : "Select at least one priority to continue.";
+        ? lang === "de"
+          ? `${ranked.length} von 5 Prioritäten gewählt. Die Auswahlreihenfolge bestimmt die Rangfolge.`
+          : `${ranked.length} of 5 priorities selected. Your selection order sets the ranking.`
+        : lang === "de"
+          ? "Wählen Sie mindestens eine Priorität."
+          : "Select at least one priority to continue.";
+    }
+
     if (next) {
       next.href = journeyUrl("models");
       next.setAttribute("aria-disabled", String(!ranked.length));
     }
+
     if (back) back.href = journeyUrl("who");
+
+    renderSummary();
   }
 
-  tiles.forEach(t =>
-    t.addEventListener("click", () => {
-      const id = t.dataset.prio as PriorityId;
-      ranked = ranked.includes(id)
-        ? ranked.filter(x => x !== id)
-        : ranked.length < MAX_PRIORITIES
-          ? [...ranked, id]
-          : ranked;
+  tiles.forEach(tile => {
+    tile.addEventListener("click", () => {
+      const id = tile.dataset.prio as PriorityId;
+
+      if (ranked.includes(id)) {
+        ranked = ranked.filter(value => value !== id);
+      } else if (ranked.length < MAX_PRIORITIES) {
+        ranked = [...ranked, id];
+      }
+
       render();
-    })
-  );
+      persistSelection();
+    });
+  });
+
+  inputs.forEach(input => {
+    input.addEventListener("change", () => {
+      const parent = input.dataset.parent as PriorityId;
+
+      if (!ranked.includes(parent)) return;
+
+      if (SINGLE_CHOICE_PRIORITIES.includes(parent)) {
+        const siblings = PRIORITY_DETAILS[parent].map(
+          option => option.id
+        );
+
+        details = details.filter(
+          value => !siblings.some(id => id === value)
+        );
+      }
+
+      if (input.checked) {
+        details = [...new Set([...details, input.value])];
+      } else {
+        details = details.filter(value => value !== input.value);
+      }
+
+      render();
+      persistSelection();
+    });
+  });
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-clear]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        const parent = button.dataset.clear as PriorityId;
+
+        const siblings = PRIORITY_DETAILS[parent].map(
+          option => option.id
+        );
+
+        details = details.filter(
+          value => !siblings.some(id => id === value)
+        );
+
+        render();
+        persistSelection();
+      });
+    });
+
+  document
+    .querySelector<HTMLButtonElement>("#reset-priorities")
+    ?.addEventListener("click", () => {
+      ranked = [];
+      details = [];
+
+      render();
+      persistSelection();
+
+      tiles[0]?.focus();
+    });
+
   next?.addEventListener("click", event => {
     if (!ranked.length) event.preventDefault();
   });
+
+  const languageShell = root?.closest<HTMLElement>(
+    "[data-phone-review-locale]"
+  );
+
+  const observer = new MutationObserver(() => {
+    render();
+  });
+
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+
+  if (languageShell) {
+    observer.observe(languageShell, {
+      attributes: true,
+      attributeFilter: ["data-phone-review-locale", "lang"],
+    });
+  }
+
+  window.addEventListener("popstate", () => {
+    const restored = readState(location.search);
+    ranked = [...restored.prio];
+    details = [...(restored.prioDetails ?? [])];
+    render();
+  });
+
   render();
 </script>
 
 <style>
-  .guide-strip {
-    background: #edf3e9;
-    border: 1px solid #cadbca;
-    border-radius: 16px;
-    padding: 14px;
-    margin: 16px 0;
+  .pref-v2 {
+    --pref-surface: #fffdf7;
+    --pref-soft: #edf2e8;
+    --pref-heading: #e7ece1;
+    --pref-selected: #345b49;
+    --pref-selected-text: #ffffff;
+    --pref-text: #283d32;
+    --pref-muted: #52685b;
+    --pref-border: #bdcdbf;
+    --pref-gold: #e9dfbc;
+    color: var(--pref-text);
   }
-  .tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  :global(.dark) .pref-v2,
+  :global([data-theme="dark"]) .pref-v2 {
+    --pref-surface: #192e26;
+    --pref-soft: #294438;
+    --pref-heading: #20392f;
+    --pref-selected: #3b6752;
+    --pref-selected-text: #ffffff;
+    --pref-text: #f4f0df;
+    --pref-muted: #c0d1c4;
+    --pref-border: #54705e;
+    --pref-gold: #e9dfbc;
   }
-  .status {
-    color: #315841;
-    font-size: 0.9rem;
-    margin: 14px 0;
-  }
-  .parent-guide[hidden] {
+
+  .pref-v2 [hidden] {
     display: none !important;
   }
-  .parent-guide {
-    background: linear-gradient(145deg, #f3f8ec, #eaf4ed);
-    border: 1px solid #bdd4bd;
-    border-radius: 16px;
-    padding: 16px 18px;
-    margin: 17px 0 10px;
-    color: #284f3c;
-    box-shadow: 0 5px 14px rgba(35, 75, 53, 0.07);
+
+  .pref-de {
+    display: none;
   }
+
+  .pref-v2[data-pref-locale="de"] .pref-en {
+    display: none;
+  }
+
+  .pref-v2[data-pref-locale="de"] .pref-de {
+    display: inline;
+  }
+
+  .guide-strip {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    margin: 16px 0 22px;
+    border: 1px solid var(--pref-border);
+    border-radius: 14px;
+    background: var(--pref-soft);
+    color: var(--pref-text);
+  }
+
+  .guide-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .guide-strip strong {
+    font-size: 1.1rem;
+  }
+
+  .guide-strip p {
+    margin: 6px 0 0;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+
+  .selection-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+
+  #selection-count {
+    font-weight: 700;
+    color: var(--pref-muted);
+  }
+
+  .selection-progress {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--pref-soft);
+  }
+
+  #selection-progress-fill {
+    width: 0;
+    height: 100%;
+    background: #56866b;
+    border-radius: 10px;
+    transition: width 180ms ease;
+  }
+
+  .selection-help {
+    color: var(--pref-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 12px 0 18px;
+  }
+
+  .priority-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  .priority-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--pref-border);
+    border-radius: 13px;
+    background: var(--pref-surface);
+  }
+
+  .priority-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 70px;
+    padding: 15px;
+    border: 0;
+    text-align: left;
+    background: var(--pref-heading);
+    color: var(--pref-text);
+    cursor: pointer;
+  }
+
+  .priority-heading strong {
+    flex: 1;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  .priority-heading:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .priority-heading:focus-visible,
+  .detail-option input:focus-visible,
+  .reset-button:focus-visible,
+  .clear-details:focus-visible {
+    outline: 3px solid #9e8245;
+    outline-offset: -3px;
+  }
+
+  .priority-card.is-selected .priority-heading {
+    background: var(--pref-selected);
+    color: var(--pref-selected-text);
+  }
+
+  .priority-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .rank-number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--pref-gold);
+    color: #294438;
+    font-weight: 750;
+  }
+
+  .expand-symbol {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .priority-details {
+    padding: 16px;
+    background: var(--pref-surface);
+    color: var(--pref-text);
+  }
+
+  .priority-details fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .priority-details legend {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--pref-muted);
+  }
+
+  .detail-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 5px;
+    font-size: 1rem;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .detail-option input {
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+    margin: 3px 0 0;
+    accent-color: #56866b;
+  }
+
+  .clear-details,
+  .reset-button {
+    padding: 6px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--pref-muted);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .clear-details {
+    margin-top: 6px;
+  }
+
+  .priority-summary {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid var(--pref-border);
+    border-radius: 14px;
+    background: var(--pref-soft);
+    color: var(--pref-text);
+  }
+
+  .summary-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #priority-summary-list {
+    padding-left: 24px;
+    margin: 12px 0 0;
+  }
+
+  #priority-summary-list :global(li) {
+    margin: 7px 0;
+    line-height: 1.5;
+  }
+
+  #priority-summary-list :global(ul) {
+    padding-left: 18px;
+    color: var(--pref-muted);
+    font-size: 0.95rem;
+  }
+
+  .status {
+    margin: 16px 0;
+    color: var(--pref-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .parent-guide {
+    margin: 18px 0 10px;
+    padding: 18px;
+    border: 1px solid var(--pref-border);
+    border-radius: 14px;
+    background: var(--pref-soft);
+    color: var(--pref-text);
+  }
+
   .parent-guide-head {
     display: flex;
     align-items: flex-start;
     gap: 12px;
   }
+
   .parent-guide-symbol {
     flex: 0 0 34px;
     display: grid;
@@ -221,52 +892,73 @@ const initial = readState(Astro.url.search);
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background: #d7ead8;
+    background: var(--pref-heading);
     font-size: 19px;
   }
+
   .parent-guide strong {
     display: block;
     font-family: Georgia, serif;
     font-size: 1.12rem;
     line-height: 1.35;
   }
+
   .parent-guide p {
-    margin: 6px 0 9px;
-    font-size: 0.86rem;
+    margin: 8px 0 10px;
+    font-size: 0.95rem;
     line-height: 1.55;
   }
+
   .parent-guide-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 12px;
-    border: 1px solid #84b29b;
-    border-radius: 11px;
-    background: #fffdf7;
-    color: #245f46;
-    font-weight: 750;
-    font-size: 0.85rem;
+    padding: 10px 12px;
+    border: 1px solid var(--pref-border);
+    border-radius: 10px;
+    background: var(--pref-surface);
+    color: var(--pref-text);
+    font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 3px 9px rgba(37, 83, 61, 0.08);
   }
+
   .parent-guide-link:hover,
   .parent-guide-link:focus-visible {
-    background: #e4f3e8;
     text-decoration: underline;
-    text-underline-offset: 3px;
   }
+
   .parent-guide small {
     display: block;
-    margin-top: 8px;
-    font-size: 0.76rem;
-    color: #617568;
+    margin-top: 10px;
+    color: var(--pref-muted);
+    font-size: 0.85rem;
   }
+
   @media (max-width: 680px) {
-    .tiles {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .priority-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
     }
+
+    .priority-heading {
+      min-height: 64px;
+      padding: 13px;
+    }
+
+    .priority-details {
+      padding: 14px;
+    }
+
+    .guide-strip,
+    .priority-summary,
     .parent-guide {
       padding: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #selection-progress-fill {
+      transition: none;
     }
   }
 </style>
