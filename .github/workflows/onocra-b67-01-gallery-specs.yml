@@ -178,33 +178,44 @@ jobs:
                   assert.equal(await panel.locator('[data-b67-coverage]').count(),0);
                   assert.equal(await panel.locator('.pg-cts-field dt small').count(),0);
                   assert.equal(await panel.locator('details[data-cts-section]').count(),payload.sections.filter(s=>s.groups.some(g=>g.fields.some(present))).length);
-                  assert.equal(await panel.locator('details[data-cts-section][open]').count(),1);
-                  assert.equal(await panel.locator('.pg-cts-table thead tr').first().locator('th').count(),3);
+                  assert.equal(await panel.locator('details[data-cts-section][open]').count(),payload.sections.filter(s=>s.groups.some(g=>g.fields.some(present))).length);
+                  const headers=lang==='de'?['','Dieses Modell','Technologischer Fortschritt','ONOCRA Fürsorge-Ratgeber']:['','This Model','Technology Advancement','ONOCRA Caring Guidance'];
+                  for(const table of await panel.locator('.pg-cts-table').all())assert.deepEqual(await table.locator('thead th').allTextContents(),headers);
                   assert.equal(await panel.locator('.pg-cts-policy a[href="#gallery-specifications-policy"]').count(),1);
                   for(const section of await panel.locator('details[data-cts-section]').all()){
                     if(!await section.getAttribute('open')&&await section.evaluate(e=>!e.open))await section.locator('summary').click();
                     assert.equal(await section.locator('table').evaluate(t=>t.scrollWidth<=t.clientWidth+1),true);
                   }
-                  const latest=await panel.locator('[data-latest-model]').evaluateAll(es=>es.map(e=>({model:e.dataset.latestModel,field:e.closest('[data-b67-field]').dataset.b67Field})));
-                  for(const ref of latest){
-                    const candidate=cards.find(c=>c.id===ref.model);
-                    assert.equal(candidate.brand,brand);
-                    assert.ok(candidate.year>=cards.find(c=>c.id===model).year);
-                    const source=candidate.markets[market].sections.flatMap(s=>s.groups.flatMap(g=>g.fields)).find(f=>f.key===ref.field).primary;
-                    assert.ok(source?.source);
-                    assert.ok(source.status==='local'||(source.status==='source'&&!variant.has(ref.field)));
-                    assert.ok(!measured.has(ref.field));
+                  // R5: advancement is the curated cross-brand GL register, not a same-brand maximum.
+                  const registerIds={chipset:'01GL-01',ram:'01GL-02',storage:'01GL-03',cameras:'02GL-04',zoom:'02GL-04',frontCamera:'02GL-05',videoCapability:'02GL-06',battery:'03GL-07',charging:'03GL-08',display:'04GL-09',refresh:'04GL-09',brightness:'04GL-09',support:'05GL-10',security:'05GL-11',dimensions:'06GL-12',ipRating:'06GL-12',network:'06GL-13',connectivity:'06GL-13',sim:'06GL-14'};
+                  const rows=await panel.locator('[data-b67-field]').evaluateAll(es=>es.map(e=>({
+                    field:e.dataset.b67Field,
+                    columns:e.children.length,
+                    evidence:e.querySelectorAll('.pg-cts-model .pg-cts-evidence').length,
+                    badges:[...e.querySelectorAll('.pg-cts-advancement .pg-cts-bible-id')].map(x=>x.textContent.trim()),
+                    unavailable:[...e.querySelectorAll('.pg-cts-advancement .pg-cts-unavailable')].map(x=>x.textContent.trim()),
+                    references:[...e.querySelectorAll('.pg-cts-advancement .pg-cts-latest')].map(x=>({capability:x.querySelector('.pg-cts-value')?.textContent.trim(),model:x.querySelector('.pg-cts-status')?.textContent.trim()})),
+                    care:e.querySelectorAll('.pg-cts-practical .pg-cts-care li').length
+                  })));
+                  assert.equal(await panel.locator('[data-latest-model]').count(),0);
+                  for(const [i,row] of rows.entries()){
+                    const field=expectedFields[i];
+                    assert.equal(row.field,field.key);
+                    assert.equal(row.columns,4);
+                    assert.equal(row.evidence,Number(!!field.primary)+field.references.length+field.measurements.length);
+                    if(registerIds[row.field]){
+                      assert.deepEqual(row.badges,[registerIds[row.field]+' · GL v1.0']);
+                      assert.equal(row.unavailable.length,0);
+                      assert.ok(row.references.length>0);
+                      for(const ref of row.references)assert.ok(ref.capability&&ref.model);
+                    }else{
+                      assert.deepEqual(row.badges,[]);
+                      assert.deepEqual(row.references,[]);
+                      assert.deepEqual(row.unavailable,[lang==='de'?'Keine GL-Referenz für diesen Parameter':'No GL reference for this parameter']);
+                    }
+                    // The R5 front-camera row currently has no dedicated caring guidance.
+                    assert.equal(row.care,row.field==='frontCamera'?0:3);
                   }
-                  const ordered=cards.filter(c=>c.brand===brand).sort((a,b)=>b.year-a.year||a.id.localeCompare(b.id));
-                  const expectedLatest=expectedFields.flatMap(f=>{
-                    if(measured.has(f.key))return [];
-                    const candidate=ordered.find(c=>{
-                      const e=c.markets[market].sections.flatMap(s=>s.groups.flatMap(g=>g.fields)).find(x=>x.key===f.key)?.primary;
-                      return !!e?.source&&(e.status==='local'||(e.status==='source'&&!variant.has(f.key)));
-                    });
-                    return candidate&&candidate.year>=cards.find(c=>c.id===model).year?[{model:candidate.id,field:f.key}]:[];
-                  });
-                  assert.deepEqual(latest,expectedLatest);
                   const dialog=card.locator('dialog.pg-reader-dialog[open]');
                   await dialog.waitFor({state:'visible'});
                   await dialog.screenshot({path:path.join(out,lang+'-'+brand+'.png')});
