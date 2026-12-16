@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import EthicalAITrainingPractice from "./EthicalAITrainingPractice.astro";
 import EthicalRedLine from "./EthicalRedLine.astro";
+import { ethicalAISources as sources } from "@/data/diagnosticsguides/parentingSourceRegistry";
 import homeworkCourse from "@/data/diagnosticsguides/ethicalAIHomework.json";
 import wellbeingCourse from "@/data/diagnosticsguides/ethicalAIWellbeing.json";
 interface Props {
@@ -412,32 +413,7 @@ const courseAnchor = (id: string) =>
   `ethical-ai-${id.toLowerCase().replace(/^eai-/, "")}`;
 const courseReflection = (id: string) =>
   additionalCourses.find(course => course.id === id)?.reflection;
-const sources = [
-  {
-    label: "UNESCO · AI competency framework for students",
-    url: "https://www.unesco.org/en/articles/ai-competency-framework-students",
-  },
-  {
-    label: "UNICEF · Guidance on AI and children (v3)",
-    url: "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
-  },
-  {
-    label: "UNICEF · Parenting in the AI age",
-    url: "https://www.unicef.org/parenting/digital-parenting/how-approach-ai-children",
-  },
-  {
-    label: "eSafety · AI chatbots and companions",
-    url: "https://www.esafety.gov.au/newsroom/blogs/ai-chatbots-and-companions-risks-to-children-and-young-people",
-  },
-  {
-    label: "klicksafe · Mein Kind und KI",
-    url: "https://www.klicksafe.de/materialien/mein-kind-und-ki-aufwachsen-mit-kuenstlicher-naehe",
-  },
-  {
-    label: "NSPCC · Report Remove (UK)",
-    url: "https://www.nspcc.org.uk/keeping-children-safe/online-safety/online-reporting/report-remove",
-  },
-];
+
 ---
 
 {
@@ -471,12 +447,7 @@ const sources = [
           <ol>{ethical.map(q => <li>{q}</li>)}</ol>
         </div>
       </details>
-      <details class="dp-reading eai-window" data-dp-reading data-dp-title={t("The Ethical Red Line", "Die ethische rote Linie")}>
-        <summary class="dp-raised">{t("The Ethical Red Line", "Die ethische rote Linie")} →</summary>
-        <div class="dp-reading-content">
-          <EthicalRedLine lang={lang} {principles} {ethical} />
-        </div>
-      </details>
+      <EthicalRedLine lang={lang} {principles} {ethical} />
       <h3>
         {t(
           "If AI is used to harm someone",
@@ -555,14 +526,20 @@ const sources = [
           </div>
         </details>
       </section>
-      <section id="digital-parenting-products">
+      <section id="digital-parenting-products" aria-labelledby="eai-premium-title">
         <>
-          <h3>
+          <h3 id="eai-premium-title">
+            {t(
+              "Digital Parenting Premium Products",
+              "Premiumprodukte zur digitalen Medienerziehung"
+            )}
+          </h3>
+          <p class="eai-premium-tagline">
             {t(
               "Little tools for a better digital family life",
               "Kleine Hilfen für einen besseren digitalen Familienalltag"
             )}
-          </h3>
+          </p>
           <p>
             {t(
               "Phase 1 product previews. Indicative prices; not available for purchase. Three more resources are planned.",
@@ -576,9 +553,20 @@ const sources = [
                   {p.id} · {p.type}
                 </p>
                 <h4>{p.title}</h4>
-                <p><strong>{t("Product objective", "Produktziel")}: </strong>{p.objective}</p>
-                <p><strong>{t("Areas covered", "Themenbereiche")}: </strong>{p.desc}</p>
-                <p><strong>{t("Expected outcome", "Erwartetes Ergebnis")}: </strong>{p.outcome}</p>
+                <div class="eai-synopsis">
+                  <p>
+                    <strong>{t("Product objective", "Produktziel")}</strong>
+                    <span>{p.objective}</span>
+                  </p>
+                  <p>
+                    <strong>{t("Areas covered", "Themenbereiche")}</strong>
+                    <span>{p.desc}</span>
+                  </p>
+                  <p>
+                    <strong>{t("Expected outcome", "Erwartetes Ergebnis")}</strong>
+                    <span>{p.outcome}</span>
+                  </p>
+                </div>
                 <p class="eai-small">
                   {p.pages} {t("pages", "Seiten")} · {p.fields}{" "}
                   {t("fillable fields", "ausfüllbare Felder")}
@@ -652,24 +640,37 @@ const sources = [
           </div>
         </>
       </section>
-      <>
-        <h3>{t("Trusted sources", "Verlässliche Quellen")}</h3>
-        <ul>
-          {sources.map(s => (
-            <li>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </>
-      <p class="eai-small">
-        {t(
-          "Original ONOCRA educational framework, informed by public guidance; no accreditation or institutional endorsement is claimed. Editorial draft · safeguarding and language review pending.",
-          "Eigenes ONOCRA-Bildungskonzept auf Grundlage öffentlicher Empfehlungen; keine Akkreditierung oder institutionelle Empfehlung. Redaktioneller Entwurf · Kinderschutz- und Sprachprüfung ausstehend."
-        )}
-      </p>
+      <details
+        class="dp-reading eai-window eai-source-window"
+        data-dp-reading
+        data-dp-title={t("Trusted sources", "Verlässliche Quellen")}
+      >
+        <summary class="dp-raised">
+          {t("View trusted sources", "Verlässliche Quellen ansehen")} →
+        </summary>
+        <div class="dp-reading-content">
+          <ul>
+            {sources.map(s => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.institution} · {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="eai-small">
+            {t(
+              "Original ONOCRA educational framework, informed by public guidance; no accreditation or institutional endorsement is claimed. Editorial draft · safeguarding and language review pending.",
+              "Eigenes ONOCRA-Bildungskonzept auf Grundlage öffentlicher Empfehlungen; keine Akkreditierung oder institutionelle Empfehlung. Redaktioneller Entwurf · Kinderschutz- und Sprachprüfung ausstehend."
+            )}
+          </p>
+          <p>
+            <a href={getRelativeLocaleUrl(lang, "guides/") + "#digital-parenting-source-archive"} data-astro-reload>
+              {t("View trusted sources and dates in D&G", "Quellen und Datumsangaben in D&G ansehen")} →
+            </a>
+          </p>
+        </div>
+      </details>
     </section>
   ) : (
     <section
@@ -844,15 +845,23 @@ const sources = [
             →
           </a>
         </p>
-        <ul>
-          {sources.map(s => (
-            <li>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <details>
+          <summary>{t("Trusted sources", "Verlässliche Quellen")}</summary>
+          <ul>
+            {sources.map(s => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.institution} · {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href="#digital-parenting-source-archive">
+              {t("View sources and review dates in the D&G knowledge archive", "Quellen und Prüfdaten im D&G-Wissensarchiv ansehen")} →
+            </a>
+          </p>
+        </details>
       </>
       <p class="eai-small">
         {t(
@@ -865,11 +874,13 @@ const sources = [
 }
 <style>
   .eai-shell {
-    --eai-ink: #254b39;
-    --eai-muted: #514b3e;
-    --eai-surface: #e9e1ce;
-    --eai-panel: #e5dbc5;
-    --eai-edge: #b9ad94;
+    --eai-ink: #173a2f;
+    --eai-muted: #173a2f;
+    --eai-surface: #fff9ef;
+    --eai-panel: #f3ead9;
+    --eai-edge: #ded6c7;
+    --eai-synopsis: #e9e1ce;
+    --eai-depth: #c9bda7;
     color: var(--eai-ink);
     background: var(--eai-surface);
     border: 1px solid var(--eai-edge);
@@ -890,6 +901,8 @@ const sources = [
     --eai-surface: #1a3028;
     --eai-panel: #243e32;
     --eai-edge: #486658;
+    --eai-synopsis: #385347;
+    --eai-depth: #13251f;
   }
   .eai-shell h2,
   .eai-shell h3,
@@ -963,6 +976,55 @@ const sources = [
     font-size: 14px;
     color: var(--eai-ink);
   }
+  #digital-parenting-products {
+    border-top: 1px solid var(--eai-edge);
+    padding-top: 20px;
+    margin-top: 24px;
+    scroll-margin-top: 100px;
+  }
+  .eai-premium-tagline {
+    font-style: italic;
+  }
+  .eai-grid article.eai-product {
+    background: var(--eai-surface);
+  }
+  .eai-synopsis {
+    color: var(--eai-ink);
+    background: var(--eai-synopsis);
+    border: 1px solid var(--eai-depth);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 0 var(--eai-depth), 0 7px 15px #142e261a;
+    margin: 8px 0 18px;
+    flex: 1;
+  }
+  .eai-shell .eai-synopsis p {
+    color: inherit;
+    font-family: "Lucida Handwriting", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .eai-synopsis strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .eai-synopsis span {
+    display: block;
+  }
+  .eai-synopsis p:not(:last-child)::after {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+    margin: 13px 0;
+  }
+  .eai-source-window {
+    margin-top: 24px;
+  }
   .eai-product {
     display: flex;
     flex-direction: column;
@@ -971,7 +1033,7 @@ const sources = [
   .eai-cover {
     display: grid;
     place-items: center;
-    background: #e9eee5;
+    background: var(--eai-panel, #f3ead9);
     border-radius: 8px;
     padding: 12px;
     min-height: 250px;
@@ -1031,6 +1093,7 @@ const sources = [
   .eai-wordmark sup {
     font-size: 0.35em;
     vertical-align: super;
+    line-height: 0;
     color: #a36e22;
   }
   :global(
