@@ -1465,6 +1465,43 @@ const pgSideItems: {
         }
       </nav>
       <div class="pg-header-tools">
+        <details class="pg-mobile-nav" data-pg-mobile-nav>
+          <summary class="pg-header-tool" aria-label="Navigation menu" title="Navigation menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </summary>
+          <nav class="pg-mobile-nav-panel" aria-label="Gallery navigation">
+            <strong>Website navigation</strong>
+            {
+              pgHeaderItems.map(item => (
+                <a
+                  href={item.href}
+                  data-pg-href-en={item.de ? item.href : undefined}
+                  data-pg-href-de={item.de}
+                  data-onocra-comparison-entry={item.compare ? "" : undefined}
+                  data-astro-reload
+                >
+                  <span>{item.label}</span>
+                </a>
+              ))
+            }
+            <strong>Gallery sections</strong>
+            {
+              pgSideItems.map(item =>
+                item.href ? (
+                  <a href={item.href}>{item.label}</a>
+                ) : (
+                  <button type="button" data-jump-brand={item.brand} data-jump-track={item.track}>
+                    {item.label}
+                  </button>
+                )
+              )
+            }
+            <button type="button" data-onocra-method>How comparison works</button>
+            <a href="/tablets/gallery/" data-astro-reload>Tablets Gallery</a>
+          </nav>
+        </details>
         <details class="pg-site-search" data-pg-site-search>
           <summary
             class="pg-header-tool"
@@ -2516,11 +2553,7 @@ const pgSideItems: {
                                                     )}
                                                   </small>
                                                   <small>
-                                                    {kindLabel(r)} · {r.seller}{" "}
-                                                    ·{" "}
-                                                    {fresh(r)
-                                                      ? "Dated reference"
-                                                      : "Unverified after 7 days"}
+                                                    {kindLabel(r)} · {r.seller}
                                                   </small>
                                                   <small>
                                                     {r.observedOn} (observed) ·
@@ -2620,7 +2653,8 @@ const pgSideItems: {
                                         href={comparisonCardLink(d)}
                                         data-astro-reload
                                       >
-                                        Go to Comparison &amp; Reviews
+                                        <span class="pg-action-full">Go to Comparison &amp; Reviews</span>
+                                        <span class="pg-action-short">Compare &amp; Review</span>
                                       </a>
                                     </div>
                                     <div class="pg-decision-half">
@@ -2646,7 +2680,8 @@ const pgSideItems: {
                                         data-seller-menu
                                       >
                                         <summary class="pg-action pg-buy-action">
-                                          Choose to Buy ⌄
+                                          <span class="pg-action-full">Choose to Buy ⌄</span>
+                                          <span class="pg-action-short">Choose to Buy</span>
                                         </summary>
                                         <div
                                           class="pg-seller-dropdown"
@@ -2874,8 +2909,8 @@ const pgSideItems: {
                   ONOCRA is an independent comparison guide, not a seller. Our
                   indicative range is ±15% around the recorded reference (the
                   highlighted midpoint), not a live market average or guaranteed
-                  offer. Prices remain visible with their source and date; after
-                  seven days they are marked unverified. Confirm final price,
+                  offer. Prices remain visible with their source and date.
+                  Confirm final price,
                   availability, configuration and warranty with the seller.
                   Overseas estimates are conditional comparisons, not local
                   offers. The VM and exact-offer evidence gates remain separate.
@@ -5086,6 +5121,17 @@ const pgSideItems: {
     font-size: 12px;
     line-height: 1.25;
     transition: transform 0.16s;
+  }
+  [data-phone-gallery] .pg-policy-capsule summary {
+    background: #17643b;
+    color: #fff !important;
+    border-color: #12502f;
+    box-shadow: 0 3px 0 #12502f;
+    text-shadow: none;
+  }
+  [data-phone-gallery] .pg-policy-capsule summary strong,
+  [data-phone-gallery] .pg-policy-capsule summary span {
+    color: #fff !important;
   }
   .pg-policy-capsule summary::-webkit-details-marker {
     display: none;
@@ -7840,6 +7886,23 @@ const pgSideItems: {
         galleryAskTrigger.focus({ preventScroll: true })
       );
     }
+    const mobileNav = $("[data-pg-mobile-nav]");
+    if (mobileNav) {
+      mobileNav.addEventListener("click", event => {
+        if (event.target.closest("nav a, nav button")) mobileNav.open = false;
+      });
+      mobileNav.addEventListener("keydown", event => {
+        if (event.key === "Escape" && mobileNav.open) {
+          event.preventDefault();
+          mobileNav.open = false;
+          mobileNav.querySelector("summary")?.focus();
+        }
+      });
+      root.addEventListener("click", event => {
+        if (mobileNav.open && !mobileNav.contains(event.target))
+          mobileNav.open = false;
+      });
+    }
     const siteSearch = $("[data-pg-site-search]"),
       siteSearchForm = $("[data-pg-search-form]");
     if (siteSearch && siteSearchForm) {
@@ -8158,8 +8221,6 @@ const pgSideItems: {
       (Number(card.dataset.year) >= Number(safeDay().slice(0, 4)) - 1
         ? "new"
         : "refurbished");
-    const fresh = el =>
-      el.dataset.observed <= safeDay() && safeDay() <= el.dataset.expires;
     function loadPhoto(card) {
       const img = card.querySelector("[data-gallery-photo]");
       if (!img || img.dataset.started === "yes") return;
@@ -9086,8 +9147,7 @@ const pgSideItems: {
           label.textContent = "";
           label.hidden = true;
           box.querySelector("[data-price-kind]").textContent = current
-            ? current.dataset.kind +
-              (fresh(current) ? "" : " · unverified after 7 days")
+            ? current.dataset.kind
             : "Check source";
           const empty = box.querySelector("[data-price-empty]");
           empty.hidden = !!current;
@@ -10500,6 +10560,11 @@ const pgSideItems: {
         "GL, VM, unabhängige Tests und Ihre Wünsche helfen Ihnen, sicher zu einem ausgewogenen Urteil zu gelangen.",
       "▶ Our methodology": "▶ Unsere Methodik",
       "Go to Comparison & Reviews": "Zu Vergleichen & Tests",
+      "Compare & Review": "Vergleich & Test",
+      "Choose to Buy": "Kaufen",
+      "Navigation menu": "Navigationsmenü",
+      "Website navigation": "Website-Navigation",
+      "Gallery sections": "Galeriebereiche",
       "Check offers from our selected selling platforms. Commercial arrangements, if any, are disclosed. Seller terms apply.":
         "Prüfen Sie Angebote unserer ausgewählten Händler. Kommerzielle Vereinbarungen werden offengelegt. Es gelten die Händlerbedingungen.",
       "Our disclosure ↓": "Unsere Offenlegung ↓",
@@ -10630,8 +10695,8 @@ const pgSideItems: {
       ADVERTISEMENT: "WERBUNG",
       "Reserved space": "Reservierter Platz",
       "Model Phone of the Month": "Smartphone des Monats",
-      "ONOCRA is an independent comparison guide, not a seller. Our indicative range is ±15% around the recorded reference (the highlighted midpoint), not a live market average or guaranteed offer. Prices remain visible with their source and date; after seven days they are marked unverified. Confirm final price, availability, configuration and warranty with the seller. Overseas estimates are conditional comparisons, not local offers. The VM and exact-offer evidence gates remain separate.":
-        "ONOCRA ist ein unabhängiger Vergleichsratgeber, kein Verkäufer. Der Richtpreisbereich liegt ±15 % um die dokumentierte Referenz (hervorgehobener Mittelwert), nicht um einen Live-Marktdurchschnitt. Preise bleiben mit Quelle und Datum sichtbar; nach sieben Tagen gelten sie als ungeprüft. Prüfen Sie Endpreis, Verfügbarkeit, Konfiguration und Garantie beim Verkäufer. Auslandswerte dienen nur als bedingte Vergleichswerte, nicht als lokale Angebote. Die Nachweisregeln für VM und konkrete Angebote bleiben getrennt.",
+      "ONOCRA is an independent comparison guide, not a seller. Our indicative range is ±15% around the recorded reference (the highlighted midpoint), not a live market average or guaranteed offer. Prices remain visible with their source and date. Confirm final price, availability, configuration and warranty with the seller. Overseas estimates are conditional comparisons, not local offers. The VM and exact-offer evidence gates remain separate.":
+        "ONOCRA ist ein unabhängiger Vergleichsratgeber, kein Verkäufer. Der Richtpreisbereich liegt ±15 % um die dokumentierte Referenz (hervorgehobener Mittelwert), nicht um einen Live-Marktdurchschnitt. Preise bleiben mit Quelle und Datum sichtbar. Prüfen Sie Endpreis, Verfügbarkeit, Konfiguration und Garantie beim Verkäufer. Auslandswerte dienen nur als bedingte Vergleichswerte, nicht als lokale Angebote. Die Nachweisregeln für VM und konkrete Angebote bleiben getrennt.",
       "ONOCRA provides indicative price guidance (±15%), not live offers. We do not sell phones. Check final price, stock, condition and warranty with the seller.":
         "ONOCRA bietet Richtpreise (±15 %), keine Live-Angebote. Wir verkaufen keine Smartphones. Prüfen Sie Endpreis, Bestand, Zustand und Garantie beim Händler.",
       "These suppliers provide documented refurbished price references and product listings. Use their catalogues to check current prices, condition, battery and warranty; not every listing qualifies.":
@@ -11880,7 +11945,6 @@ const pgSideItems: {
   [data-phone-gallery] .pg-reader-dialog .pg-reader-head h2,
   [data-phone-gallery] .pg-reference-country h3,
   [data-phone-gallery] .pg-reference-source a,
-  [data-phone-gallery] .pg-policy-capsule summary strong,
   [data-phone-gallery] .pg-buy-policy strong,
   [data-phone-gallery] .pg-cts-table tbody th {
     color: var(--teal) !important;
@@ -12325,6 +12389,126 @@ const pgSideItems: {
     }
     [data-phone-gallery] .pg-grid > .pg-card:hover {
       transform: none;
+    }
+  }
+</style>
+
+<!-- PH-F01-R5: mobile navigation and action labels; desktop layout retained. -->
+<style is:global>
+  [data-phone-gallery] .pg-mobile-nav,
+  [data-phone-gallery] .pg-action-short {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    [data-phone-gallery] .pg-hero {
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      grid-template-rows: auto !important;
+      min-height: 0 !important;
+      padding: 5px 8px !important;
+      gap: 5px !important;
+      align-items: center !important;
+    }
+    [data-phone-gallery] .pg-hero .pg-theme-nav,
+    [data-phone-gallery] .pg-side-nav-zone {
+      display: none !important;
+    }
+    [data-phone-gallery] .pg-header-logo {
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+      min-width: 0;
+      height: 47px !important;
+      margin: 0 !important;
+    }
+    [data-phone-gallery] .pg-header-tools {
+      grid-column: 2;
+      grid-row: 1;
+      gap: 5px !important;
+      align-items: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+    }
+    [data-phone-gallery] .pg-header-tools .pg-header-tool {
+      width: 38px !important;
+      height: 38px !important;
+      min-width: 38px !important;
+    }
+    [data-phone-gallery] .pg-mobile-nav {
+      display: block;
+    }
+    [data-phone-gallery] .pg-mobile-nav > summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+      cursor: pointer;
+    }
+    [data-phone-gallery] .pg-mobile-nav > summary::-webkit-details-marker {
+      display: none;
+    }
+    [data-phone-gallery] .pg-mobile-nav-panel {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 8px;
+      z-index: 100;
+      width: min(310px, calc(100vw - 16px));
+      max-height: calc(100dvh - var(--pg-header-height) - 18px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: grid;
+      gap: 3px;
+      padding: 9px;
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 8px 24px #0003;
+    }
+    [data-phone-gallery] .pg-mobile-nav:not([open]) .pg-mobile-nav-panel {
+      display: none;
+    }
+    [data-phone-gallery] .pg-mobile-nav-panel strong {
+      padding: 8px 9px 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    [data-phone-gallery] .pg-mobile-nav-panel :is(a, button) {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 7px 9px;
+      border: 1px solid var(--edge);
+      border-radius: 7px;
+      background: var(--panel);
+      color: var(--ink);
+      text-align: left;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    [data-phone-gallery] .pg-mobile-nav-panel :is(a, button):focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 1px;
+    }
+    [data-phone-gallery] .pg-action-full {
+      display: none;
+    }
+    [data-phone-gallery] .pg-action-short {
+      display: inline;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    [data-phone-gallery] .pg-card .pg-decision-grid .pg-action {
+      min-height: 46px;
+      padding: 6px 3px;
+      font-size: clamp(10px, 2.9vw, 12px) !important;
+      line-height: 1.2;
+      overflow-wrap: normal;
+      word-break: normal;
+      white-space: normal;
     }
   }
 </style>
