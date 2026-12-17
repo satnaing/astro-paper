@@ -23,6 +23,7 @@ import {
 import { resolvePhoneId } from "@/data/phoneSelectionV19";
 import { gallerySavedEvidenceDB03 } from "@/lib/gallerySavedEvidenceDB03";
 import { galleryResearchDB03B } from "@/lib/galleryResearchDB03B";
+import { galleryResearchDB03C } from "@/lib/galleryResearchDB03C";
 import { B52_GL_SCHEMA, B52_VM_SCHEMA } from "@/lib/scoreAssessmentB52";
 import { samsungReference, samsungField } from "@/lib/samsungEvidenceBridge";
 import { applePhones } from "@/data/applePhones";
@@ -755,6 +756,17 @@ function ctsReadingData(d: Device) {
               ) {
                 references.push(
                   ...galleryResearchDB03B(d.id, d.brand, m.id, key)
+                );
+              }
+              // DB03-C: final sourced descriptive gaps; no scoring approvals.
+              if (
+                !primary &&
+                !references.length &&
+                !measurements.length &&
+                !ctsMeasured.has(key)
+              ) {
+                references.push(
+                  ...galleryResearchDB03C(d.id, d.brand, m.id, key)
                 );
               }
               return {
@@ -9294,7 +9306,7 @@ const pgSideItems: {
             make(
               "small",
               "pg-cts-status",
-              e.db03Recovered || e.db03bRecovered
+              e.db03Recovered || e.db03bRecovered || e.db03cRecovered
                 ? e.db03Kind === "manufacturer"
                   ? ui.savedManufacturer
                   : ui.savedSecondary
@@ -9305,9 +9317,10 @@ const pgSideItems: {
                     : ui.lab
             )
           );
-          if (e.db03Recovered || e.db03bRecovered) {
+          if (e.db03Recovered || e.db03bRecovered || e.db03cRecovered) {
             if (e.db03Recovered) item.dataset.db03Recovered = "";
             if (e.db03bRecovered) item.dataset.db03bRecovered = "";
+            if (e.db03cRecovered) item.dataset.db03cRecovered = "";
             item.append(
               make(
                 "small",
