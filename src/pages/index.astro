@@ -241,7 +241,7 @@ const h48Cards = [
     reader: "h48-latest",
     title: "Latest from ONOCRA",
     desc: "",
-    img: "/safety/usefulnow.png.onocra-optimized.webp",
+    img: "/homepage/applechildsafety.png.onocra-optimized.webp",
     label: "Read more",
   },
 ];
@@ -1065,6 +1065,15 @@ const h48Lower = [
             ]}
             id={c.id}
           >
+            <h2>{homeTr(c.title)}</h2>
+            <div class="h49-card-art">
+              <img
+                class="h48-editorial-art"
+                src={c.img}
+                alt=""
+                loading="lazy"
+              />
+            </div>
             <p class="h51-card-paragraph">{homeTr(c.desc)}</p>
             {(h51Extra[c.id] ?? []).map(text => (
               <p class="h51-card-paragraph">{homeTr(text)}</p>
@@ -1200,6 +1209,33 @@ const h48Lower = [
           >{homeTr("Subscription & updates")}
           <span aria-hidden="true">↗</span></button
         >
+      </article>
+      <article id="useful-now" class="h48-panel h48-small h49-useful">
+        <h2>{homeTr("Useful Now")}</h2>
+        <div class="h49-useful-content">
+          <img
+            src="/safety/usefulnow.png.onocra-optimized.webp"
+            alt=""
+            loading="lazy"
+          />
+          <div>
+            <p class="h51-card-paragraph">
+              {
+                locale === "de"
+                  ? "Hat ONOCRA Ihnen heute geholfen?"
+                  : "Did ONOCRA help you today?"
+              }
+            </p>
+            <a
+              class="h44-read"
+              href={`${getRelativeLocaleUrl(locale, "contact/")}?ocContact=editorial&ocDirect=1#contact-editorial`}
+              data-astro-reload
+            >
+              {locale === "de" ? "Feedback geben" : "Share feedback"}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </article>
     </section>
     <dialog
@@ -14109,6 +14145,22 @@ const h48Lower = [
   }
   #main-content.h48-home .h49-editorial-grid > article.h49-wide {
     grid-column: span 3;
+  }
+  #main-content.h48-home .h49-editorial-grid > article.h49-useful {
+    grid-column: 1 / -1;
+  }
+  #main-content.h48-home .h49-useful-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  #main-content.h48-home .h49-useful-content > img {
+    display: block;
+    width: min(100%, 180px);
+    height: auto;
+    object-fit: contain;
   }
   #main-content.h48-home .h49-anchor {
     display: none;
