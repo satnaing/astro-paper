@@ -7,13 +7,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/ && cp scripts/cloudflare-redirects.txt dist/_redirects && python3 scripts/build-gallery-control.py",
+    "build": "pnpm run articles:sync && astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/ && cp scripts/cloudflare-redirects.txt dist/_redirects && python3 scripts/build-gallery-control.py",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "articles:sync": "node scripts/sync-latest-article-register.mjs",
+    "articles:test": "node --test scripts/test-latest-article-control.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.0",
