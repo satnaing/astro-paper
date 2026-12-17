@@ -38,27 +38,25 @@ export function galleryArchivedPricingDB04(
         r.storageGB > 0 &&
         r.sourceUrl.startsWith("https://")
     )
-    .map(
-      (r): GalleryArchiveRow => ({
-        modelId,
-        brand,
-        releaseYear,
-        market,
-        track,
-        kind: "gallery-archived",
-        storageGB: r.storageGB,
-        amount: r.amount,
-        currency: r.currency,
-        observedOn: r.recordedOn,
-        checkedOn: r.recordedOn,
-        seller: r.seller,
-        sourceUrl: r.sourceUrl,
-        sourceMarket: market,
-        taxBasis: "Advertised amount; final taxes, fees and delivery may vary.",
-        note: r.note,
-        conditional: true,
-        recordedCondition: r.recordedCondition,
-      })
-    )
+    .map((r): GalleryArchiveRow => ({
+      modelId,
+      brand,
+      releaseYear,
+      market,
+      track,
+      kind: "gallery-archived",
+      storageGB: r.storageGB,
+      amount: r.amount,
+      currency: r.currency,
+      observedOn: r.recordedOn,
+      checkedOn: r.recordedOn,
+      seller: r.seller,
+      sourceUrl: r.sourceUrl,
+      sourceMarket: market,
+      taxBasis: "Advertised amount; final taxes, fees and delivery may vary.",
+      note: r.note,
+      conditional: true,
+      recordedCondition: r.recordedCondition,
+    }))
     .sort((a, b) => a.storageGB - b.storageGB);
 }
