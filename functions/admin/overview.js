@@ -1,6 +1,8 @@
 import { ADMIN_SECTIONS, adminNavigation } from "../_lib/admin-navigation.js";
 import { adminSessionFor, collectionEnabled, ORIGIN } from "../_lib/content-analytics.js";
 
+import { articleAlertCounts } from "../_lib/latest-article-control.js";
+
 const ROUTE = "/admin/overview";
 const HEADERS = {
   "Content-Type": "text/html; charset=utf-8",
@@ -17,8 +19,13 @@ function dashboard(env, session) {
   // Binding availability is not a schema validation or an activation approval.
   const binding = env.CONTENT_ANALYTICS_DB ? "Database binding present; verify schema in analytics" : "Database binding unavailable in this deployment";
   const collection = collectionEnabled(env) ? "Collection enabled by configuration" : "Collection disabled";
+  let articleStatus = "Article review register unavailable";
+  try {
+    const a = articleAlertCounts();
+    articleStatus = `${a.total} registered · ${a.actionRequired + a.overdue + a.dueToday} need attention · ${a.dueSoon} upcoming within 7 days`;
+  } catch { /* Do not prevent access to other administration modules. */ }
   const cards = ADMIN_SECTIONS.filter(section => section.id !== "home").map(section => {
-    const status = section.id === "analytics" ? `<p class="status">${binding}<br>${collection}</p>` : "";
+    const status = section.id === "analytics" ? `<p class="status">${binding}<br>${collection}</p>` : section.id === "articles" ? `<p class="status">${articleStatus}</p>` : "";
     return `<a class="module" href="${section.href}"><h2>${section.label}</h2><p>${section.detail}</p>${status}<span class="open">Open section &rarr;</span></a>`;
   }).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ONOCRA Administration</title><style>
