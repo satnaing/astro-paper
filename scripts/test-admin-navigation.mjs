@@ -3,6 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { onRequest as reviews } from "../functions/admin/reviews.js";
 import { onRequest as home } from "../functions/admin/overview.js";
+import { onRequest as latestArticles } from "../functions/admin/latest-articles.js";
 import { onRequest as analytics } from "../functions/admin/content-analytics.js";
 import { ADMIN_SECTIONS, adminNavigation } from "../functions/_lib/admin-navigation.js";
 
@@ -59,6 +60,16 @@ assert.match(html, /Database binding unavailable in this deployment/);
 assert.match(html, /Collection disabled/);
 assert.doesNotMatch(html, /fixture-password|review_admin_sessions/);
 for (const { href } of ADMIN_SECTIONS) assert.ok(html.includes(`href="${href}"`), href);
+assert.match(html, /12 registered/);
+const articleResponse = await latestArticles({ request: request("/admin/latest-articles", { headers: auth }), env });
+assert.equal(articleResponse.status, 200);
+assert.match(articleResponse.headers.get("Cache-Control"), /no-store/);
+const articleHtml = await articleResponse.text();
+assert.match(articleHtml, /Latest from ONOCRA/);
+assert.match(articleHtml, /LFA-001/);
+assert.match(articleHtml, /Editorial preview/);
+assert.match(articleHtml, /Not recorded/);
+assert.match(articleHtml, /zone=read-learn&amp;area=phones/);
 const signOutToken = html.match(/name="csrf" value="([a-f0-9]{64})"/)?.[1];
 assert.ok(signOutToken);
 const boundHome = await home({ request: request("/admin/overview", { headers: auth }), env: { ...env, CONTENT_ANALYTICS_DB: {} } });
@@ -76,7 +87,7 @@ for (const section of ADMIN_SECTIONS) {
   assert.ok(nav.includes(`href="${section.href}" aria-current="page"`));
 }
 assert.match(adminNavigation("dg", true), /aria-current="location"/);
-for (const file of ["reviews", "notifications", "diagnosticsguides", "diagnosticsguides-readiness", "diagnosticsguides-review", "diagnosticsguides-quality", "diagnosticsguides-release", "content-analytics"]) {
+for (const file of ["reviews", "notifications", "diagnosticsguides", "diagnosticsguides-readiness", "diagnosticsguides-review", "diagnosticsguides-quality", "diagnosticsguides-release", "content-analytics", "latest-articles"]) {
   const source = readFileSync(new URL(`../functions/admin/${file}.js`, import.meta.url), "utf8");
   assert.match(source, /adminNavigation\(/, file);
 }
