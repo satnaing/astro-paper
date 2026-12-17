@@ -47,3 +47,8 @@ jobs:
 
       - name: "🚀 Build the project"
         run: pnpm run build
+
+      - name: Gallery inventory and operational task controls
+        run: |
+          python3 scripts/test-gallery-control-snapshot.py --built
+          node --test scripts/test-gallery-control.mjs
