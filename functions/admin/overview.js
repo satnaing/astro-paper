@@ -20,8 +20,8 @@ const signIn = () => response(null, 303, { Location: "/admin/reviews" });
 function dashboard(env, session, taskRegistry) {
   // Binding availability is not a schema validation or an activation approval.
   const binding = env.CONTENT_ANALYTICS_DB ? "Database binding present; verify schema in analytics" : "Database binding unavailable in this deployment";
-  const collection = collectionEnabled(env) ? "Collection enabled by configuration" : "Collection disabled";
-<
+    const collection = collectionEnabled(env) ? "Collection enabled by configuration" : "Collection disabled";
+
   let articleStatus = "Article review register unavailable";
   try {
     const a = articleAlertCounts();
