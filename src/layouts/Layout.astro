@@ -193,12 +193,15 @@ for (const id of ["philosophy", "policy"] as const) {
 }
 
 // ONOCRA SEO-V1.0: identical sitemap and metadata eligibility.
-const isGermanFallback = isGermanSeoFallback(Astro.url.pathname);
-const shouldNoindex = !isSeoIndexable(Astro.url.pathname);
+const seoPath = locale === "de" ? germanURL : englishURL;
+const isGermanFallback = isGermanSeoFallback(seoPath);
+const shouldNoindex = !isSeoIndexable(seoPath);
 const seoCanonicalURL = isGermanFallback
   ? new URL(englishURL, Astro.site ?? Astro.url).href
-  : canonicalURL;
-const showLanguageAlternates = hasSeoLanguageAlternates(Astro.url.pathname);
+  : locale === "de"
+    ? new URL(germanURL, Astro.site ?? Astro.url).href
+    : canonicalURL;
+const showLanguageAlternates = hasSeoLanguageAlternates(seoPath);
 
 const currentPath = Astro.url.pathname;
 const sectionPath =
