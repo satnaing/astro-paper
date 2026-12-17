@@ -94,15 +94,21 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 
         <aside class="dg-guide" aria-label={dgT("ONOCRA guide note")}>
           <div class="dg-guide-mark" aria-hidden="true">
-            <img
-              class="dg-guide-pelican"
-              src="/guides/pelican-guide.png"
-              alt=""
-              width="821"
-              height="708"
-              loading="eager"
-              decoding="async"
-            />
+            <picture style="display: contents">
+              <source
+                srcset="/guides/pelican-guide.png.onocra-optimized.webp"
+                type="image/webp"
+              />
+              <img
+                class="dg-guide-pelican"
+                src="/guides/pelican-guide.png"
+                alt=""
+                width="821"
+                height="708"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </div>
           <div class="dg-guide-copy">
             <strong class="dg-guide-kicker">{dgT("YOUR ONOCRA GUIDE")}</strong>
@@ -1151,6 +1157,12 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
           ? data.description || "Choose a category."
           : "Choose the category closest to your interest."
       );
+
+      if (zone === "watch-learn") {
+        intro.textContent = german
+          ? "Wählen Sie die Kategorie, die Ihrem Interesse am nächsten kommt. Die Videoverfügbarkeit variiert je nach Thema."
+          : "Choose the category closest to your interest. Video availability varies by topic.";
+      }
 
       grid.innerHTML = data.cards
         .map(
