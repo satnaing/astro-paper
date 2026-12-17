@@ -549,6 +549,7 @@ const applicantTrainingUrl: string = "";
 </Layout>
 
 <script>
+  import { persistJourneyContext } from "@/lib/diagnosticsguides/journeyContext.mjs";
   const labels: Record<string, string> = {
     "quick-help": "Fix a Problem",
     "read-learn": "Read and Learn",
@@ -616,12 +617,9 @@ const applicantTrainingUrl: string = "";
         return;
       }
       try {
-        if (sessionStorage.getItem("onocra-dg-zone") !== selected.value) {
-          ["area", "category", "issue"].forEach(key =>
-            sessionStorage.removeItem(`onocra-dg-${key}`)
-          );
-        }
-        sessionStorage.setItem("onocra-dg-zone", selected.value);
+        persistJourneyContext(sessionStorage, {
+          zone: selected.value,
+        });
       } catch {
         /* Native GET submission carries the selection. */
       }

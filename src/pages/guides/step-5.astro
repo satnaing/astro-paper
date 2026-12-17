@@ -739,6 +739,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 </Layout>
 
 <script>
+  import { resolveJourneyContext } from "@/lib/diagnosticsguides/journeyContext.mjs";
   const AREA_LABELS: Record<string, string> = {
     phones: "Phones & Tablets",
     tablets: "Tablets",
@@ -2920,35 +2921,17 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     const dgT = (text: string): string =>
       german ? (dgWords[text] ?? text) : text;
     const params = new URLSearchParams(window.location.search);
-    let storedZone = "",
-      storedArea = "",
-      storedCategory = "",
-      storedIssue = "";
-    try {
-      storedZone = sessionStorage.getItem("onocra-dg-zone") || "";
-      storedArea = sessionStorage.getItem("onocra-dg-area") || "";
-      storedCategory = sessionStorage.getItem("onocra-dg-category") || "";
-      storedIssue = sessionStorage.getItem("onocra-dg-issue") || "";
-    } catch {
-      /* Full URL works without session storage. */
-    }
-    const zone =
-      (params.get("zone") ?? params.get("dg-zone")) || storedZone || "";
+    const context = resolveJourneyContext(params, {
+      getItem: (key: string) => sessionStorage.getItem(key),
+    });
+    const zone = context.zone;
     const validZone = Object.prototype.hasOwnProperty.call(ROUTE_LABELS, zone);
-    const area =
-      (params.get("area") ?? params.get("dg-area")) ||
-      (storedZone === zone ? storedArea : "");
+    const area = context.area;
     const validArea = validZone && ROUTE_AREAS[zone].includes(area);
-    const category =
-      (params.get("category") ?? params.get("dg-category")) ||
-      (storedZone === zone && storedArea === area ? storedCategory : "");
+    const category = context.category;
     const validCategory =
       validArea && (AREA_CATEGORIES[area] || []).includes(category);
-    const issue =
-      (params.get("issue") ?? params.get("dg-issue")) ||
-      (storedZone === zone && storedArea === area && storedCategory === category
-        ? storedIssue
-        : "");
+    const issue = context.issue;
     const validIssue =
       validCategory &&
       Object.prototype.hasOwnProperty.call(
@@ -2992,6 +2975,10 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     if (validCategory) backValues.category = category;
     if (validIssue) backValues.issue = issue;
     const backStep = !validZone ? 1 : !validArea ? 2 : !validCategory ? 3 : 4;
+    if (!validIssue) {
+      window.location.replace(target(backStep, backValues));
+      return;
+    }
     setLink("#qh-back-link", target(backStep, backValues));
     setText(
       "#qh-back-label",

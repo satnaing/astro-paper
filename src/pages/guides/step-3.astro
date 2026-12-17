@@ -9,6 +9,7 @@ const locale = /^\/de(?:\/|$)/.test(Astro.url.pathname)
   ? "de"
   : (Astro.currentLocale ?? config.site.lang);
 const isGerman = locale === "de";
+const step1Path = getRelativeLocaleUrl(locale, "guides");
 const step2Path = getRelativeLocaleUrl(locale, "guides/step-2");
 const step4Path = getRelativeLocaleUrl(locale, "guides/step-4");
 const dgWords: Record<string, string> = {
@@ -63,6 +64,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     class="dg-step-page"
     data-dg-step="3"
     lang={locale}
+    data-step1-path={step1Path}
     data-step2-path={step2Path}
     data-step4-path={step4Path}
   >
@@ -229,6 +231,10 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 </Layout>
 
 <script>
+  import {
+    resolveJourneyContext,
+    persistJourneyContext,
+  } from "@/lib/diagnosticsguides/journeyContext.mjs";
   type CategoryCard = {
     id: string;
     title: string;
@@ -1065,31 +1071,33 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     const backLink = page.querySelector<HTMLAnchorElement>("#dg-back-link")!;
 
     const params = new URLSearchParams(window.location.search);
-    let zone = (params.get("zone") ?? params.get("dg-zone")) || "";
-    let area = (params.get("area") ?? params.get("dg-area")) || "";
-    let storedZone = "";
-    let storedArea = "";
-    let storedCategory = "";
-    try {
-      storedZone = sessionStorage.getItem("onocra-dg-zone") || "";
-      storedArea = sessionStorage.getItem("onocra-dg-area") || "";
-      storedCategory = sessionStorage.getItem("onocra-dg-category") || "";
-    } catch {
-      /* URL parameters are sufficient without session storage. */
+    const context = resolveJourneyContext(params, {
+      getItem: (key: string) => sessionStorage.getItem(key),
+    });
+    const zone = context.zone;
+    if (!Object.prototype.hasOwnProperty.call(ROUTE_LABELS, zone)) {
+      window.location.replace(
+        page.getAttribute("data-step1-path") || "/guides/"
+      );
+      return;
+    }
+    const area = context.area;
+    const validArea = ROUTE_AREAS[zone].includes(area);
+    if (!validArea) {
+      const target = new URL(
+        page.getAttribute("data-step2-path") || "/guides/step-2/",
+        window.location.origin
+      );
+      target.searchParams.set("zone", zone);
+      window.location.replace(target.pathname + target.search);
+      return;
     }
 
-    zone = zone || storedZone || "quick-help";
-    if (!Object.prototype.hasOwnProperty.call(ROUTE_LABELS, zone))
-      zone = "quick-help";
-    area = area || (storedZone === zone ? storedArea : "");
-    const validArea = ROUTE_AREAS[zone].includes(area);
     const data =
       validArea && Object.prototype.hasOwnProperty.call(CATEGORY_MAP, area)
         ? CATEGORY_MAP[area]
         : undefined;
-    const savedCategory =
-      (params.get("category") ?? params.get("dg-category")) ||
-      (storedZone === zone && storedArea === area ? storedCategory : "");
+    const savedCategory = context.category;
 
     page.querySelector<HTMLElement>("#dg-purpose-label")!.textContent = dgT(
       ROUTE_LABELS[zone]
@@ -1099,16 +1107,9 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 
     const persistCategory = (category: string): void => {
       try {
-        const changed =
-          sessionStorage.getItem("onocra-dg-zone") !== zone ||
-          sessionStorage.getItem("onocra-dg-area") !== area ||
-          sessionStorage.getItem("onocra-dg-category") !== category;
-        sessionStorage.setItem("onocra-dg-zone", zone);
-        sessionStorage.setItem("onocra-dg-area", area);
-        sessionStorage.setItem("onocra-dg-category", category);
-        if (changed) sessionStorage.removeItem("onocra-dg-issue");
+        persistJourneyContext(sessionStorage, { zone, area, category });
       } catch {
-        /* The destination URL carries the selection independently. */
+        /* URL navigation remains available. */
       }
     };
 
