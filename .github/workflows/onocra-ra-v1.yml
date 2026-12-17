@@ -3,6 +3,12 @@ name: RA-V1.0 Content Analytics
 on:
   pull_request:
     paths:
+      - "functions/_lib/admin-navigation.js"
+      - "functions/admin/overview.js"
+      - "functions/admin/reviews.js"
+      - "functions/admin/notifications.js"
+      - "functions/admin/diagnosticsguides*.js"
+      - "scripts/test-admin-navigation.mjs"
       - "functions/_lib/content-analytics.js"
       - "functions/api/content-analytics.js"
       - "functions/admin/content-analytics.js"
@@ -23,3 +29,4 @@ jobs:
         with:
           node-version: "24"
       - run: node scripts/test-content-analytics.mjs
+      - run: node scripts/test-admin-navigation.mjs

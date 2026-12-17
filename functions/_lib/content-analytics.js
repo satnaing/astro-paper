@@ -56,6 +56,6 @@ export async function adminSessionFor(request, env) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey("raw", enc.encode(password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const hash = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode("session:" + token))), b => b.toString(16).padStart(2, "0")).join("");
-  return env.REVIEW_DB.prepare("SELECT 1 AS valid FROM review_admin_sessions WHERE token_hash=? AND expires_at>?")
+  return env.REVIEW_DB.prepare("SELECT csrf, expires_at FROM review_admin_sessions WHERE token_hash=? AND expires_at>?")
     .bind(hash, Math.floor(Date.now() / 1000)).first();
 }
