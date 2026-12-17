@@ -1292,6 +1292,77 @@ const h48Lower = [
         >
       </div>
       <div class="h44-reader-body">
+        <nav
+          class="dg-journey-map"
+          aria-label={locale === "de" ? "Ihr Weg" : "Your journey"}
+        >
+          {
+            [
+              [
+                "Main purpose",
+                "Hauptanliegen",
+                "Choose your purpose",
+                "Ziel wählen",
+                "◎",
+                "/guides/",
+              ],
+              [
+                "Choose your area",
+                "Bereich wählen",
+                "Explore technology",
+                "Technik entdecken",
+                "▣",
+                "/guides/step-2/",
+              ],
+              [
+                "Explore your subject",
+                "Thema wählen",
+                "Find relevant topics",
+                "Passende Themen finden",
+                "◇",
+                "/guides/step-3/",
+              ],
+              [
+                "Choose your terminal",
+                "Angebot wählen",
+                "Select specific guidance",
+                "Passenden Ratgeber wählen",
+                "▤",
+                "/guides/step-4/",
+              ],
+              [
+                "Your destination",
+                "Ihr Ziel",
+                "Complete your selections",
+                "Auswahl abschließen",
+                "🔒",
+                "",
+              ],
+            ].map(([en, de, detail, detailDe, symbol, path], index) => (
+              <div class="dg-journey-tile">
+                {path ? (
+                  <a href={h44Href(path)} data-h44-path={path}>
+                    <span class="dg-journey-icon" aria-hidden="true">
+                      {symbol}
+                    </span>
+                    <small>{index + 1}</small>
+                    <strong>{locale === "de" ? de : en}</strong>
+                    <span>{locale === "de" ? detailDe : detail}</span>
+                  </a>
+                ) : (
+                  <div aria-disabled="true" class="dg-journey-locked">
+                    <span class="dg-journey-icon" aria-hidden="true">
+                      {symbol}
+                    </span>
+                    <small>{index + 1}</small>
+                    <strong>{locale === "de" ? de : en}</strong>
+                    <span>{locale === "de" ? detailDe : detail}</span>
+                  </div>
+                )}
+              </div>
+            ))
+          }
+        </nav>
         <img
           class="h44-reader-art"
           src="/safety/safetyguides.png.onocra-optimized.webp"
@@ -16961,6 +17032,67 @@ const h48Lower = [
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
+    }
+  }
+</style>
+
+<style is:global>
+  #h44-guides {
+    --dg-journey-ink: #214e3b;
+    --dg-journey-paper: #faf7ef;
+    --dg-journey-border: #c6ae77;
+  }
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #h44-guides {
+    --dg-journey-ink: #e6cc91;
+    --dg-journey-paper: #172321;
+    --dg-journey-border: #637c70;
+  }
+  #h44-guides #h44-guides-title {
+    color: var(--dg-journey-ink) !important;
+  }
+  #h44-guides .dg-journey-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-block: 12px 24px;
+  }
+  #h44-guides .dg-journey-tile {
+    display: flex;
+    min-width: 0;
+  }
+  #h44-guides .dg-journey-tile > :is(a, div) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 10px;
+    text-align: center;
+    color: var(--dg-journey-ink);
+    background: var(--dg-journey-paper);
+    border: 1px solid var(--dg-journey-border);
+    border-radius: 14px;
+    box-shadow: 0 5px 0 var(--dg-journey-border);
+    text-decoration: none;
+  }
+  #h44-guides .dg-journey-icon {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  #h44-guides .dg-journey-tile a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  #h44-guides .dg-journey-locked {
+    opacity: 0.75;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #h44-guides .dg-journey-tile a {
+      transition: transform 160ms ease;
+    }
+    #h44-guides .dg-journey-tile a:hover {
+      transform: translateY(-3px);
     }
   }
 </style>
