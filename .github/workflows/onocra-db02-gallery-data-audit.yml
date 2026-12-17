@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "scripts/audit-phone-gallery.py"
+      - "src/components/Phones/PhonesGalleryV2.astro"
+      - "src/lib/gallerySavedEvidenceDB03.ts"
+      - "src/data/phones/gallerySavedEvidenceDB03.json"
       - ".github/workflows/onocra-db02-gallery-data-audit.yml"
 permissions:
   contents: read

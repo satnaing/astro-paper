@@ -77,6 +77,21 @@ jobs:
             assert.ok(models.has(e.modelId));
             models.get(e.modelId).observations.push({field:e.field,value:e.value,market:null,raw:e});
           }
+          const db03=JSON.parse(fs.readFileSync('src/data/phones/gallerySavedEvidenceDB03.json','utf8'));
+          const db03Key=(model,market,field,value,source,kind)=>JSON.stringify([model,market,field,value,source,kind]);
+          const expectedDB03=new Set();
+          for(const e of db03){
+            assert.ok(['manufacturer','secondary'].includes(e.kind));
+            const original=models.get(e.modelId);
+            assert.equal(original?.brand,e.brand);
+            assert.ok(original.observations.some(o=>o.field===e.field&&o.value===e.value&&o.batch===e.batch&&(o.raw?.source||o.raw?.['Source URL'])===e.source&&o.publicationApproved===false&&o.scoreApproved===false));
+            for(const market of e.markets){
+              assert.ok(['US','UK','DE'].includes(market));
+              const key=db03Key(e.modelId,market,e.field,e.value,e.source,e.kind);
+              assert.ok(!expectedDB03.has(key));
+              expectedDB03.add(key);
+            }
+          }
           const supportG=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704G.json','utf8'));
           const supportModels=new Map(supportG.map(e=>[e.modelId,e]));
           assert.equal(supportModels.size,21);
@@ -106,7 +121,7 @@ jobs:
                 const cards=await page.locator('[data-card][data-cts-reading]').evaluateAll(xs=>xs.map(x=>({id:x.dataset.model,brand:x.dataset.brand,year:Number(x.dataset.year),markets:JSON.parse(x.dataset.ctsReading)})));
                 assert.equal(cards.length,147);
                 assert.equal(new Set(cards.map(c=>c.id)).size,147);
-                const counts={},audit=[],review=[],recovered=[];
+                const counts={},audit=[],review=[],recovered=[],db03Actual=new Set(),db03Cells=new Set();
                 for(const card of cards){
                   counts[card.brand]=(counts[card.brand]||0)+1;
                   assert.deepEqual(Object.keys(card.markets).sort(),['DE','UK','US']);
@@ -136,6 +151,18 @@ jobs:
                       assert.ok(support.references.some(e=>e.source===supportSpec.source&&e.status==='research')||support.primary,'Missing support reference '+card.id+' '+market);
                     }
                     for(const f of fields){
+                      const db03Refs=f.references.filter(e=>e.db03Recovered===true);
+                      if(db03Refs.length){
+                        assert.ok(!measured.has(f.key)&&!f.primary&&!f.measurements.length);
+                        db03Cells.add(JSON.stringify([card.id,market,f.key]));
+                        for(const e of db03Refs){
+                          assert.equal(e.status,'research');
+                          assert.ok(e.limit&&e.scope&&e.source);
+                          const key=db03Key(card.id,market,f.key,e.value,e.source,e.db03Kind);
+                          assert.ok(!db03Actual.has(key));
+                          db03Actual.add(key);
+                        }
+                      }
                       const newRefs=f.measurements.filter(e=>e.recoveredB6703===true);
                       if(newRefs.length){
                         assert.ok(!variant.has(f.key)&&!measured.has(f.key)&&!f.primary&&!f.references.length);
@@ -156,6 +183,9 @@ jobs:
                   }
                 }
                 assert.deepEqual(counts,expected);
+                assert.deepEqual(db03Actual,expectedDB03);
+                assert.equal(db03Cells.size,368);
+                fs.writeFileSync(path.join(out,lang+'-DB03-recovery.json'),JSON.stringify({references:db03Actual.size,recoveredCells:db03Cells.size},null,2));
                 assert.equal(audit.length,441);
                 fs.writeFileSync(path.join(out,lang+'-coverage.json'),JSON.stringify(audit,null,2));
                 fs.writeFileSync(path.join(out,lang+'-candidate-recovery.json'),JSON.stringify({recoveredFields:recovered.length,remainingFields:review.length,recovered,review},null,2));
@@ -218,6 +248,17 @@ jobs:
                   }
                   const dialog=card.locator('dialog.pg-reader-dialog[open]');
                   await dialog.waitFor({state:'visible'});
+                  const saved=panel.locator('[data-db03-recovered]');
+                  const expectedSaved=expectedFields.reduce((n,f)=>n+f.references.filter(e=>e.db03Recovered===true).length,0);
+                  assert.equal(await saved.count(),expectedSaved);
+                  if(expectedSaved){
+                    const toggle=panel.locator('.pg-cts-toggle input');
+                    const wasChecked=await toggle.isChecked();
+                    await toggle.check();
+                    await saved.first().waitFor({state:'visible'});
+                    assert.ok((await saved.first().locator('.pg-cts-status').textContent()).includes(lang==='de'?'regionale Gültigkeit unbestätigt':'local applicability unconfirmed'));
+                    if(!wasChecked)await toggle.uncheck();
+                  }
                   await dialog.screenshot({path:path.join(out,lang+'-'+brand+'.png')});
                   await dialog.locator('.pg-reader-close-x').click();
                 }
