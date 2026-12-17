@@ -1331,10 +1331,12 @@ const pgSideItems: {
 ---
 
 <Layout
-  title={/^\/de(?:\/|$)/.test(Astro.url.pathname)
+  title={Astro.currentLocale === "de" ||
+  /^\/de(?:\/|$)/.test(Astro.url.pathname)
     ? "Smartphone-Galerie | ONOCRA"
     : "Phones Gallery | ONOCRA"}
-  description={/^\/de(?:\/|$)/.test(Astro.url.pathname)
+  description={Astro.currentLocale === "de" ||
+  /^\/de(?:\/|$)/.test(Astro.url.pathname)
     ? "Smartphones entdecken und technische Daten sowie Richtpreise vergleichen."
     : "Explore smartphones and compare specifications and indicative prices."}
 >
