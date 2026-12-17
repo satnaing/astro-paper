@@ -1,5 +1,7 @@
 import { ADMIN_SECTIONS, adminNavigation } from "../_lib/admin-navigation.js";
 import { adminSessionFor, collectionEnabled, ORIGIN } from "../_lib/content-analytics.js";
+import { inspectRegistry } from "../_lib/gallery-control-tasks.js";
+import { maintenanceSummary } from "../_lib/gallery-control-schedule.js";
 
 import { articleAlertCounts } from "../_lib/latest-article-control.js";
 
@@ -15,17 +17,31 @@ const HEADERS = {
 };
 const response = (body, status = 200, extra = {}) => new Response(body, { status, headers: { ...HEADERS, ...extra } });
 const signIn = () => response(null, 303, { Location: "/admin/reviews" });
-function dashboard(env, session) {
+function dashboard(env, session, taskRegistry) {
   // Binding availability is not a schema validation or an activation approval.
   const binding = env.CONTENT_ANALYTICS_DB ? "Database binding present; verify schema in analytics" : "Database binding unavailable in this deployment";
   const collection = collectionEnabled(env) ? "Collection enabled by configuration" : "Collection disabled";
+<
   let articleStatus = "Article review register unavailable";
   try {
     const a = articleAlertCounts();
     articleStatus = `${a.total} registered · ${a.actionRequired + a.overdue + a.dueToday} need attention · ${a.dueSoon} upcoming within 7 days`;
-  } catch { /* Do not prevent access to other administration modules. */ }
+  } catch {
+    /* Do not prevent access to other administration modules. */
+  }
+
+  const alerts = maintenanceSummary(taskRegistry.events);
+
   const cards = ADMIN_SECTIONS.filter(section => section.id !== "home").map(section => {
-    const status = section.id === "analytics" ? `<p class="status">${binding}<br>${collection}</p>` : section.id === "articles" ? `<p class="status">${articleStatus}</p>` : "";
+    const status =
+      section.id === "analytics"
+        ? `<p class="status">${binding}<br>${collection}</p>`
+        : section.id === "articles"
+          ? `<p class="status">${articleStatus}</p>`
+          : section.id === "gallery-control"
+            ? `<p class="status">${taskRegistry.ready ? `${alerts.overdue} overdue · ${alerts.due} due today · ${alerts.upcoming} due in 3 days` : "Operational task storage setup pending"}<br>Brand model and regional-price review alerts</p>`
+            : "";
+
     return `<a class="module" href="${section.href}"><h2>${section.label}</h2><p>${section.detail}</p>${status}<span class="open">Open section &rarr;</span></a>`;
   }).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ONOCRA Administration</title><style>
@@ -39,7 +55,9 @@ export async function onRequest({ request, env }) {
   try {
     const session = await adminSessionFor(request, env);
     if (!session || typeof session.csrf !== "string" || !/^[a-f0-9]{64}$/.test(session.csrf)) return signIn();
-    return response(request.method === "HEAD" ? null : dashboard(env, session));
+    if (request.method === "HEAD") return response(null);
+    const taskRegistry = await inspectRegistry(env.REVIEW_DB);
+    return response(dashboard(env, session, taskRegistry));
   } catch {
     return response("Administration unavailable. Check the private session and Reviews database binding.", 503);
   }

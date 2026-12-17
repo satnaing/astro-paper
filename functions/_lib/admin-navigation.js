@@ -5,7 +5,10 @@ export const ADMIN_SECTIONS = Object.freeze([
   { id: "notifications", href: "/admin/notifications", label: "Notifications", detail: "Subscriber campaigns, drafts and delivery reports." },
   { id: "analytics", href: "/admin/content-analytics", label: "Content Analytics", detail: "Regional and language-based aggregate content reports." },
   { id: "dg", href: "/admin/diagnosticsguides", label: "D&amp;G Editorial Inventory", detail: "Editorial inventory, record review, quality and release controls." },
+
   { id: "articles", href: "/admin/latest-articles", label: "Latest articles", detail: "D&amp;G reading inventory, scheduled editorial reviews and maintenance alerts." },
+  { id: "gallery-control", href: "/admin/gallery-control", label: "Gallery Inventory &amp; Readiness", detail: "Model coverage, indicative pricing, launch checklist and supplementary tasks." },
+
   { id: "readiness", href: "/admin/diagnosticsguides-readiness", label: "D&amp;G Database Readiness", detail: "Read-only schema and publication-hold verification." },
 ]);
 export function adminNavigation(active, withinSection = false) {
