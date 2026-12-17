@@ -604,6 +604,7 @@ const t = (en: string, german: string) => (de ? german : en);
     // SEO-V2-02A: the requested URL owns the active language.
     // A stored preference must never redirect an explicit page visit.
     let active = languageOf(new URL(location.href));
+    save(active);
     const localized = (u, lang) => {
       const next = new URL(u.href);
       const p = plain(next.pathname);
