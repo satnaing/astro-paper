@@ -1216,19 +1216,15 @@ const h48Lower = [
           <div class="h49-useful-content">
             <img
               src="/safety/usefulnow.png.onocra-optimized.webp"
-              alt={
-                locale === "de"
-                  ? "Hat ONOCRA Ihnen heute geholfen?"
-                  : "Did ONOCRA help you today?"
-              }
+              alt={locale === "de"
+                ? "Hat ONOCRA Ihnen heute geholfen?"
+                : "Did ONOCRA help you today?"}
               loading="lazy"
             />
             <a
               class="h44-read"
               href={`${getRelativeLocaleUrl(locale, "contact/")}?ocContact=editorial&ocDirect=1#contact-editorial`}
-              aria-label={
-                locale === "de" ? "Feedback geben" : "Share feedback"
-              }
+              aria-label={locale === "de" ? "Feedback geben" : "Share feedback"}
               data-astro-reload
             >
               Feedback <span aria-hidden="true">↗</span>
@@ -1267,7 +1263,8 @@ const h48Lower = [
               data-h44-hash="#commercial"
               data-astro-reload
             >
-              {homeTr("Advertising policies")} <span aria-hidden="true">↗</span>
+              {homeTr("Advertising policies")}
+              <span aria-hidden="true">↗</span>
             </a>
             <a
               href={h44Href("/contact/", "#ct-advertising")}
@@ -1275,7 +1272,8 @@ const h48Lower = [
               data-h44-hash="#ct-advertising"
               data-astro-reload
             >
-              {homeTr("Advertise with Us")} <span aria-hidden="true">↗</span>
+              {homeTr("Advertise with Us")}
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </aside>
