@@ -2578,12 +2578,22 @@ const pgSideItems: {
                                               </summary>
                                               {range && (
                                                 <p class="pg-micro">
-                                                  GC07 · {range.status === "Research hold"
+                                                  GC07 ·{" "}
+                                                  {range.status ===
+                                                  "Research hold"
                                                     ? "Evidence under review"
-                                                    : money(range.low, range.currency) +
+                                                    : money(
+                                                        range.low,
+                                                        range.currency
+                                                      ) +
                                                       " – " +
-                                                      money(range.high, range.currency)}
-                                                  {" · Model-level guidance; not a live offer"}
+                                                      money(
+                                                        range.high,
+                                                        range.currency
+                                                      )}
+                                                  {
+                                                    " · Model-level guidance; not a live offer"
+                                                  }
                                                 </p>
                                               )}
                                               <label class="pg-storage">
