@@ -559,14 +559,6 @@ const t = (en: string, german: string) => (de ? german : en);
       signal = controller.signal;
     const KEY = "onocra.site.language.v1";
     const languages = ["en", "de"];
-    const read = () => {
-      try {
-        const v = localStorage.getItem(KEY);
-        return languages.includes(v) ? v : null;
-      } catch {
-        return null;
-      }
-    };
     const save = lang => {
       try {
         localStorage.setItem(KEY, lang);
@@ -604,31 +596,14 @@ const t = (en: string, german: string) => (de ? german : en);
         "/tablets/gallery",
       ].includes(pathKey(p));
     const languageOf = u => {
-      if (pathKey(u.pathname) === "/" && /^\/de(?:\/|$)/.test(u.pathname))
-        return "de";
+      if (/^\/de(?:\/|$)/.test(u.pathname)) return "de";
       const q = u.searchParams.get("lang");
       if (queryDriven(u.pathname) && languages.includes(q)) return q;
       return /^\/de(?:\/|$)/.test(u.pathname) ? "de" : "en";
     };
-    const initial = new URL(location.href);
-    const explicit = initial.searchParams.get("lang");
-    // A native localized URL is authoritative, including direct visits and SEO redirects.
-    // Retain the saved preference for the query-driven homepage and other fallback routes.
-    const explicitQuery =
-      queryDriven(initial.pathname) &&
-      languages.includes(explicit) &&
-      !/^\/de(?:\/|$)/.test(initial.pathname);
-    const explicitRoute =
-      /^\/(?:de|en)(?:\/|$)/.test(initial.pathname) ||
-      ["/", "/contact", "/philosophy", "/phones", "/policies"].includes(
-        pathKey(initial.pathname)
-      );
-    let active = explicitQuery
-      ? explicit
-      : explicitRoute
-        ? languageOf(initial)
-        : read() || languageOf(initial);
-    if (explicitQuery || explicitRoute) save(active);
+    // SEO-V2-02A: the requested URL owns the active language.
+    // A stored preference must never redirect an explicit page visit.
+    let active = languageOf(new URL(location.href));
     const localized = (u, lang) => {
       const next = new URL(u.href);
       const p = plain(next.pathname);
@@ -654,11 +629,6 @@ const t = (en: string, german: string) => (de ? german : en);
         update();
       }
     };
-    if (known(initial.pathname) && languageOf(initial) !== active) {
-      location.replace(relative(localized(initial, active)));
-      return;
-    }
-    if (!read()) save(active);
     window.onocraSiteLanguage = active;
     const tr = (en, de) => (active === "de" ? de : en);
     const socialMap = {
