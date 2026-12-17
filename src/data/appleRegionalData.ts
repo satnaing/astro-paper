@@ -40,9 +40,122 @@ export const regions: { code: Region; label: string; currency: string }[] = [
   { code: "DE", label: "Germany", currency: "EUR" },
 ];
 export const appleRegionalData: Record<string, ModelResearch> = {
-  // B30: official German product identity and priced storage options only.
-  // Hardware model code, other specs, image and checkout stock remain unverified.
+  // GC08-E: manufacturer-published descriptive specifications.
   "iphone-duo": {
+    common: {
+      storage: {
+        value: "256 GB, 512 GB, 1 TB, 2 TB",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      display: {
+        value: "7.6-inch inner OLED; 5.4-inch outer OLED",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      refresh: {
+        value: "Adaptive up to 120 Hz on both displays",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      brightness: {
+        value: "1000 nits typical; 1600 nits HDR peak; 3000 nits outdoor peak",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      dimensions: {
+        value: "254 g; 5.2 mm open; 11.3 mm closed",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      ipRating: {
+        value: "IP68 (manufacturer laboratory rating)",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      cameras: {
+        value: "48 MP main and 48 MP ultra-wide rear cameras",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      build: {
+        value: "Titanium foldable enclosure; Ceramic Shield front and back",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      biometrics: {
+        value: "Touch ID in side button",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      os: {
+        value: "iOS 27",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      batteryLife: {
+        value: "Up to 31 hours inner-display or 44 hours outer-display video playback",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      charging: {
+        value: "Up to 50% in about 20 minutes wired; about 30 minutes wireless",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      ports: {
+        value: "USB-C",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+      sim: {
+        value: "eSIM only worldwide",
+        source: "https://www.apple.com/iphone-duo/specs/",
+        checkedAt: "2026-12-18",
+        confidence: "high",
+        publicationApproved: true,
+        scope: "Shared manufacturer model description",
+      },
+    },
     regions: {
       DE: {
         specifications: {
