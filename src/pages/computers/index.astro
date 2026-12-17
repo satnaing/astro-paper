@@ -404,8 +404,12 @@ const routeGroups = [
 ---
 
 <Layout
-  title="Computers & Laptops | ONOCRA"
-  description="Practical help, diagnostics, comparisons and buying guidance for computers and laptops used by ordinary households in the US, UK and Germany."
+  title={locale === "de"
+    ? "Computer & Laptops | ONOCRA"
+    : "Computers & Laptops | ONOCRA"}
+  description={locale === "de"
+    ? "Praktische Hilfe, Diagnose, Vergleiche und Kaufberatung für Computer und Laptops in Haushalten in den USA, Großbritannien und Deutschland."
+    : "Practical help, diagnostics, comparisons and buying guidance for computers and laptops used by ordinary households in the US, UK and Germany."}
 >
   <Header />
 

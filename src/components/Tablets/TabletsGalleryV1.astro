@@ -1004,7 +1004,14 @@ const pgSideItems: {
 ];
 ---
 
-<Layout title="Tablets Gallery | ONOCRA">
+<Layout
+  title={/^\/de(?:\/|$)/.test(Astro.url.pathname)
+    ? "Tablet-Galerie | ONOCRA"
+    : "Tablets Gallery | ONOCRA"}
+  description={/^\/de(?:\/|$)/.test(Astro.url.pathname)
+    ? "Tablets entdecken und technische Daten sowie Richtpreise vergleichen."
+    : "Explore tablets and compare specifications and indicative prices."}
+>
   <main id="main-content" class="pg" data-tablet-gallery>
     <!-- One gallery-specific header: the shared Phones Hub header is not rendered here. -->
     <header class="pg-hero" data-pg-header>
