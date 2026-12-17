@@ -1210,33 +1210,76 @@ const h48Lower = [
           <span aria-hidden="true">↗</span></button
         >
       </article>
-      <article id="useful-now" class="h48-panel h48-small h49-useful">
-        <h2>{homeTr("Useful Now")}</h2>
-        <div class="h49-useful-content">
-          <img
-            src="/safety/usefulnow.png.onocra-optimized.webp"
-            alt=""
-            loading="lazy"
-          />
-          <div>
-            <p class="h51-card-paragraph">
-              {
+      <div class="h49-final-row">
+        <article id="useful-now" class="h48-panel h48-small h49-useful">
+          <h2>{homeTr("Useful Now")}</h2>
+          <div class="h49-useful-content">
+            <img
+              src="/safety/usefulnow.png.onocra-optimized.webp"
+              alt={
                 locale === "de"
                   ? "Hat ONOCRA Ihnen heute geholfen?"
                   : "Did ONOCRA help you today?"
               }
-            </p>
+              loading="lazy"
+            />
             <a
               class="h44-read"
               href={`${getRelativeLocaleUrl(locale, "contact/")}?ocContact=editorial&ocDirect=1#contact-editorial`}
+              aria-label={
+                locale === "de" ? "Feedback geben" : "Share feedback"
+              }
               data-astro-reload
             >
-              {locale === "de" ? "Feedback geben" : "Share feedback"}
-              <span aria-hidden="true">↗</span>
+              Feedback <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </div>
-      </article>
+        </article>
+        <aside
+          class="onocra-final-ad-reserve h513-final-ad"
+          aria-label="Advertisement"
+        >
+          <div
+            class="onocra-final-ad-reserve-inner"
+            data-ad-slot="homepage-footer"
+          >
+            <OnocraAdSlot placement="homepage-footer">
+              <span class="onocra-final-ad-label">
+                {homeTr("Advertisement")}
+              </span>
+              <span class="onocra-final-ad-note">
+                {homeTr("Reserved space")}
+              </span>
+            </OnocraAdSlot>
+          </div>
+          <div class="h513-ad-info">
+            <h2>{homeTr("Advertising")}</h2>
+            <p>
+              {
+                homeTr(
+                  "Paid placements must remain separate from our independent editorial guidance."
+                )
+              }
+            </p>
+            <a
+              href={h44Href("/policies/", "#commercial")}
+              data-h44-path="/policies/"
+              data-h44-hash="#commercial"
+              data-astro-reload
+            >
+              {homeTr("Advertising policies")} <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={h44Href("/contact/", "#ct-advertising")}
+              data-h44-path="/contact/"
+              data-h44-hash="#ct-advertising"
+              data-astro-reload
+            >
+              {homeTr("Advertise with Us")} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
     </section>
     <dialog
       id="h44-guides"
@@ -1629,38 +1672,6 @@ const h48Lower = [
     >
     </div><div id="compare" class="scroll-mt-6"></div>
   </main>
-  <aside
-    class="onocra-final-ad-reserve h513-final-ad"
-    aria-label="Advertisement"
-  >
-    <div class="onocra-final-ad-reserve-inner" data-ad-slot="homepage-footer">
-      <OnocraAdSlot placement="homepage-footer"
-        ><span class="onocra-final-ad-label">{homeTr("Advertisement")}</span
-        ><span class="onocra-final-ad-note">{homeTr("Reserved space")}</span
-        ></OnocraAdSlot
-      >
-    </div><div class="h513-ad-info">
-      <h2>{homeTr("Advertising")}</h2><p>
-        {
-          homeTr(
-            "Paid placements must remain separate from our independent editorial guidance."
-          )
-        }
-      </p><a
-        href={h44Href("/policies/", "#commercial")}
-        data-h44-path="/policies/"
-        data-h44-hash="#commercial"
-        data-astro-reload
-        >{homeTr("Advertising policies")} <span aria-hidden="true">↗</span></a
-      ><a
-        href={h44Href("/contact/", "#ct-advertising")}
-        data-h44-path="/contact/"
-        data-h44-hash="#ct-advertising"
-        data-astro-reload
-        >{homeTr("Advertise with Us")} <span aria-hidden="true">↗</span></a
-      >
-    </div>
-  </aside>
   <div id="contact" class="onocra-footer-target" aria-hidden="true"></div><div
     id="policy"
     class="onocra-footer-target"
@@ -14146,21 +14157,56 @@ const h48Lower = [
   #main-content.h48-home .h49-editorial-grid > article.h49-wide {
     grid-column: span 3;
   }
-  #main-content.h48-home .h49-editorial-grid > article.h49-useful {
+  /* Closing row: equal Useful Now and advertising compartments. */
+  #main-content.h48-home .h49-final-row {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+    min-width: 0;
   }
   #main-content.h48-home .h49-useful-content {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 85fr) minmax(0, 15fr);
     align-items: center;
-    justify-content: center;
-    gap: 16px;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
   }
   #main-content.h48-home .h49-useful-content > img {
     display: block;
-    width: min(100%, 180px);
+    width: 100%;
     height: auto;
+    max-height: 340px;
     object-fit: contain;
+  }
+  #main-content.h48-home .h49-useful-content > .h44-read {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-direction: column;
+    padding: 6px 2px;
+    font-size: clamp(10px, 1.05cqw, 12px);
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  @container (max-width:610px) {
+    #main-content.h48-home .h49-final-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container (max-width:380px) {
+    #main-content.h48-home .h49-useful-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #main-content.h48-home .h49-useful-content > .h44-read {
+      width: auto;
+      justify-self: center;
+      flex-direction: row;
+      padding: 7px 12px;
+    }
   }
   #main-content.h48-home .h49-anchor {
     display: none;
@@ -14825,13 +14871,20 @@ const h48Lower = [
     object-position: center !important;
     flex: none !important;
   }
-  /* Footer advertising: 70:30 on wide screens, stack for mobile. No advertising scripts activated. */
-  html:has(#main-content.onocra-home-wifi-parity.h48-home)
-    .onocra-final-ad-reserve.h513-final-ad {
+  /* Retain the existing ad slot and policy links in the right-hand half. */
+  #main-content.onocra-home-wifi-parity.h48-home
+    .h49-final-row
+    > .onocra-final-ad-reserve.h513-final-ad {
     display: grid !important;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(110px, 1fr) auto;
     gap: 0;
     align-items: stretch;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
     padding: 8px !important;
     background: var(--h48-sheet) !important;
     border-color: var(--h48-edge) !important;
