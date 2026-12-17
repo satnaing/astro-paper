@@ -1,4 +1,4 @@
-import registry from "./latest-article-register.json" with { type: "json" };
+import registry from "./latest-article-register.generated.js";
 
 const DAY = 86400000;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
