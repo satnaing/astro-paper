@@ -1292,26 +1292,68 @@ const h48Lower = [
         >
       </div>
       <div class="h44-reader-body">
-        <nav class="dg-journey-map" aria-label={locale === "de" ? "Ihr Weg" : "Your journey"}>
+        <nav
+          class="dg-journey-map"
+          aria-label={locale === "de" ? "Ihr Weg" : "Your journey"}
+        >
           {
             [
-              ["Main purpose", "Hauptanliegen", "Choose your purpose", "Ziel wählen", "◎", "/guides/"],
-              ["Choose your area", "Bereich wählen", "Explore technology", "Technik entdecken", "▣", "/guides/step-2/"],
-              ["Explore your subject", "Thema wählen", "Find relevant topics", "Passende Themen finden", "◇", "/guides/step-3/"],
-              ["Choose your terminal", "Angebot wählen", "Select specific guidance", "Passenden Ratgeber wählen", "▤", "/guides/step-4/"],
-              ["Your destination", "Ihr Ziel", "Complete your selections", "Auswahl abschließen", "🔒", ""],
+              [
+                "Main purpose",
+                "Hauptanliegen",
+                "Choose your purpose",
+                "Ziel wählen",
+                "◎",
+                "/guides/",
+              ],
+              [
+                "Choose your area",
+                "Bereich wählen",
+                "Explore technology",
+                "Technik entdecken",
+                "▣",
+                "/guides/step-2/",
+              ],
+              [
+                "Explore your subject",
+                "Thema wählen",
+                "Find relevant topics",
+                "Passende Themen finden",
+                "◇",
+                "/guides/step-3/",
+              ],
+              [
+                "Choose your terminal",
+                "Angebot wählen",
+                "Select specific guidance",
+                "Passenden Ratgeber wählen",
+                "▤",
+                "/guides/step-4/",
+              ],
+              [
+                "Your destination",
+                "Ihr Ziel",
+                "Complete your selections",
+                "Auswahl abschließen",
+                "🔒",
+                "",
+              ],
             ].map(([en, de, detail, detailDe, symbol, path], index) => (
               <div class="dg-journey-tile">
                 {path ? (
                   <a href={h44Href(path)} data-h44-path={path}>
-                    <span class="dg-journey-icon" aria-hidden="true">{symbol}</span>
+                    <span class="dg-journey-icon" aria-hidden="true">
+                      {symbol}
+                    </span>
                     <small>{index + 1}</small>
                     <strong>{locale === "de" ? de : en}</strong>
                     <span>{locale === "de" ? detailDe : detail}</span>
                   </a>
                 ) : (
                   <div aria-disabled="true" class="dg-journey-locked">
-                    <span class="dg-journey-icon" aria-hidden="true">{symbol}</span>
+                    <span class="dg-journey-icon" aria-hidden="true">
+                      {symbol}
+                    </span>
                     <small>{index + 1}</small>
                     <strong>{locale === "de" ? de : en}</strong>
                     <span>{locale === "de" ? detailDe : detail}</span>
@@ -17000,7 +17042,8 @@ const h48Lower = [
     --dg-journey-paper: #faf7ef;
     --dg-journey-border: #c6ae77;
   }
-  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"]) #h44-guides {
+  html:is(.dark, [data-theme="dark"], [data-onocra-appearance="darker"])
+    #h44-guides {
     --dg-journey-ink: #e6cc91;
     --dg-journey-paper: #172321;
     --dg-journey-border: #637c70;
