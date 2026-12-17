@@ -950,26 +950,33 @@ const h48Lower = [
           h48Domains.map(d => (
             <article class={`h48-panel h48-domain h49-domain-${d.key}`}>
               <>
-                <a
-                  href={h44Href(d.path)}
-                  data-h44-path={d.path}
-                  data-h44-en={locale === "de" ? d.de : d.en}
-                  data-h44-de={d.de}
-                  data-astro-reload
-                >
-                  <>
-                    <img
-                      class="h48-domain-art"
-                      src={d.img}
-                      alt=""
-                      loading="lazy"
-                    />
-                    <h3>
+                <header class="h48-domain-head">
+                  <a
+                    class="h48-domain-link"
+                    href={h44Href(d.path)}
+                    data-h44-path={d.path}
+                    data-h44-en={d.en}
+                    data-h44-de={d.de}
+                    data-astro-reload
+                  >
+                    <picture class="h48-domain-picture">
+                      <source
+                        srcset={`${d.img}.onocra-optimized.webp`}
+                        type="image/webp"
+                      />
+                      <img
+                        class="h48-domain-art"
+                        src={d.img}
+                        alt=""
+                        loading="lazy"
+                      />
+                    </picture>
+                    <h3 class="h48-domain-title">
                       <span>{locale === "de" ? d.de : d.en}</span>{" "}
                       <b aria-hidden="true">→</b>
                     </h3>
-                  </>
-                </a>
+                  </a>
+                </header>
                 <p>
                   {d.key === "safety"
                     ? "Selected solutions"
@@ -16859,5 +16866,88 @@ const h48Lower = [
       opacity: 1 !important;
       transform: none !important;
     }
+  }
+</style>
+
+<style is:inline id="onocra-home-domain-card-restoration">
+  /* Keep the four hub titles and pictures independent of legacy direct-anchor rules. */
+  #main-content.onocra-home-wifi-parity.h48-home #topics .h48-domain {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: center;
+  }
+  #main-content.onocra-home-wifi-parity.h48-home
+    #topics
+    .h48-domain
+    > .h48-domain-head {
+    position: static !important;
+    display: block !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--h48-surface) !important;
+  }
+  #main-content.onocra-home-wifi-parity.h48-home
+    #topics
+    .h48-domain-head
+    > .h48-domain-link {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    color: var(--h48-ink) !important;
+    text-decoration: none;
+  }
+  #main-content.onocra-home-wifi-parity.h48-home
+    #topics
+    .h48-domain-picture {
+    position: relative;
+    display: block !important;
+    width: 100% !important;
+    height: var(--h49-art-height, 180px) !important;
+    overflow: hidden;
+    background: var(--h48-sheet) !important;
+    border-bottom: 1px solid var(--h48-edge);
+  }
+  #main-content.onocra-home-wifi-parity.h48-home
+    #topics
+    .h48-domain-picture
+    > .h48-domain-art {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: none !important;
+  }
+  #main-content.onocra-home-wifi-parity.h48-home
+    #topics
+    .h48-domain-title {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 3.25em;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 10px 5px !important;
+    color: var(--h48-ink) !important;
+    -webkit-text-fill-color: var(--h48-ink) !important;
   }
 </style>
