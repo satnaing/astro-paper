@@ -187,6 +187,11 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("export default " + json.dumps(result, ensure_ascii=True, separators=(",", ":")) + ";\n", encoding="utf-8")
     print("Gallery control snapshot generated (private Functions bundle).")
+    # Keep the private article module synchronized with its JSON source of record.
+    source = Path("functions/_lib/latest-article-register.json")
+    target = source.with_suffix(".generated.js")
+    registry = json.loads(source.read_text(encoding="utf-8"))
+    target.write_text("// Generated from latest-article-register.json; do not edit.\nexport default " + json.dumps(registry, ensure_ascii=True, indent=2) + ";\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
