@@ -5,6 +5,7 @@ on:
     paths:
       - "src/components/Phones/PhonesGalleryV2.astro"
       - "src/lib/criticalSpecsCTS.ts"
+      - "src/lib/galleryResearchDB03B.ts"
       - "src/lib/scoreAssessmentB52.ts"
       - "src/data/phones/**"
       - ".github/workflows/onocra-b67-01-gallery-specs.yml"
@@ -92,6 +93,24 @@ jobs:
               expectedDB03.add(key);
             }
           }
+          const db03b=JSON.parse(fs.readFileSync('src/data/phones/galleryResearchDB03B.json','utf8'));
+          const expectedDB03B=new Set(),expectedDB03BCells=new Set();
+          for(const e of db03b){
+            assert.ok(['manufacturer','secondary'].includes(e.kind));
+            assert.equal(models.get(e.modelId)?.brand,e.brand);
+            assert.ok(e.scope&&e.limit&&e.value);
+            assert.equal(e.checkedOn,'2026-12-17');
+            assert.equal(new URL(e.source).protocol,'https:');
+            for(const market of e.markets){
+              assert.ok(['US','UK','DE'].includes(market));
+              const cell=JSON.stringify([e.modelId,market,e.field]);
+              assert.ok(!expectedDB03BCells.has(cell));
+              expectedDB03BCells.add(cell);
+              expectedDB03B.add(db03Key(e.modelId,market,e.field,e.value,e.source,e.kind));
+            }
+          }
+          assert.equal(db03b.length,90);
+          assert.equal(expectedDB03BCells.size,269);
           const supportG=JSON.parse(fs.readFileSync('src/data/phones/ctsSupplementB6704G.json','utf8'));
           const supportModels=new Map(supportG.map(e=>[e.modelId,e]));
           assert.equal(supportModels.size,21);
@@ -121,7 +140,7 @@ jobs:
                 const cards=await page.locator('[data-card][data-cts-reading]').evaluateAll(xs=>xs.map(x=>({id:x.dataset.model,brand:x.dataset.brand,year:Number(x.dataset.year),markets:JSON.parse(x.dataset.ctsReading)})));
                 assert.equal(cards.length,147);
                 assert.equal(new Set(cards.map(c=>c.id)).size,147);
-                const counts={},audit=[],review=[],recovered=[],db03Actual=new Set(),db03Cells=new Set();
+                const counts={},audit=[],review=[],recovered=[],db03Actual=new Set(),db03Cells=new Set(),db03bActual=new Set(),db03bCells=new Set();
                 for(const card of cards){
                   counts[card.brand]=(counts[card.brand]||0)+1;
                   assert.deepEqual(Object.keys(card.markets).sort(),['DE','UK','US']);
@@ -163,6 +182,19 @@ jobs:
                           db03Actual.add(key);
                         }
                       }
+                      const freshRefs=f.references.filter(e=>e.db03bRecovered===true);
+                      if(freshRefs.length){
+                        assert.ok(!measured.has(f.key)&&!f.primary&&!f.measurements.length);
+                        assert.equal(f.references.length,1);
+                        assert.equal(freshRefs.length,1);
+                        assert.equal(db03Refs.length,0);
+                        const e=freshRefs[0];
+                        assert.equal(e.status,'research');
+                        assert.equal(e.db03CheckedOn,'2026-12-17');
+                        assert.ok(e.limit&&e.scope&&e.source);
+                        db03bCells.add(JSON.stringify([card.id,market,f.key]));
+                        db03bActual.add(db03Key(card.id,market,f.key,e.value,e.source,e.db03Kind));
+                      }
                       const newRefs=f.measurements.filter(e=>e.recoveredB6703===true);
                       if(newRefs.length){
                         assert.ok(!variant.has(f.key)&&!measured.has(f.key)&&!f.primary&&!f.references.length);
@@ -185,6 +217,9 @@ jobs:
                 assert.deepEqual(counts,expected);
                 assert.deepEqual(db03Actual,expectedDB03);
                 assert.equal(db03Cells.size,368);
+                assert.deepEqual(db03bActual,expectedDB03B);
+                assert.deepEqual(db03bCells,expectedDB03BCells);
+                fs.writeFileSync(path.join(out,lang+'-DB03B-recovery.json'),JSON.stringify({references:db03bActual.size,recoveredCells:db03bCells.size},null,2));
                 fs.writeFileSync(path.join(out,lang+'-DB03-recovery.json'),JSON.stringify({references:db03Actual.size,recoveredCells:db03Cells.size},null,2));
                 assert.equal(audit.length,441);
                 fs.writeFileSync(path.join(out,lang+'-coverage.json'),JSON.stringify(audit,null,2));
@@ -257,6 +292,18 @@ jobs:
                     await toggle.check();
                     await saved.first().waitFor({state:'visible'});
                     assert.ok((await saved.first().locator('.pg-cts-status').textContent()).includes(lang==='de'?'regionale Gültigkeit unbestätigt':'local applicability unconfirmed'));
+                    if(!wasChecked)await toggle.uncheck();
+                  }
+                  const fresh=panel.locator('[data-db03b-recovered]');
+                  const expectedFresh=expectedFields.reduce((n,f)=>n+f.references.filter(e=>e.db03bRecovered===true).length,0);
+                  assert.equal(await fresh.count(),expectedFresh);
+                  if(expectedFresh){
+                    const toggle=panel.locator('.pg-cts-toggle input');
+                    const wasChecked=await toggle.isChecked();
+                    await toggle.check();
+                    await fresh.first().waitFor({state:'visible'});
+                    assert.ok((await fresh.first().locator('.pg-cts-status').textContent()).includes(lang==='de'?'regionale Gültigkeit unbestätigt':'local applicability unconfirmed'));
+                    assert.ok((await fresh.first().locator('.pg-cts-limit').first().textContent()).includes('2026-12-17'));
                     if(!wasChecked)await toggle.uncheck();
                   }
                   await dialog.screenshot({path:path.join(out,lang+'-'+brand+'.png')});
