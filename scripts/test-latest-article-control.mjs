@@ -1,7 +1,10 @@
+import generatedRegistry from "../functions/_lib/latest-article-register.generated.js";
 import assert from "node:assert/strict";
 import registry from "../functions/_lib/latest-article-register.json" with { type: "json" };
 import { articleInventory, articleAlertCounts } from "../functions/_lib/latest-article-control.js";
 import { onRequest } from "../functions/admin/latest-articles.js";
+
+assert.deepEqual(generatedRegistry, registry, "Article registers are out of sync");
 
 const rows = articleInventory("2026-12-17");
 assert.equal(rows.length, 12);
