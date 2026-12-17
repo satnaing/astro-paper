@@ -2533,15 +2533,26 @@ const pgSideItems: {
                                             class="pg-market-price"
                                             data-market={m.id}
                                             data-gc07-cash={
-                                              range && range.status !== "Research hold"
-                                                ? money(range.median, range.currency)
+                                              range &&
+                                              range.status !== "Research hold"
+                                                ? money(
+                                                    range.median,
+                                                    range.currency
+                                                  )
                                                 : undefined
                                             }
                                             data-gc07-range={
-                                              range && range.status !== "Research hold"
-                                                ? money(range.low, range.currency) +
+                                              range &&
+                                              range.status !== "Research hold"
+                                                ? money(
+                                                    range.low,
+                                                    range.currency
+                                                  ) +
                                                   " – " +
-                                                  money(range.high, range.currency)
+                                                  money(
+                                                    range.high,
+                                                    range.currency
+                                                  )
                                                 : undefined
                                             }
                                             hidden={m.id !== "US"}
