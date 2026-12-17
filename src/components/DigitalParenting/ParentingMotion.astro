@@ -5,12 +5,14 @@ import { resolve } from "node:path";
 type Language = "en" | "de";
 type Film = {
   id: string;
-  title: Record<Language, string>;
+  title: Partial<Record<Language, string>>;
+  language?: Language;
+  preview?: boolean;
   file: string;
   durationSeconds: number;
   poster?: string;
   captions?: Partial<Record<Language, string>>;
-  transcript: Record<Language, string>;
+  transcript?: Partial<Record<Language, string>>;
   social?: Partial<
     Record<"youtube" | "instagram" | "facebook" | "tiktok", string>
   >;
@@ -44,23 +46,34 @@ const social = (p: Platform, raw: unknown) => {
     return undefined;
   }
 };
+// Keep the English and German releases independent. A preview is explicitly
+// labelled until the matching caption file and transcript are ready.
+const hasAccessibility = (film: Film, language: Language) =>
+  Boolean(film.transcript?.[language]) &&
+  localAsset(film.captions?.[language], "vtt");
+const visibleFilm = (film: Film) => {
+  if (
+    !Number.isFinite(film.durationSeconds) ||
+    film.durationSeconds < 60 ||
+    film.durationSeconds > 90 ||
+    !localAsset(film.file, "mp4|webm") ||
+    !film.title?.[lang] ||
+    (film.language && film.language !== lang)
+  ) {
+    return false;
+  }
+  if (film.preview === true) return film.language === lang;
+  if (film.language) return hasAccessibility(film, lang);
+  // Existing bilingual entries retain the original accessibility gate.
+  return (
+    Boolean(film.title?.en && film.title?.de) &&
+    hasAccessibility(film, "en") &&
+    hasAccessibility(film, "de")
+  );
+};
 const themes = manifest.themes.map(theme => ({
   ...theme,
-  films: (theme.films as Film[]).filter(
-    film =>
-      Number.isFinite(film.durationSeconds) &&
-      film.durationSeconds >= 60 &&
-      film.durationSeconds <= 75 &&
-      localAsset(film.file, "mp4|webm") &&
-      Boolean(
-        film.title?.en &&
-        film.title?.de &&
-        film.transcript?.en &&
-        film.transcript?.de
-      ) &&
-      localAsset(film.captions?.en, "vtt") &&
-      localAsset(film.captions?.de, "vtt")
-  ),
+  films: (theme.films as Film[]).filter(visibleFilm),
 }));
 ---
 
@@ -76,7 +89,7 @@ const themes = manifest.themes.map(theme => ({
       >
         Motion in Action
       </h2>
-    </div><span class="dp-duration">60–75 {t("seconds", "Sekunden")}</span>
+    </div><span class="dp-duration">60–90 {t("seconds", "Sekunden")}</span>
   </div>
   <p>
     {
@@ -122,6 +135,16 @@ const themes = manifest.themes.map(theme => ({
             {theme.films.map(f => (
               <article data-dp-film={f.id} class="dp-film">
                 <h3>{f.title[lang]}</h3>
+                {f.preview === true && (
+                  <p class="dp-badge">
+                    {hasAccessibility(f, lang)
+                      ? t("English preview", "Deutsche Vorschau")
+                      : t(
+                          "English preview · captions and transcript pending",
+                          "Deutsche Vorschau · Untertitel und Transkript folgen"
+                        )}
+                  </p>
+                )}
                 <video
                   controls
                   playsinline
@@ -137,28 +160,32 @@ const themes = manifest.themes.map(theme => ({
                     src={f.file}
                     type={f.file.endsWith(".webm") ? "video/webm" : "video/mp4"}
                   />
-                  {(["en", "de"] as const).map(l => (
-                    <track
-                      kind="captions"
-                      srclang={l}
-                      label={l === "de" ? "Deutsch" : "English"}
-                      src={f.captions?.[l]}
-                      default={l === lang}
-                    />
-                  ))}
+                  {(["en", "de"] as const)
+                    .filter(l => localAsset(f.captions?.[l], "vtt"))
+                    .map(l => (
+                      <track
+                        kind="captions"
+                        srclang={l}
+                        label={l === "de" ? "Deutsch" : "English"}
+                        src={f.captions?.[l]}
+                        default={l === lang}
+                      />
+                    ))}
                   {t(
                     "Your browser does not support this video.",
                     "Ihr Browser unterstützt dieses Video nicht."
                   )}
                 </video>
-                <details class="dp-reading" data-dp-reading>
-                  <summary>
-                    {t("Read transcript", "Transkript lesen")} ›
-                  </summary>
-                  <div class="dp-reading-content">
-                    <p>{f.transcript[lang]}</p>
-                  </div>
-                </details>
+                {f.transcript?.[lang] && (
+                  <details class="dp-reading" data-dp-reading>
+                    <summary>
+                      {t("Read transcript", "Transkript lesen")} ›
+                    </summary>
+                    <div class="dp-reading-content">
+                      <p>{f.transcript?.[lang]}</p>
+                    </div>
+                  </details>
+                )}
                 <div class="dp-social-links">
                   {(Object.keys(hosts) as Platform[]).map(p => {
                     const href = social(p, f.social?.[p]);
