@@ -56,8 +56,8 @@ const dgWords: Record<string, string> = {
   "Plain-language explanations": "Erklärungen in einfacher Sprache",
   "Watch and Learn": "Ansehen und lernen",
   "(DECODE · Watch & Learn)": "(DECODE · Ansehen & Lernen)",
-  "Watch short explainers, demonstrations and expert-led visual guidance.":
-    "Sehen Sie kurze Erklärvideos, Vorführungen und anschauliche fachliche Anleitungen.",
+  "Explore short explainers, demonstrations and visual guidance. Video availability varies by topic.":
+    "Entdecken Sie kurze Erklärvideos, Vorführungen und visuelle Anleitungen. Die Videoverfügbarkeit variiert je nach Thema.",
   "Short explainer videos": "Kurze Erklärvideos",
   "Demos and tutorials": "Demos und Anleitungen",
   "Topic and skill playlists": "Wiedergabelisten zu Themen und Fähigkeiten",
@@ -144,15 +144,21 @@ const applicantTrainingUrl: string = "";
 
         <aside class="dg-guide" aria-label={dgT("ONOCRA guide note")}>
           <div class="dg-guide-mark" aria-hidden="true">
-            <img
-              class="dg-guide-pelican"
-              src="/guides/pelican-guide.png"
-              alt=""
-              width="821"
-              height="708"
-              loading="eager"
-              decoding="async"
-            />
+            <picture style="display: contents">
+              <source
+                srcset="/guides/pelican-guide.png.onocra-optimized.webp"
+                type="image/webp"
+              />
+              <img
+                class="dg-guide-pelican"
+                src="/guides/pelican-guide.png"
+                alt=""
+                width="821"
+                height="708"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </div>
           <div class="dg-guide-copy">
             <strong class="dg-guide-kicker">{dgT("YOUR ONOCRA GUIDE")}</strong>
@@ -359,7 +365,7 @@ const applicantTrainingUrl: string = "";
                 <span class="dg-card-desc"
                   >{
                     dgT(
-                      "Watch short explainers, demonstrations and expert-led visual guidance."
+                      "Explore short explainers, demonstrations and visual guidance. Video availability varies by topic."
                     )
                   }</span
                 >
@@ -598,7 +604,8 @@ const applicantTrainingUrl: string = "";
               : `${labels[selected.value]} selected. Continue to Step 2.`
             : "";
     };
-    const requested = new URLSearchParams(window.location.search).get("zone");
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("zone") ?? params.get("dg-zone");
     if (requested && Object.prototype.hasOwnProperty.call(labels, requested))
       radios.forEach(r => {
         r.checked = r.value === requested;

@@ -122,8 +122,8 @@ const dgWords: Record<string, string> = {
   "Technology area": "Technologiebereich",
   "What would you like to watch and learn about?":
     "Worüber möchten Sie Videos ansehen und lernen?",
-  "Choose the technology area for demonstrations, explainers and visual guidance.":
-    "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen.",
+  "Choose the technology area for demonstrations, explainers and visual guidance. Video availability varies by topic.":
+    "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen. Die Videoverfügbarkeit variiert je nach Thema.",
   "Choose a technology area": "Technologiebereich wählen",
   "Back to Step 1": "Zurück zu Schritt 1",
   "Continue to Step 3": "Weiter zu Schritt 3",
@@ -227,15 +227,21 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 
         <aside class="dg-guide" aria-label={dgT("ONOCRA guide note")}>
           <div class="dg-guide-mark" aria-hidden="true">
-            <img
-              class="dg-guide-pelican"
-              src="/guides/pelican-guide.png"
-              alt=""
-              width="821"
-              height="708"
-              loading="eager"
-              decoding="async"
-            />
+            <picture style="display: contents">
+              <source
+                srcset="/guides/pelican-guide.png.onocra-optimized.webp"
+                type="image/webp"
+              />
+              <img
+                class="dg-guide-pelican"
+                src="/guides/pelican-guide.png"
+                alt=""
+                width="821"
+                height="708"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </div>
           <div class="dg-guide-copy">
             <strong class="dg-guide-kicker">{dgT("YOUR ONOCRA GUIDE")}</strong>
@@ -331,7 +337,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
           <p id="dg-area-intro">
             {
               dgT(
-                "Choose the technology area for demonstrations, explainers and visual guidance."
+                "Choose the technology area for demonstrations, explainers and visual guidance. Video availability varies by topic."
               )
             }
           </p>
@@ -554,7 +560,7 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
       label: "Watch and Learn",
       heading: "What would you like to watch and learn about?",
       intro:
-        "Choose the technology area for demonstrations, explainers and visual guidance.",
+        "Choose the technology area for demonstrations, explainers and visual guidance. Video availability varies by topic.",
       guide:
         "Choose the area you want to see explained or demonstrated. I’ll guide you to the right visual learning route.",
       areas: EIGHT_TECH_AREAS,
@@ -637,8 +643,8 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
       "Technology area": "Technologiebereich",
       "What would you like to watch and learn about?":
         "Worüber möchten Sie Videos ansehen und lernen?",
-      "Choose the technology area for demonstrations, explainers and visual guidance.":
-        "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen.",
+      "Choose the technology area for demonstrations, explainers and visual guidance. Video availability varies by topic.":
+        "Wählen Sie einen Technologiebereich für Vorführungen, Erklärungen und anschauliche Anleitungen. Die Videoverfügbarkeit variiert je nach Thema.",
       "Continue to Step 3": "Weiter zu Schritt 3",
       Phones: "Smartphones",
       Tablets: "Tablets",
