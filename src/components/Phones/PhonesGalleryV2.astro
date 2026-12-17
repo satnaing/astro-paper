@@ -1,4 +1,5 @@
 ---
+import gc07Pricing from "@/data/phones/gc07IndicativePricing.json";
 // PH-F01-R2: compact specifications, cross-brand advancement and caring guidance.
 // PH-F01: compact gallery, descriptive CTS panel and indicative historical pricing.
 // V5.6: six-brand cinema with final-frame covers and replay.
@@ -162,6 +163,10 @@ const kindLabel = (r: GalleryRow) =>
       : r.kind === "local-single-source"
         ? "Single seller · indicative"
         : "Estimated overseas equivalent · conditional";
+const gc07Range = (d: Device, market: Market) =>
+  gc07Pricing.find(
+    r => r.modelId === d.id && r.brand === d.brand && r.region === market
+  );
 const country = (id: Market) => markets.find(m => m.id === id)?.label ?? id;
 // Start with profiling and preferences; a card may carry its exact model context.
 const comparisonLink = "/phones/reviews/";
@@ -2522,6 +2527,7 @@ const pgSideItems: {
                                           first = refs[0];
                                         const initial =
                                           first?.storageGB ?? options[0];
+                                        const range = gc07Range(d, m.id);
                                         return (
                                           <div
                                             class="pg-market-price"
@@ -2570,6 +2576,16 @@ const pgSideItems: {
                                                 </div>
                                                 <span>＋</span>
                                               </summary>
+                                              {range && (
+                                                <p class="pg-micro">
+                                                  GC07 · {range.status === "Research hold"
+                                                    ? "Evidence under review"
+                                                    : money(range.low, range.currency) +
+                                                      " – " +
+                                                      money(range.high, range.currency)}
+                                                  {" · Model-level guidance; not a live offer"}
+                                                </p>
+                                              )}
                                               <label class="pg-storage">
                                                 Storage for price evidence
                                                 <select
