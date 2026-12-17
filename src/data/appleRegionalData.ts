@@ -124,7 +124,8 @@ export const appleRegionalData: Record<string, ModelResearch> = {
         scope: "Shared manufacturer model description",
       },
       batteryLife: {
-        value: "Up to 31 hours inner-display or 44 hours outer-display video playback",
+        value:
+          "Up to 31 hours inner-display or 44 hours outer-display video playback",
         source: "https://www.apple.com/iphone-duo/specs/",
         checkedAt: "2026-12-18",
         confidence: "high",
