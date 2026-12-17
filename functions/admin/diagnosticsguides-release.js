@@ -1,3 +1,4 @@
+import { adminNavigation } from "../_lib/admin-navigation.js";
 import { buildEditorialInventory, editorialRevision, sessionFor } from "./diagnosticsguides.js";
 import { snapshot, POLICY as QUALITY_POLICY } from "./diagnosticsguides-quality.js";
 
@@ -62,7 +63,7 @@ async function readForm(request){
 }
 function page(body){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>D&amp;G Release Control | ONOCRA</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#20362c;font:15px/1.6 system-ui,sans-serif}header{background:#123529;color:white;border-bottom:3px solid #b38c43;padding:20px 5%;font:700 23px Georgia,serif}main{max-width:1100px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}section{background:white;border:1px solid #d9e4dc;border-radius:12px;padding:20px;margin:16px 0}a{color:#194c3a}label{display:grid;gap:5px;margin:12px 0}textarea,select,button{font:inherit;padding:9px;border:1px solid #899b90;border-radius:6px;max-width:100%}button{background:#194c3a;color:white;cursor:pointer}code,li,p{overflow-wrap:anywhere}li{margin:12px 0}small{color:#53685d}
-</style></head><body><header>ONOCRA.TECH · Private Release Control</header><main><nav><a href="/admin/diagnosticsguides">Central inventory</a> · <a href="/admin/reviews">Reviews administration</a></nav>${body}</main></body></html>`;}
+</style></head><body><header>ONOCRA.TECH · Private Release Control</header><main>${adminNavigation("dg", true)}${body}</main></body></html>`;}
 const msg=(title,detail,status)=>response(page(`<h1>${esc(title)}</h1><p>${esc(detail)}</p>`),status);
 
 async function show(db,row,url,session,revision,quality,event,state,env){

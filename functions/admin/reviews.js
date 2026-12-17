@@ -6,6 +6,8 @@
 // V1.1: same-origin form submissions preserve Origin; cross-origin checks remain strict.
 // V1.2: subscription configuration and aggregate delivery monitoring. No email sending from admin; no automatic award declaration.
 
+import { adminNavigation } from "../_lib/admin-navigation.js";
+
 const ROUTE = '/admin/reviews';
 const HOST = 'onocra.com';
 const ROUND = 'opening-2026-12-a1-s1';
@@ -77,10 +79,10 @@ button,.button{font:inherit;font-weight:600;border:1px solid var(--green);paddin
 @media(max-width:600px){main{padding:16px 10px}section{padding:14px}h1{font-size:26px}.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
 `;
 function page(title,body,session) {
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+esc(title)+' | ONOCRA.Tech</title><style>'+css+'</style></head><body><header><div><div class="brand">ONOCRA.TECH</div><small>Private editorial administration · Beyond innovation. Towards inclusion.</small></div>'+(session?'<form method="post" action="'+ROUTE+'">'+hidden('action','logout')+hidden('csrf',session.csrf)+'<button>Sign out</button></form>':'')+'</header><main>'+body+'<footer>ONOCRA.Tech · Confidential operational workspace · Version 1.1</footer></main></body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+esc(title)+' | ONOCRA.Tech</title><style>'+css+'</style></head><body><header><div><div class="brand">ONOCRA.TECH</div><small>Private editorial administration · Beyond innovation. Towards inclusion.</small></div>'+(session?'<form method="post" action="'+ROUTE+'">'+hidden('action','logout')+hidden('csrf',session.csrf)+'<button>Sign out</button></form>':'')+'</header><main>'+(session?adminNavigation('reviews'):'')+body+'<footer>ONOCRA.Tech · Confidential operational workspace · Version 1.1</footer></main></body></html>';
 }
 function login(message='',status=200) {
-  return response(page('Administrator sign-in','<section class="login"><span class="badge">RESTRICTED ACCESS</span><h1>Reviews administration</h1><p>Sign in using the private ONOCRA administrator password.</p>'+(message?'<p class="notice">'+esc(message)+'</p>':'')+'<form method="post" action="'+ROUTE+'">'+hidden('action','login')+'<label for="password">Administrator password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button>Sign in</button></form><p class="muted">Authorised editorial personnel only.</p></section>'),status);
+  return response(page('Administrator sign-in','<section class="login"><span class="badge">RESTRICTED ACCESS</span><h1>ONOCRA administration</h1><p>Sign in using the private ONOCRA administrator password.</p>'+(message?'<p class="notice">'+esc(message)+'</p>':'')+'<form method="post" action="'+ROUTE+'">'+hidden('action','login')+'<label for="password">Administrator password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button>Sign in</button></form><p class="muted">Authorised editorial personnel only.</p></section>'),status);
 }
 async function readForm(req) {
   if(!/^application\/x-www-form-urlencoded(?:;|$)/i.test(req.headers.get('Content-Type')||'')) throw Error('type');
@@ -107,7 +109,7 @@ async function loginPost(req,db,password,form) {
     q(db,'DELETE FROM review_admin_login_limits WHERE window_start<?',window-1800),
     q(db,'INSERT INTO review_admin_sessions(token_hash,csrf,expires_at) VALUES(?,?,?)',key,csrf,now+SESSION_SECONDS)
   ]);
-  return redirect(ROUTE,cookie(token));
+  return redirect('/admin/overview',cookie(token));
 }
 async function sessionFor(req,db,password) {
   const token=tokenFrom(req); if(!token)return null;
@@ -255,7 +257,7 @@ async function mutate(db,form,password) {
 // V11: computer moderation stays isolated from phones and subscriptions.
 const computerActive="NOT EXISTS (SELECT 1 FROM computer_review_admin_exclusions x WHERE x.feedback_id=f.id)";
 const computerLink=(round='',extra='')=>ROUTE+'?section=computers'+(round?'&round='+encodeURIComponent(round):'')+extra;
-const sectionNav=selected=>'<nav aria-label="Review programmes"><a href="'+ROUTE+'"'+(selected==='phones'?' aria-current="page"':'')+'>Phones reviews</a><a href="'+computerLink()+'"'+(selected==='computers'?' aria-current="page"':'')+'>Computers &amp; laptops reviews</a><a href="/admin/notifications" class="button">Subscriber Notifications</a><a href="/admin/diagnosticsguides" class="button">D&amp;G Administration</a></nav>';
+const sectionNav=selected=>'<nav aria-label="Review programmes"><a href="'+ROUTE+'"'+(selected==='phones'?' aria-current="page"':'')+'>Phones reviews</a><a href="'+computerLink()+'"'+(selected==='computers'?' aria-current="page"':'')+'>Computers &amp; laptops reviews</a></nav>';
 function computerNames(env,round){
   const names=new Map([['unsure','Not sure']]);
   if(round===env.COMPUTER_REVIEW_ROUND){try{const entries=JSON.parse(env.COMPUTER_REVIEW_NOMINEES||'[]');if(Array.isArray(entries))for(const n of entries)if(n&&typeof n.id==='string'&&typeof n.name==='string'&&n.id!=='unsure')names.set(n.id,n.name);}catch{}}

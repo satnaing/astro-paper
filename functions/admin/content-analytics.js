@@ -1,3 +1,4 @@
+import { adminNavigation } from "../_lib/admin-navigation.js";
 import { adminSessionFor, AREAS, CATALOG, collectionEnabled, countryCode, EVENTS, LANGUAGES, MIN_REPORT_COUNT, ORIGIN, regionalGroup } from "../_lib/content-analytics.js";
 const ROUTE = "/admin/content-analytics";
 const headers = {
@@ -18,7 +19,7 @@ function table(title, pairs) {
   const rows = visible.map(([label, n]) => `<tr><td>${esc(label)}</td><td>${esc(count(n))}</td></tr>`).join("");
   return `<section><h2>${esc(title)}</h2><div class="scroll"><table><thead><tr><th>Category</th><th>Interactions</th></tr></thead><tbody>${rows || '<tr><td colspan="2">No reportable activity.</td></tr>'}</tbody></table></div></section>`;
 }
-const navigation = '<nav><a href="/admin/reviews">Reviews administration</a><a href="/admin/diagnosticsguides">D&amp;G editorial inventory</a></nav>';
+const navigation = adminNavigation("analytics");
 const windowDays = ["1", "7", "30", "90", "365"];
 function filters(url) {
   const p = url.searchParams;
@@ -61,7 +62,7 @@ export async function onRequest({ request, env }) {
     if (!await adminSessionFor(request, env)) return response('<h1>Private administration</h1><p><a href="/admin/reviews">Sign in through Reviews administration.</a></p>', 401);
     const state = collectionEnabled(env) ? "Enabled by configuration" : "Disabled — activation held";
     const heading = navigation + `<h1>Regional Content Analytics</h1><p>RA-V1.0 · Aggregate event counts, not unique visitors. No individual profiles. Country is indicative; time windows use UTC.</p><section><strong>Collection: ${esc(state)}</strong><p>Only approved content IDs and event types are accepted. Browser instrumentation, consent integration and activation are separate steps.</p></section>`;
-    if (!env.CONTENT_ANALYTICS_DB) return response(heading + "<section><h2>Database setup pending</h2><p>Bind the dedicated CONTENT_ANALYTICS_DB and apply the RA-V1.0 schema. No analytics are collected.</p></section>", 503);
+    if (!env.CONTENT_ANALYTICS_DB) return response(heading + "<section><h2>Database setup pending</h2><p>The active deployment cannot see the dedicated <code>CONTENT_ANALYTICS_DB</code> binding. If the database and schema already exist, verify that the binding is saved for Production on the ONOCRA Pages project and redeploy. Do not change <code>REVIEW_DB</code>. Collection remains unavailable.</p></section>", 503);
     const f = filters(url);
     let rows;
     try { rows = await report(env.CONTENT_ANALYTICS_DB, f); }
