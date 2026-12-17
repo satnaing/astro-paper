@@ -134,7 +134,7 @@ const t = (en: string, de: string) => (locale === "de" ? de : en);
       <div data-safety-text></div><a
         class="oc-eng-primary"
         data-safety-archive
-        href="/guides/step-4/?zone=read-learn&area=digital-security"
+        href="/guides/step-3/?zone=read-learn&area=digital-security"
         data-astro-reload
         >{
           t(
@@ -363,7 +363,7 @@ const t = (en: string, de: string) => (locale === "de" ? de : en);
     const tr = (en, de) => (lang() === "de" ? de : en);
     const route = p => (lang() === "de" ? "/de" : "") + p;
     const archive = () =>
-      route("/guides/step-4/?zone=read-learn&area=digital-security");
+      route("/guides/step-3/?zone=read-learn&area=digital-security");
     const set = (el, key, v) => {
       if (el && el.getAttribute(key) !== v) el.setAttribute(key, v);
     };

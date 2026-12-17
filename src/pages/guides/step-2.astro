@@ -420,6 +420,10 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
 </Layout>
 
 <script>
+  import {
+    resolveJourneyContext,
+    persistJourneyContext,
+  } from "@/lib/diagnosticsguides/journeyContext.mjs";
   import { eligibleReservationIds } from "@/lib/diagnosticsguides/institutionalReservations.mjs";
   type AreaOption = {
     id: string;
@@ -698,19 +702,16 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
     const backLink = page.querySelector<HTMLAnchorElement>("#dg-back-link")!;
 
     const params = new URLSearchParams(window.location.search);
-    let zone = (params.get("zone") ?? params.get("dg-zone")) || "";
-    let storedZone = "";
-    let storedArea = "";
-    try {
-      storedZone = sessionStorage.getItem("onocra-dg-zone") || "";
-      storedArea = sessionStorage.getItem("onocra-dg-area") || "";
-    } catch {
-      /* URL navigation still works when storage is unavailable. */
+    const context = resolveJourneyContext(params, {
+      getItem: (key: string) => sessionStorage.getItem(key),
+    });
+    const zone = context.zone;
+    if (!Object.prototype.hasOwnProperty.call(ZONE_CONFIG, zone)) {
+      window.location.replace(
+        page.getAttribute("data-step1-path") || "/guides/"
+      );
+      return;
     }
-
-    zone = zone || storedZone || "quick-help";
-    if (!Object.prototype.hasOwnProperty.call(ZONE_CONFIG, zone))
-      zone = "quick-help";
     const config = ZONE_CONFIG[zone];
     const familyLearning = page.querySelector<HTMLElement>(
       "#dg-family-learning"
@@ -749,26 +750,16 @@ const step3Path = getRelativeLocaleUrl(locale, "guides/step-3");
       if (rail) rail.hidden = !railPresent;
       layout?.classList.toggle("has-institutional-rail", railPresent);
     }
-    const candidate =
-      (params.get("area") ?? params.get("dg-area")) ||
-      (storedZone === zone ? storedArea : "");
+    const candidate = context.area;
     const savedArea = config.areas.some(item => item.id === candidate)
       ? candidate
       : "";
 
     const persistSelection = (area: string): void => {
       try {
-        const changed =
-          sessionStorage.getItem("onocra-dg-zone") !== zone ||
-          sessionStorage.getItem("onocra-dg-area") !== area;
-        sessionStorage.setItem("onocra-dg-zone", zone);
-        sessionStorage.setItem("onocra-dg-area", area);
-        if (changed) {
-          sessionStorage.removeItem("onocra-dg-category");
-          sessionStorage.removeItem("onocra-dg-issue");
-        }
+        persistJourneyContext(sessionStorage, { zone, area });
       } catch {
-        /* The destination URL carries the selection independently. */
+        /* URL navigation remains available. */
       }
     };
 
