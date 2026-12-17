@@ -1,3 +1,4 @@
+// Generated from latest-article-register.json; do not edit.
 export default {
   version: "LFA-V1.0",
   registeredOn: "2026-12-17",
