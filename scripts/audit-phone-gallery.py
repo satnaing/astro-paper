@@ -87,6 +87,7 @@ def main():
     ap.add_argument("--html", type=Path, default=Path("dist/phones/gallery/index.html"))
     ap.add_argument("--database", type=Path, default=Path("src/data/phones/ONOCRA_CTS_V2_Candidate.json"))
     ap.add_argument("--out", type=Path, default=Path("gallery-audit"))
+    ap.add_argument("--archive", type=Path, default=Path("src/data/phones/galleryArchivedPricingDB04.json"))
     ap.add_argument("--database-only", action="store_true")
     args = ap.parse_args()
     data = json.loads(args.database.read_text(encoding="utf-8"))
@@ -151,6 +152,12 @@ def main():
                 f"unexpected={sorted(set(parser.cards)-set(models))}"
             )
         rows, prices = [], []
+        archive = defaultdict(list)
+        if args.archive.exists():
+            for record in json.loads(args.archive.read_text(encoding="utf-8")):
+                archive[(record["modelId"], record["market"])].append(record)
+        archive_cells = 0
+        archive_rows = 0
         for model, card in parser.cards.items():
             if card["brand"] != models[model]["brand"] or set(card["cts"]) != set(MARKETS):
                 raise ValueError(f"Gallery brand or market mismatch: {model}")
@@ -227,10 +234,25 @@ def main():
                             "supplemental_candidates_all_scopes": supplements[(model, field["key"])],
                         })
                 p = card["prices"][market]
+                archived = [x for x in p if x["reference_kind"] == "gallery-archived"]
+                if archived:
+                    if len(archived) != len(p):
+                        raise ValueError(f"Archived references must not replace validated rows: {model}/{market}")
+                    expected = sorted((str(r["storageGB"]), float(r["amount"]), r["recordedOn"])
+                                      for r in archive[(model, market)])
+                    actual = sorted((r["storage"], float(r["midpoint"]), r["checked_on"])
+                                    for r in archived)
+                    if actual != expected or any(not r["range"] for r in archived):
+                        raise ValueError(f"Archive price mismatch: {model}/{market}")
+                    archive_cells += 1
+                    archive_rows += len(archived)
+                elif archive.get((model, market)) and not p:
+                    raise ValueError(f"Missing mapped archive reference: {model}/{market}")
                 prices.append({
                     "brand": card["brand"], "model": model, "market": market,
                     "condition": card["condition"],
-                    "status": "indicative_reference" if p else "missing",
+                    "status": ("archived_indicative_reference" if archived else
+                               "indicative_reference" if p else "missing"),
                     "reference_count": len(p),
                     "storage_options": " | ".join(x["storage"] for x in p),
                     "ranges": " | ".join(x["range"] for x in p),
@@ -283,6 +305,8 @@ def main():
                 for group in GROUPS
             },
             "price_status_counts": dict(Counter(r["status"] for r in prices)),
+            "archived_price_cells": archive_cells,
+            "archived_price_configurations": archive_rows,
             "descriptive_cells": sum(r["lane"] == "description" for r in rows),
             "descriptive_missing": sum(r["lane"] == "description" and r["status"] == "missing" for r in rows),
             "measured_cells": sum(r["lane"] == "independent_test" for r in rows),
