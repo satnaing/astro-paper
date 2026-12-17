@@ -5,6 +5,9 @@ on:
     paths:
       - "functions/_lib/admin-navigation.js"
       - "functions/admin/overview.js"
+      - "functions/admin/latest-articles.js"
+      - "functions/_lib/latest-article-*"
+      - "scripts/test-latest-article-control.mjs"
       - "functions/admin/reviews.js"
       - "functions/admin/notifications.js"
       - "functions/admin/diagnosticsguides*.js"
@@ -30,3 +33,4 @@ jobs:
           node-version: "24"
       - run: node scripts/test-content-analytics.mjs
       - run: node scripts/test-admin-navigation.mjs
+      - run: node scripts/test-latest-article-control.mjs
