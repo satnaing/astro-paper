@@ -24,6 +24,10 @@ import { resolvePhoneId } from "@/data/phoneSelectionV19";
 import { gallerySavedEvidenceDB03 } from "@/lib/gallerySavedEvidenceDB03";
 import { galleryResearchDB03B } from "@/lib/galleryResearchDB03B";
 import { galleryResearchDB03C } from "@/lib/galleryResearchDB03C";
+import {
+  galleryArchivedPricingDB04,
+  type GalleryArchiveRow,
+} from "@/lib/galleryArchivedPricingDB04";
 import { B52_GL_SCHEMA, B52_VM_SCHEMA } from "@/lib/scoreAssessmentB52";
 import { samsungReference, samsungField } from "@/lib/samsungEvidenceBridge";
 import { applePhones } from "@/data/applePhones";
@@ -129,6 +133,20 @@ const pricesFor = (d: Device, market: Market) =>
   getB44PriceRows(priceSelection(d, market), today);
 const optionsFor = (d: Device, market: Market) =>
   getB44StorageOptions(priceSelection(d, market), today);
+// The fallback is for gallery reading only. Existing B44 and buyer gates are unchanged.
+type GalleryRow = Row | GalleryArchiveRow;
+const galleryPricesFor = (d: Device, market: Market): GalleryRow[] => {
+  const refs = pricesFor(d, market);
+  if (refs.length) return refs;
+  return galleryArchivedPricingDB04(
+    d.id,
+    d.brand,
+    d.year,
+    market,
+    trackFor(d),
+    today
+  ).filter(r => optionsFor(d, market).includes(r.storageGB));
+};
 const fresh = (r: Row) => isB44PriceFresh(r, today);
 const money = (value: number, currency: string) =>
   new Intl.NumberFormat("en", { style: "currency", currency }).format(value);
@@ -136,12 +154,14 @@ const indicativeRange = (amount: number, currency: string) =>
   money(amount * 0.85, currency) + " – " + money(amount * 1.15, currency);
 const storage = (gb: number) =>
   gb >= 1024 && gb % 1024 === 0 ? gb / 1024 + " TB" : gb + " GB";
-const kindLabel = (r: Row) =>
-  r.kind === "manufacturer-new"
-    ? "Manufacturer · dated reference"
-    : r.kind === "local-single-source"
-      ? "Single seller · indicative"
-      : "Estimated overseas equivalent · conditional";
+const kindLabel = (r: GalleryRow) =>
+  r.kind === "gallery-archived"
+    ? "Archived seller estimate · not rechecked"
+    : r.kind === "manufacturer-new"
+      ? "Manufacturer · dated reference"
+      : r.kind === "local-single-source"
+        ? "Single seller · indicative"
+        : "Estimated overseas equivalent · conditional";
 const country = (id: Market) => markets.find(m => m.id === id)?.label ?? id;
 // Start with profiling and preferences; a card may carry its exact model context.
 const comparisonLink = "/phones/reviews/";
@@ -2325,6 +2345,7 @@ const pgSideItems: {
                         <div class="pg-grid">
                           {shelf.items.map((d, i) => {
                             const candidates = imagePaths(d);
+                            const usPrice = galleryPricesFor(d, "US")[0];
                             return (
                               <article
                                 class="pg-card"
@@ -2421,26 +2442,28 @@ const pgSideItems: {
                                       class="pg-card-price"
                                       data-price-display
                                       title={
-                                        pricesFor(d, "US")[0]
+                                        usPrice
                                           ? "Indicative range: " +
                                             indicativeRange(
-                                              pricesFor(d, "US")[0].amount,
-                                              pricesFor(d, "US")[0].currency
+                                              usPrice.amount,
+                                              usPrice.currency
                                             ) +
                                             " · Midpoint used for guidance; not a live offer. Open for evidence."
                                           : "View price evidence in specifications"
                                       }
                                     >
-                                      {pricesFor(d, "US")[0] ? (
+                                      {usPrice ? (
                                         <>
                                           <strong data-price-mean>
                                             {money(
-                                              pricesFor(d, "US")[0].amount,
-                                              pricesFor(d, "US")[0].currency
+                                              usPrice.amount,
+                                              usPrice.currency
                                             )}
                                           </strong>
                                           <span class="pg-price-label">
-                                            Indicative Price{" "}
+                                            {usPrice.kind === "gallery-archived"
+                                              ? "Dated estimate"
+                                              : "Indicative Price"}{" "}
                                             <span aria-hidden="true">ⓘ</span>
                                           </span>
                                         </>
@@ -2487,7 +2510,7 @@ const pgSideItems: {
                                     </p>
                                     <div class="pg-price-evidence">
                                       {markets.map(m => {
-                                        const refs = pricesFor(d, m.id),
+                                        const refs = galleryPricesFor(d, m.id),
                                           options = optionsFor(d, m.id),
                                           first = refs[0];
                                         const initial =
@@ -2505,9 +2528,14 @@ const pgSideItems: {
                                               <summary>
                                                 <div>
                                                   <span class="pg-micro">
-                                                    {shelf.id === "new"
-                                                      ? "New · manufacturer"
-                                                      : "Refurbished · reference"}
+                                                    {first?.kind ===
+                                                    "gallery-archived"
+                                                      ? shelf.id === "new"
+                                                        ? "New · seller estimate"
+                                                        : "Refurbished · seller estimate"
+                                                      : shelf.id === "new"
+                                                        ? "New · manufacturer"
+                                                        : "Refurbished · reference"}
                                                   </span>
                                                   <strong data-price-summary>
                                                     {first
@@ -2616,10 +2644,29 @@ const pgSideItems: {
                                                     {kindLabel(r)} · {r.seller}
                                                   </small>
                                                   <small>
-                                                    {r.observedOn} (observed) ·
-                                                    checked {r.checkedOn} ·
-                                                    expires {r.validThrough}
+                                                    {r.kind ===
+                                                    "gallery-archived"
+                                                      ? "Archive recorded " +
+                                                        r.checkedOn +
+                                                        " · not independently rechecked"
+                                                      : r.observedOn +
+                                                        " (observed) · checked " +
+                                                        r.checkedOn +
+                                                        " · expires " +
+                                                        r.validThrough}
                                                   </small>
+                                                  {r.kind ===
+                                                    "gallery-archived" && (
+                                                    <small>
+                                                      {r.recordedCondition ===
+                                                      "new-candidate"
+                                                        ? "Advertised new; sealed status unconfirmed."
+                                                        : "Advertised condition; exact offer unconfirmed."}{" "}
+                                                      Not a manufacturer price,
+                                                      verified offer or
+                                                      multi-seller average.
+                                                    </small>
+                                                  )}
                                                   {r.grade && (
                                                     <small>
                                                       {r.grade} · {r.battery} ·{" "}
@@ -8157,6 +8204,7 @@ const pgSideItems: {
           correctTrack(card) &&
           r.dataset.observed <= safeDay() &&
           r.dataset.referenceKind !== "overseas-converted" &&
+          r.dataset.referenceKind !== "gallery-archived" &&
           Number.isFinite(Number(r.dataset.amount))
       );
     }
@@ -9543,7 +9591,13 @@ const pgSideItems: {
           display.replaceChildren();
           display.append(mean);
           if (current) {
-            const info = element("span", "pg-price-label", "Indicative Price");
+            const info = element(
+              "span",
+              "pg-price-label",
+              current.dataset.referenceKind === "gallery-archived"
+                ? "Dated estimate"
+                : "Indicative Price"
+            );
             const icon = element("span", "pg-price-info", " ⓘ");
             icon.setAttribute("aria-hidden", "true");
             info.append(icon);
@@ -9555,7 +9609,9 @@ const pgSideItems: {
               " · Midpoint used for guidance; not a live offer. Open for evidence." +
               (current.dataset.referenceKind === "overseas-converted"
                 ? " · Converted overseas reference"
-                : "")
+                : current.dataset.referenceKind === "gallery-archived"
+                  ? " · Archived seller estimate; not rechecked"
+                  : "")
             : "View price evidence in specifications";
           display.title = priceHelp;
           display.setAttribute(
