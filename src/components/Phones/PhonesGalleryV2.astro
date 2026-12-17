@@ -2532,6 +2532,29 @@ const pgSideItems: {
                                           <div
                                             class="pg-market-price"
                                             data-market={m.id}
+                                            data-gc07-cash={
+                                              range &&
+                                              range.status !== "Research hold"
+                                                ? money(
+                                                    range.median,
+                                                    range.currency
+                                                  )
+                                                : undefined
+                                            }
+                                            data-gc07-range={
+                                              range &&
+                                              range.status !== "Research hold"
+                                                ? money(
+                                                    range.low,
+                                                    range.currency
+                                                  ) +
+                                                  " – " +
+                                                  money(
+                                                    range.high,
+                                                    range.currency
+                                                  )
+                                                : undefined
+                                            }
                                             hidden={m.id !== "US"}
                                           >
                                             <details
@@ -9610,6 +9633,8 @@ const pgSideItems: {
           );
           const current = rows.find(row => !row.hidden);
           const status = "Price not verified";
+          const fallback = box.closest("[data-market]").dataset;
+          const estimate = !current && correctTrack(card) && fallback.gc07Cash;
           box.querySelector("[data-price-summary]").textContent = current
             ? current.dataset.summary
             : status;
@@ -9618,7 +9643,7 @@ const pgSideItems: {
           const mean = element(
             "strong",
             "pg-price-mean",
-            current ? current.dataset.cash : status
+            current ? current.dataset.cash : estimate || status
           );
           mean.dataset.priceMean = "";
           display.replaceChildren();
@@ -9636,6 +9661,9 @@ const pgSideItems: {
             info.append(icon);
             display.append(info);
           }
+          if (estimate) {
+            display.append(element("span", "pg-price-label", "Model estimate"));
+          }
           const priceHelp = current
             ? "Indicative range: " +
               current.dataset.range +
@@ -9645,7 +9673,11 @@ const pgSideItems: {
                 : current.dataset.referenceKind === "gallery-archived"
                   ? " · Archived seller estimate; not rechecked"
                   : "")
-            : "View price evidence in specifications";
+            : estimate
+              ? "Model-level indicative range: " +
+                fallback.gc07Range +
+                " · Dated register; storage and condition not confirmed. Not a live offer."
+              : "View price evidence in specifications";
           display.title = priceHelp;
           display.setAttribute(
             "aria-label",
