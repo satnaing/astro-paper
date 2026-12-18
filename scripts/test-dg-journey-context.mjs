@@ -129,3 +129,41 @@ assert.equal(
   }),
   5
 );
+
+// An invalid issue must not revive a previously selected topic after recovery.
+const validPrefix = {
+  zone: "watch-learn",
+  area: "tablets",
+  category: "ipad",
+};
+persistJourneyContext(storage, {
+  ...validPrefix,
+  issue: "camera-media",
+});
+persistJourneyContext(storage, validPrefix);
+assert.deepEqual(resolve(""), { ...validPrefix, issue: "" });
+
+// A complete direct entry replaces the previous journey.
+const direct = {
+  zone: "read-learn",
+  area: "phones",
+  category: "ios",
+  issue: "setup-transfer",
+};
+persistJourneyContext(storage, resolve(new URLSearchParams(direct)));
+assert.deepEqual(resolve(""), direct);
+
+// Storage failure must not prevent explicit URL navigation.
+const blockedStorage = {
+  getItem() {
+    throw new Error("Storage unavailable");
+  },
+  setItem() {
+    throw new Error("Storage unavailable");
+  },
+};
+assert.deepEqual(
+  resolveJourneyContext(new URLSearchParams(direct), blockedStorage),
+  direct
+);
+assert.equal(persistJourneyContext(blockedStorage, direct), false);
