@@ -3195,8 +3195,8 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     setText(
       "#dg-knowledge-title",
       german
-        ? "Redaktionell geprüfte Inhalte"
-        : "Editorially reviewed resources"
+        ? "Verfügbarkeit von ONOCRA-Ressourcen"
+        : "ONOCRA resource availability"
     );
     setText(
       "#dg-knowledge-copy",
@@ -3212,6 +3212,14 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
             ? "Der Ressourcenstatus ist derzeit nicht verfügbar."
             : "Resource status is currently unavailable."
     );
+    if (zone === "watch-learn") {
+      const notice = page.querySelector<HTMLElement>("#dg-knowledge-copy");
+      if (notice) {
+        notice.textContent += german
+          ? " Externe Videosuchen sind keine von ONOCRA freigegebenen Lernvideos."
+          : " External video searches are not ONOCRA-approved learning videos.";
+      }
+    }
     setHidden("#dg-knowledge-notice", false);
     // Existing first-line matrix is not an approved diagnostic pack.
     if (isQuickHelp) {
@@ -3393,6 +3401,24 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       setText(
         "#qh-watch-learn-note",
         "View planned learning pathways — courses not yet published"
+      );
+    } else if (
+      zone === "watch-learn" &&
+      ROUTE_AREAS["read-learn"].includes(area)
+    ) {
+      setLink(
+        "#qh-watch-learn",
+        target(5, { zone: "read-learn", area, category, issue })
+      );
+      setText(
+        "#qh-watch-learn-title",
+        german ? "ONOCRA Lesen und lernen" : "ONOCRA Read & Learn"
+      );
+      setText(
+        "#qh-watch-learn-note",
+        german
+          ? "Dasselbe Thema im Leseweg erkunden; die Ressourcenverfügbarkeit wird separat angezeigt."
+          : "Explore the same topic through reading; resource availability is shown separately."
       );
     } else if (
       zone !== "watch-learn" &&
