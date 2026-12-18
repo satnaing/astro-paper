@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "policy": "Content Library, Knowledge Management and Learning Architecture — V1.0",
+  "status": "baseline-pending",
+  "programmes": [
+    {
+      "id": "elderly-digital-independence",
+      "title": "Elderly Digital Security & Independence",
+      "classification": "primary",
+      "launchGate": true
+    },
+    {
+      "id": "seed-sapling",
+      "title": "Seed & Sapling — Digital Parenting",
+      "classification": "primary",
+      "launchGate": true
+    },
+    {
+      "id": "household-digital-empowerment",
+      "title": "Household Digital Security & Empowerment",
+      "classification": "primary",
+      "launchGate": true
+    },
+    {
+      "id": "catch-the-leap",
+      "title": "Catch the Leap",
+      "classification": "primary",
+      "launchGate": true
+    },
+    {
+      "id": "latest-technology-highlights",
+      "title": "Latest Technology Highlights",
+      "classification": "secondary",
+      "launchGate": false
+    }
+  ],
+  "ownership": ["onocra-original", "third-party-recommended"],
+  "routes": [
+    "quick-help",
+    "read-learn",
+    "watch-learn",
+    "peer-guidance",
+    "build-skills"
+  ],
+  "launchPolicy": {
+    "minimumPercent": 40,
+    "measure": "approved-resource-requirements",
+    "independentBy": ["programme", "ownership"],
+    "emptyBaseline": "not-assessed",
+    "qualifyingStatus": "publication-approved",
+    "requiredChecks": [
+      "editorial",
+      "quality",
+      "accessibility",
+      "rights",
+      "publication"
+    ]
+  },
+  "inventorySources": [
+    {
+      "id": "existing-document-library",
+      "path": "src/data/diagnosticsguides/library.json",
+      "role": "authoritative-existing-document-records"
+    },
+    {
+      "id": "latest-articles",
+      "path": "functions/_lib/latest-article-register.json",
+      "role": "existing-article-register"
+    }
+  ],
+  "topics": [],
+  "requirements": [],
+  "resourceMappings": []
+}
