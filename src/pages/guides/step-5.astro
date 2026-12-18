@@ -739,7 +739,11 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
 </Layout>
 
 <script>
-  import { resolveJourneyContext } from "@/lib/diagnosticsguides/journeyContext.mjs";
+  import {
+    resolveJourneyContext,
+    persistJourneyContext,
+    earliestJourneyStep,
+  } from "@/lib/diagnosticsguides/journeyContext.mjs";
   const AREA_LABELS: Record<string, string> = {
     phones: "Phones & Tablets",
     tablets: "Tablets",
@@ -2974,8 +2978,18 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
     if (validArea) backValues.area = area;
     if (validCategory) backValues.category = category;
     if (validIssue) backValues.issue = issue;
-    const backStep = !validZone ? 1 : !validArea ? 2 : !validCategory ? 3 : 4;
+    const backStep = validIssue
+      ? 4
+      : earliestJourneyStep({
+          zone: validZone,
+          area: validArea,
+          category: validCategory,
+          issue: validIssue,
+        });
     if (!validIssue) {
+      try {
+        persistJourneyContext(sessionStorage, backValues);
+      } catch {}
       window.location.replace(target(backStep, backValues));
       return;
     }
@@ -3037,9 +3051,7 @@ const dgT = (text: string) => (isGerman ? (dgWords[text] ?? text) : text);
       return;
     }
     try {
-      Object.entries(backValues).forEach(([key, value]) =>
-        sessionStorage.setItem(`onocra-dg-${key}`, value)
-      );
+      persistJourneyContext(sessionStorage, backValues);
     } catch {}
     setText("#qh-area-chip", areaLabel);
     setText("#qh-category-chip", categoryLabel);
