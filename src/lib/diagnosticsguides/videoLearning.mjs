@@ -12,10 +12,20 @@ export const VIDEO_CLASSIFICATIONS = Object.freeze([
 ]);
 
 export const FLAGSHIP_PROGRAMMES = Object.freeze([
-  "elderly-digital-security",
-  "seed-and-sapling",
+  "elderly-digital-independence",
+  "seed-sapling",
+  "household-digital-empowerment",
   "catch-the-leap",
 ]);
+
+export const SECONDARY_PROGRAMMES = Object.freeze([
+  "latest-technology-highlights",
+]);
+
+export const CONTENT_OWNERSHIP_MAP = Object.freeze({
+  onocra: "onocra-original",
+  "third-party": "third-party-recommended",
+});
 
 const hasText = value => typeof value === "string" && value.trim().length > 0;
 
