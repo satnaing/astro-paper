@@ -90,7 +90,10 @@ const hero = publicAsset(
   "/digital-parenting/family-hero.webp",
   "/seedsapling2.png"
 );
-const heroVideoPath = "/digital-parenting/Digital-Parenting.mp4";
+const heroVideoPath =
+  lang === "de"
+    ? "/digital-parenting/Digital-Parenting-DE.mp4"
+    : "/digital-parenting/Digital-Parenting.mp4";
 const heroVideo = existsSync(
   resolve(process.cwd(), "public", "." + heroVideoPath)
 )
