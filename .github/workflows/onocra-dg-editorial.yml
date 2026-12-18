@@ -26,6 +26,7 @@ on:
       - "src/lib/diagnosticsguides/**"
       - "scripts/test-dg-knowledge-engine.mjs"
       - "scripts/test-dg-journey-context.mjs"
+      - "scripts/test-dg-topic-mapping.mjs"
       - "scripts/test-dg-bms-preview.mjs"
       - "scripts/test-dg-peer-counselling.mjs"
       - ".github/workflows/onocra-dg-editorial.yml"
@@ -48,6 +49,7 @@ jobs:
       - run: node --import ./scripts/dg-json-test-loader.mjs scripts/test-dg-editorial-release.mjs
       - run: node scripts/test-dg-knowledge-engine.mjs
       - run: node --test scripts/test-dg-journey-context.mjs
+      - run: node --test scripts/test-dg-topic-mapping.mjs
       - run: node scripts/test-dg-bms-preview.mjs
       - run: node scripts/test-dg-peer-counselling.mjs
       - run: node --import ./scripts/dg-json-test-loader.mjs scripts/test-dg-operational-readiness.mjs
