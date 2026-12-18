@@ -15,7 +15,7 @@ const english = [
   "/phones/reviews/models/samsung-galaxy-s26/",
   "/policies/", "/safety/", "/tablets/gallery/",
 ];
-const bilingual = ["/", "/contact/", "/philosophy/", "/phones/", "/policies/"];
+const bilingual = ["/", "/contact/", "/philosophy/", "/phones/", "/policies/", "/digital-parenting/", "/internet/", "/guides/"];
 const excluded = [
   "/phones/apple/",
   "/tablets/reviews/",
@@ -56,6 +56,12 @@ for (const route of bilingual) {
   }
   assert.ok(title(en) && title(de) && title(en) !== title(de), route + " localized title");
   process.stdout.write("PASS bilingual metadata: " + route + "\n");
+}
+for (const route of ["/computers/", "/safety/", "/phones/gallery/", "/tablets/gallery/"]) {
+  const html = page("/de" + route);
+  assert.match(robots(html), /noindex/, route + " German fallback");
+  assert.deepEqual(links(html, "canonical").map(t => attr(t, "href")), [origin + route]);
+  assert.equal(links(html, "alternate").filter(t => attr(t, "hreflang")).length, 0);
 }
 for (const path of excluded) assert.match(robots(page(path)), /noindex/, path + " exclusion");
 // Check permanent redirect rules and real destination anchors.
@@ -119,7 +125,7 @@ for (const route of bilingual) {
   }
 }
 process.stdout.write("PASS native EN/DE routes override conflicting saved language preferences.\n");
-process.stdout.write("PASS 23 sitemap URLs, 10 bilingual documents, 23 noindex pages and 16 redirect rules; repaired links verified.\n");
+process.stdout.write("PASS 26 sitemap URLs, 16 bilingual documents, 23 noindex pages and 16 redirect rules; repaired links verified.\n");
 
 // C03-B2: native German homepage must render key editorial content
 // without JavaScript and be included in the approved sitemap.
