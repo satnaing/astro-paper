@@ -32,7 +32,7 @@ Generating a dynamic OG image for each post allows the author to avoid specifyin
 
 In AstroPaper v1.4.0, Vercel's [Satori](https://github.com/vercel/satori) package is used for dynamic OG image generation.
 
-In AstroPaper v6+, the same idea remains (Satori renders SVG, then PNG is produced via [Sharp](https://sharp.pixelplumbing.com/)), but fonts are sourced from Astro's **Fonts** configuration and loaded via [`experimental_getFontFileURL()`](https://astro.build/blog/astro-620/) so OG generation can reuse the same font pipeline as the site.
+In AstroPaper v6+, the same idea remains (Satori renders SVG, then PNG is produced via [Sharp](https://sharp.pixelplumbing.com/)), but fonts are sourced from Astro's **Fonts** configuration and loaded via [`experimental_getFontFileURL()`](https://astro.build/blog/astro-620/) so OG generation can reuse the same font pipeline as the site. The site and the OG images use separate entries of that configuration: the site loads a variable `woff2` file, while the OG routes read static TrueType files from the `--font-og` entry, because Satori renders a variable font at its default weight only.
 
 Dynamic OG images will be generated at build time for blog posts that:
 
@@ -48,28 +48,29 @@ Dynamic OG images include _the blog post title_, _author name_, and _site title_
 ### Issue with Non-Latin Characters
 
 > [!CAUTION]
-> Titles with non-latin characters won't display properly out of the box. Switch the Google font family to one that covers your writing system, and include **both** `400` and `700` weights — Satori uses separate buffers for regular and bold, so missing either causes mismatched rendering.
+> Titles with non-latin characters won't display properly out of the box. Switch the `--font-og` entry to a Google font family that covers your writing system, and include **both** `400` and `700` weights — Satori uses separate buffers for regular and bold, so missing either causes mismatched rendering. This entry only affects OG images; to use the same family on the site, change the other entry's `name` too and add the family's subsets for your script (e.g. `"cyrillic"`) to that entry's `subsets`.
 
 ```ts file="astro.config.ts"
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   fonts: [
+    // ...the site font entry
     {
       // Example: Japanese coverage (pick what you need for your audience)
       name: "Noto Sans JP",
-      cssVariable: "--font-google-sans-code",
+      cssVariable: "--font-og",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
       weights: [400, 700],
-      styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      styles: ["normal"],
+      formats: ["ttf"],
     },
   ],
 });
 ```
 
-If you change `cssVariable`, also update the matching key in:
+If you rename the `--font-og` `cssVariable`, also update the matching key in:
 
 - `src/pages/og.png.ts`
 - `src/pages/posts/[...slug]/index.png.ts`

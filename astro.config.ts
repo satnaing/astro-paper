@@ -68,13 +68,34 @@ export default defineConfig({
   },
   fonts: [
     {
+      // Loaded by the browser: variable woff2 files split by subset. A page
+      // only downloads the subsets its text uses.
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      weights: ["300 700"],
       styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      subsets: [
+        "latin",
+        "latin-ext",
+        "vietnamese",
+        "symbols",
+        "symbols2",
+        "math",
+      ],
+    },
+    {
+      // Read only by the OG image routes at build time. Satori renders a
+      // variable font at its default weight, so it needs static files for
+      // regular and bold. No <Font /> renders it, so browsers never load it.
+      name: "Google Sans Code",
+      cssVariable: "--font-og",
+      provider: fontProviders.google(),
+      fallbacks: ["monospace"],
+      weights: [400, 700],
+      styles: ["normal"],
+      formats: ["ttf"],
     },
   ],
   env: {

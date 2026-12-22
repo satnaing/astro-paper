@@ -254,9 +254,13 @@ The font is automatically configured in `astro.config.ts` and loaded in `Layout.
 
 ### Customizing the font
 
-To use a different font, update four places:
+To use a different font, update three places:
 
 1. **Update the font configuration in `astro.config.ts`:**
+
+The font is declared twice. The first entry is the one the browser loads. The second, `--font-og`, is read only by the OG image routes: Satori renders a variable font at its default weight, so it needs static TrueType files for regular and bold. Use the same `name` and `provider` in both entries; with a local font, point `--font-og` at static (non-variable) regular and bold files.
+
+The browser entry downloads only the `subsets` you list (Astro's default is `latin` alone), so list every script your content uses. Each page then fetches only the subsets its text needs. With a proportional (not monospaced) font and more than one subset, Astro may size the fallback font from a non-Latin file, so text shifts when the web font loads; if you see that, add `optimizedFallbacks: false` to the entry.
 
 ```ts file="astro.config.ts"
 import { defineConfig, fontProviders } from "astro/config";
@@ -269,9 +273,18 @@ export default defineConfig({
       cssVariable: "--font-your-font", // [!code highlight]
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      weights: ["300 700"], // a range for a variable font; list the weights, e.g. [400, 700], for a static one
       styles: ["normal", "italic"],
-      formats: ["woff", "ttf"], // keep this, the OG image routes need a TrueType file
+      subsets: ["latin"], // add the scripts your content uses, e.g. "latin-ext", "cyrillic"
+    },
+    {
+      name: "Your Font Name", // [!code highlight]
+      cssVariable: "--font-og",
+      provider: fontProviders.google(),
+      fallbacks: ["monospace"],
+      weights: [400, 700],
+      styles: ["normal"],
+      formats: ["ttf"],
     },
   ],
 });
@@ -306,13 +319,7 @@ import { Font } from "astro:assets";
 
 The `--font-app` variable is used throughout the theme via the `font-app` Tailwind utility class, so updating this single variable applies your custom font everywhere.
 
-4. **Update the OG image routes:**
-
-`src/pages/og.png.ts` and `src/pages/posts/[...slug]/index.png.ts` load the font files through `fontData["--font-google-sans-code"]`. Change that key to your new `cssVariable` in both files, otherwise `astro check` fails with `Property '--font-google-sans-code' does not exist`.
-
-```ts file="src/pages/og.png.ts"
-const fonts = fontData["--font-your-font"]; // [!code highlight]
-```
+The OG image routes load their fonts through `fontData["--font-og"]`, so they need no change. Don't add a `<Font />` component for `--font-og`: browsers would then download the TrueType files as well.
 
 > [!WARNING]
 > Make sure the font name matches exactly as it appears on [Google Fonts](https://fonts.google.com). For other font providers or local fonts, refer to the [Astro Fonts documentation](https://docs.astro.build/en/guides/fonts/).
