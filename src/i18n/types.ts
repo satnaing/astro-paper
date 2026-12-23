@@ -57,6 +57,8 @@ export interface UIStrings {
     skipToContent: string;
     /** Optional until v8, so older locale files still type-check. */
     skipTableOfContents?: string;
+    /** Optional until v8, so older locale files still type-check. `{{heading}}` is replaced with the heading text. */
+    headingLink?: string;
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;

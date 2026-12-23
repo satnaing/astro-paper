@@ -57,6 +57,7 @@ export default {
   a11y: {
     skipToContent: "Skip to content",
     skipTableOfContents: "Skip table of contents",
+    headingLink: "Link to section: {{heading}}",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     toggleTheme: "Toggle theme",
