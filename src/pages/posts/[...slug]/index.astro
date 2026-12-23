@@ -17,6 +17,7 @@ import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import PostToc from "./_components/PostToc.astro";
 import PostEnd from "@/custom/PostEnd.astro";
 import config from "@/config";
+import { useTranslations } from "@/i18n";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -62,6 +63,7 @@ type Props = {
 
 const { post, prevPost, nextPost } = Astro.props;
 const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
 
 const {
   title,
@@ -142,6 +144,7 @@ const ogImage = ogImageUrl
       <PostToc headings={tocHeadings} />
       <article
         id="article"
+        data-heading-link-template={t.a11y.headingLink}
         class:list={[
           "w-full",
           "app-prose max-w-app",
@@ -216,8 +219,15 @@ const ogImage = ogImageUrl
   updateScrollProgress();
 
   function addHeadingLinks() {
+    const article = document.getElementById("article");
+    if (!article) return;
+
+    // Kept in sync with a11y.headingLink in src/i18n/lang/en.ts.
+    const linkTemplate =
+      article.dataset.headingLinkTemplate ?? "Link to section: {{heading}}";
+
     const headings = Array.from(
-      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
+      article.querySelectorAll(":is(h2, h3, h4, h5, h6)")
     );
     for (const heading of headings) {
       heading.classList.add("group");
@@ -225,6 +235,15 @@ const ogImage = ogImageUrl
       link.className =
         "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
       link.href = "#" + heading.id;
+      // The only visible content of the link is the "#", which is hidden from
+      // assistive technology, so the link needs an explicit name.
+      link.setAttribute(
+        "aria-label",
+        linkTemplate.replace(
+          "{{heading}}",
+          () => heading.textContent?.trim() ?? ""
+        )
+      );
 
       const span = document.createElement("span");
       span.ariaHidden = "true";
